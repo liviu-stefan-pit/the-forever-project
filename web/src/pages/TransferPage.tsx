@@ -8,7 +8,7 @@ import { ErrorState, Skeleton } from "../components/ui/States";
 import { Icon } from "../components/ui/Icon";
 import { HORDE_HOME } from "../config";
 import { dataOf, guideTitleOf, useGuideIndex } from "../data/hooks";
-import { decodePayload, payloadToProfileJson, type TransferPayload } from "../lib/transferCode";
+import { decodePayload, payloadHasStepTicks, payloadMatchesIndex, payloadToProfileJson, type TransferPayload } from "../lib/transferCode";
 import { useProfileApi } from "../state/profile";
 
 export function TransferPage() {
@@ -51,14 +51,23 @@ export function TransferPage() {
     );
   }
 
-  const sameBuild = payload.build === index.generatedAt;
+  // Ticks land on the wrong steps if the step list changed; then add the rest without them.
+  const keepsTicks = !payloadHasStepTicks(payload) || payloadMatchesIndex(payload, index);
   const doneCount = payload.done.match(/[0-9a-f]{2}/g)?.reduce((n, h) => n + popcount(parseInt(h, 16)), 0) ?? 0;
   const existing = api.profiles.filter((p) => p.name === payload.name && p.race === payload.race && p.cls === payload.cls);
 
   const add = () => {
     try {
       api.importParsed(payloadToProfileJson(payload, index, Date.now()));
-      navigate(payload.cur ? `/guide/${payload.cur[0]}?step=${encodeURIComponent(payload.cur[1])}` : HORDE_HOME, { replace: true });
+      const cur = payload.cur;
+      const target = !cur
+        ? HORDE_HOME
+        : keepsTicks
+          ? `/guide/${cur[0]}?step=${encodeURIComponent(cur[1])}`
+          : index.entries?.some((e) => e.slug === cur[0])
+            ? `/guide/${cur[0]}`
+            : HORDE_HOME;
+      navigate(target, { replace: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
@@ -77,34 +86,32 @@ export function TransferPage() {
         <p>{doneCount.toLocaleString()} steps done</p>
         {payload.cur && <p className="text-muted">Picks up at {guideTitleOf(index, payload.cur[0])}</p>}
       </div>
-      {!sameBuild ? (
+      {!keepsTicks && (
         <p className="flex gap-2 rounded-sm border border-rt-warn/60 bg-frame/60 px-3 py-2 text-sm text-ink">
           <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0 text-rt-warn" />
           <span>
-            The guide data on the two devices is not the same version, so the ticks would land on the wrong steps. Reload the site on the PC,
-            press <strong>Show QR code</strong> again and scan the new code.
+            The guide has been updated since this code was made, so its step ticks cannot be placed. The character, settings and quest
+            progress still come across. For the ticks too, reload the site on the PC, press <strong>Show QR code</strong> again and scan the
+            new code.
           </span>
         </p>
-      ) : (
-        <>
-          {existing.length > 0 && (
-            <p className="text-sm text-muted">
-              This device already has a profile called {payload.name}. Adding makes a second copy; you can delete the old one on the{" "}
-              <Link to="/profile" className="text-bronze-400 hover:text-bronze-300">
-                Profile
-              </Link>{" "}
-              page.
-            </p>
-          )}
-          <button
-            type="button"
-            onClick={add}
-            className="press inline-flex min-h-touch items-center gap-2 rounded-sm border border-bronze-500 bg-horde-500 px-5 py-2.5 font-semibold text-ink hover:bg-horde-400"
-          >
-            <Icon name="download" className="h-4 w-4" /> Add to this device
-          </button>
-        </>
       )}
+      {existing.length > 0 && (
+        <p className="text-sm text-muted">
+          This device already has a profile called {payload.name}. Adding makes a second copy; you can delete the old one on the{" "}
+          <Link to="/profile" className="text-bronze-400 hover:text-bronze-300">
+            Profile
+          </Link>{" "}
+          page.
+        </p>
+      )}
+      <button
+        type="button"
+        onClick={add}
+        className="press inline-flex min-h-touch items-center gap-2 rounded-sm border border-bronze-500 bg-horde-500 px-5 py-2.5 font-semibold text-ink hover:bg-horde-400"
+      >
+        <Icon name="download" className="h-4 w-4" /> {keepsTicks ? "Add to this device" : "Add without step ticks"}
+      </button>
     </div>
   );
 }

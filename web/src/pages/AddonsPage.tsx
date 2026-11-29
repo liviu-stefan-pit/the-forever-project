@@ -145,6 +145,10 @@ export function AddonsPage() {
             Unzip it so the file ends up at <Code>World of Warcraft\_forever_\Interface\AddOns\GuideWebExport\GuideWebExport.toc</Code>.
           </li>
           <li>
+            In the addon folder, double-click <Code>Copy to Documents.bat</Code> and leave its window open while you play. It copies the
+            export to <Code>Documents\TheForeverProject\GuideWebExport.lua</Code> after every <Code>/reload</Code> or logout.
+          </li>
+          <li>
             In game, type <Code>/gwe</Code>, then <Code>/reload</Code>. WoW writes the export file only on <Code>/reload</Code> or logout.
           </li>
           <li>
@@ -152,16 +156,16 @@ export function AddonsPage() {
             <Link to="/profile" className="text-bronze-400 hover:text-bronze-300">
               Profile
             </Link>{" "}
-            page, choose <strong>Import GuideWebExport.lua</strong> and pick{" "}
-            <Code>World of Warcraft\_forever_\WTF\Account\&lt;account&gt;\SavedVariables\GuideWebExport.lua</Code>. The file is read in your
-            browser and never uploaded anywhere.
+            page, choose the file in <Code>Documents\TheForeverProject</Code> under Game sync (once), then press Sync after each{" "}
+            <Code>/reload</Code>. The file is read in your browser and never uploaded anywhere.
           </li>
         </ol>
         <p className="rounded-sm border border-bronze-500/40 bg-canvas/40 px-3 py-2 text-sm">
-          <strong>WoW under Program Files?</strong> Chrome and Edge refuse to pick files in that folder and show
-          &ldquo;can&apos;t open files in this folder because it contains system files&rdquo;. Open the <Code>SavedVariables</Code> folder in
-          File Explorer and drag <Code>GuideWebExport.lua</Code> onto the Game sync box on the Profile page instead: Chrome remembers a
-          dropped file, so one-click Sync keeps working.
+          <strong>Why the copy?</strong> WoW writes the file to{" "}
+          <Code>World of Warcraft\_forever_\WTF\Account\&lt;account&gt;\SavedVariables\GuideWebExport.lua</Code>. When WoW is under Program
+          Files, Chrome and Edge refuse that folder (&ldquo;contains system files&rdquo;). Windows may ask before running the .bat the first
+          time: choose <strong>More info</strong>, then <strong>Run anyway</strong>, or right-click the downloaded zip, open{" "}
+          <strong>Properties</strong> and tick <strong>Unblock</strong> before unzipping.
         </p>
       </Addon>
 

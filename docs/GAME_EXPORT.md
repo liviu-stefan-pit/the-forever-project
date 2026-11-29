@@ -73,11 +73,24 @@ profile. While the tab is visible it notices a newer file about every 8 seconds.
 restart Chrome may ask again: the status says "Click Sync…", and one click allows it. **Forget**
 drops the handle.
 
-**WoW under Program Files.** Chrome's file picker refuses anything under Program Files ("can't open
-files in this folder because it contains system files"), which is where WoW installs by default.
-Open the `SavedVariables` folder in File Explorer and drag `GuideWebExport.lua` onto the **Game sync**
-box instead: a dropped file gives the same remembered handle. **Open once** reads the file one time
-without remembering it.
+**WoW under Program Files: Copy to Documents.bat.** Chrome's file picker refuses anything under
+Program Files, AppData or Windows ("can't open files in this folder because it contains system
+files"), and resolves symlinks and junctions before that check, so a link in Documents does not
+help. WoW installs under Program Files by default, and an addon can only write its own
+SavedVariables file. So the addon folder ships `Copy to Documents.bat` (runs
+`copy-to-documents.ps1`, Windows PowerShell 5.1, nothing to install):
+
+- it walks up from the addon folder to the folder holding `WTF\Account` (or takes `-WowRoot`), and
+  falls back to `Program Files (x86)\World of Warcraft\_forever_`;
+- it copies the newest `WTF\Account\*\SavedVariables\GuideWebExport.lua` to
+  `Documents\TheForeverProject\GuideWebExport.lua` (the real Documents folder, OneDrive included),
+  through a temp file so the site never reads half a file;
+- it keeps running and copies again whenever the game writes a new export (checks every 2 s;
+  `-Once` copies once and exits). Close the window to stop.
+
+Pick the copy once under **Game sync** (the picker opens in Documents); Sync re-reads it. Dragging
+the game's own `GuideWebExport.lua` from File Explorer onto the **Game sync** box also works and
+gives the same remembered handle. **Open once** reads a file one time without remembering it.
 
 **Local app (`npm run dev`, `run-app.bat`, `vite preview`).** The local server reads the file itself,
 so nothing needs choosing, Program Files included. It answers `GET /api/game-sync/status` and
@@ -132,7 +145,8 @@ name only is removed on the next export.
 
 Per character: `name`, `firstName`, `surname` (absent when the second `UnitName` return is empty
 or matches the realm), `guid`, `realm`, `race`, `raceName`, `class`, `className`, `level`,
-`faction`, `completed`, `completedCount`, `exportedAt`, `schemaVersion`, `xp`, `xpMax`,
+`faction`, `completed`, `completedCount`, `completedSource`, `completedKept`, `questScan`,
+`exportedAt`, `schemaVersion`, `xp`, `xpMax`,
 `xpRested`, `xpPercent`, `restState`, `money` (copper), `deadOrGhost`.
 
 `position` is `{ mapId, zone, subzone, x, y }` with `x`/`y` normalized 0–1. `questLog` entries
@@ -148,6 +162,25 @@ Also: `taxi` (`[nodeID] = { name, mapId }`, merged across sessions), `bind`, `ba
 known, `known` spell ids), `durability` (`pct`, `lowestSlot`), `pet` (`family`, `level`, `name`,
 or absent when you have no pet).
 
+**Completed quests.** `completed` is the union of:
+
+- `C_QuestLog.GetAllCompletedQuestIDs()`, or `GetQuestsCompleted()` when a client build lacks it
+  (`completedSource` names the one used);
+- quests turned in this session (`QUEST_TURNED_IN` fires before the list includes them);
+- a once-per-session check of `C_QuestLog.IsQuestFlaggedCompleted` for every id from 1 to
+  max(120000, highest completed id + 20000). It runs 2,500 ids per frame, starts 3 s after the
+  first export, pauses in combat, and refreshes the snapshot when it ends. `questScan` is
+  `{ state, max, added, at }` (`added` = ids only the scan found);
+- ids saved by earlier exports of the same character (matched by GUID; `completedKept` counts
+  them), so the list never shrinks.
+
+**Skills.** Forever's `C_SkillInfo.GetSkillLineInfo` returns a table (`skillID`, `rank`, `maxRank`,
+`tempPoints`, `isCollapsed`, `skillLineCategoryID`); the Classic positional form is also read. `kind`
+comes from the skill line category (6 weapon, 9 secondary, 11 profession) before the header name,
+so it works in every client language. Collapsed headers are opened for the read and closed again;
+the `SKILL_LINES_CHANGED` events that causes are ignored for a second so they don't start another
+export.
+
 Each collector sets its own flag: `questLogOk`, `skillsOk`, `positionOk`, `bindOk`, `bagsOk`,
 `reputationOk`, `spellsOk`, `durabilityOk`, `petOk`. `taxiOk` is set only after a flight map
 has been read; until then the flag is absent. `petOk` is true even when `pet` is absent.
@@ -157,7 +190,9 @@ the WoW Forever mock:
 
 `lua5.1 addon/tests/mock_client.lua > contracts/fixtures/GuideWebExport.sample.lua`
 
-The harness checks event refreshes, the turned-in-quest fix-up, and header expand/restore.
+The harness checks event refreshes, the turned-in-quest fix-up, header expand/restore (with the
+client's `SKILL_LINES_CHANGED` on each toggle, and that timers settle), the quest scan, the
+`GetQuestsCompleted` fallback and that saved completed quests are kept.
 
 ## Troubleshooting
 

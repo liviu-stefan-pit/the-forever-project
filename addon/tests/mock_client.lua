@@ -39,6 +39,9 @@ local COMPLETED = {
 }
 local completedSet = {}
 for _, id in ipairs(COMPLETED) do completedSet[id] = true end
+-- Flagged completed on the server but left out of GetAllCompletedQuestIDs:
+-- only the IsQuestFlaggedCompleted scan finds these (one is a Forever-range id).
+local FLAGGED_ONLY = { [6395] = true, [97951] = true }
 
 -- header rows + quests. One header starts collapsed so expand/restore is tested.
 local QUESTLOG = {
@@ -56,20 +59,22 @@ local QUESTLOG = {
     { title = "Hidden Debug", level = 1, id = 1, isHidden = true },
 }
 
+-- Forever's C_SkillInfo.GetSkillLineInfo shape (SkillLineAttributes): skillID,
+-- rank, maxRank, tempPoints, isCollapsed. One header starts collapsed.
 local SKILLS = {
-    { name = "Professions", isHeader = true, isExpanded = true },
-    { name = "Mining", skillLineID = 186, skillRank = 112, skillMaxRank = 150, isAbandonable = true, skillLineCategoryID = 11 },
-    { name = "Blacksmithing", skillLineID = 164, skillRank = 105, skillMaxRank = 150, isAbandonable = true, skillLineCategoryID = 11 },
-    { name = "Secondary Skills", isHeader = true, isExpanded = false },
-    { name = "Cooking", skillLineID = 185, skillRank = 87, skillMaxRank = 150, skillLineCategoryID = 9 },
-    { name = "First Aid", skillLineID = 129, skillRank = 120, skillMaxRank = 150, skillLineCategoryID = 9 },
-    { name = "Riding", skillLineID = 762, skillRank = 75, skillMaxRank = 150, skillLineCategoryID = 9 },
-    { name = "Weapon Skills", isHeader = true, isExpanded = true },
-    { name = "Two-Handed Maces", skillLineID = 160, skillRank = 112, skillMaxRank = 120, skillLineCategoryID = 6 },
-    { name = "Axes", skillLineID = 196, skillRank = 98, skillMaxRank = 120, skillLineCategoryID = 6 },
-    { name = "Defense", skillLineID = 95, skillRank = 120, skillMaxRank = 120, skillLineCategoryID = 6 },
-    { name = "Languages", isHeader = true, isExpanded = true },
-    { name = "Language: Orcish", skillLineID = 109, skillRank = 300, skillMaxRank = 300, skillLineCategoryID = 10 },
+    { name = "Professions", isHeader = true, isCollapsed = false },
+    { name = "Mining", skillID = 186, rank = 112, maxRank = 150, isAbandonable = true, skillLineCategoryID = 11 },
+    { name = "Blacksmithing", skillID = 164, rank = 105, maxRank = 150, tempPoints = 5, isAbandonable = true, skillLineCategoryID = 11 },
+    { name = "Secondary Skills", isHeader = true, isCollapsed = true },
+    { name = "Cooking", skillID = 185, rank = 87, maxRank = 150, skillLineCategoryID = 9 },
+    { name = "First Aid", skillID = 129, rank = 120, maxRank = 150, skillLineCategoryID = 9 },
+    { name = "Riding", skillID = 762, rank = 75, maxRank = 150, skillLineCategoryID = 9 },
+    { name = "Weapon Skills", isHeader = true, isCollapsed = false },
+    { name = "Two-Handed Maces", skillID = 160, rank = 112, maxRank = 120, skillLineCategoryID = 6 },
+    { name = "Axes", skillID = 196, rank = 98, maxRank = 120, skillLineCategoryID = 6 },
+    { name = "Defense", skillID = 95, rank = 120, maxRank = 120, skillLineCategoryID = 6 },
+    { name = "Languages", isHeader = true, isCollapsed = false },
+    { name = "Language: Orcish", skillID = 109, rank = 300, maxRank = 300, skillLineCategoryID = 10 },
 }
 
 local GEAR = {
@@ -132,6 +137,8 @@ function UnitExists(unit) return unit == "pet" end
 function UnitCreatureFamily() return "Boar" end
 function GetSubZoneText() return P.subzone end
 function GetZoneText() return P.zone end
+local clock = 1000
+function GetTime() return clock end
 WOW_PROJECT_ID = 18
 
 local function visibleQuests()
@@ -194,13 +201,18 @@ function C_QuestLog.ReadyForTurnIn(questID)
 end
 function C_QuestLog.IsComplete(questID) return C_QuestLog.ReadyForTurnIn(questID) end
 function C_QuestLog.IsFailed() return false end
+local scanCalls = 0
+function C_QuestLog.IsQuestFlaggedCompleted(id)
+    scanCalls = scanCalls + 1
+    return (completedSet[id] or FLAGGED_ONLY[id]) and true or false
+end
 
 local function visibleSkills()
     local out, hidden = {}, false
     for _, s in ipairs(SKILLS) do
         if s.isHeader then
             out[#out + 1] = s
-            hidden = not s.isExpanded
+            hidden = s.isCollapsed
         elseif not hidden then
             out[#out + 1] = s
         end
@@ -208,6 +220,8 @@ local function visibleSkills()
     return out
 end
 
+local fire -- set below; header toggles fire SKILL_LINES_CHANGED like the client
+local skillEvents = 0
 C_SkillInfo = {}
 function C_SkillInfo.GetNumSkillLines() return #visibleSkills() end
 function C_SkillInfo.GetSkillLineInfo(i)
@@ -217,11 +231,15 @@ function C_SkillInfo.GetSkillLineInfo(i)
 end
 function C_SkillInfo.ExpandSkillHeader(i)
     local s = visibleSkills()[i]
-    if s and s.isHeader then s.isExpanded = true end
+    if s and s.isHeader then s.isCollapsed = false end
+    skillEvents = skillEvents + 1
+    fire("SKILL_LINES_CHANGED")
 end
 function C_SkillInfo.CollapseSkillHeader(i)
     local s = visibleSkills()[i]
-    if s and s.isHeader then s.isExpanded = false end
+    if s and s.isHeader then s.isCollapsed = true end
+    skillEvents = skillEvents + 1
+    fire("SKILL_LINES_CHANGED")
 end
 
 function GetProfessions() return 1, 2, nil, nil, nil, nil end
@@ -317,13 +335,17 @@ local timers = {}
 C_Timer = { After = function(delay, fn) timers[#timers + 1] = { delay = delay or 0, fn = fn } end }
 local function flushTimers()
     local guard = 0
-    while #timers > 0 and guard < 20 do
+    while #timers > 0 and guard < 500 do
         guard = guard + 1
         table.sort(timers, function(a, b) return a.delay < b.delay end)
         local batch = timers
         timers = {}
-        for _, item in ipairs(batch) do item.fn() end
+        for _, item in ipairs(batch) do
+            clock = clock + (item.delay or 0) + 0.02
+            item.fn()
+        end
     end
+    assert(#timers == 0, "timers never settle (an export keeps re-triggering itself)")
 end
 
 local frames = {}
@@ -335,7 +357,7 @@ function CreateFrame()
     frames[#frames + 1] = f
     return f
 end
-local function fire(event, ...)
+function fire(event, ...)
     for _, f in ipairs(frames) do
         if f.events[event] and f.onEvent then f.onEvent(f, event, ...) end
     end
@@ -396,9 +418,16 @@ do
 end
 fire("PLAYER_LOGOUT")
 
-assert(SKILLS[4].isExpanded == false, "collapsed skill header was not restored")
+assert(SKILLS[4].isCollapsed == true, "collapsed skill header was not restored")
+assert(SKILLS[1].isCollapsed == false, "an open skill header was collapsed")
 assert(QUESTLOG[1].collapsed == true, "collapsed quest header was not restored")
 assert(FACTIONS[1].isCollapsed == true, "collapsed faction header was not restored")
+
+local function toSetForTest(list)
+    local set = {}
+    for _, id in ipairs(list) do set[id] = true end
+    return set
+end
 
 local key = "Zugrok Grimfang-Forever"
 local c = GuideWebExportDB.characters[key]
@@ -422,6 +451,16 @@ for _, s in ipairs(c.skills) do
     if s.kind == "weapon" then weapon = true end
 end
 assert(riding and cooking and mining and weapon, "skill kinds")
+for _, s in ipairs(c.skills) do
+    assert(type(s.rank) == "number" and type(s.max) == "number", "skill rank/max missing for " .. s.name)
+    if s.skillID == 164 then assert(s.temp == 5, "tempPoints not read") end
+end
+-- Completed quests: bulk list + session turn-in + ids only the scan found.
+local done = toSetForTest(c.completed)
+assert(done[97951] and done[6395], "quest scan ids missing from completed")
+assert(c.completedSource == "GetAllCompletedQuestIDs", "completedSource")
+assert(c.questScan.state == "done" and c.questScan.max >= 120000, "quest scan did not finish")
+assert(scanCalls >= 120000 and scanCalls < 130000, "quest scan should run once per session")
 assert(c.taxi and c.taxi[22] and c.taxi[22].name == "Crossroads, The Barrens", "taxi")
 assert(c.taxi[80] == nil, "unreachable taxi node stored")
 assert(c.taxiOk == true, "taxiOk")
@@ -448,6 +487,36 @@ end
 -- Egg Hunt left the log before the last refresh; the earlier quests are not ready.
 assert(not ready, "unexpected ready quest")
 assert(c.questLog[1].id == 876 or c.questLog[2].id == 876, "quest ids")
+
+-- A quest the client stops listing stays completed: the saved list only grows.
+table.insert(GuideWebExportDB.characters[key].completed, 555555)
+fire("PLAYER_MONEY")
+flushTimers()
+c = GuideWebExportDB.characters[key]
+assert(toSetForTest(c.completed)[555555], "a saved completed quest was dropped")
+assert(c.completedKept == 1, "completedKept")
+
+-- Fallback: no GetAllCompletedQuestIDs on this build, only GetQuestsCompleted ({[id] = true}).
+do
+    local bulk = C_QuestLog.GetAllCompletedQuestIDs
+    C_QuestLog.GetAllCompletedQuestIDs = nil
+    function GetQuestsCompleted()
+        local map = {}
+        for id in pairs(completedSet) do map[id] = true end
+        map[777001] = true
+        return map
+    end
+    fire("PLAYER_MONEY")
+    flushTimers()
+    c = GuideWebExportDB.characters[key]
+    assert(c.completedSource == "GetQuestsCompleted", "GetQuestsCompleted fallback not used")
+    assert(toSetForTest(c.completed)[777001], "GetQuestsCompleted ids missing")
+    C_QuestLog.GetAllCompletedQuestIDs = bulk
+    GetQuestsCompleted = nil
+    fire("PLAYER_MONEY")
+    flushTimers()
+    c = GuideWebExportDB.characters[key]
+end
 
 -- Fresh snapshot keeps only the character just stored. Map bounds stay put.
 local mapsBefore = GuideWebExportDB.maps

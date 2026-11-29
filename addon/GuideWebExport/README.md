@@ -34,9 +34,33 @@ World of Warcraft\_forever_\WTF\Account\<account>\SavedVariables\GuideWebExport.
 
 It holds the character you exported most recently.
 
+After login the addon also checks every quest id one by one (a few seconds, spread over frames so the
+game doesn't stutter) and adds any completed quest the game's quest list left out. Completed quests from
+earlier exports are kept, so the list never shrinks.
+
+## Copy the file to Documents
+
+WoW is usually installed under Program Files, and Chrome and Edge refuse to open files there for a website
+("contains system files"). Double-click **`Copy to Documents.bat`** in the addon folder and leave its
+window open while you play. It copies the export to
+
+```
+Documents\TheForeverProject\GuideWebExport.lua
+```
+
+and copies it again after every `/reload` or logout. Close the window to stop. It only reads
+`GuideWebExport.lua` and only writes that one folder in Documents.
+
+The first time, Windows may warn about a file from the internet: choose **More info**, then **Run anyway**.
+Or, before unzipping, right-click `GuideWebExport.zip`, open **Properties** and tick **Unblock**.
+
+If the addon is not inside the WoW folder, pass the folder that holds `WTF`:
+`"Copy to Documents.bat" -WowRoot "D:\Games\World of Warcraft\_forever_"`.
+
 ## Upload on the site
 
-Open the guide site's **Profile** page and upload or import `GuideWebExport.lua`. The site reads the file in
+Open the guide site's **Profile** page and upload or import `GuideWebExport.lua` (the copy in
+`Documents\TheForeverProject`). The site reads the file in
 your browser and marks your completed quests on the matching profile. It also shows your level, skills,
 gold, gear and current quest log. Uploading never unticks a step.
 
