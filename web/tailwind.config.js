@@ -48,6 +48,21 @@ export default {
           500: "#9aa8bb",
           700: "#4a5668",
         },
+        /** Outlevelled steps: ember (quest XP cut) cooling to ash (gray quest, ~10% XP). */
+        ember: {
+          300: "#f2b98f",
+          400: "#e07f45",
+          500: "#b5582b",
+          700: "#5a2a14",
+          900: "#2a140a",
+        },
+        ash: {
+          300: "#c9bfb2",
+          400: "#9e9386",
+          500: "#7a7064",
+          700: "#3b342d",
+          900: "#1d1915",
+        },
         paleGold: "#e8d18a",
         parchment: { DEFAULT: "#e6d3a8", ink: "#3a2a16" },
         /** Semantic colours: always pair with an icon or a label. */
