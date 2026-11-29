@@ -12,7 +12,7 @@ import {
 import { fmtPlayTime, guideMinutes } from "../../lib/timeEstimate";
 import { useCurrentGuideSlug, useGuideCompletion, useRouteStyle } from "../../state/progress";
 import { pickRaceStart, useActiveProfileSummary } from "../../state/profile";
-import { chainFor, levelStartGuide } from "../../lib/startHere";
+import { chainFor, levelStartGuide, otherRaceStartOf } from "../../lib/startHere";
 import { StatusBadge } from "../ui/ExperimentalBadge";
 import { Icon } from "../ui/Icon";
 import { ProgressRing } from "../ui/ProgressRing";
@@ -97,7 +97,8 @@ export function GuideHeader({
             )}
           </p>
         </div>
-        <div className="wow-frame flex w-full items-center gap-3 px-3 py-2 sm:w-auto">
+        {/* Reading another race's route for reference: your progress is not counted there. */}
+        <div className={`wow-frame w-full items-center gap-3 px-3 py-2 sm:w-auto ${otherRace ? "hidden" : "flex"}`}>
           <ProgressRing value={frac} size={40} stroke={4} label={`${Math.round(frac * 100)}%`} />
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 text-xs leading-tight sm:block">
             <div className="w-full font-semibold text-ink">
@@ -179,11 +180,9 @@ function useOtherRaceStart(slug: string, index: GuideIndex | undefined) {
   const routeStyle = useRouteStyle();
   if (!index || !profile?.race) return undefined;
   const mine = pickRaceStart(index, profile.race);
-  if (!mine) return undefined;
+  const owner = otherRaceStartOf(index, slug, mine);
+  if (!mine || !owner) return undefined;
   const myChain = [...chainFor(mine.firstGuide, "balanced"), ...chainFor(mine.firstGuide, "speedrun")];
-  if (myChain.includes(slug)) return undefined;
-  const owner = index.starts.find((s) => [...chainFor(s.firstGuide, "balanced"), ...chainFor(s.firstGuide, "speedrun")].includes(slug));
-  if (!owner) return undefined;
   const mySlug =
     cursorGuide && myChain.includes(cursorGuide) ? cursorGuide : levelStartGuide(index, mine.firstGuide, profile.level, routeStyle);
   return { ownerRaces: owner.race.join(" / "), myRace: profile.race, mySlug, myGuide: guideTitleOf(index, mySlug) };
@@ -194,7 +193,8 @@ function OtherRaceNotice({ guideName: name, ownerRaces, myRace, mySlug, myGuide 
     <div role="note" data-testid="other-race-notice" className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-sm border border-bronze-500/40 bg-bronze-900/30 px-3 py-2.5 text-sm text-bronze-200">
       <Icon name="flag" className="h-4 w-4 shrink-0 text-bronze-400" />
       <span className="min-w-0 flex-1">
-        {name} is the {ownerRaces} starting route. Your {myRace} does not run it, so its race-only steps are hidden.
+        {name} is the {ownerRaces} starting route. Your {myRace} does not run it, so it is shown as {ownerRaces} would play it,
+        for reference.
       </span>
       <Link to={`/guide/${mySlug}`} className="inline-flex items-center gap-1.5 rounded-sm border border-bronze-500/60 px-2.5 py-1 text-xs text-ink hover:border-bronze-400 hover:text-bronze-300">
         Go to your guide: {myGuide} <Icon name="arrowRight" className="h-3.5 w-3.5" />

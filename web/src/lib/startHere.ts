@@ -97,3 +97,16 @@ export async function levelStartCursor(
   const step = stepForLevel(guide, level, route, visible);
   return step ? { guide: slug, step: step.id } : undefined;
 }
+
+type RaceStart = GuideIndex["starts"][number];
+
+/**
+ * `slug` is another race's start (or its follow-up) and not on the chain of `mine`: the race start
+ * that owns it. Undefined when the guide is on your chain (or shared, like the Barrens).
+ */
+export function otherRaceStartOf(index: GuideIndex, slug: string, mine: RaceStart | undefined): RaceStart | undefined {
+  if (!mine) return undefined;
+  const onChain = (s: RaceStart) => chainFor(s.firstGuide, "balanced").includes(slug) || chainFor(s.firstGuide, "speedrun").includes(slug);
+  if (onChain(mine)) return undefined;
+  return index.starts.find(onChain);
+}
