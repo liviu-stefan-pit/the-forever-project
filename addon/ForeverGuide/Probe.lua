@@ -148,11 +148,13 @@ local function buildReport(window)
     local version, build, _, toc = safe(GetBuildInfo)
     add("client: " .. fmt(version) .. " build " .. fmt(build) .. " toc " .. fmt(toc, 0) .. " project " .. fmt(WOW_PROJECT_ID, 0))
     if type(date) == "function" then add("when: " .. fmt(safe(date, "!%Y-%m-%d %H:%M UTC"))) end
-    local race = safe(UnitRace, "player")
-    local class = safe(UnitClass, "player")
+    local race, raceFile, raceID = safe(UnitRace, "player")
+    local class, classFile, classID = safe(UnitClass, "player")
     local level = safe(UnitLevel, "player")
     add("player: " .. fmt(race) .. " " .. fmt(class) .. " " .. fmt(level, 0) .. ", " ..
         fmt(safe(GetZoneText)) .. " / " .. fmt(safe(GetSubZoneText)))
+    -- The route filters use site race names; the addon maps them to these tokens.
+    add("race token " .. fmt(raceFile) .. " id " .. fmt(raceID, 0) .. ", class token " .. fmt(classFile) .. " id " .. fmt(classID, 0))
 
     add("")
     add("== position (stand still)")
