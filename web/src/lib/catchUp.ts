@@ -1,5 +1,5 @@
 import type { Profile, QuestInfo, Step } from "../data/schema";
-import { lookupQuest, questAvailability, type QuestLookup } from "../state/questAvailability";
+import { isQuestExcluded, lookupQuest, questAvailability, type QuestLookup } from "../state/questAvailability";
 import { CLASS_MASK } from "../state/raceClassMask";
 import { hasQuestLevel, questDifficulty } from "./questDifficulty";
 
@@ -65,7 +65,7 @@ export function followUps(id: number, quests: QuestLookup | undefined): number[]
 }
 
 export interface CatchUpPlan {
-  /** Every quest the visible steps work on. */
+  /** Every quest considered. */
   all: number[];
   done: number[];
   inLog: number[];
@@ -75,30 +75,57 @@ export interface CatchUpPlan {
 }
 
 /**
- * What catch-up sees in a guide for a character: quests done in game, in the log, already
- * skipped, and the open grey ones it offers to skip. A grey quest is kept when it is a class
- * quest or opens a chain whose next quest is not grey.
+ * What catch-up sees for a character: quests done in game, in the log, already skipped, and the
+ * open grey ones it offers to skip. Quests the race or class can't take are left out. A grey quest
+ * is kept when it is a class quest or opens a chain whose next quest is not grey.
  */
-export function catchUpPlan(steps: readonly Step[], profile: Profile, quests: QuestLookup | undefined): CatchUpPlan {
+export function catchUpPlanFor(questIds: Iterable<number>, profile: Profile, quests: QuestLookup | undefined): CatchUpPlan {
   const plan: CatchUpPlan = { all: [], done: [], inLog: [], skipped: [], grey: [] };
   const level = profile.level;
-  for (const s of steps) {
-    for (const id of stepActionQuestIds(s)) {
-      if (plan.all.includes(id)) continue;
-      plan.all.push(id);
-      const st = questState(profile, id, quests);
-      if (st === "done") plan.done.push(id);
-      else if (st === "log") plan.inLog.push(id);
-      else if (st === "skipped") plan.skipped.push(id);
-      else if (level) {
-        const info = lookupQuest(quests, id);
-        if (!info || !hasQuestLevel(info.level) || questDifficulty(info.level, level) !== "grey") continue;
-        if (isClassQuest(info)) continue;
-        const next = info.next !== undefined ? lookupQuest(quests, info.next) : undefined;
-        if (next && hasQuestLevel(next.level) && questDifficulty(next.level, level) !== "grey") continue;
-        plan.grey.push(id);
-      }
+  const seen = new Set<number>();
+  for (const id of questIds) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const info = lookupQuest(quests, id);
+    if (info && isQuestExcluded(info, profile)) continue;
+    plan.all.push(id);
+    const st = questState(profile, id, quests);
+    if (st === "done") plan.done.push(id);
+    else if (st === "log") plan.inLog.push(id);
+    else if (st === "skipped") plan.skipped.push(id);
+    else if (level && info && hasQuestLevel(info.level) && questDifficulty(info.level, level) === "grey" && !isClassQuest(info)) {
+      const next = info.next !== undefined ? lookupQuest(quests, info.next) : undefined;
+      if (next && hasQuestLevel(next.level) && questDifficulty(next.level, level) !== "grey") continue;
+      plan.grey.push(id);
     }
   }
   return plan;
+}
+
+/** Catch-up over the quests one guide's steps work on. */
+export function catchUpPlan(steps: readonly Step[], profile: Profile, quests: QuestLookup | undefined): CatchUpPlan {
+  return catchUpPlanFor(
+    steps.flatMap((s) => stepActionQuestIds(s)),
+    profile,
+    quests,
+  );
+}
+
+/**
+ * Every quest on a character's route: the guides of its chain on both Balanced and Speedrun
+ * (`chainSlugs`), found through the index's step ids and `quest-steps.json`, so no guide has to load.
+ */
+export function routeQuestIds(
+  chainSlugs: readonly string[],
+  entries: readonly { slug: string; stepIds: readonly string[] }[],
+  questSteps: ReadonlyMap<number, readonly string[]>,
+): number[] {
+  const want = new Set(chainSlugs);
+  const steps = new Set<string>();
+  for (const e of entries) if (want.has(e.slug)) for (const id of e.stepIds) steps.add(id);
+  const out: number[] = [];
+  questSteps.forEach((ids, qid) => {
+    if (ids.some((id) => steps.has(id))) out.push(qid);
+  });
+  return out;
 }

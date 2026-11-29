@@ -597,7 +597,7 @@ export function GuideReader({
                 : undefined
             }
           />
-          <CatchUpPanel slug={guide.slug} steps={visibleSteps} quests={quests} />
+          <CatchUpPanel slug={guide.slug} steps={guide.steps} visibleSteps={visibleSteps} quests={quests} />
           {blocks.map((b, i) =>
             progressive.isMounted(i) ? (
               <div key={b.id} ref={(el) => progressive.setMeasureNode(b.id, el)}>

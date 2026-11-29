@@ -1,12 +1,14 @@
 import { useMemo, useState } from "react";
 import type { Step } from "../../data/schema";
-import { catchUpPlan } from "../../lib/catchUp";
+import { dataOf, useGuideIndex, useQuestSteps } from "../../data/hooks";
+import { catchUpPlan, catchUpPlanFor, routeQuestIds } from "../../lib/catchUp";
+import { chainFor } from "../../lib/startHere";
 import { useEngine, useProgressActions, useProgressRevision } from "../../state/progress";
-import { useProfileApi } from "../../state/profile";
+import { pickRaceStart, useProfileApi } from "../../state/profile";
 import type { QuestLookup } from "../../state/questAvailability";
 import { showToast } from "../ui/Toast";
 
-const dismissKey = (profileId: string, slug: string) => `hgw:catchup:${profileId}:${slug}`;
+const dismissKey = (profileId: string) => `hgw:catchup:${profileId}`;
 
 function readDismissed(key: string): number | undefined {
   try {
@@ -26,53 +28,88 @@ function writeDismissed(key: string, level: number | null): void {
   }
 }
 
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
 /**
- * Catch-up for a character above the guide: one question (skip the grey quests?) and, once
- * answered, a summary of what the game says is done and what was skipped.
+ * Catch-up for a character above the route: one question (skip the grey quests?) that acts on the
+ * character's whole route, Balanced and Speedrun alike, from whichever guide it is asked in. Once
+ * answered, a summary of what the game says is done and what was skipped, with one way back.
  */
-export function CatchUpPanel({ slug, steps, quests }: { slug: string; steps: readonly Step[]; quests: QuestLookup | undefined }) {
+export function CatchUpPanel({
+  slug,
+  steps,
+  visibleSteps,
+  quests,
+}: {
+  slug: string;
+  /** Every step of the open guide (all routes), for the "in this guide" counts. */
+  steps: readonly Step[];
+  /** The steps the reader shows, for moving the cursor. */
+  visibleSteps: readonly Step[];
+  quests: QuestLookup | undefined;
+}) {
   const engine = useEngine();
   const progress = useProgressActions();
   const active = useProfileApi().active;
   const revision = useProgressRevision();
+  const index = dataOf(useGuideIndex());
+  const questSteps = dataOf(useQuestSteps());
   const [dismissTick, setDismissTick] = useState(0);
-  const plan = useMemo(
-    () => (active?.level ? catchUpPlan(steps, engine?.progressProfile() ?? active, quests) : undefined),
+
+  const routeIds = useMemo(() => {
+    if (!index?.entries || !questSteps || !active) return undefined;
+    const start = pickRaceStart(index, active.race);
+    if (!start) return undefined;
+    const chain = [...new Set([...chainFor(start.firstGuide, "balanced"), ...chainFor(start.firstGuide, "speedrun")])];
+    return routeQuestIds(chain, index.entries, questSteps);
+  }, [index, questSteps, active?.race]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const plans = useMemo(() => {
+    if (!active?.level) return undefined;
+    const p = engine?.progressProfile() ?? active;
+    return {
+      here: catchUpPlan(steps, p, quests),
+      route: catchUpPlanFor(routeIds ?? [], p, quests),
+    };
     // revision: recount after every skip, tick and sync
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [steps, quests, active?.id, active?.level, revision],
-  );
-  if (!engine || !active?.level || !plan) return null;
+  }, [steps, quests, routeIds, active?.id, active?.level, revision]);
+
+  if (!engine || !active?.level || !plans || !routeIds) return null;
+  const { here, route } = plans;
+  const routeGrey = new Set(route.grey);
+  const greyHere = here.grey.filter((id) => routeGrey.has(id)).length;
   const level = Math.floor(active.level);
-  const key = dismissKey(active.id, slug);
+  const key = dismissKey(active.id);
   void dismissTick;
   const dismissedAt = readDismissed(key);
-  const asking = plan.grey.length > 0 && !(dismissedAt !== undefined && dismissedAt >= level);
+  const asking = route.grey.length > 0 && !(dismissedAt !== undefined && dismissedAt >= level);
 
   if (asking) {
-    const grey = plan.grey;
+    const grey = route.grey;
     return (
       <section data-testid="catch-up" aria-label="Catch up" className="wow-frame space-y-3 border-bronze-500/70 bg-gradient-to-br from-[#2a1d16] to-frame px-4 py-3.5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze-400">Your character is ahead of this guide</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze-400">Catch up your level {level} character</p>
         <p className="text-[15px] leading-6 text-ink">
-          You are level {level}.
-          {plan.done.length + plan.inLog.length > 0 && (
+          {route.done.length + route.inLog.length > 0 && (
             <>
-              {" "}
-              Your game shows <strong className="font-semibold text-done">{plan.done.length} done</strong>
-              {plan.inLog.length > 0 && (
+              Your game shows <strong className="font-semibold text-done">{route.done.length} done</strong>
+              {route.inLog.length > 0 && (
                 <>
                   {" "}
-                  and <strong className="font-semibold text-bronze-300">{plan.inLog.length} in your quest log</strong>
+                  and <strong className="font-semibold text-bronze-300">{route.inLog.length} in your quest log</strong>
                 </>
               )}
-              .
+              .{" "}
             </>
-          )}{" "}
-          <strong className="font-semibold">{grey.length} quest{grey.length === 1 ? "" : "s"}</strong> left here {grey.length === 1 ? "is" : "are"}{" "}
-          <span className="text-qd-grey">grey</span> for you and pay little XP.
+          )}
+          <strong className="font-semibold">{plural(grey.length, "quest")}</strong> on your route {grey.length === 1 ? "is" : "are"}{" "}
+          <span className="text-qd-grey">grey</span> for you and pay little XP
+          {greyHere > 0 ? `, ${greyHere} of them in this guide` : ""}.
         </p>
-        <p className="text-sm text-muted">Quests in your log, class quests and quests that open a chain are kept.</p>
+        <p className="text-sm text-muted">
+          This covers every guide on your route, Balanced and Speedrun. Quests in your log, class quests and quests that open a chain are kept.
+        </p>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
@@ -82,14 +119,14 @@ export function CatchUpPanel({ slug, steps, quests }: { slug: string; steps: rea
               const cur = progress.current;
               if (!cur || cur.guide === slug) {
                 const curDone = !cur || progress.isDone(cur.step, quests);
-                const next = curDone ? steps.find((s) => !progress.isDone(s.id, quests)) : undefined;
+                const next = curDone ? visibleSteps.find((s) => !progress.isDone(s.id, quests)) : undefined;
                 if (next) progress.setCurrent({ guide: slug, step: next.id });
               }
-              showToast(`Skipped ${grey.length} grey quest${grey.length === 1 ? "" : "s"}`, () => engine.setQuestsSkipped(grey, false));
+              showToast(`Skipped ${plural(grey.length, "grey quest")} on your route`, () => engine.setQuestsSkipped(grey, false));
             }}
             className="inline-flex min-h-touch items-center rounded-sm border border-bronze-400 bg-bronze-500 px-4 text-sm font-semibold text-canvas transition hover:bg-bronze-400"
           >
-            Skip the grey quests
+            Skip all {grey.length} grey quests
           </button>
           <button
             type="button"
@@ -110,32 +147,36 @@ export function CatchUpPanel({ slug, steps, quests }: { slug: string; steps: rea
     );
   }
 
-  if (!plan.skipped.length) return null;
-  const skipped = plan.skipped;
+  // Every quest the character skipped, wherever it was skipped from (catch-up or one at a time).
+  const allSkipped = Object.entries(engine.progressProfile().quests)
+    .filter(([, v]) => v === "skipped")
+    .map(([k]) => Number(k));
+  if (!allSkipped.length) return null;
   return (
     <div data-testid="catch-up-summary" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-sm border border-ash-500/50 bg-ash-900/50 px-3.5 py-2 text-sm text-muted">
       <span>
-        Catch-up for your level {level} character:{" "}
-        {plan.done.length > 0 && (
+        Catch-up on your route:{" "}
+        {route.done.length > 0 && (
           <>
-            <strong className="font-semibold text-done">{plan.done.length} done</strong> ·{" "}
+            <strong className="font-semibold text-done">{route.done.length} done</strong> ·{" "}
           </>
         )}
-        <strong className="font-semibold text-ink">{skipped.length} skipped</strong>
-        {plan.inLog.length > 0 && (
+        <strong className="font-semibold text-ink">{allSkipped.length} skipped</strong>
+        {route.inLog.length > 0 && (
           <>
             {" "}
-            · <strong className="font-semibold text-bronze-300">{plan.inLog.length} in your log</strong>
+            · <strong className="font-semibold text-bronze-300">{route.inLog.length} in your log</strong>
           </>
         )}
+        {here.skipped.length > 0 && <span className="text-bronze-500/80"> ({here.skipped.length} skipped in this guide)</span>}
       </span>
       <button
         type="button"
         onClick={() => {
-          engine.setQuestsSkipped(skipped, false);
+          engine.setQuestsSkipped(allSkipped, false);
           writeDismissed(key, level);
           setDismissTick((n) => n + 1);
-          showToast(`${skipped.length} skipped quest${skipped.length === 1 ? " is" : "s are"} back`, () => engine.setQuestsSkipped(skipped, true));
+          showToast(`${plural(allSkipped.length, "skipped quest")} back on your route`, () => engine.setQuestsSkipped(allSkipped, true));
         }}
         className="min-h-touch font-semibold text-bronze-400 hover:text-bronze-300"
       >

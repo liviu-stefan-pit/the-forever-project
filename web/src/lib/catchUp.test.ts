@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Profile, QuestInfo, Step } from "../data/schema";
 import { applySetQuestsSkipped, applyToggle, isStepDone, stepStatus } from "../state/questProgress";
-import { catchUpPlan, followUps, questState } from "./catchUp";
+import { catchUpPlan, catchUpPlanFor, followUps, questState, routeQuestIds } from "./catchUp";
 import { questDifficulty, questXpPercent } from "./questDifficulty";
 import { withSettledRuns } from "../components/guide/ZoneSection";
 
@@ -114,5 +114,26 @@ describe("withSettledRuns", () => {
     const settled = (s: Step) => (s.id === "a" || s.id === "b" ? "skip" : s.id === "d" ? "done" : null);
     const out = withSettledRuns(items, settled);
     expect(out.map((i) => i.kind)).toEqual(["settled", "group", "hidden", "group"]);
+  });
+});
+
+describe("routeQuestIds", () => {
+  it("collects the quests of every guide on the chain, both routes, from the index and quest-steps", () => {
+    const entries = [
+      { slug: "durotar-1-12", stepIds: ["durotar-1-12:1", "durotar-1-12:2"] },
+      { slug: "barrens-12-20", stepIds: ["barrens-12-20:1"] },
+      { slug: "mulgore-1-12", stepIds: ["mulgore-1-12:1"] },
+    ];
+    const qs = new Map<number, string[]>([
+      [1, ["durotar-1-12:2"]],
+      [2, ["barrens-12-20:1"]],
+      [3, ["mulgore-1-12:1"]],
+    ]);
+    expect(routeQuestIds(["durotar-1-12", "barrens-12-20"], entries, qs)).toEqual([1, 2]);
+  });
+
+  it("leaves out quests the race or class can't take", () => {
+    const qmap = new Map<number, QuestInfo>([[1, q(1, 2, { races: 32 })], [2, q(2, 2)]]);
+    expect(catchUpPlanFor([1, 2], profile({ level: 20 }), qmap).grey).toEqual([2]);
   });
 });
