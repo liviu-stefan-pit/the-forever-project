@@ -242,6 +242,57 @@ Ported from `isStepDone`: `turnin` done when the quest is flagged completed; `ac
 completed, or excluded by `exclusiveTo`/breadcrumb; `complete` done when the objective is finished
 (`GetQuestObjectives`), the quest is ready for turn-in, or completed. Plus manual ticks. Done-ness is
 **derived**, so a player who did things out of order sees them ticked without doing anything.
+How the addon reacts to what the player does in-game is in §7.5.
+
+### 7.5 Reacting to game actions: proof, not guesses
+Many guide addons tick a step the moment you **open** an NPC (`GOSSIP_SHOW`, `QUEST_DETAIL`). That is wrong:
+the player may only be looking at what the NPC offers. ForeverGuide ticks something **only when the game state
+proves it happened**. Opening, reading or closing a window never changes progress.
+
+**What counts as proof**
+
+| Action | Ticked only when | Never ticked by |
+|---|---|---|
+| Accept quest Q | Q **is in the quest log** (`C_QuestLog.GetLogIndexForQuestID(Q)`), checked after `QUEST_ACCEPTED` / log change settles | Opening the NPC, reading the quest text (`QUEST_DETAIL`), declining |
+| Turn in Q | `C_QuestLog.IsQuestFlaggedCompleted(Q)` is true | `QUEST_PROGRESS`/`QUEST_COMPLETE` windows (the reward screen can still be closed) |
+| Objective of Q | `GetQuestObjectives(Q)[n].finished`, or Q is ready for turn-in | Killing one mob, looting one item |
+| Travel / arrive | Within the radius for 2 position samples in a row | Passing through at speed on a mount (needs 2 samples ~0.5 s apart) |
+| Hearthstone set | Bind location now equals the step's inn (`GetBindLocation()`), checked after the innkeeper interaction | Talking to the innkeeper |
+| Flight path | The taxi node is now known (checked when the flight map opens or closes) | Talking to the flight master |
+| Trainer, vendor, other "soft" actions | **Never automatic.** When the trainer/vendor window closes at the right NPC, the card shows "Trained? ✓" as a one-click suggestion | — |
+
+**Undo by the game.** Proof is re-checked, so a tick also goes away when the game says so:
+- Abandon Q → its accept step opens again (it is not "done" and not "skipped").
+- `QUEST_REMOVED` without the completed flag → it was abandoned, not turned in. Because Forever's
+  `QUEST_TURNED_IN` can be late or missing, the addon re-checks `IsQuestFlaggedCompleted` for up to 60 s
+  (1 s, then backing off) before deciding.
+- Took the alternative quest of an `exclusiveTo` pair, or the breadcrumb target directly → the other quest
+  is marked "not needed", not skipped.
+
+**Manual ticks vs. proof.** Two separate layers:
+1. *Game proof* (derived, always up to date).
+2. *Player override*: ✓ or untick by hand. It wins until the game state of that quest changes again.
+   Example: the player unticks a turn-in that the game says is done → it stays unticked until they act on it.
+   This prevents the addon "fighting" the player.
+
+**Helpful while talking, without ticking.** When an NPC window opens and the NPC is the current stop (or any
+stop in the current group, matched by NPC id from the quest data), the tracker **highlights what to do here**:
+"Accept: Discipline, Patience · Turn in: Vital Intelligence", and quests the route does *not* want from this
+NPC are marked "not on the route" so the player can skip them. Closing the window changes nothing.
+
+**Calm advancing.**
+- When the last action of a stop is proven, the card shows the check mark, but the arrow and the card switch
+  to the next stop only after the NPC window closes or the player moves 5 yd away. The step is not yanked away
+  mid-conversation.
+- Several changes at once (accepting 4 quests in a row) produce **one** update after the burst settles
+  (0.2 s), not four card flickers.
+- Each automatic change can be undone from the toast ("Undo") for 5 s, and always from the ☰ list.
+
+**Other sources of change.**
+- Quests shared by a party member count only once they are in the player's log.
+- Quests done before installing the addon (or on another computer) are read from the completed-quest flags at
+  login, so the guide starts in the right place without any clicking.
+- Never: combat log, other players' actions, target selection, or mouse-over.
 
 ---
 
@@ -344,6 +395,9 @@ growth in `collectgarbage("count")` beyond a small bound.
 2. **Lua unit tests (lua5.1, mock client):** Geo maths (worked example, quadrants, other continent, nil
    position), planner (nearest, hysteresis, dependencies, postpone and return), progress (derived done,
    catch-up queue order, last-3 grouping), event coalescing (QUEST_TURNED_IN missing → QUEST_REMOVED path).
+   **"No false ticks" suite (§7.5):** open/close a quest giver, read quest text, open the reward screen and
+   close it, talk to the innkeeper/flight master without acting → assert nothing changed. Then abandon a quest
+   → its accept step reopens; manual untick survives a `QUEST_LOG_UPDATE`.
 3. **Perf test** (§9) in CI.
 4. **CI:** add the addon to "Addons: Lua checks" (luac, TOC check, tests) and a "data is up to date" check.
 5. **In-game checklist per release:** fresh Orc, Tauren, Undead and Skyborne to level 6; arrow direction
