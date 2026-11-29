@@ -1,0 +1,286 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import type { Guide, Step } from "../../contracts/schema.ts";
+import type { QuestDb } from "./build-data.ts";
+import {
+  ADDON_PACKS,
+  alignText,
+  buildAddonData,
+  generatedText,
+  luaString,
+  packFromGuide,
+  packLua,
+  renderFiles,
+  unbatchStep,
+  type QuestFacts,
+  type QuestLookup,
+} from "./build-addon-data.ts";
+
+const fixture = JSON.parse(
+  readFileSync(new URL("../../contracts/fixtures/forever-guide/tirisfal-steps.json", import.meta.url), "utf8"),
+) as { steps: Step[]; quests: Record<string, QuestFacts> };
+const lookup: QuestLookup = (id) => fixture.quests[String(id)];
+const step = (id: string) => structuredClone(fixture.steps.find((s) => s.id === id)!);
+
+const goto = (x: number, y: number) => ({ type: "goto" as const, at: { mapId: 1420, x, y, zone: "Tirisfal Glades", exact: true } });
+const line = (t: string) => ({ segments: [{ t }] });
+function synthetic(id: string, text: string[], actions: Step["actions"]): Step {
+  return { id, n: 1, tags: {}, text: text.map(line), actions, conditions: [] };
+}
+
+describe("unbatching a town stop (tirisfal-1-12:044, Brill)", () => {
+  const warnings: string[] = [];
+  const { head, tasks } = unbatchStep(step("tirisfal-1-12:044"), lookup, warnings);
+
+  it("cuts one task per goto, keeping the site step id and a 1-based index", () => {
+    expect(tasks).toHaveLength(10);
+    expect(tasks.map((t) => t.stepId)).toEqual(Array(10).fill("tirisfal-1-12:044"));
+    expect(tasks.map((t) => t.idx)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(tasks.map((t) => [t.map, t.x, t.y])).toEqual([
+      [1420, 61.72, 52.05],
+      [1420, 60.59, 51.76],
+      [1420, 60.6, 52.3],
+      [1420, 58.2, 51.45],
+      [1420, 58.47, 51.39],
+      [1420, 59.45, 52.4],
+      [1420, 61.26, 50.84],
+      [1420, 57.44, 48.85],
+      [1420, 61.75, 51.44],
+      [1420, 61.82, 52.83],
+    ]);
+  });
+
+  it("encodes the actions of each stop", () => {
+    expect(tasks[0]!.actions).toEqual([["H"], ["T", 8]]);
+    expect(tasks[1]!.actions).toEqual([["T", 383], ["A", 427], ["A", 99134], ["A", 99141]]);
+    expect(tasks[2]!.actions).toEqual([["C", 99134, 1]]);
+    expect(tasks[9]!.actions).toEqual([["R"], ["R"]]);
+  });
+
+  it("gives each NPC its own text line and keeps the heading", () => {
+    expect(head?.heading).toBe("Town stop 1, Brill (level ~6). Take everything here before going out:");
+    expect(tasks[0]!.text).toBe("Innkeeper Renee: set your hearthstone, turn in A Rogue's Deal.");
+    expect(tasks[1]!.text).toMatch(/^Executor Zygand: turn in Vital Intelligence/);
+    expect(tasks[2]!.text).toMatch(/^Discipline: use the item on 5 Deathguards/);
+    expect(tasks[3]!.text).toMatch(/^Deathguard Dillinger: accept A Putrid Task/);
+    expect(tasks[7]!.text).toMatch(/^Junior Apothecary Holland/);
+  });
+
+  it("lets two NPCs share a line and keeps a line with no location as a note, with a warning", () => {
+    // "William Pickman: … Nurse Neela: learn First Aid." covers two gotos; "Train your level 6 spells." has none.
+    expect(tasks[8]!.text).toBe(tasks[9]!.text);
+    expect(tasks[9]!.text).toMatch(/Nurse Neela: learn First Aid/);
+    expect(head?.notes).toBe("Train your level 6 spells.");
+    expect(warnings).toEqual(["text-order: tirisfal-1-12:044: lines do not name their locations in order; 1 line(s) kept as notes"]);
+  });
+
+  it("sorts stops and field objectives into kinds", () => {
+    expect(tasks.map((t) => t.kind)).toEqual(["stop", "stop", "field", "stop", "stop", "stop", "stop", "stop", "stop", "stop"]);
+  });
+
+  it("keeps route, filter and simulated level on every task", () => {
+    expect(new Set(tasks.map((t) => t.route))).toEqual(new Set([3]));
+    expect(tasks[0]!.filter).toEqual({ any: [["r:Undead"]] });
+    expect(tasks[0]!.simB).toBe(6.21);
+    expect(tasks[0]!.simS).toBeUndefined();
+  });
+});
+
+describe("unbatching a field trip (tirisfal-1-12:024, Deathknell)", () => {
+  const warnings: string[] = [];
+  const { head, tasks } = unbatchStep(step("tirisfal-1-12:024"), lookup, warnings);
+
+  it("makes one field task per area, matched to its line by objective names", () => {
+    expect(tasks.map((t) => [t.idx, t.kind, t.x, t.y])).toEqual([
+      [1, "field", 33, 61.6],
+      [2, "field", 36.2, 62.5],
+      [3, "field", 29, 64.1],
+    ]);
+    expect(head?.heading).toBe("Graveyard and the edges of Deathknell, all in one loop:");
+    expect(tasks[0]!.text).toMatch(/Rattlecage Skeletons/);
+    expect(tasks[1]!.text).toMatch(/Scavenger Paws/);
+    expect(tasks[2]!.text).toMatch(/Duskbat Wings/);
+    expect(warnings).toEqual([]);
+  });
+
+  it("has no dependencies: the areas can be done in any order", () => {
+    expect(tasks.map((t) => t.deps)).toEqual([[], [], []]);
+  });
+});
+
+describe("dependency edges inside a step", () => {
+  it("objective and turn-in depend on the accept of the same quest", () => {
+    const { tasks } = unbatchStep(step("tirisfal-1-12:044"), lookup, []);
+    // 044.3 completes Discipline and 044.4 does Patience's objective: both accepted at 044.2 (Executor Zygand).
+    expect(tasks.map((t) => t.deps)).toEqual([[], [], [2], [2], [], [], [], [], [], []]);
+  });
+
+  it("an accept depends on the task that turns in its QuestieDB prerequisite (pre.single and pre.group)", () => {
+    const quests: QuestLookup = (id) =>
+      ({
+        1: { name: "First" },
+        2: { name: "Second", pre: { single: [1] } },
+        3: { name: "Third", pre: { group: [2] } },
+        4: { name: "Fourth" },
+      })[id];
+    const s = synthetic("t:1", ["Heading", "Ana: turn in First.", "Bo: accept Second, Fourth.", "Ana: turn in Second, accept Third."], [
+      goto(10, 10),
+      { type: "turnin", questId: 1, label: "First" },
+      goto(20, 20),
+      { type: "accept", questId: 2, label: "Second" },
+      { type: "accept", questId: 4, label: "Fourth" },
+      goto(10, 11),
+      { type: "turnin", questId: 2, label: "Second" },
+      { type: "accept", questId: 3, label: "Third" },
+    ]);
+    const warnings: string[] = [];
+    const { tasks } = unbatchStep(s, quests, warnings);
+    expect(tasks.map((t) => t.deps)).toEqual([[], [1], [2]]);
+    expect(warnings).toEqual([]);
+  });
+
+  it("a turn-in depends on the objective task of the same quest", () => {
+    const s = synthetic("t:2", ["Heading", "Field: kill the boars.", "Ana: turn in Boars."], [
+      goto(10, 10),
+      { type: "complete", questId: 5, objective: 1, label: "Boar" },
+      goto(20, 20),
+      { type: "turnin", questId: 5, label: "Boars" },
+    ]);
+    const { tasks } = unbatchStep(s, (id) => (id === 5 ? { name: "Boars", objectives: ["Boar"] } : undefined), []);
+    expect(tasks.map((t) => t.deps)).toEqual([[], [1]]);
+  });
+
+  it("text that says 'after' keeps the authored order", () => {
+    const s = synthetic("t:3", ["Heading", "Ana: accept First.", "Bo, after that: accept Fourth."], [
+      goto(10, 10),
+      { type: "accept", questId: 1, label: "First" },
+      goto(20, 20),
+      { type: "accept", questId: 4, label: "Fourth" },
+    ]);
+    const { tasks } = unbatchStep(s, () => undefined, []);
+    expect(tasks.map((t) => t.deps)).toEqual([[], [1]]);
+  });
+
+  it("warns when a prerequisite is turned in at a later task of the same step", () => {
+    const s = synthetic("t:4", ["Heading", "Bo: accept Second.", "Ana: turn in First."], [
+      goto(10, 10),
+      { type: "accept", questId: 2, label: "Second" },
+      goto(20, 20),
+      { type: "turnin", questId: 1, label: "First" },
+    ]);
+    const warnings: string[] = [];
+    const { tasks } = unbatchStep(s, (id) => (id === 2 ? { name: "Second", pre: { single: [1] } } : { name: "First" }), warnings);
+    expect(tasks.map((t) => t.deps)).toEqual([[], []]);
+    expect(warnings).toEqual(["deps: t:4: task 1 accepts 2 whose prerequisite 1 is turned in at task 2, which comes later"]);
+  });
+});
+
+describe("text and action mismatch warnings", () => {
+  const segs = (n: number) => Array.from({ length: n }, (_, i) => ({ goto: goto(i, i), actions: [{ type: "accept" as const, questId: 100 + i, label: `Quest ${i}` }] }));
+  const quests: QuestLookup = () => undefined;
+
+  it("no warning when the heading plus one line per location name their quests in order", () => {
+    const r = alignText("s", ["Heading", "Ana: accept Quest 0.", "Bo: accept Quest 1."], segs(2), quests);
+    expect(r.warning).toBeUndefined();
+    expect(r.heading).toBe("Heading");
+    expect(r.texts).toEqual(["Ana: accept Quest 0.", "Bo: accept Quest 1."]);
+  });
+
+  it("too few lines: the task with no line gets text built from its actions and a 'text' warning", () => {
+    const r = alignText("s", ["Heading", "Ana: accept Quest 0."], segs(2), quests);
+    expect(r.texts).toEqual(["Ana: accept Quest 0.", "Accept Quest 1."]);
+    expect(r.warning).toBe("text: s: 2 locations, 2 text lines; generated text for task 2");
+  });
+
+  it("lines in another order than the locations are matched by name", () => {
+    const r = alignText("s", ["Heading", "Bo: accept Quest 1.", "Ana: accept Quest 0."], segs(2), quests);
+    expect(r.texts).toEqual(["Ana: accept Quest 0.", "Bo: accept Quest 1."]);
+    expect(r.warning).toBe("text-order: s: lines do not name their locations in order");
+  });
+
+  it("a one-sentence step shares its line and is not a mismatch", () => {
+    const r = alignText("s", ["Accept Quest 0 from Ana and hand it to Bo."], segs(2), quests);
+    expect(r.texts).toEqual(["Accept Quest 0 from Ana and hand it to Bo.", "Accept Quest 0 from Ana and hand it to Bo."]);
+    expect(r.warning).toBeUndefined();
+  });
+
+  it("a waypoint with no actions shares the line of the task it leads to", () => {
+    const s = synthetic("s", ["Heading", "Ana (up the hill): turn in Quest 9."], [goto(1, 1), goto(2, 2), { type: "turnin", questId: 9, label: "Quest 9" }]);
+    const { tasks } = unbatchStep(s, quests, []);
+    expect(tasks.map((t) => [t.kind, t.text])).toEqual([
+      ["travel", "Ana (up the hill): turn in Quest 9."],
+      ["stop", "Ana (up the hill): turn in Quest 9."],
+    ]);
+  });
+
+  it("builds readable fallback text from actions", () => {
+    expect(
+      generatedText(
+        [
+          { type: "turnin", questId: 1, label: "Vital Intelligence" },
+          { type: "accept", questId: 2, label: "Discipline" },
+          { type: "accept", questId: 3, label: "Patience" },
+          { type: "home", label: "Set your hearthstone at Innkeeper Renee" },
+        ],
+        quests,
+      ),
+    ).toBe("Turn in Vital Intelligence; accept Discipline, Patience; set your hearthstone at Innkeeper Renee.");
+  });
+});
+
+describe("Lua output", () => {
+  const guide = (steps: Step[]): Guide => ({
+    slug: "tirisfal-1-12",
+    name: "Tirisfal",
+    displayName: "Tirisfal Glades 1-12",
+    subgroup: "Horde",
+    minLevel: 1,
+    maxLevel: 12,
+    next: "silverpine-11-15",
+    nextByRoute: { balanced: "silverpine-11-15", speedrun: "barrens-12-20" },
+    zones: ["Tirisfal Glades"],
+    source: "builtin",
+    sections: [],
+    steps,
+  });
+
+  it("is deterministic and has no timestamps", () => {
+    const a = packLua(packFromGuide(guide(fixture.steps), lookup, []));
+    const b = packLua(packFromGuide(guide(structuredClone(fixture.steps)), lookup, []));
+    expect(a).toBe(b);
+    expect(a).not.toMatch(/\d{4}-\d{2}-\d{2}T/);
+  });
+
+  it("writes one task per line with shared filters and the lazy builder of §5.3", () => {
+    const lua = packLua(packFromGuide(guide(fixture.steps), lookup, []));
+    expect(lua).toContain('NS.packs["tirisfal-1-12"] = function()');
+    expect(lua).toContain('nextSpeedrun = "barrens-12-20"');
+    expect(lua).toContain("    {{\"r:Undead\"}},\n");
+    expect(lua).toContain(
+      '      {"tirisfal-1-12:044", 1, 1, 1420, 61.72, 52.05, {{"H"}, {"T", 8}}, "Innkeeper Renee: set your hearthstone, turn in A Rogue\'s Deal.", nil, 3, F[1], 6.21},\n',
+    );
+    expect(lua).toContain('{"tirisfal-1-12:044", 3, 2, 1420, 60.6, 52.3, {{"C", 99134, 1}}, ');
+    expect(lua.match(/^ {6}\{"tirisfal-1-12:/gm)).toHaveLength(13);
+  });
+
+  it("escapes strings for Lua 5.1 (no \\u escapes)", () => {
+    expect(luaString('Say "hi"\\ now\nnext')).toBe('"Say \\"hi\\"\\\\ now\\nnext"');
+    expect(luaString("Zul'Farrak – Ahn'Qiraj")).toBe('"Zul\'Farrak – Ahn\'Qiraj"');
+    expect(luaString("bell\u0007")).toBe('"bell\\7"');
+  });
+
+  it("does not depend on the order of quest rows in the database", () => {
+    const rows = Object.fromEntries(
+      Object.entries(fixture.quests).map(([id, q]) => [id, { id: Number(id), name: q.name, level: 5, reqLevel: 1, pre: q.pre }]),
+    );
+    const reversed = Object.fromEntries(Object.entries(rows).reverse());
+    const guides = ADDON_PACKS.map((slug) => ({ ...guide(slug === "tirisfal-1-12" ? fixture.steps : []), slug }));
+    const db = (quests: Record<string, unknown>) => ({ quests, npcs: {}, objects: {}, items: {}, zones: {} }) as unknown as QuestDb;
+    const one = renderFiles(buildAddonData(guides, db(rows), { Undead: "tirisfal-1-12" }));
+    const two = renderFiles(buildAddonData(guides, db(reversed), { Undead: "tirisfal-1-12" }));
+    expect([...one.keys()]).toEqual(["Index.lua", ...ADDON_PACKS.map((p) => `${p}.lua`)]);
+    expect([...one.entries()]).toEqual([...two.entries()]);
+    expect(one.get("Index.lua")).toContain('[8] = {5, 1, "A Rogue\'s Deal"}');
+    expect(one.get("Index.lua")).toContain('["Undead"] = "tirisfal-1-12"');
+  });
+});

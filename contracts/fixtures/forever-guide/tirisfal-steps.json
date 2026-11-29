@@ -1,0 +1,761 @@
+{
+ "note": "Frozen copies of two built Tirisfal steps (town stop 044 in Brill, field trip 024 around Deathknell) and the quest facts the ForeverGuide exporter reads for them (QuestieDB-derived, GPL-3.0). Used by web/scripts/build-addon-data.test.ts; not updated when the route changes.",
+ "steps": [
+  {
+   "id": "tirisfal-1-12:044",
+   "n": 24,
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Brill (level ~6). Take everything here before going out:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Renee: set your hearthstone, turn in A Rogue's Deal."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Executor Zygand: turn in Vital Intelligence, accept At War With The Scarlet Crusade, Discipline and Patience."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Discipline: use the item on 5 Deathguards. They stand all around Brill."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deathguard Dillinger: accept A Putrid Task. Patience: take his report while you're there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deathguard Bartholomew (next to him): accept Sticks and Bones."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Johaan: accept A New Plague (needs level 6)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magistrate Sevren (town hall): accept Graverobbers."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Junior Apothecary Holland (graveyard, north-west edge): turn in Gordo's Task, accept Doom Weed."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "William Pickman: learn Cooking, turn in Camping 101: Cooking. Nurse Neela: learn First Aid."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 6 spells."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.72,
+      "y": 52.05,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Innkeeper Renee"
+    },
+    {
+     "type": "turnin",
+     "questId": 8,
+     "label": "A Rogue's Deal"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 60.59,
+      "y": 51.76,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 383,
+     "label": "Vital Intelligence"
+    },
+    {
+     "type": "accept",
+     "questId": 427,
+     "label": "At War With The Scarlet Crusade"
+    },
+    {
+     "type": "accept",
+     "questId": 99134,
+     "label": "Discipline"
+    },
+    {
+     "type": "accept",
+     "questId": 99141,
+     "label": "Patience"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 60.6,
+      "y": 52.3,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 99134,
+     "label": "Discipline",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 58.2,
+      "y": 51.45,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 404,
+     "label": "A Putrid Task"
+    },
+    {
+     "type": "complete",
+     "questId": 99141,
+     "label": "Patience",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 58.47,
+      "y": 51.39,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 86784,
+     "label": "Sticks and Bones"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 59.45,
+      "y": 52.4,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 367,
+     "label": "A New Plague"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.26,
+      "y": 50.84,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 358,
+     "label": "Graverobbers"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 57.44,
+      "y": 48.85,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5481,
+     "label": "Gordo's Task"
+    },
+    {
+     "type": "accept",
+     "questId": 5482,
+     "label": "Doom Weed"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.75,
+      "y": 51.44,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Learn Cooking from William Pickman"
+    },
+    {
+     "type": "turnin",
+     "questId": 96658,
+     "label": "Camping 101: Cooking"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.82,
+      "y": 52.83,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Learn First Aid from Nurse Neela"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 5688,
+     "name": "Innkeeper Renee",
+     "at": {
+      "mapId": 1420,
+      "zone": "Tirisfal Glades",
+      "x": 61.7,
+      "y": 52
+     },
+     "service": "innkeeper",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=5688",
+       "label": "Wowhead Classic NPC 5688"
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "sim": {
+    "balanced": {
+     "level": 6.21,
+     "gained": 940,
+     "levelUp": 6
+    },
+    "speedrun": {
+     "level": 6.21,
+     "gained": 940,
+     "levelUp": 6
+    }
+   }
+  },
+  {
+   "id": "tirisfal-1-12:024",
+   "n": 10,
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Graveyard and the edges of Deathknell, all in one loop:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 12 Rattlecage Skeletons (in the graveyard with the zombies)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Young Scavengers (around the houses) and Ragged Scavengers (east edge, 35-38, 59-66) for 6 Scavenger Paws."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Duskbats (west edge 28-30, 61-67 and south 31-36, 67-73) for 6 Duskbat Wings."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 33,
+      "y": 61.6,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3901,
+     "label": "Rattling the Rattlecages",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 36.2,
+      "y": 62.5,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 376,
+     "label": "The Damned",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 29,
+      "y": 64.1,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 376,
+     "label": "The Damned",
+     "objective": 2
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "verified": true,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1890
+     ],
+     "name": "Rattlecage Skeleton",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 33,
+      "y": 61.6
+     },
+     "radius": 3.8,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1890",
+       "label": "Wowhead Classic NPC 1890"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1509
+     ],
+     "name": "Ragged Scavenger (Scavenger Paw)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 35.9,
+      "y": 60.6
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1509",
+       "label": "Wowhead Classic NPC 1509"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3265",
+       "label": "Wowhead Classic item 3265"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1508
+     ],
+     "name": "Young Scavenger (Scavenger Paw)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 31,
+      "y": 62.5
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1508",
+       "label": "Wowhead Classic NPC 1508"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3265",
+       "label": "Wowhead Classic item 3265"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1512
+     ],
+     "name": "Duskbat (Duskbat Wing)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 30.8,
+      "y": 66.7
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1512",
+       "label": "Wowhead Classic NPC 1512"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3264",
+       "label": "Wowhead Classic item 3264"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1513
+     ],
+     "name": "Mangy Duskbat (Duskbat Wing)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 35.4,
+      "y": 61.4
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1513",
+       "label": "Wowhead Classic NPC 1513"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3264",
+       "label": "Wowhead Classic item 3264"
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "sim": {
+    "balanced": {
+     "level": 3.54,
+     "gained": 784,
+     "levelUp": 3
+    },
+    "speedrun": {
+     "level": 3.54,
+     "gained": 784,
+     "levelUp": 3
+    }
+   }
+  }
+ ],
+ "quests": {
+  "8": {
+   "name": "A Rogue's Deal",
+   "objectives": [],
+   "starters": [
+    "Calvin Montague"
+   ],
+   "enders": [
+    "Innkeeper Renee"
+   ]
+  },
+  "358": {
+   "name": "Graverobbers",
+   "objectives": [
+    "Rot Hide Graverobber",
+    "Rot Hide Mongrel",
+    "Embalming Ichor"
+   ],
+   "starters": [
+    "Magistrate Sevren"
+   ],
+   "enders": [
+    "Magistrate Sevren"
+   ]
+  },
+  "367": {
+   "name": "A New Plague",
+   "objectives": [
+    "Darkhound Blood"
+   ],
+   "starters": [
+    "Apothecary Johaan"
+   ],
+   "enders": [
+    "Apothecary Johaan"
+   ]
+  },
+  "376": {
+   "name": "The Damned",
+   "objectives": [
+    "Scavenger Paw",
+    "Duskbat Wing"
+   ],
+   "starters": [
+    "Novice Elreth"
+   ],
+   "enders": [
+    "Novice Elreth"
+   ]
+  },
+  "383": {
+   "pre": {
+    "single": [
+     382
+    ]
+   },
+   "name": "Vital Intelligence",
+   "objectives": [],
+   "starters": [
+    "Executor Arren"
+   ],
+   "enders": [
+    "Executor Zygand"
+   ]
+  },
+  "404": {
+   "name": "A Putrid Task",
+   "objectives": [
+    "Putrid Claw"
+   ],
+   "starters": [
+    "Deathguard Dillinger"
+   ],
+   "enders": [
+    "Deathguard Dillinger"
+   ]
+  },
+  "427": {
+   "name": "At War With The Scarlet Crusade",
+   "objectives": [
+    "Scarlet Warrior"
+   ],
+   "starters": [
+    "Executor Zygand"
+   ],
+   "enders": [
+    "Executor Zygand"
+   ]
+  },
+  "3901": {
+   "pre": {
+    "single": [
+     364
+    ]
+   },
+   "name": "Rattling the Rattlecages",
+   "objectives": [
+    "Rattlecage Skeleton"
+   ],
+   "starters": [
+    "Shadow Priest Sarvis"
+   ],
+   "enders": [
+    "Shadow Priest Sarvis"
+   ]
+  },
+  "5481": {
+   "name": "Gordo's Task",
+   "objectives": [
+    "Gloom Weed"
+   ],
+   "starters": [
+    "Gordo"
+   ],
+   "enders": [
+    "Junior Apothecary Holland"
+   ]
+  },
+  "5482": {
+   "pre": {
+    "single": [
+     5481
+    ]
+   },
+   "name": "Doom Weed",
+   "objectives": [
+    "Doom Weed"
+   ],
+   "starters": [
+    "Junior Apothecary Holland"
+   ],
+   "enders": [
+    "Junior Apothecary Holland"
+   ]
+  },
+  "86784": {
+   "name": "Sticks and Bones",
+   "objectives": [
+    "Dry Branch"
+   ],
+   "starters": [
+    "Deathguard Bartholomew"
+   ],
+   "enders": [
+    "Eleanor Shackleton"
+   ]
+  },
+  "96658": {
+   "pre": {
+    "single": [
+     95998,
+     96101,
+     96604,
+     96605,
+     96606,
+     96607,
+     96608
+    ]
+   },
+   "name": "Camping 101: Cooking",
+   "objectives": [
+    "William Pickman"
+   ],
+   "starters": [
+    "Eleanor Shackleton"
+   ],
+   "enders": [
+    "William Pickman"
+   ]
+  },
+  "99134": {
+   "name": "Discipline",
+   "objectives": [],
+   "starters": [
+    "Executor Zygand"
+   ],
+   "enders": [
+    "Executor Zygand"
+   ]
+  },
+  "99141": {
+   "name": "Patience",
+   "objectives": [
+    "Dillinger's Report",
+    "Kristof's Report",
+    "Gordo's Report"
+   ],
+   "starters": [
+    "Executor Zygand"
+   ],
+   "enders": [
+    "Executor Zygand"
+   ]
+  }
+ }
+}
