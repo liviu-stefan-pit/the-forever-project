@@ -41,9 +41,14 @@ export interface VisibilityEvaluator {
   readonly key: string;
   /**
    * Like `key`, but omits `revision` unless hide-done is on (when ticks change the
-   * list shape). Use this to reset progressive mounting / "show hidden" reveals.
+   * list shape). Use this to re-evaluate which steps are hidden.
    */
   readonly layoutKey: string;
+  /**
+   * The rules alone, never the ticks: changes when an option, route or character does. Use this to
+   * reset progressive mounting / "show hidden" reveals, so a tick with hide-done on doesn't.
+   */
+  readonly rulesKey: string;
 }
 
 function sameRace(a?: string, b?: string): boolean {
@@ -191,6 +196,17 @@ export function createProfileEvaluator(ctx: ProfileEvalCtx): VisibilityEvaluator
         ...(hideDone ? [String(ctx.revision ?? 0)] : []),
       ].join(":");
     },
+    get rulesKey() {
+      return [
+        ctx.race ?? "",
+        ctx.cls ?? "",
+        ctx.routeStyle,
+        ctx.role ?? "",
+        ctx.dungeons ? "dng" : "nodng",
+        ctx.showOptional !== false ? "opt" : "noopt",
+        ctx.hideDone ? "hidedone" : "showdone",
+      ].join(":");
+    },
   };
 }
 
@@ -200,7 +216,7 @@ export function createProfileEvaluator(ctx: ProfileEvalCtx): VisibilityEvaluator
  */
 export function createDefaultEvaluator(routeStyle: RouteStyle, opts: { dungeons?: boolean } = {}): VisibilityEvaluator {
   const inner = createProfileEvaluator({ routeStyle, dungeons: opts.dungeons });
-  return { ...inner, key: `default:${inner.key}`, layoutKey: `default:${inner.layoutKey}` };
+  return { ...inner, key: `default:${inner.key}`, layoutKey: `default:${inner.layoutKey}`, rulesKey: `default:${inner.rulesKey}` };
 }
 
 /** Optional override; when absent, `useVisibility()` derives the default from the progress store. */
@@ -220,6 +236,11 @@ export function useVisibilityLayoutKey(): string {
   const vis = useVisibility();
   const engine = useContext(EngineContext);
   return useSyncExternalStore(engine?.subscribe ?? noopSubscribe, () => vis.layoutKey, () => vis.layoutKey);
+}
+
+/** Which steps the rules hide, as text: equal strings mean the list did not change. */
+export function visibilitySignature(steps: readonly Step[], vis: VisibilityEvaluator): string {
+  return steps.map((s) => vis.step(s).reason ?? "").join(",");
 }
 
 /** Visibility of one step (the hook named in the P6 brief). */

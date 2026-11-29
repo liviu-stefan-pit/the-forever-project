@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Filter, Step } from "../data/schema";
-import { createProfileEvaluator, matchesFilter } from "./visibility";
+import { createProfileEvaluator, matchesFilter, visibilitySignature } from "./visibility";
 
 const orcWarrior = { race: "Orc" as const, cls: "Warrior" as const };
 
@@ -176,6 +176,28 @@ describe("createProfileEvaluator", () => {
     expect(hide1.layoutKey).not.toBe(hide2.layoutKey);
     expect(hide1.layoutKey.endsWith(":1")).toBe(true);
     expect(hide2.layoutKey.endsWith(":2")).toBe(true);
+  });
+
+  it("rulesKey follows the options, never the ticks", () => {
+    const make = (hideDone: boolean, revision: number) =>
+      createProfileEvaluator({ race: "Orc", cls: "Warrior", routeStyle: "balanced", hideDone, revision });
+    expect(make(true, 1).rulesKey).toBe(make(true, 2).rulesKey);
+    expect(make(true, 1).rulesKey).not.toBe(make(false, 1).rulesKey);
+  });
+
+  it("visibilitySignature changes when a live evaluator starts hiding done steps", () => {
+    const live = { hideDone: false };
+    const vis = createProfileEvaluator({
+      routeStyle: "balanced",
+      get hideDone() {
+        return live.hideDone;
+      },
+      isDone: (id) => id === "a",
+    });
+    const steps = ["a", "b"].map((id) => ({ id, n: 1, tags: {}, text: [], actions: [], conditions: [] }) as Step);
+    expect(visibilitySignature(steps, vis)).toBe(",");
+    live.hideDone = true;
+    expect(visibilitySignature(steps, vis)).toBe("done,");
   });
 
   it("changes layoutKey when hideDone flips", () => {

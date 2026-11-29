@@ -85,8 +85,20 @@ export function CatchUpPanel({
   const dismissedAt = readDismissed(key);
   const asking = route.grey.length > 0 && !(dismissedAt !== undefined && dismissedAt >= level);
 
+  const grey = route.grey;
+  const skipGrey = () => {
+    engine.setQuestsSkipped(grey, true);
+    // The cursor may now sit on a finished card: move it to the first one left.
+    const cur = progress.current;
+    if (!cur || cur.guide === slug) {
+      const curDone = !cur || progress.isDone(cur.step, quests);
+      const next = curDone ? visibleSteps.find((s) => !progress.isDone(s.id, quests)) : undefined;
+      if (next) progress.setCurrent({ guide: slug, step: next.id });
+    }
+    showToast(`Skipped ${plural(grey.length, "grey quest")} on your route`, () => engine.setQuestsSkipped(grey, false));
+  };
+
   if (asking) {
-    const grey = route.grey;
     return (
       <section data-testid="catch-up" aria-label="Catch up" className="wow-frame space-y-3 border-bronze-500/70 bg-gradient-to-br from-[#2a1d16] to-frame px-4 py-3.5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze-400">Catch up your level {level} character</p>
@@ -113,17 +125,7 @@ export function CatchUpPanel({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => {
-              engine.setQuestsSkipped(grey, true);
-              // The cursor may now sit on a finished card: move it to the first one left.
-              const cur = progress.current;
-              if (!cur || cur.guide === slug) {
-                const curDone = !cur || progress.isDone(cur.step, quests);
-                const next = curDone ? visibleSteps.find((s) => !progress.isDone(s.id, quests)) : undefined;
-                if (next) progress.setCurrent({ guide: slug, step: next.id });
-              }
-              showToast(`Skipped ${plural(grey.length, "grey quest")} on your route`, () => engine.setQuestsSkipped(grey, false));
-            }}
+            onClick={skipGrey}
             className="inline-flex min-h-touch items-center rounded-sm border border-bronze-400 bg-bronze-500 px-4 text-sm font-semibold text-canvas transition hover:bg-bronze-400"
           >
             Skip all {grey.length} grey quests
@@ -151,7 +153,8 @@ export function CatchUpPanel({
   const allSkipped = Object.entries(engine.progressProfile().quests)
     .filter(([, v]) => v === "skipped")
     .map(([k]) => Number(k));
-  if (!allSkipped.length) return null;
+  // The offer stays reachable after "Bring all back" or "Keep everything".
+  if (!allSkipped.length && !grey.length) return null;
   return (
     <div data-testid="catch-up-summary" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-sm border border-ash-500/50 bg-ash-900/50 px-3.5 py-2 text-sm text-muted">
       <span>
@@ -170,18 +173,27 @@ export function CatchUpPanel({
         )}
         {here.skipped.length > 0 && <span className="text-bronze-500/80"> ({here.skipped.length} skipped in this guide)</span>}
       </span>
-      <button
-        type="button"
-        onClick={() => {
-          engine.setQuestsSkipped(allSkipped, false);
-          writeDismissed(key, level);
-          setDismissTick((n) => n + 1);
-          showToast(`${plural(allSkipped.length, "skipped quest")} back on your route`, () => engine.setQuestsSkipped(allSkipped, true));
-        }}
-        className="min-h-touch font-semibold text-bronze-400 hover:text-bronze-300"
-      >
-        Bring all back
-      </button>
+      <div className="flex flex-wrap gap-x-4">
+        {grey.length > 0 && (
+          <button type="button" onClick={skipGrey} className="min-h-touch font-semibold text-bronze-400 hover:text-bronze-300">
+            Skip {plural(grey.length, "grey quest")}
+          </button>
+        )}
+        {allSkipped.length > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              engine.setQuestsSkipped(allSkipped, false);
+              writeDismissed(key, level);
+              setDismissTick((n) => n + 1);
+              showToast(`${plural(allSkipped.length, "skipped quest")} back on your route`, () => engine.setQuestsSkipped(allSkipped, true));
+            }}
+            className="min-h-touch font-semibold text-bronze-400 hover:text-bronze-300"
+          >
+            Bring all back
+          </button>
+        )}
+      </div>
     </div>
   );
 }

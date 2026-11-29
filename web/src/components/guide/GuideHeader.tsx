@@ -27,6 +27,8 @@ export function GuideHeader({
   onJumpCurrent,
   onMarkUpToHere,
   expectedLevel,
+  hideDone,
+  onHideDone,
 }: {
   guide: Guide;
   index: GuideIndex | undefined;
@@ -38,6 +40,9 @@ export function GuideHeader({
   onMarkUpToHere?: () => void;
   /** Fractional expected level at the reader's current step (`step.sim[route].level`). */
   expectedLevel?: number;
+  /** The character's "Hide completed steps" option, with its switch. Omit to leave the switch out. */
+  hideDone?: boolean;
+  onHideDone?: (hide: boolean) => void;
 }) {
   const routeStyle = useRouteStyle();
   const completion = useGuideCompletion(guide.slug, { defer: true });
@@ -118,8 +123,20 @@ export function GuideHeader({
 
       {otherRace && <OtherRaceNotice guideName={guide.displayName} {...otherRace} />}
 
-      {(bonusCount > 0 || nextSlug) && (
+      {(bonusCount > 0 || nextSlug || onHideDone) && (
         <div className="flex flex-wrap gap-2 text-xs">
+          {onHideDone && (
+            <button
+              type="button"
+              aria-pressed={!!hideDone}
+              onClick={() => onHideDone(!hideDone)}
+              title="Applies to every guide. Also on the Profile page."
+              className="inline-flex min-h-touch items-center gap-1.5 rounded-sm border border-bronze-500/60 px-2.5 py-1 text-ink transition hover:border-bronze-400 hover:text-bronze-300 aria-pressed:border-bronze-400 aria-pressed:bg-bronze-500/25 aria-pressed:text-bronze-200"
+            >
+              <Icon name={hideDone ? "eyeOff" : "eye"} className="h-3.5 w-3.5" />
+              Hide completed steps: {hideDone ? "on" : "off"}
+            </button>
+          )}
           {bonusCount > 0 && (
             <span
               className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 ${

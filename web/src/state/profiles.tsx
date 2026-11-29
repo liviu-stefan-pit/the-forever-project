@@ -75,6 +75,9 @@ export function RacePreviewVisibility({ race, children }: { race: RaceKey | unde
       get layoutKey() {
         return `${base.layoutKey}|as:${race}`;
       },
+      get rulesKey() {
+        return `${base.rulesKey}|as:${race}`;
+      },
     };
   }, [race, engine, base]);
   if (!vis) return <>{children}</>;

@@ -22,7 +22,7 @@ import {
   useRouteStyle,
 } from "../../state/progress";
 import { useUi } from "../../state/ui";
-import { useVisibility, useVisibilityLayoutKey, type StepVisibility, type VisibilityEvaluator } from "../../state/visibility";
+import { useVisibility, useVisibilityLayoutKey, visibilitySignature, type StepVisibility, type VisibilityEvaluator } from "../../state/visibility";
 import { stepLeg, visibleRoutePolyline } from "../map/route";
 import { QuestDrawer } from "../quest/QuestDrawer";
 import { CatchUpPanel } from "./CatchUpPanel";
@@ -111,6 +111,11 @@ export function GuideReader({
   const progress = useProgressActions();
   const vis = useVisibility();
   const layoutKey = useVisibilityLayoutKey();
+  const rulesKey = vis.rulesKey;
+  // `vis` is one stable object reading live state, so it can't tell a memo that its answers changed.
+  // `hiddenSig` can: everything below that calls `vis.step` inside a memo depends on it.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const hiddenSig = useMemo(() => visibilitySignature(guide.steps, vis), [guide, vis, layoutKey, quests]);
   const profileKey = useProfileUiKey();
   const routeStyle = useRouteStyle();
   const simByStep = useRecomputedSim(guide.steps, routeStyle);
@@ -173,8 +178,8 @@ export function GuideReader({
     [progress, quests, stepById, guide.steps],
   );
 
-  // Reset reveals when the list shape changes (e.g. Balanced ↔ Speedrun), not on every tick.
-  useEffect(() => setRevealed(new Set()), [layoutKey, slug]);
+  // Reset reveals when the list rules change (e.g. Balanced ↔ Speedrun), not on every tick.
+  useEffect(() => setRevealed(new Set()), [rulesKey, slug]);
 
   const storedCurrent = useCurrentStepId(slug);
   const cursorStep = storedCurrent && stepById.has(storedCurrent) ? storedCurrent : undefined;
@@ -182,17 +187,20 @@ export function GuideReader({
 
   const isShown = useCallback(
     (s: Step) => stepIsShown(vis.step(s), { revealed: revealed.has(s.id), deepLinked: s.id === deepStep }),
-    [vis, revealed, deepStep],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [vis, hiddenSig, revealed, deepStep],
   );
   // Grouping ignores the session reveal so a shown run stays one group and can be hidden again.
   const isGrouped = useCallback(
     (s: Step) => stepIsShown(vis.step(s), { revealed: false, deepLinked: s.id === deepStep }),
-    [vis, deepStep],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [vis, hiddenSig, deepStep],
   );
   // Navigation, the map and the step counter skip revealed steps meant for another character.
   const isRouted = useCallback(
     (s: Step) => stepIsRouted(vis.step(s), { revealed: revealed.has(s.id), deepLinked: s.id === deepStep }),
-    [vis, revealed, deepStep],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [vis, hiddenSig, revealed, deepStep],
   );
   const order = useMemo(() => guide.steps.filter(isRouted).map((s) => s.id), [guide, isRouted]);
 
@@ -214,7 +222,7 @@ export function GuideReader({
   const visibleInBlock = useCallback((block: (typeof blocks)[number]) => block.steps.filter(isShown).length, [isShown]);
   const progressive = useProgressiveSections({
     slug,
-    layoutKey,
+    layoutKey: rulesKey,
     blocks,
     order,
     currentId,
@@ -480,7 +488,7 @@ export function GuideReader({
   }, [setParams]);
 
   // Stats. Header ratio includes steps hidden only because Hide done is on.
-  const visibleSteps = useMemo(() => guide.steps.filter((s) => vis.step(s).visible), [guide, vis]);
+  const visibleSteps = useMemo(() => guide.steps.filter((s) => vis.step(s).visible), [guide, vis, hiddenSig]); // eslint-disable-line react-hooks/exhaustive-deps
   const countsStep = useCallback((s: Step) => countsInProgress(progress.requirement(s, quests)), [progress, quests]);
   const bonusHidden = guide.steps.filter((s) => s.bonus && vis.step(s).reason === "speedrun").length;
   const sectionPositions = useMemo(
@@ -588,6 +596,8 @@ export function GuideReader({
             bonusHidden={bonusHidden}
             expectedLevel={(currentStep && simByStep?.get(currentStep.id)?.level) ?? currentStep?.sim?.[routeStyle]?.level}
             onJumpCurrent={jumpToCurrent}
+            hideDone={engine ? (progressProfile?.options.hideDone ?? false) : undefined}
+            onHideDone={engine ? (hide) => engine.setOptions({ hideDone: hide }) : undefined}
             onMarkUpToHere={
               currentStep
                 ? () => {
