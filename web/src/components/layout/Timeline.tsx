@@ -4,9 +4,10 @@ import { NavLink } from "react-router";
 import { guideTitleOf, useGuideIndex } from "../../data/hooks";
 import { loadGuide } from "../../data/loader";
 import type { GuideIndex, RouteStyle } from "../../data/schema";
-import { chainFor } from "../../lib/startHere";
+import { chainFor, otherRaceStartOf } from "../../lib/startHere";
 import { parseRange, levelToFraction } from "../../lib/levels";
 import { isBalancedOnlyPack } from "../../lib/nextGuide";
+import { ROUTE_CHAINS } from "../../lib/routeChains";
 import { useCurrentGuideSlug, useGuideCompletion, useRouteStyle } from "../../state/progress";
 import { useRoutePosition } from "../../state/position";
 import { pickRaceStart, useActiveProfileSummary } from "../../state/profile";
@@ -30,7 +31,7 @@ const GuideRow = memo(function GuideRow({
   current: boolean;
   /** On speedrun, Silverpine is not part of the route — dimmed but still clickable. */
   offRoute: boolean;
-  /** Another race's starting zone (or its follow-up): not on this character's chain — dimmed, tagged, no ring. */
+  /** Another race's level 1 starting zone — dimmed, tagged, no ring. */
   otherRace: boolean;
   /** The pack's status is play-tested: a small green "Tested" tag next to the name (a check would read as "you finished it"). */
   tested: boolean;
@@ -106,12 +107,16 @@ function LevelScale({ level }: { level: number }) {
 }
 
 /**
- * Guides on this character's chain up to their level. Progress rings need a guide's JSON, so without this
+ * Guides open to this character (all but another race's start zone) up to their level. Progress rings need a guide's JSON, so without this
  * only the guide you opened shows its count (imported characters looked like they had done nothing else).
  */
-function guidesToPrefetch(index: GuideIndex, chain: readonly string[], level: number, route: RouteStyle): string[] {
+function guidesToPrefetch(index: GuideIndex, mine: GuideIndex["starts"][number] | undefined, level: number, route: RouteStyle): string[] {
+  if (!mine) return [];
   const bySlug = new Map((index.entries ?? []).map((e) => [e.slug, e]));
-  return chain.filter((slug) => {
+  // Own chain first, then guides off it that any race can play (Silverpine).
+  const all = [...chainFor(mine.firstGuide, route), ...ROUTE_CHAINS.flatMap((c) => c.packs[route])];
+  return [...new Set(all)].filter((slug) => {
+    if (otherRaceStartOf(index, slug, mine)) return false;
     const e = bySlug.get(slug);
     const from = e?.startLevel?.[route] ?? e?.minLevel;
     return from === undefined || Math.floor(from) <= level;
@@ -150,15 +155,9 @@ export function Timeline({ collapsed = false, onToggleCollapsed }: { collapsed?:
   const pos = useRoutePosition();
   const index = indexRes.status === "ready" ? indexRes.data : undefined;
   const myStart = index ? pickRaceStart(index, profile?.race) : undefined;
-  const chain = useMemo(() => (myStart ? chainFor(myStart.firstGuide, routeStyle) : []), [myStart, routeStyle]);
-  // Both route styles' lists: a balanced-only pack (Silverpine) is dimmed as "Balanced", not as another race's.
-  const anyStyleChain = useMemo(
-    () => new Set(myStart ? [...chainFor(myStart.firstGuide, "balanced"), ...chainFor(myStart.firstGuide, "speedrun")] : []),
-    [myStart],
-  );
   const prefetch = useMemo(
-    () => (index && profile ? guidesToPrefetch(index, chain, Math.max(pos.level, profile.level ?? 1), routeStyle) : []),
-    [index, profile, chain, pos.level, routeStyle],
+    () => (index && profile ? guidesToPrefetch(index, myStart, Math.max(pos.level, profile.level ?? 1), routeStyle) : []),
+    [index, profile, myStart, pos.level, routeStyle],
   );
   usePrefetchGuides(prefetch);
 
@@ -247,8 +246,8 @@ export function Timeline({ collapsed = false, onToggleCollapsed }: { collapsed?:
                         name={guideTitleOf(indexRes.data, slug)}
                         collapsed={collapsed}
                         current={slug === currentSlug}
-                        offRoute={routeStyle === "speedrun" && isBalancedOnlyPack(slug) && anyStyleChain.has(slug)}
-                        otherRace={!!profile && anyStyleChain.size > 0 && !anyStyleChain.has(slug)}
+                        offRoute={routeStyle === "speedrun" && isBalancedOnlyPack(slug)}
+                        otherRace={!!profile && !!otherRaceStartOf(indexRes.data, slug, myStart)}
                         tested={indexRes.data.entries?.find((e) => e.slug === slug)?.status === "play-tested"}
                       />
                     ))}

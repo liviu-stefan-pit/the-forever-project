@@ -171,7 +171,7 @@ export function ZoneList({ zones }: { zones: readonly string[] }) {
 }
 
 /**
- * This guide is another race's start (or its follow-up) and not on the active character's chain: its
+ * This guide is another race's level 1 start zone, not the active character's: its
  * steps are race-filtered away, so the reader would otherwise look empty for no stated reason.
  */
 function useOtherRaceStart(slug: string, index: GuideIndex | undefined) {

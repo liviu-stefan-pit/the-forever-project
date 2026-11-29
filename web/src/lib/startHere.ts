@@ -101,12 +101,10 @@ export async function levelStartCursor(
 type RaceStart = GuideIndex["starts"][number];
 
 /**
- * `slug` is another race's start (or its follow-up) and not on the chain of `mine`: the race start
- * that owns it. Undefined when the guide is on your chain (or shared, like the Barrens).
+ * `slug` is another race's level 1 start zone: the race start that owns it. Later guides are open to
+ * every race even when they are only on one race's chain (Silverpine), so they never count.
  */
 export function otherRaceStartOf(index: GuideIndex, slug: string, mine: RaceStart | undefined): RaceStart | undefined {
-  if (!mine) return undefined;
-  const onChain = (s: RaceStart) => chainFor(s.firstGuide, "balanced").includes(slug) || chainFor(s.firstGuide, "speedrun").includes(slug);
-  if (onChain(mine)) return undefined;
-  return index.starts.find(onChain);
+  if (!mine || mine.firstGuide === slug) return undefined;
+  return index.starts.find((s) => s.firstGuide === slug);
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Guide, GuideIndex, Step } from "../data/schema";
-import { chainFor, guideForLevel, levelStartCursor, levelStartGuide, startPlan, stepForLevel } from "./startHere";
+import { chainFor, guideForLevel, levelStartCursor, levelStartGuide, otherRaceStartOf, startPlan, stepForLevel } from "./startHere";
 import { fmtPlayTime, minutesToSixty } from "./timeEstimate";
 
 const entries = [
@@ -13,6 +13,25 @@ const step = (id: string, level?: number): Step =>
   ({ id, n: 0, tags: {}, text: [], actions: [], conditions: [], ...(level !== undefined ? { sim: { balanced: { level, gained: 0 } } } : {}) }) as unknown as Step;
 
 const barrens = { slug: "barrens-12-20", minLevel: 12, maxLevel: 20, steps: [step("b1", 12.2), step("b2", 14.1), step("b3", 15.5)] } as unknown as Guide;
+
+describe("otherRaceStartOf", () => {
+  const starts = [
+    { race: ["Orc", "Troll"], label: "Durotar", firstGuide: "durotar-1-12" },
+    { race: ["Undead"], label: "Tirisfal Glades", firstGuide: "tirisfal-1-12" },
+  ];
+  const index = { brackets: [], starts } as unknown as GuideIndex;
+  const [troll, undead] = index.starts;
+
+  it("flags only another race's level 1 zone", () => {
+    expect(otherRaceStartOf(index, "tirisfal-1-12", troll)).toBe(undead);
+    expect(otherRaceStartOf(index, "durotar-1-12", troll)).toBeUndefined();
+    expect(otherRaceStartOf(index, "tirisfal-1-12", undefined)).toBeUndefined();
+  });
+
+  it("leaves Silverpine open to every race", () => {
+    for (const mine of [troll, undead]) expect(otherRaceStartOf(index, "silverpine-11-15", mine)).toBeUndefined();
+  });
+});
 
 describe("start at my level", () => {
   it("follows the race chain", () => {
