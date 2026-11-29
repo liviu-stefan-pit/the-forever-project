@@ -90,8 +90,8 @@ local function fire(event, ...)
 end
 
 function GetBuildInfo() return "1.60.1", "71037", "Nov 21 2026", 16001 end
-function UnitRace() return "Undead", "Scourge" end
-function UnitClass() return "Mage", "MAGE" end
+function UnitRace() return "Undead", "Scourge", 5 end
+function UnitClass() return "Mage", "MAGE", 8 end
 function UnitLevel() return 6 end
 function GetZoneText() return "Tirisfal Glades" end
 function GetSubZoneText() return "Brill" end
@@ -207,6 +207,7 @@ check(win ~= nil and win.shown, "probe window shown")
 local report = win.edit.text or ""
 local function has(s) return report:find(s, 1, true) ~= nil end
 check(has("client: 1.60.1 build 71037 toc 16001 project 18"), "probe: client line")
+check(has("race token Scourge id 5, class token MAGE id 8"), "probe: race and class tokens")
 check(has("best map: 1420 xy 0.6172, 0.5205"), "probe: best map")
 check(has("UnitPosition: x="), "probe: UnitPosition")
 check(has("instanceID=0"), "probe: instance id (8th return of GetInstanceInfo)")
