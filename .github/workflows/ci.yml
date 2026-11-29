@@ -45,6 +45,10 @@ jobs:
       - name: Test
         run: npm test
 
+      # ForeverGuide's generated Lua (addon/ForeverGuide/Data) must match the route packs.
+      - name: ForeverGuide data is up to date
+        run: npm run addon:data -- --data public/data --check
+
       - name: Build
         run: npm run build
 
