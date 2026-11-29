@@ -137,6 +137,11 @@ jobs:
             exit 1
           fi
 
+      # Loads every file of ForeverGuide.toc against a mocked client: saved variables, /fg, /fg probe and
+      # every generated data pack (docs/FOREVER_GUIDE_ADDON_PLAN.md).
+      - name: ForeverGuide mock-client tests
+        run: lua5.1 addon/ForeverGuide/tests/run.lua
+
   pipeline:
     name: "Pipeline: Python tests"
     runs-on: ubuntu-latest

@@ -1,0 +1,94 @@
+#!/usr/bin/env node
+/**
+ * Draws ForeverGuide's navigation arrow (own art, no game files) and writes it as an uncompressed 32-bit TGA:
+ *   addon/ForeverGuide/media/arrow.tga   64×64, points straight up, white fill with a dark outline
+ *
+ * The addon tints it with SetVertexColor and turns it with Texture:SetRotation. Deterministic output: the
+ * same bytes on every run, so the file only changes when this script does.
+ *
+ *   node web/scripts/forever-guide-arrow.mjs
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const SIZE = 64;
+const SAMPLES = 4; // 4×4 supersampling per pixel
+
+// Arrow head pointing up, in unit coordinates (y grows downwards).
+const INNER = [
+  [0.5, 0.1],
+  [0.84, 0.86],
+  [0.5, 0.68],
+  [0.16, 0.86],
+];
+const OUTLINE = 0.03; // outline width in unit coordinates
+
+function inside(poly, x, y) {
+  let hit = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i];
+    const [xj, yj] = poly[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+  }
+  return hit;
+}
+
+function segDist(px, py, [ax, ay], [bx, by]) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+
+function edgeDist(poly, x, y) {
+  let d = Infinity;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) d = Math.min(d, segDist(x, y, poly[j], poly[i]));
+  return d;
+}
+
+function renderArrow(size = SIZE) {
+  const header = Buffer.alloc(18);
+  header[2] = 2; // uncompressed true-colour
+  header.writeUInt16LE(size, 12);
+  header.writeUInt16LE(size, 14);
+  header[16] = 32;
+  header[17] = 0x28; // 8 alpha bits, top-left origin
+  const px = Buffer.alloc(size * size * 4);
+  for (let row = 0; row < size; row++) {
+    for (let col = 0; col < size; col++) {
+      let fill = 0;
+      let edge = 0;
+      for (let sy = 0; sy < SAMPLES; sy++) {
+        for (let sx = 0; sx < SAMPLES; sx++) {
+          const x = (col + (sx + 0.5) / SAMPLES) / size;
+          const y = (row + (sy + 0.5) / SAMPLES) / size;
+          const inPoly = inside(INNER, x, y);
+          const near = edgeDist(INNER, x, y) <= OUTLINE;
+          if (inPoly && !near) fill++;
+          else if (inPoly || near) edge++;
+        }
+      }
+      const n = SAMPLES * SAMPLES;
+      const a = (fill + edge) / n;
+      // Premultiplied mix of white fill and a dark outline, stored straight (not premultiplied).
+      const grey = a > 0 ? Math.round((255 * fill + 40 * edge) / (fill + edge)) : 0;
+      const o = (row * size + col) * 4;
+      px[o] = grey; // B
+      px[o + 1] = grey; // G
+      px[o + 2] = grey; // R
+      px[o + 3] = Math.round(a * 255);
+    }
+  }
+  return Buffer.concat([header, px]);
+}
+
+function main() {
+  const out = join(repo, "addon/ForeverGuide/media/arrow.tga");
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, renderArrow());
+  console.log(`[arrow] wrote ${out}`);
+}
+
+main();
