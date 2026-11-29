@@ -48,14 +48,15 @@ export default {
           500: "#9aa8bb",
           700: "#4a5668",
         },
-        /** Outlevelled steps: ember (quest XP cut) cooling to ash (gray quest, ~10% XP). */
-        ember: {
-          300: "#f2b98f",
-          400: "#e07f45",
-          500: "#b5582b",
-          700: "#5a2a14",
-          900: "#2a140a",
+        /** Quest-log difficulty colours (in-game grey/green/yellow/orange/red), brightened for dark frames. */
+        qd: {
+          grey: "#a89d90",
+          green: "#74d86e",
+          yellow: "#f7d84e",
+          orange: "#f7a05c",
+          red: "#f2604f",
         },
+        /** Skipped quests and catch-up folds. */
         ash: {
           300: "#c9bfb2",
           400: "#9e9386",

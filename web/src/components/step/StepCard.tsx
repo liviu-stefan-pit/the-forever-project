@@ -1,4 +1,4 @@
-import { memo, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { memo, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { Filter, Step, StepSim } from "../../data/schema";
 import type { QuestNameLookup } from "../../lib/actions";
 import { buildBlockedBanner } from "../../lib/blockedBanner";
@@ -15,7 +15,10 @@ import { StepLines } from "./StepLines";
 import { StopBadge } from "./StopBadge";
 import { stepLines } from "../../lib/stepLines";
 import { unconfirmedReason, unconfirmedText } from "../../lib/packStatus";
-import { outlevelLabel, outlevelTitle, stepOutlevel, type Outlevel } from "../../lib/outlevel";
+import { stepActionQuestIds } from "../../lib/catchUp";
+import { useQuestStates } from "../../state/progress";
+import { lookupQuest } from "../../state/questAvailability";
+import { unskipQuests } from "../quest/skipActions";
 
 export interface BlockedBannerProps {
   /** Full banner text from `buildBlockedBanner`. */
@@ -65,7 +68,7 @@ export interface StepCardProps {
 
 const NO_CTX: TipContext = { route: "balanced", dungeons: false };
 
-function Tag({ children, tone = "slate", title }: { children: ReactNode; tone?: "slate" | "gold" | "teal" | "red" | "dungeon" | "warn" | "ember" | "ash"; title?: string }) {
+function Tag({ children, tone = "slate", title }: { children: ReactNode; tone?: "slate" | "gold" | "teal" | "red" | "dungeon" | "warn"; title?: string }) {
   const tones = {
     slate: "border-stroke text-muted",
     gold: "border-bronze-500/40 text-bronze-300",
@@ -73,8 +76,6 @@ function Tag({ children, tone = "slate", title }: { children: ReactNode; tone?: 
     red: "border-horde-500/40 text-horde-300",
     dungeon: "border-horde-400/60 bg-horde-700/40 text-horde-300",
     warn: "border-warn/50 text-warn",
-    ember: "border-ember-400/50 bg-ember-900/50 text-ember-300",
-    ash: "border-ash-500/50 bg-ash-900/60 text-ash-300",
   };
   return (
     <span title={title} className={`inline-flex items-center gap-1 rounded border px-1.5 py-px text-[10px] font-semibold uppercase tracking-wider ${tones[tone]}`}>
@@ -106,6 +107,10 @@ function StepCardImpl({
   simOverride,
 }: StepCardProps) {
   const engine = useEngine();
+  const questIds = useMemo(() => stepActionQuestIds(step), [step]);
+  const questStates = useQuestStates(questIds, tipCtx.quests);
+  const skippedIds = questIds.filter((_, i) => questStates[i] === "skipped");
+  const doneInGame = questStates.filter((st) => st === "done").length;
   const storeDone = useStepDone(step.id);
   const storeCurrent = useIsCurrent(step.id);
   const status = useStepStatus(step.id);
@@ -158,8 +163,6 @@ function StepCardImpl({
   // Finished steps fold to one line; the chevron (or a click on the card) opens them again.
   const [openDone, setOpenDone] = useState(false);
   const foldable = displayDone && !collapsed && !isCurrent;
-  // Imported or caught-up characters: quests far below their level pay little XP.
-  const outlevel: Outlevel | undefined = !preview && !collapsed && !isDone ? stepOutlevel(step, tipCtx.profile?.level, tipCtx.quests) : undefined;
   const folded = foldable && !openDone;
   const hidden = collapsed || folded;
   const model = hidden ? null : stepLines(lines, step.actions.filter((a) => lineVisible(a.filter)));
@@ -188,7 +191,6 @@ function StepCardImpl({
     isCurrent ? "step-active" : bonus ? "hover:border-bronze-400/60" : "hover:border-bronze-500/50",
     displayDone && !isCurrent ? "opacity-70 hover:opacity-95" : "",
     tags.optional && !isDone && !isCurrent ? "opacity-75" : "",
-    outlevel && !isCurrent ? (outlevel.tier === "gray" ? "step-outlevel-gray" : "step-outlevel-low") : "",
   ].join(" ");
 
   const tagRow = (
@@ -203,13 +205,6 @@ function StepCardImpl({
       )}
       {unconfirmed && tipCtx.playtested && <UnconfirmedChip text={unconfirmedText(unconfirmed, tipCtx.playtested)} />}
       {unverified && <UnverifiedChip />}
-      {outlevel && (
-        <Tag tone={outlevel.tier === "gray" ? "ash" : "ember"} title={outlevelTitle(outlevel)}>
-          <span data-testid="step-outlevel" className="inline-flex items-center gap-1">
-            <Icon name={outlevel.tier === "gray" ? "check" : "info"} className="h-3 w-3" /> {outlevelLabel(outlevel)}
-          </span>
-        </Tag>
-      )}
       {dungeon && (
         <Tag tone="dungeon" title="Dungeon step: shown because dungeons are on">
           <Icon name="skull" className="h-3 w-3" /> Dungeon{dungeon.name ? ` · ${dungeon.name}` : ""}
@@ -241,6 +236,11 @@ function StepCardImpl({
       {tags.softcore && <Tag title="Softcore only (skip on hardcore)">softcore</Tag>}
       {tags.requires && <Tag title="Requires">needs {tags.requires}</Tag>}
       <FilterTag filter={step.filter} />
+      {doneInGame > 0 && doneInGame < questIds.length && (
+        <span data-testid="step-done-count" className="text-[11px] font-semibold text-done">
+          {doneInGame} of {questIds.length} quests done
+        </span>
+      )}
       {until && (
         <span className="inline-flex items-center gap-1 text-[11px] text-bronze-500/80">
           <Icon name="hourglass" className="h-3 w-3" />
@@ -273,12 +273,17 @@ function StepCardImpl({
         <strong className="font-semibold text-bronze-300">+{bonus.xp.toLocaleString()} XP</strong> · {bonus.why}
       </Note>,
     );
-  // Gray steps say enough with the tag (and the guide header explains); ember ones are a judgement call.
-  if (outlevel?.tier === "low")
+  if (skippedIds.length && engine)
     notes.push(
-      <Note key="outlevel" icon="info" tone="text-ember-400" testId="step-outlevel-note">
-        <span className="text-ember-300">Quest level {outlevel.questLevel}, you are {outlevel.charLevel}:</span> worth it only if you are already nearby.
-      </Note>,
+      <p key="skipped" data-testid="step-skipped" className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-[13px] leading-5 text-muted">
+        <span className="min-w-0">
+          <span className="text-ash-400">Skipped: </span>
+          {skippedIds.map((id) => lookupQuest(tipCtx.quests, id)?.name ?? `Quest ${id}`).join(", ")}
+        </span>
+        <button type="button" onClick={() => unskipQuests(engine, skippedIds, tipCtx.quests)} className="shrink-0 font-semibold text-bronze-400 hover:text-bronze-300">
+          Bring back
+        </button>
+      </p>,
     );
   if (step.mayBeSkipped)
     notes.push(
@@ -396,13 +401,7 @@ function StepCardImpl({
       onClick={onCardClick}
     >
       {bonus && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-bronze-400 via-bronze-500 to-bronze-900" />}
-      {outlevel && !bonus && (
-        <span
-          aria-hidden="true"
-          className={`absolute inset-y-0 left-0 w-1 bg-gradient-to-b ${outlevel.tier === "gray" ? "from-ash-400 via-ash-500 to-ash-700" : "from-ember-400 via-ember-500 to-ember-700"}`}
-        />
-      )}
-      <div className={`flex gap-3 ${companion ? "px-3 py-2" : "px-3.5 py-2.5 sm:px-4 sm:py-3"} ${bonus || outlevel ? "pl-4 sm:pl-5" : ""}`}>
+      <div className={`flex gap-3 ${companion ? "px-3 py-2" : "px-3.5 py-2.5 sm:px-4 sm:py-3"} ${bonus ? "pl-4 sm:pl-5" : ""}`}>
         <button
           type="button"
           disabled={collapsed || preview}
@@ -433,9 +432,16 @@ function StepCardImpl({
           <div className="flex min-h-6 items-center gap-1.5 text-[11px]">
             <span className="shrink-0 font-mono tabular-nums text-muted">#{step.n}</span>
             {folded ? (
+              <>
+              {skippedIds.length > 0 && (
+                <span className="shrink-0 rounded-sm border border-ash-500/50 bg-ash-900/60 px-1.5 py-px text-[10px] font-semibold uppercase tracking-wider text-ash-300">
+                  {skippedIds.length === questIds.length ? "Skipped" : "Done or skipped"}
+                </span>
+              )}
               <span data-testid="step-summary" className="min-w-0 flex-1 truncate text-[13px] text-muted">
                 {lines[0] ? <RichLine line={lines[0]} /> : null}
               </span>
+              </>
             ) : (
               <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">{tagRow}</span>
             )}

@@ -1,5 +1,5 @@
 /** One zone section: map header slot (P8) followed by its steps, with completeWith groups and hidden runs. */
-import { memo, useMemo } from "react";
+import { memo, useMemo, useState } from "react";
 import type { Filter, Guide, Profile, Step, StepSim, Stop } from "../../data/schema";
 import type { QuestMap, ZoneMap } from "../../data/loader";
 import type { QuestNameLookup } from "../../lib/actions";
@@ -19,7 +19,8 @@ import { StepCard } from "../step/StepCard";
 import type { TipContext } from "../../lib/stepExtras";
 import { Icon } from "../ui/Icon";
 import { NearMissBlock, NearMissStepRow } from "./NearMissBlock";
-import type { ProgressStore } from "../../state/progress";
+import { useEngine, useProgressRevision, type ProgressStore } from "../../state/progress";
+import { questState, stepActionQuestIds } from "../../lib/catchUp";
 
 export interface ZoneSectionProps {
   guide: Guide;
@@ -103,8 +104,36 @@ function hiddenSummary(steps: Step[], vis: VisibilityEvaluator): string {
   return [...reasons].map(hiddenReasonText).join(", ") || "hidden";
 }
 
+type SettledKind = "done" | "skip" | "mixed";
+
+const SETTLED_LABEL: Record<SettledKind, string> = {
+  done: "done in game",
+  skip: "skipped for your level",
+  mixed: "done or skipped",
+};
+
 function ZoneSectionImpl(p: ZoneSectionProps) {
   const { guide, block, vis, isShown, isDone, currentId } = p;
+  const engine = useEngine();
+  useProgressRevision();
+  const [openRuns, setOpenRuns] = useState<ReadonlySet<string>>(() => new Set());
+  const now = engine?.progressProfile();
+  const level = now?.level;
+  /**
+   * Catch-up folds: a finished card whose quests are all skipped, or all done in game for a
+   * character past the guide, joins a run with its finished neighbours. Normal play is untouched.
+   */
+  const settled = (s: Step): SettledKind | null => {
+    if (!now || s.id === currentId || !isShown(s) || !isDone(s.id)) return null;
+    const ids = stepActionQuestIds(s);
+    if (!ids.length) return null;
+    const st = ids.map((id) => questState(now, id, p.quests));
+    // A finished card can still hold a quest you carry in your log (it was accepted here).
+    if (st.some((x) => x === "open")) return null;
+    if (st.every((x) => x === "skipped")) return "skip";
+    if (st.every((x) => x === "done" || x === "log")) return level && level > guide.maxLevel ? "done" : null;
+    return "mixed";
+  };
   const groupVisible = p.groupVisible ?? isShown;
   const items = useMemo(() => buildSectionItems(block.steps, groupVisible), [block.steps, groupVisible]);
   const visibleSteps = useMemo(() => block.steps.filter(isShown), [block.steps, isShown]);
@@ -260,7 +289,43 @@ function ZoneSectionImpl(p: ZoneSectionProps) {
         <h2 className="font-display text-lg font-bold text-bronze-400">Steps</h2>
       )}
       <ol className="space-y-2.5">
-        {items.map((it) => {
+        {withSettledRuns(items, settled).map((it) => {
+          if (it.kind === "settled") {
+            const key = it.steps[0]!.id;
+            const open = openRuns.has(key);
+            const kinds = new Set(it.kinds);
+            const kind: SettledKind = kinds.size === 1 ? it.kinds[0]! : "mixed";
+            return (
+              <li key={`settled-${key}`} className={open ? "space-y-2.5" : undefined}>
+                <button
+                  type="button"
+                  data-testid="settled-run"
+                  aria-expanded={open}
+                  onClick={() =>
+                    setOpenRuns((prev) => {
+                      const next = new Set(prev);
+                      if (open) next.delete(key);
+                      else next.add(key);
+                      return next;
+                    })
+                  }
+                  className={`flex w-full items-center gap-2 rounded-sm border border-dashed px-3.5 py-2 text-left text-xs transition hover:text-ink ${
+                    kind === "skip" ? "border-ash-500/60 text-ash-300 hover:border-ash-400" : "border-done/40 text-muted hover:border-done/70"
+                  }`}
+                >
+                  <span aria-hidden="true" className={kind === "skip" ? "text-ash-400" : "font-bold text-done"}>
+                    {kind === "skip" ? "■" : "✓"}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    {it.steps.length} cards {SETTLED_LABEL[kind]}
+                    <span className="hidden text-bronze-500/60 sm:inline"> · #{it.steps[0]!.n}–#{it.steps[it.steps.length - 1]!.n}</span>
+                  </span>
+                  <span className="font-semibold text-bronze-400">{open ? "Fold" : "Show"}</span>
+                </button>
+                {open && it.steps.map((st) => renderCard(st, false))}
+              </li>
+            );
+          }
           if (it.kind === "group") return renderGroup(it.group);
           const ids = it.steps.map((s) => s.id);
           const open = !!p.onHide && hiddenRunRevealed(ids, p.revealed ?? EMPTY_REVEALED);
@@ -297,3 +362,44 @@ function ZoneSectionImpl(p: ZoneSectionProps) {
 }
 
 export const ZoneSection = memo(ZoneSectionImpl);
+
+type SectionItem = ReturnType<typeof buildSectionItems>[number];
+type DisplayItem = SectionItem | { kind: "settled"; steps: Step[]; kinds: SettledKind[] };
+
+/**
+ * Runs of two or more settled single cards become one fold row. "Steps hidden" rows between
+ * them fold in with the run; any other item ends it.
+ */
+export function withSettledRuns(items: readonly SectionItem[], settled: (s: Step) => SettledKind | null): DisplayItem[] {
+  const out: DisplayItem[] = [];
+  let run: { steps: Step[]; kinds: SettledKind[]; items: SectionItem[] } | null = null;
+  let hiddenAfter: SectionItem[] = [];
+  const flush = () => {
+    if (run) {
+      if (run.steps.length >= 2) out.push({ kind: "settled", steps: run.steps, kinds: run.kinds });
+      else out.push(...run.items);
+    }
+    out.push(...hiddenAfter);
+    run = null;
+    hiddenAfter = [];
+  };
+  for (const it of items) {
+    const kind = it.kind === "group" && !it.group.companions.length ? settled(it.group.main) : null;
+    if (it.kind === "group" && kind) {
+      run ??= { steps: [], kinds: [], items: [] };
+      run.items.push(...hiddenAfter, it);
+      hiddenAfter = [];
+      run.steps.push(it.group.main);
+      run.kinds.push(kind);
+      continue;
+    }
+    if (it.kind !== "group" && run) {
+      hiddenAfter.push(it);
+      continue;
+    }
+    flush();
+    out.push(it);
+  }
+  flush();
+  return out;
+}

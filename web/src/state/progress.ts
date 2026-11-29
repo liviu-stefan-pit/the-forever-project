@@ -34,6 +34,7 @@ import type { QuestLookup } from "./questAvailability";
 import type { StepStatusResult } from "./questProgress";
 import type { ProfileEngine } from "./profileStore";
 import { retainCompletion, type GuideCompletion } from "./progressSelectors";
+import { questState, type QuestState } from "../lib/catchUp";
 import type { Requirement } from "./stepRequirement";
 
 export type { RouteStyle };
@@ -278,4 +279,29 @@ export function InMemoryProgressProvider({
   );
 
   return createElement(ProgressContext.Provider, { value: store }, children);
+}
+
+/** Re-render on every progress change (ticks, skips, syncs). Use where a view sums over many quests. */
+export function useProgressRevision(): number {
+  const engine = useContext(EngineContext);
+  return useStore(engine?.subscribe ?? noopSubscribe, () => engine?.revision() ?? 0);
+}
+
+/** Live state of one quest for the active character: done in game, in the log, skipped or open. */
+export function useQuestState(questId: number | undefined, quests: QuestLookup | undefined): QuestState {
+  const engine = useContext(EngineContext);
+  return useStore(engine?.subscribe ?? noopSubscribe, () =>
+    engine && questId !== undefined ? questState(engine.progressProfile(), questId, quests) : "open",
+  );
+}
+
+/** Live states for several quests (one subscription; the snapshot is a joined string so it stays stable). */
+export function useQuestStates(questIds: readonly number[], quests: QuestLookup | undefined): QuestState[] {
+  const engine = useContext(EngineContext);
+  const sig = useStore(engine?.subscribe ?? noopSubscribe, () => {
+    if (!engine || !questIds.length) return "";
+    const p = engine.progressProfile();
+    return questIds.map((id) => questState(p, id, quests)).join(",");
+  });
+  return sig ? (sig.split(",") as QuestState[]) : questIds.map(() => "open");
 }

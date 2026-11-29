@@ -4,6 +4,7 @@ import { overlayQuestDetail, overlayQuestGeo, type QuestMap, type ZoneMap } from
 import { EmptyState } from "../ui/States";
 import { Icon } from "../ui/Icon";
 import { QuestDetails } from "./QuestDetails";
+import { QuestCharacterBar } from "./QuestCharacterBar";
 
 export function QuestDrawer({
   questId,
@@ -64,6 +65,7 @@ export function QuestDrawer({
             <Icon name="x" className="h-4 w-4" />
           </button>
         </header>
+        {quest && <QuestCharacterBar quest={quest} quests={quests} />}
         <div className="parchment min-h-0 flex-1 overflow-y-auto px-4 py-4">
           {quest ? (
             <QuestDetails quest={quest} quests={overlaid ?? quests} zones={zones} />

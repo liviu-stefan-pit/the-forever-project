@@ -25,6 +25,7 @@ import { useUi } from "../../state/ui";
 import { useVisibility, useVisibilityLayoutKey, type StepVisibility, type VisibilityEvaluator } from "../../state/visibility";
 import { stepLeg, visibleRoutePolyline } from "../map/route";
 import { QuestDrawer } from "../quest/QuestDrawer";
+import { CatchUpPanel } from "./CatchUpPanel";
 import { GUIDE_COMPLETE_ID, GuideCompleteCard } from "./GuideCompleteCard";
 import { GuideHeader } from "./GuideHeader";
 import { MobileGuideBar, SidePanel } from "./SidePanel";
@@ -42,7 +43,6 @@ import {
 import { stepPickShouldSkip, stopIsComplete } from "../../state/questProgress";
 import { countsInProgress } from "../../state/stepRequirement";
 import { useRecomputedSim } from "../../lib/xp/useRecomputedSim";
-import { stepOutlevel } from "../../lib/outlevel";
 
 type ScrollMode = "center" | "nearest" | "end";
 
@@ -481,20 +481,6 @@ export function GuideReader({
 
   // Stats. Header ratio includes steps hidden only because Hide done is on.
   const visibleSteps = useMemo(() => guide.steps.filter((s) => vis.step(s).visible), [guide, vis]);
-  const charLevel = active?.level;
-  const outlevelSteps = useMemo(() => {
-    const low: string[] = [];
-    const gray: string[] = [];
-    if (!charLevel) return { low, gray };
-    for (const s of visibleSteps) {
-      const o = stepOutlevel(s, charLevel, quests);
-      if (!o || isDone(s.id)) continue;
-      (o.tier === "gray" ? gray : low).push(s.id);
-    }
-    return { low, gray };
-    // completion?.done: recount when steps are ticked
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visibleSteps, charLevel, quests, isDone, completion?.done]);
   const countsStep = useCallback((s: Step) => countsInProgress(progress.requirement(s, quests)), [progress, quests]);
   const bonusHidden = guide.steps.filter((s) => s.bonus && vis.step(s).reason === "speedrun").length;
   const sectionPositions = useMemo(
@@ -601,18 +587,6 @@ export function GuideReader({
             total={completion?.total}
             bonusHidden={bonusHidden}
             expectedLevel={(currentStep && simByStep?.get(currentStep.id)?.level) ?? currentStep?.sim?.[routeStyle]?.level}
-            outlevel={
-              charLevel
-                ? {
-                    charLevel: Math.floor(charLevel),
-                    low: outlevelSteps.low.length,
-                    gray: outlevelSteps.gray.length,
-                    onMarkGrayDone: () => {
-                      if (outlevelSteps.gray.length) progress.setDone(outlevelSteps.gray, true);
-                    },
-                  }
-                : undefined
-            }
             onJumpCurrent={jumpToCurrent}
             onMarkUpToHere={
               currentStep
@@ -623,6 +597,7 @@ export function GuideReader({
                 : undefined
             }
           />
+          <CatchUpPanel slug={guide.slug} steps={visibleSteps} quests={quests} />
           {blocks.map((b, i) =>
             progressive.isMounted(i) ? (
               <div key={b.id} ref={(el) => progressive.setMeasureNode(b.id, el)}>

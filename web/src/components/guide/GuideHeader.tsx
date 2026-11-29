@@ -27,7 +27,6 @@ export function GuideHeader({
   onJumpCurrent,
   onMarkUpToHere,
   expectedLevel,
-  outlevel,
 }: {
   guide: Guide;
   index: GuideIndex | undefined;
@@ -39,8 +38,6 @@ export function GuideHeader({
   onMarkUpToHere?: () => void;
   /** Fractional expected level at the reader's current step (`step.sim[route].level`). */
   expectedLevel?: number;
-  /** Open steps whose quests sit below the character's level (imported or caught-up characters). */
-  outlevel?: OutlevelSummaryProps;
 }) {
   const routeStyle = useRouteStyle();
   const completion = useGuideCompletion(guide.slug, { defer: true });
@@ -120,7 +117,6 @@ export function GuideHeader({
       </div>
 
       {otherRace && <OtherRaceNotice guideName={guide.displayName} {...otherRace} />}
-      {!otherRace && outlevel && outlevel.low + outlevel.gray > 0 && <OutlevelSummary {...outlevel} />}
 
       {(bonusCount > 0 || nextSlug) && (
         <div className="flex flex-wrap gap-2 text-xs">
@@ -157,47 +153,6 @@ export function GuideHeader({
         </div>
       )}
     </header>
-  );
-}
-
-export interface OutlevelSummaryProps {
-  charLevel: number;
-  /** Open steps with quest XP cut to 20–80%. */
-  low: number;
-  /** Open steps with gray quests (~10% XP). */
-  gray: number;
-  onMarkGrayDone?: () => void;
-}
-
-/** Legend + count for the ember / ash step marks, with a one-click way past the gray ones. */
-export function OutlevelSummary({ charLevel, low, gray, onMarkGrayDone }: OutlevelSummaryProps) {
-  return (
-    <div data-testid="outlevel-summary" className="wow-frame flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2 text-xs text-muted">
-      <span className="text-ink">
-        At level <span className="font-semibold">{charLevel}</span>, some steps here are below you:
-      </span>
-      {gray > 0 && (
-        <span className="inline-flex items-center gap-1.5" title="10+ levels below you: the quests pay about 10% XP. Tick them and move on.">
-          <span aria-hidden="true" className="h-3 w-1 rounded-sm bg-gradient-to-b from-ash-400 to-ash-700" />
-          <span className="font-semibold text-ash-300">{gray}</span> outleveled (skip)
-        </span>
-      )}
-      {low > 0 && (
-        <span className="inline-flex items-center gap-1.5" title="6–9 levels below you: the quests pay 20–80% XP. Do them only if you are nearby.">
-          <span aria-hidden="true" className="h-3 w-1 rounded-sm bg-gradient-to-b from-ember-400 to-ember-700" />
-          <span className="font-semibold text-ember-300">{low}</span> low level (reduced XP)
-        </span>
-      )}
-      {gray > 0 && onMarkGrayDone && (
-        <button
-          type="button"
-          onClick={onMarkGrayDone}
-          className="ml-auto inline-flex min-h-touch items-center gap-1 rounded-sm border border-ash-500/50 bg-ash-900/60 px-2.5 text-ash-300 transition hover:border-ash-400 hover:text-ink"
-        >
-          <Icon name="check" className="h-3.5 w-3.5" /> Mark outleveled steps done
-        </button>
-      )}
-    </div>
   );
 }
 

@@ -4,7 +4,10 @@ import { wayCommand, type QuestNameLookup } from "../../lib/actions";
 import { copyText } from "../../lib/clipboard";
 import { chipLive } from "../../lib/profileHints";
 import type { CardModel, Goto, QuestAction } from "../../lib/stepLines";
-import type { QuestLookup } from "../../state/questAvailability";
+import { lookupQuest, type QuestLookup } from "../../state/questAvailability";
+import { useQuestState } from "../../state/progress";
+import type { QuestState } from "../../lib/catchUp";
+import { DIFFICULTY_LABEL, DIFFICULTY_TEXT, hasQuestLevel, questDifficulty, questXpPercent } from "../../lib/questDifficulty";
 import { actionUnavailableTag } from "../../state/stepRequirement";
 import { QuestLink } from "../quest/QuestLink";
 import { Icon } from "../ui/Icon";
@@ -31,44 +34,89 @@ function Count({ count }: { count: string }) {
   );
 }
 
+/** Colour, weight and hover text for a quest name, from the character's level and the quest's state. */
+function questLook(qid: number | undefined, ctx: LiveCtx, state: QuestState) {
+  const info = qid !== undefined ? lookupQuest(ctx.quests, qid) : undefined;
+  const level = ctx.profile?.level;
+  const diff = level && info && hasQuestLevel(info.level) ? questDifficulty(info.level, level) : undefined;
+  const hint = diff && info ? `Level ${info.level} · ${DIFFICULTY_LABEL[diff]}${diff === "grey" ? ` (${questXpPercent(info.level, level!)}% XP)` : ""}` : undefined;
+  return { diff, hint, state };
+}
+
+/** ✓ for done in game, strike for skipped: these win over the difficulty colour. */
+function StateMark({ state }: { state: QuestState }) {
+  if (state === "done")
+    return (
+      <span aria-hidden="true" className="mr-0.5 font-bold text-done no-underline">
+        ✓
+      </span>
+    );
+  return null;
+}
+
+const STATE_SR: Partial<Record<QuestState, string>> = { done: " (done)", skipped: " (skipped)" };
+
 /** A quest name inside the step's own sentence: `!` accept, `?` turn in, objectives keep the text and gain a live count. */
 function QuestMark({ text, action, ctx }: { text: string; action: QuestAction; ctx: LiveCtx }) {
   const live = chipLive(action, ctx.profile, ctx.quests);
   const unavailable = ctx.profile ? actionUnavailableTag(ctx.profile, action, ctx.quests) : undefined;
   const qid = action.questId;
+  const state = useQuestState(qid, ctx.quests);
+  const look = questLook(qid, ctx, state);
+  const settled = state === "done" || state === "skipped";
+  const settledCls = state === "done" ? "font-medium text-muted line-through decoration-done/60" : "font-medium text-ash-400 line-through";
   if (action.type === "accept" || action.type === "turnin") {
     const glyph = action.type === "accept" ? "!" : "?";
     const verb = action.type === "accept" ? "Accept" : "Turn in";
+    const tone = look.diff ? `${DIFFICULTY_TEXT[look.diff]} ${look.diff === "grey" ? "font-medium" : "font-semibold"}` : "font-semibold text-bronze-300";
     return (
       <>
         <QuestLink
           id={action.questId}
           stepId={ctx.stepId}
-          title={[`${verb} ${action.label}`, unavailable, live.warn].filter(Boolean).join(" · ")}
-          className={`font-semibold text-bronze-300 decoration-bronze-400/50 underline-offset-2 hover:underline ${unavailable ? "line-through opacity-70" : ""}`}
+          title={[`${verb} ${action.label}`, look.hint, unavailable, live.warn].filter(Boolean).join(" · ")}
+          className={`decoration-current/50 underline-offset-2 hover:underline ${settled ? settledCls : tone} ${unavailable && !settled ? "line-through opacity-70" : ""}`}
         >
-          <span data-testid={`mark-${action.type}`} aria-hidden="true" className="mr-0.5 inline-block w-[0.7em] text-center font-bold text-bronze-400">
-            {glyph}
-          </span>
+          <StateMark state={state} />
+          {state !== "done" && (
+            <span data-testid={`mark-${action.type}`} aria-hidden="true" className={`mr-0.5 inline-block w-[0.7em] text-center font-bold ${look.diff || settled ? "" : "text-bronze-400"}`}>
+              {glyph}
+            </span>
+          )}
           <span className="sr-only">{verb}: </span>
-          {text}
+          <span data-testid="quest-name" data-difficulty={look.diff} data-state={state}>
+            {text}
+          </span>
+          <span className="sr-only">{STATE_SR[state] ?? ""}</span>
         </QuestLink>
+        {state === "log" && action.type === "accept" && (
+          <span title="Already in your quest log" className="ml-1 inline-block rounded-sm border border-bronze-500/60 px-1 align-[2px] text-[9px] font-bold uppercase leading-[14px] tracking-wider text-bronze-300">
+            in your log
+          </span>
+        )}
         {live.warn && <span className="ml-1 text-xs text-warn">({live.warn})</span>}
       </>
     );
   }
   const done = countDone(live.count);
-  const name = <span className={`font-medium ${done ? "text-muted line-through" : "text-horde-300"}`}>{text}</span>;
+  const tone = look.diff ? DIFFICULTY_TEXT[look.diff] : "text-horde-300";
+  const name = (
+    <span data-testid="quest-name" data-difficulty={look.diff} data-state={state} className={`font-medium ${settled ? settledCls : done ? "text-muted line-through" : tone}`}>
+      <StateMark state={state} />
+      {text}
+      <span className="sr-only">{STATE_SR[state] ?? ""}</span>
+    </span>
+  );
   return (
     <>
       {qid !== undefined ? (
-        <QuestLink id={qid} stepId={ctx.stepId} className="decoration-horde-300/50 underline-offset-2 hover:underline">
+        <QuestLink id={qid} stepId={ctx.stepId} title={look.hint} className="decoration-current/50 underline-offset-2 hover:underline">
           {name}
         </QuestLink>
       ) : (
         name
       )}
-      {live.count && <Count count={live.count} />}
+      {live.count && !settled && <Count count={live.count} />}
     </>
   );
 }

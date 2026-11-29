@@ -240,6 +240,8 @@ function actionSatisfied(
   const qid = actionQuestId(action);
   if (qid === undefined) return true;
   if (isExcludedAction(profile, qid, quests)) return true;
+  // The player chose to skip this quest (catch-up or the quest drawer): nothing left to do.
+  if (profile.quests[qid] === "skipped") return true;
 
   const avail = questAvailability(qid, profile, quests);
   if (avail === "done") return true;
@@ -597,6 +599,7 @@ export function stepStatus(
 
   for (const action of required) {
     const qid = actionQuestId(action)!;
+    if (profile.quests[qid] === "skipped") continue;
     const avail = questAvailability(qid, profile, quests);
     const info = lookupQuest(quests, qid);
 
@@ -691,14 +694,25 @@ export function applyToggle(
   if (step && stepStatus(profile, step, stepsForQuest, opts.quests).status === "not_applicable") {
     return profile;
   }
-  const done = isStepDone(profile, stepId, stepsForQuest, step, opts.quests);
+  let done = isStepDone(profile, stepId, stepsForQuest, step, opts.quests);
   const qids = step ? turninQuestIds(step) : [];
+  // Unticking a card that skipped quests resolved: bring those quests back.
+  if (done && step) {
+    const skipped = questActions(step)
+      .map(actionQuestId)
+      .filter((id): id is number => id !== undefined && profile.quests[id] === "skipped");
+    if (skipped.length) {
+      profile = applySetQuestsSkipped(profile, skipped, false, now);
+      done = isStepDone(profile, stepId, stepsForQuest, step, opts.quests);
+      if (!done) return profile;
+    }
+  }
 
   if (qids.length > 0) {
     if (!done) {
       let next = setStepDone(profile, stepId, now);
       const quests = { ...next.quests };
-      for (const qid of qids) quests[qid] = "done";
+      for (const qid of qids) if (quests[qid] !== "skipped") quests[qid] = "done";
       next = touch({ ...next, quests }, now);
       return next;
     }
@@ -728,6 +742,27 @@ export function applySetDone(profile: Profile, stepIds: readonly string[], done:
     }
   }
   return changed ? touch({ ...profile, steps }, now) : profile;
+}
+
+/**
+ * Skip (or bring back) quests. A quest the game reports done stays done; bringing back only
+ * clears a skip. Skipped quests count as resolved for step completion and never block.
+ */
+export function applySetQuestsSkipped(profile: Profile, questIds: readonly number[], skipped: boolean, now: number): Profile {
+  const quests = { ...profile.quests };
+  let changed = false;
+  for (const qid of questIds) {
+    if (skipped) {
+      if (quests[qid] === undefined || quests[qid] === "accepted") {
+        quests[qid] = "skipped";
+        changed = true;
+      }
+    } else if (quests[qid] === "skipped") {
+      delete quests[qid];
+      changed = true;
+    }
+  }
+  return changed ? touch({ ...profile, quests }, now) : profile;
 }
 
 export function applyMarkQuestsDone(profile: Profile, questIds: readonly number[], now: number): Profile {

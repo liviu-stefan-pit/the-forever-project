@@ -23,6 +23,7 @@ import { applyMergedProgress, storedMergedStepIsDone } from "../lib/mergedProgre
 import { createProfileEvaluator } from "./visibility";
 import {
   applyMarkQuestsDone,
+  applySetQuestsSkipped,
   applySetDone,
   applyToggle,
   buildStepIndexes,
@@ -1487,6 +1488,24 @@ export function createProfileEngine(opts: EngineOptions = {}) {
     },
     markQuestsDone(questIds: readonly number[]): void {
       mutateActive((p) => applyMarkQuestsDone(p, questIds, now()));
+    },
+    /** Undo for a manual "I already did it": the quest goes back to open (or skipped). */
+    unmarkQuestsDone(questIds: readonly number[], toSkipped = false): void {
+      mutateActive((p) => {
+        const quests = { ...p.quests };
+        let changed = false;
+        for (const id of questIds) {
+          if (quests[id] !== "done") continue;
+          if (toSkipped) quests[id] = "skipped";
+          else delete quests[id];
+          changed = true;
+        }
+        return changed ? { ...p, quests, updatedAt: now() } : p;
+      });
+    },
+    /** Skip quests (true) or bring skipped ones back (false). Done quests are left alone. */
+    setQuestsSkipped(questIds: readonly number[], skipped: boolean): void {
+      mutateActive((p) => applySetQuestsSkipped(p, questIds, skipped, now()));
     },
     /**
      * Apply a game export to the active profile.

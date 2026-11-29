@@ -10,6 +10,7 @@ import { SearchDialog } from "./SearchDialog";
 import { DrawerNav } from "./MainNav";
 import { Timeline } from "./Timeline";
 import { TopBar } from "./TopBar";
+import { ToastHost } from "../ui/Toast";
 import { resetScrollIfPathChanged } from "./scrollReset";
 
 function Drawer({ onClose }: { onClose: () => void }) {
@@ -113,6 +114,7 @@ export function AppShell() {
         </div>
         {drawerOpen && <Drawer onClose={closeDrawer} />}
         {searchOpen && <SearchDialog />}
+        <ToastHost />
       </div>
     </UiContext.Provider>
     </GameSyncProvider>
