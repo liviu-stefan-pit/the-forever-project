@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { GuideIndex, Profile } from "../data/schema";
-import { buildPayload, decodePayload, encodePayload, indexStepIds, MAX_QR_URL, payloadToProfileJson } from "./transferCode";
+import { buildPayload, decodePayload, encodePayload, indexBuildKey, indexStepIds, MAX_QR_URL, payloadMatchesIndex, payloadToProfileJson } from "./transferCode";
 
 const index = JSON.parse(readFileSync(join(__dirname, "../../public/data/guide_index.json"), "utf8")) as GuideIndex;
 
@@ -51,6 +51,34 @@ describe("transfer code", () => {
     expect(back.professions).toEqual(["Mining", "Skinning"]);
     expect(back.options.dungeons).toBe(true);
     expect(back.addedQuests).toEqual([123]);
+  });
+
+  it("keys the build on the step list, not the build time", () => {
+    const rebuilt = { ...index, generatedAt: "2030-01-01T00:00:00.000Z" };
+    expect(indexBuildKey(rebuilt)).toBe(indexBuildKey(index));
+    const changed = { ...index, entries: [{ ...index.entries![0]!, stepIds: [...index.entries![0]!.stepIds, "new-step"] }, ...index.entries!.slice(1)] };
+    expect(indexBuildKey(changed)).not.toBe(indexBuildKey(index));
+  });
+
+  it("still adds the profile from another step list, without step ticks", async () => {
+    const p = profileAtLevel40();
+    const payload = { ...buildPayload(p, index), build: "something-else" };
+    expect(payloadMatchesIndex(payload, index)).toBe(false);
+    const back = JSON.parse(payloadToProfileJson(payload, index, 5)) as Profile;
+    expect(back.name).toBe("Grommash");
+    expect(back.level).toBe(40);
+    expect(back.steps).toEqual({});
+    expect(back.current).toBeUndefined();
+    expect(back.quests).toEqual(p.quests);
+  });
+
+  it("opens a code made by an older deploy (timestamp build)", async () => {
+    // A real link from a PC: Troll Hunter, level 29, no ticks yet.
+    const code =
+      "LY47DsIwEESvgqbeIMcKKNkTUNCRis7JWmDF2MH5NCh3R_lUbzTzivlhBueEZnJewNBKX7M8z3RZq4KLgpU-V5fyCUIwHwvGo3P96R6NuPACIZl2besUvQeh9QMYtymMNoHg7Ww9WFeEFKdxNRvjTWitgBD7EfxD3B68wYogYLUQJIbVBWHoXL-nrxw0B4edRsRu0_IH";
+    const payload = await decodePayload(code);
+    const back = JSON.parse(payloadToProfileJson(payload, index, 5)) as Profile;
+    expect(back).toMatchObject({ name: "Skip Loading", race: "Troll", cls: "Hunter", level: 29, routeStyle: "balanced" });
   });
 
   it("rejects junk", async () => {

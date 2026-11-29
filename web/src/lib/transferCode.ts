@@ -2,8 +2,10 @@
  * Move a profile to another device with a link (shown as a QR code). No server: the profile travels
  * inside the link's hash. To fit a QR code it is packed tight:
  *
- * - done / skipped steps as two bitsets over every step id in `guide_index.json` (both devices
- *   must have the same data build: `build` carries the index's `generatedAt`);
+ * - done / skipped steps as two bitsets over every step id in `guide_index.json`. The bits only
+ *   line up when both devices have the same step list, so `build` carries a hash of it
+ *   (`indexBuildKey`). A redeploy with the same steps keeps the hash; when it differs the phone
+ *   still adds the profile, just without the step ticks (quest states carry over by quest id);
  * - quest states as delta-encoded sorted id lists;
  * - the whole thing JSON → deflate-raw → base64url.
  *
@@ -36,6 +38,32 @@ export interface TransferPayload {
 /** Every step id in the index, in index order (the bitset positions). */
 export function indexStepIds(index: GuideIndex): string[] {
   return (index.entries ?? []).flatMap((e) => e.stepIds);
+}
+
+/**
+ * Version of the step list the bitsets are laid over: FNV-1a over every step id in index order.
+ * Not `generatedAt`, which changes on every build even when no step changed.
+ */
+export function indexBuildKey(index: GuideIndex): string {
+  const ids = indexStepIds(index);
+  if (!ids.length) return index.generatedAt;
+  let h = 0x811c9dc5;
+  for (const id of ids) {
+    for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 0x01000193);
+    h = Math.imul(h ^ 10, 0x01000193);
+  }
+  return `s${ids.length.toString(36)}-${(h >>> 0).toString(36)}`;
+}
+
+/** The payload has step ticks (done or skipped) to place. */
+export function payloadHasStepTicks(p: TransferPayload): boolean {
+  return /[1-9a-f]/.test(p.done) || /[1-9a-f]/.test(p.skip);
+}
+
+/** The payload's step bitsets can be read against this device's index. */
+export function payloadMatchesIndex(p: TransferPayload, index: GuideIndex): boolean {
+  // `generatedAt`: codes made before `indexBuildKey`, on the same deploy.
+  return p.build === indexBuildKey(index) || p.build === index.generatedAt;
 }
 
 function toHexBits(ids: readonly string[], has: (id: string) => boolean): string {
@@ -84,7 +112,7 @@ export function buildPayload(profile: Profile, index: GuideIndex): TransferPaylo
       .map(([k]) => Number(k));
   return {
     v: 1,
-    build: index.generatedAt,
+    build: indexBuildKey(index),
     name: profile.name,
     race: profile.race,
     cls: profile.cls,
@@ -103,12 +131,19 @@ export function buildPayload(profile: Profile, index: GuideIndex): TransferPaylo
   };
 }
 
-/** A profile JSON (the shape `importParsed` takes) rebuilt from a payload. */
+/**
+ * A profile JSON (the shape `importParsed` takes) rebuilt from a payload. When the payload was made
+ * on another step list (`payloadMatchesIndex` false), step ticks and the current step are dropped;
+ * everything else, quest states included, is kept.
+ */
 export function payloadToProfileJson(p: TransferPayload, index: GuideIndex, now: number): string {
   const ids = indexStepIds(index);
+  const sameSteps = payloadMatchesIndex(p, index);
   const steps: Profile["steps"] = {};
-  for (const id of fromHexBits(ids, p.done)) steps[id] = { done: true, at: now };
-  for (const id of fromHexBits(ids, p.skip)) steps[id] = { skipped: true, at: now };
+  if (sameSteps) {
+    for (const id of fromHexBits(ids, p.done)) steps[id] = { done: true, at: now };
+    for (const id of fromHexBits(ids, p.skip)) steps[id] = { skipped: true, at: now };
+  }
   const quests: Profile["quests"] = {};
   for (const id of deltaDecode(p.qd)) quests[id] = "done";
   for (const id of deltaDecode(p.qa)) quests[id] = "accepted";
@@ -125,7 +160,7 @@ export function payloadToProfileJson(p: TransferPayload, index: GuideIndex, now:
     steps,
     quests,
     addedQuests: deltaDecode(p.added),
-    current: p.cur ? { guide: p.cur[0], step: p.cur[1] } : undefined,
+    current: p.cur && sameSteps ? { guide: p.cur[0], step: p.cur[1] } : undefined,
   });
 }
 
