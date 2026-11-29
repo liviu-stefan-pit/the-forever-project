@@ -262,7 +262,14 @@ proves it happened**. Opening, reading or closing a window never changes progres
 | Trainer, vendor, other "soft" actions | **Never automatic.** When the trainer/vendor window closes at the right NPC, the card shows "Trained? ✓" as a one-click suggestion | — |
 
 **Undo by the game.** Proof is re-checked, so a tick also goes away when the game says so:
-- Abandon Q → its accept step opens again (it is not "done" and not "skipped").
+- Accept Q, then abandon it (or it fails / times out) → the accept step is **unticked**, and so are the
+  objective steps of Q (the game resets their progress). Steps that depend on Q (its turn-in, its follow-up
+  quests) go back to "not available yet". The quest then **counts as skipped by choice**: it shows in
+  *Behind you* labelled "abandoned", so the player can go back for it with one click, but the cursor does not
+  jump back. The toast says "Abandoned Discipline — step 12 reopened · Undo" (Undo here only restores the
+  tick in our UI; it cannot re-accept the quest). Accepting it again later ticks it again by proof.
+- If the route had already moved past Q, nothing else moves; the abandoned quest just joins the skipped list.
+  If Q was the current step, the card shows it again ("Accept Discipline again from Executor Zygand").
 - `QUEST_REMOVED` without the completed flag → it was abandoned, not turned in. Because Forever's
   `QUEST_TURNED_IN` can be late or missing, the addon re-checks `IsQuestFlaggedCompleted` for up to 60 s
   (1 s, then backing off) before deciding.
@@ -397,7 +404,8 @@ growth in `collectgarbage("count")` beyond a small bound.
    catch-up queue order, last-3 grouping), event coalescing (QUEST_TURNED_IN missing → QUEST_REMOVED path).
    **"No false ticks" suite (§7.5):** open/close a quest giver, read quest text, open the reward screen and
    close it, talk to the innkeeper/flight master without acting → assert nothing changed. Then abandon a quest
-   → its accept step reopens; manual untick survives a `QUEST_LOG_UPDATE`.
+   → its accept and objective steps untick, it appears in Behind you as "abandoned", the cursor stays;
+   re-accepting ticks it again; manual untick survives a `QUEST_LOG_UPDATE`.
 3. **Perf test** (§9) in CI.
 4. **CI:** add the addon to "Addons: Lua checks" (luac, TOC check, tests) and a "data is up to date" check.
 5. **In-game checklist per release:** fresh Orc, Tauren, Undead and Skyborne to level 6; arrow direction
