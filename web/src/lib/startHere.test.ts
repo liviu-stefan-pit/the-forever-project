@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Guide, Step } from "../data/schema";
-import { chainFor, guideForLevel, startPlan, stepForLevel } from "./startHere";
+import type { Guide, GuideIndex, Step } from "../data/schema";
+import { chainFor, guideForLevel, levelStartCursor, levelStartGuide, startPlan, stepForLevel } from "./startHere";
 import { fmtPlayTime, minutesToSixty } from "./timeEstimate";
 
 const entries = [
@@ -57,5 +57,21 @@ describe("time estimates", () => {
     expect(fmtPlayTime(40)).toBe("40 min");
     expect(fmtPlayTime(299)).toBe("5 h");
     expect(fmtPlayTime(6600)).toBe("110 h");
+  });
+});
+
+describe("imported character start", () => {
+  const index = { generatedAt: "", brackets: [], starts: [], entries } as unknown as GuideIndex;
+
+  it("stays at the race start for level 1 and skips ahead otherwise", () => {
+    expect(levelStartGuide(index, "durotar-1-12", undefined, "balanced")).toBe("durotar-1-12");
+    expect(levelStartGuide(index, "durotar-1-12", 1, "balanced")).toBe("durotar-1-12");
+    expect(levelStartGuide(index, "durotar-1-12", 14, "balanced")).toBe("barrens-12-20");
+  });
+
+  it("puts the cursor on the step for the level", async () => {
+    const load = async () => barrens;
+    expect(await levelStartCursor(index, "durotar-1-12", 1, "balanced", () => true, load)).toBeUndefined();
+    expect(await levelStartCursor(index, "durotar-1-12", 14, "balanced", () => true, load)).toEqual({ guide: "barrens-12-20", step: "b2" });
   });
 });

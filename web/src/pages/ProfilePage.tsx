@@ -7,7 +7,11 @@ import { EmptyState, ErrorState } from "../components/ui/States";
 import { PhoneTransferPanel } from "../components/PhoneTransferPanel";
 import { parseGuideWebExport, type GameExportCharacter } from "../state/luaExport";
 import { exportProfile } from "../state/profileStore";
-import { useProfileApi } from "../state/profile";
+import { pickRaceStart, useProfileApi } from "../state/profile";
+import { useProgressActions } from "../state/progress";
+import { createProfileEvaluator } from "../state/visibility";
+import { loadGuide, loadGuideIndex } from "../data/loader";
+import { levelStartCursor } from "../lib/startHere";
 import { requestPersistentStorage, type PersistState } from "../state/persistStorage";
 import { CLASS_KEYS, PRIMARY_PROFESSIONS, ROLES, SECONDARY_PROFESSIONS } from "../../../contracts/schema";
 import { ROLE_LABEL } from "../lib/profileExtras";
@@ -62,6 +66,7 @@ function downloadJson(filename: string, text: string) {
 
 export function ProfilePage() {
   const api = useProfileApi();
+  const progress = useProgressActions();
   const [name, setName] = useState("");
   const [race, setRace] = useState<RaceKey>("Orc");
   const [cls, setCls] = useState<ClassKey>("Warrior");
@@ -471,8 +476,27 @@ export function ProfilePage() {
                   const luaPreview = luaChars[luaPick] ?? luaChars[0];
                   if (!luaPreview) return;
                   if (luaPreview.race && luaPreview.cls) {
-                    api.importGameCharacter(luaPreview, luaMark);
+                    const imported = api.importGameCharacter(luaPreview, luaMark);
                     setLuaChars(null);
+                    // Not level 1: put the reader where this character is on the route, not at the race start.
+                    void loadGuideIndex()
+                      .then((index) => {
+                        const start = pickRaceStart(index, imported.race);
+                        if (!start) return undefined;
+                        const vis = createProfileEvaluator({
+                          race: imported.race,
+                          cls: imported.cls,
+                          role: imported.role,
+                          routeStyle: imported.routeStyle,
+                          dungeons: imported.options.dungeons ?? false,
+                          showOptional: imported.options.showOptional,
+                        });
+                        return levelStartCursor(index, start.firstGuide, imported.level, imported.routeStyle, (s) => vis.step(s).visible, loadGuide);
+                      })
+                      .then((cursor) => {
+                        if (cursor && api.active?.id === imported.id) progress.setCurrent(cursor);
+                      })
+                      .catch(() => {});
                     return;
                   }
                   setName(luaPreview.name ?? luaPreview.key);

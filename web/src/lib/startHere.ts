@@ -69,3 +69,31 @@ export function startPlan(chain: readonly string[], entries: readonly Entry[], g
   }
   return { guide: guide.slug, step, doneIds };
 }
+
+/**
+ * The guide a character at `level` should be in on their race's chain. Level 1 (or unknown) is the
+ * race start.
+ */
+export function levelStartGuide(index: GuideIndex, firstGuide: string, level: number | undefined, route: RouteStyle): string {
+  if (!level || level <= 1 || !index.entries) return firstGuide;
+  return guideForLevel(chainFor(firstGuide, route), index.entries, level, route) ?? firstGuide;
+}
+
+/**
+ * Where a freshly imported (not level 1) character should start reading: the guide for their level and
+ * the first step there the XP sim puts at their level. Undefined for level 1.
+ */
+export async function levelStartCursor(
+  index: GuideIndex,
+  firstGuide: string,
+  level: number | undefined,
+  route: RouteStyle,
+  visible: (s: Step) => boolean,
+  load: (slug: string) => Promise<Guide>,
+): Promise<{ guide: string; step: string } | undefined> {
+  if (!level || level <= 1) return undefined;
+  const slug = levelStartGuide(index, firstGuide, level, route);
+  const guide = await load(slug);
+  const step = stepForLevel(guide, level, route, visible);
+  return step ? { guide: slug, step: step.id } : undefined;
+}

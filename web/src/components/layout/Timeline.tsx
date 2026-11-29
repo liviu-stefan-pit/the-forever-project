@@ -1,7 +1,10 @@
 /** Left level timeline: 1→60 scale, race start, brackets → guides with progress rings. */
-import { memo } from "react";
+import { memo, useEffect, useMemo } from "react";
 import { NavLink } from "react-router";
 import { guideTitleOf, useGuideIndex } from "../../data/hooks";
+import { loadGuide } from "../../data/loader";
+import type { GuideIndex, RouteStyle } from "../../data/schema";
+import { chainFor } from "../../lib/startHere";
 import { parseRange, levelToFraction } from "../../lib/levels";
 import { isBalancedOnlyPack } from "../../lib/nextGuide";
 import { useCurrentGuideSlug, useGuideCompletion, useRouteStyle } from "../../state/progress";
@@ -18,6 +21,7 @@ const GuideRow = memo(function GuideRow({
   collapsed,
   current,
   offRoute,
+  otherRace,
   tested,
 }: {
   slug: string;
@@ -26,14 +30,16 @@ const GuideRow = memo(function GuideRow({
   current: boolean;
   /** On speedrun, Silverpine is not part of the route — dimmed but still clickable. */
   offRoute: boolean;
+  /** Another race's starting zone (or its follow-up): not on this character's chain — dimmed, tagged, no ring. */
+  otherRace: boolean;
   /** The pack's status is play-tested: a small green "Tested" tag next to the name (a check would read as "you finished it"). */
   tested: boolean;
 }) {
   const stats = useGuideCompletion(slug, { defer: true });
-  const value = stats && stats.total > 0 ? stats.done / stats.total : undefined;
+  const value = !otherRace && stats && stats.total > 0 ? stats.done / stats.total : undefined;
   const pct = value === undefined ? undefined : Math.round(value * 100);
-  const stepsLabel = stats && stats.total > 0 ? `${stats.done}/${stats.total} steps` : undefined;
-  const titleBits = [name, tested ? PLAYTESTED_LABEL : undefined, offRoute ? "Balanced" : undefined, pct !== undefined ? `${pct}%` : undefined].filter(Boolean);
+  const stepsLabel = otherRace ? "Other race's start" : stats && stats.total > 0 ? `${stats.done}/${stats.total} steps` : undefined;
+  const titleBits = [name, tested ? PLAYTESTED_LABEL : undefined, offRoute ? "Balanced" : undefined, otherRace ? "Other race" : undefined, pct !== undefined ? `${pct}%` : undefined].filter(Boolean);
 
   return (
     <li>
@@ -42,7 +48,7 @@ const GuideRow = memo(function GuideRow({
         title={collapsed ? titleBits.join(" · ") : undefined}
         className={({ isActive }) =>
           `group relative flex items-center gap-2.5 rounded-sm py-1.5 transition ${collapsed ? "justify-center px-1" : "px-2"} ${
-            offRoute ? "opacity-55" : ""
+            (offRoute || otherRace) && !isActive ? "opacity-55" : ""
           } ${
             isActive ? "bg-horde-700/40 text-ink" : current ? "text-ink hover:bg-canvas/50" : "text-bronze-300/70 hover:bg-canvas/50 hover:text-ink"
           }`
@@ -69,9 +75,10 @@ const GuideRow = memo(function GuideRow({
                 </span>
               )}
             </span>
+            {/* Always one line tall, so rows do not jump (and the hover move to the next row) when counts load. */}
             <span className="block text-[10px] text-bronze-500/80">
-              {stepsLabel ?? ""}
-              {current && <span className="text-bronze-400"> · you are here</span>}
+              {stepsLabel ?? "\u00a0"}
+              {current && <span className="text-bronze-400">{stepsLabel ? " · " : ""}you are here</span>}
             </span>
           </span>
         )}
@@ -98,12 +105,62 @@ function LevelScale({ level }: { level: number }) {
   );
 }
 
+/**
+ * Guides on this character's chain up to their level. Progress rings need a guide's JSON, so without this
+ * only the guide you opened shows its count (imported characters looked like they had done nothing else).
+ */
+function guidesToPrefetch(index: GuideIndex, chain: readonly string[], level: number, route: RouteStyle): string[] {
+  const bySlug = new Map((index.entries ?? []).map((e) => [e.slug, e]));
+  return chain.filter((slug) => {
+    const e = bySlug.get(slug);
+    const from = e?.startLevel?.[route] ?? e?.minLevel;
+    return from === undefined || Math.floor(from) <= level;
+  });
+}
+
+function usePrefetchGuides(slugs: readonly string[]) {
+  const key = slugs.join(",");
+  useEffect(() => {
+    if (!key) return;
+    let alive = true;
+    const queue = key.split(",");
+    const idle = (fn: () => void) =>
+      typeof requestIdleCallback === "function" ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 50);
+    // One at a time, when the page is idle: each loaded guide re-indexes the progress engine.
+    const next = () => {
+      const slug = queue.shift();
+      if (!alive || !slug) return;
+      loadGuide(slug).then(
+        () => idle(next),
+        () => idle(next),
+      );
+    };
+    idle(next);
+    return () => {
+      alive = false;
+    };
+  }, [key]);
+}
+
 export function Timeline({ collapsed = false, onToggleCollapsed }: { collapsed?: boolean; onToggleCollapsed?: () => void }) {
   const indexRes = useGuideIndex();
   const currentSlug = useCurrentGuideSlug();
   const routeStyle = useRouteStyle();
   const profile = useActiveProfileSummary();
   const pos = useRoutePosition();
+  const index = indexRes.status === "ready" ? indexRes.data : undefined;
+  const myStart = index ? pickRaceStart(index, profile?.race) : undefined;
+  const chain = useMemo(() => (myStart ? chainFor(myStart.firstGuide, routeStyle) : []), [myStart, routeStyle]);
+  // Both route styles' lists: a balanced-only pack (Silverpine) is dimmed as "Balanced", not as another race's.
+  const anyStyleChain = useMemo(
+    () => new Set(myStart ? [...chainFor(myStart.firstGuide, "balanced"), ...chainFor(myStart.firstGuide, "speedrun")] : []),
+    [myStart],
+  );
+  const prefetch = useMemo(
+    () => (index && profile ? guidesToPrefetch(index, chain, Math.max(pos.level, profile.level ?? 1), routeStyle) : []),
+    [index, profile, chain, pos.level, routeStyle],
+  );
+  usePrefetchGuides(prefetch);
 
   return (
     <nav aria-label="Level timeline" className="flex h-full flex-col">
@@ -156,7 +213,7 @@ export function Timeline({ collapsed = false, onToggleCollapsed }: { collapsed?:
                         <NavLink
                           to={`/guide/${s.firstGuide}`}
                           className={`flex items-center gap-2 rounded-sm border px-2.5 py-2 text-[13px] transition ${
-                            mine ? "border-horde-500/40 bg-horde-700/25 text-bronze-300" : "border-transparent text-bronze-500/80 hover:border-stroke hover:text-ink"
+                            mine ? "border-bronze-500/40 text-bronze-300" : "border-transparent text-bronze-500/80 hover:border-stroke hover:text-ink"
                           }`}
                         >
                           <Icon name="flag" className="h-3.5 w-3.5 shrink-0" />
@@ -190,7 +247,8 @@ export function Timeline({ collapsed = false, onToggleCollapsed }: { collapsed?:
                         name={guideTitleOf(indexRes.data, slug)}
                         collapsed={collapsed}
                         current={slug === currentSlug}
-                        offRoute={routeStyle === "speedrun" && isBalancedOnlyPack(slug)}
+                        offRoute={routeStyle === "speedrun" && isBalancedOnlyPack(slug) && anyStyleChain.has(slug)}
+                        otherRace={!!profile && anyStyleChain.size > 0 && !anyStyleChain.has(slug)}
                         tested={indexRes.data.entries?.find((e) => e.slug === slug)?.status === "play-tested"}
                       />
                     ))}

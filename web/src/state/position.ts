@@ -1,19 +1,21 @@
 /**
- * Where the reader is on the 1→60 route: current guide, estimated level, bracket and
+ * Where the reader is on the 1→60 route: current guide (cursor, else the guide for the
+ * character's level on their race's chain), estimated level, bracket and
  * overall fraction. Cheap: only the current guide is loaded (lazy), other guides use
  * their slug's level range.
  */
 import { dataOf, useGuide, useGuideIndex } from "../data/hooks";
 import type { Guide, GuideIndex, Step } from "../data/schema";
 import { bracketOf, estimateLevel, levelToFraction, slugRange } from "../lib/levels";
-import { useCurrentCursor, useEngine, useGuideCompletion } from "./progress";
+import { levelStartGuide } from "../lib/startHere";
+import { useCurrentCursor, useEngine, useGuideCompletion, useRouteStyle } from "./progress";
 import { countsInProgress } from "./stepRequirement";
 import { pickRaceStart, useActiveProfileSummary } from "./profile";
 import { useVisibility, type VisibilityEvaluator } from "./visibility";
 
 export interface RoutePosition {
   index?: GuideIndex;
-  /** Current guide slug (cursor, else the race start). */
+  /** Current guide slug (cursor, else the guide for the character's level on their race's chain). */
   guideSlug?: string;
   guide?: Guide;
   stepId?: string;
@@ -77,7 +79,10 @@ export function useRoutePosition(): RoutePosition {
   const vis = useVisibility();
   const profile = useActiveProfileSummary();
   const engine = useEngine();
-  const guideSlug = cursor?.guide ?? (index ? pickRaceStart(index, profile?.race)?.firstGuide : undefined);
+  const routeStyle = useRouteStyle();
+  // No cursor yet: the race start for a new character, the guide for their level otherwise.
+  const start = index ? pickRaceStart(index, profile?.race) : undefined;
+  const guideSlug = cursor?.guide ?? (index && start ? levelStartGuide(index, start.firstGuide, profile?.level, routeStyle) : undefined);
   const guide = dataOf(useGuide(guideSlug));
   const completion = useGuideCompletion(guideSlug, { defer: true });
 

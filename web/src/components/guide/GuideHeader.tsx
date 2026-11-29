@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { dataOf, useGuide } from "../../data/hooks";
+import { dataOf, guideTitleOf, useGuide } from "../../data/hooks";
 import type { Guide, GuideIndex, Insights } from "../../data/schema";
 import { bracketOf } from "../../lib/levels";
 import { START_AT_TOP_STATE } from "../../lib/guideList";
@@ -10,7 +10,9 @@ import {
   successorSlug,
 } from "../../lib/nextGuide";
 import { fmtPlayTime, guideMinutes } from "../../lib/timeEstimate";
-import { useGuideCompletion, useRouteStyle } from "../../state/progress";
+import { useCurrentGuideSlug, useGuideCompletion, useRouteStyle } from "../../state/progress";
+import { pickRaceStart, useActiveProfileSummary } from "../../state/profile";
+import { chainFor, levelStartGuide } from "../../lib/startHere";
 import { StatusBadge } from "../ui/ExperimentalBadge";
 import { Icon } from "../ui/Icon";
 import { ProgressRing } from "../ui/ProgressRing";
@@ -56,6 +58,7 @@ export function GuideHeader({
   const entry = index?.entries?.find((e) => e.slug === guide.slug);
   const status = guide.status ?? entry?.status;
   const playtested = guide.playtested ?? entry?.playtested;
+  const otherRace = useOtherRaceStart(guide.slug, index);
 
   return (
     <header className="panel-animate space-y-4">
@@ -112,6 +115,8 @@ export function GuideHeader({
         </div>
       </div>
 
+      {otherRace && <OtherRaceNotice guideName={guide.displayName} {...otherRace} />}
+
       {(bonusCount > 0 || nextSlug) && (
         <div className="flex flex-wrap gap-2 text-xs">
           {bonusCount > 0 && (
@@ -161,5 +166,39 @@ export function ZoneList({ zones }: { zones: readonly string[] }) {
     <span className="min-w-0 break-words" title={unique.join(", ")}>
       {unique.slice(0, ZONE_LIST_MAX).join(", ")} <span className="text-bronze-500/80">+{rest} more</span>
     </span>
+  );
+}
+
+/**
+ * This guide is another race's start (or its follow-up) and not on the active character's chain: its
+ * steps are race-filtered away, so the reader would otherwise look empty for no stated reason.
+ */
+function useOtherRaceStart(slug: string, index: GuideIndex | undefined) {
+  const profile = useActiveProfileSummary();
+  const cursorGuide = useCurrentGuideSlug();
+  const routeStyle = useRouteStyle();
+  if (!index || !profile?.race) return undefined;
+  const mine = pickRaceStart(index, profile.race);
+  if (!mine) return undefined;
+  const myChain = [...chainFor(mine.firstGuide, "balanced"), ...chainFor(mine.firstGuide, "speedrun")];
+  if (myChain.includes(slug)) return undefined;
+  const owner = index.starts.find((s) => [...chainFor(s.firstGuide, "balanced"), ...chainFor(s.firstGuide, "speedrun")].includes(slug));
+  if (!owner) return undefined;
+  const mySlug =
+    cursorGuide && myChain.includes(cursorGuide) ? cursorGuide : levelStartGuide(index, mine.firstGuide, profile.level, routeStyle);
+  return { ownerRaces: owner.race.join(" / "), myRace: profile.race, mySlug, myGuide: guideTitleOf(index, mySlug) };
+}
+
+function OtherRaceNotice({ guideName: name, ownerRaces, myRace, mySlug, myGuide }: { guideName: string; ownerRaces: string; myRace: string; mySlug: string; myGuide: string }) {
+  return (
+    <div role="note" data-testid="other-race-notice" className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-sm border border-bronze-500/40 bg-bronze-900/30 px-3 py-2.5 text-sm text-bronze-200">
+      <Icon name="flag" className="h-4 w-4 shrink-0 text-bronze-400" />
+      <span className="min-w-0 flex-1">
+        {name} is the {ownerRaces} starting route. Your {myRace} does not run it, so its race-only steps are hidden.
+      </span>
+      <Link to={`/guide/${mySlug}`} className="inline-flex items-center gap-1.5 rounded-sm border border-bronze-500/60 px-2.5 py-1 text-xs text-ink hover:border-bronze-400 hover:text-bronze-300">
+        Go to your guide: {myGuide} <Icon name="arrowRight" className="h-3.5 w-3.5" />
+      </Link>
+    </div>
   );
 }
