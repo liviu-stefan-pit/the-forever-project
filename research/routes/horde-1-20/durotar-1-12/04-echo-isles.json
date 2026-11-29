@@ -1,16 +1,18 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "durotar-1-12",
- "title": "Echo Isles",
+ "title": "Echo Isles trip",
  "steps": [
   {
    "id": "durotar-1-12:094",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Run back south to Sen'jin with Practical Prey and Minshina's Skull ready to finish"
+       "t": "South along the road. Ukor (52.1, 68.3): turn in Ukor's Lost Pack."
       }
      ]
     }
@@ -20,11 +22,16 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 56,
-      "y": 74.7,
+      "x": 52.06,
+      "y": 68.31,
       "zone": "Durotar",
       "exact": true
      }
+    },
+    {
+     "type": "turnin",
+     "questId": 96876,
+     "label": "Ukor's Lost Pack"
     }
    ],
    "conditions": [],
@@ -34,19 +41,19 @@
    ],
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=96876",
+     "label": "Wowhead quest 96876 (Ukor's Lost Pack)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Run back south to Sen'jin with Practical Prey and Minshina's Skull ready to finish.",
-     "sources": [],
-     "verified": true
-    }
-   ]
+   "verified": false
   },
   {
    "id": "durotar-1-12:100",
@@ -57,7 +64,28 @@
     {
      "segments": [
       {
-       "t": "Complete Bloodtalon Matriarch"
+       "t": "Coast trip, level ~8.8: go east past Sen'jin to the north-east beach (67-70, 69-75):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bloodtalon Matriarch (level 9, 68.8, 71.8): kill her for the Bloodtalon Matriarch Eggs."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Break a Few Eggs: 3 Taillasher Eggs. The nests are right here around the Matriarch (68-70, 70-75) and further down the coast."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then follow the beach south: Practical Prey, 4 Durotar Tiger Furs from the Durotar Tigers and Shal'ma (59-70, 78-90)."
       }
      ]
     }
@@ -67,8 +95,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 68.8,
-      "y": 71.8,
+      "x": 68.81,
+      "y": 71.78,
       "zone": "Durotar",
       "exact": true
      }
@@ -76,50 +104,67 @@
     {
      "type": "complete",
      "questId": 97223,
-     "objective": 1,
      "label": "Bloodtalon Matriarch"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 68.4,
+      "y": 71.9,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 815,
+     "label": "Break a Few Eggs"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 64.4,
+      "y": 84.8,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 817,
+     "label": "Practical Prey"
     }
    ],
    "conditions": [],
    "routes": [
-    "balanced"
+    "balanced",
+    "speedrun"
    ],
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
+     "url": "https://www.wowhead.com/classic/quest=97223",
+     "label": "Wowhead quest 97223 (Bloodtalon Matriarch)"
     },
     {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
+     "url": "https://www.wowhead.com/classic/quest=815",
+     "label": "Wowhead quest 815 (Break a Few Eggs)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=817",
+     "label": "Wowhead quest 817 (Practical Prey)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Kill the Bloodtalon Matriarch (level 9) for her eggs; raptors are along the south-east coast.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -145,73 +190,7 @@
       }
      ],
      "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:097",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Break a Few Eggs"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 68,
-      "y": 80.4,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
-    {
-     "type": "complete",
-     "questId": 815,
-     "objective": 1,
-     "label": "Break a Few Eggs"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=815",
-     "label": "Wowhead Classic quest 815"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The Taillasher Eggs sit in raptor nests on the south-east coast near the Echo Isles. Grab them while you are down here.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=815",
-       "label": "Wowhead Classic quest 815"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
     {
      "kind": "object",
      "objectId": 3240,
@@ -229,6 +208,31 @@
       }
      ],
      "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3121
+     ],
+     "name": "Durotar Tiger (Durotar Tiger Fur)",
+     "mapId": 1411,
+     "zone": "Durotar",
+     "center": {
+      "x": 64.4,
+      "y": 84.8
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3121",
+       "label": "Wowhead Classic NPC 3121"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=4892",
+       "label": "Wowhead Classic item 4892"
+      }
+     ],
+     "verified": true
     }
    ]
   },
@@ -239,7 +243,28 @@
     {
      "segments": [
       {
-       "t": "Complete Zalazane"
+       "t": "Echo Isles (wade across from 63, 82), level ~9.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Forgotten Loa Idols: loot 8 idols scattered on the island (65-69, 82-88)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zalazane: kill 8 Voodoo Trolls and 8 Hexed Trolls, then Zalazane himself (level 10, 67.6, 87.8) for his head."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Minshina's Skull: the Imprisoned Darkspear circle is right next to Zalazane (67.5, 87.8)."
       }
      ]
     }
@@ -249,8 +274,23 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
+      "x": 67.0,
+      "y": 84.1,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 97225,
+     "label": "Forgotten Loa Idols"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
       "x": 67.7,
-      "y": 84,
+      "y": 84.0,
       "zone": "Durotar",
       "exact": true
      }
@@ -258,20 +298,45 @@
     {
      "type": "complete",
      "questId": 826,
-     "objective": 1,
-     "label": "Zalazane"
+     "label": "Zalazane",
+     "objective": 1
     },
     {
      "type": "complete",
      "questId": 826,
-     "objective": 2,
-     "label": "Zalazane"
+     "label": "Zalazane",
+     "objective": 2
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 67.55,
+      "y": 87.81,
+      "zone": "Durotar",
+      "exact": true
+     }
     },
     {
      "type": "complete",
      "questId": 826,
-     "objective": 3,
-     "label": "Zalazane"
+     "label": "Zalazane",
+     "objective": 3
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 67.45,
+      "y": 87.84,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 808,
+     "label": "Minshina's Skull"
     }
    ],
    "conditions": [],
@@ -281,84 +346,38 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=826",
-     "label": "Wowhead Classic quest 826"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=97225",
+     "label": "Wowhead quest 97225 (Forgotten Loa Idols)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=826",
+     "label": "Wowhead quest 826 (Zalazane)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=808",
+     "label": "Wowhead quest 808 (Minshina's Skull)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Zalazane is a caster on the Echo Isles surrounded by hexed trolls. Clear the trolls around him first, then fight him alone.",
+     "text": "Zalazane hexes and heals. Clear the trolls around his hut before you pull him.",
      "sources": [
       {
-       "url": "https://www.wowhead.com/classic/quest=826",
-       "label": "Wowhead Classic quest 826"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
       }
      ],
-     "verified": true
-    },
-    {
-     "kind": "general",
-     "text": "Pull the guards one at a time, then take Zalazane with interrupts ready.",
-     "roles": [
-      "tank"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=826",
-       "label": "Wowhead Classic quest 826"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "general",
-     "text": "Group with someone if you can; solo, kill him slowly and keep your mana for heals.",
-     "roles": [
-      "healer"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=826",
-       "label": "Wowhead Classic quest 826"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "general",
-     "text": "Burst him down. If you are a melee class, use your stun when his health gets low so he cannot heal.",
-     "roles": [
-      "dps"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=826",
-       "label": "Wowhead Classic quest 826"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
+     "verified": false
     }
    ],
    "pins": [
@@ -436,163 +455,7 @@
       }
      ],
      "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:101",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Disenchant Hexed Pendants from the isle trolls until you have three Luminous Residue. Skip this if you are not an enchanter."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 67.7,
-      "y": 84,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
-    {
-     "type": "complete",
-     "questId": 96873,
-     "objective": 1,
-     "label": "A Pain in the Neck"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
-    },
-    {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB quest 96873 requiredSkill Enchanting"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=96873",
-     "label": "Wowhead quest 96873"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Enchanters only: disenchant Hexed Pendants from Echo Isles trolls into Luminous Residue. Skip this if you are not an enchanter.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:099",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Forgotten Loa Idols"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 67,
-      "y": 84.7,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 97225,
-     "objective": 1,
-     "label": "Forgotten Loa Idols"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
-    },
-    {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The idols are on the Echo Isles; collect them while you are there for Zalazane.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
     {
      "kind": "object",
      "objectId": 660647,
@@ -610,164 +473,7 @@
       }
      ],
      "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:090",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Practical Prey"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 64.4,
-      "y": 84.8,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
-    {
-     "type": "complete",
-     "questId": 817,
-     "objective": 1,
-     "label": "Practical Prey"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=817",
-     "label": "Wowhead Classic quest 817"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Tigers are thickest in southern Durotar around Sen'jin (see map pins). Finish the furs on the run back south.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=817",
-       "label": "Wowhead Classic quest 817"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      3121
-     ],
-     "name": "Durotar Tiger (Durotar Tiger Fur)",
-     "mapId": 1411,
-     "zone": "Durotar",
-     "center": {
-      "x": 64.4,
-      "y": 84.8
-     },
-     "radius": 4,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=3121",
-       "label": "Wowhead Classic NPC 3121"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/item=4892",
-       "label": "Wowhead Classic item 4892"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:095",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Minshina's Skull"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 67.5,
-      "y": 87.8,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 808,
-     "objective": 1,
-     "label": "Minshina's Skull"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=808",
-     "label": "Wowhead Classic quest 808"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Swim over from Sen'jin; Minshina's Skull sits inside the ring of power on the Echo Isles.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=808",
-       "label": "Wowhead Classic quest 808"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
     {
      "kind": "object",
      "objectId": 3237,
@@ -789,53 +495,7 @@
    ]
   },
   {
-   "id": "durotar-1-12:098",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Practical Prey to Vel'rin Fang"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 56,
-      "y": 73.9,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 817,
-     "label": "Practical Prey"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=817",
-     "label": "Wowhead Classic quest 817"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:102",
+   "id": "durotar-1-12:101",
    "tags": {
     "label": "New in Forever"
    },
@@ -843,7 +503,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Forgotten Loa Idols to Master Gadrin"
+       "t": "Enchanters: disenchant Hexed Pendants from the isle trolls until you have 3 Luminous Residue (A Pain in the Neck)."
       }
      ]
     }
@@ -853,16 +513,16 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 56,
-      "y": 74.7,
+      "x": 67.7,
+      "y": 84.0,
       "zone": "Durotar",
       "exact": true
      }
     },
     {
-     "type": "turnin",
-     "questId": 97225,
-     "label": "Forgotten Loa Idols"
+     "type": "complete",
+     "questId": 96873,
+     "label": "A Pain in the Neck"
     }
    ],
    "conditions": [],
@@ -871,30 +531,49 @@
    ],
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
+     "url": "https://www.wowhead.com/classic/quest=96873",
+     "label": "Wowhead quest 96873 (A Pain in the Neck)"
     },
     {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false
   },
   {
-   "id": "durotar-1-12:103",
-   "tags": {
-    "label": "New in Forever"
-   },
+   "id": "durotar-1-12:105",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Bloodtalon Matriarch to Xar'Ti"
+       "t": "Town stop 3, Sen'jin (level ~9.1, 9.7 after the hand-ins). Swim back west:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Master Gadrin: turn in Minshina's Skull, Zalazane and Forgotten Loa Idols."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Vel'rin Fang: turn in Practical Prey."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Xar'Ti: turn in Bloodtalon Matriarch."
       }
      ]
     }
@@ -904,8 +583,48 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 55.3,
-      "y": 75.5,
+      "x": 55.95,
+      "y": 74.72,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 808,
+     "label": "Minshina's Skull"
+    },
+    {
+     "type": "turnin",
+     "questId": 826,
+     "label": "Zalazane"
+    },
+    {
+     "type": "turnin",
+     "questId": 97225,
+     "label": "Forgotten Loa Idols"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 55.96,
+      "y": 73.93,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 817,
+     "label": "Practical Prey"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 55.28,
+      "y": 75.49,
       "zone": "Durotar",
       "exact": true
      }
@@ -918,20 +637,37 @@
    ],
    "conditions": [],
    "routes": [
-    "balanced"
+    "balanced",
+    "speedrun"
    ],
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
+     "url": "https://www.wowhead.com/classic/quest=808",
+     "label": "Wowhead quest 808 (Minshina's Skull)"
     },
     {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
+     "url": "https://www.wowhead.com/classic/quest=826",
+     "label": "Wowhead quest 826 (Zalazane)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97225",
+     "label": "Wowhead quest 97225 (Forgotten Loa Idols)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=817",
+     "label": "Wowhead quest 817 (Practical Prey)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97223",
+     "label": "Wowhead quest 97223 (Bloodtalon Matriarch)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false
@@ -945,7 +681,7 @@
     {
      "segments": [
       {
-       "t": "Turn in A Pain in the Neck to Pa'zula"
+       "t": "Enchanters: Pa'zula: turn in A Pain in the Neck."
       }
      ]
     }
@@ -955,8 +691,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 56.7,
-      "y": 73.7,
+      "x": 56.69,
+      "y": 73.74,
       "zone": "Durotar",
       "exact": true
      }
@@ -973,132 +709,19 @@
    ],
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
+     "url": "https://www.wowhead.com/classic/quest=96873",
+     "label": "Wowhead quest 96873 (A Pain in the Neck)"
     },
     {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Hand in to Pa'zula in Sen'jin.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:105",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Minshina's Skull to Master Gadrin"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 56,
-      "y": 74.7,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 808,
-     "label": "Minshina's Skull"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=808",
-     "label": "Wowhead Classic quest 808"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:106",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Zalazane to Master Gadrin"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 56,
-      "y": 74.7,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 826,
-     "label": "Zalazane"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=826",
-     "label": "Wowhead Classic quest 826"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
+   "verified": false
   },
   {
    "id": "durotar-1-12:107",
@@ -1107,7 +730,7 @@
     {
      "segments": [
       {
-       "t": "Use your hearthstone"
+       "t": "Hearth to Razor Hill."
       }
      ]
     }
@@ -1125,19 +748,15 @@
    ],
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Hearth back to Razor Hill.",
-     "sources": [],
-     "verified": true
-    }
-   ]
+   "verified": false
   }
  ]
 }

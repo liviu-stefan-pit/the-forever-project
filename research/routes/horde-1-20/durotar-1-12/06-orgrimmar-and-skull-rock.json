@@ -4,13 +4,13 @@
  "title": "Orgrimmar and Skull Rock",
  "steps": [
   {
-   "id": "durotar-1-12:126",
+   "id": "durotar-1-12:136",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Into Orgrimmar. On the speedrun, move on once the local quests turn green; lower-level kills give less xp than in Classic."
+       "t": "North again, off the road to the east: Margoz's camp (56.4, 20.0): turn in Margoz, accept Skull Rock."
       }
      ]
     }
@@ -20,11 +20,21 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 50.5,
-      "y": 13.5,
+      "x": 56.41,
+      "y": 20.04,
       "zone": "Durotar",
       "exact": true
      }
+    },
+    {
+     "type": "turnin",
+     "questId": 828,
+     "label": "Margoz"
+    },
+    {
+     "type": "accept",
+     "questId": 827,
+     "label": "Skull Rock"
     }
    ],
    "conditions": [],
@@ -34,32 +44,106 @@
    ],
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB NPC 3296 spawn, zone 14"
+     "url": "https://www.wowhead.com/classic/quest=828",
+     "label": "Wowhead quest 828 (Margoz)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=827",
+     "label": "Wowhead quest 827 (Skull Rock)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Into Orgrimmar.",
-     "sources": [],
-     "verified": true
-    }
-   ]
+   "verified": false
   },
   {
-   "id": "durotar-1-12:128",
-   "tags": {},
+   "id": "durotar-1-12:w2-99052-2",
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in The Admiral's Orders to Nazgrel"
+       "t": "Balanced: Aggor the Young (59.2, 17.6): kill him for Aggor's Belt (Threat from Below)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 59.22,
+      "y": 17.6,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 99052,
+     "label": "Threat from Below"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=99052",
+     "label": "Wowhead quest 99052 (Threat from Below)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "durotar-1-12:126",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orgrimmar, visit 1 (the gate is at 50.5, 13.5 on the Durotar map):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Doras (Valley of Strength, 45.1, 63.9): get the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kamari (Valley of Honor, 63.3, 44.8): turn in Halikor's Hoof if you have it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Grommash Hold, Valley of Wisdom: Nazgrel (32.3, 35.8): turn in The Admiral's Orders. Thrall (31.7, 37.8): accept Hidden Enemies (a Lieutenant's Insignia from Skull Rock)."
       }
      ]
     }
@@ -69,8 +153,37 @@
      "type": "goto",
      "at": {
       "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the flight path from Doras"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 63.28,
+      "y": 44.75,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96877,
+     "label": "Halikor's Hoof"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
       "x": 32.3,
-      "y": 35.8,
+      "y": 35.75,
       "zone": "Orgrimmar",
       "exact": true
      }
@@ -79,44 +192,13 @@
      "type": "turnin",
      "questId": 831,
      "label": "The Admiral's Orders"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=831",
-     "label": "Wowhead Classic quest 831"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:129",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Hidden Enemies from Thrall"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1454,
-      "x": 31.7,
-      "y": 37.8,
+      "x": 31.73,
+      "y": 37.82,
       "zone": "Orgrimmar",
       "exact": true
      }
@@ -129,85 +211,40 @@
    ],
    "conditions": [],
    "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=5726",
-     "label": "Wowhead Classic quest 5726"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Thrall's Hidden Enemies: the Lieutenant's Insignia drops from the Burning Blade in Skull Rock, so it fits the Skull Rock trip.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=5726",
-       "label": "Wowhead Classic quest 5726"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:130",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Get the flight path from Doras"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1454,
-      "x": 45.1,
-      "y": 63.9,
-      "zone": "Orgrimmar",
-      "exact": true
-     }
-    },
-    {
-     "type": "fp",
-     "label": "Get the flight path from Doras"
-    }
-   ],
-   "conditions": [],
-   "routes": [
     "balanced",
     "speedrun"
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/npc=3310",
-     "label": "Wowhead Classic NPC 3310"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=96877",
+     "label": "Wowhead quest 96877 (Halikor's Hoof)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=831",
+     "label": "Wowhead quest 831 (The Admiral's Orders)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5726",
+     "label": "Wowhead quest 5726 (Hidden Enemies)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Get the Orgrimmar flight path from Doras on the tower.",
+     "text": "Skull Rock comes before Margoz's turn-in only because Thrall's insignia doesn't drop until you have his quest.",
      "sources": [
       {
-       "url": "https://www.wowhead.com/classic/npc=3310",
-       "label": "Wowhead Classic NPC 3310"
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -236,350 +273,34 @@
    ]
   },
   {
-   "id": "durotar-1-12:w2-99051-3",
+   "id": "durotar-1-12:139",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Threat from Below to Orgnil Soulscar."
+       "t": "Skull Rock, the cave just east of the Orgrimmar gate (52-55, 8-11), level ~11.5:"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 52.2,
-      "y": 43.2,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
-    {
-     "type": "turnin",
-     "questId": 99051,
-     "label": "Threat from Below"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=99051",
-     "label": "Wowhead Classic quest 99051"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:w2-99052-1",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Accept Threat from Below from Orgnil Soulscar."
+       "t": "Skull Rock: Searing Collars from the Burning Blade Fanatics and Apprentices."
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 52.2,
-      "y": 43.2,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
-    {
-     "type": "accept",
-     "questId": 99052,
-     "label": "Threat from Below"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=99052",
-     "label": "Wowhead Classic quest 99052"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:134",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Turn in Dark Storms to Orgnil Soulscar"
+       "t": "Hidden Enemies: a Lieutenant's Insignia from the same cultists."
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 52.2,
-      "y": 43.1,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
-    {
-     "type": "turnin",
-     "questId": 806,
-     "label": "Dark Storms"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=806",
-     "label": "Wowhead Classic quest 806"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:135",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Accept Margoz from Orgnil Soulscar"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 52.2,
-      "y": 43.1,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 828,
-     "label": "Margoz"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=828",
-     "label": "Wowhead Classic quest 828"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:136",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Margoz to Margoz"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 56.4,
-      "y": 20,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 828,
-     "label": "Margoz"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=828",
-     "label": "Wowhead Classic quest 828"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:137",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Skull Rock from Margoz"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 56.4,
-      "y": 20,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 827,
-     "label": "Skull Rock"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=827",
-     "label": "Wowhead Classic quest 827"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:w2-99052-2",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Threat from Below."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 59.2,
-      "y": 17.6,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 99052,
-     "objective": 1,
-     "label": "Threat from Below"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=99052",
-     "label": "Wowhead Classic quest 99052"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Aggor the Young is a level 11 elite sea giant in the shallows off the north coast. Bring 2-3 players, or skip this last part.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      },
-      {
-       "url": "https://db.icy-veins.com/wow-forever/npcs/275666",
-       "label": "Icy Veins DB: Aggor the Young"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:138",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Hidden Enemies"
+       "t": "Gazz'uz (level 14, at the back, 52.6, 8.8) drops the Eye of Burning Shadow, which starts Burning Shadows (680 XP at Neeru). Only if you can take a level 14 caster with an imp."
       }
      ]
     }
@@ -597,44 +318,90 @@
     },
     {
      "type": "complete",
+     "questId": 827,
+     "label": "Skull Rock"
+    },
+    {
+     "type": "complete",
      "questId": 5726,
-     "objective": 1,
      "label": "Hidden Enemies"
     }
    ],
    "conditions": [],
    "routes": [
-    "balanced"
+    "balanced",
+    "speedrun"
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=5726",
-     "label": "Wowhead Classic quest 5726"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=827",
+     "label": "Wowhead quest 827 (Skull Rock)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5726",
+     "label": "Wowhead quest 5726 (Hidden Enemies)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
-   "tips": [
+   "verified": false,
+   "pins": [
     {
-     "kind": "general",
-     "text": "Loot the Lieutenant's Insignia while you collect Searing Collars.",
+     "kind": "mobArea",
+     "npcIds": [
+      3197
+     ],
+     "name": "Burning Blade Fanatic (Searing Collar)",
+     "mapId": 1411,
+     "zone": "Durotar",
+     "center": {
+      "x": 52.5,
+      "y": 9.4
+     },
+     "radius": 4,
      "sources": [
       {
-       "url": "https://www.wowhead.com/classic/quest=5726",
-       "label": "Wowhead Classic quest 5726"
+       "url": "https://www.wowhead.com/classic/npc=3197",
+       "label": "Wowhead Classic NPC 3197"
       },
       {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
+       "url": "https://www.wowhead.com/classic/item=4871",
+       "label": "Wowhead Classic item 4871"
       }
      ],
      "verified": true
-    }
-   ],
-   "pins": [
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3198
+     ],
+     "name": "Burning Blade Apprentice (Searing Collar)",
+     "mapId": 1411,
+     "zone": "Durotar",
+     "center": {
+      "x": 52.9,
+      "y": 9.4
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3198",
+       "label": "Wowhead Classic NPC 3198"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=4871",
+       "label": "Wowhead Classic item 4871"
+      }
+     ],
+     "verified": true
+    },
     {
      "kind": "mobArea",
      "npcIds": [
@@ -688,13 +455,13 @@
    ]
   },
   {
-   "id": "durotar-1-12:139",
+   "id": "durotar-1-12:161",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete Skull Rock"
+       "t": "If Gazz'uz dropped the Eye of Burning Shadow: accept Burning Shadows from it."
       }
      ]
     }
@@ -704,126 +471,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 52.5,
-      "y": 9.4,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 827,
-     "objective": 1,
-     "label": "Skull Rock"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=827",
-     "label": "Wowhead Classic quest 827"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Burning Blade cultists in Skull Rock drop the Searing Collars. Stay near the entrance tunnels; the deep cave has more casters.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=827",
-       "label": "Wowhead Classic quest 827"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      3197
-     ],
-     "name": "Burning Blade Fanatic (Searing Collar)",
-     "mapId": 1411,
-     "zone": "Durotar",
-     "center": {
-      "x": 52.5,
-      "y": 9.4
-     },
-     "radius": 4,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=3197",
-       "label": "Wowhead Classic NPC 3197"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/item=4871",
-       "label": "Wowhead Classic item 4871"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      3198
-     ],
-     "name": "Burning Blade Apprentice (Searing Collar)",
-     "mapId": 1411,
-     "zone": "Durotar",
-     "center": {
-      "x": 52.9,
-      "y": 9.4
-     },
-     "radius": 4,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=3198",
-       "label": "Wowhead Classic NPC 3198"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/item=4871",
-       "label": "Wowhead Classic item 4871"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:161",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "If a Burning Blade cultist drops the eye, accept Burning Shadows and hand it to Neeru with the Skull Rock report."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 52.5,
-      "y": 9.4,
+      "x": 52.61,
+      "y": 8.82,
       "zone": "Durotar",
       "exact": true
      }
@@ -842,11 +491,65 @@
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB quest 832 item start; Neeru 3216 at 49.5, 50.6 in Orgrimmar"
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=832",
-     "label": "Wowhead quest 832"
+     "label": "Wowhead quest 832 (Burning Shadows)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "durotar-1-12:grind-12",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "⚡ Trainer top-off: before you leave Skull Rock, keep killing Burning Blade Fanatics and Apprentices until you're at most 2,700 XP short of 12 (2,000 if you got the Eye of Burning Shadow). Margoz, Neeru and Thrall give exactly that, so you ding 12 in Orgrimmar and can train there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 52.5,
+      "y": 9.4,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 11,
+     "extra": 6100,
+     "label": "Kill Burning Blade cultists until you're 2,700 XP short of 12",
+     "mobId": 3198,
+     "mobName": "Burning Blade Apprentice",
+     "mobLevel": 11
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false
@@ -858,7 +561,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Skull Rock to Margoz"
+       "t": "Margoz (56.4, 20.0): turn in Skull Rock, accept Neeru Fireblade."
       }
      ]
     }
@@ -868,8 +571,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 56.4,
-      "y": 20,
+      "x": 56.41,
+      "y": 20.04,
       "zone": "Durotar",
       "exact": true
      }
@@ -878,47 +581,6 @@
      "type": "turnin",
      "questId": 827,
      "label": "Skull Rock"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=827",
-     "label": "Wowhead Classic quest 827"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:141",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Neeru Fireblade from Margoz"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 56.4,
-      "y": 20,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
     {
      "type": "accept",
@@ -933,227 +595,55 @@
    ],
    "sources": [
     {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=827",
+     "label": "Wowhead quest 827 (Skull Rock)"
+    },
+    {
      "url": "https://www.wowhead.com/classic/quest=829",
-     "label": "Wowhead Classic quest 829"
+     "label": "Wowhead quest 829 (Neeru Fireblade)"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:w2-99052-3",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Threat from Below to Orgnil Soulscar."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 52.2,
-      "y": 43.2,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 99052,
-     "label": "Threat from Below"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=99052",
-     "label": "Wowhead Classic quest 99052"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:144",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Hidden Enemies to Thrall"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1454,
-      "x": 31.7,
-      "y": 37.8,
-      "zone": "Orgrimmar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 5726,
-     "label": "Hidden Enemies"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=5726",
-     "label": "Wowhead Classic quest 5726"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:145",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Hidden Enemies from Thrall"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1454,
-      "x": 31.7,
-      "y": 37.8,
-      "zone": "Orgrimmar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 5727,
-     "label": "Hidden Enemies"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=5727",
-     "label": "Wowhead Classic quest 5727"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
+   "verified": false
   },
   {
    "id": "durotar-1-12:142",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Neeru Fireblade to Neeru Fireblade"
+       "t": "Orgrimmar, visit 2:"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1454,
-      "x": 49.5,
-      "y": 50.6,
-      "zone": "Orgrimmar",
-      "exact": true
-     }
     },
-    {
-     "type": "turnin",
-     "questId": 829,
-     "label": "Neeru Fireblade"
-    },
-    {
-     "type": "turnin",
-     "questId": 832,
-     "label": "Burning Shadows"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=829",
-     "label": "Wowhead Classic quest 829"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Neeru Fireblade is in the Cleft of Shadow in Orgrimmar.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=829",
-       "label": "Wowhead Classic quest 829"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:146",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Complete Hidden Enemies"
+       "t": "Neeru Fireblade (Cleft of Shadow, 49.5, 50.6): turn in Neeru Fireblade (and Burning Shadows if you have it). Accept Ak'Zeloth (he's at Far Watch Post in the Barrens: carry it)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thrall (Grommash Hold): turn in Hidden Enemies, accept the next Hidden Enemies. Walk to Neeru, talk to him, come back to Thrall and turn it in."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 12 spells (Orgrimmar has every class trainer)."
       }
      ]
     }
@@ -1170,76 +660,73 @@
      }
     },
     {
-     "type": "complete",
-     "questId": 5727,
-     "objective": 1,
-     "label": "Hidden Enemies"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=5727",
-     "label": "Wowhead Classic quest 5727"
+     "type": "turnin",
+     "questId": 829,
+     "label": "Neeru Fireblade"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever (content/questie-db)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Talk to Neeru Fireblade, then go back to Thrall.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=5727",
-       "label": "Wowhead Classic quest 5727"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:143",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Ak'Zeloth from Neeru Fireblade"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1454,
-      "x": 49.5,
-      "y": 50.6,
-      "zone": "Orgrimmar",
-      "exact": true
-     }
+     "type": "turnin",
+     "questId": 832,
+     "label": "Burning Shadows"
     },
     {
      "type": "accept",
      "questId": 809,
      "label": "Ak'Zeloth"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 31.73,
+      "y": 37.82,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5726,
+     "label": "Hidden Enemies"
+    },
+    {
+     "type": "accept",
+     "questId": 5727,
+     "label": "Hidden Enemies"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 49.47,
+      "y": 50.59,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5727,
+     "label": "Hidden Enemies"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 31.73,
+      "y": 37.82,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5727,
+     "label": "Hidden Enemies"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
     }
    ],
    "conditions": [],
@@ -1249,24 +736,44 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=809",
-     "label": "Wowhead Classic quest 809"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=829",
+     "label": "Wowhead quest 829 (Neeru Fireblade)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=832",
+     "label": "Wowhead quest 832 (Burning Shadows)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=809",
+     "label": "Wowhead quest 809 (Ak'Zeloth)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5726",
+     "label": "Wowhead quest 5726 (Hidden Enemies)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5727",
+     "label": "Wowhead quest 5727 (Hidden Enemies)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false
   },
   {
-   "id": "durotar-1-12:147",
+   "id": "durotar-1-12:class10-1506-turnin",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Hidden Enemies to Thrall"
+       "t": "Warlock: Gan'rul Bloodeye (48.2, 45.3): turn in Gan'rul's Summons."
       }
      ]
     }
@@ -1276,33 +783,165 @@
      "type": "goto",
      "at": {
       "mapId": 1454,
-      "x": 31.7,
-      "y": 37.8,
+      "x": 48.25,
+      "y": 45.28,
       "zone": "Orgrimmar",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 5727,
-     "label": "Hidden Enemies"
+     "questId": 1506,
+     "label": "Gan'rul's Summons"
     }
    ],
    "conditions": [],
    "routes": [
-    "balanced"
+    "balanced",
+    "speedrun"
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=5727",
-     "label": "Wowhead Classic quest 5727"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=1506",
+     "label": "Wowhead quest 1506 (Gan'rul's Summons)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "id": "durotar-1-12:class10-1859-turnin",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orc Rogue: Therzok (42.7, 53.5): turn in Therzok."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 42.73,
+      "y": 53.55,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1859,
+     "label": "Therzok"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1859",
+     "label": "Wowhead quest 1859 (Therzok)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "id": "durotar-1-12:class10-5654-turnin",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Troll Priest: Ur'kyo (35.6, 87.8): turn in Hex of Weakness."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 35.59,
+      "y": 87.82,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5654,
+     "label": "Hex of Weakness"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5654",
+     "label": "Wowhead quest 5654 (Hex of Weakness)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Priest"
+   ]
   }
  ]
 }

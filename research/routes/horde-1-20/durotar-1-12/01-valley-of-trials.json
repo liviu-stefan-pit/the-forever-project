@@ -10,7 +10,21 @@
     {
      "segments": [
       {
-       "t": "Accept Your Place In The World from Kaltunk"
+       "t": "Town stop 1, the Den (level 1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kaltunk (in front of the Den, 43.3, 68.5): accept Your Place In The World."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gornek (inside the Den, 42.1, 68.3): turn it in, accept Cutting Teeth and Wayward Weapons."
       }
      ]
     }
@@ -20,8 +34,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 43.3,
-      "y": 68.5,
+      "x": 43.29,
+      "y": 68.53,
       "zone": "Durotar",
       "exact": true
      }
@@ -30,6 +44,31 @@
      "type": "accept",
      "questId": 4641,
      "label": "Your Place In The World"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4641,
+     "label": "Your Place In The World"
+    },
+    {
+     "type": "accept",
+     "questId": 788,
+     "label": "Cutting Teeth"
+    },
+    {
+     "type": "accept",
+     "questId": 97279,
+     "label": "Wayward Weapons"
     }
    ],
    "conditions": [],
@@ -39,57 +78,27 @@
    ],
    "sources": [
     {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
      "url": "https://www.wowhead.com/classic/quest=4641",
-     "label": "Wowhead Classic quest 4641"
+     "label": "Wowhead quest 4641 (Your Place In The World)"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Orc"
-      }
-     ],
-     [
-      {
-       "race": "Troll"
-      }
-     ]
-    ]
-   },
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Take the quest and run straight to the Den. Kill boars on the way.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=4641",
-       "label": "Wowhead Classic quest 4641"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
+     "url": "https://www.wowhead.com/classic/quest=788",
+     "label": "Wowhead quest 788 (Cutting Teeth)"
     },
     {
-     "kind": "general",
-     "text": "Alt note: Legacy's Talented ranks can move your first talent point as early as level 5, but launch spend is capped at 16 and a first character has few points.",
-     "sources": [
-      {
-       "url": "https://www.icy-veins.com/wow-forever/legacy-system",
-       "label": "Icy Veins Legacy: Talented to level 5; launch spend cap 16"
-      }
-     ],
-     "verified": false
+     "url": "https://www.wowhead.com/classic/quest=97279",
+     "label": "Wowhead quest 97279 (Wayward Weapons)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
+   "verified": false,
    "professionHooks": [
     {
      "itemName": "Peacebloom",
@@ -163,13 +172,34 @@
    ]
   },
   {
-   "id": "durotar-1-12:002",
+   "id": "durotar-1-12:005",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Your Place In The World to Gornek"
+       "t": "Valley floor just east and south of the Den (43-47, 62-67), one loop:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Cutting Teeth: kill 10 Mottled Boars."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wayward Weapons: loot 6 Abandoned Training Weapons lying on the ground between the boars."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave the Scorpid Workers alone for now: their quest is at the next stop."
       }
      ]
     }
@@ -179,142 +209,29 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.1,
-      "y": 68.3,
+      "x": 44.5,
+      "y": 65.0,
       "zone": "Durotar",
       "exact": true
      }
     },
     {
-     "type": "turnin",
-     "questId": 4641,
-     "label": "Your Place In The World"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=4641",
-     "label": "Wowhead Classic quest 4641"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Orc"
-      }
-     ],
-     [
-      {
-       "race": "Troll"
-      }
-     ]
-    ]
-   }
-  },
-  {
-   "id": "durotar-1-12:003",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Cutting Teeth from Gornek"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.1,
-      "y": 68.3,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
+     "type": "complete",
      "questId": 788,
      "label": "Cutting Teeth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=788",
-     "label": "Wowhead Classic quest 788"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Speedrun: pick up every Valley quest before leaving the Den, and do not hand anything in until the boars, apples and weapons are all done.",
-     "routes": [
-      "speedrun"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=788",
-       "label": "Wowhead Classic quest 788"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:004",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Wayward Weapons from Gornek"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.1,
-      "y": 68.3,
+      "x": 44.6,
+      "y": 64.6,
       "zone": "Durotar",
       "exact": true
      }
     },
     {
-     "type": "accept",
+     "type": "complete",
      "questId": 97279,
      "label": "Wayward Weapons"
     }
@@ -326,104 +243,23 @@
    ],
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
+     "url": "https://www.wowhead.com/classic/quest=788",
+     "label": "Wowhead quest 788 (Cutting Teeth)"
     },
     {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
+     "url": "https://www.wowhead.com/classic/quest=97279",
+     "label": "Wowhead quest 97279 (Wayward Weapons)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever quest. The Abandoned Training Weapons lie on the ground around the Valley; pick them up while you kill boars.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:005",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Cutting Teeth"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 44.5,
-      "y": 64.8,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 788,
-     "objective": 1,
-     "label": "Cutting Teeth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=788",
-     "label": "Wowhead Classic quest 788"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Do Cutting Teeth, Wayward Weapons and the cactus apples in the same loop around the Valley.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=788",
-       "label": "Wowhead Classic quest 788"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -453,13 +289,48 @@
    ]
   },
   {
-   "id": "durotar-1-12:150",
+   "id": "durotar-1-12:006",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Pick up Abandoned Training Weapons off the valley floor while you kill Mottled Boars."
+       "t": "Town stop 2, the Den (level ~2.2). Take everything here before going out:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kzan Thornslash (west side of the Den, 40.5, 68.0): turn in Wayward Weapons."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gornek: turn in Cutting Teeth, accept Sting of the Scorpid and your class letter (next step)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Galgar (42.7, 67.2): accept Galgar's Cactus Apple Surprise."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 2 spells."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Foreman Thazz'ril's Lazy Peons needs level 3: it waits for the next stop."
       }
      ]
     }
@@ -469,17 +340,55 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 44.6,
-      "y": 64.6,
+      "x": 40.47,
+      "y": 68,
       "zone": "Durotar",
       "exact": true
      }
     },
     {
-     "type": "complete",
+     "type": "turnin",
      "questId": 97279,
-     "objective": 1,
      "label": "Wayward Weapons"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 788,
+     "label": "Cutting Teeth"
+    },
+    {
+     "type": "accept",
+     "questId": 789,
+     "label": "Sting of the Scorpid"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.73,
+      "y": 67.23,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4402,
+     "label": "Galgar's Cactus Apple Surprise"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
     }
    ],
    "conditions": [],
@@ -490,25 +399,39 @@
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB object 673476 spawns, zone 14"
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=97279",
-     "label": "Wowhead quest 97279"
+     "label": "Wowhead quest 97279 (Wayward Weapons)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=788",
+     "label": "Wowhead quest 788 (Cutting Teeth)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=789",
+     "label": "Wowhead quest 789 (Sting of the Scorpid)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4402",
+     "label": "Wowhead quest 4402 (Galgar's Cactus Apple Surprise)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false
   },
   {
-   "id": "durotar-1-12:012",
-   "tags": {
-    "label": "New in Forever"
-   },
+   "id": "durotar-1-12:letter-2383",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Wayward Weapons to Kzan Thornslash"
+       "t": "Orc Warrior: accept Simple Parchment from Gornek and hand it to Frang (42.9, 69.4), your trainer at the Den. Train there while you're at it."
       }
      ]
     }
@@ -518,7 +441,330 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 40.5,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 2383,
+     "label": "Simple Parchment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.89,
+      "y": 69.44,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2383,
+     "label": "Simple Parchment"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2383",
+     "label": "Wowhead quest 2383 (Simple Parchment)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Warrior"
+   ]
+  },
+  {
+   "id": "durotar-1-12:letter-3065",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Troll Warrior: accept Simple Tablet from Gornek and hand it to Frang (42.9, 69.4), your trainer at the Den. Train there while you're at it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3065,
+     "label": "Simple Tablet"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.89,
+      "y": 69.44,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3065,
+     "label": "Simple Tablet"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3065",
+     "label": "Wowhead quest 3065 (Simple Tablet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Warrior"
+   ]
+  },
+  {
+   "id": "durotar-1-12:letter-3087",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orc Hunter: accept Etched Parchment from Gornek and hand it to Jen'shan (42.8, 69.3), your trainer at the Den. Train there while you're at it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3087,
+     "label": "Etched Parchment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.84,
+      "y": 69.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3087,
+     "label": "Etched Parchment"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3087",
+     "label": "Wowhead quest 3087 (Etched Parchment)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Hunter"
+   ]
+  },
+  {
+   "id": "durotar-1-12:letter-3082",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Troll Hunter: accept Etched Tablet from Gornek and hand it to Jen'shan (42.8, 69.3), your trainer at the Den. Train there while you're at it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3082,
+     "label": "Etched Tablet"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.84,
+      "y": 69.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3082,
+     "label": "Etched Tablet"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3082",
+     "label": "Wowhead quest 3082 (Etched Tablet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Hunter"
+   ]
+  },
+  {
+   "id": "durotar-1-12:letter-3088",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orc Rogue: accept Encrypted Parchment from Gornek and hand it to Rwag (41.3, 68.0), your trainer at the Den. Train there while you're at it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3088,
+     "label": "Encrypted Parchment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 41.28,
       "y": 68,
       "zone": "Durotar",
       "exact": true
@@ -526,8 +772,8 @@
     },
     {
      "type": "turnin",
-     "questId": 97279,
-     "label": "Wayward Weapons"
+     "questId": 3088,
+     "label": "Encrypted Parchment"
     }
    ],
    "conditions": [],
@@ -537,28 +783,40 @@
    ],
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
+     "url": "https://www.wowhead.com/classic/quest=3088",
+     "label": "Wowhead quest 3088 (Encrypted Parchment)"
     },
     {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Rogue"
+   ]
   },
   {
-   "id": "durotar-1-12:006",
+   "id": "durotar-1-12:letter-3083",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Cutting Teeth to Gornek"
+       "t": "Troll Rogue: accept Encrypted Tablet from Gornek and hand it to Rwag (41.3, 68.0), your trainer at the Den. Train there while you're at it."
       }
      ]
     }
@@ -568,16 +826,31 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.1,
-      "y": 68.3,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3083,
+     "label": "Encrypted Tablet"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 41.28,
+      "y": 68,
       "zone": "Durotar",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 788,
-     "label": "Cutting Teeth"
+     "questId": 3083,
+     "label": "Encrypted Tablet"
     }
    ],
    "conditions": [],
@@ -587,15 +860,262 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=788",
-     "label": "Wowhead Classic quest 788"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=3083",
+     "label": "Wowhead quest 3083 (Encrypted Tablet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "id": "durotar-1-12:letter-3089",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orc Shaman: accept Rune-Inscribed Parchment from Gornek and hand it to Shikrik (42.4, 69.0), your trainer at the Den. Train there while you're at it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3089,
+     "label": "Rune-Inscribed Parchment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.39,
+      "y": 69,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3089,
+     "label": "Rune-Inscribed Parchment"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3089",
+     "label": "Wowhead quest 3089 (Rune-Inscribed Parchment)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Shaman"
+   ]
+  },
+  {
+   "id": "durotar-1-12:letter-3084",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Troll Shaman: accept Rune-Inscribed Tablet from Gornek and hand it to Shikrik (42.4, 69.0), your trainer at the Den. Train there while you're at it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3084,
+     "label": "Rune-Inscribed Tablet"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.39,
+      "y": 69,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3084,
+     "label": "Rune-Inscribed Tablet"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3084",
+     "label": "Wowhead quest 3084 (Rune-Inscribed Tablet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Shaman"
+   ]
+  },
+  {
+   "id": "durotar-1-12:letter-3085",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Troll Priest: accept Hallowed Tablet from Gornek and hand it to Ken'jai (42.4, 68.8), your trainer at the Den. Train there while you're at it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3085,
+     "label": "Hallowed Tablet"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.36,
+      "y": 68.81,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3085,
+     "label": "Hallowed Tablet"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3085",
+     "label": "Wowhead quest 3085 (Hallowed Tablet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Priest"
+   ]
   },
   {
    "id": "durotar-1-12:007",
@@ -606,7 +1126,7 @@
     {
      "segments": [
       {
-       "t": "Accept Glyphic Parchment from Gornek"
+       "t": "Orc Mage: accept Glyphic Parchment from Gornek and hand it to Mai'ah (42.5, 69.0), your trainer at the Den. Train there while you're at it."
       }
      ]
     }
@@ -616,14 +1136,29 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.1,
-      "y": 68.3,
+      "x": 42.06,
+      "y": 68.33,
       "zone": "Durotar",
       "exact": true
      }
     },
     {
      "type": "accept",
+     "questId": 98576,
+     "label": "Glyphic Parchment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.51,
+      "y": 69.04,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
      "questId": 98576,
      "label": "Glyphic Parchment"
     }
@@ -635,12 +1170,16 @@
    ],
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
+     "url": "https://www.wowhead.com/classic/quest=98576",
+     "label": "Wowhead quest 98576 (Glyphic Parchment)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
@@ -655,23 +1194,160 @@
    },
    "classes": [
     "Mage"
-   ],
-   "tips": [
+   ]
+  },
+  {
+   "id": "durotar-1-12:letter-3086",
+   "tags": {},
+   "text": [
     {
-     "kind": "general",
-     "text": "Forever lets orcs be mages. Gornek gives orc mages this class letter for the mage trainer in the Den, like the other class letters.",
-     "sources": [
+     "segments": [
       {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
+       "t": "Troll Mage: accept Glyphic Tablet from Gornek and hand it to Mai'ah (42.5, 69.0), your trainer at the Den. Train there while you're at it."
       }
-     ],
-     "verified": false
+     ]
     }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3086,
+     "label": "Glyphic Tablet"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.51,
+      "y": 69.04,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3086,
+     "label": "Glyphic Tablet"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3086",
+     "label": "Wowhead quest 3086 (Glyphic Tablet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "durotar-1-12:letter-3090",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orc Warlock: accept Tainted Parchment from Gornek and hand it to Nartok (40.6, 68.5), your trainer at the Den. Train there while you're at it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3090,
+     "label": "Tainted Parchment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 40.65,
+      "y": 68.52,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3090,
+     "label": "Tainted Parchment"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3090",
+     "label": "Wowhead quest 3090 (Tainted Parchment)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Warlock"
    ]
   },
   {
@@ -683,7 +1359,7 @@
     {
      "segments": [
       {
-       "t": "Accept Tainted Tablet from Gornek"
+       "t": "Troll Warlock: accept Tainted Tablet from Gornek and hand it to Nartok (40.6, 68.5), your trainer at the Den. Train there while you're at it."
       }
      ]
     }
@@ -693,8 +1369,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.1,
-      "y": 68.3,
+      "x": 42.06,
+      "y": 68.33,
       "zone": "Durotar",
       "exact": true
      }
@@ -703,152 +1379,13 @@
      "type": "accept",
      "questId": 98575,
      "label": "Tainted Tablet"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
     },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Troll"
-      }
-     ]
-    ]
-   },
-   "classes": [
-    "Warlock"
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever lets trolls be warlocks. Troll warlocks get this class letter for Nartok, the warlock trainer in the Den.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:009",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Glyphic Parchment to Mai'ah"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.5,
-      "y": 69,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 98576,
-     "label": "Glyphic Parchment"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Orc"
-      }
-     ]
-    ]
-   },
-   "classes": [
-    "Mage"
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Hand it to the mage trainer in the Den.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:010",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Tainted Tablet to Nartok"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 40.6,
-      "y": 68.5,
+      "x": 40.65,
+      "y": 68.52,
       "zone": "Durotar",
       "exact": true
      }
@@ -857,64 +1394,6 @@
      "type": "turnin",
      "questId": 98575,
      "label": "Tainted Tablet"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Troll"
-      }
-     ]
-    ]
-   },
-   "classes": [
-    "Warlock"
-   ]
-  },
-  {
-   "id": "durotar-1-12:158",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Troll priests: take In Favor of Spirituality from Ken'jai and talk to Tai'jin in Razor Hill."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.4,
-      "y": 68.8,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 5649,
-     "label": "In Favor of Spirituality"
     }
    ],
    "conditions": [],
@@ -925,126 +1404,30 @@
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB NPC 3707 and 3706 spawns"
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=5649",
-     "label": "Wowhead quest 5649"
+     "url": "https://www.wowhead.com/classic/quest=98575",
+     "label": "Wowhead quest 98575 (Tainted Tablet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
    "classes": [
-    "Priest"
+    "Warlock"
    ]
-  },
-  {
-   "id": "durotar-1-12:011",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Galgar's Cactus Apple Surprise from Galgar"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.7,
-      "y": 67.2,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 4402,
-     "label": "Galgar's Cactus Apple Surprise"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=4402",
-     "label": "Wowhead Classic quest 4402"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Cactus Apples grow at the base of the cacti across the Valley. Pick them up between kills.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=4402",
-       "label": "Wowhead Classic quest 4402"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:014",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Sting of the Scorpid from Gornek"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.1,
-      "y": 68.3,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 789,
-     "label": "Sting of the Scorpid"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=789",
-     "label": "Wowhead Classic quest 789"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
   },
   {
    "id": "durotar-1-12:015",
@@ -1053,7 +1436,7 @@
     {
      "segments": [
       {
-       "t": "Accept Vile Familiars from Zureetha Fargaze"
+       "t": "Zureetha Fargaze (outside the Den, 42.9, 69.2): accept Vile Familiars. The familiars are north, on the way to the cave you'll visit later."
       }
      ]
     }
@@ -1063,8 +1446,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.9,
-      "y": 69.2,
+      "x": 42.85,
+      "y": 69.15,
       "zone": "Durotar",
       "exact": true
      }
@@ -1082,15 +1465,19 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=792",
-     "label": "Wowhead Classic quest 792"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=792",
+     "label": "Wowhead quest 792 (Vile Familiars)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "classes": [
     "Warrior",
     "Paladin",
@@ -1100,26 +1487,6 @@
     "Shaman",
     "Mage",
     "Druid"
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Warlocks get their own Vile Familiars quest from Ruzan (1485) instead.",
-     "classes": [
-      "Warlock"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=792",
-       "label": "Wowhead Classic quest 792"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
    ]
   },
   {
@@ -1129,7 +1496,7 @@
     {
      "segments": [
       {
-       "t": "Accept Vile Familiars from Ruzan"
+       "t": "Warlock: Ruzan (42.6, 69.0): accept Vile Familiars (6 Vile Familiar Heads)."
       }
      ]
     }
@@ -1139,7 +1506,7 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.6,
+      "x": 42.59,
       "y": 69,
       "zone": "Durotar",
       "exact": true
@@ -1158,143 +1525,22 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=1485",
-     "label": "Wowhead Classic quest 1485"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=1485",
+     "label": "Wowhead quest 1485 (Vile Familiars)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "classes": [
     "Warlock"
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Warlocks: Ruzan gives you your own Vile Familiars quest (6 Vile Familiar Heads) instead of the one from Zureetha.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=1485",
-       "label": "Wowhead Classic quest 1485"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
    ]
-  },
-  {
-   "id": "durotar-1-12:017",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Lazy Peons from Foreman Thazz'ril"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 44.6,
-      "y": 68.7,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 5441,
-     "label": "Lazy Peons"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=5441",
-     "label": "Wowhead Classic quest 5441"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Use the Blackjack on sleeping peons as you pass them; you do not need to go out of your way.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=5441",
-       "label": "Wowhead Classic quest 5441"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:018",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Sarkoth from Hana'zua"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 40.6,
-      "y": 62.6,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 790,
-     "label": "Sarkoth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=790",
-     "label": "Wowhead Classic quest 790"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
   },
   {
    "id": "durotar-1-12:019",
@@ -1303,7 +1549,35 @@
     {
      "segments": [
       {
-       "t": "Complete Sting of the Scorpid"
+       "t": "West and north loop (level ~2.7 → ~4.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sting of the Scorpid: kill Scorpid Workers west of the Den (39-43, 58-64) for 8 Scorpid Tails."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Galgar's Cactus Apple Surprise: loot 10 Cactus Apples from the cactus patches all along the loop."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hana'zua (lying wounded at 40.6, 62.6): accept Sarkoth. Sarkoth is the big scorpid at 40.5, 66.8 (level 4). Kill him, go back to Hana'zua, turn it in and accept the second Sarkoth (it goes to Gornek)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then north to the Vile Familiars around 43-47, 54-57 (next step for your class)."
       }
      ]
     }
@@ -1322,8 +1596,72 @@
     {
      "type": "complete",
      "questId": 789,
-     "objective": 1,
      "label": "Sting of the Scorpid"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 44.8,
+      "y": 61.6,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4402,
+     "label": "Galgar's Cactus Apple Surprise"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 40.6,
+      "y": 62.58,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 790,
+     "label": "Sarkoth"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 40.5,
+      "y": 66.83,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 790,
+     "label": "Sarkoth"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 40.6,
+      "y": 62.58,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 790,
+     "label": "Sarkoth"
+    },
+    {
+     "type": "accept",
+     "questId": 804,
+     "label": "Sarkoth"
     }
    ],
    "conditions": [],
@@ -1333,30 +1671,42 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=789",
-     "label": "Wowhead Classic quest 789"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=789",
+     "label": "Wowhead quest 789 (Sting of the Scorpid)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4402",
+     "label": "Wowhead quest 4402 (Galgar's Cactus Apple Surprise)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=790",
+     "label": "Wowhead quest 790 (Sarkoth)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=804",
+     "label": "Wowhead quest 804 (Sarkoth)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Scorpids are north of the Den. Kill them on the way to Hana'za and Sarkoth.",
+     "text": "Sarkoth is level 4. At level 3, pull him with full health and fight him alone: clear the workers around him first.",
      "sources": [
       {
-       "url": "https://www.wowhead.com/classic/quest=789",
-       "label": "Wowhead Classic quest 789"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
       }
      ],
-     "verified": true
+     "verified": false
     }
    ],
    "pins": [
@@ -1409,73 +1759,7 @@
       }
      ],
      "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:020",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Sarkoth"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 40.5,
-      "y": 66.8,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
-    {
-     "type": "complete",
-     "questId": 790,
-     "objective": 1,
-     "label": "Sarkoth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=790",
-     "label": "Wowhead Classic quest 790"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Sarkoth is a lone level 4 scorpid in the gully north-west of Hana'zua. Pull him away from the other scorpids.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=790",
-       "label": "Wowhead Classic quest 790"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
     {
      "kind": "mobArea",
      "npcIds": [
@@ -1504,105 +1788,13 @@
    ]
   },
   {
-   "id": "durotar-1-12:021",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Sarkoth to Hana'zua"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 40.6,
-      "y": 62.6,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 790,
-     "label": "Sarkoth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=790",
-     "label": "Wowhead Classic quest 790"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:022",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Sarkoth from Hana'zua"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 40.6,
-      "y": 62.6,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 804,
-     "label": "Sarkoth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=804",
-     "label": "Wowhead Classic quest 804"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
    "id": "durotar-1-12:023",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete Vile Familiars"
+       "t": "Vile Familiars: kill 12 Vile Familiars at 43-47, 54-57, south of the Burning Blade cave. Don't go into the cave yet."
       }
      ]
     }
@@ -1621,7 +1813,6 @@
     {
      "type": "complete",
      "questId": 792,
-     "objective": 1,
      "label": "Vile Familiars"
     }
    ],
@@ -1632,15 +1823,19 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=792",
-     "label": "Wowhead Classic quest 792"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=792",
+     "label": "Wowhead quest 792 (Vile Familiars)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "classes": [
     "Warrior",
     "Paladin",
@@ -1650,50 +1845,6 @@
     "Shaman",
     "Mage",
     "Druid"
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Familiars are north of the Den, in front of the Burning Blade cave. Pull two at a time if your class is strong at level 4 (warrior, hunter).",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=792",
-       "label": "Wowhead Classic quest 792"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      3101
-     ],
-     "name": "Vile Familiar",
-     "mapId": 1411,
-     "zone": "Durotar",
-     "center": {
-      "x": 44.2,
-      "y": 55.5
-     },
-     "radius": 3.1,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=3101",
-       "label": "Wowhead Classic NPC 3101"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
    ]
   },
   {
@@ -1703,7 +1854,7 @@
     {
      "segments": [
       {
-       "t": "Complete Vile Familiars"
+       "t": "Warlock: Vile Familiars: loot 6 Vile Familiar Heads from the familiars at 43-47, 54-57."
       }
      ]
     }
@@ -1722,7 +1873,6 @@
     {
      "type": "complete",
      "questId": 1485,
-     "objective": 1,
      "label": "Vile Familiars"
     }
    ],
@@ -1733,71 +1883,59 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=1485",
-     "label": "Wowhead Classic quest 1485"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=1485",
+     "label": "Wowhead quest 1485 (Vile Familiars)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "classes": [
     "Warlock"
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Same familiars, in front of the Burning Blade cave.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=1485",
-       "label": "Wowhead Classic quest 1485"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      3101
-     ],
-     "name": "Vile Familiar (Vile Familiar Head)",
-     "mapId": 1411,
-     "zone": "Durotar",
-     "center": {
-      "x": 44.2,
-      "y": 55.5
-     },
-     "radius": 4,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=3101",
-       "label": "Wowhead Classic NPC 3101"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/item=6487",
-       "label": "Wowhead Classic item 6487"
-      }
-     ],
-     "verified": true
-    }
    ]
   },
   {
-   "id": "durotar-1-12:025",
+   "id": "durotar-1-12:036",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete Lazy Peons"
+       "t": "Town stop 3, the Den (level ~4.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gornek: turn in Sting of the Scorpid and Sarkoth."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Galgar: turn in Galgar's Cactus Apple Surprise."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Foreman Thazz'ril (44.6, 68.7, by the lumber piles east of the Den): accept Lazy Peons. Five sleeping peons lie around the Den itself (44.9, 69.1; 45.6, 65.7; 47.6, 69.3; 44.7, 72.8; 42.3, 73.3): hit them with the Foreman's Blackjack, then turn it in and accept Thazz'ril's Pick."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 4 spells."
       }
      ]
     }
@@ -1807,8 +1945,58 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 44.3,
-      "y": 63.6,
+      "x": 42.06,
+      "y": 68.33,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 789,
+     "label": "Sting of the Scorpid"
+    },
+    {
+     "type": "turnin",
+     "questId": 804,
+     "label": "Sarkoth"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.73,
+      "y": 67.23,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4402,
+     "label": "Galgar's Cactus Apple Surprise"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 44.63,
+      "y": 68.65,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5441,
+     "label": "Lazy Peons"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 45.65,
+      "y": 65.7,
       "zone": "Durotar",
       "exact": true
      }
@@ -1816,81 +2004,31 @@
     {
      "type": "complete",
      "questId": 5441,
-     "objective": 1,
      "label": "Lazy Peons"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=5441",
-     "label": "Wowhead Classic quest 5441"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      10556
-     ],
-     "name": "Lazy Peon",
-     "mapId": 1411,
-     "zone": "Durotar",
-     "center": {
-      "x": 44.3,
-      "y": 63.6
-     },
-     "radius": 6.6,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=10556",
-       "label": "Wowhead Classic NPC 10556"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:151",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Loot Cactus Apples from the plants around the valley while you finish the scorpid tails."
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 44.7,
-      "y": 64.8,
+      "x": 44.63,
+      "y": 68.65,
       "zone": "Durotar",
       "exact": true
      }
     },
     {
-     "type": "complete",
-     "questId": 4402,
-     "objective": 1,
-     "label": "Galgar's Cactus Apple Surprise"
+     "type": "turnin",
+     "questId": 5441,
+     "label": "Lazy Peons"
+    },
+    {
+     "type": "accept",
+     "questId": 6394,
+     "label": "Thazz'ril's Pick"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
     }
    ],
    "conditions": [],
@@ -1901,72 +2039,42 @@
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB object 171938 spawns, zone 14"
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=789",
+     "label": "Wowhead quest 789 (Sting of the Scorpid)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=804",
+     "label": "Wowhead quest 804 (Sarkoth)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=4402",
-     "label": "Wowhead quest 4402"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "durotar-1-12:013",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Galgar's Cactus Apple Surprise to Galgar"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.7,
-      "y": 67.2,
-      "zone": "Durotar",
-      "exact": true
-     }
+     "label": "Wowhead quest 4402 (Galgar's Cactus Apple Surprise)"
     },
     {
-     "type": "turnin",
-     "questId": 4402,
-     "label": "Galgar's Cactus Apple Surprise"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=4402",
-     "label": "Wowhead Classic quest 4402"
+     "url": "https://www.wowhead.com/classic/quest=5441",
+     "label": "Wowhead quest 5441 (Lazy Peons)"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=6394",
+     "label": "Wowhead quest 6394 (Thazz'ril's Pick)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "tips": [
     {
-     "kind": "profession",
-     "text": "Forever change: Galgar's Cactus Apple Surprise now lets you pick a gathering starter book (Mining for Dummies, Wild Harvest or Pelt Collecting for Beginners) as well as the Cactus Apple Surprise recipe. Pick the one for your planned gathering profession.",
+     "kind": "general",
+     "text": "Speedrun takes the peons too now: they sleep around the Den, so the quest and the pick it unlocks (in the cave you're going to anyway) cost about a minute.",
      "sources": [
       {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -1980,7 +2088,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Vile Familiars to Zureetha Fargaze"
+       "t": "Zureetha Fargaze: turn in Vile Familiars, accept Burning Blade Medallion."
       }
      ]
     }
@@ -1990,8 +2098,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.9,
-      "y": 69.2,
+      "x": 42.85,
+      "y": 69.15,
       "zone": "Durotar",
       "exact": true
      }
@@ -2000,6 +2108,11 @@
      "type": "turnin",
      "questId": 792,
      "label": "Vile Familiars"
+    },
+    {
+     "type": "accept",
+     "questId": 794,
+     "label": "Burning Blade Medallion"
     }
    ],
    "conditions": [],
@@ -2009,15 +2122,23 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=792",
-     "label": "Wowhead Classic quest 792"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=792",
+     "label": "Wowhead quest 792 (Vile Familiars)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=794",
+     "label": "Wowhead quest 794 (Burning Blade Medallion)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "classes": [
     "Warrior",
     "Paladin",
@@ -2036,7 +2157,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Vile Familiars to Ruzan"
+       "t": "Warlock: Ruzan: turn in Vile Familiars and accept the next Vile Familiars. Zureetha (next to him): turn that in and accept Burning Blade Medallion."
       }
      ]
     }
@@ -2046,7 +2167,7 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.6,
+      "x": 42.59,
       "y": 69,
       "zone": "Durotar",
       "exact": true
@@ -2056,113 +2177,18 @@
      "type": "turnin",
      "questId": 1485,
      "label": "Vile Familiars"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=1485",
-     "label": "Wowhead Classic quest 1485"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "classes": [
-    "Warlock"
-   ]
-  },
-  {
-   "id": "durotar-1-12:028",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Vile Familiars from Ruzan"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.6,
-      "y": 69,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 1499,
      "label": "Vile Familiars"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=1499",
-     "label": "Wowhead Classic quest 1499"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "classes": [
-    "Warlock"
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Ruzan then sends you to Zureetha, who gives you Burning Blade Medallion.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=1499",
-       "label": "Wowhead Classic quest 1499"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:029",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Vile Familiars to Zureetha Fargaze"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.9,
-      "y": 69.2,
+      "x": 42.85,
+      "y": 69.15,
       "zone": "Durotar",
       "exact": true
      }
@@ -2171,50 +2197,6 @@
      "type": "turnin",
      "questId": 1499,
      "label": "Vile Familiars"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=1499",
-     "label": "Wowhead Classic quest 1499"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "classes": [
-    "Warlock"
-   ]
-  },
-  {
-   "id": "durotar-1-12:030",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Burning Blade Medallion from Zureetha Fargaze"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.9,
-      "y": 69.2,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
     {
      "type": "accept",
@@ -2229,15 +2211,30 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=794",
-     "label": "Wowhead Classic quest 794"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=1485",
+     "label": "Wowhead quest 1485 (Vile Familiars)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1499",
+     "label": "Wowhead quest 1499 (Vile Familiars)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=794",
+     "label": "Wowhead quest 794 (Burning Blade Medallion)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "classes": [
+    "Warlock"
+   ]
   },
   {
    "id": "durotar-1-12:153",
@@ -2246,7 +2243,7 @@
     {
      "segments": [
       {
-       "t": "Shamans: take Call of Earth from Canaga and loot two Felstalker hooves in the cave."
+       "t": "Shaman: Canaga Earthcaller (42.4, 69.2): accept Call of Earth (needs level 4). The Felstalkers are in the cave you're going to."
       }
      ]
     }
@@ -2257,7 +2254,7 @@
      "at": {
       "mapId": 1411,
       "x": 42.4,
-      "y": 69.2,
+      "y": 69.17,
       "zone": "Durotar",
       "exact": true
      }
@@ -2276,11 +2273,15 @@
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB NPC 5887 and Felstalker 3102, zone 14"
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=1516",
-     "label": "Wowhead quest 1516"
+     "label": "Wowhead quest 1516 (Call of Earth)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
@@ -2289,103 +2290,27 @@
    ]
   },
   {
-   "id": "durotar-1-12:031",
+   "id": "durotar-1-12:033",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Lazy Peons to Foreman Thazz'ril"
+       "t": "Burning Blade cave (entrance 44.9, 57.4; Yarrog at the back, 42.7, 53.0), level ~5:"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 44.6,
-      "y": 68.7,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
-    {
-     "type": "turnin",
-     "questId": 5441,
-     "label": "Lazy Peons"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=5441",
-     "label": "Wowhead Classic quest 5441"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:032",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Accept Thazz'ril's Pick from Foreman Thazz'ril"
+       "t": "Burning Blade Medallion: kill Yarrog Baneshadow (level 5, a caster with a Felstalker pet nearby) and loot the medallion."
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 44.6,
-      "y": 68.7,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
-    {
-     "type": "accept",
-     "questId": 6394,
-     "label": "Thazz'ril's Pick"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=6394",
-     "label": "Wowhead Classic quest 6394"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:152",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Grab Thazz'ril's Pick beside the pool in the Burning Blade cave before you kill Yarrog."
+       "t": "Thazz'ril's Pick: it leans against the rocks by the pool inside the cave (43.7, 53.8). Grab it on the way to Yarrog."
       }
      ]
     }
@@ -2404,45 +2329,14 @@
     {
      "type": "complete",
      "questId": 6394,
-     "objective": 1,
      "label": "Thazz'ril's Pick"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB object 178087 spawn, zone 14"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=6394",
-     "label": "Wowhead quest 6394"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "durotar-1-12:033",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Burning Blade Medallion."
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.7,
-      "y": 53,
+      "x": 42.71,
+      "y": 52.95,
       "zone": "Durotar",
       "exact": true
      }
@@ -2450,7 +2344,6 @@
     {
      "type": "complete",
      "questId": 794,
-     "objective": 1,
      "label": "Burning Blade Medallion"
     }
    ],
@@ -2461,84 +2354,34 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=794",
-     "label": "Wowhead Classic quest 794"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=6394",
+     "label": "Wowhead quest 6394 (Thazz'ril's Pick)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=794",
+     "label": "Wowhead quest 794 (Burning Blade Medallion)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Yarrog Baneshadow is at the back of the Burning Blade cave. Thazz'ril's Pick lies inside the same cave, so get both in one run.",
+     "text": "Pull the cave one group at a time: Vile Familiars and Felstalkers respawn fast in there.",
      "sources": [
       {
-       "url": "https://www.wowhead.com/classic/quest=794",
-       "label": "Wowhead Classic quest 794"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
       }
      ],
-     "verified": true
-    },
-    {
-     "kind": "general",
-     "text": "Pull the cultists in the cave one at a time; they hit hard for level 5.",
-     "roles": [
-      "tank"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=794",
-       "label": "Wowhead Classic quest 794"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "general",
-     "text": "Stop and drink between pulls in the cave.",
-     "roles": [
-      "healer"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=794",
-       "label": "Wowhead Classic quest 794"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "general",
-     "text": "Kill Yarrog quickly; he is a caster, so fight him in melee range or interrupt him.",
-     "roles": [
-      "dps"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=794",
-       "label": "Wowhead Classic quest 794"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
+     "verified": false
     }
    ],
    "pins": [
@@ -2597,7 +2440,7 @@
     {
      "segments": [
       {
-       "t": "Shamans: loot two Felstalker hooves in this cave for Call of Earth."
+       "t": "Shaman: loot 2 Felstalker Hooves from the Felstalkers in the cave for Call of Earth."
       }
      ]
     }
@@ -2608,7 +2451,7 @@
      "at": {
       "mapId": 1411,
       "x": 42.7,
-      "y": 53,
+      "y": 53.0,
       "zone": "Durotar",
       "exact": true
      }
@@ -2616,7 +2459,6 @@
     {
      "type": "complete",
      "questId": 1516,
-     "objective": 1,
      "label": "Call of Earth"
     }
    ],
@@ -2627,12 +2469,16 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=1516",
-     "label": "Wowhead quest 1516"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=1516",
+     "label": "Wowhead quest 1516 (Call of Earth)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
@@ -2647,7 +2493,35 @@
     {
      "segments": [
       {
-       "t": "Turn in Burning Blade Medallion to Zureetha Fargaze"
+       "t": "Town stop 4, the Den (level ~5.4). Last stop in the valley:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zureetha Fargaze: turn in Burning Blade Medallion, accept Report to Sen'jin Village."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lost Journal (on the barrel next to Zureetha, 42.8, 69.1): accept The Adventurer. You hand it to Brakk at the campfire just south of Razor Hill."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Foreman Thazz'ril: turn in Thazz'ril's Pick."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 4 spells now if you didn't. Level 6 comes in Sen'jin or on the way to Razor Hill, so the next training is in Razor Hill."
       }
      ]
     }
@@ -2657,8 +2531,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.9,
-      "y": 69.2,
+      "x": 42.85,
+      "y": 69.15,
       "zone": "Durotar",
       "exact": true
      }
@@ -2667,44 +2541,18 @@
      "type": "turnin",
      "questId": 794,
      "label": "Burning Blade Medallion"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=794",
-     "label": "Wowhead Classic quest 794"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:156",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Take the Lost Journal from the barrel beside Zureetha and bring it to Brakk on the way into Razor Hill."
-      }
-     ]
-    }
-   ],
-   "actions": [
+     "type": "accept",
+     "questId": 805,
+     "label": "Report to Sen'jin Village"
+    },
     {
      "type": "goto",
      "at": {
       "mapId": 1411,
       "x": 42.8,
-      "y": 69.1,
+      "y": 69.14,
       "zone": "Durotar",
       "exact": true
      }
@@ -2713,6 +2561,25 @@
      "type": "accept",
      "questId": 96652,
      "label": "The Adventurer"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 44.63,
+      "y": 68.65,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6394,
+     "label": "Thazz'ril's Pick"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
     }
    ],
    "conditions": [],
@@ -2723,14 +2590,92 @@
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB object 654925 and NPC 265809"
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=794",
+     "label": "Wowhead quest 794 (Burning Blade Medallion)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=805",
+     "label": "Wowhead quest 805 (Report to Sen'jin Village)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=96652",
-     "label": "Wowhead quest 96652"
+     "label": "Wowhead quest 96652 (The Adventurer)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6394",
+     "label": "Wowhead quest 6394 (Thazz'ril's Pick)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false
+  },
+  {
+   "id": "durotar-1-12:158",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Troll Priest: Ken'jai (42.4, 68.8): accept In Favor of Spirituality (needs level 5). Tai'jin is in Razor Hill."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.36,
+      "y": 68.81,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5649,
+     "label": "In Favor of Spirituality"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5649",
+     "label": "Wowhead quest 5649 (In Favor of Spirituality)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Priest"
+   ]
   },
   {
    "id": "durotar-1-12:162",
@@ -2739,7 +2684,7 @@
     {
      "segments": [
       {
-       "t": "Shamans: hand the Felstalker hooves to Canaga Earthcaller and take the next Call of Earth."
+       "t": "Shaman: Canaga Earthcaller: turn in Call of Earth, accept the next one. Spirit Rock is the hill just south of the Den (44.0, 76.2): drink the Earth Sapta there, talk to the Minor Manifestation of Earth, turn in and accept the last Call of Earth. Bring the Rough Quartz back to Canaga."
       }
      ]
     }
@@ -2750,7 +2695,7 @@
      "at": {
       "mapId": 1411,
       "x": 42.4,
-      "y": 69.2,
+      "y": 69.17,
       "zone": "Durotar",
       "exact": true
      }
@@ -2764,46 +2709,12 @@
      "type": "accept",
      "questId": 1517,
      "label": "Call of Earth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB NPC 5887, zone 14"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1516",
-     "label": "Wowhead quest 1516"
-    }
-   ],
-   "verified": false,
-   "classes": [
-    "Shaman"
-   ]
-  },
-  {
-   "id": "durotar-1-12:154",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Shamans: drink the Earth Sapta at Spirit Rock, then speak to the Minor Manifestation of Earth."
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 44,
+      "x": 44.03,
       "y": 76.2,
       "zone": "Durotar",
       "exact": true
@@ -2812,7 +2723,6 @@
     {
      "type": "complete",
      "questId": 1517,
-     "objective": 1,
      "label": "Call of Earth"
     },
     {
@@ -2822,6 +2732,21 @@
     },
     {
      "type": "accept",
+     "questId": 1518,
+     "label": "Call of Earth"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.4,
+      "y": 69.17,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
      "questId": 1518,
      "label": "Call of Earth"
     }
@@ -2834,393 +2759,28 @@
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB NPC 5891 spawn, zone 14"
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1516",
+     "label": "Wowhead quest 1516 (Call of Earth)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=1517",
-     "label": "Wowhead quest 1517"
-    }
-   ],
-   "verified": false,
-   "classes": [
-    "Shaman"
-   ]
-  },
-  {
-   "id": "durotar-1-12:155",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Shamans: bring the Rough Quartz back to Canaga Earthcaller."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.4,
-      "y": 69.2,
-      "zone": "Durotar",
-      "exact": true
-     }
+     "label": "Wowhead quest 1517 (Call of Earth)"
     },
-    {
-     "type": "turnin",
-     "questId": 1518,
-     "label": "Call of Earth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=1518",
-     "label": "Wowhead quest 1518"
+     "label": "Wowhead quest 1518 (Call of Earth)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "classes": [
     "Shaman"
-   ]
-  },
-  {
-   "id": "durotar-1-12:035",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Thazz'ril's Pick to Foreman Thazz'ril"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 44.6,
-      "y": 68.7,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 6394,
-     "label": "Thazz'ril's Pick"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=6394",
-     "label": "Wowhead Classic quest 6394"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:036",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Sarkoth to Gornek"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.1,
-      "y": 68.3,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 804,
-     "label": "Sarkoth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=804",
-     "label": "Wowhead Classic quest 804"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:037",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Sting of the Scorpid to Gornek"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.1,
-      "y": 68.3,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 789,
-     "label": "Sting of the Scorpid"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=789",
-     "label": "Wowhead Classic quest 789"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:038",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Report to Sen'jin Village from Zureetha Fargaze"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.9,
-      "y": 69.2,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 805,
-     "label": "Report to Sen'jin Village"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=805",
-     "label": "Wowhead Classic quest 805"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Speedrun: leave the Valley at 5-6 even if not every quest is done; Sen'jin quests give more XP per minute.",
-     "routes": [
-      "speedrun"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=805",
-       "label": "Wowhead Classic quest 805"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:039",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Visit your class trainer"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "trainer",
-     "label": "Visit your class trainer"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Train level 6 spells at your class trainer in the Valley before you leave.",
-     "sources": [],
-     "verified": true
-    },
-    {
-     "kind": "profession",
-     "text": "Forever: each creature can only be skinned once, so skin your own kills right away before someone else does.",
-     "sources": [
-      {
-       "url": "https://warcraftmaps.com/guides/classic-vs-forever-professions",
-       "label": "warcraftmaps.com"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "profession",
-     "text": "Forever: every profession gets a camp object at skill 20. Push your professions to 20 early to unlock it.",
-     "sources": [
-      {
-       "url": "https://warcraftmaps.com/guides/classic-vs-forever-professions",
-       "label": "warcraftmaps.com"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "profession",
-     "text": "Forever: crafting items to sell to vendors no longer pays (vendor prices were cut on 16 Oct). Craft for skill-ups, your own gear and other players.",
-     "sources": [
-      {
-       "url": "https://warcraftmaps.com/guides/classic-vs-forever-professions",
-       "label": "warcraftmaps.com"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "profession",
-     "text": "Forever: healing potions are made with First Aid now, so keep your Linen Cloth for First Aid.",
-     "sources": [
-      {
-       "url": "https://theforeverguides.com/professions/cloth-farming/",
-       "label": "theforeverguides.com"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "profession",
-     "text": "Forever: starter-zone Herbalism and Skinning trainers teach only the first rank. Train the next rank in your capital.",
-     "sources": [
-      {
-       "url": "https://theforeverguides.com/professions/crafting-trainers/",
-       "label": "theforeverguides.com"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "professionHooks": [
-    {
-     "profession": "Alchemy",
-     "itemName": "Recipe: Minor Spellblasting Potion",
-     "skillTarget": 35,
-     "npc": {
-      "id": 3115,
-      "name": "Dustwind Harpy",
-      "zone": "Durotar",
-      "x": 45.9,
-      "y": 33.8
-     },
-     "note": "Kill Dustwind Harpy (Durotar, lvl 7-8): the recipe Recipe: Minor Spellblasting Potion drops here. Forever-new potion recipe; Dustwind harpies in northern Durotar.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/guide/professions/alchemy-overview-trainer-locations-recipes",
-       "label": "Wowhead Forever: Alchemy overview (single page spot-check)"
-      },
-      {
-       "url": "https://github.com/Questie/Questie/blob/master/Database/Classic/classicNpcDB.lua",
-       "label": "QuestieDB classicNpcDB (GitHub)"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/npc=3115",
-       "label": "Wowhead Classic NPC"
-      },
-      {
-       "url": "https://db.icy-veins.com/wow-forever/items/250976",
-       "label": "Icy Veins WoW Forever DB: item"
-      }
-     ],
-     "verified": false,
-     "itemId": 250976
-    }
    ]
   }
  ]

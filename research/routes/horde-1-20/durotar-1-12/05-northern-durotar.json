@@ -1,7 +1,7 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "durotar-1-12",
- "title": "Northern Durotar",
+ "title": "Northern Durotar: Drygulch and Thunder Ridge",
  "steps": [
   {
    "id": "durotar-1-12:108",
@@ -10,7 +10,21 @@
     {
      "segments": [
       {
-       "t": "Turn in Break a Few Eggs to Cook Torka"
+       "t": "Town stop 4, Razor Hill (level ~9.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Cook Torka: turn in Break a Few Eggs."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "You're just short of 10: Conscript of the Horde and the level-10 class letters wait for the next stop here. You ding 10 in the Razormane camp right outside, so you can come back to train now or at the next stop."
       }
      ]
     }
@@ -20,8 +34,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 51.1,
-      "y": 42.5,
+      "x": 51.11,
+      "y": 42.45,
       "zone": "Durotar",
       "exact": true
      }
@@ -39,24 +53,51 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=815",
-     "label": "Wowhead Classic quest 815"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=815",
+     "label": "Wowhead quest 815 (Break a Few Eggs)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false
   },
   {
-   "id": "durotar-1-12:109",
-   "tags": {},
+   "id": "durotar-1-12:089",
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Accept Conscript of the Horde from Takrin Pathseeker"
+       "t": "Razormane Grounds, west of town on the way north (level ~10):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "This Fruit Could Bite Back: 8 Prickly Pear Fruit from the cactus patches at 44-49, 48-51."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Encroachment: 4 Razormane Quilboars and 4 Razormane Scouts (same patches, 45-50, 47-51), then 4 Razormane Dustrunners and 4 Razormane Battleguards further west (39-45, 38-42)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Carry both: you come back through Razor Hill after the first northern trip."
       }
      ]
     }
@@ -66,16 +107,60 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 50.8,
-      "y": 43.6,
+      "x": 47.0,
+      "y": 49.5,
       "zone": "Durotar",
       "exact": true
      }
     },
     {
-     "type": "accept",
-     "questId": 840,
-     "label": "Conscript of the Horde"
+     "type": "complete",
+     "questId": 96825,
+     "label": "This Fruit Could Bite Back"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 47.5,
+      "y": 49.0,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 837,
+     "label": "Encroachment",
+     "objective": 1
+    },
+    {
+     "type": "complete",
+     "questId": 837,
+     "label": "Encroachment",
+     "objective": 2
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.4,
+      "y": 40.2,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 837,
+     "label": "Encroachment",
+     "objective": 3
+    },
+    {
+     "type": "complete",
+     "questId": 837,
+     "label": "Encroachment",
+     "objective": 4
     }
    ],
    "conditions": [],
@@ -85,109 +170,156 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=840",
-     "label": "Wowhead Classic quest 840"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=96825",
+     "label": "Wowhead quest 96825 (This Fruit Could Bite Back)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=837",
+     "label": "Wowhead quest 837 (Encroachment)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Conscript of the Horde from Takrin Pathseeker sends you to the Barrens. Take it now and turn it in when you leave Durotar.",
+     "text": "Captain Flat Tusk (level 11) and Geolord Mottle walk these camps. Neither is needed.",
      "sources": [
       {
-       "url": "https://www.wowhead.com/classic/quest=840",
-       "label": "Wowhead Classic quest 840"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
       }
      ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Speedrun: if you are already 12, skip Skull Rock and head to the Barrens; you lose little XP.",
-     "routes": [
-      "speedrun"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=840",
-       "label": "Wowhead Classic quest 840"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "general",
-     "text": "Conscript of the Horde needs level 10. Speedrun: if you are still 9, take it on the next pass.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": false,
-     "routes": [
-      "speedrun"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:w2-99051-1",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Threat from Below from Orgnil Soulscar."
-      }
-     ]
+     "verified": false
     }
    ],
-   "actions": [
+   "pins": [
     {
-     "type": "goto",
+     "kind": "mobArea",
+     "npcIds": [
+      3111
+     ],
+     "name": "Razormane Quilboar",
+     "mapId": 1411,
+     "zone": "Durotar",
+     "center": {
+      "x": 48.9,
+      "y": 48.8
+     },
+     "radius": 2.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3111",
+       "label": "Wowhead Classic NPC 3111"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3112
+     ],
+     "name": "Razormane Scout",
+     "mapId": 1411,
+     "zone": "Durotar",
+     "center": {
+      "x": 47.2,
+      "y": 49.6
+     },
+     "radius": 3.3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3112",
+       "label": "Wowhead Classic NPC 3112"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3113
+     ],
+     "name": "Razormane Dustrunner",
+     "mapId": 1411,
+     "zone": "Durotar",
+     "center": {
+      "x": 42.9,
+      "y": 39.3
+     },
+     "radius": 14.9,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3113",
+       "label": "Wowhead Classic NPC 3113"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3114
+     ],
+     "name": "Razormane Battleguard",
+     "mapId": 1411,
+     "zone": "Durotar",
+     "center": {
+      "x": 42.6,
+      "y": 39.4
+     },
+     "radius": 15,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3114",
+       "label": "Wowhead Classic NPC 3114"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "object",
+     "objectId": 656177,
+     "name": "Prickly Pear Fruit",
      "at": {
       "mapId": 1411,
-      "x": 52.2,
-      "y": 43.2,
       "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 99051,
-     "label": "Threat from Below"
+      "x": 47.1,
+      "y": 49.4
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=656177",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
     }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=99051",
-     "label": "Wowhead Classic quest 99051"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
+   ]
   },
   {
    "id": "durotar-1-12:111",
@@ -196,7 +328,7 @@
     {
      "segments": [
       {
-       "t": "Accept Winds in the Desert from Rezlak"
+       "t": "North to Rezlak's camp (46.4, 22.9): accept Winds in the Desert."
       }
      ]
     }
@@ -206,8 +338,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 46.4,
-      "y": 22.9,
+      "x": 46.37,
+      "y": 22.94,
       "zone": "Durotar",
       "exact": true
      }
@@ -225,15 +357,19 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=834",
-     "label": "Wowhead Classic quest 834"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=834",
+     "label": "Wowhead quest 834 (Winds in the Desert)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false
   },
   {
    "id": "durotar-1-12:112",
@@ -242,7 +378,21 @@
     {
      "segments": [
       {
-       "t": "Complete Dark Storms"
+       "t": "Drygulch Ravine (level ~10.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Winds in the Desert: 5 Sacks of Supplies on the ground in the ravine (47-52, 22-34)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Dustwind Savages and Storm Witches while you loot: Securing the Lines comes next and counts them only after you accept it, so keep the loop short and go back to Rezlak as soon as you have 5 sacks."
       }
      ]
     }
@@ -252,17 +402,16 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 42.1,
-      "y": 26.7,
+      "x": 49.5,
+      "y": 28.7,
       "zone": "Durotar",
       "exact": true
      }
     },
     {
      "type": "complete",
-     "questId": 806,
-     "objective": 1,
-     "label": "Dark Storms"
+     "questId": 834,
+     "label": "Winds in the Desert"
     }
    ],
    "conditions": [],
@@ -272,32 +421,19 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=806",
-     "label": "Wowhead Classic quest 806"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
+     "url": "https://www.wowhead.com/classic/quest=834",
+     "label": "Wowhead quest 834 (Winds in the Desert)"
+    },
     {
-     "kind": "general",
-     "text": "Fizzle Darkstorm is in Thunder Ridge. He is a caster standing among the thunder lizards; clear the lizards near him first and interrupt his casts if you can.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=806",
-       "label": "Wowhead Classic quest 806"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
+   "verified": false,
    "pins": [
     {
      "kind": "mobArea",
@@ -327,143 +463,13 @@
    ]
   },
   {
-   "id": "durotar-1-12:113",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Winds in the Desert"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 49.5,
-      "y": 28.7,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 834,
-     "objective": 1,
-     "label": "Winds in the Desert"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=834",
-     "label": "Wowhead Classic quest 834"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The Sacks of Supplies lie in Drygulch Ravine among the harpies.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=834",
-       "label": "Wowhead Classic quest 834"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "object",
-     "objectId": 3290,
-     "name": "Stolen Supply Sack",
-     "at": {
-      "mapId": 1411,
-      "zone": "Durotar",
-      "x": 49.5,
-      "y": 28.7
-     },
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/object=3290",
-       "label": "www.wowhead.com"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:w2-99051-2",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Threat from Below."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 55.1,
-      "y": 30.4,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 99051,
-     "objective": 1,
-     "label": "Threat from Below"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=99051",
-     "label": "Wowhead Classic quest 99051"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
    "id": "durotar-1-12:114",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Winds in the Desert to Rezlak"
+       "t": "Rezlak: turn in Winds in the Desert, accept Securing the Lines."
       }
      ]
     }
@@ -473,8 +479,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 46.4,
-      "y": 22.9,
+      "x": 46.37,
+      "y": 22.94,
       "zone": "Durotar",
       "exact": true
      }
@@ -483,47 +489,6 @@
      "type": "turnin",
      "questId": 834,
      "label": "Winds in the Desert"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=834",
-     "label": "Wowhead Classic quest 834"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:115",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Securing the Lines from Rezlak"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 46.4,
-      "y": 22.9,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
     {
      "type": "accept",
@@ -538,24 +503,62 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=835",
-     "label": "Wowhead Classic quest 835"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=834",
+     "label": "Wowhead quest 834 (Winds in the Desert)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=835",
+     "label": "Wowhead quest 835 (Securing the Lines)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false
   },
   {
    "id": "durotar-1-12:116",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Complete Securing the Lines"
+       "t": "Back into Drygulch Ravine (51-54, 19-26), then the naga camp just east of it (55-61, 19-32):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Securing the Lines: kill 12 Dustwind Savages and 8 Dustwind Storm Witches."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Simmering Storm: a Storm Witch or Dustwind Eggtender drops the Dull Stormy Orb. Accept it from the item."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Threat from Below: 9 Naga Spinefins from the Spitelash Scouts and Attendants east of the ravine."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stay away from 56.4, 20 to 59, 18 for now: that's Margoz and Aggor, for the second northern trip."
       }
      ]
     }
@@ -574,14 +577,44 @@
     {
      "type": "complete",
      "questId": 835,
-     "objective": 1,
-     "label": "Securing the Lines"
+     "label": "Securing the Lines",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 51.7,
+      "y": 22.0,
+      "zone": "Durotar",
+      "exact": true
+     }
     },
     {
      "type": "complete",
      "questId": 835,
-     "objective": 2,
-     "label": "Securing the Lines"
+     "label": "Securing the Lines",
+     "objective": 2
+    },
+    {
+     "type": "accept",
+     "questId": 97281,
+     "label": "A Simmering Storm"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 58.9,
+      "y": 25.7,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 99051,
+     "label": "Threat from Below"
     }
    ],
    "conditions": [],
@@ -591,47 +624,27 @@
    ],
    "sources": [
     {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
      "url": "https://www.wowhead.com/classic/quest=835",
-     "label": "Wowhead Classic quest 835"
+     "label": "Wowhead quest 835 (Securing the Lines)"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Savages and storm witches in Drygulch Ravine. Storm witches use lightning; interrupt them or kill them first.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=835",
-       "label": "Wowhead Classic quest 835"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
+     "url": "https://www.wowhead.com/classic/quest=97281",
+     "label": "Wowhead quest 97281 (A Simmering Storm)"
     },
     {
-     "kind": "general",
-     "text": "Loot the Dull Stormy Orb while you kill the harpies, then turn in Securing the Lines and A Simmering Storm together.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB",
-       "label": "QuestieDB quest 97281 item start 277661"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=97281",
-       "label": "Wowhead quest 97281"
-      }
-     ],
-     "verified": false
+     "url": "https://www.wowhead.com/classic/quest=99051",
+     "label": "Wowhead quest 99051 (Threat from Below)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
+   "verified": false,
    "pins": [
     {
      "kind": "mobArea",
@@ -686,74 +699,6 @@
    ]
   },
   {
-   "id": "durotar-1-12:117",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept A Simmering Storm"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 53.79,
-      "y": 23.76,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 97281,
-     "label": "A Simmering Storm"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever (content/questie-db)"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "A Simmering Storm starts from the Dull Storm Orb, which drops from Dustwind Storm Witches and Eggtenders at Drygulch Ravine; it unlocks Stormy Potential from Rezlak.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
    "id": "durotar-1-12:118",
    "tags": {
     "label": "New in Forever"
@@ -762,7 +707,7 @@
     {
      "segments": [
       {
-       "t": "Turn in A Simmering Storm to Rezlak"
+       "t": "Rezlak: turn in Securing the Lines and A Simmering Storm, accept Stormy Potential."
       }
      ]
     }
@@ -772,58 +717,21 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 46.4,
-      "y": 22.9,
+      "x": 46.37,
+      "y": 22.94,
       "zone": "Durotar",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 97281,
-     "label": "A Simmering Storm"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
+     "questId": 835,
+     "label": "Securing the Lines"
     },
     {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "durotar-1-12:119",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Stormy Potential from Rezlak"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 46.4,
-      "y": 22.9,
-      "zone": "Durotar",
-      "exact": true
-     }
+     "type": "turnin",
+     "questId": 97281,
+     "label": "A Simmering Storm"
     },
     {
      "type": "accept",
@@ -833,90 +741,32 @@
    ],
    "conditions": [],
    "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
-    },
-    {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever quest. Charged Thunder Lizard Organs come from the thunder lizards in Thunder Ridge; kill them as you go for Fizzle.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:120",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Securing the Lines to Rezlak"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 46.4,
-      "y": 22.9,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 835,
-     "label": "Securing the Lines"
-    }
-   ],
-   "conditions": [],
-   "routes": [
     "balanced",
     "speedrun"
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=835",
-     "label": "Wowhead Classic quest 835"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=835",
+     "label": "Wowhead quest 835 (Securing the Lines)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97281",
+     "label": "Wowhead quest 97281 (A Simmering Storm)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97282",
+     "label": "Wowhead quest 97282 (Stormy Potential)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false
   },
   {
    "id": "durotar-1-12:121",
@@ -927,7 +777,28 @@
     {
      "segments": [
       {
-       "t": "Complete Stormy Potential"
+       "t": "Thunder Ridge, just west of Rezlak (39-44, 23-31), level ~10.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stormy Potential: 5 Charged Thunder Lizard Organs from the Thunder Lizards and Lightning Hides."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dark Storms: Fizzle Darkstorm (level 12, 42.1, 26.7) for Fizzle's Claw."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Halikor (level 12 elite thunder lizard, 43.4, 23.8 or 40.7, 30.1) drops Halikor's Hoof: accept it from the item. It goes to Kamari in Orgrimmar."
       }
      ]
     }
@@ -946,29 +817,91 @@
     {
      "type": "complete",
      "questId": 97282,
-     "objective": 1,
      "label": "Stormy Potential"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.12,
+      "y": 26.66,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 806,
+     "label": "Dark Storms"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 43.36,
+      "y": 23.83,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96877,
+     "label": "Halikor's Hoof"
     }
    ],
    "conditions": [],
    "routes": [
-    "balanced"
+    "balanced",
+    "speedrun"
    ],
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
+     "url": "https://www.wowhead.com/classic/quest=97282",
+     "label": "Wowhead quest 97282 (Stormy Potential)"
     },
     {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
+     "url": "https://www.wowhead.com/classic/quest=806",
+     "label": "Wowhead quest 806 (Dark Storms)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=96877",
+     "label": "Wowhead quest 96877 (Halikor's Hoof)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Fizzle is a caster: interrupt or close in fast. If you're under 11, do the lizards first.",
+     "sources": [
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "general",
+     "text": "Halikor is elite. Skip him if your class can't solo a level-12 elite at 11; the hoof is 1,150 XP, so Balanced players can bring a friend.",
+     "sources": [
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    }
+   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -1031,7 +964,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Stormy Potential to Rezlak"
+       "t": "Rezlak: turn in Stormy Potential. Then south down the road to Razor Hill."
       }
      ]
     }
@@ -1041,8 +974,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 46.4,
-      "y": 22.9,
+      "x": 46.37,
+      "y": 22.94,
       "zone": "Durotar",
       "exact": true
      }
@@ -1055,20 +988,481 @@
    ],
    "conditions": [],
    "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97282",
+     "label": "Wowhead quest 97282 (Stormy Potential)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "durotar-1-12:091",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, Razor Hill (level ~11, 11.3 after the hand-ins):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gar'Thok: turn in Encroachment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Cook Torka: turn in This Fruit Could Bite Back."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Orgnil Soulscar: turn in Dark Storms, accept Margoz. Turn in Threat from Below."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Takrin Pathseeker (50.8, 43.6): accept Conscript of the Horde (needs 10). It's your ticket to the Barrens at the very end: carry it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 10 spells. Your class's level-10 letter is the next step."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 51.95,
+      "y": 43.5,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 837,
+     "label": "Encroachment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 51.11,
+      "y": 42.45,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96825,
+     "label": "This Fruit Could Bite Back"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 52.24,
+      "y": 43.15,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 806,
+     "label": "Dark Storms"
+    },
+    {
+     "type": "accept",
+     "questId": 828,
+     "label": "Margoz"
+    },
+    {
+     "type": "turnin",
+     "questId": 99051,
+     "label": "Threat from Below"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 50.84,
+      "y": 43.59,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 840,
+     "label": "Conscript of the Horde"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=837",
+     "label": "Wowhead quest 837 (Encroachment)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=96825",
+     "label": "Wowhead quest 96825 (This Fruit Could Bite Back)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=806",
+     "label": "Wowhead quest 806 (Dark Storms)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=828",
+     "label": "Wowhead quest 828 (Margoz)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=99051",
+     "label": "Wowhead quest 99051 (Threat from Below)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=840",
+     "label": "Wowhead quest 840 (Conscript of the Horde)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Hunters: the level-10 taming quests (Thotar, right here) are not in the route. Doing them means three round trips back to Thotar.",
+     "sources": [
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "durotar-1-12:class10-1505",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warrior: Tarshaw Jaggedscar (54.2, 42.5): accept Veteran Uzzek. Uzzek stands at Far Watch Post, the first camp across the bridge into the Barrens: you hand it in on your way out."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 54.19,
+      "y": 42.47,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1505,
+     "label": "Veteran Uzzek"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1505",
+     "label": "Wowhead quest 1505 (Veteran Uzzek)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "classes": [
+    "Warrior"
+   ]
+  },
+  {
+   "id": "durotar-1-12:class10-1506",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warlock: Ophek (54.4, 41.3): accept Gan'rul's Summons. Gan'rul Bloodeye is in the Cleft of Shadow in Orgrimmar (48.3, 45.3): you hand it in during the Orgrimmar visit."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 54.37,
+      "y": 41.29,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1506,
+     "label": "Gan'rul's Summons"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1506",
+     "label": "Wowhead quest 1506 (Gan'rul's Summons)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "id": "durotar-1-12:class10-1859",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orc Rogue: Kaplak (52.0, 43.7): accept Therzok. Therzok is in the Cleft of Shadow in Orgrimmar (42.7, 53.6): you hand it in during the Orgrimmar visit."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 51.98,
+      "y": 43.69,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1859,
+     "label": "Therzok"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1859",
+     "label": "Wowhead quest 1859 (Therzok)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Rogue"
+   ]
+  },
+  {
+   "id": "durotar-1-12:class10-5654",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Troll Priest: Tai'jin (54.3, 42.9): accept Hex of Weakness. Ur'kyo is in the Valley of Spirits in Orgrimmar (35.6, 87.8): you hand it in during the Orgrimmar visit."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 54.26,
+      "y": 42.93,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5654,
+     "label": "Hex of Weakness"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced",
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5654",
+     "label": "Wowhead quest 5654 (Hex of Weakness)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Priest"
+   ]
+  },
+  {
+   "id": "durotar-1-12:w2-99052-1",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Balanced: Orgnil Soulscar: accept the last Threat from Below. Aggor the Young (level 11 elite sea giant) stands on the north coast at 59.2, 17.6, right next to Margoz."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 52.24,
+      "y": 43.15,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 99052,
+     "label": "Threat from Below"
+    }
+   ],
+   "conditions": [],
+   "routes": [
     "balanced"
    ],
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
+     "url": "https://www.wowhead.com/classic/quest=99052",
+     "label": "Wowhead quest 99052 (Threat from Below)"
     },
     {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false

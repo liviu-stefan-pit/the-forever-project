@@ -1,7 +1,7 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "durotar-1-12",
- "title": "Sen'jin Village",
+ "title": "Sen'jin Village and the south",
  "steps": [
   {
    "id": "durotar-1-12:040",
@@ -10,7 +10,7 @@
     {
      "segments": [
       {
-       "t": "Accept A Peon's Burden from Ukor. On the speedrun, move on once the local quests turn green; lower-level kills give less xp than in Classic."
+       "t": "Leave the valley by the road east. Ukor stands where it meets the main road (52.1, 68.3): accept A Peon's Burden. It goes to the Razor Hill innkeeper, so just carry it."
       }
      ]
     }
@@ -20,8 +20,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 52.1,
-      "y": 68.3,
+      "x": 52.06,
+      "y": 68.31,
       "zone": "Durotar",
       "exact": true
      }
@@ -39,32 +39,19 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=2161",
-     "label": "Wowhead Classic quest 2161"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=2161",
+     "label": "Wowhead quest 2161 (A Peon's Burden)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Ukor waits on the road east out of the Valley. His quest ends at the Razor Hill inn, so you can turn it in when you get there.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=2161",
-       "label": "Wowhead Classic quest 2161"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
+   "verified": false
   },
   {
    "id": "durotar-1-12:041",
@@ -73,7 +60,49 @@
     {
      "segments": [
       {
-       "t": "Turn in Report to Sen'jin Village to Master Gadrin"
+       "t": "Town stop 1, Sen'jin Village (level ~6). Take everything; half of it is for later:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Master Gadrin (55.9, 74.7): turn in Report to Sen'jin Village. Accept Minshina's Skull, Zalazane and Report to Orgnil."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Master Vornal (next to him): accept A Solvent Spirit and Forgotten Loa Idols."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Vel'rin Fang (56.0, 73.9): accept Practical Prey and Legging It."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Xar'Ti (by the raptor pens, 55.3, 75.5): accept Bloodtalon Matriarch."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lar Prowltusk (outside the west gate, 54.4, 74.4): accept Thwarting Kolkar Aggression."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "For now you do only A Solvent Spirit (east coast) and the Kolkar Crag (west). Minshina's Skull, Zalazane, the Loa Idols, the Matriarch and Practical Prey are level 9-10 (Echo Isles trolls and the tigers on the south coast): carry them. You come back for them at about level 9 with more quests from Razor Hill for the same coast."
       }
      ]
     }
@@ -83,8 +112,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 56,
-      "y": 74.7,
+      "x": 55.95,
+      "y": 74.72,
       "zone": "Durotar",
       "exact": true
      }
@@ -93,44 +122,28 @@
      "type": "turnin",
      "questId": 805,
      "label": "Report to Sen'jin Village"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=805",
-     "label": "Wowhead Classic quest 805"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:042",
-   "tags": {},
-   "text": [
+     "type": "accept",
+     "questId": 808,
+     "label": "Minshina's Skull"
+    },
     {
-     "segments": [
-      {
-       "t": "Accept A Solvent Spirit from Master Vornal"
-      }
-     ]
-    }
-   ],
-   "actions": [
+     "type": "accept",
+     "questId": 826,
+     "label": "Zalazane"
+    },
+    {
+     "type": "accept",
+     "questId": 823,
+     "label": "Report to Orgnil"
+    },
     {
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 55.9,
-      "y": 74.4,
+      "x": 55.94,
+      "y": 74.39,
       "zone": "Durotar",
       "exact": true
      }
@@ -139,44 +152,18 @@
      "type": "accept",
      "questId": 818,
      "label": "A Solvent Spirit"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=818",
-     "label": "Wowhead Classic quest 818"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:043",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Practical Prey from Vel'rin Fang"
-      }
-     ]
-    }
-   ],
-   "actions": [
+     "type": "accept",
+     "questId": 97225,
+     "label": "Forgotten Loa Idols"
+    },
     {
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 56,
-      "y": 73.9,
+      "x": 55.96,
+      "y": 73.93,
       "zone": "Durotar",
       "exact": true
      }
@@ -185,279 +172,18 @@
      "type": "accept",
      "questId": 817,
      "label": "Practical Prey"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=817",
-     "label": "Wowhead Classic quest 817"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:044",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Legging It from Vel'rin Fang"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 56,
-      "y": 73.9,
-      "zone": "Durotar",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 96821,
      "label": "Legging It"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
     },
-    {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever quest from Vel'rin Fang. The Ridgeshade spiders are on the way north to Razor Hill, so it costs almost no extra time.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:046",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Minshina's Skull from Master Gadrin"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 56,
-      "y": 74.7,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 808,
-     "label": "Minshina's Skull"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=808",
-     "label": "Wowhead Classic quest 808"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:047",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Zalazane from Master Gadrin"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 56,
-      "y": 74.7,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 826,
-     "label": "Zalazane"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=826",
-     "label": "Wowhead Classic quest 826"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Take Zalazane now so it is in your log when you reach the Echo Isles at 10-11.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=826",
-       "label": "Wowhead Classic quest 826"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:048",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Forgotten Loa Idols from Master Vornal"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 55.9,
-      "y": 74.4,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 97225,
-     "label": "Forgotten Loa Idols"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
-    },
-    {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "durotar-1-12:049",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Bloodtalon Matriarch from Xar'Ti"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 55.3,
-      "y": 75.5,
+      "x": 55.28,
+      "y": 75.49,
       "zone": "Durotar",
       "exact": true
      }
@@ -466,165 +192,13 @@
      "type": "accept",
      "questId": 97223,
      "label": "Bloodtalon Matriarch"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
     },
-    {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "durotar-1-12:050",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept A Pain in the Neck from Pa'zula"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 56.7,
-      "y": 73.7,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 96873,
-     "label": "A Pain in the Neck"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
-    },
-    {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Needs Luminous Residue, which you get by disenchanting Hexed Pendants from Echo Isles trolls. Only take it if you or a friend has Enchanting.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:051",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Report to Orgnil from Master Gadrin"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 56,
-      "y": 74.7,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 823,
-     "label": "Report to Orgnil"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=823",
-     "label": "Wowhead Classic quest 823"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:045",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Thwarting Kolkar Aggression from Lar Prowltusk"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 54.2,
-      "y": 73.3,
+      "x": 54.44,
+      "y": 74.35,
       "zone": "Durotar",
       "exact": true
      }
@@ -642,15 +216,106 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=786",
-     "label": "Wowhead Classic quest 786"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=805",
+     "label": "Wowhead quest 805 (Report to Sen'jin Village)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=808",
+     "label": "Wowhead quest 808 (Minshina's Skull)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=826",
+     "label": "Wowhead quest 826 (Zalazane)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=823",
+     "label": "Wowhead quest 823 (Report to Orgnil)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=818",
+     "label": "Wowhead quest 818 (A Solvent Spirit)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97225",
+     "label": "Wowhead quest 97225 (Forgotten Loa Idols)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=817",
+     "label": "Wowhead quest 817 (Practical Prey)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=96821",
+     "label": "Wowhead quest 96821 (Legging It)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97223",
+     "label": "Wowhead quest 97223 (Bloodtalon Matriarch)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=786",
+     "label": "Wowhead quest 786 (Thwarting Kolkar Aggression)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false
+  },
+  {
+   "id": "durotar-1-12:050",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Enchanters only: Pa'zula (56.7, 73.7): accept A Pain in the Neck. The Hexed Pendants drop from the Echo Isles trolls; you'll be there later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 56.69,
+      "y": 73.74,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96873,
+     "label": "A Pain in the Neck"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "balanced"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=96873",
+     "label": "Wowhead quest 96873 (A Pain in the Neck)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
   },
   {
    "id": "durotar-1-12:052",
@@ -659,7 +324,21 @@
     {
      "segments": [
       {
-       "t": "Complete A Solvent Spirit"
+       "t": "East coast trip (about 5 min), level 6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Solvent Spirit: 4 Intact Makrura Eyes from Makrura Clackers and Shellhides (level 6-7) and 8 Crawler Mucus from the Pygmy Surf Crawlers on the beach, 60-64, 68-76."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stay north of about y 78: further south are the tigers (7-8) and the Echo Isles trolls (8-10), and you come back for those later."
       }
      ]
     }
@@ -678,14 +357,24 @@
     {
      "type": "complete",
      "questId": 818,
-     "objective": 1,
-     "label": "A Solvent Spirit"
+     "label": "A Solvent Spirit",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 61.0,
+      "y": 70.0,
+      "zone": "Durotar",
+      "exact": true
+     }
     },
     {
      "type": "complete",
      "questId": 818,
-     "objective": 2,
-     "label": "A Solvent Spirit"
+     "label": "A Solvent Spirit",
+     "objective": 2
     }
    ],
    "conditions": [],
@@ -695,32 +384,19 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=818",
-     "label": "Wowhead Classic quest 818"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
+     "url": "https://www.wowhead.com/classic/quest=818",
+     "label": "Wowhead quest 818 (A Solvent Spirit)"
+    },
     {
-     "kind": "general",
-     "text": "Makrura and crawlers line the coast north of Sen'jin. Kill both on the same walk up the beach.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=818",
-       "label": "Wowhead Classic quest 818"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
+   "verified": false,
    "pins": [
     {
      "kind": "mobArea",
@@ -801,12 +477,35 @@
   },
   {
    "id": "durotar-1-12:053",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Complete Thwarting Kolkar Aggression"
+       "t": "Through Sen'jin: Master Vornal: turn in A Solvent Spirit."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kolkar Crag, west of Sen'jin (46-50, 76-82), level ~6.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thwarting Kolkar Aggression: click the 3 Attack Plans: Valley of Trials (49.8, 81.3), Sen'jin Village (47.7, 77.3) and Orgrimmar (46.2, 78.9). Kill the Kolkar Drudges and Outrunners on the way."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lost in the Shadows: Pal'juh is held at 46.3, 78.6, next to the Orgrimmar plan. Free him and escort him out of the camp."
       }
      ]
     }
@@ -816,8 +515,23 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 49.8,
-      "y": 81.3,
+      "x": 55.94,
+      "y": 74.39,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 818,
+     "label": "A Solvent Spirit"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 49.81,
+      "y": 81.29,
       "zone": "Durotar",
       "exact": true
      }
@@ -825,20 +539,60 @@
     {
      "type": "complete",
      "questId": 786,
-     "objective": 1,
-     "label": "Thwarting Kolkar Aggression"
+     "label": "Thwarting Kolkar Aggression",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 47.66,
+      "y": 77.34,
+      "zone": "Durotar",
+      "exact": true
+     }
     },
     {
      "type": "complete",
      "questId": 786,
-     "objective": 2,
-     "label": "Thwarting Kolkar Aggression"
+     "label": "Thwarting Kolkar Aggression",
+     "objective": 2
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 46.23,
+      "y": 78.94,
+      "zone": "Durotar",
+      "exact": true
+     }
     },
     {
      "type": "complete",
      "questId": 786,
-     "objective": 3,
-     "label": "Thwarting Kolkar Aggression"
+     "label": "Thwarting Kolkar Aggression",
+     "objective": 3
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 46.3,
+      "y": 78.64,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 99123,
+     "label": "Lost in the Shadows"
+    },
+    {
+     "type": "complete",
+     "questId": 99123,
+     "label": "Lost in the Shadows"
     }
    ],
    "conditions": [],
@@ -848,30 +602,38 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=786",
-     "label": "Wowhead Classic quest 786"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=818",
+     "label": "Wowhead quest 818 (A Solvent Spirit)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=786",
+     "label": "Wowhead quest 786 (Thwarting Kolkar Aggression)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=99123",
+     "label": "Wowhead quest 99123 (Lost in the Shadows)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "The three sets of Attack Plans are on the ground inside Kolkar Crag. Stay on the edge of the camp and kill only the centaurs that stand between you and the plans.",
+     "text": "Warlord Kolkanis (level 9) walks through the camp. Pull around him.",
      "sources": [
       {
-       "url": "https://www.wowhead.com/classic/quest=786",
-       "label": "Wowhead Classic quest 786"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
       }
      ],
-     "verified": true
+     "verified": false
     }
    ],
    "pins": [
@@ -932,274 +694,27 @@
    ]
   },
   {
-   "id": "durotar-1-12:054",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Lost in the Shadows from Pal'juh"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 46.3,
-      "y": 78.6,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 99123,
-     "label": "Lost in the Shadows"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
-    },
-    {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Pal'juh is held inside Kolkar Crag; talk to her to start the escort.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:055",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Lost in the Shadows"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 46.3,
-      "y": 78.6,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 99123,
-     "objective": 1,
-     "label": "Lost in the Shadows"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
-    },
-    {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB NPC 275811 spawn, zone 14"
-    },
-    {
-     "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026",
-     "label": "D1: escort despawn tip for 99123"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever escort from Kolkar Crag. Free Pal'juh while you are in the camp; the turn-in is Master Vornal in Sen'jin.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "The escort NPC can despawn or stall; abandon and re-accept if it vanishes.",
-     "sources": [
-      {
-       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026",
-       "label": "D1: escort despawn tip for 99123"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "durotar-1-12:056",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in A Solvent Spirit to Master Vornal"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 55.9,
-      "y": 74.4,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 818,
-     "label": "A Solvent Spirit"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=818",
-     "label": "Wowhead Classic quest 818"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "durotar-1-12:057",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Lost in the Shadows to Master Vornal"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 55.9,
-      "y": 74.4,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 99123,
-     "label": "Lost in the Shadows"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
-    },
-    {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
-    },
-    {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
-    }
-   ],
-   "verified": false
-  },
-  {
    "id": "durotar-1-12:058",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Thwarting Kolkar Aggression to Lar Prowltusk"
+       "t": "Town stop 2, Sen'jin (level ~6.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lar Prowltusk: turn in Thwarting Kolkar Aggression."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Master Vornal: turn in Lost in the Shadows."
       }
      ]
     }
@@ -1209,8 +724,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 54.2,
-      "y": 73.3,
+      "x": 54.44,
+      "y": 74.35,
       "zone": "Durotar",
       "exact": true
      }
@@ -1219,6 +734,21 @@
      "type": "turnin",
      "questId": 786,
      "label": "Thwarting Kolkar Aggression"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 55.94,
+      "y": 74.39,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 99123,
+     "label": "Lost in the Shadows"
     }
    ],
    "conditions": [],
@@ -1228,15 +758,23 @@
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=786",
-     "label": "Wowhead Classic quest 786"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=786",
+     "label": "Wowhead quest 786 (Thwarting Kolkar Aggression)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=99123",
+     "label": "Wowhead quest 99123 (Lost in the Shadows)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false
   },
   {
    "id": "durotar-1-12:059",
@@ -1247,7 +785,21 @@
     {
      "segments": [
       {
-       "t": "Complete Legging It"
+       "t": "North along the road to Razor Hill, the Ridgeshade spider field (50-54, 54-60):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Legging It: kill 6 Ridgeshade Creepers and 6 Ridgeshade Lurkers."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ukorsbane spiders (level 8) walk the same field: one of them drops Ukor's Lost Pack. Accept it from the item and keep it: Ukor is on your way back south to the Echo Isles."
       }
      ]
     }
@@ -1257,8 +809,8 @@
      "type": "goto",
      "at": {
       "mapId": 1411,
-      "x": 52.4,
-      "y": 57.8,
+      "x": 52.3,
+      "y": 57.5,
       "zone": "Durotar",
       "exact": true
      }
@@ -1266,14 +818,29 @@
     {
      "type": "complete",
      "questId": 96821,
-     "objective": 1,
-     "label": "Legging It"
+     "label": "Legging It",
+     "objective": 1
     },
     {
      "type": "complete",
      "questId": 96821,
-     "objective": 2,
-     "label": "Legging It"
+     "label": "Legging It",
+     "objective": 2
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 52.1,
+      "y": 56.1,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96876,
+     "label": "Ukor's Lost Pack"
     }
    ],
    "conditions": [],
@@ -1283,40 +850,23 @@
    ],
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-     "label": "Hardcore Helper WoW Forever zone guide"
+     "url": "https://www.wowhead.com/classic/quest=96821",
+     "label": "Wowhead quest 96821 (Legging It)"
     },
     {
-     "url": "https://wowfdb.com/zones/durotar/",
-     "label": "WoW Forever DB zone page"
+     "url": "https://www.wowhead.com/classic/quest=96876",
+     "label": "Wowhead quest 96876 (Ukor's Lost Pack)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Kill Ridgeshade Creepers and Lurkers in the ridge between Sen'jin and Razor Hill as you walk north.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/durotar-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/durotar/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
