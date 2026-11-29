@@ -80,8 +80,11 @@ GuideWebExportDB = {
 				6385, -- [58]
 				6386, -- [59]
 				6394, -- [60]
+				6395, -- [61]
+				97951, -- [62]
 			},
-			["completedCount"] = 60,
+			["completedCount"] = 62,
+			["completedSource"] = "GetAllCompletedQuestIDs",
 			["deadOrGhost"] = false,
 			["durability"] = {
 				["lowestSlot"] = 16,
@@ -226,6 +229,12 @@ GuideWebExportDB = {
 				}, -- [2]
 			},
 			["questLogOk"] = true,
+			["questScan"] = {
+				["added"] = 2,
+				["at"] = 1795219200,
+				["max"] = 120000,
+				["state"] = "done",
+			},
 			["race"] = "Orc",
 			["raceName"] = "Orc",
 			["realm"] = "Forever",
@@ -273,7 +282,7 @@ GuideWebExportDB = {
 					["name"] = "Blacksmithing",
 					["rank"] = 105,
 					["skillID"] = 164,
-					["temp"] = 0,
+					["temp"] = 5,
 				}, -- [2]
 				{
 					["categoryID"] = 9,

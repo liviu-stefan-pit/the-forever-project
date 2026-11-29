@@ -23,7 +23,10 @@ interface PickerWindow {
   showOpenFilePicker?: (options?: unknown) => Promise<GameFileHandle[]>;
 }
 
-export const GAME_FILE_PATH_HINT = "World of Warcraft\\_forever_\\WTF\\Account\\<ACCOUNT>\\SavedVariables\\GuideWebExport.lua";
+/** Where "Copy to Documents.bat" (in the addon folder) keeps a copy Chrome is allowed to open. */
+export const GAME_FILE_PATH_HINT = "Documents\\TheForeverProject\\GuideWebExport.lua";
+/** Where WoW itself writes the file (blocked by Chrome's picker when WoW is under Program Files). */
+export const GAME_FILE_SOURCE_HINT = "World of Warcraft\\_forever_\\WTF\\Account\\<ACCOUNT>\\SavedVariables\\GuideWebExport.lua";
 
 export function fileHandleSupported(): boolean {
   try {
@@ -88,6 +91,8 @@ export async function pickGameFile(): Promise<GameFileHandle | null> {
   try {
     const [handle] = await picker({
       id: "guide-web-export",
+      // First pick opens in Documents, where Copy to Documents.bat puts the file.
+      startIn: "documents",
       multiple: false,
       excludeAcceptAllOption: false,
       types: [{ description: "GuideWebExport SavedVariables", accept: { "text/plain": [".lua"] } }],

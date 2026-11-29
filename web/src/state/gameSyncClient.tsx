@@ -23,7 +23,7 @@ export const GAME_SYNC_UNAVAILABLE =
   "One-click sync needs desktop Chrome or Edge. Import GuideWebExport.lua on the Profile page instead.";
 
 export const GAME_FILE_BLOCKED =
-  "No file chosen. If Chrome said the folder contains system files (WoW under Program Files), drag GuideWebExport.lua from File Explorer onto Game sync on the Profile page instead. Chrome remembers a dropped file.";
+  "No file chosen. If Chrome said the folder contains system files (WoW under Program Files), run \"Copy to Documents.bat\" from the GuideWebExport addon folder and choose Documents\\TheForeverProject\\GuideWebExport.lua instead.";
 
 export const GAME_SERVER_MISSING =
   "The local app found no GuideWebExport.lua in the WoW folder. Install the addon, type /gwe then /reload in game, or set wow_root in config.local.json.";

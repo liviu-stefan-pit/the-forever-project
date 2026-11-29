@@ -4,7 +4,7 @@ import type { Profile, ProfessionKey } from "../data/schema";
 import { continentLabel, reactionName, trainerTierLabel } from "../lib/characterReport";
 import { formatMoney, linkKey, type CharacterLink } from "../state/gameSync";
 import { GAME_FILE_REMINDER, useGameSyncUi } from "../state/gameSyncClient";
-import { GAME_FILE_PATH_HINT } from "../state/gameFileHandle";
+import { GAME_FILE_PATH_HINT, GAME_FILE_SOURCE_HINT } from "../state/gameFileHandle";
 import { Icon } from "./ui/Icon";
 import { Money, SkillBar } from "./ui/Money";
 
@@ -206,9 +206,9 @@ export function GameSyncPanel({ profile }: { profile: Profile }) {
           {!sync.fileName && <p className="mt-1 break-all text-xs text-muted">{GAME_FILE_PATH_HINT}</p>}
           {!sync.fileName && (
             <p className="mt-1 text-xs text-muted" data-testid="game-sync-program-files">
-              WoW installed under <strong className="text-ink">Program Files</strong>? Chrome&rsquo;s file picker refuses that folder and says it
-              &ldquo;contains system files&rdquo;. Open the SavedVariables folder in File Explorer and drag GuideWebExport.lua onto this box
-              instead: Chrome remembers a dropped file.
+              Run <strong className="text-ink">Copy to Documents.bat</strong> from the GuideWebExport addon folder and leave it open while you
+              play: it copies the game&rsquo;s file ({GAME_FILE_SOURCE_HINT}) here after every /reload or logout. Chrome refuses to open the
+              game&rsquo;s own copy when WoW is under Program Files (&ldquo;contains system files&rdquo;).
             </p>
           )}
         </div>

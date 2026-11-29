@@ -13,6 +13,11 @@
 -- The character snapshot also refreshes on its own when you turn in a quest,
 -- level up, gain skill, gold or change gear, and on logout.
 --
+-- Completed quests: GetAllCompletedQuestIDs (or GetQuestsCompleted), plus this
+-- session's turn-ins, plus a once-per-session IsQuestFlaggedCompleted check of
+-- every id, plus the ids earlier exports saved. "Copy to Documents.bat" copies
+-- the written file to Documents\TheForeverProject for the browser.
+--
 -- Lua 5.1, WoW Forever 1.60.1 (Interface 16001). Read-only use of game APIs,
 -- every API call wrapped in pcall. No dependencies.
 
@@ -135,20 +140,6 @@ local function exportMaps()
     return maps, count, withBounds
 end
 
-local function completedQuests()
-    local list = {}
-    if C_QuestLog and C_QuestLog.GetAllCompletedQuestIDs then
-        local ids = safe(C_QuestLog.GetAllCompletedQuestIDs)
-        if type(ids) == "table" then
-            for _, id in ipairs(ids) do
-                if type(id) == "number" then list[#list + 1] = id end
-            end
-        end
-    end
-    table.sort(list)
-    return list
-end
-
 -- Completed quest ids as a set, for de-duplicating ids added by hand.
 local function toSet(list)
     local set = {}
@@ -156,20 +147,71 @@ local function toSet(list)
     return set
 end
 
+local function addId(list, seen, id)
+    if isNum(id) and id > 0 and id % 1 == 0 and not seen[id] then
+        seen[id] = true
+        list[#list + 1] = id
+    end
+end
+
+-- Completed quest ids straight from the client, and which API gave them.
+-- Forever (Mainline API) has C_QuestLog.GetAllCompletedQuestIDs, a sorted
+-- array. GetQuestsCompleted is the older form ({[id] = true}); it is only a
+-- fallback in case a client build drops the first one.
+local function completedQuests()
+    local list, seen = {}, {}
+    if C_QuestLog and C_QuestLog.GetAllCompletedQuestIDs then
+        local ids = safe(C_QuestLog.GetAllCompletedQuestIDs)
+        if type(ids) == "table" then
+            for _, id in ipairs(ids) do addId(list, seen, id) end
+        end
+        if #list > 0 then
+            table.sort(list)
+            return list, "GetAllCompletedQuestIDs"
+        end
+    end
+    if GetQuestsCompleted then
+        local map = safe(GetQuestsCompleted)
+        if type(map) == "table" then
+            for k, v in pairs(map) do
+                if v == true then addId(list, seen, k) else addId(list, seen, v) end
+            end
+        end
+        if #list > 0 then
+            table.sort(list)
+            return list, "GetQuestsCompleted"
+        end
+    end
+    return list, nil
+end
+
 -- Quest ids turned in this session. QUEST_TURNED_IN fires before the
 -- completed-quest list includes the quest, so we remember them here.
 local turnedIn = {}
 
+-- Cross-check: C_QuestLog.IsQuestFlaggedCompleted over every id from 1 up,
+-- once per session, a slice per frame so the game never stalls. It catches
+-- ids the bulk list leaves out. Forever's own quests use ids up to about
+-- 98000, so the scan always goes past 120000 and past the highest id seen.
+local SCAN_MIN_MAX = 120000
+local SCAN_MARGIN = 20000
+local SCAN_SLICE = 2500
+local scan = { state = "idle", found = {}, max = 0, at = nil }
+
 local function completedWithSession()
-    local list = completedQuests()
-    local set = toSet(list)
-    for id in pairs(turnedIn) do
-        if not set[id] then list[#list + 1] = id end
+    local list, source = completedQuests()
+    local seen = toSet(list)
+    local fromScan = 0
+    for id in pairs(turnedIn) do addId(list, seen, id) end
+    for id in pairs(scan.found) do
+        if not seen[id] then
+            fromScan = fromScan + 1
+            addId(list, seen, id)
+        end
     end
     table.sort(list)
-    return list
+    return list, source, fromScan
 end
-
 -- Re-entrancy: expanding the quest log fires QUEST_LOG_UPDATE.
 local exportDepth = 0
 local fullDone = false
@@ -214,28 +256,71 @@ local function questObjectives(questID)
     return list
 end
 
+-- One skill row, normalized. Forever returns a SkillLineAttributes table
+-- (skillID, rank, maxRank, modifier, tempPoints, isHeader, isCollapsed,
+-- skillLineCategoryID); Classic returned positional values with isExpanded.
+-- Both shapes become the same fields here.
 local function skillInfoAt(fn, index)
     if type(fn) ~= "function" then return nil end
     local ok, a, b, c, d, e, f, g, h = pcall(fn, index)
     if not ok or a == nil then return nil end
-    if type(a) == "table" then return a end
+    local raw = a
+    if type(a) ~= "table" then
+        raw = {
+            name = a, isHeader = b, isExpanded = c,
+            skillRank = d, skillTempPoints = e, skillModifier = f, skillMaxRank = g,
+            isAbandonable = h,
+        }
+    end
+    local expanded
+    if raw.isExpanded ~= nil then
+        expanded = raw.isExpanded and true or false
+    elseif raw.isCollapsed ~= nil then
+        expanded = not raw.isCollapsed
+    else
+        expanded = true
+    end
     return {
-        name = a, isHeader = b, isExpanded = c,
-        skillRank = d, skillTempPoints = e, skillModifier = f, skillMaxRank = g,
-        isAbandonable = h,
+        name = raw.name,
+        isHeader = raw.isHeader and true or false,
+        isExpanded = expanded,
+        id = raw.skillID or raw.skillLineID,
+        rank = raw.rank or raw.skillRank,
+        max = raw.maxRank or raw.skillMaxRank,
+        modifier = raw.modifier or raw.skillModifier or 0,
+        temp = raw.tempPoints or raw.skillTempPoints or raw.temp or 0,
+        isAbandonable = raw.isAbandonable,
+        categoryID = raw.skillLineCategoryID or raw.categoryID,
     }
 end
 
+-- SkillLine categories: 6 weapon, 7 class, 8 armor, 9 secondary, 10 language,
+-- 11 profession. The category is language independent, so it wins over the
+-- header name.
+local SKILL_CATEGORY_KIND = { [6] = "weapon", [7] = "other", [8] = "other", [9] = "secondary", [10] = "other", [11] = "primary" }
+
 local function skillKind(info, header)
-    local id = info.skillLineID or info.skillID
+    local id = info.id
     if id == 762 then return "riding" end
     if type(id) == "number" and SECONDARY_SKILL[id] then return "secondary" end
+    local byCategory = SKILL_CATEGORY_KIND[info.categoryID]
+    if byCategory then return byCategory end
     local headerName = type(header) == "string" and header or ""
     if headerName:find("Weapon") then return "weapon" end
     if info.isAbandonable then return "primary" end
     if headerName:find("Profession") or headerName == (TRADE_SKILLS or "Professions") then return "primary" end
     if headerName:find("Secondary") or headerName == (SECONDARY_SKILLS or "Secondary Skills") then return "secondary" end
     return "other"
+end
+
+-- Expanding or collapsing a skill header fires SKILL_LINES_CHANGED. Events
+-- that land in this window are our own and must not trigger another export.
+local IGNORE_OWN_SKILL_EVENTS = 1
+local ownSkillEventsUntil = 0
+
+local function markOwnSkillChange()
+    local now = GetTime and safe(GetTime)
+    if isNum(now) then ownSkillEventsUntil = now + IGNORE_OWN_SKILL_EVENTS end
 end
 
 local function readSkillWindow()
@@ -255,6 +340,7 @@ local function readSkillWindow()
             local info = skillInfoAt(api.GetSkillLineInfo, i)
             if info and info.isHeader and not info.isExpanded then
                 reopened[#reopened + 1] = info.name
+                markOwnSkillChange()
                 pcall(api.ExpandSkillHeader, i)
             end
             i = i + 1
@@ -269,16 +355,15 @@ local function readSkillWindow()
             if info.isHeader then
                 header = info.name
             else
-                local id = info.skillLineID or info.skillID
                 out[#out + 1] = {
-                    skillID = id,
+                    skillID = info.id,
                     name = info.name,
                     kind = skillKind(info, header),
-                    rank = info.skillRank or info.rank,
-                    max = info.skillMaxRank or info.maxRank,
-                    modifier = info.skillModifier or info.modifier or 0,
-                    temp = info.skillTempPoints or info.temp or 0,
-                    categoryID = info.skillLineCategoryID or info.categoryID,
+                    rank = info.rank,
+                    max = info.max,
+                    modifier = info.modifier,
+                    temp = info.temp,
+                    categoryID = info.categoryID,
                 }
             end
         end
@@ -290,6 +375,7 @@ local function readSkillWindow()
             for i = 1, m do
                 local info = skillInfoAt(api.GetSkillLineInfo, i)
                 if info and info.isHeader and info.isExpanded and info.name == want then
+                    markOwnSkillChange()
                     pcall(api.CollapseSkillHeader, i)
                     break
                 end
@@ -709,8 +795,15 @@ local function exportCharacter()
     end
     if GetRestState then c.restState = safe(GetRestState) end
     c.money = GetMoney and safe(GetMoney) or nil
-    c.completed = completedWithSession()
+    local fromScan
+    c.completed, c.completedSource, fromScan = completedWithSession()
     c.completedCount = #c.completed
+    c.questScan = {
+        state = scan.state,
+        max = scan.max > 0 and scan.max or nil,
+        added = fromScan,
+        at = scan.at,
+    }
 
     local log, questOk = questLog()
     c.questLog = log
@@ -817,6 +910,22 @@ local function storeCharacter(c)
     if legacyKey ~= key then
         db.characters[legacyKey] = nil
     end
+    -- Completed quests only ever grow: keep ids an earlier export of the same
+    -- character saw (a quest the client drops from its list stays done).
+    if type(old) == "table" and old.guid ~= nil and old.guid == c.guid and type(old.completed) == "table" then
+        local seen = toSet(c.completed)
+        local kept = 0
+        for _, id in ipairs(old.completed) do
+            if isNum(id) and not seen[id] then
+                seen[id] = true
+                c.completed[#c.completed + 1] = id
+                kept = kept + 1
+            end
+        end
+        if kept > 0 then table.sort(c.completed) end
+        c.completedCount = #c.completed
+        c.completedKept = kept
+    end
     local taxi = {}
     if type(old) == "table" and type(old.taxi) == "table" then
         for id, node in pairs(old.taxi) do taxi[id] = node end
@@ -879,11 +988,51 @@ local function refresh()
     if not ok then error(err) end
 end
 
+-- One slice of the completed-quest scan per frame; pauses in combat.
+local function scanStep(from, onDone)
+    if InCombatLockdown and safe(InCombatLockdown) then
+        C_Timer.After(1, function() scanStep(from, onDone) end)
+        return
+    end
+    local stop = math.min(from + SCAN_SLICE - 1, scan.max)
+    local check = C_QuestLog.IsQuestFlaggedCompleted
+    for id = from, stop do
+        local ok, done = pcall(check, id)
+        if ok and done then scan.found[id] = true end
+    end
+    if stop < scan.max then
+        C_Timer.After(0, function() scanStep(stop + 1, onDone) end)
+    else
+        scan.state = "done"
+        scan.at = time()
+        onDone()
+    end
+end
+
+local function startScan(onDone)
+    if scan.state ~= "idle" then return end
+    if not (C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted and C_Timer and C_Timer.After) then
+        scan.state = "unavailable"
+        return
+    end
+    local highest = 0
+    for _, id in ipairs((completedQuests())) do
+        if id > highest then highest = id end
+    end
+    scan.max = math.max(SCAN_MIN_MAX, highest + SCAN_MARGIN)
+    scan.state = "running"
+    scanStep(1, onDone)
+end
+
+-- Set below: starts the quest scan once a full export has stored a snapshot.
+local afterFullExport
+
 SLASH_GUIDEWEBEXPORT1 = "/gwe"
 SLASH_GUIDEWEBEXPORT2 = "/guidewebexport"
 SlashCmdList["GUIDEWEBEXPORT"] = function()
     local ok, err = pcall(run, "/gwe")
     if not ok then msg("export failed: " .. tostring(err)) end
+    afterFullExport()
 end
 
 -- Events that change what the snapshot holds. Bursts (a vendor, a quest
@@ -939,9 +1088,31 @@ local function scheduleRefresh()
     end
 end
 
+local SCAN_DELAY = 3
+
+local function onScanDone()
+    local list = completedQuests()
+    local seen = toSet(list)
+    for id in pairs(turnedIn) do seen[id] = true end
+    local extra = 0
+    for id in pairs(scan.found) do
+        if not seen[id] then extra = extra + 1 end
+    end
+    if extra > 0 then
+        msg(string.format("quest check found %d more completed quests (ids 1-%d); they are in the next export.", extra, scan.max))
+    end
+    refreshNow()
+end
+
+afterFullExport = function()
+    if not fullDone or scan.state ~= "idle" or not (C_Timer and C_Timer.After) then return end
+    C_Timer.After(SCAN_DELAY, function() startScan(onScanDone) end)
+end
+
 local function runFull(reason)
     local ok, err = pcall(run, reason)
     if not ok then msg("auto export failed: " .. tostring(err)) end
+    afterFullExport()
 end
 
 local function scheduleFullFromQuestLog()
@@ -986,6 +1157,11 @@ frame:SetScript("OnEvent", function(_, event, arg1)
         end
         scheduleRefresh()
         return
+    end
+    if event == "SKILL_LINES_CHANGED" then
+        if exportDepth > 0 then return end
+        local now = GetTime and safe(GetTime)
+        if isNum(now) and now < ownSkillEventsUntil then return end
     end
     if event == "TAXIMAP_OPENED" then
         snapshotTaxi()
