@@ -288,6 +288,23 @@ if #packIds > 0 then
             check(good, id .. ": every task well formed" .. (firstBad and (" (first bad #" .. firstBad .. ")") or ""))
         end
     end
+    -- §9 budget: memory after load with one active pack (+ the next one) < 1 MB.
+    collectgarbage("collect")
+    local before = collectgarbage("count")
+    local built = { NS.packs["tirisfal-1-12"](), NS.packs["silverpine-11-15"]() }
+    collectgarbage("collect")
+    local packsKB = collectgarbage("count") - before
+    local dataKB = 0
+    for _, file in ipairs(tocFiles()) do
+        if file:match("^Data/") then
+            local f = assert(io.open(ROOT .. "/" .. file, "rb"))
+            dataKB = dataKB + #f:read("*a") / 1024
+            f:close()
+        end
+    end
+    io.write(string.format("INFO data files %.0f KB of Lua; two packs built %.0f KB\n", dataKB, packsKB))
+    check(#built == 2 and packsKB < 400, "two built packs stay under 400 KB")
+    check(dataKB < 300, "generated Lua stays under the plan's 300 KB")
     local q = NS.data.quests[8]
     check(type(q) == "table" and type(q[1]) == "number", "quest meta for A Rogue's Deal (8)")
 end
