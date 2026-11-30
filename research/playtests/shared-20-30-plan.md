@@ -111,3 +111,42 @@ Thunder Bluff for races without its flight path; drop rates everywhere.
   Hub gone, so now dungeon-only steps in one trip at the end of 04: `to-hillsbrad`, `fp-3310`, `fp-4551`, `fp-2226`,
   `turnin-1065`, `accept-98094`, `turnin-513`, `forever-extras-hillsbrad`, `turnin-1067`. Their `estLevel` (27–29) is now ~30.
 - **Shared code:** `routeChains.ts` and `route-timeline.json` still describe the old packs.
+
+## 7. Hillsbrad: simulated comparison (2026-11-30)
+
+Same walk as the site sim (one Warrior, no optional steps), every variant topped off to about 30.5, so the totals compare.
+(a) and (c) are measured on real steps; (b), (c1) and (c2) on a model of the block.
+
+| Variant | Top-off XP | Top-off kills | Share | All kills | Block levels | Spikes |
+|---|---|---|---|---|---|---|
+| (a) today | 195k (188k ends at 30.4) | 1,120 | 55% | 1,618 | – | 0 |
+| (b) after Ashenvale | 156–159k | 930–955 | 44–45% | 1,416–1,433 | 24.6 → 26.3 | 0 with 496, 498, 501/502, 509/513, 527–529, 546, 549, 1063–1067 |
+| (c1) after Stonetalon 2 | 150–153k | 900–925 | 42–43% | 1,400–1,414 | 26.2 → 27.7 | Miner Hackett 29 and Burnside 30 (+3) |
+| (c2) after the Southern Barrens | 151k | 905–925 | 42% | 1,401 | 27.3 → 28.6 | 0, but Ashenvale to the Barrens gain nothing from it |
+| **(c) after Stonetalon 1, written and checked** | **161k** | **957** | **45%** | **1,444** | 22.2 → 24.3 | 0; no 509/513 (gnolls 27–28), 532/539/567 (29–30) |
+
+Hillsbrad brings about 125 quest kills in (c), counted in "All kills". Levels at the hubs in (c): border 20.4, Sun Rock 21.3,
+Thunder Bluff 22.1, Tarren Mill 22.2, Durnholde 22.6, fields 23.2–23.9, smithy 24.3, Splintertree 24.4, Zoram 25.0, Sun Rock 25.9,
+Southern Barrens 27.1, Great Lift 27.9, Freewind 28.1, Flats 29.7, end 30.56. Top-offs: 26 stops, 42 kills before Ashenvale
+and 38 after it (43 at most), instead of 24 stops up to 50.
+
+**Extra time of the block (estimate, (c)): 73 minutes.** Running between its objectives and towns 32 (map distance × 1.3 at
+7 yards/s), Undercity → Tarren Mill on foot 15, two zeppelins 10, Tarren Mill → Undercity 4, short flights via Thunder Bluff
+and Orgrimmar 6, town handling 6. Undead save about 4 with the Sepulcher flight. (b) is about 75, (c2) with its two extra trips about 85.
+Players run: nothing in our data gives a mount before 40.
+
+Assumption: one kill costs the same in both lines, looting, rest and walking to the next mob included. Nothing in our data gives this number, so three values:
+
+| Per kill | (a) kills | (c) kills + 73 min | (c) is |
+|---|---|---|---|
+| 30 s | 809 min | 795 min | 14 min faster |
+| 40 s | 1,079 min | 1,036 min | 43 min faster (about 3% of the whole line) |
+| 50 s | 1,348 min | 1,276 min | 72 min faster |
+
+Break-even is 25 s per kill. The other variants land within 10–15 minutes of (c), inside the error of the estimate; (c) has
+the flattest top-offs and lifts Ashenvale, Stonetalon 2 and Needles by a level, which also removes the spikes' thin buffers.
+
+**Verdict: (c) is better on grind (55% → 45%, 34k XP, about 160 top-off kills less) and buffers, but only modestly faster, not
+clearly.** Hillsbrad's quests without elites and level 29–30 targets are 27k XP, not the 54k the old packs got out of it. The gap stays a lack of
+quests at 20–30. The block is on the side branch `claude/route-20-30-hillsbrad`, one commit on top of this one, so
+taking it is one merge: integrity 339 (359 before), 766 tests, 0 spikes, 04 ends at 30.56, no new gate failure in 1–30.
