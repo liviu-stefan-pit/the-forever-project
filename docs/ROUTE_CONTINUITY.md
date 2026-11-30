@@ -78,7 +78,7 @@ part is either handed in there or in a step with the same filter.
 2. Write the arrival step from it. Write the first town stop so that it starts at that place.
 3. Build the guide. At the end, write the same six facts down for the next guide, and end on rule 4.
 4. Open the next guide and fix its arrival step, even when it is not rebuilt yet, if your end moved.
-5. Take the pack out of `NOT_REBUILT` in `web/scripts/continuity.ts`. Never add one to it.
+5. Take the pack out of `NOT_REBUILT` in `web/src/lib/routeBuild.ts`. Never add one to it.
 6. Run the checks in [ROUTE_STYLE.md](ROUTE_STYLE.md#done-means), then open the end of the guide before it in the app,
    press Continue, and follow the first steps as a character of each start.
 

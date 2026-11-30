@@ -3,25 +3,11 @@
  * The rules, and how to write an arrival step, are in docs/ROUTE_CONTINUITY.md. Runs in `npm test`.
  */
 import type { Step } from "../../contracts/schema.ts";
+import { NOT_REBUILT } from "../src/lib/routeBuild.ts";
 import { ROUTE_CHAINS, startName } from "../src/lib/routeChains.ts";
 import { sees } from "./turnin-check.ts";
 
-/**
- * Guides from before these rules, not rebuilt yet. Take a slug out when you rebuild its pack. Never add one.
- */
-export const NOT_REBUILT: ReadonlySet<string> = new Set([
-  "horde-20-40-06-stv-arathi",
-  "horde-20-40-07-swamp-riverglades",
-  "horde-40-60-01-riverglades-stv",
-  "horde-40-60-02-riverglades-arathi",
-  "horde-40-60-03-tanaris-feralas",
-  "horde-40-60-04-hinterlands-azshara",
-  "horde-40-60-05-ungoro-felwood",
-  "horde-40-60-06-plaguelands",
-  "horde-40-60-07-hyjal-winterspring",
-  "horde-40-60-08-hyjal-to-60",
-  "horde-40-60-09-wrapup",
-]);
+export { NOT_REBUILT };
 
 /** The lines of an arrival step, in this order. */
 export const ARRIVAL_LINES = ["You come from:", "Get there:", "With you:", "First:"] as const;

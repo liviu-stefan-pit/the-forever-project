@@ -1,0 +1,89 @@
+/* Overview page charts. Reduced motion is handled globally in index.css (durations drop to ~0). */
+@keyframes ovDraw {
+  from {
+    stroke-dasharray: 0 1;
+  }
+}
+/* A path with pathLength=1 and dasharray "<share> 1" draws itself in. */
+.ov-draw {
+  animation: ovDraw 1s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes ovFlow {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+/* Sparks that travel in the direction you play. */
+.ov-flow {
+  stroke-dasharray: 2 42;
+  animation: ovFlow 2.2s linear infinite;
+}
+.ov-flow-own {
+  stroke-dasharray: 6 38;
+  animation-duration: 1.3s;
+}
+
+@keyframes ovPop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+.ov-pop {
+  animation: ovPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes ovFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.ov-fade {
+  animation: ovFade 0.4s ease-out both;
+}
+@keyframes ovGrowX {
+  from {
+    transform: scaleX(0);
+  }
+}
+.ov-grow-x {
+  transform-origin: left;
+  animation: ovGrowX 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes ovGrowY {
+  from {
+    transform: scaleY(0);
+  }
+}
+.ov-grow-y {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: ovGrowY 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes ovWipe {
+  from {
+    clip-path: inset(-20px 100% -20px 0);
+  }
+  to {
+    clip-path: inset(-20px -20px -20px 0);
+  }
+}
+.ov-wipe {
+  animation: ovWipe 1.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.ov-ring {
+  animation: ovDraw 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ov-flow {
+    display: none;
+  }
+  .ov-draw,
+  .ov-pop,
+  .ov-fade,
+  .ov-grow-y,
+  .ov-grow-x {
+    animation-delay: 0s !important;
+  }
+}

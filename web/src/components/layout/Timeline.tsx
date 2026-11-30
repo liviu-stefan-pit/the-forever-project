@@ -1,5 +1,5 @@
 /** Left panel: the route as a tree. Every starting zone is a branch, they join one line to 60, and a mark sits every ten levels. */
-import { memo, useEffect, useMemo, type ReactNode } from "react";
+import { createContext, memo, useContext, useEffect, useMemo, type ReactNode } from "react";
 import { NavLink } from "react-router";
 import { useGuideIndex } from "../../data/hooks";
 import { loadGuide } from "../../data/loader";
@@ -10,6 +10,7 @@ import { levelRange, mergeSlug, timelineBranches, timelineItems, timelineSlugs, 
 import { useCurrentGuideSlug, useGuideCompletion, useRouteStyle } from "../../state/progress";
 import { useRoutePosition } from "../../state/position";
 import { pickRaceStart, useActiveProfileSummary } from "../../state/profile";
+import { lineColor } from "../overview/theme";
 import { PLAYTESTED_LABEL } from "../ui/ExperimentalBadge";
 import { Icon } from "../ui/Icon";
 import { Skeleton } from "../ui/States";
@@ -18,12 +19,17 @@ import { Skeleton } from "../ui/States";
 const LANE = 14;
 const TRUNK = 13;
 const laneX = (lane: number) => TRUNK + lane * LANE;
-/** Lane colours, left to right. Lane 0 is the character's own line. */
-const LANE_COLORS = ["#e0b85a", "#7eb3e0", "#c45c54", "#c084fc", "#3d9a5a"];
-const laneColor = (lane: number) => LANE_COLORS[lane % LANE_COLORS.length]!;
+/** Colour of each lane, left to right. Lane 0 is the character's own line; a branch has its start's colour, as on the overview. */
+const LaneColors = createContext<readonly string[]>([]);
+const OWN_COLOR = "#e0b85a";
+const useLaneColor = () => {
+  const colors = useContext(LaneColors);
+  return (lane: number) => colors[lane] ?? OWN_COLOR;
+};
 
 /** The graph cell of one row: the lanes running past it, and this row's node. */
 function Rails({ lanes, width, node, first, last, children }: { lanes: readonly number[]; width: number; node?: number; first?: boolean; last?: boolean; children?: ReactNode }) {
+  const laneColor = useLaneColor();
   return (
     <span aria-hidden="true" className="relative shrink-0 self-stretch" style={{ width }}>
       {lanes.map((lane) => (
@@ -74,6 +80,7 @@ const RegionRow = memo(function RegionRow({
   last: boolean;
   range?: string;
 }) {
+  const laneColor = useLaneColor();
   const stats = useGuideCompletion(slug, { defer: true });
   const value = stats && stats.total > 0 ? stats.done / stats.total : undefined;
   const done = value === 1;
@@ -173,6 +180,7 @@ function LevelMark({ level, reached, collapsed, last }: { level: number; reached
 
 /** The curves that bring every branch back into lane 0. */
 function MergeCurves({ lanes }: { lanes: readonly number[] }) {
+  const laneColor = useLaneColor();
   const h = 26;
   return (
     <li aria-hidden="true" data-testid="timeline-merge" style={{ height: h }}>
@@ -299,7 +307,10 @@ export function Timeline({ collapsed = false, onToggleCollapsed }: { collapsed?:
     ];
   };
 
+  const laneColors = useMemo(() => [OWN_COLOR, ...(tree?.branches ?? []).map((b) => lineColor(b.regions[0]?.slug))], [tree]);
+
   return (
+    <LaneColors.Provider value={laneColors}>
     <nav aria-label="Level timeline" className="flex h-full flex-col">
       <div className={`flex items-center gap-2 border-b border-stroke/70 py-3 ${collapsed ? "justify-center px-2" : "justify-between px-4"}`}>
         {!collapsed && <h2 className="font-display text-sm font-bold tracking-wider text-bronze-400">Route 1–60</h2>}
@@ -363,5 +374,6 @@ export function Timeline({ collapsed = false, onToggleCollapsed }: { collapsed?:
         </div>
       )}
     </nav>
+    </LaneColors.Provider>
   );
 }
