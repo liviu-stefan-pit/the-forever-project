@@ -4,15 +4,65 @@
  "title": "Echo Isles trip",
  "steps": [
   {
-   "id": "durotar-1-12:094",
+   "id": "durotar-1-12:accept-96876",
    "tags": {
-    "label": "New in Forever"
+    "label": "New in Forever",
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "South along the road. Ukor (52.1, 68.3): turn in Ukor's Lost Pack."
+       "t": "Optional elite (880 XP, 2-3 minutes): the Ukorsbane spiders (level 8 elite, 49-51, 52-57), just west of the road south. One drops Ukor's Lost Pack: accept it from the item. Only if your class handles an elite of its own level; pull one away from the others."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 50.84,
+      "y": 53.14,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96876,
+     "label": "Ukor's Lost Pack"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=96876",
+     "label": "Wowhead quest 96876 (Ukor's Lost Pack)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "durotar-1-12:094",
+   "tags": {
+    "label": "New in Forever",
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, only if you have the pack: Ukor (52.1, 68.3, on the road south): turn in Ukor's Lost Pack."
       }
      ]
     }
@@ -60,7 +110,7 @@
     {
      "segments": [
       {
-       "t": "Coast trip, level ~8.8: go east past Sen'jin to the north-east beach (67-70, 69-75):"
+       "t": "Coast trip, level ~8.2: south down the road, then east past Sen'jin to the north-east beach (67-70, 69-75):"
       }
      ]
     },
@@ -235,7 +285,7 @@
     {
      "segments": [
       {
-       "t": "Echo Isles (wade across from 63, 82), level ~9.1:"
+       "t": "Echo Isles (wade across from 63, 82), level ~8.3:"
       }
      ]
     },
@@ -485,13 +535,14 @@
   {
    "id": "durotar-1-12:101",
    "tags": {
-    "label": "New in Forever"
+    "label": "New in Forever",
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Enchanters: disenchant Hexed Pendants from the isle trolls until you have 3 Luminous Residue (A Pain in the Neck)."
+       "t": "Enchanters only (optional): disenchant Hexed Pendants from the isle trolls until you have 3 Luminous Residue (A Pain in the Neck)."
       }
      ]
     }
@@ -537,7 +588,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 3, Sen'jin (level ~9.1, 9.7 after the hand-ins). Swim back west:"
+       "t": "Town stop 3, Sen'jin (level ~8.5, 9.2 after the hand-ins). Swim back west:"
       }
      ]
     },
@@ -656,13 +707,14 @@
   {
    "id": "durotar-1-12:104",
    "tags": {
-    "label": "New in Forever"
+    "label": "New in Forever",
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Enchanters: Pa'zula: turn in A Pain in the Neck."
+       "t": "Enchanters only (optional): Pa'zula: turn in A Pain in the Neck."
       }
      ]
     }
