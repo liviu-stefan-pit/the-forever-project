@@ -1,0 +1,1507 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "silverpine-11-15",
+ "title": "The Sepulcher and the Ivar Patch",
+ "steps": [
+  {
+   "id": "silverpine-11-15:001",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, the Sepulcher (level ~12.8; below 12.5, kill bears and worgs along the road first). Take everything now, the quests are done in four loops."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Karos Razok (the bat handler, 45.6, 42.6): get the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dalar Dawnweaver (44.2, 39.8): accept Prove Your Worth."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shadow Priest Allister (44.0, 40.9): accept Border Crossings. Carry it for the south loop."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Hadrec (43.4, 40.9): accept Lost Deathstalkers and The Dead Fields. Carry The Dead Fields for the second loop (Nightlash is 14)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Renferrel (42.8, 40.9): turn in Delivery to Silverpine Forest (skip it if you came without it). Accept A Recipe For Death: loot every bear on the way, and leave the spiders for the second loop."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Bates (43.2, 41.3): set your hearthstone."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 45.6,
+      "y": 42.6,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the flight path from Karos Razok"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 44.2,
+      "y": 39.8,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 421,
+     "label": "Prove Your Worth"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 44.0,
+      "y": 40.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 477,
+     "label": "Border Crossings"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 43.4,
+      "y": 40.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 428,
+     "label": "Lost Deathstalkers"
+    },
+    {
+     "type": "accept",
+     "questId": 437,
+     "label": "The Dead Fields"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 42.8,
+      "y": 40.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 445,
+     "label": "Delivery to Silverpine Forest"
+    },
+    {
+     "type": "accept",
+     "questId": 447,
+     "label": "A Recipe For Death"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 43.2,
+      "y": 41.3,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Innkeeper Bates"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=421",
+     "label": "Wowhead quest 421 (Prove Your Worth)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=477",
+     "label": "Wowhead quest 477 (Border Crossings)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=428",
+     "label": "Wowhead quest 428 (Lost Deathstalkers)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=437",
+     "label": "Wowhead quest 437 (The Dead Fields)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=445",
+     "label": "Wowhead quest 445 (Delivery to Silverpine Forest)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=447",
+     "label": "Wowhead quest 447 (A Recipe For Death)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 2226,
+     "name": "Karos Razok",
+     "at": {
+      "mapId": 1421,
+      "zone": "Silverpine Forest",
+      "x": 45.6,
+      "y": 42.6
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=2226",
+       "label": "Wowhead Classic NPC 2226"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "npc",
+     "npcId": 6739,
+     "name": "Innkeeper Bates",
+     "at": {
+      "mapId": 1421,
+      "zone": "Silverpine Forest",
+      "x": 43.2,
+      "y": 41.3
+     },
+     "service": "innkeeper",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=6739",
+       "label": "Wowhead Classic NPC 6739"
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "professionHooks": [
+    {
+     "profession": "Cooking",
+     "itemId": 3173,
+     "itemName": "Bear Meat",
+     "qty": 40,
+     "skillTarget": 80,
+     "npc": {
+      "id": 3556,
+      "name": "Andrew Hilbert",
+      "zone": "Silverpine Forest",
+      "x": 43.2,
+      "y": 40.7
+     },
+     "note": "Keep Bear Meat from Ferocious Grizzled Bear (Silverpine Forest, lvl 11-12) for Smoked Bear Meat. Buy Recipe: Smoked Bear Meat from Andrew Hilbert (Silverpine Forest 43.2, 40.7) for 2s 50c. Recipe learnable at 40; every craft gives a point until 80 (about 40 crafts). Silverpine bears.",
+     "sources": [
+      {
+       "url": "https://theforeverguides.com/professions/cooking-recipes/",
+       "label": "Forever Guides: Cooking recipes (client-datamined vendor lists)"
+      },
+      {
+       "url": "https://wowfdb.com/professions/cooking/recipes/",
+       "label": "WoW Forever DB: Cooking recipes (client build 1.60.1.71037)"
+      },
+      {
+       "url": "https://github.com/Questie/Questie/blob/master/Database/Classic/classicItemDB.lua",
+       "label": "QuestieDB classicItemDB (GitHub)"
+      },
+      {
+       "url": "https://github.com/Questie/Questie/blob/master/Database/Classic/classicNpcDB.lua",
+       "label": "QuestieDB classicNpcDB (GitHub)"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3173",
+       "label": "Wowhead Classic item"
+      },
+      {
+       "url": "https://wowfdb.com/zones/silverpine-forest/map/",
+       "label": "WoW Forever DB zone map (NPC positions)"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/npc=3556",
+       "label": "Wowhead Classic NPC"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "profession": "Cooking",
+     "itemId": 3174,
+     "itemName": "Spider Ichor",
+     "qty": 5,
+     "skillTarget": 105,
+     "note": "Keep Spider Ichor from Moss Stalker (Silverpine Forest, lvl 12-13) for Slimy Smoothie. Buy Recipe: Slimy Smoothie from Aza'bek (The Barrens 49.7, 29.4; npc 248198) for 30 Merchant's Favor. Recipe learnable at 100; every craft gives a point until 105 (about 5 crafts). Forever-new smoothie; Silverpine/Stonetalon/Ashenvale spiders. Recipe item id 249886 (Icy Veins DB).",
+     "sources": [
+      {
+       "url": "https://theforeverguides.com/professions/cooking-recipes/",
+       "label": "Forever Guides: Cooking recipes (client-datamined vendor lists)"
+      },
+      {
+       "url": "https://wowfdb.com/professions/cooking/recipes/",
+       "label": "WoW Forever DB: Cooking recipes (client build 1.60.1.71037)"
+      },
+      {
+       "url": "https://github.com/Questie/Questie/blob/master/Database/Classic/classicItemDB.lua",
+       "label": "QuestieDB classicItemDB (GitHub)"
+      },
+      {
+       "url": "https://github.com/Questie/Questie/blob/master/Database/Classic/classicNpcDB.lua",
+       "label": "QuestieDB classicNpcDB (GitHub)"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3174",
+       "label": "Wowhead Classic item"
+      },
+      {
+       "url": "https://theforeverguides.com/professions/merchants-favor/",
+       "label": "Forever Guides: Merchant's Favor"
+      },
+      {
+       "url": "https://wowfdb.com/zones/the-barrens/map/",
+       "label": "WoW Forever DB zone map (NPC positions)"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+       "label": "QuestieDB v1.1.3 Forever data (project-forever PR #5, content/questie-db)"
+      },
+      {
+       "url": "https://db.icy-veins.com/wow-forever/npcs/248198",
+       "label": "Icy Veins WoW Forever DB: NPC (position, vendor stock)"
+      }
+     ],
+     "verified": true,
+     "npc": {
+      "id": 248198,
+      "name": "Aza'bek",
+      "zone": "The Barrens",
+      "x": 49.7,
+      "y": 29.4,
+      "mapId": 1413
+     }
+    },
+    {
+     "itemId": 6272,
+     "itemName": "Pattern: Blue Linen Robe",
+     "qty": 1,
+     "skillTarget": 70,
+     "npc": {
+      "id": 3556,
+      "name": "Andrew Hilbert",
+      "zone": "Silverpine Forest",
+      "x": 43.2,
+      "y": 40.7,
+      "mapId": 1421
+     },
+     "note": "Buy Pattern: Blue Linen Robe from Andrew Hilbert (Silverpine Forest 43.2, 40.7) for  3s . Learnable at 45; the Forever leveling plan uses Blue Linen Robe for skill 65–70 (yellow at 70). Reagents: 4x Bolt of Linen Cloth, 2x Coarse Thread, 2x Blue Dye. Plan the stop when your route passes this zone.",
+     "sources": [
+      {
+       "url": "https://wowfdb.com/professions/tailoring/leveling/",
+       "label": "WoW Forever DB: Tailoring leveling (recipe sources, client build 1.60.1.71037)"
+      },
+      {
+       "url": "https://wowfdb.com/professions/tailoring/recipes/",
+       "label": "WoW Forever DB: Tailoring recipes (reagents, skill colours)"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+       "label": "QuestieDB v1.1.3 Forever data (project-forever PR #5, content/questie-db)"
+      },
+      {
+       "url": "https://db.icy-veins.com/wow-forever/npcs/3556",
+       "label": "Icy Veins WoW Forever DB: NPC (position, vendor stock)"
+      }
+     ],
+     "verified": true,
+     "profession": "Tailoring"
+    },
+    {
+     "itemName": "Formula: Enchant Bracer - Minor Intellect",
+     "qty": 1,
+     "skillTarget": 70,
+     "note": "Formula: Enchant Bracer - Minor Intellect drops from Vile Fin Tidehunter (Silverpine Forest, level 13-14). Kill them while questing there; the pattern teaches Enchant Bracer - Minor Intellect (learn at 70), which the Forever leveling plan uses for 105–110. Reagents: 1x Lesser Magic Essence. Drop chance is not published; treat it as a bonus, not a farm.",
+     "sources": [
+      {
+       "url": "https://wowfdb.com/professions/enchanting/leveling/",
+       "label": "WoW Forever DB: Enchanting leveling (recipe sources, client build 1.60.1.71037)"
+      },
+      {
+       "url": "https://wowfdb.com/professions/enchanting/recipes/",
+       "label": "WoW Forever DB: Enchanting recipes (reagents, skill colours)"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+       "label": "QuestieDB v1.1.3 Forever data (project-forever PR #5, content/questie-db)"
+      }
+     ],
+     "verified": false,
+     "profession": "Enchanting"
+    },
+    {
+     "itemId": 2592,
+     "itemName": "Wool Cloth",
+     "qty": 40,
+     "skillTarget": 150,
+     "note": "Loot Wool Cloth from Dalaran Watcher (Silverpine Forest, level 18-19). 65% of 17 logged kills. Feeds Bolt of Woolen Cloth / Wool Bandage; Tailors and First Aid both want it, so never vendor cloth before 300.",
+     "sources": [
+      {
+       "url": "https://theforeverguides.com/professions/cloth-farming/",
+       "label": "Forever Guides: Cloth farming (beta drop logs + Classic picks)"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+       "label": "QuestieDB v1.1.3 Forever data (project-forever PR #5, content/questie-db)"
+      }
+     ],
+     "verified": true,
+     "profession": "Tailoring"
+    }
+   ]
+  },
+  {
+   "id": "silverpine-11-15:005",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead: Deathguard Podrig (43.4, 41.7): accept Supplying the Sepulcher. Karos Razok (45.6, 42.6), on the way out: turn it in and accept Ride to the Undercity. Carry that one until you fly out at the end."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 43.4,
+      "y": 41.7,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6321,
+     "label": "Supplying the Sepulcher"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 45.6,
+      "y": 42.6,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6321,
+     "label": "Supplying the Sepulcher"
+    },
+    {
+     "type": "accept",
+     "questId": 6323,
+     "label": "Ride to the Undercity"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6321",
+     "label": "Wowhead quest 6321 (Supplying the Sepulcher)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6323",
+     "label": "Wowhead quest 6323 (Ride to the Undercity)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "silverpine-11-15:007",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Loop 1, north-east to the Ivar Patch (level ~12.8, mobs 10-13):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Recipe For Death: Ferocious Grizzled Bears (11-12) along the road (44-55, 33-52), as you pass them."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Prove Your Worth: 5 Moonrage Whitescalps (10-11) around 52-55, 22-28."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Vile Fin Shredders (12-13) on the shore right next to them (57, 19-23): loot 3 Murloc Eyes. Wild Eyes asks for them later. Leave the Tidehunters (13-14) if you are still 12."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rane Yorick (53.5, 13.4): turn in Lost Deathstalkers, accept Wild Hearts."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wild Hearts: 6 Discolored Worg Hearts from Mottled Worgs (11-12), 54-58, 8-16."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deathstalker Erland (56.2, 9.2): with the worgs around him dead, accept Escorting Erland. It is a short escort back to Rane, against worgs; stay next to him. If he is missing or stuck, abandon it and go on (you lose the Zinge chain to the Crossroads)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rane Yorick: turn in Escorting Erland, accept The Deathstalkers' Report."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Sons of Arugal (24-25, elite) that roam this zone kill you: run if one turns up (known spots: 47, 34 and 38, 15)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 52.8,
+      "y": 26.0,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 421,
+     "objective": 1,
+     "label": "Prove Your Worth"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 57.4,
+      "y": 21.2,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 53.5,
+      "y": 13.4,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 428,
+     "label": "Lost Deathstalkers"
+    },
+    {
+     "type": "accept",
+     "questId": 429,
+     "label": "Wild Hearts"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 56.2,
+      "y": 12.5,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 429,
+     "objective": 1,
+     "label": "Wild Hearts"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 56.2,
+      "y": 9.2,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 435,
+     "label": "Escorting Erland"
+    },
+    {
+     "type": "complete",
+     "questId": 435,
+     "objective": 1,
+     "label": "Escorting Erland"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 53.5,
+      "y": 13.4,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 435,
+     "label": "Escorting Erland"
+    },
+    {
+     "type": "accept",
+     "questId": 449,
+     "label": "The Deathstalkers' Report"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=421",
+     "label": "Wowhead quest 421 (Prove Your Worth)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=428",
+     "label": "Wowhead quest 428 (Lost Deathstalkers)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=429",
+     "label": "Wowhead quest 429 (Wild Hearts)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=435",
+     "label": "Wowhead quest 435 (Escorting Erland)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=449",
+     "label": "Wowhead quest 449 (The Deathstalkers' Report)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1767
+     ],
+     "name": "Vile Fin Shredder (Murloc Eye)",
+     "mapId": 1421,
+     "zone": "Silverpine Forest",
+     "center": {
+      "x": 57.4,
+      "y": 21.2
+     },
+     "radius": 3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1767",
+       "label": "Wowhead Classic NPC 1767"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1769
+     ],
+     "name": "Moonrage Whitescalp",
+     "mapId": 1421,
+     "zone": "Silverpine Forest",
+     "center": {
+      "x": 52.9,
+      "y": 26.7
+     },
+     "radius": 7.4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1769",
+       "label": "Wowhead Classic NPC 1769"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1766
+     ],
+     "name": "Mottled Worg (Discolored Worg Heart)",
+     "mapId": 1421,
+     "zone": "Silverpine Forest",
+     "center": {
+      "x": 56.2,
+      "y": 13.6
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1766",
+       "label": "Wowhead Classic NPC 1766"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3164",
+       "label": "Wowhead Classic item 3164"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1765
+     ],
+     "name": "Worg (Discolored Worg Heart)",
+     "mapId": 1421,
+     "zone": "Silverpine Forest",
+     "center": {
+      "x": 65.7,
+      "y": 7.6
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1765",
+       "label": "Wowhead Classic NPC 1765"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3164",
+       "label": "Wowhead Classic item 3164"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "silverpine-11-15:018",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, the Sepulcher (level ~13.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dalar Dawnweaver (44.2, 39.8): turn in Prove Your Worth, accept Arugal's Folly (the Remedy of Arugal)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Hadrec (43.4, 40.9): turn in The Deathstalkers' Report, accept Speak with Renferrel."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Renferrel (42.8, 40.9): turn in Speak with Renferrel and Wild Hearts. Accept Return to Quinn and Zinge's Delivery (carry it to the Undercity at the end)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 44.2,
+      "y": 39.8,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 421,
+     "label": "Prove Your Worth"
+    },
+    {
+     "type": "accept",
+     "questId": 422,
+     "label": "Arugal's Folly"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 43.4,
+      "y": 40.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 449,
+     "label": "The Deathstalkers' Report"
+    },
+    {
+     "type": "accept",
+     "questId": 3221,
+     "label": "Speak with Renferrel"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 42.8,
+      "y": 40.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3221,
+     "label": "Speak with Renferrel"
+    },
+    {
+     "type": "turnin",
+     "questId": 429,
+     "label": "Wild Hearts"
+    },
+    {
+     "type": "accept",
+     "questId": 430,
+     "label": "Return to Quinn"
+    },
+    {
+     "type": "accept",
+     "questId": 1359,
+     "label": "Zinge's Delivery"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=421",
+     "label": "Wowhead quest 421 (Prove Your Worth)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=422",
+     "label": "Wowhead quest 422 (Arugal's Folly)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=449",
+     "label": "Wowhead quest 449 (The Deathstalkers' Report)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3221",
+     "label": "Wowhead quest 3221 (Speak with Renferrel)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=429",
+     "label": "Wowhead quest 429 (Wild Hearts)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=430",
+     "label": "Wowhead quest 430 (Return to Quinn)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1359",
+     "label": "Wowhead quest 1359 (Zinge's Delivery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "silverpine-11-15:024",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Loop 2, north again and home through the west (level ~13.2, mobs 11-14):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Arugal's Folly: loot the Dusty Spellbooks in the house at 52.8, 28.6."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Quinn Yorick (53.4, 12.6): turn in Return to Quinn, accept Wild Eyes. Short of 3 Murloc Eyes: the shore at 57, 19-23."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Dead Fields (45, 21): kill Rot Hide Gladerunners and Mystics (11-13) until Nightlash (14) comes, and loot her essence."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Recipe For Death: 6 Skittering Blood from Moss Stalkers (12-13) at 34-37, 12-17. The Mist Creepers (13-14) north of them drop it too. More bears on the walk there and back."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 52.83,
+      "y": 28.58,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 422,
+     "objective": 1,
+     "label": "Arugal's Folly"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 53.4,
+      "y": 12.6,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 430,
+     "label": "Return to Quinn"
+    },
+    {
+     "type": "accept",
+     "questId": 91920,
+     "label": "Wild Eyes"
+    },
+    {
+     "type": "complete",
+     "questId": 91920,
+     "objective": 1,
+     "label": "Wild Eyes"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 45.0,
+      "y": 21.0,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 437,
+     "objective": 1,
+     "label": "The Dead Fields"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 35.5,
+      "y": 14.5,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=422",
+     "label": "Wowhead quest 422 (Arugal's Folly)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=430",
+     "label": "Wowhead quest 430 (Return to Quinn)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=437",
+     "label": "Wowhead quest 437 (The Dead Fields)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1772,
+      1773
+     ],
+     "name": "Rot Hide gnolls, then Nightlash",
+     "mapId": 1421,
+     "zone": "Silverpine Forest",
+     "center": {
+      "x": 45.0,
+      "y": 21.0
+     },
+     "radius": 3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1772",
+       "label": "Wowhead Classic NPC 1772"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1780
+     ],
+     "name": "Moss Stalker (Skittering Blood)",
+     "mapId": 1421,
+     "zone": "Silverpine Forest",
+     "center": {
+      "x": 35.5,
+      "y": 14.5
+     },
+     "radius": 2.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1780",
+       "label": "Wowhead Classic NPC 1780"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "silverpine-11-15:w2-422-3",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, the Sepulcher (level ~13.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dalar Dawnweaver (44.2, 39.8): turn in Arugal's Folly, accept the next one (shackles)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Hadrec (43.4, 40.9): turn in The Dead Fields, accept The Decrepit Ferry."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Renferrel (42.8, 40.9): turn in Wild Eyes, accept Return to Quinn (Again)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 44.2,
+      "y": 39.8,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 422,
+     "label": "Arugal's Folly"
+    },
+    {
+     "type": "accept",
+     "questId": 423,
+     "label": "Arugal's Folly"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 43.4,
+      "y": 40.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 437,
+     "label": "The Dead Fields"
+    },
+    {
+     "type": "accept",
+     "questId": 438,
+     "label": "The Decrepit Ferry"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 42.8,
+      "y": 40.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91920,
+     "label": "Wild Eyes"
+    },
+    {
+     "type": "accept",
+     "questId": 91921,
+     "label": "Return to Quinn (Again)"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=422",
+     "label": "Wowhead quest 422 (Arugal's Folly)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=423",
+     "label": "Wowhead quest 423 (Arugal's Folly)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=437",
+     "label": "Wowhead quest 437 (The Dead Fields)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=438",
+     "label": "Wowhead quest 438 (The Decrepit Ferry)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "silverpine-11-15:w2-423-2",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Loop 3, north one last time (level ~13.5, mobs 11-14):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Quinn Yorick (53.4, 12.6): turn in Return to Quinn (Again). Rane Yorick, next to Quinn: accept Ivar the Foul."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ivar the Foul (13) is in the barn at 51.5, 13.9: kill him, loot his head, and turn it in to Rane. The Ravenclaw Slaves (11-12) around the barn are easy XP."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Arugal's Folly, on the way home: 6 Glutton Shackles from Moonrage Gluttons (12-13) and 3 Darksoul Shackles from Moonrage Darksouls (13-14), just north of the Sepulcher (43-46, 28-33). If Darksouls are short, more walk around 38-40, 22-30. The Son of Arugal (24-25 elite) roams near 47, 34: keep away."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stay in this camp until level 14, about 30 kills from 13.7 (the ones the shackles took count). The next loop has 15-16 mobs, and Grimson."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 53.4,
+      "y": 12.6,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91921,
+     "label": "Return to Quinn (Again)"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 53.5,
+      "y": 13.4,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 425,
+     "label": "Ivar the Foul"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 51.5,
+      "y": 13.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 425,
+     "objective": 1,
+     "label": "Ivar the Foul"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 53.5,
+      "y": 13.4,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 425,
+     "label": "Ivar the Foul"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 43.5,
+      "y": 31.5,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 423,
+     "objective": 1,
+     "label": "Arugal's Folly"
+    },
+    {
+     "type": "xp",
+     "level": 14,
+     "mobId": 1779,
+     "mobName": "Moonrage Glutton",
+     "label": "Kill Gluttons and Darksouls until level 14"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=425",
+     "label": "Wowhead quest 425 (Ivar the Foul)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=423",
+     "label": "Wowhead quest 423 (Arugal's Folly)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1779,
+      1782
+     ],
+     "name": "Moonrage Glutton and Darksoul",
+     "mapId": 1421,
+     "zone": "Silverpine Forest",
+     "center": {
+      "x": 43.5,
+      "y": 30.5
+     },
+     "radius": 2.6,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1779",
+       "label": "Wowhead Classic NPC 1779"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1971
+     ],
+     "name": "Ivar the Foul (Ivar's Head)",
+     "mapId": 1421,
+     "zone": "Silverpine Forest",
+     "center": {
+      "x": 51.5,
+      "y": 13.9
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1971",
+       "label": "Wowhead Classic NPC 1971"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3621",
+       "label": "Wowhead Classic item 3621"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "silverpine-11-15:w2-423-3",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, the Sepulcher (level ~14.1), a quick one. Dalar Dawnweaver (44.2, 39.8): turn in Arugal's Folly, accept the next one (Grimson the Pale)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 44.2,
+      "y": 39.8,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 423,
+     "label": "Arugal's Folly"
+    },
+    {
+     "type": "accept",
+     "questId": 424,
+     "label": "Arugal's Folly"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=423",
+     "label": "Wowhead quest 423 (Arugal's Folly)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=424",
+     "label": "Wowhead quest 424 (Arugal's Folly)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

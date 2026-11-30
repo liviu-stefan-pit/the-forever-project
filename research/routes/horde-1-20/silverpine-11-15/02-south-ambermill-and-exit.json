@@ -1,0 +1,908 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "silverpine-11-15",
+ "title": "South loop, Ambermill and the exit",
+ "steps": [
+  {
+   "id": "silverpine-11-15:w2-424-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Loop 4, east and then south (level ~14.1, mobs 11-16):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Decrepit Ferry (58.4, 34.9): turn in The Decrepit Ferry at the Corpse Laden Boat and accept Rot Hide Clues. Ravenclaw Champions (14-15) and Hands of Ravenclaw (15-16) stand around it. Pull only what blocks the boat."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Grimson the Pale (15) is in the Deep Elem Mine (58.6, 44.9), behind Gluttons (12-13) and Darksouls (13-14). One pull at a time, and full health before Grimson. Two Moonrage Bloodhowlers (15-16) live here too: leave them if you can."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Recipe For Death: finish the 6 Grizzled Bear Hearts on the walk south-west. Giant Grizzled Bears (12-13) stand all the way (51-55, 51-62)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dalaran Crate (49.9, 60.3): turn in Border Crossings and accept Maps and Runes. Pyrewood Village, further south, is elite: stay out."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Follow the road north back to the Sepulcher."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 58.44,
+      "y": 34.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 438,
+     "label": "The Decrepit Ferry"
+    },
+    {
+     "type": "accept",
+     "questId": 439,
+     "label": "Rot Hide Clues"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 58.6,
+      "y": 44.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 424,
+     "objective": 1,
+     "label": "Arugal's Folly"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 53.0,
+      "y": 52.8,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 447,
+     "objective": 1,
+     "label": "A Recipe For Death"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 49.89,
+      "y": 60.33,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 477,
+     "label": "Border Crossings"
+    },
+    {
+     "type": "accept",
+     "questId": 478,
+     "label": "Maps and Runes"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=438",
+     "label": "Wowhead quest 438 (The Decrepit Ferry)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=439",
+     "label": "Wowhead quest 439 (Rot Hide Clues)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=424",
+     "label": "Wowhead quest 424 (Arugal's Folly)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=447",
+     "label": "Wowhead quest 447 (A Recipe For Death)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=477",
+     "label": "Wowhead quest 477 (Border Crossings)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=478",
+     "label": "Wowhead quest 478 (Maps and Runes)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1797
+     ],
+     "name": "Giant Grizzled Bear",
+     "mapId": 1421,
+     "zone": "Silverpine Forest",
+     "center": {
+      "x": 52.5,
+      "y": 55.5
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1797",
+       "label": "Wowhead Classic NPC 1797"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "silverpine-11-15:035",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, the Sepulcher (level ~14.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shadow Priest Allister (44.0, 40.9): turn in Maps and Runes, accept Dalar's Analysis."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dalar Dawnweaver (44.2, 39.8): turn in Arugal's Folly and Dalar's Analysis, accept Dalaran's Intentions. Leave the next Arugal's Folly: its shackles come from Pyrewood elites."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Allister: turn in Dalaran's Intentions, accept Ambermill Investigations. Leave Watching the Roads: its mobs are 18-20."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Hadrec (43.4, 40.9): turn in Rot Hide Clues, accept The Engraved Ring (carry it to Brill). Leave Rot Hide Ichor: Fenris Isle is 16-19."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 44.0,
+      "y": 40.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 478,
+     "label": "Maps and Runes"
+    },
+    {
+     "type": "accept",
+     "questId": 481,
+     "label": "Dalar's Analysis"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 44.2,
+      "y": 39.8,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 424,
+     "label": "Arugal's Folly"
+    },
+    {
+     "type": "turnin",
+     "questId": 481,
+     "label": "Dalar's Analysis"
+    },
+    {
+     "type": "accept",
+     "questId": 482,
+     "label": "Dalaran's Intentions"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 44.0,
+      "y": 40.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 482,
+     "label": "Dalaran's Intentions"
+    },
+    {
+     "type": "accept",
+     "questId": 479,
+     "label": "Ambermill Investigations"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 43.4,
+      "y": 40.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 439,
+     "label": "Rot Hide Clues"
+    },
+    {
+     "type": "accept",
+     "questId": 440,
+     "label": "The Engraved Ring"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=478",
+     "label": "Wowhead quest 478 (Maps and Runes)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=481",
+     "label": "Wowhead quest 481 (Dalar's Analysis)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=424",
+     "label": "Wowhead quest 424 (Arugal's Folly)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=482",
+     "label": "Wowhead quest 482 (Dalaran's Intentions)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=479",
+     "label": "Wowhead quest 479 (Ambermill Investigations)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=439",
+     "label": "Wowhead quest 439 (Rot Hide Clues)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=440",
+     "label": "Wowhead quest 440 (The Engraved Ring)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "silverpine-11-15:w2-479-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Loop 5, the north-west side of Ambermill (level ~14.4, mobs 14-16):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ambermill Investigations: 8 Dalaran Pendants from Dalaran Protectors (14-15) and Mages (15-16). Work from the edge inwards: 54-57, 54-61, then 57-61, 61-64."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "At 14, fight only the single Protectors on the edge; the Mages are for 15. Don't go east of 62 (Conjurors 17-18, Ataeric 22) or down the roads south of 73 (Watchers and Wizards 18-20)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With the pendants done, keep pulling Protectors until you are 1,900 XP short of level 15: about 35 kills if the pendants dropped fast, fewer if they were slow. The camp is dense (29 Protector spawns), so no waiting on respawns."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 55.5,
+      "y": 58.0,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 58.6,
+      "y": 62.5,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 479,
+     "objective": 1,
+     "label": "Ambermill Investigations"
+    },
+    {
+     "type": "xp",
+     "level": 14,
+     "extra": 11000,
+     "mobId": 1912,
+     "mobName": "Dalaran Protector",
+     "label": "Kill Dalaran Protectors until 1,900 XP short of level 15"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=479",
+     "label": "Wowhead quest 479 (Ambermill Investigations)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1912,
+      1914
+     ],
+     "name": "Dalaran Protector and Mage (Dalaran Pendant)",
+     "mapId": 1421,
+     "zone": "Silverpine Forest",
+     "center": {
+      "x": 57.5,
+      "y": 60.5
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1912",
+       "label": "Wowhead Classic NPC 1912"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "silverpine-11-15:016",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hearth to the Sepulcher."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "hs",
+     "label": "Hearth to the Sepulcher"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 43.2,
+      "y": 41.3,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "silverpine-11-15:w2-479-3",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, the Sepulcher (level ~15):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shadow Priest Allister (44.0, 40.9): turn in Ambermill Investigations. The Weaver and Beren's Peril are 19-22: leave them."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Karos Razok (45.6, 42.6): fly to the Undercity."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 44.0,
+      "y": 40.9,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 479,
+     "label": "Ambermill Investigations"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 45.6,
+      "y": 42.6,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to the Undercity"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=479",
+     "label": "Wowhead quest 479 (Ambermill Investigations)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "silverpine-11-15:undead-6323",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead, in the Undercity: Gordon Wendham (61.5, 41.8): turn in Ride to the Undercity, accept Michael Garrett. Michael is the bat handler you landed at (63.2, 48.6): turn it in. Leave Return to Podrig, it means flying back."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 61.5,
+      "y": 41.8,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6323,
+     "label": "Ride to the Undercity"
+    },
+    {
+     "type": "accept",
+     "questId": 6322,
+     "label": "Michael Garrett"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 63.2,
+      "y": 48.6,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6322,
+     "label": "Michael Garrett"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6323",
+     "label": "Wowhead quest 6323 (Ride to the Undercity)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6322",
+     "label": "Wowhead quest 6322 (Michael Garrett)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "silverpine-11-15:accept-1358",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 7, the Undercity (level ~15.1). Ring first, then the Apothecarium:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Alessandro Luca (58.6, 54.7): accept Prompt Potion Runner. It is timed, so run straight to Doctor Martin Felben in the Apothecarium (46.6, 74.1) and turn it in."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Master Apothecary Faranell (48.8, 69.3): turn in A Recipe For Death. Leave the next one, its journal is inside Pyrewood."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Zinge (50.1, 68.0): turn in Zinge's Delivery, accept Sample for Helbrim. Carry it to Apothecary Helbrim at the Crossroads."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 58.6,
+      "y": 54.7,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97891,
+     "label": "Prompt Potion Runner"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 46.6,
+      "y": 74.1,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97891,
+     "label": "Prompt Potion Runner"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 48.8,
+      "y": 69.3,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 447,
+     "label": "A Recipe For Death"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 50.1,
+      "y": 68.0,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1359,
+     "label": "Zinge's Delivery"
+    },
+    {
+     "type": "accept",
+     "questId": 1358,
+     "label": "Sample for Helbrim"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=447",
+     "label": "Wowhead quest 447 (A Recipe For Death)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1359",
+     "label": "Wowhead quest 1359 (Zinge's Delivery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1358",
+     "label": "Wowhead quest 1358 (Sample for Helbrim)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "silverpine-11-15:w2-451-3",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Still in the Undercity: train your level 14 spells (and 12, if you skipped them), repair and sell. The Barrens have no class trainers until Orgrimmar or Thunder Bluff."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "silverpine-11-15:w2-440-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Walk out of the Undercity and north past the zeppelin tower to Brill, about a minute. Magistrate Sevren (61.3, 50.8): turn in The Engraved Ring. Leave Raleigh and the Undercity, it sends you back inside."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.3,
+      "y": 50.8,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 440,
+     "label": "The Engraved Ring"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=440",
+     "label": "Wowhead quest 440 (The Engraved Ring)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "silverpine-11-15:036",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Back to the zeppelin tower (Zapetta, 60.7, 58.9): take the zeppelin to Orgrimmar. Get the Orgrimmar flight path from Doras (45.1, 63.9) if you don't have it, then go on to the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "You leave at about level 15.4. Carry Sample for Helbrim."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 60.74,
+      "y": 58.87,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Silverpine route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}
