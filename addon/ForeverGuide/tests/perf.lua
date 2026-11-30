@@ -31,35 +31,44 @@ end
 local W, frames
 local calls, loose = 0, 0 -- client calls; those that are not about a quest in the log
 local frameMethods = {}
-frameMethods.__index = function(_, key)
+-- What the client keeps about a frame on its own side: no memory of the addon (the window is weighed without it).
+local side = {}
+frameMethods.__index = function(f, key)
+    if key == "scripts" or key == "events" then return side[f][key] end
     return frameMethods[key] or (type(key) == "string" and key:match("^%u") and function() end) or nil
 end
 function frameMethods.SetScript(self, name, fn) self.scripts[name] = fn end
 function frameMethods.RegisterEvent(self, e) self.events[e] = true end
 function frameMethods.UnregisterEvent(self, e) self.events[e] = nil end
 function CreateFrame()
-    local f = setmetatable({ scripts = {}, events = {} }, frameMethods)
+    local f = setmetatable({ [0] = 0 }, frameMethods)
+    side[f] = { scripts = {}, events = {} }
     frames[#frames + 1] = f
     return f
 end
 -- The arrow's frame: the only one that comes on screen and goes.
 function frameMethods.Show(self)
-    if not self.on and self.scripts.OnShow then
-        self.on = true
+    if not side[self].on and self.scripts.OnShow then
+        side[self].on = true
         self.scripts.OnShow(self)
     end
 end
 function frameMethods.Hide(self)
-    if self.on and self.scripts.OnHide then
-        self.on = nil
+    if side[self].on and self.scripts.OnHide then
+        side[self].on = nil
         self.scripts.OnHide(self)
     end
 end
 local function nothing() end
-local region = setmetatable({}, { __index = function(_, key) return key:match("^%u") and nothing or nil end })
-function frameMethods.CreateTexture() return region end
-function frameMethods.CreateFontString() return region end
-UIParent = region
+-- Textures and texts are tables of their own in the game too, so they are weighed.
+local regionMeta = { __index = function(_, key) return type(key) == "string" and key:match("^%u") and nothing or nil end }
+function frameMethods.CreateTexture() return setmetatable({ [0] = 0 }, regionMeta) end
+frameMethods.CreateFontString = frameMethods.CreateTexture
+function frameMethods.GetText(self) return side[self].said end
+function frameMethods.SetText(self, text) side[self].said = text end
+UIParent = setmetatable({}, regionMeta)
+Minimap = UIParent
+UISpecialFrames = {}
 SlashCmdList = {}
 local said
 DEFAULT_CHAT_FRAME = { AddMessage = function(_, text) said = text end }
@@ -147,6 +156,7 @@ local function wait(s)
         local fn = timerFn[best]
         W.now = timerAt[best]
         for i = best, timers - 1 do timerAt[i], timerFn[i] = timerAt[i + 1], timerFn[i + 1] end
+        timerFn[timers] = nil -- one that is over must not be kept here
         timers = timers - 1
         ran = ran + 1
         fn()
@@ -164,14 +174,15 @@ end
 local function core(opts)
     W = { now = 0, done = {}, log = {}, race = "Orc", class = "Warrior", level = 1, loaded = {}, objectiveReads = 0 }
     for k, v in pairs(opts or {}) do W[k] = v end
-    frames, addon, timers = {}, {}, 0
+    frames, addon, timers, side = {}, {}, 0, {}
     relist()
     ForeverGuideDB, ForeverGuideCharDB, ForeverGuideNS = {}, W.saved, nil
     C_AddOns.LoadAddOn = W.mode ~= "all" and loadAddOn or nil
     for _, file in ipairs(FILES) do assert(loadfile(ROOT .. "/" .. file))("ForeverGuide", addon) end
     W.modules = dofile(here .. "/modules.lua")(ROOT, addon.data)
+    W.modules.ui = W.ui
     W.load = function(name)
-        if not name:find("^ForeverGuide_[CNPS]%l") then W.loaded[#W.loaded + 1] = name:sub(14) end
+        if name ~= "ForeverGuide_UI" and not name:find("^ForeverGuide_[CNPS]%l") then W.loaded[#W.loaded + 1] = name:sub(14) end
         return W.modules.load(name)
     end
     if W.mode == "all" then W.modules.loadAll() end
@@ -191,7 +202,8 @@ end
 
 -- Lets go of everything the last addon is held by.
 local function clear()
-    W, frames, addon, entries, timers, said = nil, nil, nil, {}, 0, nil
+    W, frames, addon, entries, timers, said, side = nil, nil, nil, {}, 0, nil, {}
+    ForeverGuideTracker, ForeverGuideList, UISpecialFrames = nil, nil, {}
     for i = 1, #timerFn do timerFn[i] = nil end
     for i = 1, #timerAt do timerAt[i] = nil end
     ForeverGuideNS, ForeverGuideDB, ForeverGuideCharDB, SlashCmdList = nil, nil, nil, {}
@@ -211,7 +223,7 @@ do
     check(indexKB < 20, "index under 20 KB")
     -- Over its 150 KB on a 64-bit Lua, which is what the game and CI have (plan §9): the ceiling only
     -- guards against it getting worse.
-    check(coreKB < 165, "core and index under 165 KB (budget 150)")
+    check(coreKB < 162, "core and index under 162 KB (budget 150)")
     check(#index.data.order == 13 and index.data.quests == nil, "the index has no quest meta")
 end
 check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded with the core")
@@ -244,10 +256,19 @@ end
 -- Memory of every guide, alone and with the next one ----------------------------------------
 
 local LIMIT = 700
-local PLAY = 645 -- arrow and planner included: what is left of the 700 is for the UI
+local PLAY = 620 -- arrow and planner included, without the window (with it: the whole 700)
 local active = {}
 local function play(onGuide, opts)
     login(opts)
+    if W.ui then
+        -- The whole window: tracker, list, options, the address line.
+        addon.UI.act("known")
+        addon.UI.act("page", "menu")
+        addon.UI.act("page", "steps")
+        addon.UI.act("movearrow")
+        addon.Commands.run("help")
+        wait(1)
+    end
     -- The planner plans and the arrow is on screen and points at its task, as with the UI.
     addon.Loader.part("Planner")
     local L = addon.Planner
@@ -291,6 +312,9 @@ local function play(onGuide, opts)
             fire("QUEST_LOG_UPDATE")
         end
         lastTask = t
+        if W.ui and rounds % 40 == 0 then
+            addon.UI.act("page", ({ "menu", "behind", "later", "levels", "guides", "help", "steps" })[rounds / 40 % 7 + 1])
+        end
         t, route = nil, nil -- the weighing must not find the guide just left here
         wait(3)
         local built, ahead = addon.Loader.list()
@@ -305,7 +329,9 @@ local function play(onGuide, opts)
     return rounds
 end
 
-for _, mode in ipairs({ "demand", "all" }) do
+for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
+    local ui = mode:find("window") ~= nil
+    local all = mode:find("^all") ~= nil
     for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
         for _, dungeons in ipairs({ false, true }) do
             clear()
@@ -338,6 +364,17 @@ for _, mode in ipairs({ "demand", "all" }) do
                     list = nil
                 end
                 mine = mine - base - world - harness
+                if ui then
+                    local before3, copy = kb(), {}
+                    for f, s in pairs(side) do
+                        local c = { scripts = {}, events = {}, on = s.on, said = s.said }
+                        for k, v in pairs(s.scripts) do c.scripts[k] = v end
+                        for k, v in pairs(s.events) do c.events[k] = v end
+                        copy[f] = c
+                    end
+                    mine = mine - (kb() - before3)
+                    copy = nil
+                end
                 -- A route decision at the worst moment.
                 if two == "ahead" then
                     local before2 = kb()
@@ -350,14 +387,17 @@ for _, mode in ipairs({ "demand", "all" }) do
                     order[#order + 1] = route.id
                     at[route.id] = mine
                 end
-            end, { race = race, mode = mode, saved = { dungeons = dungeons } })
+            end, { race = race, mode = all and "all" or nil, ui = ui, saved = { dungeons = dungeons } })
+            if ui then
+                check(addon.UI.shown and addon.UI.list ~= nil and #addon.UI.pool > 5, race .. ": the window was open all the way")
+            end
             local built, ahead = addon.Loader.list()
             local label = race .. (dungeons and " with dungeons" or "") .. ", " .. mode
             check(addon.Progress.finished(), label .. " plays 1-40")
             -- A client that cannot load on demand has to keep the builders of every guide ahead: over the
-            -- budget until they are used up (plan §9). 1150 KB only guards against it getting worse.
-            check(peak < (mode == "demand" and PLAY or 1150), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
-            if mode == "demand" then
+            -- budget until they are used up (plan §9). These ceilings only guard against it getting worse.
+            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1080 or 1010), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
+            if not all then
                 check(decided > peak - 20 and decided < LIMIT, string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
             end
             check(W.most <= 2, label .. ": never more than two guides built (" .. tostring(W.most) .. ")")
@@ -811,6 +851,106 @@ do
         end
         info("TIME behind you, code compiled each time %.3f ms", (os.clock() - start) * 1000 / 200)
     end
+end
+
+-- The window -------------------------------------------------------------------------------------
+
+do
+    clear()
+    login({ race = "Orc", level = 12, ui = true, saved = { sure = true, joinedLevel = 1, tracker = { known = true },
+        cursor = { pack = "barrens-12-20", step = "barrens-12-20:005", idx = 1 } } })
+    wait(60)
+    local U, L, P = addon.UI, addon.Planner, addon.Progress
+    check(U and U.shown and L.current() ~= nil, "the window is open")
+    for _, word in ipairs({ "frameText", "viewText", "panelText" }) do
+        check(#addon[word] < 9500, word .. " stays small (" .. #addon[word] .. ")")
+    end
+    local compiled, compile = 0, loadstring
+    loadstring = function(...)
+        compiled = compiled + 1
+        return compile(...)
+    end
+    local function quiet(name)
+        for _ = 1, 5 do unchanged() end
+        compiled = 0
+        local bytes = garbage(function() for _ = 1, 100 do unchanged() end end)
+        check(bytes == 0 and compiled == 0, name .. ": an unchanged update writes nothing and allocates nothing (" .. bytes .. " bytes in 100)")
+        local updates = 0
+        for _, f in ipairs(frames) do if f.scripts.OnUpdate then updates = updates + 1 end end
+        return updates
+    end
+    check(quiet("window open") == 1 and timers == 0, "one OnUpdate, the arrow's, and no timer")
+    local q
+    for _, t in ipairs(P.route().tasks) do
+        for _, a in ipairs(t[7]) do q = q or a[1] == "A" and not W.log[a[2]] and a[2] end
+    end
+    W.log[q] = { objectives = { { finished = false, numFulfilled = 0, numRequired = 9 } } }
+    relist()
+    fire("QUEST_ACCEPTED", q)
+    fire("QUEST_LOG_UPDATE")
+    wait(20)
+    check(compiled > 0, "a quest taken is written")
+    W.log[q].objectives[1].numFulfilled = 3
+    unchanged()
+    compiled = 0
+    W.log[q].objectives[1].numFulfilled = 4
+    local bytes = garbage(unchanged)
+    check(bytes == 0 and compiled == 0, "a kill that finishes nothing is not")
+    local tick, frame
+    for _, f in ipairs(frames) do if f.scripts.OnUpdate then tick, frame = f.scripts.OnUpdate, f end end
+    local k = 0
+    local function run(n)
+        for _ = 1, n do
+            k = k + 1
+            W.north, W.west = -2000 + math.abs(k % 600 - 300), -2000 + math.abs(k % 500 - 250)
+            tick(frame, 0.05)
+        end
+    end
+    run(200)
+    wait(5)
+    compiled, mapCalls = 0, 0
+    bytes = garbage(function() run(10000) end)
+    check(bytes == 0 and compiled == 0 and mapCalls == 0, "10000 ticks while walking, with the yards in the window, allocate nothing (" .. bytes .. " bytes)")
+    U.act("page", "steps")
+    wait(1)
+    check(quiet("list open too") == 1 and timers == 0, "still one OnUpdate and no timer")
+    local n = #frames
+    for i = 1, 200 do U.act("scroll", i % 2 == 0 and 14 or -14) end
+    for _, page in ipairs({ "menu", "guides", "levels", "behind", "later", "help", "steps" }) do U.act("page", page) end
+    wait(1)
+    check(#frames == n, "scrolling and every page use the same frames")
+    local base = kb()
+    for i = 1, 200 do
+        U.act("scroll", i % 2 == 0 and 14 or -14)
+        U.refresh()
+        wait(0.1)
+    end
+    check(kb() - base < 2, "200 looks leave nothing behind")
+    if TIMES then
+        local function time(name, rounds, fn)
+            local start = os.clock()
+            for i = 1, rounds do
+                fn(i)
+                wait(0)
+            end
+            info("TIME %s %.3f ms", name, (os.clock() - start) * 1000 / rounds)
+        end
+        U.list:Hide()
+        U.open = nil
+        time("the window written again, code compiled each time", 200, function() U.render() end)
+        U.act("page", "steps")
+        time("the list scrolled, code compiled each time", 200, function() U.page() end)
+    end
+    U.list.scripts.OnHide(U.list)
+    U.show(false)
+    wait(60)
+    compiled, positionCalls = 0, 0
+    check(quiet("hidden") == 0 and timers == 0 and positionCalls == 0, "hidden: no OnUpdate, no timer, no position")
+    fire("QUEST_ACCEPTED", q)
+    P.markAll()
+    unchanged()
+    check(compiled == 0, "hidden: nothing is planned or written")
+    loadstring = compile
 end
 
 -- A guide that was loaded ahead is built at the change, in a fight too: one stage a frame, none of them long.

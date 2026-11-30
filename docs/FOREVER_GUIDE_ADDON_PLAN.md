@@ -140,11 +140,7 @@ addon/ForeverGuide/
   Model/Route.lua          the task list for the character (filters, chain)
   Model/Progress.lua       done / skipped / postponed, cursor, catch-up queue
   ColdText.lua             generated: the text of ForeverGuide_Cold
-  UI/Tracker.lua           left, resizable tracker: current task, Behind you, catch-up, ☰ list
-  UI/StepList.lua          ☰ flyout, fixed pool of row frames
-  UI/Minimap.lua           own minimap button (drag, toggle, menu)
-  UI/Handoff.lua           level-40 hand-off card with copyable URL
-  media/arrow.tga, here.tga, icon.tga, minimap.tga   own art
+  media/arrow.tga, here.tga, minimap.tga, grip.tga, box.tga   own art (web/scripts/forever-guide-arrow.mjs)
   tests/                   Lua tests (mock client), not shipped
 addon/ForeverGuide_Suggest/    start, guide, step and reason (§7.0), first positions, /fg suggest and guide. Kept as text
                            (Text.lua, generated from Suggest.lua), compiled when a decision is due, let go 2 s later.
@@ -155,6 +151,8 @@ addon/ForeverGuide_Planner/    the planner (§7): Planner.lua stays; Plan.lua an
                                `NS.Loader.part("Planner")`, which brings Nav; plans after `NS.Planner.start()`
 addon/ForeverGuide_Nav/        loaded by the first `NS.Loader.part("Nav")`: Geo.lua (map rects cache, map→world, distance/bearing; pure
                                functions, unit tested) and Arrow.lua (the arrow frame, 20 Hz while shown). §6.4
+addon/ForeverGuide_UI/     the window (§8.6), loaded at login unless the player hides window and minimap button: Window.lua stays; View.lua (what
+                               it says), Panel.lua (clicks, the list) and Frame.lua (the frames) are text
 addon/ForeverGuide_Commands/, _Perf/   the other commands; /fg perf. Loaded by the first use
 addon/ForeverGuide_<Module>/   generated load-on-demand data addons, shipped in the same zip (§5.4)
 ```
@@ -605,6 +603,33 @@ ticks off what they've done. Below 40 nothing is ever handed off.
 `/fg` toggle · `/fg list` · `/fg reset` (position) · `/fg suggest` · `/fg guide <name>` · `/fg dungeons on|off` ·
 `/fg perf` (memory + timing) · `/fg start <zone>|auto` · `/fg level <level>` (start at your level).
 
+### 8.6 As built (phase 8)
+**The "Tracker v2" mockup is not in the repo.** §7.3, §8.1 to §8.5 and the colours of `docs/DESIGN.md` were the spec; nothing here claims to match the mockup.
+
+- **Parts.** `ForeverGuide_UI` is load-on-demand. `Events.lua` loads it at the first `PLAYER_ENTERING_WORLD` out of combat (else after the fight); not at all when
+  the player hides both window and minimap button: then `/fg` or the Addon Compartment brings it. `NS.openUI(true)` from code. The window starts the planner
+  (`L.start()`), hiding it puts it to sleep (`L.sleep()`, new): no OnUpdate, timer, event, position or compiled text while hidden, and suggestions go to chat.
+- **Nothing is decided in it.** View.lua asks `P`, `L` and `State` and only has the words. Every click is a word and an argument (`UI.act(word, arg)`), which is what the tests
+  and the recorder use as well. `NS.UI` is the table; keep no function of it except those of Window.lua.
+- **Tracker:** red header (guide, levels, "Step 17 / 62", x), rows that scroll, five buttons *Back · Done · Skip · List · Menu* (words, because the game's font has no ‹ ✓ › ☰).
+  Back takes the last change back (tick, skip, jump, catch-up, automatic tick). Rows, top to bottom: toast with Undo (5 s), reload card, suggestion, first-run line, what to do at the
+  NPC, the task (who, step, text with colours, place and yards, note of the step, how many places can be done now), catch-up block or Behind you (3, "+N older"), postponed line.
+- **Layout:** the window has the size the player gave it (250–560 × 200–640, default 310 × 400); rows are measured, put under each other and scroll when they are more
+  ("More below"). Two or three buttons share a line; their words wrap. Texts of the list are shortened at a word, the tooltip has all of them.
+- **First run:** no setup. The task is there, the arrow points at it, one line says what to do, with *Got it* (`tracker.known`). A level 1 character is asked nothing.
+- **☰ list** (*List*): 14 rows from one pool, `L.rows` once a scroll, box = tick or untick, click = `L.go`. The same frame shows every choice: menu, guides, starting zones, levels,
+  Behind you, put off, chat commands. Every chat command has a line or a button; the test compares them. Esc closes it.
+- **Minimap button:** own art, saved angle, left click shows and hides, right click is `MenuUtil`'s menu or, without it, the same lines in the list. Compartment: the same two clicks.
+- **Options:** lock, size 80–140 %, background 100–0 %, fade in a fight, arrow on/off, *Move the arrow*, minimap button, everything back in its place.
+- **Hand-off:** the link of `P.handoffURL()` in an edit box that selects itself and cannot be changed; *Choose a guide to play here*.
+- **Yards** in the card change every 8 yards, in the arrow's own tick; with the arrow off there are none.
+- **In a fight** it keeps working: no frame of it is protected, and the window's own size never changes by itself.
+- **Missing in the client:** every call that may be missing goes through `UI.call` or a check (size bounds, moving, fonts, heights of texts, `MenuUtil`, tooltip, minimap, Esc list).
+- **Chat:** what the window shows is not said in chat as well (`/fg status` and `/fg next` still are). Step ids and folder names left the messages.
+- **Defaults taken** (nobody to ask): ‹ is *Back* = undo; `/fg` alone toggles instead of printing the help; tips, elites and profession hooks are not on the card (they were not in
+  §8, and dropping them pays for the window: `NS.wantNotes` in `Cold.lua` keeps them).
+- **Wish for the route data:** the two notes "Catalog has no role tips" and "catalog verified:false" in `the-drowned-city` steps are cut out by the window.
+
 ---
 
 ## 9. Performance plan
@@ -768,6 +793,40 @@ only for quests in the log.
 - Tests changed on purpose: module names (perf gate, exporter tests), `passed.lua` and `conformance.lua` load the cold text, `detection.lua` does not count the
   Cold and Planner parts as modules. No result of Progress changed: `compare.lua` is as it was.
 
+**After phase 8** (`tests/perf.lua --times`, 64-bit Lua 5.1.5, mock client; before = after phase 7, measured again). The gate plays 1–40 a third and a
+fourth time with the whole window open: tracker, list, every page, options, arrow, planner.
+
+| What | Before | After | Budget |
+|---|---|---|---|
+| Loaded at login, no guide | 159 KB | **158 KB**, **over** (gate 165 → 162) | 150 |
+| In play, worst moment, without the window | 639 KB | **607 KB** (gate 645 → 620) | – |
+| **In play, worst moment, whole window open** | – | **666 KB** | 700 |
+| The same by start: Durotar / Mulgore / Tirisfal / Zephras | – | 658 / 632 / 626 / 666 | 700 |
+| A decision at that moment, whole window open | 673 (no window) | **695 KB for 2 s** (decision code 34 → 29 KB) | 700 |
+| Fallback (`ForeverGuide_All`), worst moment | 1103 KB | 998 KB, with the window 1056 KB, **over** (gates 1010, 1080) | 700 |
+| The window | – | 59 KB: 11 code in use, 24 text, the rest frames and rows | – |
+| Unchanged update, window and list open | – | 0 bytes, nothing written, one OnUpdate (the arrow's), no timer | 0 |
+| 10 000 ticks while walking, yards in the window | – | 0 bytes | 0 |
+| Hidden | – | no OnUpdate, timer, event of its own, position; a quest taken writes nothing | 0 |
+| The window written again, code compiled each time | – | 1.4 ms | 4 ms a frame |
+| The list scrolled, code compiled each time | – | 1.6 ms | 4 ms a frame |
+| `L.behind(3)`; a jump to another group | 0.47; 0.34–0.41 ms | 0.47; 0.38–0.44 ms | 4 ms a frame |
+
+Where the room came from:
+- **Code kept as text is packed** (`packText` in `build-addon-data.ts`, `unpacked` in `Core.lua`): the 93 most useful words of a text stand at its head, the code has two
+  characters for each. About 90 → 65 KB over all texts, the window's included, plain ASCII, one `gsub` to unpack, 0.05–0.1 ms.
+- **Tips, elites and professions** (`NS.notes`) are dropped when their module has loaded: 3–21 KB a guide that nothing showed.
+- What only a login or a chat line needs left `Suggest.lua` for `Start.lua`.
+- The first version of the window took 116 KB. Now frames keep no field they do not need, one light serves all buttons, everything but 4 KB of source is text.
+
+To know:
+- The gate weighs the tables the addon has (a table with a user value for every frame, texture and text), not what the client keeps about a frame on its side (scripts,
+  events): that is the mock's bookkeeping and is taken off, for the window runs only. One timer slot that the mock kept too long is emptied.
+- **Not met:** core 158 of 150 at login, fallback (as before). A window look costs about three times the 0.5 ms of a plan because View and Rare are compiled for it; real
+  milliseconds are `p8.cost`.
+- Tests changed on purpose: `/fg` alone (run.lua), the words of a missing part (detection.lua), `nav`, `planner` and `detection` run without the window, `build-addon-data.test.ts` unpacks
+  the texts. No result of Progress changed: `compare.lua` is as it was.
+
 **Where phase 2 stood** (old routes, mock client, Lua 5.1 on a desktop; the game is slower and its API calls cost more):
 
 | Case | Time | Garbage | Client calls |
@@ -823,9 +882,9 @@ grow `collectgarbage("count")`. Real milliseconds are checked in the game with `
 
 ## 10. Saved data
 
-- `ForeverGuideDB` (account): minimap angle/hide, arrow on/off, scale, lock.
+- `ForeverGuideDB` (account): minimap angle/hide, arrow on/off, scale, lock, `opacity`, `fade`.
 - `ForeverGuideCharDB` (per character): `ticks[stepId]`, `skipped["step#idx"]`, `postponed[quest]` (level, 0 = wanted), cursor (step id + task
-  index), `catchup` (`on`, `pick`, `skip`, `back`), tracker point/size, chosen start, `detected` start and `sure` (there was evidence), `place` (a guide that still has to
+  index), `catchup` (`on`, `pick`, `skip`, `back`), `tracker` (`at` = point, relative point, x, y; `w`, `h`, `hide`, `known`, `arrow` = place; checked when read), chosen start, `detected` start and `sure` (there was evidence), `place` (a guide that still has to
   load), `joinedLevel`, dungeons on/off, declined suggestions, schema `version` for migrations.
 - Initialise in `ADDON_LOADED`, merge defaults, tolerate a missing or partial table (Forever restore bug).
 - Schema **version 2**: drops `routeStyle`, moves dungeons to the character; `/fg` data of version 1 keeps ticks and
@@ -890,7 +949,7 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | **5. Detection and suggestion** ✅ | `Game/State.lua`, `ForeverGuide_Suggest`, markers in the index, commands (§7.0, §7.6) | Built 2026-11-30, game test open (`p5.*`): chat-only suggestion right for a fresh and an existing character. Detection suite green on four client kinds (modules on demand or not, text compiled or not): every race x start by evidence, log, place, race and choice; `guideForLevel` equals the site's for 4 starts x 60 levels. Not met: core 169 of 150 KB, 738 KB for 2 s when a decision falls on the worst moment (§9) | Opus 5.5 |
 | **6. Navigation** ✅ | Geo, Arrow, states, arrival (§6.4) | Built 2026-11-30, game test open (`p6.*`: the direction check, positions on 2521 and 2548, every map's rect). Geo, state and arrival tests green; 10 000 ticks with 0 bytes; memory in play with the arrow 691 of 700 KB. Not met: core 169 of 150 KB, 752 KB for 2 s when a decision falls on the worst moment, 9 KB left for the UI there (§9) | Opus 5.5 |
 | **7. Planner** ✅ | `ForeverGuide_Planner`: nearest stop, hysteresis, level gating, postpone / return, Behind you, catch-up, calm advancing, NPC highlight, undo; memory first (§7.5 "As built", §9) | Built 2026-11-30, game test open (`p7.*`; "Brill and Crossroads play in distance order" is part of `p7.nearest`, on any character). Planner and no-false-ticks tests green with and without compiled text; 1–40 with the planner for all starts, dungeons on and off, and two levels below the route, without a stuck task. Not met: core 159 of 150 KB, fallback | Opus 5.5 |
-| **8. UI** | Tracker, suggestion and arrival cards, Behind you, catch-up, ☰ list with row pool, minimap button, hand-off | Matches the Tracker v2 mockup; reload keeps layout; budgets hold with the UI open | Opus 5.5 |
+| **8. UI** ✅ | `ForeverGuide_UI`: tracker, suggestion and arrival cards, Behind you, catch-up, ☰ list with row pool, minimap button, menu, hand-off (§8.6) | Built 2026-11-30, game test open (`p8.*`). The Tracker v2 mockup is not in the repo: built from §7.3, §8 and DESIGN.md, no match claimed. Window tests green (every button, state and page, 1–40 for all starts by its buttons, every task of every guide in the smallest window and in others, missing client calls, reload, nonsense in saved data); 666 of 700 KB with everything open. Not met: core 158 of 150 KB, fallback | Opus 5.5 |
 | **9. Perf pass + polish** | Whole-addon profile in the game, combat behaviour, options, README, art | Every §9 budget met on a real client at levels 5, 15, 25 and 35 | **Opus 5.5, high** |
 | **9b. Game test script** | §13.1: the in-game tests as a simple script by character, the same in the recorder window | The consistency test and the dry run of §13.1 pass; a reader who knows nothing of the addon can follow it | Opus 5.5 |
 | **9c. Live link** | `npm run addon:link` (and `addon:unlink`): a directory junction (no admin rights) for each `addon/ForeverGuide*` folder into the game's AddOns, so a repo edit is there after `/reload`. Touches only `ForeverGuide*`; an existing real folder is never removed, the command stops and names it; refuses a link that points elsewhere; `unlink` removes the link only, never its target; `--dry-run`. `addon:install` recognises our own link and says "linked" instead of failing. Say when a restart is needed: a new file or folder, or a changed `.toc` | Tests on a temporary folder, with the target proved intact after unlink. The link itself is made once, after phase 10, from the main project folder | Opus 5.5 |

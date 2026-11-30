@@ -202,6 +202,11 @@ local function fallBack(id)
     return false
 end
 
+-- Nothing shows tips, elites and professions yet: 10 to 20 KB a guide that nobody needs.
+function C.untold()
+    if not NS.wantNotes then NS.notes = {} end
+end
+
 function C.loadModule(id)
     local name = meta(id) and meta(id)[6]
     local load = api("LoadAddOn")
@@ -215,6 +220,7 @@ function C.loadModule(id)
         if NS.packs[id] then
             Loader.loads[#Loader.loads + 1] = name
             W.stash = nil
+            C.untold()
             return true
         end
     end
@@ -229,6 +235,7 @@ function C.begin()
         W.stash = { packs = NS.packs, notes = NS.notes }
         NS.packs, NS.notes = {}, {}
     end
+    C.untold()
 end
 
 -- Only these guides stay built. Builders stay only for what is still ahead on the chain.

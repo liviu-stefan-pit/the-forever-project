@@ -166,6 +166,8 @@ local function client(char)
         GetAddOnInfo = function(i) return ({ "Details", "ForeverGuide", "ForeverGuide_Test", "ForeverGuide_TestLoadA" })[i] end,
         IsAddOnLoaded = function(n) return loaded[n] or false end,
         LoadAddOn = function(n)
+            -- The other phases are tested without the window, as they were written.
+            if n == "ForeverGuide_UI" and not M.window then return nil, "MISSING" end
             loaded[n] = true
             if n:find("^ForeverGuide_Test") then
                 assert(loadfile(ROOT .. "/../" .. n .. "/Marker.lua"))(n, {})
@@ -178,7 +180,7 @@ local function client(char)
     }
 end
 
-local withPhase4, withPhase5, withPhase6, withPhase7 = false, false, false, false
+local withPhase4, withPhase5, withPhase6, withPhase7, withPhase8 = false, false, false, false, false
 
 -- Loads the addons as the client does and logs in. `extra(T)` runs after the checks are registered.
 local function login(extra, withoutGuide)
@@ -194,7 +196,7 @@ local function login(extra, withoutGuide)
     for i = #T.checks, 1, -1 do
         local c = T.checks[i]
         if not c.auto and ((c.phase == "4" and not withPhase4) or (c.phase == "5" and not withPhase5)
-            or (c.phase == "6" and not withPhase6) or (c.phase == "7" and not withPhase7)) then table.remove(T.checks, i) end
+            or (c.phase == "6" and not withPhase6) or (c.phase == "7" and not withPhase7) or (c.phase == "8" and not withPhase8)) then table.remove(T.checks, i) end
     end
     if extra then extra(T) end
     fire("ADDON_LOADED", "ForeverGuide_Test")
@@ -910,6 +912,132 @@ do
     check(T.hint:find("not loaded", 1, true) ~= nil and #T.db.errors == 0, "phase 7: says so, no crash")
     UnitExists, UnitGUID, C_PlayerInfo, C_GossipInfo = nil, nil, nil, nil
     withPhase7 = false
+end
+
+-- Phase 8: the window. -----------------------------------------------------------------------------------
+
+do
+    withPhase8 = true
+    local function res(id) return T.db.results[id] end
+    local function only(id)
+        for _ = 1, 40 do
+            if not T.current or T.current.id == id then break end
+            click("skip")
+        end
+        return T.current ~= nil and T.current.id == id
+    end
+    local function win(name) return ForeverGuideTestFrame[name].shown end
+    ForeverGuideTestAccount, ForeverGuideTracker = nil, nil
+    client({ first = "Grommet", last = "Skullpipe", race = "Orc", level = 1 })
+    M.window = true
+    function UnitExists(unit) return unit == "npc" and M.npc == true end
+    function UnitGUID(unit) return unit == "npc" and M.npc and "Creature-0-1-1-1-3143-000001" or nil end
+    C_QuestLog = { GetLogIndexForQuestID = function() end, IsQuestFlaggedCompleted = function() return false end, ReadyForTurnIn = function() return false end,
+        GetQuestObjectives = function() return {} end }
+    T = login()
+    fire("QUEST_LOG_UPDATE")
+    settle()
+    local NS = T.guide()
+    local UI = NS.UI
+    local function press(word, arg)
+        UI.act(word, arg)
+        settle()
+        seconds(0.5)
+    end
+    check(UI and UI.shown and #T.db.errors == 0, "phase 8: the window is there, no errors" .. (T.db.errors[1] and ": " .. T.db.errors[1].msg or ""))
+    check(res("p8.api").s == "info" and res("p8.saved") ~= nil, "phase 8: what can be read is read")
+    check(only("p8.window"), "phase 8: the window first")
+    seconds(2)
+    check(win("yes"), "phase 8: then asks")
+    click("yes")
+    check(res("p8.window").s == "pass" and res("p8.window").data.rows > 2 and res("p8.window").data.step:find("Step 1", 1, true) ~= nil, "phase 8: what it says is recorded")
+    check(only("p8.move"), "phase 8: moving")
+    seconds(0.5)
+    check(not win("yes"), "phase 8: waits for the drag")
+    UI.frame.scripts.OnDragStop = nil
+    UI.save(UI.frame, "at")
+    seconds(0.5)
+    click("yes")
+    check(res("p8.move").s == "pass" and NS.char.tracker.at == nil, "phase 8: moved, and given back")
+    check(only("p8.size"), "phase 8: resizing")
+    seconds(0.5)
+    NS.char.tracker.w = 260
+    seconds(0.5)
+    click("yes")
+    check(res("p8.size").s == "pass" and NS.char.tracker.w == nil, "phase 8: resized, and given back")
+    check(only("p8.scale"), "phase 8: size of the letters")
+    seconds(0.5)
+    press("scale")
+    click("yes")
+    check(res("p8.scale").s == "pass" and NS.db.scale == 1, "phase 8: scaled, and given back")
+    check(only("p8.done"), "phase 8: Done and Back")
+    local first = NS.Planner.current()
+    seconds(0.5)
+    press("done")
+    check(T.hint:find("Back", 1, true) ~= nil, "phase 8: then Back")
+    press("undo")
+    click("yes")
+    check(res("p8.done").s == "pass" and NS.Planner.current() == first and next(NS.char.ticks) == nil, "phase 8: nothing is left ticked")
+    check(only("p8.list"), "phase 8: the list")
+    seconds(0.5)
+    press("page", "steps")
+    press("scroll", 3)
+    check(T.hint:find("close it", 1, true) ~= nil, "phase 8: scrolled, close it")
+    press("close")
+    click("yes")
+    check(res("p8.list").s == "pass", "phase 8: the list works")
+    check(only("p8.minimap"), "phase 8: the minimap button")
+    seconds(0.5)
+    UI.mini.scripts.OnClick(UI.mini, "LeftButton")
+    seconds(0.5)
+    check(T.hint:find("again", 1, true) ~= nil, "phase 8: hidden, click again")
+    UI.mini.scripts.OnClick(UI.mini, "LeftButton")
+    seconds(0.5)
+    click("yes")
+    check(res("p8.minimap").s == "pass" and UI.shown, "phase 8: the minimap button works")
+    check(only("p8.talk"), "phase 8: at a quest giver")
+    seconds(0.5)
+    M.npc = true
+    fire("GOSSIP_SHOW")
+    settle()
+    seconds(0.5)
+    M.npc = false
+    fire("GOSSIP_CLOSED")
+    settle()
+    seconds(0.5)
+    click("yes")
+    check(res("p8.talk").s == "pass" and res("p8.talk").data.npc == "n3143", "phase 8: whom, and what was said")
+    check(only("p8.fight"), "phase 8: in a fight")
+    seconds(0.5)
+    M.combat = true
+    press("page", "menu")
+    M.combat = false
+    seconds(0.5)
+    click("yes")
+    check(res("p8.fight").s == "pass" and res("p8.fight").data.open == "menu", "phase 8: it works in a fight")
+    check(only("p8.cost"), "phase 8: cost")
+    seconds(4)
+    check(res("p8.cost").s == "pass" and res("p8.cost").data.more.n == 20, "phase 8: its cost")
+    check(res("p8.link") == nil and #T.db.errors == 0, "phase 8: no link on this character, no errors" .. (T.db.errors[1] and ": " .. T.db.errors[1].msg or ""))
+    ForeverGuideTestAccount = nil
+    client({ first = "Grommet", last = "Skullpipe", race = "Orc", level = 44 })
+    M.window = true
+    C_QuestLog = { GetLogIndexForQuestID = function() end }
+    T = login()
+    fire("QUEST_LOG_UPDATE")
+    settle()
+    check(only("p8.link"), "phase 8: level 40 and up: the address")
+    seconds(0.5)
+    click("yes")
+    check(res("p8.link").s == "pass" and res("p8.link").data.url:find("theforeverproject.app/guide/", 1, true) ~= nil, "phase 8: and which")
+    ForeverGuideTestAccount = nil
+    client(ORC)
+    T = login(nil, true)
+    check(only("p8.window"), "phase 8: without the guide")
+    seconds(0.5)
+    check(T.hint:find("not loaded", 1, true) ~= nil and #T.db.errors == 0, "phase 8: says so, no crash")
+    UnitExists, UnitGUID = nil, nil
+    withPhase8 = false
 end
 
 -- Login in a fight: everything waits.

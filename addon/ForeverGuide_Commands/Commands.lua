@@ -24,20 +24,41 @@ local function showHelp()
 end
 add("help", showHelp, "this list")
 
+-- { what to type, what it does }, for the window.
+function NS.Commands.list()
+    local out = { { "/fg", "shows and hides the window" } }
+    for _, name in ipairs(order) do
+        local c = commands[name]
+        if c.help then out[#out + 1] = { "/fg " .. name, c.help } end
+    end
+    return out
+end
+
+-- A word of the window (Panel.lua); says so when it is not installed.
+local function window(word)
+    local there = NS.UI and NS.UI.began
+    NS.openUI(true)
+    if not NS.UI then return NS.msg("the window is missing: install ForeverGuide again, or tick ForeverGuide window in the AddOns list.") end
+    -- The first /fg of a hidden window has already opened it, when it was not hidden before.
+    if there or not NS.UI.shown or word ~= "toggle" then NS.UI.act(word) end
+end
+
 function NS.Commands.run(input)
     local text = type(input) == "string" and input or ""
     local name, rest = text:match("^%s*(%S*)%s*(.-)%s*$")
     name = (name or ""):lower()
     local c = commands[name]
-    if name == "" or not c then
-        if name ~= "" then NS.msg("unknown command '" .. name .. "'.") end
-        showHelp()
-        return
+    if name == "" then return window("toggle") end
+    if not c then
+        NS.msg("unknown command '" .. name .. "'.")
+        return showHelp()
     end
     c.fn(rest or "")
 end
 
-local function showCurrent()
+-- always: also when the window shows it.
+local function showCurrent(always)
+    if NS.UI and NS.UI.shown and always ~= true then return end
     local route, t = P.route(), P.current()
     local id, why = P.loading()
     local s = NS.State.suggestion()
@@ -59,7 +80,7 @@ local function showCurrent()
     elseif not route then
         NS.msg("no route for this character (Horde only). Choose a starting zone with /fg start <zone>.")
     elseif t then
-        NS.msg(route.title .. ", " .. t[T.STEP] .. ": " .. t[T.TEXT])
+        NS.msg(route.title .. ": " .. t[T.TEXT])
     elseif P.finished() then
         local last = NS.data.packs[route.id]
         NS.msg("the route to level " .. (last and last[3] or "?") .. " is finished. It goes on at " .. P.handoffURL())
@@ -81,7 +102,9 @@ local function planned(name, rest)
     return true
 end
 
-add("status", showCurrent, "the current task")
+add("menu", function() window("menu") end, "guides and options")
+add("reset", function() window("reset") end, "window, arrow and minimap button back in their places")
+add("status", function() showCurrent(true) end, "the current task")
 add("done", function()
     if planned("done") then return end
     local t = P.current()
@@ -112,7 +135,7 @@ for _, c in ipairs({ { "next", "the nearest task that can be done now, and the a
         if not P.ready then return showCurrent() end
         if not NS.Planner then NS.Loader.part("Planner") end
         if NS.Planner then NS.Planner.start() end
-        if not planned(c[1], rest) then NS.msg("ForeverGuide_Planner is not installed or switched off in the AddOns list.") end
+        if not planned(c[1], rest) then NS.msg("a part is missing (ForeverGuide planner): install ForeverGuide again, or tick it in the AddOns list.") end
     end, c[2])
 end
 
@@ -169,7 +192,7 @@ end, "on or off: dungeon quests in the route")
 -- What these do is decision code: ForeverGuide_Suggest.
 for name, help in pairs({ suggest = "what to play next; yes or no answers", guide = "choose a guide by name or number" }) do
     add(name, function(rest)
-        if not NS.Suggest.command then return NS.msg("ForeverGuide_Suggest is not installed or switched off in the AddOns list.") end
+        if not NS.Suggest.command then return NS.msg("a part is missing (ForeverGuide suggestions): install ForeverGuide again, or tick it in the AddOns list.") end
         if NS.State.ask("command", name, rest:lower()) then showCurrent() end
     end, help)
 end

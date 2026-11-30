@@ -344,9 +344,18 @@ end
 -- For Rare.lua and the tests.
 function L.at() return G, shown, first, last, cand, n, at, order, held end
 
+-- The window is hidden: nothing is planned, nothing is listened to, until start().
+function L.sleep()
+    L.asleep, P.focus, held = true, false, nil
+    Arrow.onMove("calm")
+    watch(CLOSE, L.closed, false)
+    watchTalk(false)
+    watchForeign(false)
+end
+
 -- From now on it plans, and the arrow points at what it plans.
 function L.start()
-    L.asleep = nil -- set by who wants it to stop again (the test recorder)
+    L.asleep = nil
     if L.started then return P.ready and update() end
     L.started = true
     P.onChange(update)

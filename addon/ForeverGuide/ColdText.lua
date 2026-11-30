@@ -1,461 +1,546 @@
 -- Generated from Cold.lua by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.
 ForeverGuideNS.coldText = [==[
-local NS=ForeverGuideNS
-if NS.coldText and loadstring and not NS.compiling then return end
-local safe,State,Route,Loader,P=NS.safe,NS.State,NS.Route,NS.Loader,NS.Progress
-local floor=math.floor
-local T=Route.T
-local R={}
-NS.Cold.Route=R
-local RACES={Scourge="Undead"}
-function R.start(char)
-local D=NS.data or{}
-for _,key in ipairs({"start","detected"})do
-local id=NS.char and NS.char[key]
-if id and D.chains and D.chains[id]then return id end
+local 
+then return 
+function 
+ in ipairs(
 end
-return D.starts and char.race and D.starts[char.race]or nil
-end
-function R.character()
-local localRace,raceFile=safe(UnitRace,"player")
-local _,classFile=safe(UnitClass,"player")
-local starts=NS.data and NS.data.starts or{}
-local race=RACES[raceFile or""]or raceFile
-if race and not starts[race]and localRace and starts[localRace]then race=localRace end
-local class=type(classFile)=="string"and(classFile:sub(1,1):upper().. classFile:sub(2):lower())or nil
-local char={race=race,class=class}
-char.start=R.start(char)
-return char
-end
-local function termMatches(term,char)
-local negate=term:sub(1,1)=="!"
-if negate then term=term:sub(2)end
-local ok=true
-for kind,value in term:gmatch("(%a):([^+]+)")do
-if kind=="r"then
-if char.race~=value then ok=false end
-elseif kind=="c"then
-if char.class~=value then ok=false end
-elseif char.start~=nil and char.start~=value then
-ok=false
-end
-end
-if negate then return not ok end
-return ok
-end
-function R.matches(filter,char)
-if not filter then return true end
-if filter.classes and char.class then
-local ok=false
-for _,c in ipairs(filter.classes)do
-if c==char.class then ok=true end
-end
-if not ok then return false end
-end
-if#filter==0 or not(char.race or char.class or char.start)then return true end
-for _,group in ipairs(filter)do
-local all=true
-for _,term in ipairs(group)do
-if not termMatches(term,char)then all=false end
-end
-if all then return true end
-end
-return false
-end
-local matches=R.matches
-local function headVisible(head,dungeons)
-local flags=head and head.flags
-if not flags then return true end
-if not dungeons and flags:find("D",1,true)then return false end
-return not(dungeons and flags:find("[OB]"))
-end
-function R.text(text,char)
-if type(text)~="table"then return text end
-local lines={}
-for _,l in ipairs(text)do
-lines[#lines+1]=matches(l[2],char)and l[1]or l[3]
-end
-return#lines>0 and table.concat(lines,"\n")or nil
-end
-local function rowFor(t,char,dropped,before)
-local actions,filtered=t[T.ACTIONS],false
-for _,a in ipairs(actions)do
-if a.f and not matches(a.f,char)then filtered=true end
-end
-local placed=matches(t[T.GOTO_FILTER],char)
-if not filtered and placed and type(t[T.TEXT])~="table"then return t end
-local row,kept={},{}
-for k,v in pairs(t)do row[k]=v end
-for _,a in ipairs(actions)do
-if matches(a.f,char)then
-kept[#kept+1]=a
+then
+and 
+if not 
+return 
+char
+quests
+ in pairs(
+for 
+pack
+tasks
+if 
+false
+.start
+NS.
+true
+[id]
+=questOf(a)
+ACTIONS
+={},
+addonVersion()
+dungeons
+route
+class
+dropped
+matches
+Loader
+filter
+others
+)do
+=nil
+meta(id)
+not 
+row[T.
+STEP]
+notes
+left
+W.stash
+actions
+g.info[
+isPassed
+table
+race
+M.tellReload(
+abandoned
+before[T.
+blockedBy
+db.loader
+localRace
+questStep
+safe(
++1]=
+P.recompute(
+waiting
+.last[i]
+.slot[q]
+first
+floor
+steps
+t[T.
+track(g,
+ or 
+=="
+C.untold()
+I.at()
+api("EnableAddOn")
+meta
+reason
+stepId
+last
+start
+={}
+nil
+ and
+or 
+`
+`!NS=ForeverGuideNS
+`0`3coldText `'loadstring `'`E`3compiling `"`%
+`!safe,State,Route,`?,P=`3safe,`3State,`3Route,`3`?,`3Progress
+`!`^=math.`^
+`!T=Route.T
+`!R`m
+`3Cold.Route=R
+`!RACES={Scourge="Undead"}
+`#R`2(`*)
+`!D=`3data or{}
+`-_,key`${"`l","detected"}`B
+`!id=`3`* `'`3`*[key]
+`0id `'D.chains `'D.chains`5`"id `%
+`%
+`)D`2s `'`*.`O `'D`2s[`*.`O]`p`n
+`%
+`#R.`*acter()
+`!`U,`OFile=`WUnitRace,"player")
+`!_,`<File=`WUnitClass,"player")
+`!`ls=`3data `'`3data`2s or{}
+`!`O=RACES[`OFile or""]`p`OFile
+`0`O `'`E`ls[`O]`'`U `'`ls[`U]`& `O=`U `%
+`!`<=type(`<File)`dstring"and(`<File:sub(1,1):upper().. `<File:sub(2):lower())`p`n
+`!`*={`O=`O,`<=`<}
+`*`2=R`2(`*)
+`)`*
+`%
+`!`#termMatches(term,`*)
+`!negate=term:sub(1,1)`d!"
+`0negate `& term=term:sub(2)`%
+`!ok=`4
+`-kind,value in term:gmatch("(%a):([^+]+)"`B
+`0kind`dr"`&
+`0`*.`O~=value `& ok=`1 `%
+else`0kind`dc"`&
+`0`*.`<~=value `& ok=`1 `%
+else`0`*`2~`C `'`*`2~=value `&
+ok=`1
+`%
+`%
+`0negate `"`Eok `%
+`)ok
+`%
+`#R.`>(`@,`*)
+`(`@ `"`4 `%
+`0`@.`<es `'`*.`< `&
+`!ok=`1
+`-_,c`$`@.`<es`B
+`0c==`*.`< `& ok=`4 `%
+`%
+`(ok `"`1 `%
+`%
+if#`@==0`cnot(`*.`O`c`*.`<`c`*`2)`"`4 `%
+`-_,group`$`@`B
+`!all=`4
+`-_,term`$group`B
+`(termMatches(term,`*)`& all=`1 `%
+`%
+`0all `"`4 `%
+`%
+`)`1
+`%
+`!`>=R.`>
+`!`#headVisible(head,`:)
+`!flags=head `'head.flags
+`(flags `"`4 `%
+`(`: `'flags:find("D",1,`4)`"`1 `%
+`)not(`: `'flags:find("[OB]"))
+`%
+`#R.text(text,`*)
+`0type(text)~="`N"`"text `%
+`!lines`m
+`-_,l`$text`B
+lines[#lines`X`>(l[2],`*)`'l[1]`pl[3]
+`%
+return#lines>0 `'`N.concat(lines,"\n")`p`n
+`%
+`!`#rowFor(t,`*,`=,before)
+`!`K,`@ed=`a`7],`1
+`-_,a`$`K`B
+`0a.f `'`E`>(a.f,`*)`& `@ed=`4 `%
+`%
+`!placed=`>(`aGOTO_FILTER],`*)
+`(`@ed `'placed `'type(`aTEXT])~="`N"`"t `%
+`!row,kept`8{}
+`-k,v`,t`B row[k]=v `%
+`-_,a`$`K`B
+`0`>(a.f,`*)`&
+kept[#kept`Xa
 else
-local list=dropped[t[T.STEP]]
-if not list then
-list={}
-dropped[t[T.STEP]]=list
-end
-list[#list+1]=a
-end
-end
-if#kept==0 and(#actions>0 or not placed)then return nil end
-if not placed then
-row[T.MAP],row[T.X],row[T.Y]=nil,nil,nil
-if before and before[T.STEP]==t[T.STEP]then
-row[T.MAP],row[T.X],row[T.Y]=before[T.MAP],before[T.X],before[T.Y]
-end
-end
-row[T.ACTIONS]=kept
-row[T.TEXT]=R.text(t[T.TEXT],char)or""
-return row
-end
-function R.build(packId,char,dungeons,pack)
-if not pack then
-local builder=NS.packs[packId]
-if not builder then return nil end
-pack=builder()
-end
-local route={
-id=packId,title=pack.title,steps=pack.steps,quests=pack.quests or{},npcs=pack.npcs,
-tasks={},first={},dropped={},
+`!list=`=[`a`G]
+`(list `&
+list`m
+`=[`a`G]=list
+`%
+list[#list`Xa
+`%
+`%
+if#kept==0`o(#`K>0`c`Eplaced)`"`n `%
+`(placed `&
+`FMAP],`FX],`FY]`C,`n,`n
+`0before `'`R`G==`a`G`&
+`FMAP],`FX],`FY]=`RMAP],`RX],`RY]
+`%
+`%
+`F`7]=kept
+`FTEXT]=R.text(`aTEXT],`*)or""
+`)row
+`%
+`#R.build(`.Id,`*,`:,`.)
+`(`. `&
+`!builder=`3`.s[`.Id]
+`(builder `"`n `%
+`.=builder()
+`%
+`!`;={
+id=`.Id,title=`..title,`_=`..`_,`+=`..`+ or{},npcs=`..npcs,
+`/`8`]`8`=`8
 }
-local tasks,first=route.tasks,route.first
-local step,visible=nil,false
-for i,t in ipairs(pack.tasks)do
-local id=t[T.STEP]
-if id~=step then
+`!`/,`]=`;.`/,`;.`]
+`!step,visible`C,`1
+`-i,t`$`..`/`B
+`!id=`a`G
+`0id~=step `&
 step=id
-first[id]=i*256
-visible=matches(t[T.FILTER],char)and headVisible(pack.steps[id],dungeons)
-end
-first[id]=first[id]-first[id]%256+t[T.IDX]
-local row=visible and rowFor(t,char,route.dropped,tasks[#tasks])
-if row then tasks[#tasks+1]=row end
-end
-return route
-end
-if not P then return end
-local C={}
-NS.Cold.Loader=C
-local W=Loader.inner
-local api,meta,built,used,failed=W.api,W.meta,W.built,W.used,W.failed
-local ALL="ForeverGuide_All"
-local function fallBack(id)
-if W.stash then
-for k,fn in pairs(W.stash.packs)do NS.packs[k]=fn end
-for k,fn in pairs(W.stash.notes)do NS.notes[k]=fn end
-W.stash=nil
-if NS.packs[id]then
-NS.db.loader=NS.addonVersion()
-return true
-end
-end
-failed[id]=true
-local enable=api("EnableAddOn")
-local _,title,_,_,reason=safe(api("GetAddOnInfo"),ALL)
-if enable and NS.db.loader~=NS.addonVersion()and not(title==nil and reason==nil)and reason~="MISSING"then
-NS.db.loader=NS.addonVersion()
-safe(enable,ALL)
-Loader.reloadFor=id
-NS.msg("this game cannot load guides one by one. Type /reload once, then everything is loaded at login.")
+`]`5=i*256
+visible=`>(`aFILTER],`*)`'headVisible(`..`_`5,`:)
+`%
+`]`5=`]`5-`]`5%256+`aIDX]
+`!row=visible `'rowFor(t,`*,`;.`=,`/[#`/])
+`0row `& `/[#`/`Xrow `%
+`%
+`)`;
+`%
+`(P `"`%
+`!C`m
+`3Cold.`?=C
+`!W=`?.inner
+`!api,`h,built,used,failed=W.api,W.`h,W.built,W.used,W.failed
+`!ALL="ForeverGuide_All"
+`!`#fallBack(id)
+`0`J `&
+`-k,fn`,`J.`.s`B `3`.s[k]=fn `%
+`-k,fn`,`J.`H`B `3`H[k]=fn `%
+`J`C
+`0`3`.s`5`&
+`3`T=`3`9
+`)`4
+`%
+`%
+failed`5=`4
+`!enable=`g
+`!_,title,_,_,`i=`Wapi("GetAddOnInfo"),ALL)
+`0enable `'`3`T~=`3`9`'not(title=`C `'`i=`C)`'`i~="MISSING"`&
+`3`T=`3`9
+`Wenable,ALL)
+`?.reloadFor=id
+`3msg("this game can`Eload guides one by one. Type /reload once, `& everything is loaded at login.")
 else
-NS.msg("the data of "..(meta(id)and meta(id)[1]or id).." could not be loaded. Is ForeverGuide_"
-..(meta(id)and meta(id)[6]or"?").." installed and switched on in the AddOns list?")
-end
-return false
-end
-function C.loadModule(id)
-local name=meta(id)and meta(id)[6]
-local load=api("LoadAddOn")
-if name and load then
-local addon="ForeverGuide_".. name
-local _,reason=safe(load,addon)
-if not NS.packs[id]and reason=="DISABLED"then
-safe(api("EnableAddOn"),addon)
-safe(load,addon)
-end
-if NS.packs[id]then
-Loader.loads[#Loader.loads+1]=name
-W.stash=nil
-return true
-end
-end
-return fallBack(id)
-end
-function C.begin()
-if next(NS.packs)and api("LoadAddOn")and NS.db.loader~=NS.addonVersion()
-and safe(api("IsAddOnLoaded"),ALL)then
-W.stash={packs=NS.packs,notes=NS.notes}
-NS.packs,NS.notes={},{}
-end
-end
-function C.settle(chain,at,keep)
-for id in pairs(built)do
-if not keep[id]and Loader.pending()~=id then
-built[id]=nil
-NS.notes[id]=nil
-elseif keep[id]=="left"then
-NS.notes[id]=nil
-end
-end
-if not chain then return end
-local ahead,found={},false
-for _,id in ipairs(chain)do
-if found then ahead[id]=true end
-if id==at then found=true end
-end
-if not found then return end
-for id in pairs(NS.packs)do
-if not ahead[id]and not keep[id]then
-NS.packs[id]=nil
-used[id]=true
-end
-end
-for id in pairs(NS.notes)do
-if not ahead[id]and not keep[id]then NS.notes[id]=nil end
-end
-end
-function C.list()
-local inUse,waiting={},{}
-for id in pairs(built)do inUse[#inUse+1]=id end
-for id in pairs(NS.packs)do waiting[#waiting+1]=id end
-table.sort(inUse)
-table.sort(waiting)
-return inUse,waiting
-end
-local M={}
-NS.Cold.Progress=M
-local I=P.inner
-local STEP,ACTIONS=T.STEP,T.ACTIONS
-local questOf,satisfied,metaOf,status,code=I.questOf,I.satisfied,I.meta,I.status,I.code
-local isPassed,blockedBy=I.isPassed,I.blockedBy
-local PRELOAD=5
-local LEFT_MAX=40
-local function track(g,q)
-local k=g.slot[q]
-if not k then
-k=#g.quests+1
-g.slot[q],g.quests[k],g.info[k]=k,q,0
-end
-return k
-end
-local function link(g,q,i)
-local k=track(g,q)
-local x=g.info[k]
-local e=floor(x/1048576)
-if e>0 and g.link[e]%1024==i then return end
-local n=#g.link+1
-g.link[n],g.info[k]=e*1024+i,n*1048576+x%1048576
-end
-function M.open(id,pack,char,dungeons)
-local route=R.build(id,char,dungeons,pack)
-local tasks=route.tasks
-local g={
-id=id,route=route,tasks=tasks,
-quests={},slot={},
-code={},
-log={},logN=0,at={},
-seen={},read={},
-info={},link={},
-last={},
-st={},old={},
-lastDone=0,
-stamp=0,hidden=0,pendingSum=0,preloadAt=1,hasXP=false,
+`3msg("the data of "..(`D`'`D[1]`pid).." could `Ebe loaded. Is ForeverGuide_"
+..(`D`'`D[6]or"?").." installed `'switched on in the AddOns list?")
+`%
+`)`1
+`%
+`#`e
+`(`3wantNotes `& `3`H`m`%
+`%
+`#C.loadModule(id)
+`!name=`D`'`D[6]
+`!load=api("LoadAddOn")
+`0name `'load `&
+`!addon="ForeverGuide_".. name
+`!_,`i=`Wload,addon)
+`(`3`.s`5`'`i`dDISABLED"`&
+`W`g,addon)
+`Wload,addon)
+`%
+`0`3`.s`5`&
+`?.loads[#`?.loads`Xname
+`J`C
+`e
+`)`4
+`%
+`%
+`)fallBack(id)
+`%
+`#C.begin()
+`0next(`3`.s)`'api("LoadAddOn")`'`3`T~=`3`9
+`'`Wapi("IsAddOnLoaded"),ALL)`&
+`J={`.s=`3`.s,`H=`3`H}
+`3`.s,`3`H`8{}
+`%
+`e
+`%
+`#C.settle(chain,at,keep)
+`-id`,built`B
+`(keep`5`'`?.p`%ing()~=id `&
+built`5`C
+`3`H`5`C
+else`0keep`5`d`I"`&
+`3`H`5`C
+`%
+`%
+`(chain `"`%
+`!ahead,found`8`1
+`-_,id`$chain`B
+`0found `& ahead`5=`4 `%
+`0id==at `& found=`4 `%
+`%
+`(found `"`%
+`-id`,`3`.s`B
+`(ahead`5`'`Ekeep`5`&
+`3`.s`5`C
+used`5=`4
+`%
+`%
+`-id`,`3`H`B
+`(ahead`5`'`Ekeep`5`& `3`H`5`C `%
+`%
+`%
+`#C.list()
+`!inUse,`Z`8{}
+`-id`,built`B inUse[#inUse`Xid `%
+`-id`,`3`.s`B `Z[#`Z`Xid `%
+`N.sort(inUse)
+`N.sort(`Z)
+`)inUse,`Z
+`%
+`!M`m
+`3Cold.Progress=M
+`!I=P.inner
+`!STEP,`7=T.STEP,T.`7
+`!questOf,satisfied,`hOf,status,code=I.questOf,I.satisfied,I.`h,I.status,I.code
+`!`M,`S=I.`M,I.`S
+`!PRELOAD=5
+`!LEFT_MAX=40
+`!`#`bq)
+`!k=g`\
+`(k `&
+k=#g.`++1
+g`\,g.`+[k],`Lk]=k,q,0
+`%
+`)k
+`%
+`!`#link(g,q,i)
+`!k=`bq)
+`!x=`Lk]
+`!e=`^(x/1048576)
+`0e>0 `'g.link[e]%1024==i `"`%
+`!n=#g.link+1
+g.link[n],`Lk]=e*1024+i,n*1048576+x%1048576
+`%
+`#M.open(id,`.,`*,`:)
+`!`;=R.build(id,`*,`:,`.)
+`!`/=`;.`/
+`!g={
+id=id,`;=`;,`/=`/,
+`+`8slot`8
+code`8
+log`8logN=0,at`8
+seen`8read`8
+info`8link`8
+`k`8
+st`8old`8
+`kDone=0,
+stamp=0,hidden=0,p`%ingSum=0,preloadAt=1,hasXP=`1,
 }
-local questStep={}
-for stepId,actions in pairs(route.dropped)do
-for _,a in ipairs(actions)do
-local k,q=questOf(a)
-if k then
-questStep[stepId]=true
-track(g,q)
-end
-end
-end
-for i,t in ipairs(tasks)do
-local backed=false
-for _,a in ipairs(t[ACTIONS])do
-local k,q=questOf(a)
-if k then
-backed=true
-questStep[t[STEP]]=true
+`!`V`m
+`-`j,`K`,`;.`=`B
+`-_,a`$`K`B
+`!k,q`6
+`0k `&
+`V[`j]=`4
+`bq)
+`%
+`%
+`%
+`-i,t`$`/`B
+`!backed=`1
+`-_,a`$t[`7]`B
+`!k,q`6
+`0k `&
+backed=`4
+`V[t[`G]=`4
 link(g,q,i)
-local s=g.slot[q]
-local x=g.info[s]
-if k=="A"and floor(x/1024)%1024==0 then g.info[s]=x+i*1024 end
-if k=="T"and x%1024==0 then g.info[s]=x+i end
-local m=route.quests[q]
-if m then
-for field=4,6 do
-if m[field]then
-for _,other in ipairs(m[field])do
-track(g,other)
-if field==6 then link(g,other,i)end
-end
-end
-end
-if m[7]then link(g,m[7],i)end
-end
-elseif a[1]=="X"then
-g.hasXP=true
-end
-end
-g.last[i],g.st[i]=not backed,"open"
-end
-local steps,last=0,0
-for i=#tasks,1,-1 do
-local same=tasks[i+1]and tasks[i+1][STEP]==tasks[i][STEP]
-if not same then steps,last=steps+1,i end
-if g.last[i]then g.last[i]=questStep[tasks[i][STEP]]and-last or last end
-if steps==PRELOAD+1 then g.preloadAt=i end
-end
-return g
-end
-function M.keepLeft(G,left)
-for i,t in ipairs(G.tasks)do
-if G.st[i]=="open"and not isPassed(i)then
-local metas={}
-for _,a in ipairs(t[ACTIONS])do
-local k,q=questOf(a)
-if k then metas[q]=metaOf(q)or{}end
-end
-left[#left+1]={pack=G.id,title=G.route.title,task=t,quests=metas,blocked=blockedBy(i)and true or nil}
-if#left>LEFT_MAX then table.remove(left,1)end
-end
-end
-end
-function M.stepDone(stepId)
-local G=I.at()
-if not G then return false end
+`!s=g`\
+`!x=`Ls]
+`0k`dA"`'`^(x/1024)%1024==0 `& `Ls]=x+i*1024 `%
+`0k`dT"`'x%1024==0 `& `Ls]=x+i `%
+`!m=`;.`+[q]
+`0m `&
+`-field=4,6 do
+`0m[field]`&
+`-_,other`$m[field]`B
+`bother)
+`0field==6 `& link(g,other,i)`%
+`%
+`%
+`%
+`0m[7]`& link(g,m[7],i)`%
+`%
+else`0a[1]`dX"`&
+g.hasXP=`4
+`%
+`%
+g`[,g.st[i]=`Ebacked,"open"
+`%
+`!`_,`k=0,0
+`-i=#`/,1,-1 do
+`!same=`/[i+1]`'`/[i+1][`G==`/[i][`G
+`(same `& `_,`k=`_+1,i `%
+`0g`[`& g`[=`V[`/[i][`G]and-`k`c`k `%
+`0`_==PRELOAD+1 `& g.preloadAt=i `%
+`%
+`)g
+`%
+`#M.keepLeft(G,`I)
+`-i,t`$G.`/`B
+`0G.st[i]`dopen"`'`E`M(i)`&
+`!`hs`m
+`-_,a`$t[`7]`B
+`!k,q`6
+`0k `& `hs[q]=`hOf(q)or{}`%
+`%
+`I[#`I`X{`.=G.id,title=G.`;.title,task=t,`+=`hs,blocked=`S(i)`'`4`c`n}
+if#`I>LEFT_MAX `& `N.remove(`I,1)`%
+`%
+`%
+`%
+`#M.stepDone(`j)
+`!G=`f
+`(G `"`1 `%
 I.readEnv()
-for _,a in ipairs(G.route.dropped[stepId]or{})do
-local k,q,n=questOf(a)
-if k and not satisfied(k,q,n)then return false end
-end
-local quests,questsDone,others,othersDone=0,0,0,0
-for i,t in ipairs(G.tasks)do
-if t[STEP]==stepId then
-local s=status(t)
-if G.last[i]then
-others,othersDone=others+1,othersDone+((s=="done"or isPassed(i))and 1 or 0)
-elseif s~="na"then
-quests,questsDone=quests+1,questsDone+(s=="done"and 1 or 0)
-end
-end
-end
-if quests>0 then return quests==questsDone end
-return others>0 and others==othersDone
-end
-function M.behind()
-local out={}
-local G,_,_,shown=I.at()
-if not G then return out end
+`-_,a`$G.`;.`=[`j]or{}`B
+`!k,q,n`6
+`0k `'`Esatisfied(k,q,n)`"`1 `%
+`%
+`!`+,`+Done,`A,`ADone=0,0,0,0
+`-i,t`$G.`/`B
+`0t[`G==`j `&
+`!s=status(t)
+`0G`[`&
+`A,`ADone=`A+1,`ADone+((s`ddone"`p`M(i))`'1`c0)
+else`0s~="na"`&
+`+,`+Done=`++1,`+Done+(s`ddone"`'1`c0)
+`%
+`%
+`%
+`0`+>0 `"`+==`+Done `%
+`)`A>0 `'`A==`ADone
+`%
+`#M.behind()
+`!out`m
+`!G,_,_,shown=`f
+`(G `"out `%
 I.readEnv()
-for i=math.min(I.cursorIndex()-1,#G.tasks),1,-1 do
-local t=G.tasks[i]
-if i~=shown and status(t)=="open"and not isPassed(i)and not blockedBy(i)then
-local gone
-for _,a in ipairs(t[ACTIONS])do
-if a[1]=="A"and NS.char.abandoned[a[2]]then gone=a[2]end
-end
-out[#out+1]={task=t,abandoned=gone}
-end
-end
-return out
-end
-function M.left()
-local out,left={},I.left
-for n=#left,1,-1 do
-local quests,undone=0,0
-for q in pairs(left[n].quests)do
-quests=quests+1
-if I.fresh(q)%2==0 then undone=undone+1 end
-end
-if quests>0 and undone==0 then
-table.remove(left,n)
-elseif not left[n].blocked then
-out[#out+1]=left[n]
-end
-end
-return out
-end
-function M.abandon(q)
-local G=I.at()
-local m=metaOf(q)
-local wasCurrent=false
-local t=P.current()
-for _,a in ipairs(t and t[ACTIONS]or{})do
-local k,id=questOf(a)
-if k and k~="A"and id==q then wasCurrent=true end
-end
-NS.char.abandoned[q]=true
-if wasCurrent and G.slot[q]and I.acceptAt(q)then NS.char.reaccept=q end
-NS.msg("abandoned "..(m and m[3]or("quest ".. q))..", its step is open again.")
-P.recompute(true)
-end
-local function codeText(q)
-local c=code(q)
-local s=q ..(c%2==1 and"D"or"")..(c%8>=4 and"R"or(c%4>=2 and"L"or""))
-local bits=floor(c/256)
-for _=1,floor(c/8)%32 do
-s=s ..(bits%2==1 and"1"or"0")
-bits=floor(bits/2)
-end
-return s
-end
-function M.signature(t)
-local parts={}
-for _,a in ipairs(t[ACTIONS])do
-local k,q=questOf(a)
-if k then parts[#parts+1]=codeText(q)end
-end
-return table.concat(parts,",")
-end
-function M.tellReload(id)
-Loader.reloadFor=id
-if P.told==id then return end
+`-i=math.min(I.cursorIndex()-1,#G.`/),1,-1 do
+`!t=G.`/[i]
+`0i~=shown `'status(t)`dopen"`'`E`M(i)`'`E`S(i)`&
+`!gone
+`-_,a`$t[`7]`B
+`0a[1]`dA"`'`3`*.`Q[a[2]]`& gone=a[2]`%
+`%
+out[#out`X{task=t,`Q=gone}
+`%
+`%
+`)out
+`%
+`#M.`I()
+`!out,`I`8I.`I
+`-n=#`I,1,-1 do
+`!`+,undone=0,0
+`-q`,`I[n].`+`B
+`+=`++1
+`0I.fresh(q)%2==0 `& undone=undone+1 `%
+`%
+`0`+>0 `'undone==0 `&
+`N.remove(`I,n)
+else`(`I[n].blocked `&
+out[#out`X`I[n]
+`%
+`%
+`)out
+`%
+`#M.abandon(q)
+`!G=`f
+`!m=`hOf(q)
+`!wasCurrent=`1
+`!t=P.current()
+`-_,a`$t `'t[`7]or{}`B
+`!k,id`6
+`0k `'k~="A"`'id==q `& wasCurrent=`4 `%
+`%
+`3`*.`Q[q]=`4
+`0wasCurrent `'G`\`'I.acceptAt(q)`& `3`*.reaccept=q `%
+`3msg("`Q "..(m `'m[3]or("quest ".. q))..", its step is open again.")
+`Y`4)
+`%
+`!`#codeText(q)
+`!c=code(q)
+`!s=q ..(c%2==1`o"D"or"")..(c%8>=4`o"R"or(c%4>=2`o"L"or""))
+`!bits=`^(c/256)
+`-_=1,`^(c/8)%32 do
+s=s ..(bits%2==1`o"1"or"0")
+bits=`^(bits/2)
+`%
+`)s
+`%
+`#M.signature(t)
+`!parts`m
+`-_,a`$t[`7]`B
+`!k,q`6
+`0k `& parts[#parts`XcodeText(q)`%
+`%
+`)`N.concat(parts,",")
+`%
+`#`Pid)
+`?.reloadFor=id
+`0P.told==id `"`%
 P.told=id
-local m=NS.data.packs[id]
-NS.msg("type /reload to go to "..(m and m[1]or id)..": it was dropped to save memory.")
-end
-function M.openCursor()
-local c=NS.char.cursor
-local _,CHAR=I.at()
-if type(c)=="table"and c.pack and NS.data.packs[c.pack]then
-local g,why=I.need(c.pack,"need")
-if not g then
-if why=="reload"then M.tellReload(c.pack)end
-return false
-end
+`!m=`3data.`.s`5
+`3msg("type /reload to go to "..(m `'m[1]`pid)..": it was `= to save memory.")
+`%
+`#M.openCursor()
+`!c=`3`*.cursor
+`!_,CHAR=`f
+`0type(c)`d`N"`'c.`. `'`3data.`.s[c.`.]`&
+`!g,why=I.need(c.`.,"need")
+`(g `&
+`0why`dreload"`& `Pc.`.)`%
+`)`1
+`%
 I.activate(g)
-if I.cursorIndex()then return true end
-end
-local ok,why,id=I.ask("position")
-if ok==nil and CHAR.start then
-local g
-g,why=I.need(CHAR.start,"need")
-ok,id=g~=nil,CHAR.start
-if g then
+`0I.cursorIndex()`"`4 `%
+`%
+`!ok,why,id=I.ask("position")
+`0ok=`C `'CHAR`2 `&
+`!g
+g,why=I.need(CHAR`2,"need")
+ok,id=g~`C,CHAR`2
+`0g `&
 I.activate(g)
 I.saveCursor(1)
-end
-end
-if ok then return true end
-if why=="reload"then M.tellReload(id)end
-return false
-end
-function M.start(wanted)
-if not P.ready or not select(2,I.at()).start then return false end
-NS.char.reaccept=nil
-NS.char.startLevel,NS.char.place=wanted,nil
-P.recompute(true)
-return true
-end
-function M.place(id,how,when)
-if not P.ready then return false end
-NS.char.reaccept,NS.char.startLevel=nil,nil
-NS.char.place={id,how or"level",when}
-P.recompute(true)
-return true
-end
+`%
+`%
+`0ok `"`4 `%
+`0why`dreload"`& `Pid)`%
+`)`1
+`%
+`#M`2(wanted)
+`(P.ready`c`Eselect(2,`f)`2 `"`1 `%
+`3`*.reaccept`C
+`3`*`2Level,`3`*.place=wanted,`n
+`Y`4)
+`)`4
+`%
+`#M.place(id,how,when)
+`(P.ready `"`1 `%
+`3`*.reaccept,`3`*`2Level`C,`n
+`3`*.place={id,how or"level",when}
+`Y`4)
+`)`4
+`%
 ]==]

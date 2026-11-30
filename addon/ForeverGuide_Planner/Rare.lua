@@ -15,6 +15,7 @@ NS.PlannerRare.Planner = M
 
 local function ready()
     local G, shown, first, last, cand, n, at = L.at()
+    if I.at() ~= G then G = nil end -- another guide is on its way
     return G, G and I.cursorIndex(), shown, first, last, cand, n, at
 end
 
@@ -338,7 +339,11 @@ local function far(row)
     return (row.yards and (", %d yd"):format(row.yards) or "") .. (row.minutes and (", about %d min"):format(row.minutes) or "")
 end
 
-local function say()
+-- The window shows it: no need to say it again.
+local function shown() return NS.UI and NS.UI.shown end
+
+local function say(always)
+    if shown() and always ~= true then return end
     local t, held, why = L.current()
     if not t then
         if P.loading() then return NS.msg("loading the next guide.") end
@@ -351,7 +356,7 @@ end
 
 local commands = {}
 
-function commands.next() say() end
+function commands.next() say(true) end
 
 function commands.behind(rest)
     local rows, all = M.behind(tonumber(rest) or 10)
@@ -380,7 +385,8 @@ function commands.list()
     local G, _, _, first, last = ready()
     for i = first, G and last or 0 do
         local t, st, x = M.row(i)
-        NS.msg(("  %s%s: %s"):format(st, st == "later" and " (level " .. x .. ")" or "", t[TEXT]:match("^[^\n]*")))
+        NS.msg(("  %s%s: %s"):format(({ can = "can be done now", na = "not needed", passed = "no longer needed", blocked = "needs a quest first", open = "to do" })[st] or st,
+            st == "later" and " (level " .. x .. ")" or "", t[TEXT]:match("^[^\n]*")))
     end
 end
 

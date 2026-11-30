@@ -133,6 +133,26 @@ own rule (`p7.difficulty`), and what was put off (`p7.plan`). Any character work
 leveled, moved or started over. Best are two or three of different levels. Test 4 is the only one that does something in the game: do it when
 you take or hand in a quest anyway, else skip it. The arrow of the tests goes away by itself. `p4.memory` now has arrow and planner in it.
 
+### Phase 8: the guide's window
+
+| # | Check | Who | You do | Should happen |
+|---|---|---|---|---|
+| 1 | `p8.window` The guide's window | Horde, every character | Read the window on the left, scroll it if there is more | All of it can be read, and it is clear what to do next; click Yes or No |
+| 2 | `p8.move` Moving the window | Horde | Drag its red bar somewhere else | It stays where you put it |
+| 3 | `p8.size` Resizing the window | Horde | Drag its lower right corner: as small as it gets, then bigger | The text always fits, no line over another |
+| 4 | `p8.scale` Bigger and smaller letters | Horde | Click **Menu**, then **Window size** a few times | The window grows and shrinks, all text readable |
+| 5 | `p8.done` Done and Back | Horde | Click **Done**, then **Back** | The next task comes, then the first one again |
+| 6 | `p8.list` The list | Horde | Click **List**, scroll with the wheel and with Up and Down, close it with Close or Esc | The steps can be read, it scrolls and closes |
+| 7 | `p8.minimap` The minimap button | Horde | Click the round bronze button at the minimap, click it again, then right-click it | The guide goes, comes back, and a menu opens |
+| 8 | `p8.talk` At a quest giver | Horde | Talk to somebody who gives or takes a quest, look at the guide's window, close theirs | It says what to take or hand in there |
+| 9 | `p8.fight` In a fight | Horde | Fight an easy monster, click **List** or **Menu** meanwhile | The window keeps working, no "blocked" message |
+| 10 | `p8.cost` Cost of the window | Horde, every character | Stand still | Done by itself: under 4 ms |
+| 11 | `p8.link` The website's address | Horde level 40+ | Click the line, Ctrl+C, paste it into the browser | The right page opens |
+
+By itself: the calls the window would like to have (`p8.api`, it does without any of them) and whether place and size are as they were left (`p8.saved`, best after the
+**Save** that reloads the screen). Place, size and options are put back after each test. Since this phase `/fg` alone shows and hides the window, suggestions are
+in the window instead of the chat, and `p4.memory` has the window in it.
+
 ## For Claude
 
 After "tests done": `npm run addon:results` in `web/` (`-- --id <check>`, `-- --errors`, `-- --perf` for more). It only reads.

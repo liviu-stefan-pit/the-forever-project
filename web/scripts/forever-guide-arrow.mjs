@@ -4,6 +4,10 @@
  * dark outline:
  *   addon/ForeverGuide/media/arrow.tga   points straight up
  *   addon/ForeverGuide/media/here.tga    check mark, shown on arrival
+ * and, in colour, for the window:
+ *   addon/ForeverGuide/media/minimap.tga  the arrow in a bronze ring
+ *   addon/ForeverGuide/media/grip.tga     the corner that resizes it (16×16)
+ *   addon/ForeverGuide/media/box.tga      an empty check box (16×16)
  *
  * The addon tints it with SetVertexColor and turns it with Texture:SetRotation. Deterministic output: the
  * same bytes on every run, so the file only changes when this script does.
@@ -95,11 +99,64 @@ function render(shape, size = SIZE) {
   return Buffer.concat([header, px]);
 }
 
+/** A picture in colour: paint(x, y) gives [r, g, b] or nothing, in unit coordinates. */
+function picture(paint, size) {
+  const header = Buffer.alloc(18);
+  header[2] = 2;
+  header.writeUInt16LE(size, 12);
+  header.writeUInt16LE(size, 14);
+  header[16] = 32;
+  header[17] = 0x28;
+  const px = Buffer.alloc(size * size * 4);
+  for (let row = 0; row < size; row++) {
+    for (let col = 0; col < size; col++) {
+      const sum = [0, 0, 0];
+      let hits = 0;
+      for (let k = 0; k < SAMPLES * SAMPLES; k++) {
+        const c = paint((col + ((k % SAMPLES) + 0.5) / SAMPLES) / size, (row + (Math.floor(k / SAMPLES) + 0.5) / SAMPLES) / size);
+        if (!c) continue;
+        hits++;
+        c.forEach((v, i) => (sum[i] += v));
+      }
+      const o = (row * size + col) * 4;
+      if (hits) [px[o + 2], px[o + 1], px[o]] = sum.map((v) => Math.round(v / hits));
+      px[o + 3] = Math.round((255 * hits) / (SAMPLES * SAMPLES));
+    }
+  }
+  return Buffer.concat([header, px]);
+}
+
+const BRONZE = [0xe0, 0xb8, 0x5a];
+const DARK = [0x1c, 0x15, 0x0f];
+function minimap(x, y) {
+  const r = Math.hypot(x - 0.5, y - 0.5);
+  if (r > 0.49) return null;
+  if (r > 0.45) return DARK;
+  if (r > 0.38) return BRONZE;
+  return inside(INNER, (x - 0.5) / 0.66 + 0.5, (y - 0.48) / 0.66 + 0.5) ? [0xff, 0xe9, 0xa3] : DARK;
+}
+/** Three lines across the lower right corner. */
+function grip(x, y) {
+  const d = x + y - 1;
+  return d >= 0 && d % 0.36 < 0.16 ? BRONZE : null;
+}
+
+/** A frame. */
+function box(x, y) {
+  const d = Math.max(Math.abs(x - 0.5), Math.abs(y - 0.5));
+  return d > 0.46 ? null : d > 0.36 ? BRONZE : DARK;
+}
+
 function main() {
   for (const [name, shape] of [["arrow", INNER], ["here", CHECK]]) {
     const out = join(repo, `addon/ForeverGuide/media/${name}.tga`);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, render(shape));
+    console.log(`[arrow] wrote ${out}`);
+  }
+  for (const [name, paint, size] of [["minimap", minimap, 64], ["grip", grip, 16], ["box", box, 16]]) {
+    const out = join(repo, `addon/ForeverGuide/media/${name}.tga`);
+    writeFileSync(out, picture(paint, size));
     console.log(`[arrow] wrote ${out}`);
   }
 }

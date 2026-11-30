@@ -1,349 +1,420 @@
 -- Generated from Rare.lua by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.
 ForeverGuideNS.plannerText = [==[
-local NS=ForeverGuideNS
-if NS.plannerText and loadstring and not NS.compiling then return end
-local L,P,State,Geo,T=NS.Planner,NS.Progress,NS.State,NS.Geo,NS.Route.T
-local I=P.inner
-local STEP,IDX,ACTIONS,TEXT=T.STEP,T.IDX,T.ACTIONS,T.TEXT
-local questOf,satisfied,code=I.questOf,I.satisfied,I.code
-local M={}
-NS.PlannerRare.Planner=M
-local function ready()
-local G,shown,first,last,cand,n,at=L.at()
-return G,G and I.cursorIndex(),shown,first,last,cand,n,at
+local 
+function
+return 
+NS.char.
+ in ipairs(
+ then
 end
-local function markOf(t)return t[STEP].."#".. t[IDX]end
-local function indexOf(t)
-local G=L.at()
-for i,row in ipairs(G and G.tasks or{})do
-if row==t then return i end
-end
-end
-local function questName(q,e)
-local m=e and e.quests[q]or I.meta(q)
-return m and m[3]or("quest ".. q)
-end
-local function act(change,fn,...)
-L.moving,L.pick=true,nil
+and 
+if not 
+quest
+NS.msg(
+ commands.
+catchup
+first,last
+skip
+row.
+postponed
+act({kind="
+or 
+=ready()
+number
+level
+if 
+then
+true
+cursor
+out
+"):format(
+.current()
+.tasks
+State.read(
+shown
+and
+nil
+="open"
+not 
+change
+row
+cu.on,cu.pick
+table.insert(
+false
+later
+satisfied
+ACTIONS
+P.recompute(
+behind
+kind=="
+accept
+ ".. 
+catchUp(
+name
+steps
+type(
+north,west,instance
+(rest)
+)do
+before
+cu.
+first
+,_,_,
+.key
+NS.
+ or
+table
+act(
+=="
+`
+`!NS=ForeverGuideNS
+`7`^plannerText `(loadstring `(`D`^compiling`& `#`'
+`!L,P,State,Geo,T=`^Planner,`^Progress,`^State,`^Geo,`^R`;e.T
+`!I=P.inner
+`!STEP,IDX,`L,TEXT=T.STEP,T.IDX,T.`L,T.TEXT
+`!`*Of,`K,code=I.`*Of,I.`K,I.code
+`!M={}
+`^PlannerRare.Planner=M
+`!`" ready()
+`!G,`@,`.,c`A,n,at=L.at()
+`7I.at()~=G`& G=`B `'
+`#G,G `(I.`:Index(),`@,`.,c`A,n,at
+`'
+`!`" markOf(t)`#t[STEP].."#".. t[IDX]`'
+`!`" indexOf(t)
+`!G=L.at()
+f`3i,`F`%G `(G`>`_{}`X
+`7`F==t`& `#i `'
+`'
+`'
+`!`" `*Name(q,e)
+`!m=e `(e.`*s[q]`3I.meta(q)
+`#m `(m[3]or("`*`Qq)
+`'
+`!`" `b`E,fn,...)
+L.moving,L.pick=`9,`B
 fn(...)
 L.update()
-L.moving=nil
-if change then
-change.at=State.read(GetTime)or 0
-L.change=change
-end
-end
-local function npc()
-local id=State.read(UnitGUID,"npc")or State.read(UnitGUID,"questnpc")
-if type(id)~="string"then return nil end
-local kind,number=id:match("^(%a+)%-%d+%-%d+%-%d+%-%d+%-(%d+)")
-return number and(kind=="GameObject"and"o"or"n").. number or nil
-end
-function M.count()
-local G=L.at()
-return G and#G.tasks or 0
-end
-function M.row(i)
-local G,c,_,first,last,cand,n=ready()
-local t=G and G.tasks[i]
-if not t then return nil end
-if t==(L.current())then return t,"now"end
-local st=G.st[i]
-if st~="open"then return t,st end
-if I.isPassed(i)then return t,"passed"end
-local level=I.deferred(i)
-if level then return t,"later",level end
-local q=I.blockedBy(i)
-if q then return t,"blocked",q end
-if i<c or I.aside(i)then return t,"skipped"end
-if i>=first and i<=last then
-for k=1,n do
-if cand[k]==i then return t,"can"end
-end
-end
-return t,"open"
-end
-function M.rows(from,to,out)
-for i=from,to do
-local k=(i-from)*3
-out[k+1],out[k+2],out[k+3]=M.row(i)
-end
-return out
-end
-local function groups()
-local out,by={},{}
-local G,c=ready()
-local north,west,instance=State.position()
-local back=NS.char.catchup.back or{}
-local function add(t,open,e)
-local k=L.key(t)
-local row=by[k]
-if not row then
-row={key=k,steps=0,at=#out+1}
-by[k]=row
-end
-row.steps=row.steps+1
-if open and not row.task then
-row.task=t
-row.name=type(k)=="number"and questName(k,e)or L.name(t)
-row.guide=e and e.title or nil
-row.abandoned=NS.char.abandoned[k]==true
-row.back=back[k]==true
-row.yards=Geo.distance(north,west,instance,t[T.MAP],t[T.X],t[T.Y])
-out[#out+1]=row
-end
-end
-for _,e in ipairs(I.left)do
-local t=e.task
-if P.status(t)=="open"and(NS.char.postponed[L.key(t)]or 0)==0 then add(t,L.leftOpen(t),e)end
-end
-local skipped=NS.char.skipped
-for i,t in ipairs(G and G.tasks or{})do
-if(i<c or skipped[markOf(t)])and G.st[i]=="open"and not I.isPassed(i)and not I.deferred(i)
-and t~=P.current()then
+L.moving=`B
+`7`E`&
+`E.at=`?GetTime)`30
+L.`E=`E
+`'
+`'
+`!`" npc()
+`!id=`?UnitGUID,"npc")`3`?UnitGUID,"`*npc")
+`7`Uid)~="string"`8 `#`B `'
+`!kind,`5=id:match("^(%a+)%-%d+%-%d+%-%d+%-%d+%-(%d+)")
+`#`5 `A(`OGameObject"`A"o"or"n").. `5 `3`B
+`'
+`" M.count()
+`!G=L.at()
+`#G `A#G`> `30
+`'
+`" M.`F(i)
+`!G,c,_,`.,c`A,n`4
+`!t=G `(G`>[i]
+`)t`& `#`B `'
+`7t==(L`=)`8 `#t,"now"`'
+`!st=G.st[i]
+`7st~`C`8 `#t,st `'
+`7I.isPassed(i)`8 `#t,"passed"`'
+`!`6=I.deferred(i)
+`7`6`& `#t,"`J",`6 `'
+`!q=I.blockedBy(i)
+`7q`& `#t,"blocked",q `'
+`7i<c `3I.aside(i)`8 `#t,"`/ped"`'
+`7i>=`[ `(i<=last`&
+f`3k=1,n do
+`7c`A[k]==i`& `#t,"can"`'
+`'
+`'
+`#t,"open"
+`'
+`" M.`Fs(from,to,`;)
+f`3i=from,to do
+`!k=(i-from)*3
+`;[k+1],`;[k+2],`;[k+3]=M.`F(i)
+`'
+`#`;
+`'
+`!`" groups()
+`!`;,by={},{}
+`!G,c`4
+`!`V=State.position()
+`!back=`$`-.back`_{}
+`!`" add(t,open,e)
+`!k=L`](t)
+`!`F=by[k]
+`)`F`&
+`F={key=k,`T=0,at=#`;+1}
+by[k]=`F
+`'
+`0`T=`0`T+1
+`7open `(`D`0task`&
+`0task=t
+`0`S=`Uk)`c`5"`(`*Name(k,e)`3L.`S(t)
+`0guide=e `(e.title `3`B
+`0ab`Aoned=`$ab`Aoned[k]==`9
+`0back=back[k]==`9
+`0yards=Geo.distance(`V,t[T.MAP],t[T.X],t[T.Y])
+`;[#`;+1]=`F
+`'
+`'
+f`3_,e`%I.left`X
+`!t=e.task
+`7P.status(t)=`C`A(`$`1[L`](t)]`30)==0`& add(t,L.leftOpen(t),e)`'
+`'
+`!`/ped=`$`/ped
+f`3i,t`%G `(G`>`_{}`X
+if(i<c `3`/ped[markOf(t)])`(G.st[i]=`C`(`DI.isPassed(i)`(`DI.deferred(i)
+`(t~=P`=`8
 add(t,L.isBehind(G,i,c))
-end
-end
-for _,row in ipairs(out)do
-row.minutes=row.yards and math.ceil(row.yards/420+row.steps)or nil
-end
-return out
-end
-function M.behind(max)
-local all,out=groups(),{}
-for k=#all,math.max(1,#all-(max or 3)+1),-1 do out[#out+1]=all[k]end
-return out,#all
-end
-function M.catchup()
-local cu=NS.char.catchup
-if not cu.on then return nil end
-local out={}
-for _,row in ipairs(groups())do
-if row.key==cu.pick then
-table.insert(out,1,row)
-elseif not(cu.skip and cu.skip[row.key])then
-out[#out+1]=row
-end
-end
-return out
-end
-function M.postponed()
-local out={}
-for q,level in pairs(NS.char.postponed)do
-if level>0 then
-local name=questName(q)
-for _,e in ipairs(I.left)do
-if e.quests[q]then name=questName(q,e)end
-end
-out[#out+1]={quest=q,name=name,level=level}
-end
-end
-table.sort(out,function(a,b)return a.level<b.level or(a.level==b.level and a.quest<b.quest)end)
-return out
-end
-function M.talk()
-local G,_,_,first,last=ready()
-local who=npc()
-if not G or not who then return nil end
-local out={npc=who,accept={},turnin={},later={},other={}}
-local here=(G.route.npcs or""):match(" ".. who .."([at][at%d]*) ")or""
-for kind,id in here:gmatch("([at])(%d+)")do
-local q=tonumber(id)
-if not satisfied(kind:upper(),q)then
-local to="later"
-for i=first,last do
-for _,a in ipairs(G.tasks[i][ACTIONS])do
-if a[1]==kind:upper()and a[2]==q and G.st[i]=="open"then to=kind=="a"and"accept"or"turnin"end
-end
-end
-local k=G.slot[q]
-if k and G.info[k]%1048576>0 then table.insert(out[to],questName(q))end
-end
-end
-local list=C_GossipInfo and State.read(C_GossipInfo.GetAvailableQuests)
-for _,o in ipairs(type(list)=="table"and list or{})do
-local q,title=o.questID,o.title
-if not NS.isSecret(q)and not NS.isSecret(title)and type(q)=="number"and not G.route.quests[q]then
-table.insert(out.other,type(title)=="string"and title or("quest ".. q))
-end
-end
-return out
-end
-local function catchUp(k)
-local cu=NS.char.catchup
-act({kind="catchup"},function()
-cu.on,cu.pick=true,k
-if cu.skip and k then cu.skip[k]=nil end
-end)
-end
-function M.go(x)
-local G,c,shown,first,last=ready()
-if not G then return false end
-if type(x)=="number"then
-local q=x
-if(NS.char.postponed[q]or 0)>0 then NS.char.postponed[q]=0 end
-P.recompute(true)
-G,c,shown,first,last=ready()
-for i,t in ipairs(G.tasks)do
-for _,a in ipairs(t[ACTIONS])do
-local k,id,objective=questOf(a)
-if k and id==q and not satisfied(k,id,objective)and G.st[i]=="open"and not I.blockedBy(i)then return M.go(t)end
-end
-end
-catchUp(q)
-return true
-end
-if x.key then
-catchUp(x.key)
-return true
-end
-if P.status(x)~="open"then return false end
-local i=indexOf(x)
-for _,a in ipairs(x[ACTIONS])do
-local k,q=questOf(a)
-if k and(NS.char.postponed[q]or 0)>0 then NS.char.postponed[q]=0 end
-end
-if not i or L.isBehind(G,i,c)or i<c then
-catchUp(L.key(x))
-elseif shown and i>=first and i<=last then
-NS.char.catchup.on=nil
-act(nil,function()
-NS.char.skipped[markOf(x)]=nil
-P.recompute(true)
+`'
+`'
+f`3_,`F`%`;`X
+`0minutes=`0yards `(math.ceil(`0yards/420+`0`T)`3`B
+`'
+`#`;
+`'
+`" M.`N(max)
+`!all,`;=groups(),{}
+f`3k=#all,math.max(1,#all-(max `33)+1),-1 do `;[#`;+1]=all[k]`'
+`#`;,#all
+`'
+`" M.`-()
+`!cu=`$`-
+`)`Zon`& `#`B `'
+`!`;={}
+f`3_,`F`%groups()`X
+`7`0key==`Zpick`&
+`H`;,1,`F)
+else`7not(`Z`/ `(`Z`/[`0key])`8
+`;[#`;+1]=`F
+`'
+`'
+`#`;
+`'
+`" M.`1()
+`!`;={}
+f`3q,`6 in pairs(`$`1`X
+`7`6>0`&
+`!`S=`*Name(q)
+f`3_,e`%I.left`X
+`7e.`*s[q]`8 `S=`*Name(q,e)`'
+`'
+`;[#`;+1]={`*=q,`S=`S,`6=`6}
+`'
+`'
+`a.sort(`;,`"(a,b)`#a.`6<b.`6`_(a.`6==b.`6 `(a.`*<b.`*)`')
+`#`;
+`'
+`" M.talk()
+`!G`\`.`4
+`!who=npc()
+`)G `3`Dwho`& `#`B `'
+`!`;={npc=who,`P={},turnin={},`J={},other={}}
+`!here=(G.r`;e.npcs`_""):match("`Qwho .."([at][at%d]*) ")or""
+f`3kind,id in here:gmatch("([at])(%d+)"`X
+`!q=to`5(id)
+`)`K(kind:upper(),q)`8
+`!to="`J"
+f`3i=`. do
+f`3_,a`%G`>[i][`L]`X
+`7a[1]==kind:upper()`(a[2]==q `(G.st[i]=`C`8 to=`Oa"`A"`P"or"turnin"`'
+`'
+`'
+`!k=G.slot[q]
+`7k `(G.info[k]%1048576>0`& `H`;[to],`*Name(q))`'
+`'
+`'
+`!list=C_GossipInfo `(`?C_GossipInfo.GetAvailableQuests)
+f`3_,o`%`Ulist)`c`a"`(list`_{}`X
+`!q,title=o.`*ID,o.title
+`)`^isSecret(q)`(`D`^isSecret(title)`(`Uq)`c`5"`(`DG.r`;e.`*s[q]`8
+`H`;.other,`Utitle)`cstring"`(title`_("`*`Qq))
+`'
+`'
+`#`;
+`'
+`!`" `Rk)
+`!cu=`$`-
+`2`-"},`"()
+`G=`9,k
+`7`Z`/ `(k`& `Z`/[k]=`B `'
+`')
+`'
+`" M.go(x)
+`!G,c,`@,`.`4
+`)G`& `#`I `'
+`7`Ux)`c`5"`8
+`!q=x
+if(`$`1[q]`30)>0`& `$`1[q]=0 `'
+`M`9)
+G,c,`@,`.`4
+f`3i,t`%G`>`X
+f`3_,a`%t[`L]`X
+`!k,id,objective=`*Of(a)
+`7k `(id==q `(`D`K(k,id,objective)`(G.st[i]=`C`(`DI.blockedBy(i)`8 `#M.go(t)`'
+`'
+`'
+`Rq)
+`#`9
+`'
+`7x`]`&
+`Rx`])
+`#`9
+`'
+`7P.status(x)~`C`8 `#`I `'
+`!i=indexOf(x)
+f`3_,a`%x[`L]`X
+`!k,q=`*Of(a)
+`7k `A(`$`1[q]`30)>0`& `$`1[q]=0 `'
+`'
+`)i `3L.isBehind(G,i,c)`3i<c`&
+`RL`](x))
+else`7`@ `(i>=`[ `(i<=last`&
+`$`-.on=`B
+`b`B,`"()
+`$`/ped[markOf(x)]=`B
+`M`9)
 L.pick=i
-end)
+`')
 else
-local before=NS.char.cursor
-NS.char.catchup.on=nil
-act({kind="go",cursor=before},P.jump,i)
-end
-return true
-end
-function M.skip()
-local G,_,shown,_,_,_,_,at=ready()
-local t,held=L.current()
-local cu,before=NS.char.catchup,NS.char.cursor
-if not G or held then
-return false
-elseif cu.on and t and not at then
-local k=L.key(t)
-act({kind="skipquest",key=k},function()
-cu.skip=cu.skip or{}
-cu.skip[k],cu.pick=true,nil
-end)
-elseif NS.char.reaccept then
-act(nil,P.skip)
-elseif t and shown then
-local mark=markOf(t)
-act({kind="skip",mark=mark,cursor=before},function()
-NS.char.skipped[mark]=true
-P.recompute(true)
-end)
-elseif not P.finished()and not P.isWaiting()then
-act({kind="skip",cursor=before},P.jump,#G.tasks+1)
+`!`Y=`$`:
+`$`-.on=`B
+`2go",`:=`Y},P.jump,i)
+`'
+`#`9
+`'
+`" M.`/()
+`!G,_,`@`\_,_,at`4
+`!t,held=L`=
+`!cu,`Y=`$`-,`$`:
+`)G `3held`&
+`#`I
+else`7`Zon `(t `(`Dat`&
+`!k=L`](t)
+`2`/`*",key=k},`"()
+`Z`/=`Z`/`_{}
+`Z`/[k],`Zpick=`9,`B
+`')
+else`7`$re`P`&
+`b`B,P.`/)
+else`7t `(`@`&
+`!mark=markOf(t)
+`2`/",mark=mark,`:=`Y},`"()
+`$`/ped[mark]=`9
+`M`9)
+`')
+else`)P.finished()`(`DP.isWaiting()`8
+`2`/",`:=`Y},P.jump,#G`>+1)
 else
-return false
-end
-return true
-end
-function M.stop()
-local cu=NS.char.catchup
-act(nil,function()cu.on,cu.pick,cu.skip=nil,nil,nil end)
-end
-function M.tick(t,done)
-t=t or(L.current())
-if not t then return false end
-act({kind="tick",tasks={t},cursor=NS.char.cursor},P.tick,t,done~=false)
-return true
-end
-function M.undo()
-local c=L.change
-if not c then return false end
-L.change=nil
-act(nil,function()
-local cu=NS.char.catchup
-if c.kind=="catchup"then
-cu.on,cu.pick=nil,nil
-elseif c.kind=="skipquest"then
-cu.on=true
-cu.skip[c.key]=nil
-elseif c.tasks then
-for _,t in ipairs(c.tasks)do
-local o=NS.char.ticks[t[STEP]]
-P.undo(t,c.cursor,c.kind=="auto"and not(type(o)=="table"and o[t[IDX]]))
-end
+`#`I
+`'
+`#`9
+`'
+`" M.stop()
+`!cu=`$`-
+`b`B,`"()`G,`Z`/=`B,`B,`B `')
+`'
+`" M.tick(t,done)
+t=t`_(L`=)
+`)t`& `#`I `'
+`2tick",tasks={t},`:=`$`:},P.tick,t,done~=`I)
+`#`9
+`'
+`" M.undo()
+`!c=L.`E
+`)c`& `#`I `'
+L.`E=`B
+`b`B,`"()
+`!cu=`$`-
+`7c.`O`-"`8
+`G=`B,`B
+else`7c.`O`/`*"`8
+`Zon=`9
+`Z`/[c`]]=`B
+else`7c`>`&
+f`3_,t`%c`>`X
+`!o=`$ticks[t[STEP]]
+P.undo(t,c.`:,c.`Oauto"`(not(`Uo)`c`a"`(o[t[IDX]]))
+`'
 else
-if c.mark then NS.char.skipped[c.mark]=nil end
-P.back(c.cursor)
-end
-end)
-return true
-end
-local function far(row)
-return(row.yards and(", %d yd"):format(row.yards)or"")..(row.minutes and(", about %d min"):format(row.minutes)or"")
-end
-local function say()
-local t,held,why=L.current()
-if not t then
-if P.loading()then return NS.msg("loading the next guide.")end
-return NS.msg(P.finished()and"the route here is finished."or"everything left here needs a quest you skipped. /fg skip goes on with the next guide.")
-end
-NS.msg((held and"done: "or why=="catchup"and"catching up: "or"").. t[TEXT])
-local _,_,_,_,_,_,n=ready()
-if why~="catchup"and n>1 then NS.msg("  ".. n .." stops of this step can be done now; this one is the nearest.")end
-end
-local commands={}
-function commands.next()say()end
-function commands.behind(rest)
-local rows,all=M.behind(tonumber(rest)or 10)
-if all==0 then NS.msg("nothing is behind you.")end
-for k,row in ipairs(rows)do
-NS.msg(("  %d. %s%s: %d %s%s%s"):format(k,row.name,row.abandoned and" (abandoned)"or row.back and" (fits you now)"or"",
-row.steps,row.steps==1 and"step"or"steps",far(row),row.guide and", ".. row.guide or""))
-end
-if#rows>0 then NS.msg("/fg go <number> catches up, starting there.")end
-for _,p in ipairs(M.postponed())do NS.msg(("  later: %s, needs level %d"):format(p.name,p.level))end
-end
-function commands.go(rest)
-local row=M.behind(10)[tonumber(rest)or 1]
-if not row then return NS.msg("/fg behind shows what you skipped, /fg go <number> goes there.")end
-M.go(row)
+`7c.mark`& `$`/ped[c.mark]=`B `'
+P.back(c.`:)
+`'
+`')
+`#`9
+`'
+`!`" far(`F)
+return(`0yards `A(", %d yd`<`0yards)or"")..(`0minutes `A(", ab`; %d min`<`0minutes)or"")
+`'
+`!`" `@()`#`^UI `(`^UI.`@ `'
+`!`" say(always)
+`7`@()`(always~=`9`& `#`'
+`!t,held,why=L`=
+`)t`&
+`7P.loading()`8 `#`+"loading the next guide.")`'
+`#`+P.finished()`A"the r`;e here is finished."or"everything left here needs a `* you `/ped. /fg `/ goes on with the next guide.")
+`'
+`+(held `A"done: "`3why`c`-"`A"catching up: "or"").. t[TEXT])
+`!_`\_`\n`4
+`7why~="`-"`(n>1`& `+" `Qn .." stops of this step can be done now; this one is the nearest.")`'
+`'
+`!comm`As={}
+`"`,next()say(`9)`'
+`"`,`N`W
+`!`Fs,all=M.`N(to`5`W`310)
+`7all==0`& `+"nothing is `N you.")`'
+f`3k,`F`%`Fs`X
+`+("  %d. %s%s: %d %s%s%s`<k,`0`S,`0ab`Aoned `A" (ab`Aoned)"`3`0back `A" (fits you now)"or"",
+`0`T,`0`T==1 `A"step"or"`T",far(`F),`0guide `A",`Q`0guide`_""))
+`'
+if#`Fs>0`& `+"/fg go <`5> catches up, starting there.")`'
+f`3_,p`%M.`1()`X `+("  `J: %s, needs `6 %d`<p.`S,p.`6))`'
+`'
+`"`,go`W
+`!`F=M.`N(10)[to`5`W`31]
+`)`F`& `#`+"/fg `N shows what you `/ped, /fg go <`5> goes there.")`'
+M.go(`F)
 say()
-end
-function commands.stop()
+`'
+`"`,stop()
 M.stop()
 say()
-end
-function commands.list()
-local G,_,_,first,last=ready()
-for i=first,G and last or 0 do
-local t,st,x=M.row(i)
-NS.msg(("  %s%s: %s"):format(st,st=="later"and" (level ".. x ..")"or"",t[TEXT]:match("^[^\n]*")))
-end
-end
-function commands.here()
-local talk=M.talk()
-if not talk then return NS.msg("talk to somebody first.")end
-local any=false
-for _,k in ipairs({"turnin","accept","later","other"})do
-if#talk[k]>0 then
-any=true
-NS.msg(({turnin="turn in",accept="accept",later="later",other="not on the route"})[k]..": ".. table.concat(talk[k],", "))
-end
-end
-if not any then NS.msg("nothing to do here.")end
-end
-function commands.done()
+`'
+`"`,list()
+`!G`\`.`4
+f`3i=`[,G `(last `30 do
+`!t,st,x=M.`F(i)
+`+("  %s%s: %s`<({can="can be done now",na="`Dneeded",passed="no longer needed",blocked="needs a `* `[",open="to do"})[st]`3st,
+st`c`J"`A" (`6`Qx ..")"or"",t[TEXT]:match("^[^\n]*")))
+`'
+`'
+`"`,here()
+`!talk=M.talk()
+`)talk`& `#`+"talk to somebody `[.")`'
+`!any=`I
+f`3_,k`%{"turnin","`P","`J","other"}`X
+if#talk[k]>0`&
+any=`9
+`+({turnin="turn in",`P="`P",`J="`J",other="`Don the r`;e"})[k]..":`Q`a.concat(talk[k],", "))
+`'
+`'
+`)any`& `+"nothing to do here.")`'
+`'
+`"`,done()
 M.tick()
 say()
-end
-function commands.skip()
-M.skip()
+`'
+`"`,`/()
+M.`/()
 say()
-end
-function commands.undo()
-if not M.undo()then NS.msg("nothing to undo.")end
+`'
+`"`,undo()
+`)M.undo()`8 `+"nothing to undo.")`'
 say()
-end
-function M.command(name,rest)commands[name](rest)end
+`'
+`" M.comm`A(`S,rest)comm`As[`S]`W`'
 ]==]

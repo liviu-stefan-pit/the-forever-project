@@ -1164,7 +1164,66 @@ export function codeText(source: string, file: string, key: string): string {
   const code = lines.filter(Boolean).join("\n");
   if (code.includes("]==]")) throw new Error(`${file} must not contain ]==]`);
   if (/\[=*\[|--\[/.test(source)) throw new Error(`${file}: long strings and comments are not supported`);
-  return `-- Generated from ${file} by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.\nForeverGuideNS.${key} = [==[\n${code}\n]==]\n`;
+  const packed = packText(code);
+  if (packed.includes("]==]")) throw new Error(`${file}: the packed text must not contain ]==]`);
+  return `-- Generated from ${file} by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.\nForeverGuideNS.${key} = [==[\n${packed}\n]==]\n`;
+}
+
+/** Characters that stand for a word: printable, without the mark itself. Core.lua counts them the same way. */
+const WORD_CODES = Array.from({ length: 94 }, (_, i) => String.fromCharCode(33 + i)).filter((c) => c !== "`");
+const packedTexts = new Map<string, string>();
+
+/**
+ * Code text at two thirds of its size, because it is in memory the whole session: up to 93 words that come often, one a
+ * line, then "`", a line end and the code with "`" and a character for each of them.
+ */
+export function packText(code: string): string {
+  const known = packedTexts.get(code);
+  if (known) return known;
+  if (/[^\n\x20-\x5f\x61-\x7e]/.test(code)) throw new Error("code kept as text must be plain ASCII without `");
+  const place = (k: number) => String.fromCharCode(0xe000 + k); // stands for a word meanwhile
+  const counts = new Map<string, number>();
+  for (const line of code.split("\n")) {
+    const tokens = line.match(/[A-Za-z_]\w*|\d+|./g) ?? [];
+    for (let i = 0; i < tokens.length; i++) {
+      let word = "";
+      for (let n = 0; n < 8 && i + n < tokens.length; n++) {
+        word += tokens[i + n];
+        if (word.length > 2) counts.set(word, (counts.get(word) ?? 0) + 1);
+      }
+    }
+  }
+  const saves = (word: string, n: number) => (word.length - 2) * n - word.length - 1;
+  let candidates = [...counts].filter(([w, n]) => saves(w, n) > 3)
+    .sort((a, b) => saves(b[0], b[1]) - saves(a[0], a[1]) || (a[0] < b[0] ? -1 : 1)).slice(0, 600).map(([w]) => w);
+  const words: string[] = [];
+  let body = code;
+  while (words.length < WORD_CODES.length) {
+    let best = "";
+    let most = 3;
+    const left: string[] = [];
+    for (const word of candidates) {
+      const s = saves(word, body.split(word).length - 1);
+      if (s <= 3) continue;
+      left.push(word);
+      if (s > most) [best, most] = [word, s];
+    }
+    if (!best) break;
+    candidates = left.filter((w) => w !== best);
+    body = body.split(best).join(place(words.length));
+    words.push(best);
+  }
+  body = body.replace(/[-]/g, (c) => "`" + WORD_CODES[c.charCodeAt(0) - 0xe000]);
+  const out = [...words, "`", body].join("\n");
+  packedTexts.set(code, out);
+  return out;
+}
+
+/** What Core.lua makes of it again. */
+export function unpackText(packed: string): string {
+  const at = packed.startsWith("`\n") ? 0 : packed.indexOf("\n`\n") + 1;
+  const words = packed.slice(0, at).split("\n").filter(Boolean);
+  return packed.slice(at + 2).replace(/`([^\n])/g, (_, c: string) => words[WORD_CODES.indexOf(c)]!);
 }
 
 /** Code files kept as text: source, where the text goes, and its name in the addon's namespace. */
@@ -1176,6 +1235,9 @@ export const CODE_TEXTS = [
   ["ForeverGuide_Nav/ArrowRare.lua", "ForeverGuide_Nav/ArrowText.lua", "arrowText"],
   ["ForeverGuide_Planner/Plan.lua", "ForeverGuide_Planner/PlanText.lua", "planText"],
   ["ForeverGuide_Planner/Rare.lua", "ForeverGuide_Planner/RareText.lua", "plannerText"],
+  ["ForeverGuide_UI/Frame.lua", "ForeverGuide_UI/FrameText.lua", "frameText"],
+  ["ForeverGuide_UI/View.lua", "ForeverGuide_UI/ViewText.lua", "viewText"],
+  ["ForeverGuide_UI/Panel.lua", "ForeverGuide_UI/PanelText.lua", "panelText"],
 ] as const;
 
 /** Every generated file, by its path under addon/. */

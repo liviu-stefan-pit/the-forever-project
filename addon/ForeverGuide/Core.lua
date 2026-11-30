@@ -61,9 +61,18 @@ function NS.addonVersion()
     return type(v) == "string" and v or "?"
 end
 
--- Code that is rarely needed is kept as text (NS[key]): using any function of the table compiles it, and after a
+-- Code that is rarely needed is kept as text (NS[key], packed: packText in web/scripts/build-addon-data.ts): using any function of the table compiles it, and after a
 -- moment it goes again. A client that cannot compile text gets the addon part that has the code itself, and keeps it.
 -- other: names that are in another such table, which is NS[elsewhere].
+local function unpacked(text)
+    local list, body = text:match("^(.-)`\n(.*)$")
+    local words, n = {}, 33
+    for word in list:gmatch("[^\n]+") do
+        words[string.char(n)] = word
+        n = n == 95 and 97 or n + 1
+    end
+    return (body:gsub("`(.)", words))
+end
 function NS.lazy(key, part, stay, other, elsewhere)
     local asked, here
     return setmetatable({}, { __index = function(t, k)
@@ -72,7 +81,7 @@ function NS.lazy(key, part, stay, other, elsewhere)
             asked = true
             if not (NS[key] and loadstring) then NS.Loader.part(part) end
         end
-        local chunk = not here and NS[key] and loadstring and loadstring(NS[key], "=" .. part)
+        local chunk = not here and NS[key] and loadstring and loadstring(unpacked(NS[key]), "=" .. part)
         if chunk then
             here = true
             NS.compiling = true
@@ -182,8 +191,8 @@ if type(SlashCmdList) == "table" then
 end
 
 -- Addon Compartment entry (## AddonCompartmentFunc in the .toc).
-function ForeverGuide_OnAddonCompartmentClick()
-    NS.runCommand("")
+function ForeverGuide_OnAddonCompartmentClick(_, button)
+    NS.runCommand(button == "RightButton" and "menu" or "")
 end
 
 -- Events --------------------------------------------------------------------

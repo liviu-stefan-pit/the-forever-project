@@ -8,7 +8,7 @@ local P = NS.Progress
 local SETTLE = 0.2 -- seconds; several changes in a row are one update
 local LOG_WAIT = 5 -- start anyway when the client never reports its quest log
 
-local State = NS.State
+local State, Loader = NS.State, NS.Loader
 local after = State.after
 
 local dirty = false
@@ -42,7 +42,20 @@ end
 NS.beginRoute = begin
 P.onChange(State.changed)
 
+-- The window and the minimap button (ForeverGuide_UI), unless the player hides both. asked: the player wants it now.
+local tried
+function NS.openUI(asked)
+    local c, UI = NS.char, NS.UI
+    if not c or (UI and UI.began)
+        or (asked ~= true and (tried or State.combat() or (c.tracker.hide == true and NS.db.minimap.hide == true))) then return end
+    tried = true
+    if not UI then Loader.part("UI") end
+    if NS.UI then NS.UI.start() end
+end
+NS.on("PLAYER_REGEN_ENABLED", NS.openUI)
+
 NS.on("PLAYER_ENTERING_WORLD", function()
+    NS.openUI()
     if not inWorld then
         inWorld = true
         after(LOG_WAIT, begin)

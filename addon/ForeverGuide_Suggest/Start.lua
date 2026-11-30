@@ -17,6 +17,66 @@ local RECHECK = { 3, 10, 30 } -- seconds after a login without any evidence: fla
 local function chains() return NS.data.chains end
 local function pack(id) return NS.data.packs[id] end
 
+-- The starting zone the player stands in (a cave or town in it counts), or nil.
+local function standing()
+    local maps = NS.data.maps
+    if not maps or type(C_Map) ~= "table" then return nil end
+    local map = State.read(C_Map.GetBestMapForUnit, "player")
+    for _ = 1, 8 do
+        if type(map) ~= "number" then return nil end
+        for start, id in pairs(maps) do
+            if id == map then return start end
+        end
+        local info = State.read(C_Map.GetMapInfo, map)
+        map = type(info) == "table" and not NS.isSecret(info.parentMapID) and info.parentMapID or nil
+    end
+end
+
+M.standing = standing
+
+-- In chat, when the window is hidden.
+function M.say(s)
+    NS.msg(s.text)
+    for _, line in ipairs(s.lines or {}) do NS.msg("  " .. line) end
+    if s.act then NS.msg("/fg suggest yes or /fg suggest no." .. (s.choose and " /fg guide to choose another." or "")) end
+end
+
+-- Rule 1 to 4 of §7.0: the player's choice, quests, place (up to level 5), race. Returns the start and which rule.
+function M.start(ev)
+    local c, char = NS.char, Route.character()
+    if c.start and chains()[c.start] then return c.start, "choice" end
+    local best, most, tie = nil, 0, false
+    for start in pairs(chains()) do
+        local _, _, any = S.played(start, ev)
+        if any > most then
+            best, most, tie = start, any, false
+        elseif any == most and any > 0 then
+            tie = true
+        end
+    end
+    if best and not tie then return best, "quests" end
+    local home = char.race and NS.data.starts[char.race] or nil
+    local level, zone = State.level() or 1, standing()
+    if level <= 5 and zone and chains()[zone] and home and zone ~= home then return zone, "place" end
+    return home, "race"
+end
+
+-- First cards ---------------------------------------------------------------------
+
+-- The text of a first card, with the step once the guide is there.
+function M.fill(s)
+    if not s.who then return end
+    local route, t = P.route(), P.current()
+    local step
+    if not s.act.guide and route and t then
+        local head = route.steps[t[T.STEP]]
+        step = head and Route.text(head.heading, Route.character()) or t[T.TEXT]
+        step = step:match("^[^\n]*"):gsub(":$", "")
+        s.task, s.guide = t, route.id
+    end
+    s.text = s.who .. " -> " .. S.label(s.guide) .. (step and ", " .. step or "") .. "."
+end
+
 -- Flight paths are only readable while the flight map is open: remember them. True when there were any.
 function M.flights()
     if type(C_TaxiMap) ~= "table" then return false end
@@ -107,7 +167,7 @@ end
 function M.options()
     local out, seen = {}, {}
     local ev = S.evidence()
-    local start = Route.start(Route.character()) or S.start(ev)
+    local start = Route.start(Route.character()) or M.start(ev)
     local best = start and S.guide(start, State.level() or 1, ev)
     local route = P.route()
     local function add(from)
@@ -139,7 +199,7 @@ end
 
 -- A quest of another starting zone was accepted, if the player stands in one. Counted until a decision.
 function M.strange()
-    local at = S.standing()
+    local at = standing()
     if not at or at == Route.start(Route.character()) then return end
     State.others = State.others or {}
     State.others[at] = (State.others[at] or 0) + 1
@@ -162,8 +222,8 @@ function commands.suggest(word)
     if not State.off then now = S.check(true) end
     if now then
         State.seen = true
-        S.fill(now)
-        return S.say(now)
+        M.fill(now)
+        return M.say(now)
     end
     NS.msg("nothing to suggest: you are where you should be.")
     return true
@@ -341,7 +401,7 @@ function M.recheck(step)
         return
     end
     if NS.char.start then return end
-    local start, how = S.start(ev)
+    local start, how = M.start(ev)
     if how ~= "quests" then return end
     local route = P.route()
     local id = S.guide(start, level, ev)
@@ -369,7 +429,7 @@ function M.login()
         return false
     end
     local ev, n = S.evidence()
-    local start, how = S.start(ev)
+    local start, how = M.start(ev)
     if not start then return end
     local id, by = S.guide(start, level, ev)
     if how == "quests" or how == "choice" then c.sure = true end

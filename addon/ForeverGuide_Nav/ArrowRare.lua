@@ -60,9 +60,14 @@ function M.make()
     icon:SetSize(48, 48)
     icon:SetPoint("TOP")
     icon:SetVertexColor(0.88, 0.72, 0.35)
-    local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    local function words(font)
+        local fs = frame:CreateFontString(nil, "OVERLAY", _G[font] and font or nil)
+        if not _G[font] and fs.SetFont then fs:SetFont(STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF", 12, "OUTLINE") end
+        return fs
+    end
+    local title = words("GameFontNormal")
     title:SetPoint("TOP", icon, "BOTTOM", 0, -2)
-    local line = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    local line = words("GameFontHighlight")
     line:SetPoint("TOP", title, "BOTTOM", 0, -2)
     return frame, icon, line, title
 end

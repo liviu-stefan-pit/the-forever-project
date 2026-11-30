@@ -31,23 +31,6 @@ local function quest(q)
     return type(i) == "number" and i > 0 and "log" or nil
 end
 
--- The starting zone the player stands in (a cave or town in it counts), or nil.
-local function standing()
-    local maps = NS.data.maps
-    if not maps or type(C_Map) ~= "table" then return nil end
-    local map = State.read(C_Map.GetBestMapForUnit, "player")
-    for _ = 1, 8 do
-        if type(map) ~= "number" then return nil end
-        for start, id in pairs(maps) do
-            if id == map then return start end
-        end
-        local info = State.read(C_Map.GetMapInfo, map)
-        map = type(info) == "table" and not NS.isSecret(info.parentMapID) and info.parentMapID or nil
-    end
-end
-
-M.standing = standing
-
 -- On the table -------------------------------------------------------------------
 
 local WAIT = { "GOSSIP_CLOSED", "QUEST_FINISHED", "MERCHANT_CLOSED", "TRAINER_CLOSED", "TAXIMAP_CLOSED",
@@ -66,14 +49,6 @@ local function watch(on)
     for _, event in ipairs(WAIT) do (on and NS.on or NS.off)(event, State.look) end
 end
 
--- In chat, until the card is there (phase 8).
-function M.say(s)
-    NS.msg(s.text)
-    for _, line in ipairs(s.lines or {}) do NS.msg("  " .. line) end
-    if s.act then NS.msg("/fg suggest yes or /fg suggest no." .. (s.choose and " /fg guide to choose another." or "")) end
-end
-
-local fill
 local function present()
     local s, wait = State.pending, false
     if s and not State.seen then
@@ -81,7 +56,7 @@ local function present()
         if wait and State.combat() then State.want = true end
         if not wait and not P.loading() then
             State.seen = true
-            fill(s)
+            if s.who then M.fill(s) end
             if State.listener then NS.safe(State.listener, s) else M.say(s) end
         end
     end
@@ -153,26 +128,6 @@ local function played(start, ev)
         done, total, any = done + ev[id].done, total + ev[id].total, any + ev[id].done + ev[id].log
     end
     return done, total, any
-end
-
--- Rule 1 to 4 of §7.0: the player's choice, quests, place (up to level 5), race. Returns the start and which rule.
-function M.start(ev)
-    local c, char = NS.char, Route.character()
-    if c.start and chains()[c.start] then return c.start, "choice" end
-    local best, most, tie = nil, 0, false
-    for start in pairs(chains()) do
-        local _, _, any = played(start, ev)
-        if any > most then
-            best, most, tie = start, any, false
-        elseif any == most and any > 0 then
-            tie = true
-        end
-    end
-    if best and not tie then return best, "quests" end
-    local home = char.race and NS.data.starts[char.race] or nil
-    local level, zone = State.level() or 1, standing()
-    if level <= 5 and zone and chains()[zone] and home and zone ~= home then return zone, "place" end
-    return home, "race"
 end
 
 -- Port of guideForLevel (web/src/lib/startHere.ts), checked by web/scripts/addon-conformance.test.ts. Above the
@@ -396,20 +351,3 @@ function M.look()
     M.check()
     present()
 end
-
--- First cards ---------------------------------------------------------------------
-
--- The text of a first card, with the step once the guide is there.
-function fill(s)
-    if not s.who then return end
-    local route, t = P.route(), P.current()
-    local step
-    if not s.act.guide and route and t then
-        local head = route.steps[t[T.STEP]]
-        step = head and Route.text(head.heading, Route.character()) or t[T.TEXT]
-        step = step:match("^[^\n]*"):gsub(":$", "")
-        s.task, s.guide = t, route.id
-    end
-    s.text = s.who .. " -> " .. label(s.guide) .. (step and ", " .. step or "") .. "."
-end
-M.fill = fill

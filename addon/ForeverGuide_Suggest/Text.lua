@@ -1,342 +1,345 @@
 -- Generated from Suggest.lua by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.
 ForeverGuideNS.suggestText = [==[
-local NS=ForeverGuideNS
-if NS.suggestText and loadstring and not NS.compiling then return end
-local State,P,Route=NS.State,NS.Progress,NS.Route
-local T=Route.T
-local M=NS.Suggest
-local floor=math.floor
-local FEW=2
-local LOST=5
-local STRANGE=2
-local function quest(q)
-local Q=C_QuestLog
-if type(Q)~="table"then return nil end
-if State.read(Q.IsQuestFlaggedCompleted,q)==true then return"done"end
-local i=State.read(Q.GetLogIndexForQuestID,q)
-return type(i)=="number"and i>0 and"log"or nil
+local 
+then return 
+function 
+State.
+ and 
+level
 end
-local function standing()
-local maps=NS.data.maps
-if not maps or type(C_Map)~="table"then return nil end
-local map=State.read(C_Map.GetBestMapForUnit,"player")
-for _=1,8 do
-if type(map)~="number"then return nil end
-for start,id in pairs(maps)do
-if id==map then return start end
-end
-local info=State.read(C_Map.GetMapInfo,map)
-map=type(info)=="table"and not NS.isSecret(info.parentMapID)and info.parentMapID or nil
-end
-end
-M.standing=standing
-local WAIT={"GOSSIP_CLOSED","QUEST_FINISHED","MERCHANT_CLOSED","TRAINER_CLOSED","TAXIMAP_CLOSED",
+chain
+ in ipairs(
+route
+return
+NS.data.
+if not 
+start
+then
+string.format("
+=true
+before
+dungeon
+or 
+list
+guide
+ NS.char.declined
+indexOf
+pack(
+other
+ownGuides
+ in pairs(
+lines
+if 
+".. 
+total
+withdraw
+{kind="
+not 
+done
+seen
+",key="
+and
++ev[id].
+,rank=
+Route
+id)
+text=why ..".
+)do
+quests
+nil
+)=="number"
+ahead
+found
+NS.
+ in 
+[id]
+`
+`!NS=ForeverGuideNS
+`>`SsuggestText`%loadstring`%`C`Scompiling `"`'
+`!State,P,`J=`SState,`SProgress,`S`J
+`!T=`J.T
+`!M=`SSuggest
+`!floor=math.floor
+`!FEW=2
+`!LOST=5
+`!STRANGE=2
+`!`#quest(q)
+`!Q=C_QuestLog
+`>type(Q)~="table"`"`O `'
+`>`$read(Q.IsQuestFlaggedCompleted,q)=`1 `/ `+"`D"`'
+`!i=`$read(Q.GetLogIndexForQuestID,q)
+`+ type(i`P`G i>0 `G"log"`4`O
+`'
+`!WAIT={"GOSSIP_CLOSED","QUEST_FINISHED","MERCHANT_CLOSED","TRAINER_CLOSED","TAXIMAP_CLOSED",
 "PLAYER_ALIVE","PLAYER_UNGHOST"}
-local function busy()
-return State.combat()or State.read(UnitIsDeadOrGhost,"player")==true
-or State.read(UnitExists,"npc")==true or State.read(UnitExists,"questnpc")==true
-end
-local function watch(on)
-if State.watching==on then return end
-State.watching=on
-for _,event in ipairs(WAIT)do(on and NS.on or NS.off)(event,State.look)end
-end
-function M.say(s)
-NS.msg(s.text)
-for _,line in ipairs(s.lines or{})do NS.msg("  ".. line)end
-if s.act then NS.msg("/fg suggest yes or /fg suggest no."..(s.choose and" /fg guide to choose another."or""))end
-end
-local fill
-local function present()
-local s,wait=State.pending,false
-if s and not State.seen then
+`!`#busy()
+`+ `$combat()`4`$read(UnitIsDeadOrGhost,"player")=`1
+`4`$read(UnitExists,"npc")=`1 `4`$read(UnitExists,"questnpc")=`1
+`'
+`!`#watch(on)
+`>`$watching==on `"`'
+`$watching=on
+f`4_,event`)WAIT`M(on`%`Son `4`Soff)(event,`$look)`'
+`'
+`!`#present()
+`!s,wait=`$p`'ing,false
+`>s`%`C`$`E `/
 wait=busy()
-if wait and State.combat()then State.want=true end
-if not wait and not P.loading()then
-State.seen=true
-fill(s)
-if State.listener then NS.safe(State.listener,s)else M.say(s)end
-end
-end
+`>wait`%`$combat()`/ `$want`1 `'
+`-wait`%`CP.loading()`/
+`$`E`1
+`>s.who `/ M.fill(s)`'
+`>`$`5ener `/ `Ssafe(`$`5ener,s)else M.say(s)`'
+`'
+`'
 watch(wait)
-end
-local function withdraw()
-local seen=State.seen
-if not State.pending then return end
-State.pending,State.seen=nil,nil
+`'
+`!`#`A()
+`!`E=`$`E
+`-`$p`'ing `"`'
+`$p`'ing,`$`E=`O,`O
 watch(false)
-if seen and State.listener then NS.safe(State.listener,nil)end
-end
-local function offer(s)
-local now=State.pending
-if NS.char.declined[s.key]or(now and(now.rank<s.rank or now.key==s.key))then return end
-withdraw()
-State.pending=s
+`>`E`%`$`5ener `/ `Ssafe(`$`5ener,`O)`'
+`'
+`!`#offer(s)
+`!now=`$p`'ing
+if`7[s.key]or(now `G(now.rank<s.rank `4now.key==s.key))`"`'
+`A()
+`$p`'ing=s
 present()
-end
-M.offer,M.withdraw=offer,withdraw
-local function chains()return NS.data.chains end
-local function pack(id)return NS.data.packs[id]end
-local function label(id)return string.format("%s %d-%d",pack(id)[1],pack(id)[2],pack(id)[3])end
-local function indexOf(chain,id)
-for i,x in ipairs(chain or{})do
-if x==id then return i end
-end
-end
-function M.evidence()
-local out,n={},0
-for id in pairs(NS.data.packs)do
-local e={done=0,log=0,total=0}
-for q in(NS.data.markers and NS.data.markers[id]or""):gmatch("%d+")do
-local is=quest(tonumber(q))
-e.total=e.total+1
-if is then e[is],n=e[is]+1,n+1 end
-end
-out[id]=e
-end
-return out,n
-end
-local function ownGuides(start)
-local out={}
-for _,id in ipairs(chains()[start])do
-local shared=false
-for other,chain in pairs(chains())do
-if other~=start and indexOf(chain,id)then shared=true end
-end
-if not shared then out[#out+1]=id end
-end
-return out
-end
-local function played(start,ev)
-local done,total,any=0,0,0
-for _,id in ipairs(ownGuides(start))do
-done,total,any=done+ev[id].done,total+ev[id].total,any+ev[id].done+ev[id].log
-end
-return done,total,any
-end
-function M.start(ev)
-local c,char=NS.char,Route.character()
-if c.start and chains()[c.start]then return c.start,"choice"end
-local best,most,tie=nil,0,false
-for start in pairs(chains())do
-local _,_,any=played(start,ev)
-if any>most then
-best,most,tie=start,any,false
-elseif any==most and any>0 then
-tie=true
-end
-end
-if best and not tie then return best,"quests"end
-local home=char.race and NS.data.starts[char.race]or nil
-local level,zone=State.level()or 1,standing()
-if level<=5 and zone and chains()[zone]and home and zone~=home then return zone,"place"end
-return home,"race"
-end
-function M.guideForLevel(chain,level)
-if NS.data.top and level>=NS.data.top and NS.data.handoff then return NS.data.handoff end
-local whole=true
-for _,id in ipairs(chain)do
-if not pack(id)[8]then whole=false end
-end
-if not whole then
-for _,id in ipairs(chain)do
-if level<pack(id)[3]then return id end
-end
-return chain[#chain]
-end
-local pick=chain[1]
-for i,id in ipairs(chain)do
-if floor(pack(id)[8])>level then break end
-local joins,own=false,i>1 and chain[i-1]or nil
-for _,other in pairs(chains())do
-local at=indexOf(other,id)
-if at and other[at-1]~=own then joins=true end
-end
-if not(joins and own and level<pack(own)[3])then pick=id end
-end
-return pick
-end
-function M.guide(start,level,ev)
-local chain=chains()[start]
-local id=M.guideForLevel(chain,level)
-local at=indexOf(chain,id)
-if not at then return id,"level"end
-for i=#chain,at+1,-1 do
-if ev[chain[i]].done>=FEW then return chain[i],"quests"end
-end
-local e,before=ev[id],chain[at-1]
-if e.total>0 and e.done==e.total and chain[at+1]then return chain[at+1],"quests"end
-local any=0
-for _,x in ipairs(chain)do any=any+ev[x].done+ev[x].log end
-local b=before and ev[before]
-if b and any>0 and e.done<FEW and b.done*2<b.total and level<=pack(before)[3]then
-return before,"open"
-end
-return id,"level"
-end
-M.played,M.label,M.indexOf,M.ownGuides=played,label,indexOf,ownGuides
-local function names(list)
-local out={}
-for i=1,math.min(#list,LOST)do out[i]=list[i]end
-return table.concat(out,", ")..(#list>LOST and" and "..#list-LOST .." more"or"")
-end
-local function greyAt(level)
-local range=State.read(UnitQuestTrivialLevelRange,"player")
-if type(range)=="number"then return level-range-1 end
-if level<=5 then return 0 end
-return level-5-floor(level/10)
-end
-local function rest(route,level)
-local list,seen,grey,limit={},{},0,greyAt(level)
-local c=NS.char.cursor
-local from=c and not c.finished and Route.locate(route,c.step,c.idx)or#route.tasks+1
-for i=from,#route.tasks do
-local t=route.tasks[i]
-for _,a in ipairs(t[T.ACTIONS])do
-local q,meta=a[1]=="T"and a[2],a[1]=="T"and route.quests[a[2]]
-if q and not seen[q]and meta and P.status(t)=="open"and quest(q)~="done"then
-seen[q]=true
-list[#list+1]=meta[3]or("quest ".. q)
-if meta[1]and meta[1]<=limit then grey=grey+1 end
-end
-end
-end
-return list,grey
-end
-local function ahead(route,level,start,ev)
-local list,grey=rest(route,level)
-local far=level>=pack(route.id)[3]+2
-if not far and not(#list>=3 and grey*2>#list)then return nil end
-local chain=chains()[start]
-local id=M.guideForLevel(chain,level)
-local lines=#list>0 and{"You would leave behind: ".. names(list).."."}or nil
-local why=far and string.format("you are %d, %s ends at %d",level,route.title,pack(route.id)[3])
-or string.format("%d of the %d quests left in %s are grey",grey,#list,route.title)
-if id==NS.data.handoff then
-return{kind="end",key="end",rank=0,url=P.handoffURL(),lines=lines,
-text=why ..". From ".. NS.data.top .." on the route is on the website: ".. P.handoffURL()}
-end
-local at,now=indexOf(chain,id),indexOf(chain,route.id)
-if not at or not now or at<now then return nil end
-if at==now then
-return{kind="ahead",key="ahead:".. id ..":".. level,rank=3,guide=id,start=start,lines=lines,choose=true,
-text=why ..". Go on at the steps for level ".. level .."?",act={guide=id}}
-end
-return{kind="ahead",key="ahead:".. route.id ..">".. id,rank=3,guide=id,start=start,lines=lines,choose=true,
-text=why ..". Move on to ".. label(id).."?",act={guide=id}}
-end
-local function below(route,level,start)
-local need=pack(route.id)[2]
-local chain=chains()[start]
-local before=chain[(indexOf(chain,route.id)or 1)-1]
-if level>=need or not before then return nil end
-local list,grind,seen={},nil,{}
-for _,l in ipairs(P.left())do
-if l.pack==before then
-for q,m in pairs(l.quests)do
-if not seen[q]and quest(q)~="done"then
-seen[q]=true
-list[#list+1]=m[3]or("quest ".. q)
-end
-end
-for _,a in ipairs(l.task[T.ACTIONS])do
-if a[1]=="X"then grind=grind or l.task[T.TEXT]end
-end
-end
-end
-table.sort(list)
-local lines={}
-if#list>0 then lines[1]="Open in ".. pack(before)[1]..": ".. names(list).."."end
-lines[#lines+1]=grind or("Or grind to level ".. need .." where you are.")
-return{kind="below",key="below:".. route.id,rank=3,guide=before,start=start,lines=lines,choose=true,
-text=string.format("%s is for level %d, you are %d. Finish %s first?",route.title,need,level,pack(before)[1]),
-act={guide=before,how="open"}}
-end
-local function zone(route,level,start,ev)
-if#ownGuides(start)==0 or pack(route.id)[2]>=12 then return nil end
-if not indexOf(ownGuides(start),route.id)then return nil end
-for other in pairs(chains())do
-if other~=start and not NS.char.declined["zone:".. other]then
-local logged=0
-for _,id in ipairs(ownGuides(other))do logged=logged+ev[id].log end
-local strange=State.others and State.others[other]or 0
-if strange>=STRANGE or logged>=STRANGE then
-local id=M.guide(other,level,ev)
-if id==NS.data.handoff then return nil end
-return{kind="zone",key="zone:".. other,rank=2,guide=id,start=other,choose=true,
-text=string.format("you take quests in %s. Follow %s instead of %s?",pack(other)[1],label(id),route.title),
-act={guide=id}}
-end
-end
-end
-end
-local function dungeonSteps(route,level)
-local id,fits
-if not NS.char.dungeons then
-for _,head in pairs(route.steps)do
-local x=head.dungeon
-local d=x and NS.data.dungeons[x]
-if d and d[2]and Route.flag(head,"D")then
-local here=level>=d[2]and level<=d[3]
-if not id or(here and not fits)or(here==fits and x<id)then id,fits=x,here end
-end
-end
-end
-local want=id~=nil
-if want~=(State.roster==true)then
-State.roster=want;
-(want and NS.on or NS.off)("GROUP_ROSTER_UPDATE",State.group)
-end
-if not id then return nil end
-local n=State.read(GetNumGroupMembers)
-local party=type(n)=="number"and n>=3
-if not party and not fits then return nil end
-local d=NS.data.dungeons[id]
-return{kind="dungeon",key=(party and"party:"or"dungeon:").. id,rank=4,dungeon=id,act={dungeons=true},
-text=(party and"you are in a party. "or"").. string.format("%s (%d-%d) is in this guide. Show the dungeon steps?",d[1],d[2],d[3])}
-end
-local function arrived(route)
-local t=P.current()
-if not State.before or Route.next(State.before)~=route.id or not t or not Route.flag(route.steps[t[T.STEP]],"A")then return nil end
-return{kind="next",key="next:".. route.id,rank=5,guide=route.id,task=t,
-text="next: ".. label(route.id)..".",lines={t[T.TEXT]}}
-end
-local OWN={zone=true,ahead=true,below=true,dungeon=true}
-function M.check(asked)
-if asked then NS.char.declined={}end
-local route,level=P.route(),State.level()
-local now,seen=State.suggestion()
-if not route or not level or P.isWaiting()or P.loading()then return now end
-if now and seen and(now.kind=="first"or now.kind=="guess")and now.guide~=route.id and not now.act.guide then
-withdraw()
-now=nil
-end
-local start,ev=Route.start(Route.character()),(M.evidence())
-local found
-for _,row in ipairs({zone,below,ahead,dungeonSteps,arrived})do
-local s=start and row(route,level,start,ev)
-if s and not found and not NS.char.declined[s.key]then found=s end
-end
-State.before=nil
-if now and OWN[now.kind]and(not found or found.key~=now.key)then withdraw()end
-if found then offer(found)end
-return(State.suggestion())
-end
-function M.look()
+`'
+M.offer,M.`A=offer,`A
+`!`#`(s()`+ `,`(s `'
+`!`#`9`K`+ `,packs`U`'
+`!`#label(`K`+ `0%s %d-%d",`9`K[1],`9`K[2],`9`K[3])`'
+`!`#`8(`(,`K
+f`4i,x`)`( or{}`M
+`>x==id `"i `'
+`'
+`'
+`#M.evidence()
+`!out,n={},0
+f`4id`<`,packs`M
+`!e={`D=0,log=0,`@=0}
+f`4q in(`,markers`%`,markers`Uor""):gmatch("%d+"`M
+`!is=quest(tonumber(q))
+e.`@=e.`@+1
+`>is `/ e[is],n=e[is]+1,n+1 `'
+`'
+out`U=e
+`'
+`+ out,n
+`'
+`!`#`;(`.)
+`!out={}
+f`4_,id`)`(s()[`.]`M
+`!shared=false
+f`4`:,`(`<`(s()`M
+`>`:~=`.`%`8(`(,`K`/ shared`1 `'
+`'
+`-shared `/ out[#out+1]=id `'
+`'
+`+ out
+`'
+`!`#played(`.,ev)
+`!`D,`@,any=0,0,0
+f`4_,id`)`;(`.)`M
+`D,`@,any=`D`H`D,`@`H`@,any`H`D`Hlog
+`'
+`+ `D,`@,any
+`'
+`#M.`6ForLevel(`(,`&)
+`>`,top`%`&>=`,top`%`,h`Goff `"`,h`Goff `'
+`!whole`1
+f`4_,id`)`(`M
+`-`9`K[8]`/ whole=false `'
+`'
+`-whole `/
+f`4_,id`)`(`M
+`>`&<`9`K[3]`"id `'
+`'
+`+ `([#`(]
+`'
+`!pick=`([1]
+f`4i,id`)`(`M
+`>floor(`9`K[8])>`& `/ break `'
+`!joins,own=false,i>1`%`([i-1]`4`O
+f`4_,`:`<`(s()`M
+`!at=`8(`:,`K
+`>at`%`:[at-1]~=own `/ joins`1 `'
+`'
+`>not(joins`%own`%`&<`9own)[3])`/ pick=id `'
+`'
+`+ pick
+`'
+`#M.`6(`.,`&,ev)
+`!`(=`(s()[`.]
+`!id=M.`6ForLevel(`(,`&)
+`!at=`8(`(,`K
+`-at `"id,"`&"`'
+f`4i=#`(,at+1,-1 do
+`>ev[`([i]].`D>=FEW `"`([i],"`N"`'
+`'
+`!e,`2=ev`U,`([at-1]
+`>e.`@>0`%e.`D==e.`@`%`([at+1]`"`([at+1],"`N"`'
+`!any=0
+f`4_,x`)`(`M any=any+ev[x].`D+ev[x].log `'
+`!b=`2`%ev[`2]
+`>b`%any>0`%e.`D<FEW`%b.`D*2<b.`@`%`&<=`9`2)[3]`/
+`+ `2,"open"
+`'
+`+ id,"`&"
+`'
+M.played,M.label,M.`8,M.`;=played,label,`8,`;
+`!`#names(`5)
+`!out={}
+f`4i=1,math.min(#`5,LOST`M out[i]=`5[i]`'
+`+ table.concat(out,", ")..(#`5>LOST `G"`%"..#`5-LOST .." more"or"")
+`'
+`!`#greyAt(`&)
+`!range=`$read(UnitQuestTrivialLevelRange,"player")
+`>type(range`P`"`&-range-1 `'
+`>`&<=5 `"0 `'
+`+ `&-5-floor(`&/10)
+`'
+`!`#rest(`*,`&)
+`!`5,`E,grey,limit={},{},0,greyAt(`&)
+`!c=`Schar.cursor
+`!from=c`%`Cc.finished`%`J.locate(`*,c.step,c.idx)or#`*.tasks+1
+f`4i=from,#`*.tasks do
+`!t=`*.tasks[i]
+f`4_,a`)t[T.ACTIONS]`M
+`!q,meta=a[1]=="T"`G a[2],a[1]=="T"`G `*.`N[a[2]]
+`>q`%`C`E[q]`G meta`%P.status(t)=="open"`G quest(q)~="`D"`/
+`E[q]`1
+`5[#`5+1]=meta[3]or("quest `?q)
+`>meta[1]`G meta[1]<=limit `/ grey=grey+1 `'
+`'
+`'
+`'
+`+ `5,grey
+`'
+`!`#`Q(`*,`&,`.,ev)
+`!`5,grey=rest(`*,`&)
+`!far=`&>=`9`*.`K[3]+2
+`-far`%not(#`5>=3`%grey*2>#`5)`"`O `'
+`!`(=`(s()[`.]
+`!id=M.`6ForLevel(`(,`&)
+`!`==#`5>0 `G{"You would leave behind: `?names(`5).."."}`4`O
+`!why=far`%`0you are %d, %s `'s at %d",`&,`*.title,`9`*.`K[3])
+`4`0%d of the %d `N left`T%s are grey",grey,#`5,`*.title)
+`>id==`,h`Goff `/
+`+`B`'`F`'"`I0,url=P.h`GoffURL(),`==`=,
+`L From `?`,top .." on the `* is on the website: `?P.h`GoffURL()}
+`'
+`!at,now=`8(`(,`K,`8(`(,`*.`K
+`-at `4`Cnow `4at<now `"`O `'
+`>at==now `/
+`+`B`Q`F`Q:`?id ..":`?`&`I3,`6=id,`.=`.,`==`=,choose`1,
+`L Go on at the steps f`4`& `?`& .."?",act={`6=id}}
+`'
+`+`B`Q`F`Q:`?`*.id ..">`?id`I3,`6=id,`.=`.,`==`=,choose`1,
+`L Move on to `?label(`K.."?",act={`6=id}}
+`'
+`!`#below(`*,`&,`.)
+`!need=`9`*.`K[2]
+`!`(=`(s()[`.]
+`!`2=`([(`8(`(,`*.`K`41)-1]
+`>`&>=need `4`C`2 `"`O `'
+`!`5,grind,`E={},`O,{}
+f`4_,l`)P.left()`M
+`>l.pack==`2 `/
+f`4q,m`<l.`N`M
+`-`E[q]`G quest(q)~="`D"`/
+`E[q]`1
+`5[#`5+1]=m[3]or("quest `?q)
+`'
+`'
+f`4_,a`)l.task[T.ACTIONS]`M
+`>a[1]=="X"`/ grind=grind `4l.task[T.TEXT]`'
+`'
+`'
+`'
+table.sort(`5)
+`!`=={}
+if#`5>0 `/ `=[1]="Open`T`?`9`2)[1]..": `?names(`5).."."`'
+`=[#`=+1]=grind or("Or grind to `& `?need .." where you are.")
+`+`Bbelow`Fbelow:`?`*.id`I3,`6=`2,`.=`.,`==`=,choose`1,
+text=`0%s is f`4`& %d, you are %d. Finish %s first?",`*.title,need,`&,`9`2)[1]),
+act={`6=`2,how="open"}}
+`'
+`!`#zone(`*,`&,`.,ev)
+if#`;(`.)==0 `4`9`*.`K[2]>=12 `"`O `'
+`-`8(`;(`.),`*.`K`"`O `'
+f`4`:`<`(s()`M
+`>`:~=`.`%not`7["zone:`?`:]`/
+`!logged=0
+f`4_,id`)`;(`:)`M logged=logged`Hlog `'
+`!strange=`$`:s`%`$`:s[`:]`40
+`>strange>=STRANGE `4logged>=STRANGE `/
+`!id=M.`6(`:,`&,ev)
+`>id==`,h`Goff `"`O `'
+`+`Bzone`Fzone:`?`:`I2,`6=id,`.=`:,choose`1,
+text=`0you take `N`T%s. Follow %s instead of %s?",`9`:)[1],label(`K,`*.title),
+act={`6=id}}
+`'
+`'
+`'
+`'
+`!`#`3Steps(`*,`&)
+`!id,fits
+`-`Schar.`3s `/
+f`4_,head`<`*.steps`M
+`!x=head.`3
+`!d=x`%`,`3s[x]
+`>d`%d[2]`G `J.flag(head,"D")`/
+`!here=`&>=d[2]`G `&<=d[3]
+`-id or(here`%`Cfits)or(here==fits`%x<`K`/ id,fits=x,here `'
+`'
+`'
+`'
+`!want=id~=`O
+`>want~=(`$roster=`1)`/
+`$roster=want;
+(want`%`Son `4`Soff)("GROUP_ROSTER_UPDATE",`$group)
+`'
+`-id `"`O `'
+`!n=`$read(GetNumGroupMembers)
+`!party=type(n`P`G n>=3
+`-party`%`Cfits `"`O `'
+`!d=`,`3s`U
+`+`B`3",key=(party `G"party:"or"`3:").. id`I4,`3=id,act={`3s`1},
+text=(party `G"you are`Ta party. "or"").. `0%s (%d-%d) is`Tthis `6. Show the `3 steps?",d[1],d[2],d[3])}
+`'
+`!`#arrived(`*)
+`!t=P.current()
+`-`$`2 `4`J.next(`$`2)~=`*.id `4`Ct `4`C`J.flag(`*.steps[t[T.STEP]],"A")`"`O `'
+`+`Bnext`Fnext:`?`*.id`I5,`6=`*.id,task=t,
+text="next: `?label(`*.`K..".",`=={t[T.TEXT]}}
+`'
+`!OWN={zone`1,`Q`1,below`1,`3`1}
+`#M.check(asked)
+`>asked `/`7={}`'
+`!`*,`&=P.`*(),`$`&()
+`!now,`E=`$suggestion()
+`-`* `4`C`& `4P.isWaiting()`4P.loading()`"now `'
+`>now`%`E `G(now.kind=="first"`4now.kind=="guess")`G now.`6~=`*.id`%`Cnow.act.`6 `/
+`A()
+now=`O
+`'
+`!`.,ev=`J.`.(`J.character()),(M.evidence())
+`!`R
+f`4_,row`){zone,below,`Q,`3Steps,arrived}`M
+`!s=`.`%row(`*,`&,`.,ev)
+`>s`%`C`R`%not`7[s.key]`/ `R=s `'
+`'
+`$`2=`O
+`>now`%OWN[now.kind]`G(`C`R `4`R.key~=now.key)`/ `A()`'
+`>`R `/ offer(`R)`'
+`+(`$suggestion())
+`'
+`#M.look()
 M.check()
 present()
-end
-function fill(s)
-if not s.who then return end
-local route,t=P.route(),P.current()
-local step
-if not s.act.guide and route and t then
-local head=route.steps[t[T.STEP]]
-step=head and Route.text(head.heading,Route.character())or t[T.TEXT]
-step=step:match("^[^\n]*"):gsub(":$","")
-s.task,s.guide=t,route.id
-end
-s.text=s.who .." -> ".. label(s.guide)..(step and", ".. step or"").."."
-end
-M.fill=fill
+`'
 ]==]

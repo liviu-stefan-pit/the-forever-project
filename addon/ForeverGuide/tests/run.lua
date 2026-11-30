@@ -154,6 +154,9 @@ check(ForeverGuideCharDB.version == NS.DB_VERSION, "character DB version")
 check(type(SlashCmdList.FOREVERGUIDE) == "function" and SLASH_FOREVERGUIDE1 == "/fg", "/fg registered")
 local before = #chat
 SlashCmdList.FOREVERGUIDE("")
+check(#chat == before + 1 and chat[#chat]:find("window is missing", 1, true) ~= nil, "/fg without its window says so")
+before = #chat
+SlashCmdList.FOREVERGUIDE("help")
 check(#chat > before and chat[before + 1]:find("0.0.1", 1, true) ~= nil, "/fg prints help with the version")
 before = #chat
 SlashCmdList.FOREVERGUIDE("nonsense")
@@ -250,6 +253,7 @@ end
 
 dofile(here .. "/nav.lua")(ROOT, tocFiles, check)
 dofile(here .. "/planner.lua")(ROOT, tocFiles, check)
+dofile(here .. "/ui.lua")(ROOT, tocFiles, check)
 
 io.write(failures == 0 and "OK\n" or ("FAILED " .. failures .. "\n"))
 os.exit(failures == 0 and 0 or 1)

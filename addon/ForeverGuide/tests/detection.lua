@@ -115,6 +115,7 @@ local function start(opts)
     end
     local modules = dofile(here .. "/modules.lua")(ROOT, NS.data)
     C_AddOns.LoadAddOn = MODE == "demand" and function(name)
+        if name == "ForeverGuide_UI" then return end -- the window has its own tests
         W.loaded[#W.loaded + 1] = name:sub(14)
         if W.missing == name:sub(14) then return nil, "MISSING" end
         return modules.load(name)
@@ -637,7 +638,7 @@ MODE, TEXT = "demand", true
 login({ level = 3, missing = "Suggest" })
 is(route(), "durotar-1-12", "without ForeverGuide_Suggest the race's guide opens")
 cmd("suggest")
-check(said("not installed"), "and /fg suggest says what is missing")
+check(said("a part is missing"), "and /fg suggest says what is missing")
 
 for _, e in ipairs(errors) do io.write("ERROR ", e, "\n") end
 check(#errors == 0, "no handler broke")

@@ -48,7 +48,7 @@ local after = S.after
 -- What a decision in play does not need is a text of its own.
 NS.SuggestStart = NS.lazy("startText", "Suggest", STAY)
 local start = {}
-for name in ("login position seek recheck accept decline options choose command flights strange"):gmatch("%a+") do start[name] = 1 end
+for name in ("login position seek recheck accept decline options choose command flights strange start standing say fill"):gmatch("%a+") do start[name] = 1 end
 NS.Suggest = NS.lazy("suggestText", "Suggest", STAY, start, "SuggestStart")
 
 -- Calls a function of the decision code; nothing when it is not installed.

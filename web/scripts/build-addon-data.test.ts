@@ -15,6 +15,8 @@ import {
   ADDON_ROOT,
   CODE_TEXTS,
   codeText,
+  packText,
+  unpackText,
   encodeFilter,
   npcsOf,
   questMeta,
@@ -447,8 +449,9 @@ describe("Lua output", () => {
       "local c = a - -1 + #b",
       "x = t[ t[1]] ; y = 1 .. 2",
     ].join("\n");
-    expect(codeText(source, "F.lua", "k").split("\n").slice(1, -2)).toEqual([
-      "ForeverGuideNS.k = [==[",
+    const lines = codeText(source, "F.lua", "k").split("\n");
+    expect(lines[1]).toBe("ForeverGuideNS.k = [==[");
+    expect(unpackText(lines.slice(2, -2).join("\n")).split("\n")).toEqual([
       'local a,b=1,"x -- y  z"',
       "if not a and b~='q  \"'then return a .. 1 .. b end",
       "local c=a- -1+#b",
@@ -457,13 +460,24 @@ describe("Lua output", () => {
     expect(() => codeText("local s = [[x]]", "F.lua", "k")).toThrow("long strings");
   });
 
+  it("packs a text into words and gets it back", () => {
+    const code = Array.from({ length: 300 }, (_, i) => `local value${i % 7}=NS.Progress.current(${i})\nif value${i % 7}then return end`).join("\n");
+    const packed = packText(code);
+    expect(packed.length).toBeLessThan(code.length * 0.5);
+    expect(unpackText(packed)).toBe(code);
+    expect(packText(code)).toBe(packed);
+    expect(unpackText(packText("x=1"))).toBe("x=1");
+    expect(() => packText("x='`'")).toThrow("plain ASCII");
+    expect(() => packText("x='é'")).toThrow("plain ASCII");
+  });
+
   it("the committed texts have every token of their source", () => {
     const tokens = (code: string) =>
       (code.replace(/\r\n/g, "\n").match(/--[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|[A-Za-z_]\w*|\d+(?:\.\d+)?|\.\.\.|\.\.|[=~<>]=|\S/g) ?? []).filter((x) => !x.startsWith("--"));
     for (const [source, target, key] of CODE_TEXTS) {
       const text = readFileSync(join(ADDON_ROOT, target), "utf8");
       expect(text).toContain(`ForeverGuideNS.${key} = [==[`);
-      expect(tokens(text.slice(text.indexOf("[==[") + 4, text.lastIndexOf("]==]"))), target).toEqual(tokens(readFileSync(join(ADDON_ROOT, source), "utf8")));
+      expect(tokens(unpackText(text.replace(/\r\n/g, "\n").slice(text.replace(/\r\n/g, "\n").indexOf("[==[") + 5, -6))), target).toEqual(tokens(readFileSync(join(ADDON_ROOT, source), "utf8")));
     }
   });
 

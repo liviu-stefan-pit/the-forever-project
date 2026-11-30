@@ -158,7 +158,7 @@ return function(ROOT, tocFiles, check)
                     NS.packs[id] = builders[id]
                     return true
                 end
-                return parts.part(id)
+                return id ~= "UI" and parts.part(id) or nil -- the window has its own tests
             end
         else
             C_AddOns.LoadAddOn = parts.load
