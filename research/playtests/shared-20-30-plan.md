@@ -14,7 +14,7 @@ every class, optional escorts and the open chains in §6. Targets in the packs c
 | Pack | Hubs and trips | Strict | Site |
 |---|---|---|---|
 | 01 Stonetalon, first visit | Taurajo → Thunder Bluff → Crossroads → Ratchet, Northwatch → border, Grimtotem → Malaka'jin → Windshear (two camps) → Sun Rock, Mirkfallon (two sides) → Boulderslide → border | 20 → 22.3 | 22.3 |
-| 02 Ashenvale | Ratchet → Splintertree → southern woods → western woods → Zoram, Thistlefur → Splintertree, Mystral Lake → Orgrimmar, Thunder Bluff (train) | 22.3 → 24.6 | 24.7 |
+| 02 Ashenvale | Ratchet → Splintertree → southern woods → western woods → Zoram, Thistlefur → Splintertree, Mystral Lake → Orgrimmar, Thunder Bluff (train) | 22.3 → 24.6 | 24.6 |
 | 03 Stonetalon, second visit, and Southern Barrens | Sun Rock → Charred Vale N, S → Peak → Windshear bosses → Malaka'jin, border → Taurajo → silithids, Blackthorn Ridge, Bael Modan → Taurajo → Ratchet, Crossroads | 24.6 → 27.2 | 27.4 |
 | 04 Thousand Needles + Shimmering Flats | Great Lift → Freewind → Galak canyon → Whitereach, Highperch → Darkcloud → Roguefeather → Mirage Raceway, two circuits → Taurajo, Thunder Bluff, Orgrimmar | 27.2 → 30.4 | 31.0 |
 
@@ -91,7 +91,7 @@ Thunder Bluff for races without its flight path; drop rates everywhere.
   `complete-878`, `turnin-899`, `complete-876`, `turnin-913`. Needed by 01 and 03: 876 (for 1060), 5052 (879), 913 (874).
   Pack 01 starts in Camp Taurajo at 20 with an empty log. It can also take 6548, 6629 and 1062 (mobs 14–19) and 6543:
   tell this pack, so it drops them. The combined tree was built and tested here with that branch and its
-  `isDungeonPack` fix: tests pass, integrity 258–259 (308 before).
+  `isDungeonPack` fix: tests pass, integrity 258 (308 before), 3 of them 1358, which the Silverpine branch fixes.
 - **Open chains:** the build requires four prerequisites of later packs that are off this line: 549 (for 566), 1111–1115
   (1116), 629 (598), 97329 (97331), plus 95748/95770/95773 for the Drowned City dungeon quests. They are optional
   "not now" steps in `04/06-open-chains-for-later.json`, worth about 0.2 level in the site sim. Move them to packs 06/07
