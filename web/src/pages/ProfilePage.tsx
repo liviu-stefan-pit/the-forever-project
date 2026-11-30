@@ -490,6 +490,7 @@ export function ProfilePage() {
                         const vis = createProfileEvaluator({
                           race: imported.race,
                           cls: imported.cls,
+                          start: start.firstGuide,
                           role: imported.role,
                           routeStyle: imported.routeStyle,
                           dungeons: imported.options.dungeons ?? false,

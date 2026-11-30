@@ -22,6 +22,8 @@ import { pickCurrentStepId } from "../lib/guideList";
 import { applyMergedProgress, storedMergedStepIsDone } from "../lib/mergedProgress";
 import { isGreyStep } from "../lib/hideQuests";
 import { isPassedStep } from "../lib/passedSteps";
+import { startOf } from "../lib/routeChains";
+import { stepForLevel } from "../lib/startHere";
 import { createProfileEvaluator } from "./visibility";
 import {
   applyMarkQuestsDone,
@@ -582,6 +584,27 @@ function acceptTurninQuestIds(step: Step): number[] {
   return ids;
 }
 
+/** First open step at the character's level, so a rebuilt guide does not reopen at its top. */
+function placeByLevel(profile: Profile, guide: Guide): string | undefined {
+  const vis = createProfileEvaluator({
+    race: profile.race,
+    cls: profile.cls,
+    start: startOf(profile.race, profile.options.start),
+    routeStyle: profile.routeStyle,
+    role: profile.role,
+    dungeons: profile.options.dungeons ?? false,
+    showOptional: profile.options.showOptional,
+  });
+  const visible = guide.steps.filter((s) => vis.step(s).visible);
+  const at = stepForLevel(guide, profile.level ?? guide.minLevel, profile.routeStyle, (s) => vis.step(s).visible);
+  if (!at) return undefined;
+  const open = visible.slice(visible.indexOf(at)).find((s) => {
+    const st = computeStepStatus(profile, s, NO_QUEST_STEPS, stepPickQuests).status;
+    return st !== "done" && st !== "not_applicable";
+  });
+  return (open ?? at).id;
+}
+
 /**
  * Point a profile at a guide that still exists and drop step ticks for removed guides.
  * When `guides` contains the replacement pack, quest-complete accept/turnin steps are marked done
@@ -646,6 +669,13 @@ export function reconcileProfile(
     const remapped = applyMergedProgress({ ...profile, steps, current }, loadedSteps, now);
     steps = remapped.steps;
     current = remapped.current;
+  }
+
+  // The route was rebuilt and the saved step is gone from its guide (removed, or moved to another one).
+  const here = current ? guides.get(current.guide) : undefined;
+  if (current?.step && here?.steps.length && !here.steps.some((s) => s.id === current!.step)) {
+    const step = placeByLevel({ ...profile, steps }, here);
+    if (step) current = { guide: here.slug, step };
   }
 
   if (steps === profile.steps && current === profile.current) return profile;
@@ -940,6 +970,7 @@ export function createProfileEngine(opts: EngineOptions = {}) {
     const vis = createProfileEvaluator({
       race: profile.race,
       cls: profile.cls,
+      start: startOf(profile.race, profile.options.start),
       routeStyle: profile.routeStyle,
       role: profile.role,
       dungeons: profile.options.dungeons ?? false,
@@ -1134,6 +1165,7 @@ export function createProfileEngine(opts: EngineOptions = {}) {
     const vis = createProfileEvaluator({
       race: profile.race,
       cls: profile.cls,
+      start: startOf(profile.race, profile.options.start),
       routeStyle: profile.routeStyle,
       role: profile.role,
       dungeons: profile.options.dungeons ?? false,

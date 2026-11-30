@@ -1,4 +1,4 @@
-# Route style and merge points (levels 1–35)
+# Route style and merge points (levels 1–40)
 
 One solo leveling route, written the same way everywhere. Goal: fastest safe leveling. Gold and gear planning come
 later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_SCHEMA.md) and, for how one guide leads into the next,
@@ -17,6 +17,8 @@ later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_
 | `barrens-12-20` | 12 (A), 14 (B), 16 (C) | 20, Camp Taurajo | `horde-20-40-01-barrens-a` |
 | `horde-20-40-01` … `04` | 20 | 30, Orgrimmar | `horde-20-40-05-desolace` |
 | `horde-20-40-05-desolace` | 30, Orgrimmar | 35, Grom'gol | `horde-20-40-06-stv-arathi` |
+| `horde-20-40-06-stv-arathi` | 35, Grom'gol | 38, Grom'gol | `horde-20-40-07-swamp-riverglades` |
+| `horde-20-40-07-swamp-riverglades` | 38, Grom'gol | 40, Orgrimmar | `horde-40-60-01-riverglades-stv` |
 
 Any race may play any starting zone. From 20 on there is one line for everyone.
 
