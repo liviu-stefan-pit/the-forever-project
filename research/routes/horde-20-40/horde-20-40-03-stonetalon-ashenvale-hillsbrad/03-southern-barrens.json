@@ -10,7 +10,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 4, Camp Taurajo (level ~26.5):"
+       "t": "Town stop 4, Camp Taurajo (level ~26.2):"
       }
      ]
     },
@@ -84,6 +84,60 @@
    ],
    "verified": false,
    "minutes": 2
+  },
+  {
+   "id": "horde-20-40:complete-868",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, silithid fields on the way south (42-50, 69-73), level ~26.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Egg Hunt: 12 Silithid Eggs from the Silithid Mounds (47.3, 70.4 and west) and the Digging Claw. The silithids are 20-22, so kill only what is in the way. The Harvester (rare, 24, 42, 70) drops a quest for Jorn."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 47.3,
+      "y": 70.36,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 868,
+     "label": "Egg Hunt"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=868",
+     "label": "Wowhead quest 868 (Egg Hunt)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
   },
   {
    "id": "horde-20-40:accept-843",
@@ -172,7 +226,7 @@
     {
      "segments": [
       {
-       "t": "Field trip, Blackthorn Ridge (40-48, 74-84), level ~26.5:"
+       "t": "Field trip, Blackthorn Ridge (40-48, 74-84), level ~26.2:"
       }
      ]
     },
@@ -200,7 +254,7 @@
     {
      "segments": [
       {
-       "t": "Leave at level 26.75 (about 46 kills on Warfrenzies and Seers). The camp has 39 spawn points."
+       "t": "Leave at level 26.4 (about 43 kills on Warfrenzies and Seers). The camp has 39 spawn points."
       }
      ]
     }
@@ -274,11 +328,11 @@
     {
      "type": "xp",
      "level": 26,
-     "label": "Leave at level 26.75. Kill Razormane Warfrenzy until then; skip it if you are already there.",
+     "label": "Leave at level 26.4. Kill Razormane Warfrenzy until then; skip it if you are already there.",
      "mobId": 3459,
      "mobName": "Razormane Warfrenzy",
      "mobLevel": 25,
-     "extra": 27300
+     "extra": 14560
     }
    ],
    "conditions": [],
@@ -363,7 +417,7 @@
     {
      "segments": [
       {
-       "t": "Field trip, Bael Modan digsite (46-49, 84-87), level ~26.8:"
+       "t": "Field trip, Bael Modan digsite (46-49, 84-87), level ~26.4:"
       }
      ]
     },
@@ -509,7 +563,7 @@
     {
      "segments": [
       {
-       "t": "Field trip, Bael Modan keep (48-50, 83-85), level ~26.9:"
+       "t": "Field trip, Bael Modan keep (48-50, 83-85), level ~26.6:"
       }
      ]
     },
@@ -530,7 +584,7 @@
     {
      "segments": [
       {
-       "t": "Leave at level 27.1 (about 43 kills; Officers give the most). The camp has 44 spawn points."
+       "t": "Leave at level 26.75 (about 41 kills; Officers give the most). The camp has 44 spawn points."
       }
      ]
     },
@@ -575,12 +629,12 @@
     },
     {
      "type": "xp",
-     "level": 27,
-     "label": "Leave at level 27.1. Kill Bael'dun Officer until then; skip it if you are already there.",
+     "level": 26,
+     "label": "Leave at level 26.75. Kill Bael'dun Officer until then; skip it if you are already there.",
      "mobId": 3378,
      "mobName": "Bael'dun Officer",
      "mobLevel": 26,
-     "extra": 3890
+     "extra": 27300
     }
    ],
    "conditions": [],
@@ -820,7 +874,7 @@
     {
      "segments": [
       {
-       "t": "Hearth to Camp Taurajo. Town stop 5 (level ~27.2):"
+       "t": "Hearth to Camp Taurajo. Town stop 5 (level ~26.9):"
       }
      ]
     },
@@ -933,7 +987,7 @@
     {
      "segments": [
       {
-       "t": "Merchant Coast, south of Ratchet (level ~27.3):"
+       "t": "Merchant Coast, south of Ratchet (level ~27):"
       }
      ]
     },
@@ -1262,7 +1316,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 6, the Crossroads (level ~27.4):"
+       "t": "Town stop 6, the Crossroads (level ~27.1):"
       }
      ]
     },
@@ -1277,6 +1331,13 @@
      "segments": [
       {
        "t": "Grub (road, 55.3, 31.8): turn in Dig Rat Stew."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Korran (51.1, 29.6): turn in Egg Hunt."
       }
      ]
     },
@@ -1308,6 +1369,21 @@
      "type": "goto",
      "at": {
       "mapId": 1413,
+      "x": 51.07,
+      "y": 29.63,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 868,
+     "label": "Egg Hunt"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
       "x": 51.5,
       "y": 30.87,
       "zone": "The Barrens",
@@ -1333,6 +1409,10 @@
     {
      "url": "https://www.wowhead.com/classic/quest=862",
      "label": "Wowhead quest 862 (Dig Rat Stew)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=868",
+     "label": "Wowhead quest 868 (Egg Hunt)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=906",

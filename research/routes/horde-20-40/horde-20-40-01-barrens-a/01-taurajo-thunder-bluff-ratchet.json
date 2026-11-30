@@ -10,14 +10,21 @@
     {
      "segments": [
       {
-       "t": "Town stop 1, Camp Taurajo (level 20). The Barrens guide ends here. You have the Crossroads, Ratchet and Camp Taurajo flight paths, and Serena's harpy quests and Ishamuhale are done."
+       "t": "Town stop 1, Camp Taurajo (level 20). The Barrens guide ends here. You have the Crossroads, Ratchet and Camp Taurajo flight paths, and the Serena, Tribes at War, Mankrik and Jorn chains are done."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Mangletooth (44.6, 59.3): accept Tribes at War. Carry it: the quilboars are on the way back from the Crossroads."
+       "t": "Mangletooth (44.6, 59.3): accept Betrayal from Within. Carry it to the southern Barrens at ~26."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Before you leave, Thunderheads (20-21) south of camp around 46, 66: leave at level 20.3 (about 46 kills). Silithids are for later. The camp has 51 spawn points."
       }
      ]
     },
@@ -49,8 +56,17 @@
     },
     {
      "type": "accept",
-     "questId": 878,
-     "label": "Tribes at War"
+     "questId": 879,
+     "label": "Betrayal from Within"
+    },
+    {
+     "type": "xp",
+     "level": 20,
+     "label": "Leave at level 20.3. Kill Thunderhead until then; skip it if you are already there.",
+     "mobId": 3239,
+     "mobName": "Thunderhead",
+     "mobLevel": 21,
+     "extra": 6960
     }
    ],
    "conditions": [],
@@ -60,8 +76,8 @@
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=878",
-     "label": "Wowhead quest 878 (Tribes at War)"
+     "url": "https://www.wowhead.com/classic/quest=879",
+     "label": "Wowhead quest 879 (Betrayal from Within)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
@@ -72,13 +88,13 @@
    "minutes": 2
   },
   {
-   "id": "horde-20-40:accept-907",
+   "id": "horde-20-40:accept-874",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Jorn Skyseer (44.9, 59.1): accept Enraged Thunder Lizards. Stormsnouts and Thunderheads are on your way later."
+       "t": "Jorn Skyseer (44.9, 59.1): accept Mahren Skyseer. Carry it: Isha Awak is level 27."
       }
      ]
     }
@@ -96,8 +112,8 @@
     },
     {
      "type": "accept",
-     "questId": 907,
-     "label": "Enraged Thunder Lizards"
+     "questId": 874,
+     "label": "Mahren Skyseer"
     }
    ],
    "conditions": [],
@@ -107,8 +123,8 @@
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=907",
-     "label": "Wowhead quest 907 (Enraged Thunder Lizards)"
+     "url": "https://www.wowhead.com/classic/quest=874",
+     "label": "Wowhead quest 874 (Mahren Skyseer)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
@@ -546,7 +562,7 @@
    }
   },
   {
-   "id": "horde-20-40:accept-899",
+   "id": "horde-20-40:accept-1060",
    "tags": {},
    "text": [
     {
@@ -566,21 +582,14 @@
     {
      "segments": [
       {
-       "t": "Mankrik (52.0, 31.6): accept Consumed by Hatred, Lost in Battle."
+       "t": "Korran (51.1, 29.6): accept Egg Hunt. Carry it: the silithids are on the way at ~26."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Korran (51.1, 29.6): accept Egg Hunt."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Darsok Swiftdagger (51.6, 30.9): accept Serena Bloodfeather. Serena Bloodfeather is level 20: carry it until ~21.5."
+       "t": "Darsok Swiftdagger (51.6, 30.9): accept Letter to Jin'Zil."
       }
      ]
     },
@@ -603,26 +612,6 @@
     {
      "type": "fly",
      "label": "Fly to the Crossroads"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1413,
-      "x": 51.95,
-      "y": 31.58,
-      "zone": "The Barrens",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 899,
-     "label": "Consumed by Hatred"
-    },
-    {
-     "type": "accept",
-     "questId": 4921,
-     "label": "Lost in Battle"
     },
     {
      "type": "goto",
@@ -651,8 +640,8 @@
     },
     {
      "type": "accept",
-     "questId": 876,
-     "label": "Serena Bloodfeather"
+     "questId": 1060,
+     "label": "Letter to Jin'Zil"
     },
     {
      "type": "goto",
@@ -691,20 +680,12 @@
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=899",
-     "label": "Wowhead quest 899 (Consumed by Hatred)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4921",
-     "label": "Wowhead quest 4921 (Lost in Battle)"
-    },
-    {
      "url": "https://www.wowhead.com/classic/quest=868",
      "label": "Wowhead quest 868 (Egg Hunt)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=876",
-     "label": "Wowhead quest 876 (Serena Bloodfeather)"
+     "url": "https://www.wowhead.com/classic/quest=1060",
+     "label": "Wowhead quest 1060 (Letter to Jin'Zil)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=862",
@@ -739,7 +720,7 @@
     {
      "segments": [
       {
-       "t": "Mebok Mizzyrix (62.4, 37.6): accept Deepmoss Spider Eggs. 15 eggs in Stonetalon, turned in when you come back through at ~22.5."
+       "t": "Mebok Mizzyrix (62.4, 37.6): accept Deepmoss Spider Eggs. 15 eggs in Stonetalon, turned in when you come back through."
       }
      ]
     },
@@ -881,7 +862,7 @@
     {
      "segments": [
       {
-       "t": "Northwatch Hold, south of Ratchet (60-63, 53-57), level ~20:"
+       "t": "Northwatch Hold, south of Ratchet (60-63, 53-57), level ~20.3:"
       }
      ]
     },
@@ -1045,7 +1026,7 @@
     {
      "segments": [
       {
-       "t": "Captain Thalo'thas Brightsun (Ratchet, 62.3, 39.0): turn in The Guns of Northwatch. Fly back to the Crossroads and ride south."
+       "t": "Captain Thalo'thas Brightsun (Ratchet, 62.3, 39.0): turn in The Guns of Northwatch. Hearth or fly back to the Crossroads and ride west to the Stonetalon border."
       }
      ]
     }
@@ -1088,6 +1069,234 @@
    ],
    "verified": false,
    "minutes": 3
+  },
+  {
+   "id": "horde-20-40:turnin-1530",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Brine (hut south of the silithid fields, 43.4, 77.4): turn in Call of Water. Accept Call of Water."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fill the waterskin in the watering hole below the hut (44.3, 76.8)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brine (same hut, 43.4, 77.4): turn in Call of Water. Accept Call of Water."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 43.42,
+      "y": 77.41,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1530,
+     "label": "Call of Water"
+    },
+    {
+     "type": "accept",
+     "questId": 1535,
+     "label": "Call of Water"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.28,
+      "y": 76.75,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1535,
+     "label": "Call of Water"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 43.42,
+      "y": 77.41,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1535,
+     "label": "Call of Water"
+    },
+    {
+     "type": "accept",
+     "questId": 1536,
+     "label": "Call of Water"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1530",
+     "label": "Wowhead quest 1530 (Call of Water)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1535",
+     "label": "Wowhead quest 1535 (Call of Water)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1536",
+     "label": "Wowhead quest 1536 (Call of Water)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8,
+   "classes": [
+    "Shaman"
+   ]
+  },
+  {
+   "id": "horde-20-40:complete-1536",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Shaman trip, off Kalimdor (about 30 minutes): zeppelin from Orgrimmar to Undercity, then the road through Silverpine to Tarren Mill."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fill the red waterskin at the Tarren Mill well (62.2, 20.8), then return to Brine."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 62.18,
+      "y": 20.79,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1536,
+     "label": "Call of Water"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1536",
+     "label": "Wowhead quest 1536 (Call of Water)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30,
+   "classes": [
+    "Shaman"
+   ]
+  },
+  {
+   "id": "horde-20-40:turnin-1536",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Brine (southern Barrens, 43.4, 77.4): turn in Call of Water. Accept Call of Water. The next fountain is in Ashenvale, on your way."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 43.42,
+      "y": 77.41,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1536,
+     "label": "Call of Water"
+    },
+    {
+     "type": "accept",
+     "questId": 1534,
+     "label": "Call of Water"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1536",
+     "label": "Wowhead quest 1536 (Call of Water)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1534",
+     "label": "Wowhead quest 1534 (Call of Water)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4,
+   "classes": [
+    "Shaman"
+   ]
   }
  ]
 }

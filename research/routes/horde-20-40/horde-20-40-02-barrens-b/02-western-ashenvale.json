@@ -10,7 +10,7 @@
     {
      "segments": [
       {
-       "t": "Field trip west, part 1 (50-61, 58-73), level ~23.4:"
+       "t": "Field trip west, part 1 (50-61, 58-73), level ~22.8:"
       }
      ]
     },
@@ -24,7 +24,7 @@
     {
      "segments": [
       {
-       "t": "Leave at level 23.7 (about 50 kills on Ghostpaw Howlers, 23-24, around 57, 72, and the Foulweald camps at 53, 62, 23-24). The camp has 34 spawn points."
+       "t": "Leave at level 23.1 (about 46 kills on Ghostpaw Howlers, 23-24, around 57, 72, and the Foulweald camps at 53, 62, 23-24). The camp has 34 spawn points."
       }
      ]
     }
@@ -48,11 +48,11 @@
     {
      "type": "xp",
      "level": 23,
-     "label": "Leave at level 23.7. Kill Ghostpaw Howler until then; skip it if you are already there.",
+     "label": "Leave at level 23.1. Kill Ghostpaw Howler until then; skip it if you are already there.",
      "mobId": 3824,
      "mobName": "Ghostpaw Howler",
      "mobLevel": 24,
-     "extra": 20580
+     "extra": 2940
     }
    ],
    "conditions": [],
@@ -80,7 +80,7 @@
     {
      "segments": [
       {
-       "t": "Field trip west, part 2 (38-47, 55-70), level ~23.7:"
+       "t": "Field trip west, part 2 (38-47, 55-70), level ~23.1:"
       }
      ]
     },
@@ -108,7 +108,7 @@
     {
      "segments": [
       {
-       "t": "Leave at level 23.95 (about 35 kills on the bears and stags). The camp has 161 spawn points."
+       "t": "Leave at level 23.45 (about 54 kills on the bears and stags). The camp has 161 spawn points."
       }
      ]
     },
@@ -169,11 +169,11 @@
     {
      "type": "xp",
      "level": 23,
-     "label": "Leave at level 23.95. Kill Shadowhorn Stag until then; skip it if you are already there.",
+     "label": "Leave at level 23.45. Kill Shadowhorn Stag until then; skip it if you are already there.",
      "mobId": 3817,
      "mobName": "Shadowhorn Stag",
      "mobLevel": 23,
-     "extra": 27930
+     "extra": 13230
     },
     {
      "type": "goto",
@@ -270,7 +270,7 @@
     {
      "segments": [
       {
-       "t": "Ride west along the road, staying clear of Astranaar's guards. Town stop 4, Zoram'gar Outpost (level ~24):"
+       "t": "Ride west along the road, staying clear of Astranaar's guards. Town stop 4, Zoram'gar Outpost (level ~23.5):"
       }
      ]
     },
@@ -398,7 +398,7 @@
     {
      "segments": [
       {
-       "t": "Field trip, the Zoram Strand (6-16, 11-31), level ~24:"
+       "t": "Field trip, the Zoram Strand (6-16, 11-31), level ~23.5:"
       }
      ]
     },
@@ -709,7 +709,7 @@
     {
      "segments": [
       {
-       "t": "Field trip, Thistlefur Village (33-42, 32-39), level ~24.1:"
+       "t": "Field trip, Thistlefur Village (33-42, 32-39), level ~23.6:"
       }
      ]
     },
@@ -730,7 +730,7 @@
     {
      "segments": [
       {
-       "t": "Leave at level 24.3 (about 46 kills on Thistlefur, 23-24). The camp has 78 spawn points."
+       "t": "Leave at level 23.85 (about 50 kills on Thistlefur, 23-24). The camp has 78 spawn points."
       }
      ]
     }
@@ -768,12 +768,12 @@
     },
     {
      "type": "xp",
-     "level": 24,
-     "label": "Leave at level 24.3. Kill Thistlefur Shaman until then; skip it if you are already there.",
+     "level": 23,
+     "label": "Leave at level 23.85. Kill Thistlefur Shaman until then; skip it if you are already there.",
      "mobId": 3924,
      "mobName": "Thistlefur Shaman",
      "mobLevel": 24,
-     "extra": 9510
+     "extra": 24990
     }
    ],
    "conditions": [],
@@ -873,7 +873,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 5, Zoram'gar (level ~24.3):"
+       "t": "Town stop 5, Zoram'gar (level ~23.9):"
       }
      ]
     },
@@ -986,6 +986,13 @@
        "t": "Senani Thunderheart (Splintertree, 73.8, 61.5): turn in Ursangous's Paw."
       }
      ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mastok Wrilehiss (73.7, 60.0): accept Stonetalon Standstill. The lake is your next trip."
+      }
+     ]
     }
    ],
    "actions": [
@@ -1003,6 +1010,21 @@
      "type": "turnin",
      "questId": 23,
      "label": "Ursangous's Paw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1440,
+      "x": 73.67,
+      "y": 60,
+      "zone": "Ashenvale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 25,
+     "label": "Stonetalon Standstill"
     }
    ],
    "conditions": [],
@@ -1014,6 +1036,10 @@
     {
      "url": "https://www.wowhead.com/classic/quest=23",
      "label": "Wowhead quest 23 (Ursangous's Paw)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=25",
+     "label": "Wowhead quest 25 (Stonetalon Standstill)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
@@ -1079,7 +1105,7 @@
     {
      "segments": [
       {
-       "t": "Field trip, Mystral Lake (45-52, 67-72), level ~24.5:"
+       "t": "Field trip, Mystral Lake (45-52, 67-72), level ~24.1:"
       }
      ]
     },
@@ -1093,7 +1119,7 @@
     {
      "segments": [
       {
-       "t": "Leave at level 24.85 (about 50 kills on the same elementals). The camp has 33 spawn points."
+       "t": "Leave at level 24.4 (about 48 kills on the same elementals). The camp has 33 spawn points."
       }
      ]
     }
@@ -1117,11 +1143,11 @@
     {
      "type": "xp",
      "level": 24,
-     "label": "Leave at level 24.85. Kill Befouled Water Elemental until then; skip it if you are already there.",
+     "label": "Leave at level 24.4. Kill Befouled Water Elemental until then; skip it if you are already there.",
      "mobId": 3917,
      "mobName": "Befouled Water Elemental",
      "mobLevel": 24,
-     "extra": 26945
+     "extra": 12680
     }
    ],
    "conditions": [],
@@ -1312,7 +1338,7 @@
     {
      "segments": [
       {
-       "t": "Hearth to Splintertree. Town stop 6 (level ~24.9):"
+       "t": "Hearth to Splintertree. Town stop 6 (level ~24.4):"
       }
      ]
     },
