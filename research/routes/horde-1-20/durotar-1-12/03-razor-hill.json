@@ -93,7 +93,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 1, Razor Hill (level ~7.3). Take everything here before going out:"
+       "t": "Town stop 1, Razor Hill (level ~6.7). Take everything here before going out:"
       }
      ]
     },
@@ -136,6 +136,13 @@
      "segments": [
       {
        "t": "Turroc (54.0, 42.6): accept For Honor."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rawrk (54.2, 41.9): train First Aid. Besides the bandages, it opens a 270 XP quest from Brakk on your next trip south."
       }
      ]
     },
@@ -271,6 +278,20 @@
      "type": "accept",
      "questId": 96822,
      "label": "For Honor"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 54.17,
+      "y": 41.93,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Train First Aid at Rawrk"
     },
     {
      "type": "trainer",
@@ -459,7 +480,7 @@
     {
      "segments": [
       {
-       "t": "Tiragarde Keep trip, south-east of town (56-61, 51-60), level ~7.6:"
+       "t": "Tiragarde Keep trip, south-east of town (56-61, 51-60), level ~7, mobs 5-8:"
       }
      ]
     },
@@ -488,6 +509,13 @@
      "segments": [
       {
        "t": "Benedict's Chest (next to him, 59.3, 57.6): loot Admiral Proudmoore's Orders and accept The Admiral's Orders."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "⚡ Level 8 gate: before you leave, kill Sailors and Marines until you're at most 2,100 XP short of 8 (0-15 extra kills). The hand-ins give 2,365, and Orgnil's A Missing Hand needs 8."
       }
      ]
     }
@@ -598,6 +626,15 @@
      "type": "accept",
      "questId": 830,
      "label": "The Admiral's Orders"
+    },
+    {
+     "type": "xp",
+     "level": 7,
+     "extra": 2400,
+     "label": "Kill Kul Tiras until you're 2,100 XP short of 8",
+     "mobId": 3129,
+     "mobName": "Kul Tiras Marine",
+     "mobLevel": 7
     }
    ],
    "conditions": [],
@@ -830,7 +867,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 2, Razor Hill (level ~7.9, 8.4 after the hand-ins):"
+       "t": "Town stop 2, Razor Hill (level ~7.5, 8 after the hand-ins):"
       }
      ]
     },
@@ -858,7 +895,7 @@
     {
      "segments": [
       {
-       "t": "Orgnil Soulscar: accept A Missing Hand (needs level 8: hand the others in first, they take you past 8)."
+       "t": "Orgnil Soulscar: accept A Missing Hand (needs level 8: hand the others in first, they take you there)."
       }
      ]
     },
@@ -1220,7 +1257,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 3, Razor Hill (level ~8.4), on your way south:"
+       "t": "Town stop 3, Razor Hill (level ~8.2), on your way south:"
       }
      ]
     },
@@ -1242,6 +1279,13 @@
      "segments": [
       {
        "t": "Don't do This Fruit Could Bite Back or Encroachment yet: the Razormane Battleguards are 9-10. You pass their camp on the way north at ~10."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brakk's campfire on the road south (52.0, 47.3): accept Camping 101: First Aid (you trained it at stop 1). It's handed in at your next stop in town."
       }
      ]
     }
@@ -1281,6 +1325,21 @@
      "type": "accept",
      "questId": 99051,
      "label": "Threat from Below"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 52.02,
+      "y": 47.3,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97903,
+     "label": "Camping 101: First Aid"
     }
    ],
    "conditions": [],
@@ -1288,6 +1347,10 @@
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97903",
+     "label": "Wowhead quest 97903 (Camping 101: First Aid)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=825",
