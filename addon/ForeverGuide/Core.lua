@@ -67,6 +67,7 @@ local DB_DEFAULTS = {
     minimap = { angle = 200, hide = false },
     arrow = true,
     routeStyle = "balanced",
+    dungeons = false,
     scale = 1,
     lock = false,
 }
@@ -77,6 +78,8 @@ local CHAR_DEFAULTS = {
     skipped = {},
     postponed = {},
     catchup = {},
+    abandoned = {}, -- quest id -> true
+    flights = {}, -- known taxi node name -> true
     tracker = {},
 }
 
@@ -149,7 +152,21 @@ end
 local frame = CreateFrame("Frame")
 NS.eventFrame = frame
 if NS.eventAllowed("ADDON_LOADED") then frame:RegisterEvent("ADDON_LOADED") end
-frame:SetScript("OnEvent", function(self, event, arg1)
+
+-- Event bus: several handlers per event; events the client lacks are not registered.
+local handlers = {}
+function NS.on(event, fn)
+    if not NS.eventAllowed(event) then return false end
+    if not handlers[event] then
+        handlers[event] = {}
+        frame:RegisterEvent(event)
+    end
+    handlers[event][#handlers[event] + 1] = fn
+    return true
+end
+
+frame:SetScript("OnEvent", function(self, event, arg1, ...)
+    for _, fn in ipairs(handlers[event] or {}) do NS.safe(fn, arg1, ...) end
     if event == "ADDON_LOADED" and arg1 == ADDON_NAME then
         initDB()
         self:UnregisterEvent("ADDON_LOADED")

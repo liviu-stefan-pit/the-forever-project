@@ -40,16 +40,20 @@ Three research passes (existing guide addons, the Forever client API, this repo)
 | Forever (Interface 16001, `WOW_PROJECT_ID` 18) uses the **Mainline `C_*` API**, not Classic Era. `GetQuestLogTitle`, `GetQuestsCompleted`, `IsQuestComplete`, `GetQuestLogLeaderBoard`, `SetMinResize` **do not exist**. | Use `C_QuestLog.*`, `SetResizeBounds`, `MenuUtil`. Feature-detect everything. | `addon/AdventureLog/API_REFERENCE.md`; Blizzard UI source, `forever` branch |
 | `UnitPosition("player")` → world north, world west, z, instance. `GetPlayerFacing()` → radians CCW from north, nilable. `C_Map.GetWorldPosFromMapPos` and `C_Map.GetMapWorldSize` exist. | Arrow math in world yards (§6). | API docs; `GuideWebExport.lua:82–124` already builds the same map rects as HereBeDragons |
 | `QUEST_ACCEPTED` has **one** arg (questID). `QUEST_TURNED_IN` can arrive late **or never**. `QUEST_LOG_UPDATE` can fire every second. | Coalesce events; confirm turn-ins via `QUEST_REMOVED` + `C_QuestLog.IsQuestFlaggedCompleted`. | Questie's Forever notes |
-| Zephras Isle and Darkspear Islands are separate instances; their map rects are all zeros. | No arrow there; show coordinates + "on the minimap" text. | Questie Forever notes |
+| Zephras Isle (2521) is a separate instance (2991) with a **real map rect**, 5562.5 x 3708.3 yd; Questie's notes said all zeros. `UnitPosition` there is untested. Darkspear Islands (zero rect per Questie) is unprobed. | Decide by testing for a zero or missing rect, never by zone name. Before release, check the Zephras arrow with a probe taken there (§6.1 check). | Probe 2026-11-29; Questie Forever notes |
 | SavedVariables can fail to restore on a cold start (reproduced by Questie on an earlier build); writes before `ADDON_LOADED` get overwritten. | Initialise in `ADDON_LOADED`; defaults merge; never trust a table to exist. | Questie `docs/saved-variables-investigation.md` |
 | `Texture:SetRotation` exists. | One arrow texture rotated, no 108-frame sprite sheet. | API docs |
 | Addon Compartment exists on Forever. | Free extra entry point via the TOC. | Blizzard UI source |
 | Licences: TomTom, Guidelime "All Rights Reserved"; RXP CC BY-NC-SA; WoW-Pro CC BY-NC-ND; LibDBIcon GPLv2+ (status unclear); HereBeDragons BSD. | **Write everything ourselves**, learn only. No libraries, like our other two addons. Own art (no Blizzard assets, CONTRIBUTING rule). | Licence files of each project |
 
-**Still to confirm on a live client** (a 10-minute probe in phase 0): sign of `GetPlayerFacing` and
-`SetRotation`, `UnitPosition` inside the starting zones, `C_Map.GetMapWorldSize` for 1411/1412/1413/1420/1421,
-minimap radius, `MenuUtil` and `SetResizeBounds` presence. We extend `addon/AdventureLog/Probe.lua`-style
-checks into a `/fg probe` command so any tester can send us the output.
+**Confirmed on a live client** (1.60.1 build 71139, 2026-11-29, `/fg probe`, full output in
+`research/client-probes/2026-11-29-durotar-troll-warrior.md`): `GetPlayerFacing` is CCW from north; positive
+`SetRotation` is CCW (no sign flip in Geo); the §6.1 map-to-world formula is within 0.01 yd of `UnitPosition`
+in the Valley of Trials; rects for 1411/1412/1413/1420/1421/1454/1456/1458 are usable; the minimap frame is
+198 x 198 units; `MenuUtil` and `SetResizeBounds` exist, `SetMinResize` does not.
+
+**Still to confirm:** `UnitPosition` on Zephras Isle, the Darkspear Islands rect, the minimap radius in yards,
+and the §6.3 test with a target 50 yd east (needs the phase 3 arrow).
 
 ---
 
@@ -189,7 +193,7 @@ north. dW = +347.6 yd, dN = −228.8 yd → **416 yd**, bearing **123°** CCW fr
 | Within 10 yd (leave at 15 yd, 2 samples) | "Here" check mark; the task can auto-complete if it's a travel task |
 | Target on another continent | No arrow: "Go to Tirisfal Glades (Eastern Kingdoms) — take the zeppelin" |
 | Instance, taxi, no facing, no position, secret value | Arrow hidden, text + coordinates only |
-| Zephras Isle / Darkspear Islands (zero rects) | Coordinates + "see minimap" |
+| Zero or missing map rect (Darkspear Islands, per Questie) | Coordinates + "see minimap" |
 
 ### 6.3 Verification
 - Unit tests for Geo (pure functions) with fixed rects, including all four quadrants and the worked example.
@@ -349,6 +353,10 @@ for bug reports) · `/fg perf` (memory + timing) · `/fg start <level>` (start a
 | Arrow update | ≤ 20 Hz, < 0.02 ms per tick, 0 allocations |
 | Quest event burst (e.g. 10 accepts) | one recompute, < 2 ms |
 | Garbage per minute while running | ~0 KB from our code |
+
+**Memory readings** (live client, Troll Warrior, Durotar): 1519.7 KB on 2026-11-29 in the phase 0 probe
+(window open, no garbage collection); **956 KB** with phase 2 after `/reload` and `collectgarbage("collect")`,
+probe window closed. Inside the budget, with 68 KB left for phases 3 to 5: measure again after each phase.
 
 **Techniques**
 1. **No OnUpdate unless needed.** The arrow frame sets `OnUpdate` in `OnShow` and clears it in `OnHide`; hidden
