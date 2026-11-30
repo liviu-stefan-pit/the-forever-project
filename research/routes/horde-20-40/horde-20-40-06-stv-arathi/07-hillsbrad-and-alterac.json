@@ -270,16 +270,13 @@
    "verified": true
   },
   {
-   "id": "horde-20-40:accept-93680",
-   "tags": {
-    "optional": true
-   },
+   "id": "horde-20-40:accept-503",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "[Forever-new] Pick up Key to the City from Magus Wordeen Voidglare in Hillsbrad Foothills.",
-       "kind": "friendly"
+       "t": "Krusk (Tarren Mill, 63.2, 20.7): accept Gol'dir."
       }
      ]
     }
@@ -289,46 +286,89 @@
      "type": "goto",
      "at": {
       "mapId": 1424,
+      "x": 63.24,
+      "y": 20.66,
       "zone": "Hillsbrad Foothills",
-      "x": 61.6,
-      "y": 20.85,
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 93680,
-     "label": "Key to the City"
+     "questId": 503,
+     "label": "Gol'dir"
     }
    ],
    "conditions": [],
-   "section": "Alterac Mountains",
-   "tips": [
-    {
-     "kind": "general",
-     "text": "This is a WoW Forever-new quest (id 93680, not in Classic Era). Use it if it is on your path, but treat the details as unverified until it is spot-checked in game.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-       "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-      },
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-       "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 0.5,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "horde-20-40:complete-503",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Syndicate camp in Alterac (57-64, 40-49): Jailor Borhuin (37, around 60.4, 43.8) carries the key. Free Gol'dir (60.0, 43.7), turn in Gol'dir to him and accept Blackmoore's Legacy."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1416,
+      "x": 60.4,
+      "y": 43.8,
+      "zone": "Alterac Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 503,
+     "label": "Gol'dir"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1416,
+      "x": 59.96,
+      "y": 43.74,
+      "zone": "Alterac Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 503,
+     "label": "Gol'dir"
+    },
+    {
+     "type": "accept",
+     "questId": 506,
+     "label": "Blackmoore's Legacy"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false
@@ -431,6 +471,48 @@
     }
    ],
    "verified": true
+  },
+  {
+   "id": "horde-20-40:turnin-506",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Krusk (Tarren Mill, 63.2, 20.7): turn in Blackmoore's Legacy."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 63.24,
+      "y": 20.66,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 506,
+     "label": "Blackmoore's Legacy"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
   },
   {
    "id": "horde-20-40:turnin-518",
@@ -698,70 +780,6 @@
     }
    ],
    "verified": true
-  },
-  {
-   "id": "horde-20-40:complete-93680",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "[Forever-new] Finish the work for Key to the City — Grimy Key."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1424,
-      "zone": "Hillsbrad Foothills",
-      "x": 61.6,
-      "y": 20.85,
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 93680,
-     "objective": 1,
-     "label": "Key to the City"
-    }
-   ],
-   "conditions": [],
-   "section": "Alterac Mountains",
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever-new quest 93680. Coordinates come from the quest database; leave this unverified until it is played.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-       "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-      },
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-       "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": false
   },
   {
    "id": "horde-20-40:turnin-520",
@@ -1148,118 +1166,6 @@
    "verified": false
   },
   {
-   "id": "horde-20-40:complete-95534",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "[Forever-new] Finish the work for Strahnbrad Mystery — Singed Note.",
-       "kind": "loot"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1424,
-      "zone": "Hillsbrad Foothills",
-      "x": 48.64,
-      "y": 59.01,
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 95534,
-     "objective": 1,
-     "label": "Strahnbrad Mystery"
-    }
-   ],
-   "conditions": [],
-   "section": "Alterac Mountains",
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever-new quest 95534. Coordinates come from the quest database; leave this unverified until it is played.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-       "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-      },
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-       "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "horde-20-40:turnin-95534",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "[Forever-new] Turn in Strahnbrad Mystery to Kundric Zanden in Hillsbrad Foothills.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1424,
-      "zone": "Hillsbrad Foothills",
-      "x": 48.64,
-      "y": 59.01,
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95534,
-     "label": "Strahnbrad Mystery"
-    }
-   ],
-   "conditions": [],
-   "section": "Alterac Mountains",
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": false
-  },
-  {
    "id": "horde-20-40:turnin-495",
    "tags": {},
    "text": [
@@ -1348,53 +1254,6 @@
     }
    ],
    "verified": true
-  },
-  {
-   "id": "horde-20-40:turnin-93680",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "[Forever-new] Turn in Key to the City to Magus Wordeen Voidglare in Hillsbrad Foothills.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1424,
-      "zone": "Hillsbrad Foothills",
-      "x": 61.6,
-      "y": 20.85,
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 93680,
-     "label": "Key to the City"
-    }
-   ],
-   "conditions": [],
-   "section": "Alterac Mountains",
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": false
   }
  ]
 }

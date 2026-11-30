@@ -1,0 +1,656 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-05-desolace",
+ "title": "Orgrimmar, Tarren Mill and Hammerfall",
+ "steps": [
+  {
+   "id": "horde-20-40-05-desolace:arrive",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: Thousand Needles, by the flights to Thunder Bluff and Orgrimmar, level ~30.5."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: you are in Orgrimmar. The inn and two quests are here: Innkeeper Gryshka (54.1, 68.4), then Craven Drok (51.3, 45.9)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: no open quests of this line. Hearthstone at Freewind Post; it moves to Orgrimmar now."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Town stop 1 in Orgrimmar (next step), then the zeppelin to Undercity and the flight to Tarren Mill."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 54.1,
+      "y": 68.41,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [],
+   "verified": false
+  },
+  {
+   "id": "horde-20-40:accept-1431",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Orgrimmar (level ~30.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Gryshka (inn, 54.1, 68.4): set your hearthstone here. It brings you back from Hillsbrad and later from Desolace."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Craven Drok (51.3, 45.9): accept Alliance Relations."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keldran (Cleft of Shadow, 22.6, 52.6): turn in Alliance Relations. Accept Alliance Relations. You carry it to Desolace later."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 30 spells if you have not. Take the zeppelin to Tirisfal and walk into Undercity."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 54.1,
+      "y": 68.41,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Orgrimmar"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 51.3,
+      "y": 45.9,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1431,
+     "label": "Alliance Relations"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 22.56,
+      "y": 52.63,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1431,
+     "label": "Alliance Relations"
+    },
+    {
+     "type": "accept",
+     "questId": 1432,
+     "label": "Alliance Relations"
+    },
+    {
+     "type": "fly",
+     "label": "Zeppelin to Tirisfal Glades"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1431",
+     "label": "Wowhead quest 1431 (Alliance Relations)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1432",
+     "label": "Wowhead quest 1432 (Alliance Relations)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "horde-20-40-05-desolace:undercity",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Undercity (level ~30.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fly to Tarren Mill from Michael Garrett (63.3, 48.6)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 63.25,
+      "y": 48.56,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Tarren Mill"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "horde-20-40:accept-544",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, Tarren Mill (level ~30.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magus Wordeen Voidglare (61.6, 20.9): accept Prison Break In, Key to the City."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keeper Bel'varil (61.5, 20.9): accept Stone Tokens."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krusk (63.2, 20.7): accept Infiltration."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tallow (61.9, 19.6): accept The Hammer May Fall."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Arathi comes first. You are back here at about 31."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 61.6,
+      "y": 20.85,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 544,
+     "label": "Prison Break In"
+    },
+    {
+     "type": "accept",
+     "questId": 93680,
+     "label": "Key to the City"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 61.5,
+      "y": 20.93,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 556,
+     "label": "Stone Tokens"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 63.24,
+      "y": 20.66,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 533,
+     "label": "Infiltration"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 61.87,
+      "y": 19.57,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 676,
+     "label": "The Hammer May Fall"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=544",
+     "label": "Wowhead quest 544 (Prison Break In)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=93680",
+     "label": "Wowhead quest 93680 (Key to the City)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=556",
+     "label": "Wowhead quest 556 (Stone Tokens)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=533",
+     "label": "Wowhead quest 533 (Infiltration)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=676",
+     "label": "Wowhead quest 676 (The Hammer May Fall)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:to-arathi",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Run east from Tarren Mill, through Thoradin's Wall and along the Arathi road to Hammerfall (level ~30.6), well clear of Refuge Pointe (46, 47)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1417,
+      "x": 73.02,
+      "y": 32.7,
+      "zone": "Arathi Highlands",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "horde-20-40:fp-2851",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Hammerfall (level ~30.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Urda (flight master, 73.0, 32.7): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gor'mul (72.6, 33.9): accept Hammerfall."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave Call to Arms: its Headhunters are 34-35. The next guide does it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1417,
+      "x": 73.02,
+      "y": 32.7,
+      "zone": "Arathi Highlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Hammerfall flight path",
+     "place": "Hammerfall"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1417,
+      "x": 72.64,
+      "y": 33.93,
+      "zone": "Arathi Highlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 655,
+     "label": "Hammerfall"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=655",
+     "label": "Wowhead quest 655 (Hammerfall)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "horde-20-40:accept-671",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hammerfall, on the south side:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tor'gan (74.7, 36.3): turn in Hammerfall. Accept Foul Magics, Raising Spirits."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Doctor Gregory Victor (73.4, 36.9): accept Silky Sutures."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1417,
+      "x": 74.72,
+      "y": 36.29,
+      "zone": "Arathi Highlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 655,
+     "label": "Hammerfall"
+    },
+    {
+     "type": "accept",
+     "questId": 671,
+     "label": "Foul Magics"
+    },
+    {
+     "type": "accept",
+     "questId": 672,
+     "label": "Raising Spirits"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1417,
+      "x": 73.41,
+      "y": 36.89,
+      "zone": "Arathi Highlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97539,
+     "label": "Silky Sutures"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=655",
+     "label": "Wowhead quest 655 (Hammerfall)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=671",
+     "label": "Wowhead quest 671 (Foul Magics)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=672",
+     "label": "Wowhead quest 672 (Raising Spirits)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97539",
+     "label": "Wowhead quest 97539 (Silky Sutures)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  },
+  {
+   "id": "horde-20-40:to-deathstalker-13155",
+   "tags": {
+    "dungeonPart": "turnin"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "With dungeons on, meet the Deathstalker Agent on the hill above the Dragonmaw camp in Wetlands. This is the Dragonmaw Rumors handoff outside Excavation Site, not a solo overworld quest."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1437,
+      "zone": "Wetlands",
+      "x": 51.4,
+      "y": 59.2,
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "section": "Arathi Highlands",
+   "dungeon": {
+    "name": "Excavation Site: Wetlands",
+    "levels": [
+     24,
+     29
+    ]
+   },
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 13155,
+     "name": "Deathstalker Agent",
+     "at": {
+      "mapId": 1437,
+      "zone": "Wetlands",
+      "x": 51.4,
+      "y": 59.2
+     },
+     "service": "questGiver",
+     "sources": [
+      {
+       "url": "https://warcraft.wiki.gg/wiki/Excavation_Site:_Wetlands",
+       "label": "Deathstalker Agent has no Questie spawn; Wetlands 51.4, 59.2 is the reported hill above the Dragonmaw camp"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "minutes": 8,
+   "sources": [
+    {
+     "url": "https://warcraft.wiki.gg/wiki/Excavation_Site:_Wetlands",
+     "label": "Deathstalker Agent has no Questie spawn; Wetlands 51.4, 59.2 is the reported hill above the Dragonmaw camp"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

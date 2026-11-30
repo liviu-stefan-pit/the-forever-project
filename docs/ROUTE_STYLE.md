@@ -1,4 +1,4 @@
-# Route style and merge points (levels 1–30)
+# Route style and merge points (levels 1–35)
 
 One solo leveling route, written the same way everywhere. Goal: fastest safe leveling. Gold and gear planning come
 later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_SCHEMA.md) and, for how one guide leads into the next,
@@ -15,9 +15,10 @@ later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_
 | `tirisfal-1-12` | 1 | 12–13, road south | `silverpine-11-15` |
 | `silverpine-11-15` | 12–13 | about 16, zeppelin to Orgrimmar | Barrens entry C |
 | `barrens-12-20` | 12 (A), 14 (B), 16 (C) | 20, Camp Taurajo | `horde-20-40-01-barrens-a` |
-| `horde-20-40-01` … `04` | 20 | 30, leaving the Shimmering Flats | `horde-20-40-05-desolace` |
+| `horde-20-40-01` … `04` | 20 | 30, Orgrimmar | `horde-20-40-05-desolace` |
+| `horde-20-40-05-desolace` | 30, Orgrimmar | 35, Grom'gol | `horde-20-40-06-stv-arathi` |
 
-Any race may play any starting zone. From 20 on there is one line for everyone and it stays on Kalimdor.
+Any race may play any starting zone. From 20 on there is one line for everyone.
 
 ## Level spikes: the hard rule
 

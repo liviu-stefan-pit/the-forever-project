@@ -1,0 +1,410 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-05-desolace",
+ "title": "Booty Bay and Grom'gol",
+ "steps": [
+  {
+   "id": "horde-20-40:fp-2858",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Take the boat from the end of Ratchet's pier to Booty Bay. Town stop 20, Booty Bay (level ~33.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gringer (flight master, 26.9, 77.1): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krazek (26.9, 77.2): accept Investigate the Camp."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kebok (27.0, 77.1): accept Bloodscalp Ears, Hostile Takeover."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Crank Fizzlebub (27.1, 77.2): accept Singing Blue Shards."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tokal (27.0, 77.3): turn in On the Lam. Accept Cherry for Your Thoughts?. Buy a Cherry Grog from Nixxrax Fillamug beside her (27.0, 77.2) and give it to her."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Drizzlik (28.3, 77.6): accept Supply and Demand."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "fly",
+     "label": "Boat to Booty Bay"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.87,
+      "y": 77.1,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Booty Bay flight path",
+     "place": "Booty Bay"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.95,
+      "y": 77.21,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 201,
+     "label": "Investigate the Camp"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27,
+      "y": 77.13,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 189,
+     "label": "Bloodscalp Ears"
+    },
+    {
+     "type": "accept",
+     "questId": 213,
+     "label": "Hostile Takeover"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.12,
+      "y": 77.21,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 605,
+     "label": "Singing Blue Shards"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.98,
+      "y": 77.29,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 79235,
+     "label": "On the Lam"
+    },
+    {
+     "type": "accept",
+     "questId": 79236,
+     "label": "Cherry for Your Thoughts?"
+    },
+    {
+     "type": "complete",
+     "questId": 79236,
+     "label": "Cherry for Your Thoughts?"
+    },
+    {
+     "type": "turnin",
+     "questId": 79236,
+     "label": "Cherry for Your Thoughts?"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 28.29,
+      "y": 77.59,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 575,
+     "label": "Supply and Demand"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=201",
+     "label": "Wowhead quest 201 (Investigate the Camp)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=189",
+     "label": "Wowhead quest 189 (Bloodscalp Ears)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=213",
+     "label": "Wowhead quest 213 (Hostile Takeover)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=605",
+     "label": "Wowhead quest 605 (Singing Blue Shards)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=79235",
+     "label": "Wowhead quest 79235 (On the Lam)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=79236",
+     "label": "Wowhead quest 79236 (Cherry for Your Thoughts?)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=575",
+     "label": "Wowhead quest 575 (Supply and Demand)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 14
+  },
+  {
+   "id": "horde-20-40:fp-1387",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Run north out of Booty Bay and stay on the road all the way to Grom'gol, about 8 minutes. Most of what lives beside it is well above you (37-43). Do not stop to fight."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Town stop 21, Grom'gol Base Camp (level ~33.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thysta (flight master, 32.5, 29.4): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Thulbek (inn, 31.5, 29.8): set your hearthstone here."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nimboya (32.2, 27.7): accept Hunt for Yenniku, Trollbane. Trollbane goes to Hammerfall in the next guide."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kin'weelay (32.3, 27.7): accept Bloody Bone Necklaces. The necklaces fill up slowly; they are handed in with the next guide."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Commander Aggro'gosh (32.2, 28.9): accept The Defense of Grom'gol."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gemmil (32.8, 28.4): accept Weed Whacked."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.54,
+      "y": 29.35,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Grom'gol flight path",
+     "place": "Grom'gol"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 31.49,
+      "y": 29.75,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Grom'gol"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.16,
+      "y": 27.72,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 581,
+     "label": "Hunt for Yenniku"
+    },
+    {
+     "type": "accept",
+     "questId": 638,
+     "label": "Trollbane"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.27,
+      "y": 27.71,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 596,
+     "label": "Bloody Bone Necklaces"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.17,
+      "y": 28.9,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 568,
+     "label": "The Defense of Grom'gol"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.78,
+      "y": 28.44,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97453,
+     "label": "Weed Whacked"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=581",
+     "label": "Wowhead quest 581 (Hunt for Yenniku)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=638",
+     "label": "Wowhead quest 638 (Trollbane)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=596",
+     "label": "Wowhead quest 596 (Bloody Bone Necklaces)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=568",
+     "label": "Wowhead quest 568 (The Defense of Grom'gol)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97453",
+     "label": "Wowhead quest 97453 (Weed Whacked)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  }
+ ]
+}

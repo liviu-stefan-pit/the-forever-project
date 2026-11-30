@@ -1,0 +1,626 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-05-desolace",
+ "title": "Shadowprey Village and the coast",
+ "steps": [
+  {
+   "id": "horde-20-40:accept-79229",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Going west (level ~32.5), pass the north-west edge of the Kodo Graveyard:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Extinguished Campfire (47.5, 54.6): accept Highway Robbery."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 47.53,
+      "y": 54.61,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 79229,
+     "label": "Highway Robbery"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=79229",
+     "label": "Wowhead quest 79229 (Highway Robbery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:turnin-1368",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, about 4 minutes off the road: makes you Friendly with the Gelkis, for their weapon quests at 35-39. The Magram will hate you. 1,050 XP."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gurda Wildmane (Ghost Walker Post, before you leave, 56.3, 59.7): accept Buying Friendship: Gelkis, Gelkis Alliance."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Molkar (Gelkis Village, 35.7, 92.2): turn in Buying Friendship: Gelkis. He takes the Totem Tote. Do not kill Gelkis on the way in."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Uthek the Wise (Gelkis Village, 36.2, 79.2): turn in Gelkis Alliance."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 56.29,
+      "y": 59.68,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94873,
+     "label": "Buying Friendship: Gelkis"
+    },
+    {
+     "type": "accept",
+     "questId": 1368,
+     "label": "Gelkis Alliance"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 35.68,
+      "y": 92.23,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94873,
+     "label": "Buying Friendship: Gelkis"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 36.22,
+      "y": 79.25,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1368,
+     "label": "Gelkis Alliance"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=94873",
+     "label": "Wowhead quest 94873 (Buying Friendship: Gelkis)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1368",
+     "label": "Wowhead quest 1368 (Gelkis Alliance)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:turnin-97265",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 14, Shadowprey Village (level ~32.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Aka'rai (25.3, 67.0): turn in Hate the Hatefury."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Drulzegar Skraghook (23.3, 72.9): accept Other Fish to Fry."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jinar'Zillen (22.4, 73.1): ask for the Bloodbelly Fish (Catch of the Day). If he wants something first, the fish can wait for your next stop here."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 25.32,
+      "y": 67.05,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97265,
+     "label": "Hate the Hatefury"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 23.32,
+      "y": 72.87,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6143,
+     "label": "Other Fish to Fry"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 22.45,
+      "y": 73.12,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5386,
+     "label": "Catch of the Day"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97265",
+     "label": "Wowhead quest 97265 (Hate the Hatefury)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6143",
+     "label": "Wowhead quest 6143 (Other Fish to Fry)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5386",
+     "label": "Wowhead quest 5386 (Catch of the Day)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:complete-6142",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 9, the beach from 25, 48 north to 35, 28, level ~32.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Clam Bait: 10 pieces of meat from the Giant Softshell Clams in the shallows, from 24.6, 44.1 to 34, 27. Enraged Reef Crawlers (30-32) drop it too."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Claim Rackmore's Treasure!, silver key: Drysnap Crawlers (33-34) on the beach at 31-35, 28-36."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 25.4,
+      "y": 47.8,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6142,
+     "label": "Clam Bait"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6142",
+     "label": "Wowhead quest 6142 (Clam Bait)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "horde-20-40:complete-6143",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 10, the Slitherblade naga (30-39, 17-29), level ~32.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Other Fish to Fry: 7 Slitherblade Naga (32-33) at 35-39, 20-28 and 5 Sorceresses (32-33) at 31-36, 17-29. The golden key for Rackmore's chest drops from all of them."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then 7 Slitherblade Myrmidons (34-35) at 30-34, 17-24. Pull them one at a time."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Corrupter: one Oracle Crystal from a Slitherblade Oracle (34-35, at 33, 22, then 31.6, 15.6)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 32.8 (about 31 kills on the naga, 32-35). Spawn points: 17. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 36.5,
+      "y": 23,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 32,
+      "y": 18.5,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6143,
+     "label": "Other Fish to Fry"
+    },
+    {
+     "type": "complete",
+     "questId": 6161,
+     "label": "Claim Rackmore's Treasure!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 32.97,
+      "y": 22.12,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1482,
+     "label": "The Corrupter"
+    },
+    {
+     "type": "xp",
+     "level": 32,
+     "label": "Leave at level 32.8. Kill Slitherblade Naga until then; skip it if you are already there.",
+     "mobId": 4711,
+     "mobName": "Slitherblade Naga",
+     "mobLevel": 32,
+     "extra": 43600
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6143",
+     "label": "Wowhead quest 6143 (Other Fish to Fry)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6161",
+     "label": "Wowhead quest 6161 (Claim Rackmore's Treasure!)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1482",
+     "label": "Wowhead quest 1482 (The Corrupter)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "horde-20-40:turnin-6161",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "With both keys, swim to Ranazjar Isle (level ~32.8). Keep away from the Tidehunters and Sea Witches (35-37):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rackmore's Chest (on the isle, 30.0, 8.7): turn in Claim Rackmore's Treasure!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Azore Aldamort (Ethel Rethor, on the way back, 38.9, 27.2): turn in Sceptre of Light. Skip his Book of the Ancients (the naga lord is 38)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 30,
+      "y": 8.71,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6161,
+     "label": "Claim Rackmore's Treasure!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 38.88,
+      "y": 27.16,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5741,
+     "label": "Sceptre of Light"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6161",
+     "label": "Wowhead quest 6161 (Claim Rackmore's Treasure!)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5741",
+     "label": "Wowhead quest 5741 (Sceptre of Light)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "horde-20-40:turnin-6143",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Run south. Town stop 15, Shadowprey Village (level ~32.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mai'Lahii (22.6, 72.0): turn in Clam Bait."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Drulzegar Skraghook (23.3, 72.9): turn in Other Fish to Fry."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Take the Bloodbelly Fish from Jinar'Zillen (22.5, 73.1) if you don't have it. Leave Hand of Iruxos here (38)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 22.64,
+      "y": 71.97,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6142,
+     "label": "Clam Bait"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 23.32,
+      "y": 72.87,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6143,
+     "label": "Other Fish to Fry"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6142",
+     "label": "Wowhead quest 6142 (Clam Bait)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6143",
+     "label": "Wowhead quest 6143 (Other Fish to Fry)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  }
+ ]
+}
