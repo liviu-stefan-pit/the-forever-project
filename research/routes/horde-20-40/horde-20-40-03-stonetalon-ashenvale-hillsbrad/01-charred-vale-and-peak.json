@@ -1,0 +1,902 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-03-stonetalon-ashenvale-hillsbrad",
+ "title": "Charred Vale and Stonetalon Peak",
+ "steps": [
+  {
+   "id": "horde-20-40:accept-6282",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Sun Rock Retreat (level ~24.6). The whole Charred Vale opens now:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Jayka (inn, 47.5, 62.1): set your hearthstone here."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Maggran Earthbinder (47.2, 61.2): accept Harpies Threaten, Bloodfury Trinkets."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tsunaman (47.4, 64.3): accept Elemental War."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tammra Windfield (47.5, 58.4): accept New Life."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Braelyn Firehand (45.9, 60.4): accept Cenarius' Legacy."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "At 25 pick your Legacy choice (Thrill of Adventure or Well Rested) and set it on your profile page."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.47,
+      "y": 62.13,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Sun Rock Retreat"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.2,
+      "y": 61.16,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6282,
+     "label": "Harpies Threaten"
+    },
+    {
+     "type": "accept",
+     "questId": 86576,
+     "label": "Bloodfury Trinkets"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.36,
+      "y": 64.25,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6393,
+     "label": "Elemental War"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.46,
+      "y": 58.38,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6381,
+     "label": "New Life"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 45.94,
+      "y": 60.42,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1087,
+     "label": "Cenarius' Legacy"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6282",
+     "label": "Wowhead quest 6282 (Harpies Threaten)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=86576",
+     "label": "Wowhead quest 86576 (Bloodfury Trinkets)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6393",
+     "label": "Wowhead quest 6393 (Elemental War)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6381",
+     "label": "Wowhead quest 6381 (New Life)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1087",
+     "label": "Wowhead quest 1087 (Cenarius' Legacy)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:turnin-6284",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Maggran Earthbinder (Sun Rock Retreat, 47.2, 61.2): turn in Arachnophobia."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.2,
+      "y": 61.16,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6284,
+     "label": "Arachnophobia"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6284",
+     "label": "Wowhead quest 6284 (Arachnophobia)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 0.5
+  },
+  {
+   "id": "horde-20-40:complete-6282-1",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 1, northern Charred Vale (30-38, 52-65), level ~24.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Harpies Threaten: 7 Bloodfury Harpies (23-24, 31, 59) and 7 Ambushers (23-24, 30, 62). Bloodfury Trinkets: start on 15 Glittering Sunstones, the same harpies drop them."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elemental War: start on 10 Incendrites from Rogue Flame Spirits (23-24, 37, 55) and Burning Ravagers (24-25, 31, 66)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 25 (about 43 kills on Bloodfury Windcallers, 24-25). The camp has 25 spawn points."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 30.93,
+      "y": 59.23,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 29.64,
+      "y": 62.62,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6282,
+     "label": "Harpies Threaten"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 37.34,
+      "y": 60.45,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6393,
+     "label": "Elemental War"
+    },
+    {
+     "type": "xp",
+     "level": 25,
+     "label": "Leave at level 25. Kill Bloodfury Windcaller until then; skip it if you are already there.",
+     "mobId": 4026,
+     "mobName": "Bloodfury Windcaller",
+     "mobLevel": 25
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6282",
+     "label": "Wowhead quest 6282 (Harpies Threaten)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6393",
+     "label": "Wowhead quest 6393 (Elemental War)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 22
+  },
+  {
+   "id": "horde-20-40:complete-6282-3",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 2, southern Charred Vale (26-36, 66-75), level ~25:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Harpies Threaten: 7 Slayers (25-26, 27, 70) and 7 Roguefeathers (25-26, 29, 70)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bloodfury Trinkets: finish the Glittering Sunstones on the same harpies."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "New Life: plant 10 Gaea Seeds in the Gaea Dirt Mounds (31.4, 68.5 to 36.1, 68.0)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elemental War: Burning Destroyers (26-27, 33, 74) finish the Incendrites."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 25.35 (about 50 kills on Storm Witches 26-27 and the basilisks, 25-28). The camp has 31 spawn points."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 26.79,
+      "y": 69.53,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 29.3,
+      "y": 70.31,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 86576,
+     "label": "Bloodfury Trinkets"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 31.36,
+      "y": 68.54,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 36.06,
+      "y": 67.96,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6381,
+     "label": "New Life"
+    },
+    {
+     "type": "xp",
+     "level": 25,
+     "label": "Leave at level 25.35. Kill Bloodfury Storm Witch until then; skip it if you are already there.",
+     "mobId": 4027,
+     "mobName": "Bloodfury Storm Witch",
+     "mobLevel": 27,
+     "extra": 11900
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=86576",
+     "label": "Wowhead quest 86576 (Bloodfury Trinkets)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6381",
+     "label": "Wowhead quest 6381 (New Life)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "horde-20-40:turnin-6282",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hearth to Sun Rock. Town stop 2 (level ~25.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Maggran Earthbinder (47.2, 61.2): turn in Harpies Threaten."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mor'rogal (47.2, 64.0): turn in Bloodfury Trinkets."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tsunaman (47.4, 64.3): turn in Elemental War."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tammra Windfield (47.5, 58.4): turn in New Life."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "hs",
+     "label": "Hearth to Sun Rock Retreat"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.2,
+      "y": 61.16,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6282,
+     "label": "Harpies Threaten"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.22,
+      "y": 64.04,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 86576,
+     "label": "Bloodfury Trinkets"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.36,
+      "y": 64.25,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6393,
+     "label": "Elemental War"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.46,
+      "y": 58.38,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6381,
+     "label": "New Life"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6282",
+     "label": "Wowhead quest 6282 (Harpies Threaten)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=86576",
+     "label": "Wowhead quest 86576 (Bloodfury Trinkets)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6393",
+     "label": "Wowhead quest 6393 (Elemental War)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6381",
+     "label": "Wowhead quest 6381 (New Life)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  },
+  {
+   "id": "horde-20-40:accept-6283",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional elite: the Bloodfury Ripper (26) is at your level and has adds. 2,100 XP, about 10 minutes back in the vale, better with help."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Maggran Earthbinder (Sun Rock Retreat, 47.2, 61.2): accept Bloodfury Bloodline."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bloodfury Ripper (30.8, 61.9): loot the remains, return to Maggran."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Maggran Earthbinder (Sun Rock Retreat, 47.2, 61.2): turn in Bloodfury Bloodline."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.2,
+      "y": 61.16,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6283,
+     "label": "Bloodfury Bloodline"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 30.75,
+      "y": 61.91,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6283,
+     "label": "Bloodfury Bloodline"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.2,
+      "y": 61.16,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6283,
+     "label": "Bloodfury Bloodline"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6283",
+     "label": "Wowhead quest 6283 (Bloodfury Bloodline)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "horde-20-40:complete-1087-1",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, Stonetalon Peak (33-46, 6-22), level ~25.6. Stay east of x = 33: the druids beyond it are elite."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Cenarius' Legacy: 4 Sons (24-25), 4 Daughters (23-25) and 4 Cenarion Botanists (23-24) around 35, 13."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jin'Zil's Forest Magic, all on the way in: 30 Courser Eyes (Antlered Coursers 22-23, 44, 20), 5 Stonetalon Sap (Sap Beasts 22-23, 36, 18), 5 Twilight Whiskers (Twilight Runners 23-24, 34, 11), 1 Fey Dragon Scale (24-25, 39.8, 13.8)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 25.85 (about 49 kills on the sap beasts, coursers and runners you still need, 22-25). The camp has 67 spawn points."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 35.44,
+      "y": 15.28,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 35.35,
+      "y": 12.1,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1087,
+     "label": "Cenarius' Legacy"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 44,
+      "y": 20,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 36,
+      "y": 18,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 39.77,
+      "y": 13.76,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1058,
+     "label": "Jin'Zil's Forest Magic"
+    },
+    {
+     "type": "xp",
+     "level": 25,
+     "label": "Leave at level 25.85. Kill Corrosive Sap Beast until then; skip it if you are already there.",
+     "mobId": 4021,
+     "mobName": "Corrosive Sap Beast",
+     "mobLevel": 25,
+     "extra": 28900
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1087",
+     "label": "Wowhead quest 1087 (Cenarius' Legacy)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1058",
+     "label": "Wowhead quest 1058 (Jin'Zil's Forest Magic)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "horde-20-40:turnin-1087",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Ride back to Sun Rock. Town stop 3 (level ~25.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Braelyn Firehand (45.9, 60.4): turn in Cenarius' Legacy. Skip Ordanus: he stands in Ashenvale and the rest of the chain is among elites."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Maggran Earthbinder (47.2, 61.2): accept Calling in the Reserves. It pays at the Great Lift."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 45.94,
+      "y": 60.42,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1087,
+     "label": "Cenarius' Legacy"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1442,
+      "x": 47.2,
+      "y": 61.16,
+      "zone": "Stonetalon Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5881,
+     "label": "Calling in the Reserves"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1087",
+     "label": "Wowhead quest 1087 (Cenarius' Legacy)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5881",
+     "label": "Wowhead quest 5881 (Calling in the Reserves)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  }
+ ]
+}

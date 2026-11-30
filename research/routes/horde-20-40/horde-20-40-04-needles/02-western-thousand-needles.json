@@ -1,0 +1,977 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-04-needles",
+ "title": "Western Thousand Needles",
+ "steps": [
+  {
+   "id": "horde-20-40:turnin-4865",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Ride west. Pesterhide Hyenas (26-27) and Needles Cougars (27-28) line the road: kill what is in the way. Town stop 4, Whitereach Post (level ~28.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Motega Firemane (21.5, 32.4): turn in Serpent Wild. Accept Sacred Fire."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kanati Greycloud (21.3, 32.1): turn in Assassination Plot."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Be 28.45 before Highperch (about 48 kills on the cougars around the camp). The camp has 41 spawn points."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 21.54,
+      "y": 32.35,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4865,
+     "label": "Serpent Wild"
+    },
+    {
+     "type": "accept",
+     "questId": 5062,
+     "label": "Sacred Fire"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 21.25,
+      "y": 32.06,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4881,
+     "label": "Assassination Plot"
+    },
+    {
+     "type": "xp",
+     "level": 28,
+     "label": "Leave at level 28.45. Kill Needles Cougar until then; skip it if you are already there.",
+     "mobId": 4124,
+     "mobName": "Needles Cougar",
+     "mobLevel": 28,
+     "extra": 18630
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4865",
+     "label": "Wowhead quest 4865 (Serpent Wild)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5062",
+     "label": "Wowhead quest 5062 (Sacred Fire)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4881",
+     "label": "Wowhead quest 4881 (Assassination Plot)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "horde-20-40-04-needles:escort-4966",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, needs no travel: Galak Assassins (27-28) attack Kanati together. 2,300 XP if you can take three at once."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kanati Greycloud (Whitereach Post, 21.3, 32.1): accept Protect Kanati Greycloud."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kanati Greycloud (Whitereach Post, 21.3, 32.1): turn in Protect Kanati Greycloud."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 21.25,
+      "y": 32.06,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4966,
+     "label": "Protect Kanati Greycloud"
+    },
+    {
+     "type": "complete",
+     "questId": 4966,
+     "label": "Protect Kanati Greycloud"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 21.25,
+      "y": 32.06,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4966,
+     "label": "Protect Kanati Greycloud"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4966",
+     "label": "Wowhead quest 4966 (Protect Kanati Greycloud)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:complete-5151",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional elite: the Enraged Panther (30) near Whitereach Post. Above you and elite, so only with help. 3,050 XP."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wizlo Bearingshiner (21.4, 32.6): accept Hypercapacitor Gizmo."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Enraged Panther (22.8, 24.6): loot the gizmo and the cage key."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wizlo Bearingshiner (21.4, 32.6): turn in Hypercapacitor Gizmo."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 21.43,
+      "y": 32.55,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5151,
+     "label": "Hypercapacitor Gizmo"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 22.76,
+      "y": 24.62,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5151,
+     "label": "Hypercapacitor Gizmo"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 21.43,
+      "y": 32.55,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5151,
+     "label": "Hypercapacitor Gizmo"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5151",
+     "label": "Wowhead quest 5151 (Hypercapacitor Gizmo)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "horde-20-40:complete-4767",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 2, Highperch and the north-west corner (10-19, 13-43), level ~28.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wind Rider: 10 Highperch Wyvern Eggs (17.6, 42.3 and around). Wyverns and Consorts are 28-29."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Steelsnap (30, around 17.8, 19.8): pull him away from other hyenas and loot the rib."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A New Ore Sample: one Unrefined Ore Sample from Gravelsnout Diggers (28-29, 11.9, 21.3). Surveyors (29-30) at 44, 39 and 64, 47 drop it too."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 28.65 (about 41 kills on Highperch Wyverns and Consorts). The camp has 22 spawn points."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 17.57,
+      "y": 42.25,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4767,
+     "label": "Wind Rider"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 17.79,
+      "y": 19.79,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1131,
+     "label": "Steelsnap"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 11.85,
+      "y": 21.31,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1153,
+     "label": "A New Ore Sample"
+    },
+    {
+     "type": "xp",
+     "level": 28,
+     "label": "Leave at level 28.65. Kill Highperch Wyvern until then; skip it if you are already there.",
+     "mobId": 4107,
+     "mobName": "Highperch Wyvern",
+     "mobLevel": 29,
+     "extra": 26910
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4767",
+     "label": "Wowhead quest 4767 (Wind Rider)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1131",
+     "label": "Wowhead quest 1131 (Steelsnap)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1153",
+     "label": "Wowhead quest 1153 (A New Ore Sample)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "horde-20-40:complete-5064",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, Darkcloud Pinnacle (31-40, 26-42), level ~28.7. Grimtotem are 25-28:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sacred Fire: 10 Incendia Agave (33.4, 32.9 and 36.6, 38.8). Boiling and Scalding Elementals there are 27-29."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Grimtotem Spying: the three Document Chests (39.3, 41.5, then 33.8, 40.0, then 31.8, 32.6)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED: Arnak Grimtotem (29, 38.1, 26.9): loot his hoof."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 28.85 (about 44 kills on Thundering Boulderkin, 28-29, and the elementals, 27-29). The camp has 38 spawn points."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 36.59,
+      "y": 38.77,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 33.37,
+      "y": 32.86,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5062,
+     "label": "Sacred Fire"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 39.34,
+      "y": 41.53,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 33.76,
+      "y": 39.99,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 31.79,
+      "y": 32.58,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5064,
+     "label": "Grimtotem Spying"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 38.11,
+      "y": 26.87,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5147,
+     "label": "WANTED: Arnak Grimtotem"
+    },
+    {
+     "type": "xp",
+     "level": 28,
+     "label": "Leave at level 28.85. Kill Boiling Elemental until then; skip it if you are already there.",
+     "mobId": 10757,
+     "mobName": "Boiling Elemental",
+     "mobLevel": 28,
+     "extra": 35190
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5062",
+     "label": "Wowhead quest 5062 (Sacred Fire)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5064",
+     "label": "Wowhead quest 5064 (Grimtotem Spying)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5147",
+     "label": "Wowhead quest 5147 (WANTED: Arnak Grimtotem)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 28
+  },
+  {
+   "id": "horde-20-40-04-needles:escort-4904",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional escort, about 10 minutes: Lakota walks down through the Grimtotem and is ambushed on the way. 2,350 XP, better with help."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lakota Windsong (next to Arnak, 38.0, 26.5): accept Free at Last."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thalia Amberhide (Freewind Post, 46.0, 51.6): turn in Free at Last."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 37.95,
+      "y": 26.45,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4904,
+     "label": "Free at Last"
+    },
+    {
+     "type": "complete",
+     "questId": 4904,
+     "label": "Free at Last"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 45.97,
+      "y": 51.61,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4904,
+     "label": "Free at Last"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4904",
+     "label": "Wowhead quest 4904 (Free at Last)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "horde-20-40:turnin-5064",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hearth to Freewind Post. Town stop 5 (level ~28.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Cliffwatcher Longhorn (45.7, 50.7): turn in Grimtotem Spying, WANTED: Arnak Grimtotem."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elu (44.9, 48.9): turn in Wind Rider."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "hs",
+     "label": "Hearth to Freewind Post"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 45.67,
+      "y": 50.74,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5064,
+     "label": "Grimtotem Spying"
+    },
+    {
+     "type": "turnin",
+     "questId": 5147,
+     "label": "WANTED: Arnak Grimtotem"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 44.93,
+      "y": 48.92,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4767,
+     "label": "Wind Rider"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5064",
+     "label": "Wowhead quest 5064 (Grimtotem Spying)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5147",
+     "label": "Wowhead quest 5147 (WANTED: Arnak Grimtotem)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4767",
+     "label": "Wowhead quest 4767 (Wind Rider)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "horde-20-40:complete-98070",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 4, Roguefeather Den (24-28, 50-57), level ~29:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stop the Screeching: 5 Screeching Harpies (28-29), 5 Roguefeathers (29-30) and 5 Windcallers (30)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stolen Freewind Supplies: 8 supplies lie in the same canyon (26.1, 54.8)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Be 29.25 before Grenka (about 40 kills on the harpies here). The camp has 23 spawn points."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Test of Endurance, last: Grenka Bloodscreech (31, 26.0, 55.4). Clear the harpies around her first."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 26.5,
+      "y": 53.5,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98070,
+     "label": "Stop the Screeching"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 26.08,
+      "y": 54.84,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98069,
+     "label": "Stolen Freewind Supplies"
+    },
+    {
+     "type": "xp",
+     "level": 29,
+     "label": "Leave at level 29.25. Kill Screeching Roguefeather until then; skip it if you are already there.",
+     "mobId": 4101,
+     "mobName": "Screeching Roguefeather",
+     "mobLevel": 30,
+     "extra": 11075
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 26,
+      "y": 55.4,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1150,
+     "label": "Test of Endurance"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98070",
+     "label": "Wowhead quest 98070 (Stop the Screeching)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98069",
+     "label": "Wowhead quest 98069 (Stolen Freewind Supplies)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1150",
+     "label": "Wowhead quest 1150 (Test of Endurance)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "horde-20-40:turnin-98070",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Ride back to Freewind Post. Town stop 6 (level ~29.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jandia (46.2, 51.5): turn in Stolen Freewind Supplies, Stop the Screeching."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 46.21,
+      "y": 51.51,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98069,
+     "label": "Stolen Freewind Supplies"
+    },
+    {
+     "type": "turnin",
+     "questId": 98070,
+     "label": "Stop the Screeching"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98069",
+     "label": "Wowhead quest 98069 (Stolen Freewind Supplies)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98070",
+     "label": "Wowhead quest 98070 (Stop the Screeching)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "horde-20-40:turnin-1150",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Dorn Plainstalker (the Weathered Nook, on the way east, 54.0, 41.5): turn in Test of Endurance. Skip Test of Strength (elite) and the Test of Lore errands."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 53.95,
+      "y": 41.49,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1150,
+     "label": "Test of Endurance"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1150",
+     "label": "Wowhead quest 1150 (Test of Endurance)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  }
+ ]
+}
