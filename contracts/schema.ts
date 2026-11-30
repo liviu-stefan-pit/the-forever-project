@@ -517,6 +517,8 @@ export interface Profile {
     xpMods?: XpMods;
   };
   steps: Record<string, { done: true; at: number } | { skipped: true; at: number }>;
+  /** Steps whose old tick a route rebuild took back: their old quests still count as met. */
+  reopened?: string[];
   /**
    * Level the character already had when it joined the guide (game import, first sync, created above 1).
    * Untracked errands below it count as done.
