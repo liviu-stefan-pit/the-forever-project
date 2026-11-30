@@ -4,34 +4,89 @@
  "title": "West trip: the vision, Bael'dun and Palemane Rock",
  "steps": [
   {
+   "id": "mulgore-1-12:complete-756",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren, on the vision walk: 6 Stalker Claws from Prairie Stalkers (7-8) and 6 Cougar Claws from Flatland Cougars (7-8), in the same field as the next step."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 44.9,
+      "y": 48.8,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 756,
+     "objective": 1,
+     "label": "Thunderhorn Totem"
+    },
+    {
+     "type": "complete",
+     "questId": 756,
+     "objective": 2,
+     "label": "Thunderhorn Totem"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=756",
+     "label": "Wowhead quest 756 (Thunderhorn Totem)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
    "id": "mulgore-1-12:101",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Zarlman Two-Moons: drink the Water of the Seers at the fire in front of him. Follow the vision north-west to Seer Wiserunner."
+       "t": "West trip (level ~7.2). Zarlman Two-Moons: drink the Water of the Seers at the fire in front of him and follow the vision north-west to Seer Wiserunner."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Plains on the way (around the Thunderhorn well): kill Prairie Stalkers for 6 Stalker Claws and Flatland Cougars for 6 Cougar Claws."
+       "t": "Plains on the way (42-50, 42-55): Swoops (7-9) for 8 Trophy Swoop Quills and a Swoop Gizzard, Flatland Cougars (7-8) for the Flatland Cougar Femur. Stalkers give the Prairie Wolf Heart if you still need it."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Same field: Swoops for 8 Trophy Swoop Quills and a Swoop Gizzard, Flatland Cougars for the Flatland Cougar Femur (Mazzranache)."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Seer Wiserunner: turn in Rite of Vision, accept Rite of Wisdom (that one is for the north trip at the end)."
+       "t": "Seer Wiserunner: turn in Rite of Vision, accept Rite of Wisdom (for Red Rocks)."
       }
      ]
     }
@@ -56,18 +111,6 @@
       "zone": "Mulgore",
       "exact": true
      }
-    },
-    {
-     "type": "complete",
-     "questId": 756,
-     "objective": 1,
-     "label": "Thunderhorn Totem"
-    },
-    {
-     "type": "complete",
-     "questId": 756,
-     "objective": 2,
-     "label": "Thunderhorn Totem"
     },
     {
      "type": "goto",
@@ -125,10 +168,6 @@
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=756",
-     "label": "Wowhead quest 756 (Thunderhorn Totem)"
-    },
-    {
      "url": "https://www.wowhead.com/classic/quest=761",
      "label": "Wowhead quest 761 (Swoop Hunting)"
     },
@@ -146,14 +185,14 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Our spawn data puts the stalkers, flatland cougars and swoops all together around 42-50, 42-55, which is exactly where the vision walks. Old steps pointed you there separately three times.",
+     "text": "Drop Mazzranache if one part won't come: it is 700 XP. Mazzranache himself (rare, 9) walks this field, but you don't need him, the parts drop from ordinary beasts.",
      "sources": [
       {
        "url": "https://github.com/Questie/QuestieDB",
@@ -161,18 +200,7 @@
       },
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "Mazzranache himself (rare, level 9) walks the same field. You don't need to kill him: his parts drop from ordinary beasts.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -186,7 +214,7 @@
     {
      "segments": [
       {
-       "t": "Windfury harpy camp just south of Wiserunner: kill Windfury Harpies and Wind Witches for 8 Windfury Talons."
+       "t": "Windfury harpy camp just south of Wiserunner: kill Windfury Harpies (7-8) and Wind Witches (8-9) for 8 Windfury Talons. Go for the Harpies first."
       }
      ]
     }
@@ -221,25 +249,14 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Wind Witches cast from range. Close the gap or kill them first.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "The harpy camp next to Wiserunner is on this trip. The old route used the south-east camp, which needed its own trip.",
+     "text": "Wind Witches cast from range. Close the gap or kill them first when they join a fight.",
      "sources": [
       {
        "url": "https://github.com/Questie/QuestieDB",
@@ -247,7 +264,7 @@
       },
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -261,14 +278,21 @@
     {
      "segments": [
       {
-       "t": "Bael'dun Digsite (south): kill Bael'dun Diggers and Appraisers for 5 Prospector's Picks."
+       "t": "Bael'dun Digsite (south): kill Bael'dun Diggers (7-8) and Appraisers (8-9) for 5 Prospector's Picks."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Use the picks at the forge in the digsite to turn them into 5 Broken Tools."
+       "t": "Use the picks at the forge in the digsite (33.1, 54.8) to turn them into 5 Broken Tools."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Level check: leave the digsite at 8. Tauren are there already; everyone else needs about 15 more dwarves."
       }
      ]
     }
@@ -299,6 +323,15 @@
      "questId": 746,
      "objective": 1,
      "label": "Dwarven Digging"
+    },
+    {
+     "type": "xp",
+     "level": 8,
+     "extra": 0,
+     "label": "Kill dwarves at the digsite until 8",
+     "mobId": 2989,
+     "mobName": "Bael'dun Digger",
+     "mobLevel": 8
     }
    ],
    "conditions": [],
@@ -313,7 +346,7 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false
@@ -400,22 +433,30 @@
    "tips": [
     {
      "kind": "general",
-     "text": "The escort NPC can despawn or stall; abandon and re-accept if it vanishes.",
+     "text": "Perith can stall or despawn. If he vanishes, abandon and take it again. The escort is a couple of minutes for 700 XP and is handed in to Cairne, whom you visit anyway. Skip it if he isn't there.",
      "sources": [
       {
-       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026",
-       "label": "D1: escort despawn tip for The Longwalkers"
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
     },
     {
      "kind": "general",
-     "text": "The Longwalkers is turned in to Cairne in Thunder Bluff, which you visit anyway. The escort is a couple of minutes for 700 XP, so both routes take it.",
+     "text": "Chakuyak is only 5-6. Snarlsnout (rare, 10) can walk Palemane Rock: leave him alone.",
      "sources": [
       {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -429,56 +470,49 @@
     {
      "segments": [
       {
-       "t": "Town stop 3 (level ~9). Hand in everything:"
+       "t": "Town stop 3, Bloodhoof Village (level ~8.8). Hand in everything:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Harken Windtotem: turn in Swoop Hunting."
+       "t": "Harken Windtotem (47.7, 62.7): turn in Swoop Hunting."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Mull Thunderhorn: turn in Thunderhorn Totem, accept Thunderhorn Cleansing."
+       "t": "Maur Raincaller (46.2, 60.8): turn in Mazzranache."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Maur Raincaller: turn in Mazzranache."
+       "t": "Yaw Sharpmane (46.9, 59.7): turn in Chakuyak."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Ruul Eagletalon: turn in Dangers of the Windfury."
+       "t": "Baine Bloodhoof (46.7, 63.4): turn in Dwarven Digging."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Baine Bloodhoof: turn in Dwarven Digging."
+       "t": "Ruul Eagletalon (46.5, 64.9): turn in Dangers of the Windfury."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Yaw Sharpmane: turn in Chakuyak."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Vira Younghoof: turn in Camping 101: First Aid if you're at First Aid 20."
+       "t": "Vira Younghoof (46.1, 64.0): turn in Camping 101: First Aid if you're at First Aid 20."
       }
      ]
     },
@@ -510,26 +544,6 @@
      "type": "goto",
      "at": {
       "mapId": 1412,
-      "x": 47.52,
-      "y": 63.58,
-      "zone": "Mulgore",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 756,
-     "label": "Thunderhorn Totem"
-    },
-    {
-     "type": "accept",
-     "questId": 758,
-     "label": "Thunderhorn Cleansing"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1412,
       "x": 46.23,
       "y": 60.8,
       "zone": "Mulgore",
@@ -545,16 +559,16 @@
      "type": "goto",
      "at": {
       "mapId": 1412,
-      "x": 46.54,
-      "y": 64.94,
+      "x": 46.93,
+      "y": 59.65,
       "zone": "Mulgore",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 743,
-     "label": "Dangers of the Windfury"
+     "questId": 96130,
+     "label": "Chakuyak"
     },
     {
      "type": "goto",
@@ -575,16 +589,16 @@
      "type": "goto",
      "at": {
       "mapId": 1412,
-      "x": 46.93,
-      "y": 59.65,
+      "x": 46.54,
+      "y": 64.94,
       "zone": "Mulgore",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 96130,
-     "label": "Chakuyak"
+     "questId": 743,
+     "label": "Dangers of the Windfury"
     },
     {
      "type": "goto",
@@ -617,6 +631,82 @@
      "label": "Wowhead quest 761 (Swoop Hunting)"
     },
     {
+     "url": "https://www.wowhead.com/classic/quest=766",
+     "label": "Wowhead quest 766 (Mazzranache)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=96130",
+     "label": "Wowhead quest 96130 (Chakuyak)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=746",
+     "label": "Wowhead quest 746 (Dwarven Digging)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=743",
+     "label": "Wowhead quest 743 (Dangers of the Windfury)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97931",
+     "label": "Wowhead quest 97931 (Camping 101: First Aid)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:turnin-756",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren: Mull Thunderhorn (47.5, 63.6): turn in Thunderhorn Totem, accept Thunderhorn Cleansing."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 47.52,
+      "y": 63.58,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 756,
+     "label": "Thunderhorn Totem"
+    },
+    {
+     "type": "accept",
+     "questId": 758,
+     "label": "Thunderhorn Cleansing"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
      "url": "https://www.wowhead.com/classic/quest=756",
      "label": "Wowhead quest 756 (Thunderhorn Totem)"
     },
@@ -625,28 +715,8 @@
      "label": "Wowhead quest 758 (Thunderhorn Cleansing)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=766",
-     "label": "Wowhead quest 766 (Mazzranache)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=743",
-     "label": "Wowhead quest 743 (Dangers of the Windfury)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=746",
-     "label": "Wowhead quest 746 (Dwarven Digging)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=96130",
-     "label": "Wowhead quest 96130 (Chakuyak)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=97931",
-     "label": "Wowhead quest 97931 (Camping 101: First Aid)"
-    },
-    {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false

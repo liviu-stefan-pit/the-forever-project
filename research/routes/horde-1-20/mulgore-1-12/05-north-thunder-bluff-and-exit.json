@@ -4,15 +4,27 @@
  "title": "Red Rocks, Thunder Bluff and the way out",
  "steps": [
   {
-   "id": "mulgore-1-12:088",
-   "tags": {
-    "label": "New in Forever"
-   },
+   "id": "mulgore-1-12:complete-765",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Venture Co. Clearclutter (elite, north of the mine): take the Clearcutter Key."
+       "t": "North trip (level 9.2-9.7), Venture Co. Mine: kill Workers and Supervisors (8-10) until you ding 10. About 25 for Tauren, 35 for Undead, 60 for Orc, Troll and Skyborne, who do no Galak and no water wells."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "At 10, not before: Supervisor Fizsprocket (12) is at the top of the mine area (61.2, 49.3). Clear around him, take Fizsprocket's Clipboard, and use the Mulgore Expansion Plans he drops to start Fizsprocket's Notes."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fizsprocket's Notes: collect the three pages (58.6, 47.3 · 61.7, 47.3 · 59.0, 46.4)."
       }
      ]
     }
@@ -22,17 +34,89 @@
      "type": "goto",
      "at": {
       "mapId": 1412,
-      "x": 56.8,
-      "y": 42.8,
+      "x": 59.1,
+      "y": 47.3,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 10,
+     "extra": 0,
+     "label": "Kill Venture Co. until 10",
+     "mobId": 2979,
+     "mobName": "Venture Co. Supervisor",
+     "mobLevel": 9
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 61.19,
+      "y": 49.32,
       "zone": "Mulgore",
       "exact": true
      }
     },
     {
      "type": "complete",
-     "questId": 98427,
+     "questId": 765,
      "objective": 1,
-     "label": "Ceasing Operations"
+     "label": "Supervisor Fizsprocket"
+    },
+    {
+     "type": "accept",
+     "questId": 98424,
+     "label": "Fizsprocket's Notes"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 58.63,
+      "y": 47.31,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98424,
+     "objective": 1,
+     "label": "Fizsprocket's Notes"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 61.67,
+      "y": 47.31,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98424,
+     "objective": 2,
+     "label": "Fizsprocket's Notes"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 59.02,
+      "y": 46.41,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98424,
+     "objective": 3,
+     "label": "Fizsprocket's Notes"
     }
    ],
    "conditions": [],
@@ -42,31 +126,31 @@
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=98427",
-     "label": "Wowhead quest 98427 (Ceasing Operations)"
+     "url": "https://www.wowhead.com/classic/quest=765",
+     "label": "Wowhead quest 765 (Supervisor Fizsprocket)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98424",
+     "label": "Wowhead quest 98424 (Fizsprocket's Notes)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Forever elite: the Clearcutter Key drops from the Venture Co. Clearclutter north of the mine. Bring a friend or wait until 13.",
+     "text": "All three mine quests (2,380 XP) are handed in to Morin on the road out of Mulgore.",
      "sources": [
       {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
       },
       {
-       "url": "https://www.hardcorehelper.com/forever/guides/mulgore-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/mulgore/",
-       "label": "WoW Forever DB zone page"
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -74,34 +158,13 @@
    ]
   },
   {
-   "id": "mulgore-1-12:104",
+   "id": "mulgore-1-12:complete-759",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Plains north of the village: kill Prairie Wolf Alphas for 8 Prairie Alpha Teeth as you walk north."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Flatland Prowlers (around 51, 29): loot 4 Flatland Prowler Claws."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Red Rocks: talk to the Ancestral Spirit to turn in Rite of Wisdom, accept Journey into Thunder Bluff."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Lorekeeper Raintotem (next to the burial ground): accept A Sacred Burial, kill 8 Bristleback Interlopers right there, turn it in."
+       "t": "Tauren, between the mine and Red Rocks (52-58, 34-41): 8 Prairie Alpha Teeth from Prairie Wolf Alphas (9-10)."
       }
      ]
     }
@@ -111,8 +174,8 @@
      "type": "goto",
      "at": {
       "mapId": 1412,
-      "x": 48.9,
-      "y": 33.0,
+      "x": 55.6,
+      "y": 36.5,
       "zone": "Mulgore",
       "exact": true
      }
@@ -122,43 +185,68 @@
      "questId": 759,
      "objective": 1,
      "label": "Wildmane Totem"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "type": "goto",
-     "at": {
-      "mapId": 1412,
-      "x": 51.1,
-      "y": 29.0,
-      "zone": "Mulgore",
-      "exact": true
-     }
+     "url": "https://www.wowhead.com/classic/quest=759",
+     "label": "Wowhead quest 759 (Wildmane Totem)"
     },
     {
-     "type": "complete",
-     "questId": 861,
-     "objective": 1,
-     "label": "The Hunter's Way"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:104",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Lorekeeper Raintotem (57.0, 34.6): accept A Sacred Burial."
+      }
+     ]
     },
     {
-     "type": "goto",
-     "at": {
-      "mapId": 1412,
-      "x": 58.31,
-      "y": 30.7,
-      "zone": "Mulgore",
-      "exact": true
-     }
+     "segments": [
+      {
+       "t": "Red Rocks: kill 8 Bristleback Interlopers (9-10). The Ancestral Spirit is on top (58.3, 30.7): turn in Rite of Wisdom, accept Journey into Thunder Bluff."
+      }
+     ]
     },
     {
-     "type": "turnin",
-     "questId": 773,
-     "label": "Rite of Wisdom"
+     "segments": [
+      {
+       "t": "Lorekeeper Raintotem: turn in A Sacred Burial."
+      }
+     ]
     },
     {
-     "type": "accept",
-     "questId": 775,
-     "label": "Journey into Thunder Bluff"
-    },
+     "segments": [
+      {
+       "t": "Level check: 10.4 (3,000 XP into 10) after the hand-in. That is about 10 more Interlopers for Tauren and 15 for everyone else (about 95 XP each): they are the safest quilboar in the zone."
+      }
+     ]
+    }
+   ],
+   "actions": [
     {
      "type": "goto",
      "at": {
@@ -194,6 +282,26 @@
      "type": "goto",
      "at": {
       "mapId": 1412,
+      "x": 58.31,
+      "y": 30.7,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 773,
+     "label": "Rite of Wisdom"
+    },
+    {
+     "type": "accept",
+     "questId": 775,
+     "label": "Journey into Thunder Bluff"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
       "x": 56.98,
       "y": 34.55,
       "zone": "Mulgore",
@@ -204,6 +312,15 @@
      "type": "turnin",
      "questId": 833,
      "label": "A Sacred Burial"
+    },
+    {
+     "type": "xp",
+     "level": 10,
+     "extra": 3000,
+     "label": "Kill Interlopers until 3,000 XP into 10",
+     "mobId": 3232,
+     "mobName": "Bristleback Interloper",
+     "mobLevel": 9
     }
    ],
    "conditions": [],
@@ -213,12 +330,8 @@
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=759",
-     "label": "Wowhead quest 759 (Wildmane Totem)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=861",
-     "label": "Wowhead quest 861 (The Hunter's Way)"
+     "url": "https://www.wowhead.com/classic/quest=833",
+     "label": "Wowhead quest 833 (A Sacred Burial)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=773",
@@ -229,39 +342,439 @@
      "label": "Wowhead quest 775 (Journey into Thunder Bluff)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=833",
-     "label": "Wowhead quest 833 (A Sacred Burial)"
-    },
-    {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "A Sacred Burial is 630 XP for 8 kills next to the spirit you visit anyway, so it is on Speedrun now too.",
+     "text": "Thornstarter Igleg (rare, 12) can stand at 58.2, 30.9. Skip him unless you are full.",
      "sources": [
       {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "Prairie Wolf Alphas and Flatland Prowlers share the plains between the village and Red Rocks. Most of the teeth and claws come on the walk.",
-     "sources": [
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
     }
    ]
+  },
+  {
+   "id": "mulgore-1-12:hearth-bloodhoof-exit",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hearth to Bloodhoof Village. Walking to Thunder Bluff from here takes as long as from Red Rocks, so the stop is free. Town stop 5 (level ~10.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Skorn Whitecloud (46.0, 63.4): accept The Hunter's Way (needs level 10)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 10 spells."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "hs",
+     "label": "Hearth to Bloodhoof Village"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 46.03,
+      "y": 63.44,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 861,
+     "label": "The Hunter's Way"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=861",
+     "label": "Wowhead quest 861 (The Hunter's Way)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Ghost Howl (rare, 12; seen at 47.1, 47.8, 46.7, 25.5 and 34.7, 34.2) drops the Demon Scarred Cloak, which starts a 910 XP quest for Skorn. Take him if you meet him, don't look for him.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "mulgore-1-12:turnin-759",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren: Mull Thunderhorn: turn in Wildmane Totem, accept Wildmane Cleansing. You pass the well on the Thunder Bluff trip and Mull again on the way out."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 47.52,
+      "y": 63.58,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 759,
+     "label": "Wildmane Totem"
+    },
+    {
+     "type": "accept",
+     "questId": 760,
+     "label": "Wildmane Cleansing"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=759",
+     "label": "Wowhead quest 759 (Wildmane Totem)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=760",
+     "label": "Wowhead quest 760 (Wildmane Cleansing)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:class10-6061",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren Hunter (10): Yaw Sharpmane (46.9, 59.7) gives Taming the Beast. Tame an Adult Plainstrider, then a Prairie Stalker, then a Swoop, coming back to Yaw after each. All three live in the field just north-west of the village (43-46, 42-46)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then Training the Beast to Holt Thunderhorn on Hunter Rise in Thunder Bluff (57.3, 89.8). Do all of it now: 2,940 XP and your pet."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 46.93,
+      "y": 59.65,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 44.8,
+      "y": 43.8,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 57.3,
+      "y": 89.79,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Hunter"
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:class10-5928",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren Druid (10): Gennia Runetotem (47.5, 63.0) gives Heeding the Call. Hand it to Turak Runetotem on Elder Rise in Thunder Bluff (76.5, 27.2). It leads to bear form: Moonglade by the teleport spell he teaches, then Body and Heart at the Moonkin Stone on the way into the Barrens (Lunaclaw is 13)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 47.48,
+      "y": 62.95,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 76.48,
+      "y": 27.22,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:class10-2984",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Shaman (10): Narm Skychaser (47.4, 62.5) gives Call of Fire. It ends at Kranal Fiss in the Barrens: take it along, it costs nothing."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 47.4,
+      "y": 62.54,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Shaman"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:class10-1505",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warrior (10): Krang Stonehoof (48.4, 63.7) gives Veteran Uzzek. Uzzek is at Far Watch Post in the Barrens, so it is for later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 48.35,
+      "y": 63.74,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:complete-861",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Plains between the village and Thunder Bluff: 4 Flatland Prowler Claws from Flatland Prowlers (9). They are at 44-46, 36-41 and again at 43-46, 26-29 below the bluff."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 45.5,
+      "y": 36.1,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 861,
+     "objective": 1,
+     "label": "The Hunter's Way"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=861",
+     "label": "Wowhead quest 861 (The Hunter's Way)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
   },
   {
    "id": "mulgore-1-12:110",
@@ -270,40 +783,61 @@
     {
      "segments": [
       {
-       "t": "Thunder Bluff (west of Red Rocks, take the lift up). Town stop (level ~11):"
+       "t": "Thunder Bluff, first stop (level ~10.6). Take the lift up:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Cairne Bloodhoof (top rise): turn in Journey into Thunder Bluff, The High Chieftain and The Longwalkers. Accept Rites of the Earthmother."
+       "t": "Tal (47.0, 49.8): get the flight path if you don't have it."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Melor Stonehoof (Hunter Rise): turn in The Hunter's Way, accept Sergra Darkthorn."
+       "t": "Cairne Bloodhoof (60.3, 51.7): turn in Journey into Thunder Bluff and The Longwalkers. Accept Rites of the Earthmother."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Tal (central rise): get the flight path."
+       "t": "Melor Stonehoof (Hunter Rise, 61.5, 80.9): turn in The Hunter's Way, accept Sergra Darkthorn."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Eyahn Eagletalon: accept Preparation for Ceremony."
+       "t": "Eyahn Eagletalon (37.8, 59.6): accept Preparation for Ceremony."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train here if your trainer is in Thunder Bluff."
       }
      ]
     }
    ],
    "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 47.0,
+      "y": 49.83,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the flight path from Tal"
+    },
     {
      "type": "goto",
      "at": {
@@ -318,11 +852,6 @@
      "type": "turnin",
      "questId": 775,
      "label": "Journey into Thunder Bluff"
-    },
-    {
-     "type": "turnin",
-     "questId": 99082,
-     "label": "The High Chieftain"
     },
     {
      "type": "turnin",
@@ -358,20 +887,6 @@
      "type": "goto",
      "at": {
       "mapId": 1456,
-      "x": 47.0,
-      "y": 49.83,
-      "zone": "Thunder Bluff",
-      "exact": true
-     }
-    },
-    {
-     "type": "fp",
-     "label": "Get the flight path from Tal"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1456,
       "x": 37.75,
       "y": 59.57,
       "zone": "Thunder Bluff",
@@ -395,10 +910,6 @@
      "label": "Wowhead quest 775 (Journey into Thunder Bluff)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=99082",
-     "label": "Wowhead quest 99082 (The High Chieftain)"
-    },
-    {
      "url": "https://www.wowhead.com/classic/quest=98430",
      "label": "Wowhead quest 98430 (The Longwalkers)"
     },
@@ -420,26 +931,11 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "tips": [
-    {
-     "kind": "general",
-     "text": "Cairne Bloodhoof is on the top rise of Thunder Bluff.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=775",
-       "label": "Wowhead Classic quest 775"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
     {
      "kind": "profession",
      "text": "Thunder Bluff has no profession trainer you need for the next part. Skinning, Herbalism and Mining trainers for the next rank are here if you want them.",
@@ -454,8 +950,229 @@
    ]
   },
   {
-   "id": "mulgore-1-12:w2-768-1",
+   "id": "mulgore-1-12:113",
    "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Elder Rise, same stop: Arch Druid Hamuul Runetotem (78.6, 28.6): accept The Barrens Oases. It is handed in at the Crossroads and opens the oasis quests there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 78.62,
+      "y": 28.56,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 886,
+     "label": "The Barrens Oases"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=886",
+     "label": "Wowhead quest 886 (The Barrens Oases)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:turnin-99082",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren and Undead: Cairne Bloodhoof: turn in The High Chieftain."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 60.3,
+      "y": 51.68,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 99082,
+     "label": "The High Chieftain"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ],
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=99082",
+     "label": "Wowhead quest 99082 (The High Chieftain)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:turnin-76156",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren: Boarton Shadetotem (39.4, 65.8): turn in Stalk With The Earthmother, accept the second one (8 Windfury Cones)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 39.44,
+      "y": 65.82,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 76156,
+     "label": "Stalk With The Earthmother"
+    },
+    {
+     "type": "accept",
+     "questId": 76160,
+     "label": "Stalk With The Earthmother"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=76156",
+     "label": "Wowhead quest 76156 (Stalk With The Earthmother)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=76160",
+     "label": "Wowhead quest 76160 (Stalk With The Earthmother)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:class-train-tb",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Mage and Priest: your trainers are on Spirit Rise, down in the Pools of Vision (Mage: Thurston Xane 25.2, 21.0. Priest: Miles Welsh 25.3, 15.3)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 25.2,
+      "y": 20.0,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Train at Thurston Xane (Mage) or Miles Welsh (Priest)"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Mage",
+    "Priest"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:w2-768-1",
+   "tags": {
+    "optional": true
+   },
    "text": [
     {
      "segments": [
@@ -535,11 +1252,31 @@
      "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": true,
+   "tips": [
+    {
+     "kind": "profession",
+     "text": "Skinners only. Veren has nothing else for you, so don't farm leather for it.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    }
+   ]
   },
   {
    "id": "mulgore-1-12:w2-97485-1",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever",
+    "optional": true
+   },
    "text": [
     {
      "segments": [
@@ -616,70 +1353,15 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Four vendors on different rises and the burner on the lower rise: about 3 minutes for 420 XP. That is under what grinding gives at 11, so Speedrun skips it.",
+     "text": "Optional: four vendors on different rises (Nida 49.6, 39.6 · Nata 45.0, 38.8 · Mahu 43.8, 45.1 · Naal 51.0, 52.5) and the burner on Hunter Rise: about 3 minutes for 420 XP, less than killing harpies gives.",
      "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "mulgore-1-12:w2-76156-1",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Boarton Shadetotem: accept Stalk With The Earthmother."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1456,
-      "x": 39.4,
-      "y": 65.8,
-      "zone": "Thunder Bluff",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 76156,
-     "label": "Stalk With The Earthmother"
-    }
-   ],
-   "conditions": [],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=76156",
-     "label": "Wowhead quest 76156 (Stalk With The Earthmother)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "This chain sends you back out of Thunder Bluff three times: into the Venture Co. mine for 5 Seaforium Mining Charges, north of Thunder Bluff for 8 Windfury Cones, and to a fishing spot (or a vendor) for a Raw Brilliant Smallfish. Not on the speedrun.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -693,14 +1375,14 @@
     {
      "segments": [
       {
-       "t": "Harpy camp below Thunder Bluff: kill Windfury Sorceresses for 6 Azure Feathers and Windfury Matriarchs for 6 Bronze Feathers."
+       "t": "Harpy camp north of Thunder Bluff (36-41, 17-25): kill Windfury Sorceresses (9-10) for 6 Azure Feathers and Windfury Matriarchs (10-11) for 6 Bronze Feathers."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Arra'chea (big kodo, east at 51.2, 24.8): kill her for the Horn of Arra'chea if she's up. If not, come back to her after the harpies."
+       "t": "Level check: stay here until 11.2 (1,800 XP into 11). That is about 17 more harpies for Tauren and 32 for everyone else, about 95 XP each. The north camp has the well and the cones, so use this one."
       }
      ]
     }
@@ -710,8 +1392,8 @@
      "type": "goto",
      "at": {
       "mapId": 1412,
-      "x": 33.3,
-      "y": 31.0,
+      "x": 38.5,
+      "y": 20.5,
       "zone": "Mulgore",
       "exact": true
      }
@@ -729,6 +1411,200 @@
      "label": "Preparation for Ceremony"
     },
     {
+     "type": "xp",
+     "level": 11,
+     "extra": 1800,
+     "label": "Kill Windfury harpies until 1,800 XP into 11",
+     "mobId": 2965,
+     "mobName": "Windfury Matriarch",
+     "mobLevel": 10
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=744",
+     "label": "Wowhead quest 744 (Preparation for Ceremony)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Sister Hatelash (37.2, 22.6) is an elite 11. Stay clear of the middle of the camp.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "mulgore-1-12:complete-76160",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren, same camp: pick up 8 Windfury Cones from the ground (37-40, 20-24) and use the Mortar and Pestle for the Pine Salve."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 38.2,
+      "y": 22.5,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 76160,
+     "objective": 1,
+     "label": "Stalk With The Earthmother"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=76160",
+     "label": "Wowhead quest 76160 (Stalk With The Earthmother)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:complete-760",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren: Wildmane Water Well (42.7, 24.9, between the two harpy camps): use the Wildmane Cleansing Totem."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 42.75,
+      "y": 24.8,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 760,
+     "label": "Wildmane Cleansing"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=760",
+     "label": "Wowhead quest 760 (Wildmane Cleansing)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Enforcer Emilgund (rare, 11) can stand at 40.8, 26.3.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "mulgore-1-12:complete-776",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Arra'chea (kodo, 11, at 51.2, 24.8): kill her for the Horn of Arra'chea. If she isn't up, work the harpy camp around her (50-54, 17-28) until she is."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Level check: 11.5 (4,400 XP into 11) before you go back up. The same harpies are around her: about 27 more."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
      "type": "goto",
      "at": {
       "mapId": 1412,
@@ -743,6 +1619,15 @@
      "questId": 776,
      "objective": 1,
      "label": "Rites of the Earthmother"
+    },
+    {
+     "type": "xp",
+     "level": 11,
+     "extra": 4400,
+     "label": "Kill Windfury harpies until 4,400 XP into 11",
+     "mobId": 2965,
+     "mobName": "Windfury Matriarch",
+     "mobLevel": 10
     }
    ],
    "conditions": [],
@@ -752,27 +1637,27 @@
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=744",
-     "label": "Wowhead quest 744 (Preparation for Ceremony)"
-    },
-    {
      "url": "https://www.wowhead.com/classic/quest=776",
      "label": "Wowhead quest 776 (Rites of the Earthmother)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
+   "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Arra'chea is level 11 and walks alone. Rites of the Earthmother is 1,250 XP, the biggest quest in the zone.",
+     "text": "Rites of the Earthmother is 1,250 XP, the biggest quest in the zone. The Rake (rare, 10) walks at 51.6, 27.4.",
      "sources": [
       {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -780,20 +1665,13 @@
    ]
   },
   {
-   "id": "mulgore-1-12:w2-76156-2",
+   "id": "mulgore-1-12:topoff-others",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Venture Co. Mine (far east): loot 5 Seaforium Mining Charges from the blasting supplies carts, then go back to Boarton."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Boarton Shadetotem: turn in Stalk With The Earthmother, take the next two. Windfury Cones are in the harpy camp you just cleared, and the Raw Brilliant Smallfish can be bought from a vendor in Thunder Bluff."
+       "t": "Orc, Troll, Undead and Skyborne: stay at this harpy camp until 11.8 (7,000 XP into 11), about 27 more. It replaces the Wildmane, Galak and Stalk hand-ins Tauren get from here on, and you need it to reach the Barrens at 12."
       }
      ]
     }
@@ -803,103 +1681,58 @@
      "type": "goto",
      "at": {
       "mapId": 1412,
-      "x": 59.2,
-      "y": 46.9,
+      "x": 52.5,
+      "y": 23.0,
       "zone": "Mulgore",
       "exact": true
      }
     },
     {
-     "type": "complete",
-     "questId": 76156,
-     "objective": 1,
-     "label": "Stalk With The Earthmother"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1456,
-      "x": 39.4,
-      "y": 65.8,
-      "zone": "Thunder Bluff",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 76156,
-     "label": "Stalk With The Earthmother"
-    },
-    {
-     "type": "accept",
-     "questId": 76160,
-     "label": "Stalk With The Earthmother"
-    },
-    {
-     "type": "complete",
-     "questId": 76160,
-     "objective": 1,
-     "label": "Stalk With The Earthmother"
-    },
-    {
-     "type": "turnin",
-     "questId": 76160,
-     "label": "Stalk With The Earthmother"
-    },
-    {
-     "type": "accept",
-     "questId": 76240,
-     "label": "Stalk With The Earthmother"
-    },
-    {
-     "type": "complete",
-     "questId": 76240,
-     "objective": 1,
-     "label": "Stalk With The Earthmother"
-    },
-    {
-     "type": "turnin",
-     "questId": 76240,
-     "label": "Stalk With The Earthmother"
+     "type": "xp",
+     "level": 11,
+     "extra": 7000,
+     "label": "Kill Windfury harpies until 7,000 XP into 11",
+     "mobId": 2965,
+     "mobName": "Windfury Matriarch",
+     "mobLevel": 10
     }
    ],
    "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ],
+     [
+      {
+       "race": "Troll"
+      }
+     ],
+     [
+      {
+       "race": "Undead"
+      }
+     ],
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   },
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=76156",
-     "label": "Wowhead quest 76156 (Stalk With The Earthmother)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=76160",
-     "label": "Wowhead quest 76160 (Stalk With The Earthmother)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=76240",
-     "label": "Wowhead quest 76240 (Stalk With The Earthmother)"
-    },
-    {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "This chain is about 2,170 XP for a long walk back to the mine and back. Balanced only, and only if you want it: the route does not need the XP.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": false
   },
   {
    "id": "mulgore-1-12:w2-744-3",
@@ -915,14 +1748,21 @@
     {
      "segments": [
       {
-       "t": "Eyahn Eagletalon: turn in Preparation for Ceremony."
+       "t": "Eyahn Eagletalon (37.8, 59.6): turn in Preparation for Ceremony."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Cairne Bloodhoof: turn in Rites of the Earthmother."
+       "t": "Cairne Bloodhoof (60.3, 51.7): turn in Rites of the Earthmother."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "You should be well into 11. If you ding 12 here, train now. Hearth to Bloodhoof if it's ready, otherwise take the lift down and walk: the exit road passes the village."
       }
      ]
     }
@@ -975,35 +1815,118 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false
   },
   {
-   "id": "mulgore-1-12:hearth-bloodhoof-exit",
-   "tags": {},
+   "id": "mulgore-1-12:turnin-76160",
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Hearth to Bloodhoof Village. It is closer to the Barrens than Thunder Bluff, so the hearth saves walking."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Mull Thunderhorn: turn in Wildmane Totem."
+       "t": "Tauren: Boarton Shadetotem: turn in Stalk With The Earthmother and accept the last one. Get a Raw Brilliant Smallfish (a fishing vendor or the auction house), fillet it with the Knife Set in front of Boarton, turn it in."
       }
      ]
     }
    ],
    "actions": [
     {
-     "type": "hs",
-     "label": "Hearth to Bloodhoof Village"
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 39.44,
+      "y": 65.82,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
     },
+    {
+     "type": "turnin",
+     "questId": 76160,
+     "label": "Stalk With The Earthmother"
+    },
+    {
+     "type": "accept",
+     "questId": 76240,
+     "label": "Stalk With The Earthmother"
+    },
+    {
+     "type": "complete",
+     "questId": 76240,
+     "objective": 1,
+     "label": "Stalk With The Earthmother"
+    },
+    {
+     "type": "turnin",
+     "questId": 76240,
+     "label": "Stalk With The Earthmother"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=76160",
+     "label": "Wowhead quest 76160 (Stalk With The Earthmother)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=76240",
+     "label": "Wowhead quest 76240 (Stalk With The Earthmother)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Our data does not say which vendor sells the fish. If you can't get one in a minute, leave the last part (880 XP).",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "mulgore-1-12:turnin-760",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren, Bloodhoof Village on the way out: Mull Thunderhorn: turn in Wildmane Cleansing. Don't take Thunderhorn's Report (85 XP): it goes back up to Thunder Bluff."
+      }
+     ]
+    }
+   ],
+   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1016,8 +1939,80 @@
     },
     {
      "type": "turnin",
-     "questId": 759,
-     "label": "Wildmane Totem"
+     "questId": 760,
+     "label": "Wildmane Cleansing"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=760",
+     "label": "Wowhead quest 760 (Wildmane Cleansing)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:084",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Morin Cloudstalker (54.8, 64.3, on the road out): turn in The Venture Co., Supervisor Fizsprocket and Fizsprocket's Notes."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "You should be 12 here. If you aren't, stop: kill Galak (60-64, 58-65) or go back for a few harpies. Don't walk into the Barrens below 12."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 54.76,
+      "y": 64.27,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 764,
+     "label": "The Venture Co."
+    },
+    {
+     "type": "turnin",
+     "questId": 765,
+     "label": "Supervisor Fizsprocket"
+    },
+    {
+     "type": "turnin",
+     "questId": 98424,
+     "label": "Fizsprocket's Notes"
     }
    ],
    "conditions": [],
@@ -1027,44 +2022,71 @@
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=759",
-     "label": "Wowhead quest 759 (Wildmane Totem)"
+     "url": "https://www.wowhead.com/classic/quest=764",
+     "label": "Wowhead quest 764 (The Venture Co.)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=765",
+     "label": "Wowhead quest 765 (Supervisor Fizsprocket)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98424",
+     "label": "Wowhead quest 98424 (Fizsprocket's Notes)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Wildmane Cleansing (Mull's next quest) is a well in the far north, so the route stops the chain here. The old Thunderhorn's Report hand-in in Thunder Bluff goes with it.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": false
   },
   {
-   "id": "mulgore-1-12:089",
+   "id": "mulgore-1-12:087",
    "tags": {
-    "label": "New in Forever"
+    "label": "New in Forever",
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Morin Cloudstalker (east, on the road out): turn in Ceasing Operations."
+       "t": "Optional, with a friend: Morin: accept Ceasing Operations. Kill the Venture Co. Clearclutter (elite 12, 56.8, 42.8) for the Clearcutter Key and bring it back."
       }
      ]
     }
    ],
    "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 54.76,
+      "y": 64.27,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 98427,
+     "label": "Ceasing Operations"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 56.76,
+      "y": 42.75,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98427,
+     "objective": 1,
+     "label": "Ceasing Operations"
+    },
     {
      "type": "goto",
      "at": {
@@ -1093,10 +2115,27 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Costs about 6 minutes of walking and a hard fight for 1,150 XP. Most players should leave it.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    }
+   ]
   },
   {
    "id": "mulgore-1-12:115",
@@ -1105,19 +2144,40 @@
     {
      "segments": [
       {
-       "t": "Take the road east out of Mulgore into the Barrens and north to the Crossroads."
+       "t": "Leave at 12 or more (12.2-12.3 expected). Take the road east into the Barrens to Camp Taurajo. Omusa Thunderhorn (44.5, 59.2): get the flight path. Then the road north to the Crossroads; beasts and quilboar beside the southern half are 15-19, so stay on the road, don't fight, and don't cut corners."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Sergra Darkthorn: turn in Sergra Darkthorn. Thork is next to her, where the Barrens guide starts."
+       "t": "Sergra Darkthorn (52.2, 31.0): turn in Sergra Darkthorn."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tonga Runetotem (52.3, 31.9): turn in The Barrens Oases. Thork is next to them, where the Barrens guide starts."
       }
      ]
     }
    ],
    "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.45,
+      "y": 59.15,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the flight path from Omusa Thunderhorn"
+    },
     {
      "type": "goto",
      "at": {
@@ -1132,6 +2192,21 @@
      "type": "turnin",
      "questId": 860,
      "label": "Sergra Darkthorn"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.26,
+      "y": 31.93,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 886,
+     "label": "The Barrens Oases"
     },
     {
      "type": "goto",
@@ -1155,36 +2230,27 @@
      "label": "Wowhead quest 860 (Sergra Darkthorn)"
     },
     {
+     "url": "https://www.wowhead.com/classic/quest=886",
+     "label": "Wowhead quest 886 (The Barrens Oases)"
+    },
+    {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Run east out of Mulgore to the Crossroads and continue with the Barrens route.",
-     "sources": [],
-     "verified": true
-    },
-    {
-     "kind": "general",
-     "text": "Balanced arrives at about 11.8 and does not grind: the first Crossroads quests need level 9-10, and you are 12 before Harpy Raiders (needs 12).",
+     "text": "Kirge Sternhorn's Journey to the Crossroads (Camp Taurajo, Tauren) locks you out of Plainstrider Menace. Don't take it.",
      "sources": [
       {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "Kirge Sternhorn's Journey to the Crossroads (Camp Taurajo) is not on this route: you already go to the Crossroads for Sergra, and it would lock you out of Plainstrider Menace.",
-     "sources": [
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
