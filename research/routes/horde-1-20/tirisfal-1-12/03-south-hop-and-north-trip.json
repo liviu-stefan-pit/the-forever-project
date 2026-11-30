@@ -1,0 +1,1247 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "tirisfal-1-12",
+ "title": "South hop, north coast and Agamand Mills",
+ "steps": [
+  {
+   "id": "tirisfal-1-12:093",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "South hop: the Scarlet camp on the lake shore (49-54, 64-70), level ~7.7, straight south from Brill."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 3 Scarlet Missionaries (7-8) first (48-50, 64-68; more at 43-48, 64-66), then 3 Scarlet Zealots (8-9), then Captain Perrine (level 9, 51.1, 67.8)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Every Scarlet here can drop a Scarlet Insignia Ring for Proof of Demise. Keep killing until you're at most 780 XP short of 8: the hand-in gives exactly that, so you train on the way through Brill."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 51.1,
+      "y": 67.8,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 370,
+     "label": "At War With The Scarlet Crusade",
+     "objective": 2
+    },
+    {
+     "type": "complete",
+     "questId": 370,
+     "label": "At War With The Scarlet Crusade",
+     "objective": 3
+    },
+    {
+     "type": "complete",
+     "questId": 370,
+     "label": "At War With The Scarlet Crusade",
+     "objective": 1
+    },
+    {
+     "type": "complete",
+     "questId": 374,
+     "label": "Proof of Demise",
+     "objective": 1
+    },
+    {
+     "type": "xp",
+     "level": 7,
+     "extra": 3720,
+     "label": "Kill Scarlets until you're 780 XP short of 8",
+     "mobId": 1536,
+     "mobName": "Scarlet Missionary",
+     "mobLevel": 8
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=370",
+     "label": "Wowhead quest 370 (At War With The Scarlet Crusade)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=374",
+     "label": "Wowhead quest 374 (Proof of Demise)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1662
+     ],
+     "name": "Captain Perrine",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 51.1,
+      "y": 67.8
+     },
+     "radius": 1.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1662",
+       "label": "Wowhead Classic NPC 1662"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1537
+     ],
+     "name": "Scarlet Zealot",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 77.8,
+      "y": 56.1
+     },
+     "radius": 15,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1537",
+       "label": "Wowhead Classic NPC 1537"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1536
+     ],
+     "name": "Scarlet Missionary",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 50.1,
+      "y": 66.8
+     },
+     "radius": 7.1,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1536",
+       "label": "Wowhead Classic NPC 1536"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:100",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, Brill (quick, level 8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Executor Zygand (60.6, 51.8): turn in At War With The Scarlet Crusade, accept the next one (Captain Vachon, east trip)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 8 spells."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 60.59,
+      "y": 51.76,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 370,
+     "label": "At War With The Scarlet Crusade"
+    },
+    {
+     "type": "accept",
+     "questId": 371,
+     "label": "At War With The Scarlet Crusade"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=370",
+     "label": "Wowhead quest 370 (At War With The Scarlet Crusade)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=371",
+     "label": "Wowhead quest 371 (At War With The Scarlet Crusade)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "tirisfal-1-12:126",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead Paladin, level 8: Shari Stilwell (60.2, 52.7): accept A Second Home. Carry it: Bandarion Keep is on the last loop, at 11."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 60.22,
+      "y": 52.66,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 91282,
+     "label": "A Second Home"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91282",
+     "label": "Wowhead quest 91282 (A Second Home)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:087",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "North trip 1: from the graveyard up to Garren's Haunt (level ~8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rot Hide Graverobbers (6-7; 53-58, 39-46) and Rot Hide Mongrels (7-8; 56-61, 31-38): kill the ones Graverobbers asks for and loot 8 Embalming Ichor (the Rot Hide Gnolls drop it too)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pick 10 Doom Weed. It grows between the gnoll camps (55-59, 34-43)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Greater Duskbats (6-7) east of the gnolls (60-65, 40-46): 5 Duskbat Pelts, and any Wing Membranes you still need."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 55.9,
+      "y": 42.6,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 358,
+     "label": "Graverobbers",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 59.0,
+      "y": 34.1,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 358,
+     "label": "Graverobbers",
+     "objective": 2
+    },
+    {
+     "type": "complete",
+     "questId": 358,
+     "label": "Graverobbers",
+     "objective": 3
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 57.1,
+      "y": 39.5,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5482,
+     "label": "Doom Weed",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 62.8,
+      "y": 43.0,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 375,
+     "label": "The Chill of Death",
+     "objective": 1
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=358",
+     "label": "Wowhead quest 358 (Graverobbers)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5482",
+     "label": "Wowhead quest 5482 (Doom Weed)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=375",
+     "label": "Wowhead quest 375 (The Chill of Death)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1941
+     ],
+     "name": "Rot Hide Graverobber",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 55.8,
+      "y": 42.5
+     },
+     "radius": 3.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1941",
+       "label": "Wowhead Classic NPC 1941"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1675
+     ],
+     "name": "Rot Hide Mongrel",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 58.7,
+      "y": 33.7
+     },
+     "radius": 2.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1675",
+       "label": "Wowhead Classic NPC 1675"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1941
+     ],
+     "name": "Rot Hide Graverobber (Embalming Ichor)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 55.8,
+      "y": 42.5
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1941",
+       "label": "Wowhead Classic NPC 1941"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=2834",
+       "label": "Wowhead Classic item 2834"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1675
+     ],
+     "name": "Rot Hide Mongrel (Embalming Ichor)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 58.7,
+      "y": 33.7
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1675",
+       "label": "Wowhead Classic NPC 1675"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=2834",
+       "label": "Wowhead Classic item 2834"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "object",
+     "objectId": 176753,
+     "name": "Doom Weed",
+     "at": {
+      "mapId": 1420,
+      "zone": "Tirisfal Glades",
+      "x": 57.1,
+      "y": 39.5
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=176753",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:097",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "North coast, straight on past Garren's Haunt (58-65, 26-31), level ~8.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Vile Fin Puddlejumpers (7-8) and Minor Oracles (8-9) for 5 Vile Fin Scales. The Minor Oracles also drop the 3 Vile Fin Murloc Skins for Shelene."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave Maggot Eye (level 11, in the house at 58.7, 30.8) alone: he is three levels above you now. You pass him again at 11."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 62.0,
+      "y": 28.7,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 368,
+     "label": "A New Plague",
+     "objective": 1
+    },
+    {
+     "type": "complete",
+     "questId": 97558,
+     "label": "Hides for the Forsaken",
+     "objective": 3
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=368",
+     "label": "Wowhead quest 368 (A New Plague)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97558",
+     "label": "Wowhead quest 97558 (Hides for the Forsaken)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1545
+     ],
+     "name": "Vile Fin Muckdweller (Vile Fin Scale)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 67.3,
+      "y": 27.9
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1545",
+       "label": "Wowhead Classic NPC 1545"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=2859",
+       "label": "Wowhead Classic item 2859"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1544
+     ],
+     "name": "Vile Fin Minor Oracle (Vile Fin Scale)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 58.4,
+      "y": 29.9
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1544",
+       "label": "Wowhead Classic NPC 1544"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=2859",
+       "label": "Wowhead Classic item 2859"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:096",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Agamand Mills, west of the gnolls and on the way home (42-51, 28-44), level ~8.3. Soldiers first, the family last:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Darkeye Bonecasters (7-8, everywhere) drop 3 Blackened Skulls. Cracked Skull Soldiers (8-9, north) and Rattlecage Soldiers (6-7, south) drop 5 Notched Ribs."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill them until you're 8.5. Then Nissa (49.7, 36.3), Gregor (45.8, 29.4) and Thurman Agamand (42.8, 32.5), all level 10, for their remains: clear the soldiers around each one and pull it alone."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thurman can also drop A Letter to Yvette: accept A Letter Undelivered if you get it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Devlin Agamand (level 9, south mill, 47.2, 40.0): kill him for Devlin's Remains. He's on the side facing Brill, so do him last and walk home."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 47.4,
+      "y": 32.9,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 426,
+     "label": "The Mills Overrun",
+     "objective": 1
+    },
+    {
+     "type": "complete",
+     "questId": 426,
+     "label": "The Mills Overrun",
+     "objective": 2
+    },
+    {
+     "type": "xp",
+     "level": 8,
+     "extra": 2700,
+     "label": "Kill Bonecasters and Cracked Skull Soldiers until you're 8.5, then take the Agamands",
+     "mobId": 1523,
+     "mobName": "Cracked Skull Soldier",
+     "mobLevel": 9
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 49.7,
+      "y": 36.3,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 354,
+     "label": "Deaths in the Family",
+     "objective": 2
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 45.8,
+      "y": 29.4,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 354,
+     "label": "Deaths in the Family",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 42.8,
+      "y": 32.5,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 354,
+     "label": "Deaths in the Family",
+     "objective": 3
+    },
+    {
+     "type": "accept",
+     "questId": 361,
+     "label": "A Letter Undelivered"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 47.3,
+      "y": 40.8,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 362,
+     "label": "The Haunted Mills",
+     "objective": 1
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=426",
+     "label": "Wowhead quest 426 (The Mills Overrun)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=354",
+     "label": "Wowhead quest 354 (Deaths in the Family)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=361",
+     "label": "Wowhead quest 361 (A Letter Undelivered)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=362",
+     "label": "Wowhead quest 362 (The Haunted Mills)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1523
+     ],
+     "name": "Cracked Skull Soldier (Notched Rib)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 47.4,
+      "y": 32.9
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1523",
+       "label": "Wowhead Classic NPC 1523"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3162",
+       "label": "Wowhead Classic item 3162"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1520
+     ],
+     "name": "Rattlecage Soldier (Notched Rib)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 47.7,
+      "y": 40.4
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1520",
+       "label": "Wowhead Classic NPC 1520"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3162",
+       "label": "Wowhead Classic item 3162"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1522
+     ],
+     "name": "Darkeye Bonecaster (Blackened Skull)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 47.1,
+      "y": 35
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1522",
+       "label": "Wowhead Classic NPC 1522"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3163",
+       "label": "Wowhead Classic item 3163"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1657
+     ],
+     "name": "Devlin Agamand (Devlin's Remains)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 47.3,
+      "y": 40.8
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1657",
+       "label": "Wowhead Classic NPC 1657"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=2831",
+       "label": "Wowhead Classic item 2831"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:110",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Brill (level ~8.6, 9.5 after the hand-ins). Hand in everything from the north:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Junior Apothecary Holland (graveyard, on your way in, 57.4, 48.9): turn in Doom Weed, accept Tomb Weed."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deathguard Dillinger (58.2, 51.5): turn in The Mills Overrun."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Johaan (59.5, 52.4): turn in A New Plague, accept the next one (spider venom, east trip)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Coleman Farthing (inn, 61.7, 52.3): turn in The Haunted Mills and Deaths in the Family, accept Speak with Sevren."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Yvette Farthing (upstairs, 61.6, 52.6): turn in A Letter Undelivered if you have it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gretchen Dedmar (inn, 61.9, 52.7): turn in The Chill of Death."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nurse Neela (inn, 61.8, 52.8): turn in Camping 101: First Aid if your First Aid is 20. Bandages from the linen you carry get you there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magistrate Sevren (town hall, 61.3, 50.8): turn in Speak with Sevren and Graverobbers, accept Forsaken Duties and The Family Crypt. Leave The Prodigal Lich: about 25 minutes for 2,645 XP."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 57.44,
+      "y": 48.85,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5482,
+     "label": "Doom Weed"
+    },
+    {
+     "type": "accept",
+     "questId": 99142,
+     "label": "Tomb Weed"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 58.2,
+      "y": 51.45,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 426,
+     "label": "The Mills Overrun"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 59.45,
+      "y": 52.4,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 368,
+     "label": "A New Plague"
+    },
+    {
+     "type": "accept",
+     "questId": 369,
+     "label": "A New Plague"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.72,
+      "y": 52.29,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 362,
+     "label": "The Haunted Mills"
+    },
+    {
+     "type": "turnin",
+     "questId": 354,
+     "label": "Deaths in the Family"
+    },
+    {
+     "type": "accept",
+     "questId": 355,
+     "label": "Speak with Sevren"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.58,
+      "y": 52.6,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 361,
+     "label": "A Letter Undelivered"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.89,
+      "y": 52.73,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 375,
+     "label": "The Chill of Death"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.82,
+      "y": 52.83,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97955,
+     "label": "Camping 101: First Aid"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.26,
+      "y": 50.84,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 355,
+     "label": "Speak with Sevren"
+    },
+    {
+     "type": "turnin",
+     "questId": 358,
+     "label": "Graverobbers"
+    },
+    {
+     "type": "accept",
+     "questId": 359,
+     "label": "Forsaken Duties"
+    },
+    {
+     "type": "accept",
+     "questId": 408,
+     "label": "The Family Crypt"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5482",
+     "label": "Wowhead quest 5482 (Doom Weed)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99142",
+     "label": "Wowhead quest 99142 (Tomb Weed)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=426",
+     "label": "Wowhead quest 426 (The Mills Overrun)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=368",
+     "label": "Wowhead quest 368 (A New Plague)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=369",
+     "label": "Wowhead quest 369 (A New Plague)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=362",
+     "label": "Wowhead quest 362 (The Haunted Mills)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=354",
+     "label": "Wowhead quest 354 (Deaths in the Family)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=355",
+     "label": "Wowhead quest 355 (Speak with Sevren)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=361",
+     "label": "Wowhead quest 361 (A Letter Undelivered)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=375",
+     "label": "Wowhead quest 375 (The Chill of Death)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97955",
+     "label": "Wowhead quest 97955 (Camping 101: First Aid)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=358",
+     "label": "Wowhead quest 358 (Graverobbers)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=359",
+     "label": "Wowhead quest 359 (Forsaken Duties)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=408",
+     "label": "Wowhead quest 408 (The Family Crypt)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}
