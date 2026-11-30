@@ -661,19 +661,27 @@ Each open phase is **its own session** on its own branch off `feature/forevergui
 one starts (each edits files the one before it made). A phase is done when its row is met, CI is green, and `/fg perf`
 numbers are in its commit or PR. It ends by updating this table.
 
+**In-game testing happens once, after phase 10** (decided 2026-11-30). Until then every "in the game" condition in
+the table is *deferred*, never claimed: a phase is marked "built, game test open", and every check that needs the
+client becomes a check in the recorder (phase 3b) plus a step in `docs/FOREVER_GUIDE_INGAME_TESTS.md`, in plain
+words: which character, where to stand, what to do, what should happen. Code must not depend on an unanswered probe: where the
+client's answer is unknown, build both paths, pick at runtime, and test both on the mock client.
+Nothing is copied, pasted or photographed. The recorder writes results to SavedVariables; Claude reads the file.
+
 | Phase | Content | Done when | Session |
 |---|---|---|---|
 | **0. Probe** ✅ | `/fg probe`, facing, rotation, map sizes | Done 2026-11-29 (1–20 maps) | |
 | **1. Data** ✅ | Exporter, unbatching, quest meta, freshness check | Done for the old 1–20 routes | |
 | **2. Core + progress** ✅ | TOC, DB, events, derived done-ness, cursor, commands | Done for the old 1–20 routes; its tests pass | |
 | **3. Data to 40** ✅ | Everything in the §3.1 repair table: chains from `ROUTE_CHAINS`, whole filters, line and action filters, arrival and dungeon fields, generated places, no speedrun (save version 2), passed steps, the 17 text fixes, probe extended to 20–40 maps, Skyborne and `LoadAddOn` | Done 2026-11-30: 13 guides, 570 characters conform, 1–40 mock runs for all starts with dungeons on and off. Client probe answers still open (§6.3) | |
+| **3b. Test recorder** | `addon/ForeverGuide_Test/`, a development-only addon (never in the release zip, no cost to the main addon): a small window that walks the tester through the checks one by one, measures what it can by itself, asks Yes / No / note for what only eyes can judge, and logs errors, perf numbers, client build, race, class, level, zone and time. Writes its own per-character SavedVariables, resumes after `/reload`, relog and crash, caps its size, stores no player names. Each check has an id and the phase it belongs to; other phases register theirs. `npm run addon:results` finds the WTF files, prints a short pass / fail / not run summary by check id, full detail of one id on request. Replaces `/fg probe` copy-paste and absorbs `ForeverGuide_LoadTest`. `npm run addon:install` copies the addon folders to the game | Mock-client tests for recorder and reader; every open probe of §2 is a check; `FOREVER_GUIDE_INGAME_TESTS.md` started | Opus 5.5 |
 | **4. Performance core** | §5.4 loader and load-on-demand modules, slim index, §9 incremental progress, `/fg perf`, perf gate in CI | All §9 budgets that apply without UI; every existing test unchanged and green | **Opus 5.5, high** |
 | **5. Detection and suggestion** | `Game/State.lua`, `Model/Suggest.lua`, markers in the index, commands (§7.0, §7.6) | Detection suite green; chat-only suggestion right for a fresh and an existing character in the game | Opus 5.5 |
 | **6. Navigation** | Geo, Arrow, states, arrival | Geo tests and in-game direction check pass, 2548 and 2521 included | Opus 5.5 |
 | **7. Planner** | Nearest stop, hysteresis, level gating, postpone / return, NPC highlight | Planner tests; Brill and Crossroads town stops play in distance order in the game | Opus 5.5 |
 | **8. UI** | Tracker, suggestion and arrival cards, Behind you, catch-up, ☰ list with row pool, minimap button, hand-off | Matches the Tracker v2 mockup; reload keeps layout; budgets hold with the UI open | Opus 5.5 |
 | **9. Perf pass + polish** | Whole-addon profile in the game, combat behaviour, options, README, art | Every §9 budget met on a real client at levels 5, 15, 25 and 35 | **Opus 5.5, high** |
-| **10. Release** | `release-addons.yml` (folder groups), README table, site download link, CREDITS | `foreverguide-v0.1.0` release | Opus 5.5 |
+| **10. Release** | `release-addons.yml` (folder groups), README table, site download link, CREDITS | Everything ready for `foreverguide-v0.1.0`. Publishing waits for the game tests and the user's yes | Opus 5.5 |
 | Later | Guidebook window, site sync of ticks, 40–60 guides as they are rebuilt, Alliance | — | |
 
 ---
