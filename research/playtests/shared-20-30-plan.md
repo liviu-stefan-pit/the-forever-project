@@ -18,30 +18,30 @@ every class, optional escorts and the open chains in §6. Targets in the packs c
 | 03 Stonetalon, second visit, and Southern Barrens | Sun Rock → Charred Vale N, S → Peak → Windshear bosses → Malaka'jin, border → Taurajo → silithids, Blackthorn Ridge, Bael Modan → Taurajo → Ratchet, Crossroads | 24.6 → 27.2 | 27.4 |
 | 04 Thousand Needles + Shimmering Flats | Great Lift → Freewind → Galak canyon → Whitereach, Highperch → Darkcloud → Roguefeather → Mirage Raceway, two circuits → Taurajo, Thunder Bluff, Orgrimmar | 27.2 → 30.4 | 31.0 |
 
-About 780 steps became 135. Zone changes on the main line: **103 → 14** (01: 22 → 7, 02: 20 → 3, 03: 23 → 1, 04: 38 → 3;
+About 780 steps became 139. Zone changes on the main line: **103 → 14** (01: 22 → 7, 02: 20 → 3, 03: 23 → 1, 04: 38 → 3;
 class, dungeon and optional steps not counted). What is left is Barrens ↔ Stonetalon at the border camp, two city stops
 for training, and the flight home.
 
 ## 2. The XP gap does not close with quests
 
-- The Kalimdor zones hold about 160k XP of quests and their kills; 20 → 30.4 needs 351k. **Top-offs fill 190k (about
-  1,110 kills), 54% of the line.** Each is capped at 50 kills in a camp the trip already visits, with the target level
+- The Kalimdor zones hold about 160k XP of quests and their kills; 20 → 30.4 needs 349k. **Top-offs fill 188k (about
+  1,090 kills), 54% of the line.** Each is capped at 50 kills in a camp the trip already visits, with the target level
   and the camp's spawn count in the text. That is above the style's 40, and 24 of them is a lot: the route lacks quests
   here, and the user's line excludes Hillsbrad, which is where they are.
 - What softens it: the sim pays one kill per drop (real kills for tusks, heads, sunstones, courser eyes, shells and
   bones are part of these counts), and nothing for rested, food or aggro on the road. Every target says skip it if
   you are already there.
 - Optional escorts marked in the packs (Kaya, Torek, Ruul, Muglash, Kanati, Lakota, Gilthares: 16k XP) replace about 100 kills.
-- **XP gate:** 01–04 reach their floors (04: 31.0 on the site sim, 30.5 needed; the strict walk ends at 30.4). Later packs no longer do,
+- **XP gate:** 01–04 reach their floors (04: 30.95 on the site sim, 30.5 needed; the strict walk ends at 30.4). Later packs no longer do,
   because 04 used to end at 33.9 with Hillsbrad, Arathi and Stranglethorn quests taken below their level:
 
   | Pack | Ends | Needs |
   |---|---|---|
   | 05 Desolace | 33.0 | 33.5 |
   | 40-60-01 Riverglades/STV | 42.0 | 42.5 |
-  | 40-60-04 Hinterlands/Azshara | 47.49 | 47.5 |
+  | 40-60-04 Hinterlands/Azshara | 47.47 | 47.5 |
   | 40-60-05 Un'Goro/Felwood | 49.1 | 49.5 |
-  | 40-60-06 Plaguelands | 51.45 | 51.5 |
+  | 40-60-06 Plaguelands | 51.43 | 51.5 |
 
   All pass if 04 ended at 32.5, about 75k XP (400 kills) more. Not hidden in a grind here. Packs 05+ need a pass
   instead: the Hillsbrad, Arathi and Goblin Sponsorship quests freed below are worth more than the gap.
@@ -73,7 +73,7 @@ Satyr Horns at 24; skipping New Life's Ashenvale partner The Sacred Flame (1195�
 
 `audit:spikes`: 01, 02, 03: **0**. 04: **1**, Big Will 33 in the Warrior class quest The Affray; the step says to wait
 until 31 if needed. Item drops were checked by hand at strict levels (the audit skips them). Worst on the line: +2
-(Ursangous 25 at 23.2, Steelsnap 30 at 28.5, Grenka 31 at 29.3, Burning Destroyers 26–27 at 25.05, reavers 31–32 at 29.75+).
+(Ursangous 25 at 23.2, Steelsnap 30 at 28.5, Grenka 31 at 29.2, Burning Destroyers 26–27 at 25.05, reavers 31–32 at 29.75+).
 Higher ones that share a drop are named as "leave" in the text (Scorpid Terrors, Snappers, Vultures 33+).
 No accept is below its required level.
 
@@ -91,7 +91,7 @@ Thunder Bluff for races without its flight path; drop rates everywhere.
   `complete-878`, `turnin-899`, `complete-876`, `turnin-913`. Needed by 01 and 03: 876 (for 1060), 5052 (879), 913 (874).
   Pack 01 starts in Camp Taurajo at 20 with an empty log. It can also take 6548, 6629 and 1062 (mobs 14–19) and 6543:
   tell this pack, so it drops them. The combined tree was built and tested here with that branch and its
-  `isDungeonPack` fix: tests pass, integrity 258 (308 before), 3 of them 1358, which the Silverpine branch fixes.
+  `isDungeonPack` fix: tests pass, integrity 262 (308 before; none in 01–04), 3 of them 1358, which the Silverpine branch fixes.
 - **Open chains:** the build requires four prerequisites of later packs that are off this line: 549 (for 566), 1111–1115
   (1116), 629 (598), 97329 (97331), plus 95748/95770/95773 for the Drowned City dungeon quests. They are optional
   "not now" steps in `04/06-open-chains-for-later.json`, worth about 0.2 level in the site sim. Move them to packs 06/07
