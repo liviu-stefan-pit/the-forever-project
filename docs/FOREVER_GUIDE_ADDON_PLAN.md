@@ -540,7 +540,7 @@ exists `/fg next`, `list`, `behind`, `go`, `stop` or `here` does. Progress stays
   listened to only while the group has quests to take or hand in and somebody listens.
 - `UnitExists` / `UnitGUID` are read by `State.talking()` and `Rare.lua`; they and the window events live in the part, not in the core.
 
-**Wishes for the route data** (`one-route-1-30-continuity`, not done here):
+**Wishes for the route data** (not done here):
 1. `tags.ordered` on steps whose order matters although the text does not say so; the exporter and the planner already know it.
 2. A travel mark on steps that only say "go there" (`to-riverglades`, `to-arathi`, `return-stv`, `handoff-to-40-60`, …), so that they tick by arrival (§6.4).
 3. A line of its own for each stop that shares one now (Devrak and Innkeeper Boorand in `barrens-12-20:005`, the Sarkoth line, Foreman Thazz'ril): only then
