@@ -283,7 +283,11 @@ export function ProfilePage() {
             </label>
             <label className="flex items-center gap-2">
               <input type="checkbox" checked={active.options.hideDone} onChange={(e) => api.setOptions({ hideDone: e.target.checked })} />
-              Hide completed steps
+              Hide completed steps and quests
+            </label>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={active.options.hideGrey !== false} onChange={(e) => api.setOptions({ hideGrey: e.target.checked })} />
+              Hide grey quests (too low for your level)
             </label>
             <label className="flex items-center gap-2">
               <input type="checkbox" checked={active.options.dungeons === true} onChange={(e) => api.setOptions({ dungeons: e.target.checked })} />

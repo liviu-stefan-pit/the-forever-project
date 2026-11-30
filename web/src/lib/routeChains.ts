@@ -74,7 +74,7 @@ export const ROUTE_CHAINS: readonly RouteChain[] = [
       balanced: ["zephras-isle", ...TAIL],
     },
     handoff:
-      "zephras-isle ends at Alaana Stormwalker in Mulgore (The Earthen Ring). The pack tip says a join into Mulgore 1-12 is unverified; the natural 12+ bracket is Barrens (same as the other 1-12 finishes).",
+      "zephras-isle ends on the road from Thunder Bluff to the Crossroads (skycutter to Skywatcher Plateau, then Camp Taurajo), joining barrens-12-20 at Town stop 5, level 14.",
   },
 ];
 
@@ -123,4 +123,34 @@ function neighborIndex(style: RouteStyle, delta: 1 | -1): Map<string, string | u
     out.set(slug, set.size === 1 ? [...set][0] : undefined);
   }
   return out;
+}
+
+/** Starting zone (`firstGuide` slug) each race begins in unless the player picked another. Matches `GuideIndex.starts`. */
+const RACE_START: Readonly<Record<string, string>> = {
+  Orc: "durotar-1-12",
+  Troll: "durotar-1-12",
+  Tauren: "mulgore-1-12",
+  Undead: "tirisfal-1-12",
+  Scourge: "tirisfal-1-12",
+  Skyborne: "zephras-isle",
+};
+
+/** "Zephras Isle" for `zephras-isle`: the first name in the chain's title. */
+export function startName(slug: string): string {
+  return ROUTE_CHAINS.find((c) => c.packs.balanced[0] === slug)?.title.split(" → ")[0] ?? slug;
+}
+
+/** The starting zone a character came from: the chosen one, else the race's own. Undefined when neither is known. */
+export function startOf(race: string | undefined, chosen: string | undefined): string | undefined {
+  if (chosen && ROUTE_CHAINS.some((c) => c.packs.balanced[0] === chosen)) return chosen;
+  return race ? RACE_START[race] : undefined;
+}
+
+/** `a` comes before `b` on a chain that has both. */
+export function isChainBefore(a: string | undefined, b: string | undefined): boolean {
+  if (!a || !b) return false;
+  return ROUTE_CHAINS.some((c) => {
+    const i = c.packs.balanced.indexOf(a);
+    return i >= 0 && i < c.packs.balanced.indexOf(b);
+  });
 }

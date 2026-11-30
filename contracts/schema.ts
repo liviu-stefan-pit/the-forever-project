@@ -36,9 +36,11 @@ export type ClassKey =
  * Race/class filter parsed from `<< Orc Warrior/!Tauren`.
  * `any` is an OR of AND-groups: `/` separates groups, space joins terms inside a group,
  * `!` sets `not` on a term. Each term names a race, a class, or both.
+ * `start` is the `firstGuide` of the starting zone the character came from (never with `not`); list one group
+ * per zone. Race alone does not say where someone came from: any race may level in any zone.
  */
 export interface Filter {
-  any: { race?: RaceKey; cls?: ClassKey; not?: boolean }[][];
+  any: { race?: RaceKey; cls?: ClassKey; start?: string; not?: boolean }[][];
 }
 
 /** A point on a zone map. `x`,`y` are zone % (0..100); `exact` = false when from a fitted transform. */
@@ -238,6 +240,8 @@ export interface Step {
     softcore?: boolean;
     /** Where this step sits in a dungeon detour. Does not affect visibility. */
     dungeonPart?: "pickup" | "prep" | "run" | "turnin";
+    /** First step of a guide: where you come from, how to get to the first stop, what you carry (docs/ROUTE_CONTINUITY.md). */
+    arrival?: boolean;
   };
   /** Visible lines (`>>`, `+`, command display text). */
   text: RichText[];
@@ -503,6 +507,8 @@ export interface Profile {
   options: {
     showOptional: boolean;
     hideDone: boolean;
+    /** Hide steps and lines whose quests are grey at the character's level. Missing = true. */
+    hideGrey?: boolean;
     /** Dungeon steps on (true) or open-world alternatives (false). Missing = false. */
     dungeons?: boolean;
     /** `firstGuide` of the chosen starting zone. Any race can level in any of them. Missing = the race's own. */
@@ -511,6 +517,11 @@ export interface Profile {
     xpMods?: XpMods;
   };
   steps: Record<string, { done: true; at: number } | { skipped: true; at: number }>;
+  /**
+   * Level the character already had when it joined the guide (game import, first sync, created above 1).
+   * Untracked errands below it count as done.
+   */
+  joinedLevel?: number;
   /** Source of truth for quest steps. */
   quests: Record<number, "accepted" | "done" | "skipped">;
   /** Near-misses the user chose to add. */

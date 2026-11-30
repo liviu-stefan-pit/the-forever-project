@@ -23,7 +23,7 @@ export interface TransferPayload {
   role?: string;
   prof?: string[];
   route: string;
-  opt: { o: 0 | 1; h: 0 | 1; d: 0 | 1 };
+  opt: { o: 0 | 1; h: 0 | 1; d: 0 | 1; g?: 0 | 1 };
   cur?: [string, string];
   /** Hex bitsets over the index's step ids. */
   done: string;
@@ -33,6 +33,8 @@ export interface TransferPayload {
   qa: string;
   qs: string;
   added: string;
+  /** `Profile.joinedLevel`. */
+  joined?: number;
 }
 
 /** Every step id in the index, in index order (the bitset positions). */
@@ -120,7 +122,8 @@ export function buildPayload(profile: Profile, index: GuideIndex): TransferPaylo
     ...(profile.role ? { role: profile.role } : {}),
     ...(profile.professions?.length ? { prof: profile.professions } : {}),
     route: profile.routeStyle,
-    opt: { o: profile.options.showOptional ? 1 : 0, h: profile.options.hideDone ? 1 : 0, d: profile.options.dungeons ? 1 : 0 },
+    opt: { o: profile.options.showOptional ? 1 : 0, h: profile.options.hideDone ? 1 : 0, d: profile.options.dungeons ? 1 : 0, g: profile.options.hideGrey === false ? 0 : 1 },
+    ...(profile.joinedLevel ? { joined: profile.joinedLevel } : {}),
     ...(profile.current ? { cur: [profile.current.guide, profile.current.step] as [string, string] } : {}),
     done: toHexBits(ids, (id) => !!st[id] && "done" in st[id]!),
     skip: toHexBits(ids, (id) => !!st[id] && "skipped" in st[id]!),
@@ -156,7 +159,8 @@ export function payloadToProfileJson(p: TransferPayload, index: GuideIndex, now:
     role: p.role,
     professions: p.prof,
     routeStyle: p.route,
-    options: { showOptional: !!p.opt.o, hideDone: !!p.opt.h, dungeons: !!p.opt.d },
+    options: { showOptional: !!p.opt.o, hideDone: !!p.opt.h, dungeons: !!p.opt.d, hideGrey: p.opt.g !== 0 },
+    joinedLevel: p.joined,
     steps,
     quests,
     addedQuests: deltaDecode(p.added),

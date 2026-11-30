@@ -71,35 +71,14 @@ export function plannedLevels(index: GuideIndex, slugs: readonly string[], route
   return out;
 }
 
-export interface TimelinePosition {
-  slug: string | undefined;
-  /** 0..1 of that region done. */
-  fraction: number;
-  /** The character's level, when known. */
-  level: number | undefined;
-}
-
 /**
- * Regions with the level marks between them. A mark goes to the gap nearest to where the level is
- * reached. A character ahead of or behind the plan carries that XP difference down the line, so the
- * marks still to come move with them.
+ * Regions with the level marks between them. A mark goes to the gap nearest to where the plan reaches
+ * that level, so it always agrees with the ranges on the rows. The character's level (when known) only
+ * says which marks are behind them.
  */
-export function timelineItems(index: GuideIndex, slugs: readonly string[], route: RouteStyle, pos: TimelinePosition): TimelineItem[] {
-  const planned = plannedLevels(index, slugs, route);
-  const at = pos.slug ? slugs.indexOf(pos.slug) : -1;
-  const xp = planned.map(xpAt);
-  let here = -1;
-  if (at >= 0 && pos.level !== undefined) {
-    const f = Math.min(1, Math.max(0, pos.fraction));
-    here = at + f;
-    const plannedXp = xp[at]! + (xp[at + 1]! - xp[at]!) * f;
-    // Only whole levels are known. Inside the planned level there is no difference to carry.
-    const low = xpAt(pos.level);
-    const high = pos.level >= MAX_LEVEL ? Infinity : xpAt(Math.floor(pos.level) + 1);
-    const lead = plannedXp < low ? low - plannedXp : plannedXp >= high ? high - 1 - plannedXp : 0;
-    if (lead) for (let i = at + 1; i < xp.length; i++) xp[i] = Math.max(xp[i]! + lead, low);
-    xp[at] = Math.min(xp[at]!, low);
-  }
+export function timelineItems(index: GuideIndex, slugs: readonly string[], route: RouteStyle, characterLevel: number | undefined): TimelineItem[] {
+  const isReached = (level: number) => characterLevel !== undefined && characterLevel >= level;
+  const xp = plannedLevels(index, slugs, route).map(xpAt);
 
   const gaps = new Map<number, number[]>();
   for (let level = LEVEL_STEP; level <= MAX_LEVEL; level += LEVEL_STEP) {
@@ -107,23 +86,15 @@ export function timelineItems(index: GuideIndex, slugs: readonly string[], route
     let i = slugs.findIndex((_, n) => xp[n + 1]! >= target);
     if (i < 0) i = slugs.length - 1;
     const span = xp[i + 1]! - xp[i]!;
-    let spot = i + (span > 0 ? Math.min(1, Math.max(0, (target - xp[i]!) / span)) : 1);
-    const reached = pos.level !== undefined && pos.level >= level;
-    let gap = Math.round(spot);
-    if (here >= 0) {
-      // Reached levels are never below the region you are in; levels to come never above it.
-      spot = reached ? Math.min(spot, here) : Math.max(spot, here);
-      gap = reached ? Math.min(Math.round(spot), at) : Math.max(Math.round(spot), at + 1);
-    }
+    const spot = i + (span > 0 ? Math.min(1, Math.max(0, (target - xp[i]!) / span)) : 1);
     // Level 60 closes the line: there is nothing to the route after it.
-    if (level === MAX_LEVEL && !reached) gap = slugs.length;
-    gap = Math.max(1, gap);
+    const gap = level === MAX_LEVEL ? slugs.length : Math.max(1, Math.round(spot));
     gaps.set(gap, [...(gaps.get(gap) ?? []), level]);
   }
 
   const items: TimelineItem[] = [];
   const pushLevels = (gap: number) => {
-    for (const level of gaps.get(gap) ?? []) items.push({ kind: "level", level, reached: pos.level !== undefined && pos.level >= level });
+    for (const level of gaps.get(gap) ?? []) items.push({ kind: "level", level, reached: isReached(level) });
   };
   const titles = slugs.map((slug) => guideTitleOf(index, slug));
   const names = titles.map(regionName);

@@ -2,9 +2,11 @@ import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { dataOf, useQuests } from "../data/hooks";
 import { loadGuideIndex, loadQuestSteps, peekLoadedGuides, subscribe } from "../data/loader";
 import { ProfileApiContext, type ProfileApi } from "./profile";
-import { createMemoryStorage, createProfileEngine, STORAGE_KEY, type ProfileEngine, type StorageLike } from "./profileStore";
+import { createMemoryStorage, createProfileEngine, hidesGrey, STORAGE_KEY, type ProfileEngine, type StorageLike } from "./profileStore";
 import { EngineContext, ProgressContext, type ProgressStore } from "./progress";
 import { VisibilityContext, createProfileEvaluator, type VisibilityEvaluator } from "./visibility";
+import { startOf } from "../lib/routeChains";
+import { isGreyStep } from "../lib/hideQuests";
 import { requestPersistentStorage } from "./persistStorage";
 
 function browserStorage(): StorageLike {
@@ -26,6 +28,10 @@ function engineEvaluator(engine: ProfileEngine): VisibilityEvaluator {
     get cls() {
       return engine.progressProfile().cls;
     },
+    get start() {
+      const p = engine.progressProfile();
+      return startOf(p.race, p.options.start);
+    },
     get routeStyle() {
       return engine.routeStyle;
     },
@@ -41,6 +47,10 @@ function engineEvaluator(engine: ProfileEngine): VisibilityEvaluator {
     get hideDone() {
       return engine.progressProfile().options.hideDone;
     },
+    get hideGrey() {
+      return hidesGrey(engine.progressProfile());
+    },
+    isGrey: (step) => isGreyStep(step, engine.progressProfile(), engine.questCatalog()),
     isDone: (id) => engine.isDone(id),
     stepStatus: (step) => engine.stepStatus(step),
     get revision() {
@@ -90,7 +100,7 @@ export function ProfileProgressProvider({ children }: { children: ReactNode }) {
     let alive = true;
     loadQuestSteps().then((map) => {
       if (!alive) return;
-      engine.setStepsForQuest((qid) => map.get(qid) ?? []);
+      engine.setStepsForQuest((qid) => map.get(qid) ?? [], map);
     });
     return () => {
       alive = false;

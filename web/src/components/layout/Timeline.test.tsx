@@ -47,6 +47,9 @@ describe("Timeline line", () => {
     expect(at('href="/guide/durotar-1-12"')).toBeGreaterThan(at('href="/guide/silverpine-11-15"'));
     expect(at('data-testid="timeline-merge"')).toBeGreaterThan(at('href="/guide/durotar-1-12"'));
     expect(at('href="/guide/barrens-12-20"')).toBeGreaterThan(at('data-testid="timeline-merge"'));
+    // Level 10 comes after the other 1-12 starts have joined, 20 after the Barrens.
+    expect(at('data-testid="timeline-merge"')).toBeLessThan(at("Level 10<"));
+    expect(at("Level 20<")).toBeGreaterThan(at('href="/guide/barrens-12-20"'));
   });
 
   it("has one mark per ten levels and no level sections", () => {

@@ -5,54 +5,42 @@
  "steps": [
   {
    "id": "barrens-12-20:117",
-   "tags": {},
+   "tags": {
+    "arrival": true
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Where to start. The Barrens is one route with three ways in; every later quest picks up where you join:"
+       "t": "You come from: Durotar, on the river bank at the bridge, level 12.25 or better."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "From Durotar (12-13): cross the bridge to Far Watch Post and start with the next steps."
+       "t": "Get there: cross the bridge (34.5, 42.5 on the Durotar map). Far Watch Post is on the hill at the other end (62.3, 19.4)."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "From Mulgore (12-13): get the Camp Taurajo flight path on the way, then go to Town stop 1 at the Crossroads."
+       "t": "With you: Conscript of the Horde and Ak'Zeloth, both handed in at Far Watch Post. Hearthstone still at Razor Hill, Orgrimmar flight path known."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "From Zephras Isle (14-15, through Thunder Bluff): Camp Taurajo flight path, then straight to Town stop 5 at the Crossroads."
+       "t": "First: Far Watch Post (next step), then the road south-west to the Crossroads, where you set your hearthstone."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "From Silverpine (about 15, zeppelin to Orgrimmar): take the Orgrimmar west gate, walk south to the Crossroads and start at Town stop 5. Keep Sample for Helbrim for the Crossroads."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "If you are still under 12, kill what you pass on the road until you ding 12 before Town stop 1."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Levels at the stops are for an arrival at 12. If you are higher, skip the kill targets you have already passed."
+       "t": "Under 12? Kill what you pass on the road until you are. Already higher? Skip the kill targets you have passed."
       }
      ]
     }
@@ -62,10 +50,10 @@
      "type": "goto",
      "at": {
       "mapId": 1413,
-      "x": 51.5,
-      "y": 30.3,
+      "x": 62.26,
+      "y": 19.38,
       "zone": "The Barrens",
-      "exact": false
+      "exact": true
      }
     }
    ],
@@ -73,14 +61,281 @@
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+     "label": "QuestieDB (GPL-3.0) NPC spawns"
     },
     {
-     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
-     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Route plan: hand-over notes"
     }
    ],
-   "verified": false
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "durotar-1-12"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:118",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: Mulgore, by the road east to Camp Taurajo and the Gold Road north, level 12 or better."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: you should be standing next to Thork at the Crossroads (51.5, 30.9). Still in Mulgore? East road out of Bloodhoof Village, flight path from Omusa at Camp Taurajo (44.5, 59.2), then north on the road. Mobs beside its southern half are 15-19: don't leave it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: nothing to hand in. Hearthstone still at Bloodhoof Village, flight paths at Thunder Bluff and Camp Taurajo."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Town stop 1 at the Crossroads (next step). Set your hearthstone there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave Journey to the Crossroads (Kirge at Camp Taurajo) if you are offered it: it can block Plainstrider Menace."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Under 12? Kill what you pass on the last part of the road until you are."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.45,
+      "y": 59.15,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.5,
+      "y": 30.34,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) NPC spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Route plan: hand-over notes"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:arrive-zephras",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: Zephras Isle, by skycutter to Skywatcher Plateau in Mulgore, level 14 or better."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: Skywatcher Plateau (33.4, 22.6) → Thunder Bluff, just south-east: flight path from Tal (47.0, 49.8) and train → lift down, south to Bloodhoof Village → the road east into the Barrens → Camp Taurajo: flight path from Omusa (44.5, 59.2) → the Gold Road north to the Crossroads. All on foot: no Barrens flight path is known yet. Mobs beside the southern half of that road are 15-19: stay on it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: nothing to hand in. Your hearthstone is still in Valanaar, so don't use it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Town stop 5 at the Crossroads (next step). Town stops 1 to 4 are for level 12-13 arrivals; you skip them, and so does this page."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave Journey to the Crossroads if you are offered it: it can block Plainstrider Menace."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.45,
+      "y": 59.15,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.5,
+      "y": 30.34,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) NPC spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/zephras-isle-plan.md",
+     "label": "Route plan: hand-over notes"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "zephras-isle"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:arrive-silverpine",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: Silverpine Forest, by zeppelin from the tower at Brill to Orgrimmar, level 15 or better."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: the zeppelin lands outside Orgrimmar, in Durotar. Go into the city for the flight path from Doras (45.1, 63.9), and train if you skipped it in the Undercity → out by the main gate and south to Razor Hill → the road west over the bridge (34.5, 42.5) to Far Watch Post → the road south-west to the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: Sample for Helbrim, handed in at the Crossroads. Your hearthstone is still at the Sepulcher, so don't use it. No Barrens flight path is known yet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Town stop 5 at the Crossroads (next step). Town stops 1 to 4 are for level 12-13 arrivals; you skip them, and so does this page."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.26,
+      "y": 19.38,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.5,
+      "y": 30.34,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) NPC spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/silverpine-plan.md",
+     "label": "Route plan: hand-over notes"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "tirisfal-1-12"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "barrens-12-20:001",
@@ -89,7 +344,7 @@
     {
      "segments": [
       {
-       "t": "Orc or Troll from Durotar: Far Watch Post (level ~12). If you came another way, skip this stop."
+       "t": "Orc or Troll: Far Watch Post (level ~12)."
       }
      ]
     },
@@ -173,19 +428,17 @@
     "any": [
      [
       {
-       "race": "Orc"
+       "race": "Orc",
+       "start": "durotar-1-12"
       }
      ],
      [
       {
-       "race": "Troll"
+       "race": "Troll",
+       "start": "durotar-1-12"
       }
      ]
     ]
-   },
-   "mayBeSkipped": {
-    "expectedLevel": 14,
-    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
    }
   },
   {
@@ -195,7 +448,7 @@
     {
      "segments": [
       {
-       "t": "Other races from Durotar: Far Watch Post (level ~12). Same stop: Kargal Battlescar (62.3, 19.4) takes Conscript of the Horde and gives Crossroads Conscription for Sergra; Ak'Zeloth (62.3, 20.1) takes his letter. If you came another way, skip it."
+       "t": "Far Watch Post (level ~12). Same stop: Kargal Battlescar (62.3, 19.4) takes Conscript of the Horde and gives Crossroads Conscription for Sergra; Ak'Zeloth (62.3, 20.1) takes his letter."
       }
      ]
     }
@@ -228,6 +481,9 @@
     "any": [
      [
       {
+       "start": "durotar-1-12"
+      },
+      {
        "race": "Orc",
        "not": true
       },
@@ -237,74 +493,7 @@
       }
      ]
     ]
-   },
-   "mayBeSkipped": {
-    "expectedLevel": 14,
-    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
    }
-  },
-  {
-   "id": "barrens-12-20:118",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Camp Taurajo, from Mulgore or Zephras Isle: Omusa Thunderhorn (44.4, 59.1), get the flight path if you don't have it. The road north passes mobs of 15-19: stay on it. Leave Journey to the Crossroads, it can block Plainstrider Menace."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1413,
-      "x": 44.45,
-      "y": 59.15,
-      "zone": "The Barrens",
-      "exact": true
-     }
-    },
-    {
-     "type": "fp",
-     "label": "Get the Camp Taurajo flight path",
-     "place": "Camp Taurajo"
-    }
-   ],
-   "conditions": [],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
-     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
-    }
-   ],
-   "verified": false,
-   "pins": [
-    {
-     "kind": "npc",
-     "npcId": 10378,
-     "name": "Omusa Thunderhorn",
-     "at": {
-      "mapId": 1413,
-      "zone": "The Barrens",
-      "x": 44.5,
-      "y": 59.1
-     },
-     "service": "flightPath",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=10378",
-       "label": "Wowhead Classic NPC 10378"
-      }
-     ],
-     "verified": true
-    }
-   ]
   },
   {
    "id": "barrens-12-20:005",
@@ -327,7 +516,7 @@
     {
      "segments": [
       {
-       "t": "Sergra Darkthorn (52.2, 31.0): accept Plainstrider Menace. Hand in Crossroads Conscription if you have it."
+       "t": "Sergra Darkthorn (52.2, 31.0): accept Plainstrider Menace."
       }
      ]
     },
@@ -561,9 +750,19 @@
      "verified": true
     }
    ],
-   "mayBeSkipped": {
-    "expectedLevel": 14,
-    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "durotar-1-12"
+      }
+     ],
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ]
+    ]
    }
   },
   {
@@ -573,7 +772,7 @@
     {
      "segments": [
       {
-       "t": "Orc or Troll from Durotar, on the same stop:"
+       "t": "Orc or Troll, on the same stop:"
       }
      ]
     },
@@ -622,19 +821,17 @@
     "any": [
      [
       {
-       "race": "Orc"
+       "race": "Orc",
+       "start": "durotar-1-12"
       }
      ],
      [
       {
-       "race": "Troll"
+       "race": "Troll",
+       "start": "durotar-1-12"
       }
      ]
     ]
-   },
-   "mayBeSkipped": {
-    "expectedLevel": 14,
-    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
    }
   },
   {
@@ -908,9 +1105,19 @@
      "verified": true
     }
    ],
-   "mayBeSkipped": {
-    "expectedLevel": 14,
-    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "durotar-1-12"
+      }
+     ],
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ]
+    ]
    }
   },
   {
@@ -1025,9 +1232,19 @@
     }
    ],
    "verified": false,
-   "mayBeSkipped": {
-    "expectedLevel": 14,
-    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "durotar-1-12"
+      }
+     ],
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ]
+    ]
    }
   }
  ]

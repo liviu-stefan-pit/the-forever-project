@@ -1,7 +1,8 @@
 # Route style and merge points (levels 1–30)
 
 One solo leveling route, written the same way everywhere. Goal: fastest safe leveling. Gold and gear planning come
-later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md) and [ROUTE_SCHEMA.md](ROUTE_SCHEMA.md). The model pack is
+later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_SCHEMA.md) and, for how one guide leads into the next,
+[ROUTE_CONTINUITY.md](ROUTE_CONTINUITY.md). The model pack is
 `durotar-1-12`; `research/playtests/zephras-isle-plan.md` §3 is where the rules come from.
 
 ## Merge points
@@ -44,7 +45,8 @@ Never send the player somewhere too early. Arriving in the Barrens at 10, for ex
 3. **Travel** is a line inside the next step unless it needs its own (flight path, zeppelin, hearth).
 4. No filler (`Work through X`, `Complete X`). No one-NPC-at-a-time steps. No text copied from a guide: write it fresh.
 5. Class, race and profession lines stay separate short steps with `classes` / `filter`, so others don't see them.
-   Use a race filter only when the quest itself is race-locked in the quest data.
+   Use a race filter only when the quest itself is race-locked in the quest data. Race never says where someone came
+   from: use a `start` filter for that ([ROUTE_CONTINUITY.md](ROUTE_CONTINUITY.md)).
 6. Escorts, elites, long detours and low drop rates: cut, or `tags.optional` with one line saying what it costs.
 7. Near a level gate, add a line with the number of kills to it.
 8. Never mention Balanced or Speedrun. There is one route.
@@ -67,7 +69,7 @@ Never send the player somewhere too early. Arriving in the Barrens at 10, for ex
   near the same place; don't edit that file.
 - A quest is turned in by exactly one pack on a line. Stay inside your pack's folder; if a quest should move to another
   pack, write it under "Hand-over notes" in your plan file instead.
-- Quests carried across a hand-over are listed in the plan file too.
+- Quests carried across a hand-over are listed in the plan file and in the next pack's arrival step.
 - Segment files follow hub or zone visits, 15–60 steps at most. Delete segment files that end up empty and update
   `pack.json` (`segments`, and `levels` when the real range changed).
 - Plan file: `research/playtests/<pack>-plan.md`, one per pack: what changed and why, what is unverified, sim levels

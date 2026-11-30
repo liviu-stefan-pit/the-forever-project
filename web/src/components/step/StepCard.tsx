@@ -13,6 +13,7 @@ import { ConditionBadges, FilterTag } from "./ActionChips";
 import { RichLine } from "./RichLine";
 import { StepLines } from "./StepLines";
 import { StopBadge } from "./StopBadge";
+import { hideQuestLines } from "../../lib/hideQuests";
 import { stepLines } from "../../lib/stepLines";
 import { unconfirmedReason, unconfirmedText } from "../../lib/packStatus";
 import { stepActionQuestIds } from "../../lib/catchUp";
@@ -157,6 +158,8 @@ function StepCardImpl({
   const xpBreakdown = xpBadge ? gainedTooltip(xpBadge) : undefined;
   // A preview shows its full text but can't be ticked: it isn't on this character's route.
   const collapsed = !!unavailableTag && !preview;
+  // Read with `isDone`: both come from the same snapshot.
+  const passed = isDone && !preview && !!engine?.isPassed(step.id);
   const displayDone = !preview && (isDone || collapsed);
   // Finished steps fold to one line; the chevron (or a click on the card) opens them again.
   const [openDone, setOpenDone] = useState(false);
@@ -164,6 +167,12 @@ function StepCardImpl({
   const folded = foldable && !openDone;
   const hidden = collapsed || folded;
   const model = hidden ? null : stepLines(lines, step.actions.filter((a) => lineVisible(a.filter)));
+  const [showLines, setShowLines] = useState(false);
+  const opts = engine?.progressProfile().options;
+  const trimmed =
+    model && engine && !preview && !displayDone && opts && (opts.hideDone || opts.hideGrey !== false)
+      ? hideQuestLines(model, { done: opts.hideDone, grey: opts.hideGrey !== false }, engine.progressProfile(), tipCtx.quests, step)
+      : undefined;
   const requirement =
     requirementKind ??
     (engine ? storeRequirement.kind : undefined) ??
@@ -426,6 +435,15 @@ function StepCardImpl({
                   {skippedIds.length === questIds.length ? "Skipped" : "Done or skipped"}
                 </span>
               )}
+              {passed && (
+                <span
+                  data-testid="step-passed"
+                  title="The game does not report this one. You are past it, so it counts as done. Untick it to bring it back."
+                  className="shrink-0 rounded-sm border border-ash-500/50 bg-ash-900/60 px-1.5 py-px text-[10px] font-semibold uppercase tracking-wider text-ash-300"
+                >
+                  Already past
+                </span>
+              )}
               <span data-testid="step-summary" className="min-w-0 flex-1 truncate text-[13px] text-muted">
                 {lines[0] ? <RichLine line={lines[0]} /> : null}
               </span>
@@ -467,7 +485,19 @@ function StepCardImpl({
 
           {model && (
             <div className="mt-1.5">
-              <StepLines model={model} questName={questName} profile={tipCtx?.profile} quests={tipCtx?.quests} stepId={step.id} compact={companion} />
+              <StepLines model={trimmed && !showLines ? trimmed.model : model} questName={questName} profile={tipCtx?.profile} quests={tipCtx?.quests} stepId={step.id} compact={companion} />
+              {!!trimmed?.hidden && (
+                <button
+                  type="button"
+                  data-testid="step-hidden-lines"
+                  aria-expanded={showLines}
+                  onClick={() => setShowLines((o) => !o)}
+                  className="mt-1 inline-flex min-h-touch items-center gap-1.5 text-xs text-bronze-500/80 hover:text-ink"
+                >
+                  <Icon name={showLines ? "eye" : "eyeOff"} className="h-3.5 w-3.5" />
+                  {showLines ? "Hide again" : `${trimmed.hidden} completed or grey ${trimmed.hidden === 1 ? "line" : "lines"} hidden · Show`}
+                </button>
+              )}
               {step.conditions.length > 0 && (
                 <div className="mt-1.5">
                   <ConditionBadges conditions={step.conditions} stepId={step.id} />

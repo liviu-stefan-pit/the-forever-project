@@ -632,11 +632,13 @@ export function stepStatus(
     if (info && isItemStarted(info)) continue; // item-starts are not blocked for absence
     // Following the guide already accepts this quest on an earlier step of the viewed route.
     if (
-      (action.type === "complete" || action.type === "turnin") &&
+      (action.type === "complete" || action.type === "collect" || action.type === "turnin") &&
       closestPriorAcceptStepId(qid, step.id, route, indexes)
     ) {
       continue;
     }
+    // One card can accept a quest and finish it.
+    if (step.actions.some((a) => a.type === "accept" && a.questId === qid)) continue;
     if (!missing.includes(qid)) missing.push(qid);
   }
 

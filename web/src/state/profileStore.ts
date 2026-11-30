@@ -20,6 +20,8 @@ import {
 import type { QuestLookup } from "./questAvailability";
 import { pickCurrentStepId } from "../lib/guideList";
 import { applyMergedProgress, storedMergedStepIsDone } from "../lib/mergedProgress";
+import { isGreyStep } from "../lib/hideQuests";
+import { isPassedStep } from "../lib/passedSteps";
 import { createProfileEvaluator } from "./visibility";
 import {
   applyMarkQuestsDone,
@@ -57,6 +59,20 @@ let stepPickQuests: QuestLookup | undefined;
 
 export function setStepPickQuestCatalog(quests: QuestLookup | undefined): void {
   stepPickQuests = quests;
+}
+
+/** What a new character starts with: finished and grey quests out of the way, dungeons off. */
+export const DEFAULT_OPTIONS: Profile["options"] = { showOptional: true, hideDone: true, hideGrey: true };
+
+/** Missing (profiles saved before the option existed) = on. */
+export function hidesGrey(p: Pick<Profile, "options">): boolean {
+  return p.options.hideGrey !== false;
+}
+
+/** Set once, the first time the guide meets a character that is already past level 1. */
+function withJoinedLevel(p: Profile, level: number | undefined): Profile {
+  if (p.joinedLevel !== undefined || !level || level <= 1) return p;
+  return { ...p, joinedLevel: Math.floor(level) };
 }
 
 export const STORAGE_KEY = "hgw:profiles:v1";
@@ -352,7 +368,7 @@ export function importProfileJson(json: string, opts: { id: string; now: number 
     throw new Error("Profile JSON needs name, race and class.");
   }
   const routeStyle: RouteStyle = normalizeRouteStyle(p.routeStyle) ?? "balanced";
-  const options = p.options ?? { showOptional: true, hideDone: false };
+  const options: Profile["options"] = { ...DEFAULT_OPTIONS, ...p.options };
   const steps = p.steps && typeof p.steps === "object" ? p.steps : {};
   const quests = p.quests && typeof p.quests === "object" ? p.quests : {};
   const addedQuests = Array.isArray(p.addedQuests) ? p.addedQuests.filter((n) => typeof n === "number") : [];
@@ -371,6 +387,7 @@ export function importProfileJson(json: string, opts: { id: string; now: number 
       showOptional: !!options.showOptional,
       hideDone: !!options.hideDone,
       dungeons: !!options.dungeons,
+      hideGrey: options.hideGrey !== false,
       ...(typeof options.start === "string" ? { start: options.start } : {}),
       ...((): { xpMods?: Profile["options"]["xpMods"] } => {
         const xpMods = packXpMods(options.xpMods);
@@ -383,6 +400,7 @@ export function importProfileJson(json: string, opts: { id: string; now: number 
     quests,
     addedQuests,
     current,
+    ...(typeof p.joinedLevel === "number" ? { joinedLevel: p.joinedLevel } : {}),
     ...importedSync(p),
     createdAt: typeof p.createdAt === "number" ? p.createdAt : opts.now,
     updatedAt: opts.now,
@@ -642,7 +660,7 @@ function emptyGuest(): Profile {
     race: "Orc",
     cls: "Warrior",
     routeStyle: "balanced",
-    options: { showOptional: true, hideDone: false },
+    options: { ...DEFAULT_OPTIONS },
     steps: {},
     quests: {},
     addedQuests: [],
@@ -684,6 +702,8 @@ interface ProgressSnapshot {
   completionBySlug: Map<string, { done: number; total: number }>;
   doneCountBySlug: Map<string, number>;
   skipNav: Map<string, boolean>;
+  /** Untracked steps behind the character (`isPassedStep`); they are in `done` too. */
+  passed: Set<string>;
 }
 
 export interface DiskPayload {
@@ -702,6 +722,8 @@ export function createProfileEngine(opts: EngineOptions = {}) {
     (() => (globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`));
   let stepsForQuest: StepsForQuest = opts.stepsForQuest ?? (() => []);
   const knownSteps = new Map<string, Step>();
+  /** step id → quests it works on, from quest-steps.json. */
+  const questsOfStep = new Map<string, number[]>();
   /** slug → step ids of that loaded guide. Shared id prefixes are not a substitute for this set. */
   let stepsByGuide = new Map<string, ReadonlySet<string>>();
   /** Last guide index passed to reconcileGuides. Null until the index is known. */
@@ -923,16 +945,30 @@ export function createProfileEngine(opts: EngineOptions = {}) {
       dungeons: profile.options.dungeons ?? false,
       showOptional: profile.options.showOptional,
       hideDone: false,
+      hideGrey: hidesGrey(profile),
+      isDone: (id) => snap.done.get(id) === true,
+      isGrey: (s) => isGreyStep(s, profile, quests),
     });
     const route = { route: profile.routeStyle, steps, dungeons: profile.options.dungeons };
     let doneCount = 0;
     let completionDone = 0;
     let completionTotal = 0;
-    for (const step of steps) {
+    const rows = steps.map((step) => {
       const status = computeStepStatus(profile, step, NO_QUEST_STEPS, quests, route, indexes);
       const done =
         status.status === "done" ||
         (!!step.mergedIds?.length && storedMergedStepIsDone(profile.steps, step.id, step.mergedIds));
+      return { step, status, done };
+    });
+    const doneIds = new Set(rows.filter((r) => r.done).map((r) => r.step.id));
+    const laterDone = skipFlagsForGuide(steps, (id) => doneIds.has(id));
+    for (const row of rows) {
+      const { step } = row;
+      const passed = !row.done && isPassedStep(step, profile, { slug, laterDone: laterDone.get(step.id) === true });
+      if (passed) snap.passed.add(step.id);
+      else snap.passed.delete(step.id);
+      const done = row.done || passed;
+      const status: StepStatusResult = passed ? { status: "done" } : row.status;
       const requirement = requirementFromStatus(status, profile, step, quests);
       snap.status.set(step.id, status);
       snap.done.set(step.id, done);
@@ -945,8 +981,7 @@ export function createProfileEngine(opts: EngineOptions = {}) {
       completionTotal++;
       if (done) completionDone++;
     }
-    const isDoneFn = (id: string) => snap.done.get(id) === true;
-    for (const [id, skip] of skipFlagsForGuide(steps, isDoneFn)) snap.skipNav.set(id, skip);
+    for (const [id, skip] of laterDone) snap.skipNav.set(id, skip);
     snap.doneCountBySlug.set(slug, doneCount);
     snap.completionBySlug.set(slug, { done: completionDone, total: completionTotal });
   };
@@ -975,6 +1010,7 @@ export function createProfileEngine(opts: EngineOptions = {}) {
       completionBySlug: new Map(),
       doneCountBySlug: new Map(),
       skipNav: new Map(),
+      passed: new Set(),
     };
     for (const slug of indexes.orderedBySlug.keys()) fillGuideInSnapshot(snap, slug, profile, quests);
     fillOrphansInSnapshot(snap, profile, quests);
@@ -1084,10 +1120,12 @@ export function createProfileEngine(opts: EngineOptions = {}) {
     const currentStep = currentIdx !== undefined ? guideSteps[currentIdx] : guideSteps.find((s) => s.id === cur.step);
     if (!currentStep) return profile;
     const catalog = stepPickQuests;
-    const isDone = (id: string) => isStepDone(profile, id, NO_QUEST_STEPS, knownSteps.get(id), catalog);
+    const tracked = (id: string) => isStepDone(profile, id, NO_QUEST_STEPS, knownSteps.get(id), catalog);
+    const skip = skipFlagsForGuide(guideSteps, tracked);
+    const passed = new Set(guideSteps.filter((s) => isPassedStep(s, profile, { slug: guide, laterDone: skip.get(s.id) === true })).map((s) => s.id));
+    const isDone = (id: string) => passed.has(id) || tracked(id);
     const statusOf = (step: Step) =>
       computeStepStatus(profile, step, NO_QUEST_STEPS, catalog, routeFor(step, profile), indexes).status;
-    const skip = skipFlagsForGuide(guideSteps, isDone);
     const stale =
       isDone(currentStep.id) ||
       statusOf(currentStep) === "not_applicable" ||
@@ -1101,6 +1139,9 @@ export function createProfileEngine(opts: EngineOptions = {}) {
       dungeons: profile.options.dungeons ?? false,
       showOptional: profile.options.showOptional,
       hideDone: false,
+      hideGrey: hidesGrey(profile),
+      isDone,
+      isGrey: (s) => isGreyStep(s, profile, catalog),
     });
     const visible = guideSteps.filter((s) => vis.step(s).visible);
     const byId = new Map(visible.map((s) => [s.id, s]));
@@ -1140,10 +1181,18 @@ export function createProfileEngine(opts: EngineOptions = {}) {
       listeners.add(fn);
       return () => listeners.delete(fn);
     },
-    setStepsForQuest(fn: StepsForQuest): void {
+    /** `questSteps` lets guides that are not loaded count the steps their quests prove done. */
+    setStepsForQuest(fn: StepsForQuest, questSteps?: ReadonlyMap<number, readonly string[]>): void {
       stepsForQuest = fn;
+      questsOfStep.clear();
+      questSteps?.forEach((ids, qid) => {
+        for (const id of ids) questsOfStep.set(id, [...(questsOfStep.get(id) ?? []), qid]);
+      });
       invalidateSnapshot();
       notify();
+    },
+    questCatalog(): QuestLookup | undefined {
+      return questCatalog;
     },
     setQuestCatalog(quests: QuestLookup | undefined): void {
       if (questCatalog === quests) return;
@@ -1183,17 +1232,18 @@ export function createProfileEngine(opts: EngineOptions = {}) {
     active,
     progressProfile,
     revision: () => revision,
-    create(input: { name: string; race: RaceKey; cls: ClassKey; level?: number }): Profile {
+    /** `fromGuest: false` for a game import: the game says what is done, not what the guest clicked. */
+    create(input: { name: string; race: RaceKey; cls: ClassKey; level?: number }, fromGuest = true): Profile {
       const t = now();
-      const copyGuest = state.profiles.length === 0;
-      const p: Profile = {
+      const copyGuest = fromGuest && state.profiles.length === 0;
+      const created: Profile = {
         id: newId(id),
         name: input.name.trim() || "Adventurer",
         race: input.race,
         cls: input.cls,
         level: input.level,
         routeStyle: copyGuest ? guest.routeStyle : "balanced",
-        options: { showOptional: true, hideDone: false, ...(copyGuest && guest.options.dungeons ? { dungeons: true } : {}) },
+        options: { ...DEFAULT_OPTIONS, ...(copyGuest ? guest.options : {}) },
         steps: copyGuest ? { ...guest.steps } : {},
         quests: copyGuest ? { ...guest.quests } : {},
         addedQuests: [],
@@ -1202,6 +1252,7 @@ export function createProfileEngine(opts: EngineOptions = {}) {
         updatedAt: t,
         schema: 1,
       };
+      const p = withJoinedLevel(created, input.level);
       if (copyGuest) guest = emptyGuest();
       persist({ ...state, profiles: [...state.profiles, p], activeId: p.id }, { immediate: true });
       return p;
@@ -1283,7 +1334,7 @@ export function createProfileEngine(opts: EngineOptions = {}) {
         race: ch.race && (RACE_KEYS as readonly string[]).includes(ch.race) ? ch.race : "Orc",
         cls: ch.cls && (CLASS_KEYS as readonly string[]).includes(ch.cls) ? ch.cls : "Warrior",
         level: ch.level,
-      });
+      }, false);
       let next: Profile = { ...p, character: linkFor(ch), updatedAt: now() };
       if ((ch.schemaVersion ?? 0) >= 2) next = applySynced(next, ch, now());
       if (markCompleted && ch.completedQuests.length) {
@@ -1320,7 +1371,18 @@ export function createProfileEngine(opts: EngineOptions = {}) {
       refreshGuide(snap, slug, quests);
       return snap.completionBySlug.get(slug);
     },
+    /** Counted as done only because the character is past it. */
+    isPassed(stepId: string): boolean {
+      const snap = getSnapshot();
+      refreshGuide(snap, slugOfStep(stepId));
+      return snap.passed.has(stepId);
+    },
     toggle(stepId: string, step?: Step, quests?: QuestLookup): void {
+      if (engine.isPassed(stepId)) {
+        // Nothing stored to clear: remember that the player wants this one back.
+        mutateProgress((p) => ({ ...p, steps: { ...p.steps, [stepId]: { skipped: true, at: now() } }, updatedAt: now() }), { skipBackup: true });
+        return;
+      }
       mutateProgress(
         (p) =>
           applyToggle(p, stepId, step, {
@@ -1356,7 +1418,8 @@ export function createProfileEngine(opts: EngineOptions = {}) {
           if (p.current?.guide === cursor.guide && p.current.step === cursor.step) return p;
           return advanceStaleCursor({ ...p, current: { ...cursor }, updatedAt: now() });
         },
-        { skipBackup: true, snapshot: "keep" },
+        // Entering another guide can put the ones before it behind the character.
+        { skipBackup: true, snapshot: progressProfile().current?.guide === cursor.guide ? "keep" : "invalidate" },
       );
     },
     get routeStyle(): RouteStyle {
@@ -1392,14 +1455,20 @@ export function createProfileEngine(opts: EngineOptions = {}) {
       return kept;
     },
     /**
-     * With `stepIds`, always count stored ticks against those ids (index denominator
-     * stays `stepIds.length`, even after the guide JSON loads). Without them, the
+     * With `stepIds`, count ticks and steps whose quests are done against those ids (index
+     * denominator stays `stepIds.length`, even after the guide JSON loads). Without them, the
      * loaded-guide visibility snapshot.
      */
     selectMarkedCompletion(slug: string, stepIds?: readonly string[]): GuideCompletion | undefined {
       if (stepIds?.length) {
         const p = progressProfile();
-        const raw = completionFromStepIds(stepIds, (id) => isStoredStepMarked(p.steps, id));
+        const settled = (qid: number) => p.quests[qid] === "done" || p.quests[qid] === "skipped";
+        const raw = completionFromStepIds(stepIds, (id) => {
+          if (isStoredStepMarked(p.steps, id)) return true;
+          if (knownSteps.has(id)) return engine.isDone(id);
+          const qids = questsOfStep.get(id);
+          return !!qids?.length && qids.every(settled);
+        });
         const kept = retainCompletion(markedCompletionSel.get(slug), raw);
         if (kept) markedCompletionSel.set(slug, kept);
         return kept;
@@ -1474,6 +1543,7 @@ export function createProfileEngine(opts: EngineOptions = {}) {
         p.routeStyle,
         p.options.showOptional ? "1" : "0",
         p.options.hideDone ? "1" : "0",
+        hidesGrey(p) ? "1" : "0",
         p.options.dungeons ? "1" : "0",
         p.options.start ?? "",
         JSON.stringify(p.options.xpMods ?? null),
@@ -1537,6 +1607,8 @@ export function createProfileEngine(opts: EngineOptions = {}) {
       if (typeof result.level === "number" && next.level !== result.level) {
         next = { ...next, level: result.level, updatedAt: now() };
       }
+      // First sync of a profile nobody has ticked anything on: the character was leveled without the guide.
+      if (!p.character && p.syncedAt === undefined && Object.keys(p.steps).length === 0) next = withJoinedLevel(next, result.level);
       if (result.link) {
         const character = characterToStore(result.link, next.character);
         if (!sameCharacterLink(next.character, character)) {

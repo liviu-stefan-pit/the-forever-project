@@ -462,6 +462,8 @@ function unionRoutes(a: RouteStyle[] | undefined, b: RouteStyle[] | undefined): 
 interface Combo {
   route: RouteStyle;
   race: string;
+  /** Starting-zone pack this combo walked from. */
+  start?: string;
   cls: string;
   done: Set<number>;
 }
@@ -470,7 +472,7 @@ const questIdsOf = (s: Step, type?: string) =>
   s.actions.filter((a) => (type ? a.type === type : true) && "questId" in a && typeof a.questId === "number").map((a) => (a as { questId: number }).questId);
 
 function addTurnins(c: Combo, s: Step) {
-  if (!visible(s, c.route, "on", c.race, c.cls)) return;
+  if (!visible(s, c.route, "on", c.race, c.cls, c.start)) return;
   for (const q of questIdsOf(s, "turnin")) c.done.add(q);
 }
 
@@ -483,7 +485,7 @@ function startCombos(g: PrereqGuard, packId: string): Combo[] {
     if (i < 0) continue; // this race never walks the pack (another race's start zone)
     for (const cls of g.classes ?? CLASSES)
       for (const route of ALL_ROUTES) {
-        const c: Combo = { route, race, cls, done: new Set() };
+        const c: Combo = { route, race, cls, start: seq[0]?.startZone ? seq[0].id : undefined, done: new Set() };
         for (const p of seq.slice(0, i)) for (const s of p.steps) addTurnins(c, s);
         out.push(c);
       }
@@ -639,7 +641,7 @@ function makePlaceEmitter(
             continue;
           }
           for (const c of combos) {
-            if (c.route !== r || !visible(step, r, "on", c.race, c.cls) || !mayTake(g, q, c)) continue;
+            if (c.route !== r || !visible(step, r, "on", c.race, c.cls, c.start) || !mayTake(g, q, c)) continue;
             const miss = missingPre(g, q, c);
             if (!miss) continue;
             const cascade = miss.some((m) => dropped[r].has(m));
@@ -816,7 +818,7 @@ function expandWithPlaceholders(packId: string, steps: readonly Step[], ctx: Exp
               continue;
             }
             for (const c of combos) {
-              if (c.route !== r || !visible(step, r, "on", c.race, c.cls) || !mayTake(g, q, c)) continue;
+              if (c.route !== r || !visible(step, r, "on", c.race, c.cls, c.start) || !mayTake(g, q, c)) continue;
               const miss = missingPre(g, q, c);
               if (!miss) continue;
               const cascade = miss.some((m) => dropped[r].has(m));
@@ -932,7 +934,7 @@ function expandOnePlaceholder(
             continue;
           }
           for (const c of combos) {
-            if (c.route !== r || !visible(step, r, "on", c.race, c.cls) || !mayTake(g, q, c)) continue;
+            if (c.route !== r || !visible(step, r, "on", c.race, c.cls, c.start) || !mayTake(g, q, c)) continue;
             const miss = missingPre(g, q, c);
             if (!miss) continue;
             const cascade = miss.some((m) => dropped[r].has(m));

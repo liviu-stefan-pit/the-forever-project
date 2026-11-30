@@ -21,14 +21,14 @@ const index: GuideIndex = {
   entries: [entry("a", 1, 1.2), entry("b", 12, 12.4), entry("c", 20, 19.9), entry("d", 30, 31), entry("e", 42, 42), entry("f", 50, 50.1)],
 };
 const slugs = ["a", "b", "c", "d", "e", "f"];
-const line = (pos: { slug?: string; fraction?: number; level?: number }) =>
-  timelineItems(index, slugs, "balanced", { slug: pos.slug, fraction: pos.fraction ?? 0, level: pos.level }).map((i) =>
+const line = (level?: number) =>
+  timelineItems(index, slugs, "balanced", level).map((i) =>
     i.kind === "level" ? (i.reached ? `(${i.level})` : i.level) : i.slug,
   );
 
 describe("timeline line", () => {
   it("puts each tenth level at the region change nearest to where it is reached", () => {
-    expect(line({})).toEqual(["a", 10, "b", 20, "c", 30, "d", 40, "e", 50, "f", 60]);
+    expect(line()).toEqual(["a", 10, "b", 20, "c", 30, "d", 40, "e", 50, "f", 60]);
   });
 
   it("starts at 1 and falls back to the guide's own range without sim data", () => {
@@ -36,35 +36,9 @@ describe("timeline line", () => {
     expect(plannedLevels({ ...index, entries: index.entries!.map(({ startLevel: _, ...e }) => e) }, slugs, "balanced")).toEqual([1, 12, 20, 30, 42, 50, 60]);
   });
 
-  it("keeps reached levels above the current region and the rest below it", () => {
-    const ahead = line({ slug: "b", fraction: 0.2, level: 24 });
-    expect(ahead.indexOf("(20)")).toBeLessThan(ahead.indexOf("b"));
-    expect(ahead.indexOf(30)).toBeGreaterThan(ahead.indexOf("b"));
-    const behind = line({ slug: "d", fraction: 0.1, level: 26 });
-    expect(behind.indexOf("(20)")).toBeLessThan(behind.indexOf("d"));
-    expect(behind.indexOf(30)).toBeGreaterThan(behind.indexOf("d"));
-  });
-
-  it("moves marks still to come earlier for a character far ahead", () => {
-    const onPlan = line({ slug: "c", level: 20 });
-    const ahead = line({ slug: "c", level: 38 });
-    expect(onPlan.indexOf(40)).toBeGreaterThan(onPlan.indexOf("d"));
-    expect(ahead.indexOf(40)).toBeLessThan(ahead.indexOf("d"));
-  });
-
-  it("does not move marks while the character is inside the planned level", () => {
-    expect(line({ slug: "c", fraction: 0, level: 19 }).filter((x) => typeof x === "number")).toEqual([20, 30, 40, 50, 60]);
-  });
-
-  it("keeps the marks in order with every region once, at any position and level", () => {
-    for (const slug of slugs)
-      for (const fraction of [0, 0.5, 1])
-        for (let level = 1; level <= 60; level++) {
-          const items = timelineItems(index, slugs, "balanced", { slug, fraction, level });
-          const levels = items.flatMap((i) => (i.kind === "level" ? [i.level] : []));
-          expect(levels).toEqual([10, 20, 30, 40, 50, 60]);
-          expect(items.flatMap((i) => (i.kind === "region" ? [i.slug] : []))).toEqual(slugs);
-        }
+  it("keeps the marks at the planned levels, whatever level the character is", () => {
+    expect(line(14)).toEqual(["a", "(10)", "b", 20, "c", 30, "d", 40, "e", 50, "f", 60]);
+    for (let level = 1; level <= 60; level++) expect(line(level).map((x) => (typeof x === "string" ? x.replace(/[()]/g, "") : String(x)))).toEqual(line().map(String));
   });
 
   it("shows only this race's line, plus an open region the route skips", () => {

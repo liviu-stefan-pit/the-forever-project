@@ -73,11 +73,11 @@ export function masked(mask: number | undefined, bit: number | undefined): boole
   return maskExcludes(mask, bit);
 }
 
-export function visible(step: Step, route: RouteStyle, dungeons: "on" | "off", race: string, cls: string): boolean {
+export function visible(step: Step, route: RouteStyle, dungeons: "on" | "off", race: string, cls: string, start?: string): boolean {
   if (!stepRoutes(step).includes(route)) return false;
   const m = dungeonMode(step);
   if (m !== "any" && m !== dungeons) return false;
-  return sees(step, race, cls);
+  return sees(step, race, cls, start);
 }
 
 /**
@@ -122,7 +122,7 @@ export function findPrereqViolations(packs: readonly PrereqPack[], quests: Reado
           const done = new Set<number>();
           for (const p of seq) {
             for (const s of p.steps) {
-              if (!visible(s, route, dungeons, race, cls)) continue;
+              if (!visible(s, route, dungeons, race, cls, seq[0]?.startZone ? seq[0].id : undefined)) continue;
               // Actions in order: a turn-in earlier in the same step counts for a later accept.
               for (const a of s.actions) {
                 if (a.type === "turnin" && typeof a.questId === "number") done.add(a.questId);

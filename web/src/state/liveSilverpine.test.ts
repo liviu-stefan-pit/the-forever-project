@@ -49,7 +49,7 @@ const LOST_TURNIN = "silverpine-11-15:009";
 /** Last Deathknell town stop (hand-ins + trainer). Every quest on it is done in the snapshot. */
 const TRAINER = "tirisfal-1-12:040";
 /** First open Tirisfal step: the Agamand Mills field step, which also accepts A Letter Undelivered (361, never taken). */
-const TIRISFAL_NEXT = "tirisfal-1-12:096";
+const TIRISFAL_NEXT = "tirisfal-1-12:120";
 /** Balanced exit to Silverpine: a travel step with no actions. */
 const TIRISFAL_EXIT = "tirisfal-1-12:119";
 const BARRENS_EXIT = "silverpine-11-15:036";
@@ -221,7 +221,7 @@ describe("live Silverpine snapshot", () => {
 
   it("does not pick the trainer or a goto that sits before a later done quest step", () => {
     // A cursor or deep link on a passed town stop (:040, all quests done) moves on to the first open step,
-    // the Agamand Mills field step (:096), which is open because 361 was never accepted.
+    // A Rogue's Deal (:120). It accepts and turns in on one card, so it is not blocked by its own quest.
     const steps = visibleSteps(tirisfal, profile, "balanced");
     expect.soft(pick(steps, profile)).toBe(TIRISFAL_NEXT);
     expect.soft(pick(steps, profile, { cursorStep: TRAINER, deepStep: TRAINER })).toBe(TIRISFAL_NEXT);

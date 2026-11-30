@@ -14,6 +14,7 @@
  * Route membership follows the schema (`stepRoutes`): explicit `routes`, else bonus → balanced only, else both.
  */
 import type { ClassKey, Filter, RouteStyle, Step } from "../../contracts/schema.ts";
+import { ROUTE_CHAINS } from "../src/lib/routeChains.ts";
 
 export const ROUTES: readonly RouteStyle[] = ["balanced"];
 
@@ -64,20 +65,20 @@ const OTHER = "\u0000other";
 
 const normRace = (r: string) => (r === "Scourge" ? "Undead" : r);
 
-function filterMatches(filter: Filter | undefined, race: string, cls: string): boolean {
+function filterMatches(filter: Filter | undefined, race: string, cls: string, start?: string): boolean {
   if (!filter || filter.any.length === 0) return true;
   return filter.any.some((g) =>
     g.every((t) => {
-      const pos = (t.race === undefined || normRace(t.race) === race) && (t.cls === undefined || t.cls === cls);
+      const pos = (t.race === undefined || normRace(t.race) === race) && (t.cls === undefined || t.cls === cls) && (t.start === undefined || start === undefined || t.start === start);
       return t.not ? !pos : pos;
     }),
   );
 }
 
 /** Same character rule as the UI evaluator: `classes` list and race/class `filter`. */
-export function sees(step: Step, race: string, cls: string): boolean {
+export function sees(step: Step, race: string, cls: string, start?: string): boolean {
   if (step.classes?.length && !step.classes.includes(cls as ClassKey)) return false;
-  return filterMatches(step.filter, race, cls);
+  return filterMatches(step.filter, race, cls, start);
 }
 
 /** True when no character / toggle state can show both steps. */
@@ -99,7 +100,8 @@ export function mutuallyExclusive(a: Step, b: Step): boolean {
     }
     for (const c of s.classes ?? []) classes.add(c);
   }
-  for (const r of races) for (const c of classes) if (sees(a, r, c) && sees(b, r, c)) return false;
+  const starts = ROUTE_CHAINS.map((c) => c.packs.balanced[0]);
+  for (const r of races) for (const c of classes) for (const st of starts) if (sees(a, r, c, st) && sees(b, r, c, st)) return false;
   return true;
 }
 

@@ -157,7 +157,7 @@ export function recomputeGuideSims(
   for (const step of withSim) {
     const base = step.sim![route]!;
     if (base.side) {
-      out.set(step.id, { ...base, level: fractional(state.level, state.xpInto) });
+      out.set(step.id, { ...base, level: Math.max(base.level, fractional(state.level, state.xpInto)) });
       continue;
     }
     let levelUp = 0;

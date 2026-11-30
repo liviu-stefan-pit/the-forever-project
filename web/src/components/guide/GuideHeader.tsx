@@ -27,6 +27,9 @@ export function GuideHeader({
   expectedLevel,
   hideDone,
   onHideDone,
+  hideGrey,
+  onHideGrey,
+  hasLevel = true,
 }: {
   guide: Guide;
   index: GuideIndex | undefined;
@@ -39,6 +42,11 @@ export function GuideHeader({
   /** The character's "Hide completed steps" option, with its switch. Omit to leave the switch out. */
   hideDone?: boolean;
   onHideDone?: (hide: boolean) => void;
+  /** The "Hide grey quests" option, with its switch. Omit to leave the switch out. */
+  hideGrey?: boolean;
+  onHideGrey?: (hide: boolean) => void;
+  /** Grey depends on the character's level: without one the switch is disabled. */
+  hasLevel?: boolean;
 }) {
   const routeStyle = useRouteStyle();
   const completion = useGuideCompletion(guide.slug, { defer: true });
@@ -115,7 +123,7 @@ export function GuideHeader({
 
       {otherStart && <OtherStartNotice slug={guide.slug} firstStep={guide.steps[0]?.id} name={guide.displayName} {...otherStart} />}
 
-      {(nextSlug || onHideDone) && (
+      {(nextSlug || onHideDone || onHideGrey) && (
         <div className="flex flex-wrap gap-2 text-xs">
           {onHideDone && (
             <button
@@ -126,7 +134,20 @@ export function GuideHeader({
               className="inline-flex min-h-touch items-center gap-1.5 rounded-sm border border-bronze-500/60 px-2.5 py-1 text-ink transition hover:border-bronze-400 hover:text-bronze-300 aria-pressed:border-bronze-400 aria-pressed:bg-bronze-500/25 aria-pressed:text-bronze-200"
             >
               <Icon name={hideDone ? "eyeOff" : "eye"} className="h-3.5 w-3.5" />
-              Hide completed steps: {hideDone ? "on" : "off"}
+              Hide completed: {hideDone ? "on" : "off"}
+            </button>
+          )}
+          {onHideGrey && (
+            <button
+              type="button"
+              aria-pressed={!!hideGrey}
+              disabled={!hasLevel}
+              onClick={() => onHideGrey(!hideGrey)}
+              title={hasLevel ? "Hides quests that are grey at your level. Quests in your log, class quests and quests that open a chain stay. Applies to every guide." : "Set your character's level on the Profile page to use this."}
+              className="inline-flex min-h-touch items-center gap-1.5 rounded-sm border border-bronze-500/60 px-2.5 py-1 text-ink transition hover:border-bronze-400 hover:text-bronze-300 disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:border-bronze-400 aria-pressed:bg-bronze-500/25 aria-pressed:text-bronze-200"
+            >
+              <Icon name={hideGrey ? "eyeOff" : "eye"} className="h-3.5 w-3.5" />
+              Hide grey quests: {hideGrey ? "on" : "off"}
             </button>
           )}
           {nextSlug &&

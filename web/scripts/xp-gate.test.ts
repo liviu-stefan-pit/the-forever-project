@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LAST_20_40_PACK } from "../src/lib/xp/leveling-chain.ts";
 import type { ChainModeSummary, LevelingChain } from "../src/lib/xp/simulate.ts";
-import { evaluateXpGate, formatXpGateMarkdown } from "./xp-gate.ts";
+import { evaluateXpGate, formatXpGateMarkdown, rowsToLevel } from "./xp-gate.ts";
 
 const chain: LevelingChain = {
   id: "test",
@@ -32,6 +32,14 @@ function report(packEnds: Record<string, number>) {
 
 const run = (ends: Record<string, number>) => evaluateXpGate(report(ends), guides, [chain]);
 const failing = (ends: Record<string, number>) => run(ends).filter((r) => !r.ok);
+
+describe("rowsToLevel", () => {
+  it("keeps the hand-offs up to a level, and never drops one whose floor is unknown", () => {
+    const rows = run({ "start-1-20": 19.5, [LAST_20_40_PACK]: 30, "end-40-60": 59.5 });
+    expect(rowsToLevel(rows, 30).map((r) => r.pack)).toEqual(["start-1-20"]);
+    expect(rowsToLevel([{ ...rows[0]!, floor: NaN, ok: false }], 30)).toHaveLength(1);
+  });
+});
 
 describe("evaluateXpGate", () => {
   it("passes when every pack ends exactly on its floor", () => {

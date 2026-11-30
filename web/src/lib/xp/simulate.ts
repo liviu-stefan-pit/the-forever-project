@@ -782,13 +782,13 @@ const WALKER_RACE: Record<string, string> = { orc: "Orc", tauren: "Tauren", unde
 const WALKER_CLASS = "Warrior";
 
 /** The step as one character plays it: without the actions of quests they can't take. Undefined when they skip it. */
-export function stepForWalker(step: Step, race: string, quests: SimTables["quests"]): Step | undefined {
+export function stepForWalker(step: Step, race: string, quests: SimTables["quests"], start?: string): Step | undefined {
   if (step.tags?.optional) return undefined;
   if (step.classes?.length && !step.classes.includes(WALKER_CLASS)) return undefined;
   if (step.filter?.any.length) {
     const ok = step.filter.any.some((group) =>
       group.every((t) => {
-        const hit = (t.race === undefined || t.race === race) && (t.cls === undefined || t.cls === WALKER_CLASS);
+        const hit = (t.race === undefined || t.race === race) && (t.cls === undefined || t.cls === WALKER_CLASS) && (t.start === undefined || start === undefined || t.start === start);
         return t.not ? !hit : hit;
       }),
     );
@@ -892,7 +892,7 @@ export function simulateGuides(
       const race = WALKER_RACE[chain.id];
       const own = race
         ? items.flatMap((it) => {
-            const step = stepForWalker(it.step, race, tables.quests);
+            const step = stepForWalker(it.step, race, tables.quests, chain.packs[0]);
             return step ? [{ ...it, step }] : [];
           })
         : items;
@@ -986,11 +986,21 @@ export function simulateGuides(
       const own = new Map(chosen.walk.steps.filter((w) => w.packId === packId).map((w) => [w.step.id, w.sim]));
       // Steps the walker skips still show their XP, at the level the walker has there.
       let level = chosen.walk.packArrivals[packId] ?? 1;
+      // A step for other starts shows the lowest level one of those starts has there.
+      const elsewhere = new Map<string, StepSim>();
+      for (const c of candidates) {
+        for (const w of c.walk.steps) {
+          if (w.packId !== packId || own.has(w.step.id) || !w.step.filter?.any.some((g) => g.some((t) => t.start))) continue;
+          const seen = elsewhere.get(w.step.id);
+          if (!seen || w.sim.level < seen.level) elsewhere.set(w.step.id, w.sim);
+        }
+      }
       for (const w of chosen.everyone.steps) {
         if (w.packId !== packId) continue;
         const mine = own.get(w.step.id);
         if (mine) level = mine.level;
-        const sim: StepSim = mine ?? { level, gained: w.sim.gained, side: true, ...(w.sim.questXp ? { questXp: w.sim.questXp } : {}) };
+        const other = elsewhere.get(w.step.id);
+        const sim: StepSim = mine ?? (other ? { level: other.level, gained: other.gained, side: true, ...(other.questXp ? { questXp: other.questXp } : {}) } : undefined) ?? { level, gained: w.sim.gained, side: true, ...(w.sim.questXp ? { questXp: w.sim.questXp } : {}) };
         simByPack[packId]![w.step.id] ??= {};
         simByPack[packId]![w.step.id]![mode] = sim;
       }

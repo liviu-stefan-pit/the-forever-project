@@ -1,4 +1,5 @@
 import type { Filter } from "../data/schema";
+import { startName } from "./routeChains";
 
 /**
  * Human-readable form of a `<< …` filter, e.g. `Warrior / Shaman`, `not Hunter`,
@@ -10,7 +11,7 @@ export function formatFilter(filter: Filter | undefined): string {
     .map((group) =>
       group
         .map((t) => {
-          const name = [t.race, t.cls].filter(Boolean).join(" ");
+          const name = [t.race, t.cls, t.start && `from ${startName(t.start)}`].filter(Boolean).join(" ");
           return t.not ? `not ${name}` : name;
         })
         .join(" · "),

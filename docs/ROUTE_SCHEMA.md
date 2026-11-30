@@ -26,6 +26,8 @@ them are in [ROUTE_FILES.md](ROUTE_FILES.md).
 | `dungeonsOffRoutes` | `["balanced"]`: hide this step while dungeons are on. |
 | `tags.dungeonPart` | `pickup` \| `prep` \| `run` \| `turnin`. Labels a step's place in a dungeon detour. Does not affect visibility. |
 | `alternativeTo` | Step ids this one replaces when the toggle flips (QA / docs). |
+| `tags.arrival` | The guide's first step: where the player comes from, how to get to the first stop, what they carry. See [ROUTE_CONTINUITY.md](ROUTE_CONTINUITY.md). |
+| `filter` term `start` | `firstGuide` slug of the starting zone the character came from (`{ "any": [[{ "start": "zephras-isle" }]] }`). Works on steps, lines and actions. Never with `not`. Guests without a start see every step. |
 | `classes`, `roles` | Show only for these classes / roles (`tank`, `healer`, `dps`). The v1 race/class `filter` still works. |
 | `tips[]` | `{ kind: general\|elite\|profession\|speed, text, roles?, classes?, routes?, dungeons?, sources, verified }`. |
 | `professionHooks[]` | `{ profession, itemId?, itemName?, qty?, skillTarget?, npc?: {id,name,zone,x,y}, note, sources, verified }`. |

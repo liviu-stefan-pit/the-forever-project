@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { RouteStyle } from "../data/schema";
 import { LEVELING_CHAINS } from "./xp/simulate";
-import { resolveNextGuide, resolvePrevGuide } from "./routeChains";
+import { resolveNextGuide, resolvePrevGuide, startOf } from "./routeChains";
 
 const STYLES: RouteStyle[] = ["balanced"];
 
@@ -48,5 +48,14 @@ describe("LEVELING_CHAINS", () => {
     const undead = LEVELING_CHAINS.find((c) => c.id === "undead");
     expect(undead?.packs[0]).toBe("tirisfal-1-12");
     expect(undead?.packs.slice(1, 3)).toEqual(["silverpine-11-15", "barrens-12-20"]);
+  });
+});
+
+describe("startOf", () => {
+  it("is the chosen zone, else the race's own, else unknown", () => {
+    expect(startOf("Orc", undefined)).toBe("durotar-1-12");
+    expect(startOf("Orc", "zephras-isle")).toBe("zephras-isle");
+    expect(startOf("Skyborne", "barrens-12-20")).toBe("zephras-isle");
+    expect(startOf(undefined, undefined)).toBeUndefined();
   });
 });

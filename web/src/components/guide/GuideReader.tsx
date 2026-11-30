@@ -7,6 +7,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { dataOf, useGuide, useQuestSteps } from "../../data/hooks";
 import type { QuestMap, ZoneMap } from "../../data/loader";
 import type { Guide, GuideIndex, Insights, RouteStyle, Step, StepSim, Stop } from "../../data/schema";
+import { arrivalStep } from "../../lib/arrival";
 import { successorSlug, guideName } from "../../lib/nextGuide";
 import { splitBySection } from "../../lib/grouping";
 import { type TipContext } from "../../lib/stepExtras";
@@ -216,7 +217,9 @@ export function GuideReader({
     [mappedDeep, mappedCursor, order, isDone, shouldSkip, quests],
   );
   const currentStep = currentId ? stepById.get(currentId) : undefined;
-  const atEnd = guideAtEnd(completion?.done, completion?.total, order, isDone, shouldSkip);
+  // With every remaining step hidden as grey there is nothing left to do here either.
+  const allGrey = order.length === 0 && guide.steps.some((s) => vis.step(s).reason === "grey");
+  const atEnd = allGrey || guideAtEnd(completion?.done, completion?.total, order, isDone, shouldSkip);
   const visibleInBlock = useCallback((block: (typeof blocks)[number]) => block.steps.filter(isShown).length, [isShown]);
   const progressive = useProgressiveSections({
     slug,
@@ -251,6 +254,28 @@ export function GuideReader({
     },
     [progress, slug, params, setParams, profileId],
   );
+
+  // `?step=` keeps its own step open, so a step the option just hid has to leave the URL.
+  const setHide = (partial: { hideDone?: boolean; hideGrey?: boolean }) => {
+    if (!engine) return;
+    engine.setOptions(partial);
+    if (!deepStep || vis.step(stepById.get(deepStep)!).visible) return;
+    const from = guide.steps.findIndex((s) => s.id === deepStep);
+    const next = [...guide.steps.slice(from), ...guide.steps.slice(0, from)].find(
+      (s) => vis.step(s).visible && !isDone(s.id) && !shouldSkip(s.id),
+    );
+    if (next) select(next.id, null);
+    else
+      setParams(
+        (p) => {
+          const rest = new URLSearchParams(p);
+          rest.delete("step");
+          rest.delete("stepFor");
+          return rest;
+        },
+        { replace: true, preventScrollReset: true },
+      );
+  };
 
   // Deep link (?step=) → cursor + centre scroll. Also on first mount with a stored cursor.
   const mounted = useRef<string | null>(null);
@@ -592,7 +617,10 @@ export function GuideReader({
             expectedLevel={(currentStep && simByStep?.get(currentStep.id)?.level) ?? currentStep?.sim?.[routeStyle]?.level}
             onJumpCurrent={jumpToCurrent}
             hideDone={engine ? (progressProfile?.options.hideDone ?? false) : undefined}
-            onHideDone={engine ? (hide) => engine.setOptions({ hideDone: hide }) : undefined}
+            onHideDone={engine ? (hide) => setHide({ hideDone: hide }) : undefined}
+            hideGrey={engine ? (progressProfile?.options.hideGrey !== false) : undefined}
+            onHideGrey={engine ? (hide) => setHide({ hideGrey: hide }) : undefined}
+            hasLevel={!!progressProfile?.level}
             onMarkUpToHere={
               currentStep
                 ? () => {
@@ -661,6 +689,7 @@ export function GuideReader({
               nextSlug={nextSlug}
               nextName={nextSlug ? guideName(nextSlug, nextLoaded?.displayName) : undefined}
               expectedLevel={exitExpectedLevel(guide.steps, vis, simByStep, routeStyle)}
+              directions={arrivalStep(nextLoaded?.steps, vis)?.text.filter((l) => vis.line(l.filter))}
             />
           )}
         </div>

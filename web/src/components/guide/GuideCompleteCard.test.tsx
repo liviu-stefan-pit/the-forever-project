@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { GuideCompleteCard } from "./GuideCompleteCard";
 
-function html(props: { nextSlug?: string; nextName?: string; expectedLevel?: number }) {
+function html(props: Parameters<typeof GuideCompleteCard>[0]) {
   return renderToStaticMarkup(createElement(MemoryRouter, null, createElement(GuideCompleteCard, props)));
 }
 
@@ -28,6 +28,14 @@ describe("GuideCompleteCard", () => {
     expect(markup).toContain('href="/guide/silverpine-11-15"');
     expect(markup).not.toContain('href="/guide/barrens-12-20"');
     expect(markup).not.toContain("Back to route");
+  });
+
+  it("says how to get to the next guide", () => {
+    const directions = [{ segments: [{ t: "Get there: the Gold Road north to the Crossroads." }] }];
+    const markup = html({ nextSlug: "barrens-12-20", nextName: "The Barrens", directions });
+    expect(markup).toContain("How to get to The Barrens");
+    expect(markup).toContain("Gold Road north");
+    expect(html({ nextSlug: "barrens-12-20" })).not.toContain("How to get to");
   });
 
   it("omits a fake level and a dead continue button on the wrapup pack", () => {

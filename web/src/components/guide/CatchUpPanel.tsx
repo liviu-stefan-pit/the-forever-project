@@ -83,7 +83,9 @@ export function CatchUpPanel({
   const key = dismissKey(active.id);
   void dismissTick;
   const dismissedAt = readDismissed(key);
-  const asking = route.grey.length > 0 && !(dismissedAt !== undefined && dismissedAt >= level);
+  // With grey quests hidden there is nothing to ask: they are already off the page.
+  const greyHidden = active.options.hideGrey !== false;
+  const asking = !greyHidden && route.grey.length > 0 && !(dismissedAt !== undefined && dismissedAt >= level);
 
   const grey = route.grey;
   const skipGrey = () => {
@@ -154,7 +156,7 @@ export function CatchUpPanel({
     .filter(([, v]) => v === "skipped")
     .map(([k]) => Number(k));
   // The offer stays reachable after "Bring all back" or "Keep everything".
-  if (!allSkipped.length && !grey.length) return null;
+  if (!allSkipped.length && (greyHidden || !grey.length)) return null;
   return (
     <div data-testid="catch-up-summary" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-sm border border-ash-500/50 bg-ash-900/50 px-3.5 py-2 text-sm text-muted">
       <span>
@@ -174,7 +176,7 @@ export function CatchUpPanel({
         {here.skipped.length > 0 && <span className="text-bronze-500/80"> ({here.skipped.length} skipped in this guide)</span>}
       </span>
       <div className="flex flex-wrap gap-x-4">
-        {grey.length > 0 && (
+        {grey.length > 0 && !greyHidden && (
           <button type="button" onClick={skipGrey} className="min-h-touch font-semibold text-bronze-400 hover:text-bronze-300">
             Skip {plural(grey.length, "grey quest")}
           </button>

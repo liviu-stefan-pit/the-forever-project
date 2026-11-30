@@ -257,13 +257,17 @@ export function Timeline({ collapsed = false, onToggleCollapsed }: { collapsed?:
     const level = profile ? Math.max(profile.level ?? 1, Math.floor(pos.level)) : undefined;
     return {
       slugs,
-      items: timelineItems(index, slugs, routeStyle, { slug: pos.guideSlug, fraction: pos.guideFraction ?? 0, level }),
+      items: timelineItems(index, slugs, routeStyle, level),
       branches: timelineBranches(index, lineStart, slugs, routeStyle),
       merge: mergeSlug(index, slugs, routeStyle),
     };
-  }, [index, lineStart, routeStyle, currentSlug, pos.guideSlug, pos.guideFraction, pos.level, profile]);
+  }, [index, lineStart, routeStyle, currentSlug, pos.level, profile]);
   // A finished region points on to the one after it.
   const nextSlug = tree && pos.guideFraction === 1 && pos.guideSlug ? tree.slugs[tree.slugs.indexOf(pos.guideSlug) + 1] : undefined;
+
+  // Where the branches go: right after the last region before the merge.
+  let branchAt = tree ? tree.items.findIndex((it) => it.kind === "region" && it.slug === tree.merge) : -1;
+  while (tree && branchAt > 0 && tree.items[branchAt - 1]!.kind === "level") branchAt--;
 
   const row = (slug: string, name: string, lane: number, lanes: readonly number[], first: boolean, last: boolean) => (
     <RegionRow
@@ -333,9 +337,15 @@ export function Timeline({ collapsed = false, onToggleCollapsed }: { collapsed?:
           <ol>
             {tree.items.flatMap((item, i) => {
               const last = i === tree.items.length - 1;
-              if (item.kind === "level") return [<LevelMark key={`level-${item.level}`} level={item.level} reached={item.reached} collapsed={collapsed} last={last} />];
-              const self = row(item.slug, item.name, 0, [0], i === 0, last);
-              return item.slug === tree.merge && !collapsed && tree.branches.length > 0 ? [...branchRows(tree.branches), self] : [self];
+              // Branches join before the level marks above the merge region: the other starts play up to those levels too.
+              const branches = i === branchAt && !collapsed && tree.branches.length > 0 ? branchRows(tree.branches) : [];
+              const self =
+                item.kind === "level" ? (
+                  <LevelMark key={`level-${item.level}`} level={item.level} reached={item.reached} collapsed={collapsed} last={last} />
+                ) : (
+                  row(item.slug, item.name, 0, [0], i === 0, last)
+                );
+              return [...branches, self];
             })}
           </ol>
         )}

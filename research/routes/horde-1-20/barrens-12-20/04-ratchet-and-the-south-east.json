@@ -10,9 +10,44 @@
     {
      "segments": [
       {
-       "t": "Town stop 8, Ratchet (level 16.2). Fly there; from Zephras Isle or Silverpine walk the road east once and get the flight path."
+       "t": "Town stop 8, Ratchet (level 16.2). Fly there."
       }
-     ]
+     ],
+     "filter": {
+      "any": [
+       [
+        {
+         "start": "durotar-1-12"
+        }
+       ],
+       [
+        {
+         "start": "mulgore-1-12"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Ratchet (level 16.2). Walk the road east: you don't know its flight path yet."
+      }
+     ],
+     "filter": {
+      "any": [
+       [
+        {
+         "start": "zephras-isle"
+        }
+       ],
+       [
+        {
+         "start": "tirisfal-1-12"
+        }
+       ]
+      ]
+     }
     },
     {
      "segments": [
@@ -52,9 +87,23 @@
     {
      "segments": [
       {
-       "t": "From Zephras Isle or Silverpine: leave the pirate quests, they pay less than the trips ahead."
+       "t": "Leave the pirate quests here: they pay less than the trips ahead."
       }
-     ]
+     ],
+     "filter": {
+      "any": [
+       [
+        {
+         "start": "zephras-isle"
+        }
+       ],
+       [
+        {
+         "start": "tirisfal-1-12"
+        }
+       ]
+      ]
+     }
     }
    ],
    "actions": [

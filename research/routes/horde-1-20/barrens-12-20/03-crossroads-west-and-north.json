@@ -10,7 +10,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 5, the Crossroads (level 14 or higher): everyone meets here. From Zephras Isle or Silverpine this is your first stop; from Durotar or Mulgore the first three quests are already done, skip this step."
+       "t": "Town stop 5, the Crossroads (level 14 or higher), your first stop here. Three quests around town first:"
       }
      ]
     },
@@ -144,6 +144,11 @@
      }
     },
     {
+     "type": "turnin",
+     "questId": 844,
+     "label": "Plainstrider Menace"
+    },
+    {
      "type": "accept",
      "questId": 845,
      "label": "The Zhevra"
@@ -194,7 +199,21 @@
      "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "zephras-isle"
+      }
+     ],
+     [
+      {
+       "start": "tirisfal-1-12"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "barrens-12-20:helbrim-1358",
@@ -203,7 +222,7 @@
     {
      "segments": [
       {
-       "t": "If you carry Sample for Helbrim (from Silverpine), on the same stop:"
+       "t": "On the same stop:"
       }
      ]
     },
@@ -247,7 +266,72 @@
      "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "tirisfal-1-12"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:turnin-872",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Thork (51.5, 30.9): turn in The Disruption Ends."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.5,
+      "y": 30.87,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 872,
+     "label": "The Disruption Ends"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=872",
+     "label": "Wowhead quest 872 (The Disruption Ends)"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "durotar-1-12"
+      }
+     ],
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "barrens-12-20:012",
@@ -256,14 +340,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 5, everyone (level 14.2). Hand in what you have and take:"
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Thork (51.5, 30.9): turn in The Disruption Ends. Only if you did it."
+       "t": "Town stop 5, the Crossroads (level 14.2). Hand in and take:"
       }
      ]
     },
@@ -311,21 +388,6 @@
     }
    ],
    "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1413,
-      "x": 51.5,
-      "y": 30.87,
-      "zone": "The Barrens",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 872,
-     "label": "The Disruption Ends"
-    },
     {
      "type": "goto",
      "at": {
@@ -417,10 +479,6 @@
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=872",
-     "label": "Wowhead quest 872 (The Disruption Ends)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=869",
@@ -1514,7 +1572,7 @@
     {
      "segments": [
       {
-       "t": "Only if you know the Thunder Bluff flight path (you came from Mulgore or Zephras Isle), before that flight:"
+       "t": "You know the Thunder Bluff flight path, so take this before that flight:"
       }
      ]
     },
@@ -1580,7 +1638,21 @@
      "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ],
+     [
+      {
+       "start": "zephras-isle"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "barrens-12-20:ride-6361",
