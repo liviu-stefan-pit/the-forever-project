@@ -1,7 +1,8 @@
 # ForeverGuide: in-game guide addon plan
 
-Status: **plan, not built yet.** Working name `ForeverGuide` (folder `addon/ForeverGuide/`, slash `/fg`).
-Scope of the first release: **Horde 1–20 only.** From level 20 the addon hands the player to the live site.
+Status: **phases 0–2 built for the old 1–20 routes; phases 3–10 open (§13).** Plan revised 2026-11-30 after the
+routes were rebuilt to 40. Folder `addon/ForeverGuide/`, slash `/fg`.
+Scope of the first release: **Horde 1–40**, the 13 rebuilt guides. At 40 the addon hands the player to the live site.
 
 The UI follows the agreed mockups ("Tracker v2" on the design canvas): a tracker on the **left side**,
 **resizable**, with **Behind you** (last 3 skipped quests) and **catch-up mode** (works through every skipped
@@ -17,14 +18,19 @@ step in route order, then returns to the route). A full **Guidebook** window com
    stops and orders them by distance from the player.
 3. **Level-aware suggestions.** Out in the field, suggest the quest that fits the player's level; postpone
    quests that are too hard and bring them back later.
-4. **An arrow that is right.** Correct direction and distance on every 1–20 zone, or a clear text fallback
+4. **An arrow that is right.** Correct direction and distance on every 1–40 zone, or a clear text fallback
    where the client cannot give a position.
-5. **Performance first.** Near-zero CPU when idle, no garbage in per-frame code, small memory footprint
-   (budgets in §9).
-6. Minimap button to show/hide, like other addons.
+5. **Performance first.** Near-zero CPU when idle, no garbage in per-frame code, only the guides in use in memory
+   (budgets in §9). A feature that breaks a budget is not done.
+6. **It knows who you are.** Race, class, level, zone, quest history, flight paths and hearthstone are read from the
+   game. The addon proposes the right guide and the right step in it, and says why (§7.0).
+7. Minimap button to show/hide, like other addons.
 
 **Non-goals (v1)**
-- Levels 20–60 in-game (link to the site instead).
+- Levels 40–60 in-game. Those guides are not rebuilt yet (`NOT_REBUILT` in `web/src/lib/routeBuild.ts`); the
+  exporter refuses a guide on that list.
+- A second route style. The site has one route now ("speedrun" is gone); the addon drops it too.
+- Writing routes in the addon. It picks among the authored ones and the order inside a stop.
 - Alliance.
 - Live sync with the website (the existing GuideWebExport addon keeps doing that; see §11).
 - Editing routes in-game.
@@ -52,8 +58,13 @@ Three research passes (existing guide addons, the Forever client API, this repo)
 in the Valley of Trials; rects for 1411/1412/1413/1420/1421/1454/1456/1458 are usable; the minimap frame is
 198 x 198 units; `MenuUtil` and `SetResizeBounds` exist, `SetMinResize` does not.
 
-**Still to confirm:** `UnitPosition` on Zephras Isle, the Darkspear Islands rect, the minimap radius in yards,
-and the §6.3 test with a target 50 yd east (needs the phase 3 arrow).
+**Still to confirm in the game** (one `/fg probe` run each; extend the probe in phase 3):
+- rects of the 20–40 maps: 1416, 1417, 1424, 1434, 1435, 1437, 1440, 1441, 1442, 1443, 1445, 1450 and **2548
+  Riverglades** (new in Forever); `UnitPosition` on Zephras Isle and in the Riverglades; the Darkspear Islands rect;
+- `C_AddOns.LoadAddOn` on a load-on-demand addon: loads, `ADDON_LOADED` fires, works in combat (§5.4);
+- `UnitRace` for a **Skyborne** (token and id): `Route.character()` relies on it and nobody has read it;
+- `C_QuestLog.GetNumQuestLogEntries` / `GetInfo`, `GetProfessions`, `C_SpellBook.IsSpellKnown`, `UNIT_FLAGS` on taxi;
+- the minimap radius in yards, and the §6.3 test with a target 50 yd east (needs the arrow).
 
 ---
 
@@ -61,16 +72,54 @@ and the §6.3 test with a target 50 yd east (needs the phase 3 arrow).
 
 | Asset | Use |
 |---|---|
-| Route packs `research/routes/horde-1-20/*` (durotar-1-12, mulgore-1-12, tirisfal-1-12, silverpine-11-15, barrens-12-20, zephras-isle) | The data. ~677 source steps. |
+| Route packs `research/routes/horde-1-20/*` and `horde-20-40/*` (§3.1) | The data: 835 built steps, 748 quests. |
 | Build pipeline `web/scripts/build-data.ts` (+ `routeSource.ts`, `compact-steps.ts`, `xp-sim.ts`, `enrich-complete.ts`) | The addon exporter runs **after** these, so it gets the same visible steps, `mergedIds`, simulated levels (`sim`) and validation as the site. |
-| `web/src/lib/routeChains.ts`, `START_ZONES` in build-data | Race → starting pack → chain (Orc/Troll Durotar, Tauren Mulgore, Undead Tirisfal (balanced via Silverpine), Skyborne Zephras) → `barrens-12-20` → hand-off. |
-| `web/src/lib/resolveRoute.ts` | Filtering rules (race/class `filter`, `classes`, route style, optional). The exporter keeps the filters in the data; the addon applies them at load for the actual character. |
+| `web/src/lib/routeChains.ts`, `START_ZONES` in build-data | The chains. **The exporter imports `ROUTE_CHAINS`; it never keeps its own pack list.** Race only gives the default start (§7.0). |
+| `web/src/state/visibility.ts` | Filtering rules (race / class / **start** `filter`, on steps, text lines and actions; `classes`; dungeon toggle; optional). The exporter keeps the filters in the data; the addon applies them at load for the actual character. |
 | `content/questie-db/quests.json` | Per quest: `level`, `reqLevel`, `pre.single/group`, `exclusiveTo`, `breadcrumbFor`, `races`, `classes`. Drives ordering, dependencies and level gating. GPL-3.0, credited. |
 | `web/src/state/questProgress.ts` `isStepDone` | The rules for "done from quest state". Ported to Lua so the site and the addon agree. |
+| `web/src/lib/startHere.ts`, `passedSteps.ts`, `arrival.ts` | Guide for a level, steps the character has outgrown, arrival step. Ported to Lua (§7.0, §7.4). |
 | `GuideWebExport.lua` | House style: Lua 5.1, no libraries, `safe()` pcall wrapper, `eventAllowed()`, `C_Timer` coalescing, map-rect code. |
 | `addon/tests/mock_client.lua` + CI job "Addons: Lua checks" | Test harness; extend for the new addon. |
 | `.github/workflows/release-addons.yml` | Add `ForeverGuide` to the three hard-coded lists. |
 | `docs/DESIGN.md` tokens | Colours (bronze `#e0b85a`, done `#3d9a5a`, tip `#7eb3e0`, warn `#e0943a`). |
+
+### 3.1 The guides, and what changed under the addon
+
+| Guide | Levels | Steps | Tasks | Entered from |
+|---|---|---|---|---|
+| `durotar-1-12` | 1–12 | 94 | 198 | start (Orc, Troll) |
+| `mulgore-1-12` | 1–12 | 70 | 146 | start (Tauren) |
+| `tirisfal-1-12` | 1–12 | 77 | 189 | start (Undead) |
+| `zephras-isle` | 1–14 | 93 | 192 | start (Skyborne); the only play-tested one |
+| `silverpine-11-15` | 11–15 | 21 | 56 | Tirisfal |
+| `barrens-12-20` | 12–20 | 130 | 225 | Durotar, Mulgore (12); Zephras (14); Silverpine (15): 4 arrival steps |
+| `horde-20-40-01-barrens-a` | 20–22 | 48 | 81 | Barrens |
+| `horde-20-40-02-barrens-b` | 22–25 | 64 | 113 | 01 |
+| `horde-20-40-03-stonetalon-ashenvale-hillsbrad` | 25–27 | 30 | 73 | 02 |
+| `horde-20-40-04-needles` | 27–30 | 40 | 102 | 03 |
+| `horde-20-40-05-desolace` (30-35: Orgrimmar to Grom'gol) | 30–35 | 64 | 141 | 04 |
+| `horde-20-40-06-stv-arathi` | 35–38 | 74 | 116 | 05 |
+| `horde-20-40-07-swamp-riverglades` | 38–40 | 30 | 67 | 06; hands off to `horde-40-60-01-riverglades-stv` |
+
+13 guides, 835 steps, 1699 tasks. Slugs are kept for old links; show the title, not the slug. A step's id prefix does
+not name its guide (`horde-20-40:*` is in all seven), so always look the guide up.
+
+Measured on this branch right after the rebase (2026-11-30). **Phases 1 and 2 need these repairs before anything is
+built on top**, in phase 3:
+
+| Problem | Effect |
+|---|---|
+| `encodeFilter` knows only race and class. `{start: …}` becomes `c:undefined` | All 20 start-filtered Barrens steps, its 4 arrival steps included, are hidden for everyone: the route breaks at 12 |
+| A term with race **and** class keeps only the race (4 steps: Tauren Druid, Tauren Shaman) | Every Tauren gets class quests |
+| Filters on text lines (10 uses) and on actions (12, Zephras) are dropped | Wrong lines; quests of other classes in the task |
+| `ADDON_PACKS` is a hand-written six-pack list, hand-off fixed to the end of Barrens | Stops at 20 |
+| Arrival flag, `dungeonId` / `dungeonPart` (155 steps), `elite`, tips and profession hooks are not exported | No arrival card, no dungeon suggestions |
+| Speedrun in the exporter, `Route.lua`, `Progress.lua`, `/fg route`, tests | `tsc` fails (4 errors), 2 exporter tests fail |
+| Committed `Data/*.lua` are from before the rebuild | Freshness check fails for every file |
+| `Model/Places.lua` is keyed by hand-written step ids | Covers 13 steps of 1–20: 5 ids are gone and `barrens-12-20:118` is now the Mulgore arrival step; nothing for 20–40. Generate it from `fp.place`, labels and the next `goto` |
+| Progress rules predate the site's passed steps | An imported level 22 is sent back to "Train level 14" |
+| 234 text warnings over 1–40, 17 of them with generated text | Fix those 17 in the routes first |
 
 ---
 
@@ -81,19 +130,24 @@ addon/ForeverGuide/
   ForeverGuide.toc         ## Interface: 16001, SavedVariables: ForeverGuideDB,
                            ## SavedVariablesPerCharacter: ForeverGuideCharDB, AddonCompartmentFunc
   Core.lua                 namespace, safe(), events bus, DB init + defaults merge, slash /fg
-  Data/Index.lua           generated: packs, chains, quest meta (level, reqLevel, pre) for 1–20 quests
-  Data/<pack>.lua          generated, one per pack; each registers a *function* (lazy, see §5)
-  Model/Route.lua          builds the task list for the character (filters, chain, route style)
-  Model/Progress.lua       quest state cache, done/skipped/postponed, cursor, catch-up queue
+  Data/Index.lua           generated, small: chains, guide titles / levels / next, module of each guide, start
+                           evidence (§7.0). No quest meta, no steps.
+  Data/Loader.lua          loads a guide's module on demand, builds it, drops what is not needed (§5.4)
+  Game/State.lua           the one place that reads the client: character, quests, bags, flight paths (§7.6)
+  Game/Events.lua          events -> what changed -> one update after the burst settles
+  Model/Suggest.lua        start, guide and step for this character, with the reason (§7.0)
+  Model/Route.lua          the task list for the character (filters, chain)
+  Model/Progress.lua       done / skipped / postponed, cursor, catch-up queue
   Model/Planner.lua        next-task choice: nearest stop inside a batch, level gating (§7)
   Nav/Geo.lua              map rects cache, map→world, distance/bearing (pure functions, unit tested)
   Nav/Arrow.lua            the arrow frame (20 Hz while shown)
   UI/Tracker.lua           left, resizable tracker: current task, Behind you, catch-up, ☰ list
   UI/StepList.lua          ☰ flyout, fixed pool of row frames
   UI/Minimap.lua           own minimap button (drag, toggle, menu)
-  UI/Handoff.lua           level-20 hand-off card with copyable URL
+  UI/Handoff.lua           level-40 hand-off card with copyable URL
   media/arrow.tga, icon.tga, minimap.tga   own art
   tests/                   Lua tests (mock client), not shipped
+addon/ForeverGuide_<Module>/   generated load-on-demand data addons, shipped in the same zip (§5.4)
 ```
 
 Rules: Lua 5.1, no external libraries, every client call through `safe()` or feature checks, every event
@@ -107,11 +161,15 @@ gated with `C_EventUtils.IsEventValid`, all files `luac5.1 -p` clean.
 New script `web/scripts/build-addon-data.ts`, run with `npm run addon:data`, and by CI to check the
 committed Lua is up to date (same pattern as the GuideWebExport fixture diff).
 
-1. Reuse the site build (`build-data` functions) to get the **built** guides for the six 1–20 packs, for
-   both route styles.
+1. Reuse the site build (`build-data` functions) to get the **built** guides: every pack on `ROUTE_CHAINS` that
+   is not in `NOT_REBUILT`. A newly rebuilt guide joins the addon with no exporter change; the addon's chain ends at
+   the first guide that is not rebuilt, and that one is the hand-off.
 2. **Unbatch** every step into **tasks** (§5.2).
-3. Attach quest meta from QuestieDB for every quest id used: `level`, `reqLevel`, `pre`, `exclusiveTo`,
-   `breadcrumbFor`.
+3. Attach quest meta from the merged quest DB for every quest id used: `level`, `reqLevel`, `pre`, `exclusiveTo`,
+   `breadcrumbFor`, race and class masks, giver and ender ids.
+   Written **into the module that uses it**, not the index.
+   Filters are encoded whole: every term keeps race, class, start and `not`, on steps, text lines and actions. An
+   unknown filter field or a term with nothing in it fails the export; it is never written as a guess.
 4. Write `addon/ForeverGuide/Data/*.lua` (deterministic output, sorted keys, no timestamps, so diffs stay
    readable).
 
@@ -166,8 +224,40 @@ NS.packs["tirisfal-1-12"] = function()
 end
 ```
 
-Only the active pack and the next one are built; the rest stay as un-called functions. Positional arrays
-(not keyed tables) keep memory low. Estimated data size: well under 300 KB of Lua for all six packs.
+The lazy function alone is **not enough**: see §5.4.
+
+### 5.4 Loading: only what this character plays
+Measured with the 13 guides exported (Lua 5.1, 64-bit, exporter as it is today):
+
+| What | Memory |
+|---|---|
+| All 13 files loaded, **no** guide built (a Lua function keeps all its constants) | **853 KB** |
+| of which `Index.lua`, mostly meta of 748 quests | 152 KB |
+| Barrens: function 92 KB, function + built 192 KB, **built with the function dropped 138 KB**, without texts 111 KB | |
+| Durotar: 81 / 167 / **120** / 93 KB | |
+| 30-35 guide: 60 / 120 / **85** / 63 KB | |
+
+So at 1–40 the old design spends most of its 1 MB budget on guides the player will never see, and 40–60 would
+double it. Design:
+
+1. **Load-on-demand data addons** (`## LoadOnDemand: 1`, `## Dependencies: ForeverGuide`), loaded with
+   `C_AddOns.LoadAddOn`: `ForeverGuide_Durotar`, `_Mulgore`, `_Tirisfal` (with Silverpine), `_Zephras`, `_Barrens`,
+   `_20_30` (guides 01–04), `_30_40` (guides 05–07). One zip. `release-addons.yml` ships one folder per addon today,
+   so phase 10 teaches it folder groups. An Orc at level 5 loads one module of 7.
+2. **Index under 20 KB.** Only what is needed to choose a guide without loading any.
+3. **Build, then forget.** A guide in use is built and its builder set to nil. When the cursor leaves a guide, its
+   tables go too; only its open steps stay, as complete rows (text included), so Behind you and catch-up keep working.
+   Builders stay only for guides still ahead in a loaded module. An addon loads once per session, so choosing a guide
+   that was already dropped asks for a `/reload`; after it the Loader builds that guide first. That is the price for
+   the same memory at level 39 as at level 5.
+4. **Preload early, never late.** The next module loads when 5 steps are left in the guide, out of combat, not on a
+   taxi landing or loading screen; building a guide over 2 ms is split over frames. Nothing loads in combat unless
+   the player asks for it.
+5. **Fallback.** If the probe shows `LoadAddOn` does not work on Forever, the same Loader reads builders from the main
+   TOC, with the builders of guides off this character's chain dropped after login.
+   Nothing outside Loader knows which of the two it is.
+6. Interned strings and shared filter / deps tables; text kept apart from the task rows, so a guide that is only
+   consulted for progress does not build its texts.
 
 ---
 
@@ -206,6 +296,52 @@ north. dW = +347.6 yd, dN = −228.8 yd → **416 yd**, bearing **123°** CCW fr
 
 ## 7. Planner: one task at a time, closest first, level-aware
 
+### 7.0 Who is playing, and what should they play next
+
+Read at login, on `PLAYER_LEVEL_UP`, and on `/fg suggest`: race, class, level, zone, completed flags, quest log,
+hearthstone, known flight paths. Result: a **start**, a **guide**, a **step** and a one-line **reason**.
+
+**Start zone.** Race does not say where someone levels: any race may play any zone (ROUTE_CONTINUITY.md rule 6). First
+rule that answers wins:
+1. The player's own choice (saved per character; `/fg start durotar|mulgore|tirisfal|zephras|auto`).
+2. **Evidence:** completed or logged quests. Every turn-in in the five start-side guides belongs to exactly one of them
+   (92 Durotar, 66 Mulgore, 93 Tirisfal, 104 Zephras, 29 Silverpine), so counting them names the start. Silverpine
+   counts for Tirisfal. The index ships about 12 marker quests per start, spread over its levels, not all 384; a tie
+   goes on to rule 3. A quest limited to one class or race is never a marker.
+3. **Place**, up to level 5: standing in another race's start zone.
+4. **Race:** Orc and Troll Durotar, Tauren Mulgore, Undead Tirisfal, Skyborne Zephras Isle.
+
+**Guide.** The site's `guideForLevel` on that start's chain (last guide whose simulated start level is not above the
+player's; a shared guide never starts before your own start guide ends), corrected by evidence: if quests of a later
+guide are done, use that one; if the guide before is mostly open **and not outlevelled**, stay there.
+**Step.** The current frontier rule (fewest open quest actions before it, finished ones after it), never before the
+first step the simulator puts at the player's level − 1. A fresh start in a guide opens on its arrival step.
+
+**Suggest, don't seize.** On the first login the addon shows one card: "Orc Warrior 14, 31 Durotar quests done →
+The Barrens 12–20, Town stop 5. Follow / Choose another". A level 1 character with a clear answer starts directly.
+Later the card comes back only when something really changed:
+
+| Change | Suggestion |
+|---|---|
+| Guide finished | The next guide, with the arrival step's *Get there* / *With you* / *First* lines |
+| 2+ levels above the guide's end, or most of what is left is grey | Move on to the guide for this level; lists what would be lost |
+| Below the guide's level | Finish open quests of the guide before, else the grind the route names |
+| Accepted quests in another start zone | "Follow Mulgore instead?" |
+| Level 20+ with no evidence at all (new install, flags unreadable) | Guide by level, and says it is a guess |
+| Alliance, or level 40+ | No route / hand-off card (§8.4). Nothing is loaded |
+| Dungeon of the guide in level range, or the player joins a party of 3+ | Offers the dungeon steps (off by default, per character) |
+
+A suggestion never moves the cursor by itself, is never shown in combat or while an NPC window is open, and a
+declined one stays away until the reason changes. "Best" is only among our authored guides: the addon does not
+invent routes. Class matters through `classes` / filters and class quests, race through race-locked quests.
+
+#### Filters in the addon
+`race`, `cls`, `start`, `not`, AND inside a group, OR between groups, exactly `matchesFilter`. Undead is also
+"Scourge". Action and line filters apply when the task row is built for the character. Step done-ness follows the
+site (a step counts as done from all its quest actions, whatever their filters say), but a task never *shows* an
+action filtered out; a conformance test runs the same fixtures through the TypeScript and the Lua code.
+
+#### Cursor and groups
 The **route cursor** marks where the player is in the authored route. The planner decides which task inside
 the current **group** to show next. A group is: one batched site step, or a run of consecutive single-NPC
 steps in the same hub (`mergedIds`).
@@ -230,7 +366,7 @@ Rules:
 - A postponed task comes back on its own when the player reaches the level (on `PLAYER_LEVEL_UP`), shown as a
   one-line suggestion: "Arnak Grimtotem is now level-appropriate · Go". It joins the catch-up queue.
 - The route's authored order still wins between groups; the planner never pulls tasks from a later group.
-  This keeps speedrun lines intact.
+  This keeps the authored line intact.
 
 ### 7.3 Behind you and catch-up (agreed in the mockups)
 - **Skipped** = not done, not postponed, and before the cursor.
@@ -246,6 +382,9 @@ Ported from `isStepDone`: `turnin` done when the quest is flagged completed; `ac
 completed, or excluded by `exclusiveTo`/breadcrumb; `complete` done when the objective is finished
 (`GetQuestObjectives`), the quest is ready for turn-in, or completed. Plus manual ticks. Done-ness is
 **derived**, so a player who did things out of order sees them ticked without doing anything.
+Steps without quests (training, shopping, travel, `xp`) follow the site's `isPassedStep`: outgrown ones are passed, but
+never a grind not reached, a flight path still missing, or an arrival step with nothing done after it. `joinedLevel`
+is saved the first time the addon sees the character.
 How the addon reacts to what the player does in-game is in §7.5.
 
 ### 7.5 Reacting to game actions: proof, not guesses
@@ -305,6 +444,29 @@ NPC are marked "not on the route" so the player can skip them. Closing the windo
   login, so the guide starts in the right place without any clicking.
 - Never: combat log, other players' actions, target selection, or mouse-over.
 
+### 7.6 What the addon is aware of
+One module (`Game/State.lua`) reads the client; the rest reads State. Each signal has one owner event, one cost and one
+use. A signal without a use in the route is not collected.
+
+| Signal | Event (never polled) | Read | Used for |
+|---|---|---|---|
+| Level, XP | `PLAYER_LEVEL_UP`; `PLAYER_XP_UPDATE` only while an `xp` step is shown | 1–2 calls | Level gates, grinds, suggestions |
+| Quest accepted / removed / turned in | `QUEST_ACCEPTED`, `QUEST_REMOVED`, `QUEST_TURNED_IN` | that quest only | Progress |
+| Objectives | `UNIT_QUEST_LOG_CHANGED` (player), `QUEST_LOG_UPDATE` | quests **in the log** that the active guide uses | Progress, counts on the card |
+| Zone | `ZONE_CHANGED_NEW_AREA` | `GetBestMapForUnit` | Arrival, start evidence, "you are in the wrong zone" |
+| Position, facing | arrow tick only (§9) | 2 calls | Arrow, nearest stop, arrival |
+| Taxi | `PLAYER_CONTROL_LOST` / `_GAINED` | `UnitOnTaxi` | Hide arrow, hold arrival, planner asleep |
+| Flight paths, hearthstone | `TAXIMAP_OPENED`, `HEARTHSTONE_BOUND` | once each | `fp`, `home`, "fly to X" only if known |
+| NPC window | `GOSSIP_SHOW`, `QUEST_GREETING`, `QUEST_DETAIL`, `*_CLOSED` | NPC id | Highlight what to do here; **never progress** (§7.5) |
+| Bags | `BAG_UPDATE_DELAYED`, registered only while the shown step collects an item with no quest | item ids of that step | `collect`, profession "keep N" hooks |
+| Skills, spells | `SKILL_LINES_CHANGED` / `SPELLS_CHANGED`, after `TRAINER_CLOSED` | watched ids | "Trained?" suggestion, profession hooks |
+| Group, instance | `GROUP_ROSTER_UPDATE`, `PLAYER_ENTERING_WORLD` | size, instance type | Dungeon and elite suggestions |
+| Death | `PLAYER_DEAD`, `PLAYER_UNGHOST` | flag | Corpse run: hold arrival and suggestions |
+| Combat | `PLAYER_REGEN_DISABLED` / `_ENABLED` | flag | Defer loads, builds, layout and cards |
+
+Never: the combat log, name plates, other players' data, chat. Secret values count as "unknown", and unknown never
+ticks or moves anything.
+
 ---
 
 ## 8. UI
@@ -325,19 +487,19 @@ scrolling (only visible rows exist), so a 177-step pack costs the same as a 25-s
 ### 8.3 Minimap button
 Own code, no libraries: a 31×31 button parented to `Minimap`, placed at `radius = Minimap:GetWidth()/2 + 10`
 at a saved angle; drag to move along the edge; **left-click = show/hide tracker**, right-click = `MenuUtil`
-menu (Route style Balanced/Speedrun, Lock tracker, Arrow on/off, Reset position, Open guidebook later),
+menu (Guide for me, Dungeons on/off, Lock tracker, Arrow on/off, Reset position, Open guidebook later),
 tooltip with the current task. Option "Hide minimap button" (then `/fg` or the Addon Compartment brings it
 back). Also `## AddonCompartmentFunc` in the TOC.
 
-### 8.4 Level-20 hand-off
-When the chain reaches the end of `barrens-12-20`, or the character is level 20+ on first load:
-a card "Levels 20–60 are on the website for now" with the exact next guide
-(`https://theforeverproject.app/guide/horde-20-40-01-barrens-a`) in a selectable EditBox (WoW can't open a
-browser), and a reminder that GuideWebExport sync ticks off what they've done.
+### 8.4 Level-40 hand-off
+When the chain ends, or the character is level 40+ on first load: a card "Levels 40–60 are on the website for now"
+with the exact next guide (`https://theforeverproject.app/guide/horde-40-60-01-riverglades-stv`, from the generated
+hand-off, not hard-coded) in a selectable EditBox (WoW can't open a browser), and a reminder that GuideWebExport sync
+ticks off what they've done. Below 40 nothing is ever handed off.
 
 ### 8.5 Slash commands
-`/fg` toggle · `/fg list` · `/fg reset` (position) · `/fg route balanced|speedrun` · `/fg probe` (client check
-for bug reports) · `/fg perf` (memory + timing) · `/fg start <level>` (start at your level).
+`/fg` toggle · `/fg list` · `/fg reset` (position) · `/fg suggest` · `/fg guide <name>` · `/fg dungeons on|off` · `/fg probe` (client check
+for bug reports) · `/fg perf` (memory + timing) · `/fg start <zone>|auto` · `/fg level <level>` (start at your level).
 
 ---
 
@@ -347,16 +509,41 @@ for bug reports) · `/fg perf` (memory + timing) · `/fg start <level>` (start a
 
 | Metric | Budget |
 |---|---|
-| Load (ADDON_LOADED → ready) | < 15 ms |
-| Memory after load, one active pack | < 1 MB |
+| Core load at login, index only | < 5 ms, < 150 KB |
+| Data module load + build of the active guide | < 15 ms together, split so no frame spends > 4 ms |
+| Memory in play: core + active guide + next guide + UI, after GC | **< 700 KB**, same at level 5 and at level 39 |
+| Memory growth per guide finished | 0 (± 20 KB) over the whole 1–40 chain |
 | CPU idle, tracker hidden | 0 (no OnUpdate, no tickers) |
 | Arrow update | ≤ 20 Hz, < 0.02 ms per tick, 0 allocations |
-| Quest event burst (e.g. 10 accepts) | one recompute, < 2 ms |
-| Garbage per minute while running | ~0 KB from our code |
+| `QUEST_LOG_UPDATE` with nothing changed | < 0.02 ms, 0 bytes from our code, calls only for quests in the log |
+| Objective progress (a kill) | < 0.1 ms, touches only that quest's tasks |
+| Quest event burst (e.g. 10 accepts) | one recompute, < 1 ms |
+| Login frontier over the chain | < 10 ms, split over frames |
+| Worst single frame, any action, combat included | < 4 ms |
 
-**Memory readings** (live client, Troll Warrior, Durotar): 1519.7 KB on 2026-11-29 in the phase 0 probe
-(window open, no garbage collection); **956 KB** with phase 2 after `/reload` and `collectgarbage("collect")`,
-probe window closed. Inside the budget, with 68 KB left for phases 3 to 5: measure again after each phase.
+**Where phase 2 stands** (mock client, Lua 5.1 on a desktop; the game is slower and its API calls cost more):
+
+| Case | Time | Garbage | Client calls |
+|---|---|---|---|
+| Unchanged `QUEST_LOG_UPDATE`, Barrens (91 visible tasks) | 0.08 ms | **12.6 KB** | **102** |
+| Unchanged `QUEST_LOG_UPDATE`, Durotar (143 visible tasks) | 0.18 ms | **24.5 KB** | **198** |
+| Changed state, Durotar | 0.42 ms | 36.1 KB | 198 |
+
+The event can fire every second, so Durotar alone makes about 1.4 MB of garbage a minute while nothing happens. The
+cause: `snapshot()` rebuilds a state string for **every** quest of the guide, sorts and joins it, then compares. A
+cleaner string is not the fix; phase 4 replaces it:
+- per-quest state is a **number** (bits: logged, ready, done, objectives), kept between updates;
+- events mark quest ids dirty; only those are read again. `IsQuestFlaggedCompleted` is asked for all ids once per
+  guide build and afterwards only for a quest that left the log;
+- a quest → task-index list, so a change re-evaluates that quest's tasks (and those it excludes or opens);
+- `passed`, `blocked` and step-done are kept incrementally, not recomputed over all tasks;
+- `GetQuestObjectives` (returns fresh tables) only for dirty, logged quests; at most once per second per quest;
+- the safe() wrapper stays at load and event edges; hot paths call client functions checked once at load.
+- `Progress.lua` behaviour is frozen by its tests first: phase 4 changes speed, never results.
+
+**Memory readings** (live client, Troll Warrior, Durotar, old 1–20 data): 1519.7 KB in the phase 0 probe (window open,
+no GC); 956 KB with phase 2 after `collectgarbage("collect")`. The same readings on the new data are taken in phases 3
+and 4. Every later phase records its own in its PR.
 
 **Techniques**
 1. **No OnUpdate unless needed.** The arrow frame sets `OnUpdate` in `OnShow` and clears it in `OnHide`; hidden
@@ -370,26 +557,31 @@ probe window closed. Inside the budget, with 68 KB left for phases 3 to 5: measu
    The quest-log snapshot is diffed; if nothing changed we stop there.
 5. **Planner by movement, not by time.** Nearest-stop re-check only after > 8 yd moved (checked inside the
    arrow tick, which already has the position) or on a quest change.
-6. **Lazy data.** Only the active and next pack are built (§5.3). Quest meta is a flat array lookup.
+6. **Load-on-demand data** (§5.4). Never parse text at runtime; never build a guide to answer a question the index can.
 7. **No table churn.** Reuse scratch tables in the planner; rows from a fixed pool; locals for globals
    (`local atan2, sqrt = math.atan2, math.sqrt`).
-8. **Bounded work.** The completed-quest check uses only the quest ids the route needs (a few hundred), via
+8. **Bounded work.** The completed-quest check uses only the quest ids of the active guide (max ~150) plus markers, via
    `C_QuestLog.IsQuestFlaggedCompleted`, not `GetAllCompletedQuestIDs` over every quest in the game;
    spread over frames if ever larger.
 9. **Combat.** No protected calls; the UI keeps working in combat but skips layout recomputes until
    `PLAYER_REGEN_ENABLED` if any frame size would change.
 
-A perf test runs in CI on the mock client: simulate 10 000 arrow ticks and 500 quest events and assert no
-growth in `collectgarbage("count")` beyond a small bound.
+**Perf gate in CI** (mock client, counts not clocks, so it cannot flake): allocations per unchanged update, client
+calls per update, tasks touched per quest change, modules loaded per character, memory after GC for each of the 13
+guides, and growth over a full simulated 1–40 run of all four starts. 10 000 arrow ticks and 500 quest events must not
+grow `collectgarbage("count")`. Real milliseconds are checked in the game with `/fg perf` (per-section
+`debugprofilestop`, worst frame, memory, loaded modules); off by default, no cost when off.
 
 ---
 
 ## 10. Saved data
 
-- `ForeverGuideDB` (account): minimap angle/hide, arrow on/off, default route style, scale, lock.
+- `ForeverGuideDB` (account): minimap angle/hide, arrow on/off, scale, lock.
 - `ForeverGuideCharDB` (per character): `ticks[stepId]`, `skipped`, `postponed`, cursor (step id + task
-  index), catch-up queue, tracker point/size, chosen chain/route style, schema `version` for migrations.
+  index), catch-up queue, tracker point/size, chosen start, `joinedLevel`, dungeons on/off, declined suggestions, schema `version` for migrations.
 - Initialise in `ADDON_LOADED`, merge defaults, tolerate a missing or partial table (Forever restore bug).
+- Schema **version 2**: drops `routeStyle`; `/fg` data of version 1 keeps ticks and cursor. A cursor whose step id is
+  gone falls back to the frontier, never to step 1.
 - Step ids are the site's ids; never renumbered (ROUTE_FILES.md rule), so progress survives data updates.
 
 ---
@@ -414,26 +606,37 @@ growth in `collectgarbage("count")` beyond a small bound.
    close it, talk to the innkeeper/flight master without acting → assert nothing changed. Then abandon a quest
    → its accept and objective steps untick, it appears in Behind you as "abandoned", the cursor stays;
    re-accepting ticks it again; manual untick survives a `QUEST_LOG_UPDATE`.
-3. **Perf test** (§9) in CI.
+   **Detection suite (§7.0):** each race × each start by evidence, by place and by race; tie; Orc leveling in Mulgore;
+   Undead past Silverpine; level 14 Skyborne opens Town stop 5; level 22 import; level 30 with no flags; Alliance; 40+.
+   **Conformance:** for 4 starts × races × classes × dungeons on/off the visible step list equals the site's.
+   **Full run:** all four starts play 1–40 on the mock client with no stuck task and no guide left loaded behind.
+3. **Perf gate** (§9) in CI.
 4. **CI:** add the addon to "Addons: Lua checks" (luac, TOC check, tests) and a "data is up to date" check.
-5. **In-game checklist per release:** fresh Orc, Tauren, Undead and Skyborne to level 6; arrow direction
+5. **In-game checklist per release:** fresh Orc, Tauren, Undead and Skyborne to level 6, plus one existing character of 20+ and one of 30+; arrow direction
    test (§6.3); `/fg perf` numbers in the PR; reload and relog keep position, size and progress.
 
 ---
 
 ## 13. Phases
 
-| Phase | Content | Done when |
-|---|---|---|
-| **0. Probe** | `/fg probe` skeleton addon: facing sign, `SetRotation` direction, map sizes for 1411/1412/1413/1420/1421/1454/1456/1458, `MenuUtil`, `SetResizeBounds`, minimap size. | A tester's probe output is in `research/` and confirms §2 assumptions. |
-| **1. Data** | `build-addon-data.ts`, unbatching, dependencies, quest meta, generated Lua, CI freshness check. | All six packs export; tests green. |
-| **2. Core + progress** | TOC, Core, DB, events, derived done-ness, cursor, slash commands. | Mock-client tests: accept/turn-in tick the right tasks. |
-| **3. Navigation** | Geo, Arrow, states, arrival. | Geo tests + in-game direction check pass. |
-| **4. Planner** | Nearest stop, hysteresis, field level gating, postpone/return. | Planner tests; Brill town stop plays in distance order in-game. |
-| **5. UI** | Tracker (left, resizable, saved), Behind you, catch-up, ☰ list with row pool, minimap button, hand-off card. | Matches Tracker v2 mockup; reload keeps layout. |
-| **6. Perf + polish** | Budgets, perf test, combat behaviour, options menu, README, icon/art. | `/fg perf` within budgets on a real client. |
-| **7. Release** | Add to `release-addons.yml` lists, README table, site download link, CREDITS. | `foreverguide-v0.1.0` release. |
-| Later | Guidebook window, site sync of ticks, 20–60 packs, Alliance. | — |
+Each open phase is **its own session** on its own branch off `feature/foreverguide-addon`, merged back before the next
+one starts (each edits files the one before it made). A phase is done when its row is met, CI is green, and `/fg perf`
+numbers are in its commit or PR. It ends by updating this table.
+
+| Phase | Content | Done when | Session |
+|---|---|---|---|
+| **0. Probe** ✅ | `/fg probe`, facing, rotation, map sizes | Done 2026-11-29 (1–20 maps) | |
+| **1. Data** ✅ | Exporter, unbatching, quest meta, freshness check | Done for the old 1–20 routes | |
+| **2. Core + progress** ✅ | TOC, DB, events, derived done-ness, cursor, commands | Done for the old 1–20 routes; its tests pass | |
+| **3. Data to 40** | Everything in the §3.1 repair table: chains from `ROUTE_CHAINS`, whole filters, line and action filters, arrival and dungeon fields, generated places, no speedrun (save version 2), passed steps, the 17 text fixes, probe extended to 20–40 maps, Skyborne and `LoadAddOn` | 13 guides export; `tsc`, all tests and freshness green; conformance suite passes; full 1–40 mock run for 4 starts | Opus 5.5 |
+| **4. Performance core** | §5.4 loader and load-on-demand modules, slim index, §9 incremental progress, `/fg perf`, perf gate in CI | All §9 budgets that apply without UI; every existing test unchanged and green | **Opus 5.5, high** |
+| **5. Detection and suggestion** | `Game/State.lua`, `Model/Suggest.lua`, markers in the index, commands (§7.0, §7.6) | Detection suite green; chat-only suggestion right for a fresh and an existing character in the game | Opus 5.5 |
+| **6. Navigation** | Geo, Arrow, states, arrival | Geo tests and in-game direction check pass, 2548 and 2521 included | Opus 5.5 |
+| **7. Planner** | Nearest stop, hysteresis, level gating, postpone / return, NPC highlight | Planner tests; Brill and Crossroads town stops play in distance order in the game | Opus 5.5 |
+| **8. UI** | Tracker, suggestion and arrival cards, Behind you, catch-up, ☰ list with row pool, minimap button, hand-off | Matches the Tracker v2 mockup; reload keeps layout; budgets hold with the UI open | Opus 5.5 |
+| **9. Perf pass + polish** | Whole-addon profile in the game, combat behaviour, options, README, art | Every §9 budget met on a real client at levels 5, 15, 25 and 35 | **Opus 5.5, high** |
+| **10. Release** | `release-addons.yml` (folder groups), README table, site download link, CREDITS | `foreverguide-v0.1.0` release | Opus 5.5 |
+| Later | Guidebook window, site sync of ticks, 40–60 guides as they are rebuilt, Alliance | — | |
 
 ---
 
@@ -447,4 +650,8 @@ growth in `collectgarbage("count")` beyond a small bound.
 | Postponing removes a quest the route relies on later | Postponed quests come back on level-up and are always listed; the route cursor never skips past a dependency of the current group. |
 | SavedVariables restore failure | Defaults merge; derived done-ness from the quest log means progress largely rebuilds itself. |
 | Data drift between site and addon | Same exporter run in CI; CI fails when generated Lua is stale. |
+| `LoadAddOn` missing or different on Forever | Probe in phase 3, fallback in Loader (§5.4), same tests run both ways. |
+| Wrong start or guide detected | Player's choice always wins, the reason is shown, nothing moves without a yes. |
+| Routes are edited while the addon is built | Generated data plus the freshness check; a guide is picked up from the chain, not a list. |
+| Phase 4 changes behaviour while chasing speed | Tests are frozen first; old and new progress run side by side on the full 1–40 simulation and must agree. |
 | Licence | Everything written by us; QuestieDB-derived data stays GPL-3.0 and is credited; addon GPL-3.0-or-later like the others. |
