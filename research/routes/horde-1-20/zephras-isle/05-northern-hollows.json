@@ -1,7 +1,7 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "zephras-isle",
- "title": "Valanaar stop 2 (Speedrun leaves) and the northern hollows",
+ "title": "Valanaar stop 2 and the northern hollows",
  "steps": [
   {
    "id": "zephras-isle:141",
@@ -164,7 +164,16 @@
    "verified": true,
    "classes": [
     "Shaman"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:163",
@@ -209,7 +218,16 @@
    "verified": false,
    "classes": [
     "Warrior"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:118",
@@ -254,7 +272,16 @@
    "verified": false,
    "classes": [
     "Druid"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:119",
@@ -299,7 +326,16 @@
    "verified": false,
    "classes": [
     "Druid"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:160",
@@ -344,7 +380,16 @@
    "verified": false,
    "classes": [
     "Druid"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:161",
@@ -353,7 +398,7 @@
     {
      "segments": [
       {
-       "t": "Work through Strength and Mercy at Ur'endra."
+       "t": "Druid: kill Ur'endra (54.2, 64.6)."
       }
      ]
     }
@@ -390,7 +435,16 @@
    "verified": false,
    "classes": [
     "Druid"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:162",
@@ -435,7 +489,16 @@
    "verified": false,
    "classes": [
     "Druid"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:cof-2",
@@ -493,7 +556,16 @@
    "verified": true,
    "classes": [
     "Shaman"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:cof-3",
@@ -563,7 +635,16 @@
    ],
    "classes": [
     "Shaman"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:164",
@@ -572,7 +653,7 @@
     {
      "segments": [
       {
-       "t": "Work through The Skybreaker Bulwark at Zaal Stormshield."
+       "t": "Warrior: kill Zaal Stormshield (level 10) at the Shrine of Akir (56.6, 50.4) and take the Skybreaker Bulwark."
       }
      ]
     }
@@ -609,7 +690,16 @@
    "verified": false,
    "classes": [
     "Warrior"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:w2-94484-2",
@@ -879,6 +969,111 @@
     }
    ],
    "verified": true
+  },
+  {
+   "id": "zephras-isle:hermit-accept",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Strange Hermit (54.0, 38.9), west of Elegael, when you are about level 11: accept The Strange Hermit, talk to him, turn it in, accept The Forest's Bounty and Free the Hollows."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "On the way there, pick up Zephyrseed Cones from the ground for The Forest's Bounty (8, all over 55.6-62, 37-41)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The 10 Wind Hollows for Free the Hollows are the ones you kill for Unwelcome Spirits in the next step. Hand both in later, on the way to the lake."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 54.0,
+      "y": 38.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93159,
+     "label": "The Strange Hermit"
+    },
+    {
+     "type": "complete",
+     "questId": 93159,
+     "label": "The Strange Hermit"
+    },
+    {
+     "type": "turnin",
+     "questId": 93159,
+     "label": "The Strange Hermit"
+    },
+    {
+     "type": "accept",
+     "questId": 93160,
+     "label": "The Forest's Bounty"
+    },
+    {
+     "type": "accept",
+     "questId": 93172,
+     "label": "Free the Hollows"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB quests.json id 93159"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=93159",
+     "label": "Wowhead quest 93159"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=93160",
+     "label": "Wowhead quest 93160"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=93172",
+     "label": "Wowhead quest 93172"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/zephras-isle-plan.md",
+     "label": "Playtest 2026-11-27 (Shaman 9-14, AdventureLog)"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Not play-tested: the playtest character walked past him. It is in the route because the three quests give 1,590 XP for about 3 extra minutes when the kills overlap. If he is not there, skip it.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB quests.json ids 93159, 93160, 93172"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/zephras-isle-plan.md",
+       "label": "Playtest 2026-11-27 (Shaman 9-14, AdventureLog)"
+      }
+     ],
+     "verified": false
+    }
+   ]
   },
   {
    "id": "zephras-isle:w2-93736-2",
@@ -1296,55 +1491,24 @@
   },
   {
    "id": "zephras-isle:w2-93159-1",
-   "tags": {
-    "optional": true,
-    "label": "Not play-tested"
-   },
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Not play-tested: the Strange Hermit (54.0, 38.9), between the ruins and the lake, offers The Strange Hermit, then The Forest's Bounty and Free the Hollows. The playtest character walked past without taking them, so their order and timing are not checked."
+       "t": "Zephyrseed Cones: finish the 8 on the way from Elegael to the Strange Hermit (they lie around 55.6-62, 37-41)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Strange Hermit (54.0, 38.9), on the way to the lake: turn in The Forest's Bounty and Free the Hollows. Still short of 10 Wind Hollows? The nearest are at 57, 34."
       }
      ]
     }
    ],
    "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 54.0,
-      "y": 38.9,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 93159,
-     "label": "The Strange Hermit"
-    },
-    {
-     "type": "complete",
-     "questId": 93159,
-     "label": "The Strange Hermit"
-    },
-    {
-     "type": "turnin",
-     "questId": 93159,
-     "label": "The Strange Hermit"
-    },
-    {
-     "type": "accept",
-     "questId": 93160,
-     "label": "The Forest's Bounty"
-    },
-    {
-     "type": "accept",
-     "questId": 93172,
-     "label": "Free the Hollows"
-    },
     {
      "type": "goto",
      "at": {
@@ -1359,16 +1523,6 @@
      "type": "complete",
      "questId": 93160,
      "label": "The Forest's Bounty"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 56.8,
-      "y": 35.1,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
     },
     {
      "type": "complete",
