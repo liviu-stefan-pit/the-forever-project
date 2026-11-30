@@ -28,6 +28,7 @@ export function fallbackFiles(source: string): Map<string, string> {
     if (!/^## X-ForeverGuide-(Data|Part):/m.test(toc)) continue;
     version ||= /^## Interface:.*$/m.exec(toc)![0] + "\n" + /^## Version:.*$/m.exec(toc)![0];
     for (const line of toc.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))) {
+      if (out.has(line.replaceAll("\\", "/"))) throw new Error(`two parts of the addon have a file called ${line}`);
       out.set(line.replaceAll("\\", "/"), readFileSync(join(source, name, line.replaceAll("\\", "/")), "utf8"));
       list.push(line);
     }

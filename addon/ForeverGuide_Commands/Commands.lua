@@ -1,13 +1,16 @@
--- ForeverGuide: the slash commands. Loaded by the first /fg of the session (Core.lua), so that
--- they take no memory before.
+-- ForeverGuide: the slash commands. The game runs this from Text.lua (generated from this file: npm run addon:data),
+-- compiled by the first /fg (Core.lua) and let go two seconds later. So nothing here may keep state: what must live
+-- longer is NS.State.lastDone and NS.State.showTask (Keep.lua).
 
 local NS = ForeverGuideNS
-local P = NS.Progress
+if NS.commandsText and loadstring and not NS.compiling then return end
+
+local P, State = NS.Progress, NS.State
 local T = NS.Route.T
 
 local commands, order = {}, {}
 -- name: first word after /fg; fn(rest); help: one line for /fg help.
-function NS.addCommand(name, fn, help)
+local function add(name, fn, help)
     if not commands[name] then order[#order + 1] = name end
     commands[name] = { fn = fn, help = help }
 end
@@ -19,9 +22,9 @@ local function showHelp()
         if c.help then NS.msg("  /fg " .. name .. " - " .. c.help) end
     end
 end
-NS.addCommand("help", showHelp, "this list")
+add("help", showHelp, "this list")
 
-function NS.runCommand(input)
+function NS.Commands.run(input)
     local text = type(input) == "string" and input or ""
     local name, rest = text:match("^%s*(%S*)%s*(.-)%s*$")
     name = (name or ""):lower()
@@ -34,7 +37,6 @@ function NS.runCommand(input)
     c.fn(rest or "")
 end
 
-local showWhenReady = false
 local function showCurrent()
     local route, t = P.route(), P.current()
     local id, why = P.loading()
@@ -49,7 +51,7 @@ local function showCurrent()
     elseif not P.ready then
         NS.msg("waiting for the quest log.")
     elseif id then
-        showWhenReady = true
+        State.showTask = true
         NS.msg("loading " .. NS.data.packs[id][1] .. (why and " when the fight is over." or "."))
         return
     elseif P.isWaiting() then
@@ -69,33 +71,50 @@ local function showCurrent()
     if s then NS.msg("there is a suggestion: /fg suggest.") end
 end
 
-P.onChange(function()
-    if not showWhenReady or P.loading() then return end
-    showWhenReady = false
-    showCurrent()
-end)
+NS.Commands.status = showCurrent
 
-local last -- { task, cursor } of the last /fg done
+-- The planner answers these, once something has loaded it (the tracker, or one of the commands below).
+local function planned(name, rest)
+    local L = NS.Planner
+    if not L or not L.started or not P.ready or (name == "undo" and not L.change) then return false end
+    L.command(name, rest)
+    return true
+end
 
-NS.addCommand("status", showCurrent, "the current task")
-NS.addCommand("done", function()
+add("status", showCurrent, "the current task")
+add("done", function()
+    if planned("done") then return end
     local t = P.current()
     if t then
-        last = { task = t, cursor = NS.char.cursor }
+        State.lastDone = { task = t, cursor = NS.char.cursor }
         P.tick(t, true)
     end
     showCurrent()
 end, "tick the current task by hand")
-NS.addCommand("undo", function()
+add("undo", function()
+    if planned("undo") then return end
+    local last = State.lastDone
     if not last then return NS.msg("nothing to undo.") end
     P.undo(last.task, last.cursor)
-    last = nil
+    State.lastDone = nil
     showCurrent()
 end, "take back the last /fg done")
-NS.addCommand("skip", function()
+add("skip", function()
+    if planned("skip") then return end
     P.skip()
     showCurrent()
 end, "leave the current task behind")
+
+for _, c in ipairs({ { "next", "the nearest task that can be done now, and the arrow to it" }, { "list", "the stops of this step" },
+    { "behind", "what you skipped or put off" }, { "go", "<number of /fg behind>: catch up, starting there" },
+    { "stop", "end the catch-up" }, { "here", "what to do at whoever you talk to" } }) do
+    add(c[1], function(rest)
+        if not P.ready then return showCurrent() end
+        if not NS.Planner then NS.Loader.part("Planner") end
+        if NS.Planner then NS.Planner.start() end
+        if not planned(c[1], rest) then NS.msg("ForeverGuide_Planner is not installed or switched off in the AddOns list.") end
+    end, c[2])
+end
 
 local function reconfigure()
     if P.ready then
@@ -113,7 +132,7 @@ local function startNamed(word)
     return nil
 end
 
-NS.addCommand("start", function(rest)
+add("start", function(rest)
     local word = rest:lower()
     local id = startNamed(word)
     if word == "auto" then
@@ -131,13 +150,13 @@ NS.addCommand("start", function(rest)
     reconfigure()
     showCurrent()
 end, "your starting zone: durotar, mulgore, tirisfal, zephras or auto")
-NS.addCommand("level", function(rest)
+add("level", function(rest)
     local wanted = tonumber(rest)
     if not wanted then return NS.msg("/fg level <level>, for example /fg level 8.") end
     P.start(wanted)
     showCurrent()
 end, "start at a level")
-NS.addCommand("dungeons", function(rest)
+add("dungeons", function(rest)
     local word = rest:lower()
     if word ~= "on" and word ~= "off" then
         return NS.msg("dungeon steps are " .. (NS.char.dungeons and "on" or "off") .. ". /fg dungeons on|off.")
@@ -149,12 +168,12 @@ end, "on or off: dungeon quests in the route")
 
 -- What these do is decision code: ForeverGuide_Suggest.
 for name, help in pairs({ suggest = "what to play next; yes or no answers", guide = "choose a guide by name or number" }) do
-    NS.addCommand(name, function(rest)
+    add(name, function(rest)
         if not NS.Suggest.command then return NS.msg("ForeverGuide_Suggest is not installed or switched off in the AddOns list.") end
         if NS.State.ask("command", name, rest:lower()) then showCurrent() end
     end, help)
 end
-NS.addCommand("perf", function(rest)
+add("perf", function(rest)
     if not NS.Perf then NS.Loader.part("Perf") end
     if NS.Perf then NS.Perf.command(rest:lower()) end
 end, "memory and loaded guides; on or off: also times")

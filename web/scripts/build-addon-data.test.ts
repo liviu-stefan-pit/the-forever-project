@@ -12,7 +12,12 @@ import {
   alignText,
   buildAddonData,
   dungeonId,
+  ADDON_ROOT,
+  CODE_TEXTS,
+  codeText,
   encodeFilter,
+  npcsOf,
+  questMeta,
   generatedText,
   luaString,
   packFromGuide,
@@ -416,15 +421,61 @@ describe("Lua output", () => {
     expect(one.get("Index.lua")).toContain('["Undead"] = "tirisfal-1-12"');
   });
 
+  it("names who gives and takes the quests of a guide, once each", () => {
+    const step = { ...fixture.steps[0], id: "x:1", actions: [{ type: "accept", questId: 1 }, { type: "turnin", questId: 2 }, { type: "accept", questId: 1 }] } as unknown as Step;
+    const pack = packFromGuide(guide([step]), () => undefined, []);
+    const meta = [questMeta(1, { start: { npc: [7], object: [9] }, end: { npc: [8] } } as never), questMeta(2, { end: { npc: [7] } } as never)];
+    expect(npcsOf(pack, meta)).toBe(" n7a1t2 o9a1 ");
+    expect(npcsOf(pack, [])).toBeUndefined();
+  });
+
+  it("marks elites and a strict order, and shares action lists that come up again", () => {
+    const step = (id: string, extra: object) => ({ ...fixture.steps[0], id, mergedIds: undefined, actions: [{ type: "accept", questId: 1 }], ...extra }) as unknown as Step;
+    const pack = packFromGuide(guide([step("x:1", { elite: [{ name: "Boss", tips: [] }] }), step("x:2", { tags: { ordered: true } })]), () => undefined, []);
+    expect(pack.steps["x:1"]!.flags).toBe("E");
+    expect(pack.steps["x:2"]!.flags).toBe("S");
+    const lua = packLua(pack);
+    expect(lua).toContain('local A = {{{"A", 1}}}');
+    expect(lua.match(/A\[1\]/g)).toHaveLength(2);
+  });
+
+  it("keeps code as text, without comments and blanks nobody needs", () => {
+    const source = [
+      "-- comment",
+      'local a, b = 1, "x -- y  z" -- end',
+      "if not a and b ~= 'q  \"' then return a .. 1 .. b end",
+      "local c = a - -1 + #b",
+      "x = t[ t[1]] ; y = 1 .. 2",
+    ].join("\n");
+    expect(codeText(source, "F.lua", "k").split("\n").slice(1, -2)).toEqual([
+      "ForeverGuideNS.k = [==[",
+      'local a,b=1,"x -- y  z"',
+      "if not a and b~='q  \"'then return a .. 1 .. b end",
+      "local c=a- -1+#b",
+      "x=t[t[1]];y=1 .. 2",
+    ]);
+    expect(() => codeText("local s = [[x]]", "F.lua", "k")).toThrow("long strings");
+  });
+
+  it("the committed texts have every token of their source", () => {
+    const tokens = (code: string) =>
+      (code.replace(/\r\n/g, "\n").match(/--[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|[A-Za-z_]\w*|\d+(?:\.\d+)?|\.\.\.|\.\.|[=~<>]=|\S/g) ?? []).filter((x) => !x.startsWith("--"));
+    for (const [source, target, key] of CODE_TEXTS) {
+      const text = readFileSync(join(ADDON_ROOT, target), "utf8");
+      expect(text).toContain(`ForeverGuideNS.${key} = [==[`);
+      expect(tokens(text.slice(text.indexOf("[==[") + 4, text.lastIndexOf("]==]"))), target).toEqual(tokens(readFileSync(join(ADDON_ROOT, source), "utf8")));
+    }
+  });
+
   describe("load-on-demand modules", () => {
     const toc = "## Interface: 16001\n## Author: A\n## X-License: GPL-3.0-or-later\n## Version: 1.2.3\n";
     const db = { quests: {}, npcs: {}, objects: {}, items: {}, zones: {} } as unknown as QuestDb;
-    const LEVELS = [1, 1, 1, 11, 1, 12, 20, 22, 25, 27, 30, 35, 38];
-    const data = buildAddonData(ADDON_PACKS.map((slug, i) => ({ ...guide([]), slug, minLevel: LEVELS[i]! })), db, { Undead: "tirisfal-1-12" });
+    const LEVELS = [1, 1, 1, 11, 1, 12, 20, 22, 25, 27, 30, 35, 38, 40];
+    const data = buildAddonData(ADDON_PACKS.map((slug, i) => ({ ...guide([]), slug, minLevel: LEVELS[i]!, maxLevel: LEVELS[i + 1]! })), db, { Undead: "tirisfal-1-12" });
 
-    it("puts every guide in one module, a start with its own guides, the shared ones by five levels", () => {
+    it("puts every guide in one module, a start with its own guides, the shared ones alone", () => {
       expect([...modules(data)].map(([name, packs]) => [name, packs.length])).toEqual([
-        ["Durotar", 1], ["Mulgore", 1], ["Tirisfal", 2], ["Zephras", 1], ["Barrens", 1], ["20_25", 2], ["25_30", 2], ["30_35", 1], ["35_40", 2],
+        ["Durotar", 1], ["Mulgore", 1], ["Tirisfal", 2], ["Zephras", 1], ["Barrens", 1], ["20_22", 1], ["22_25", 1], ["25_27", 1], ["27_30", 1], ["30_35", 1], ["35_38", 1], ["38_40", 1],
       ]);
     });
     it("writes a load-on-demand TOC that depends on the addon and has its version", () => {
@@ -444,13 +495,13 @@ describe("Lua output", () => {
         }
         expect(staleFiles(root, files)).toEqual([]);
         rmSync(join(root, "ForeverGuide_Barrens/Data/barrens-12-20.lua"));
-        writeFileSync(join(root, "ForeverGuide_20_25/ForeverGuide_20_25.toc"), "## X-ForeverGuide-Data: 20_25\n");
+        writeFileSync(join(root, "ForeverGuide_20_22/ForeverGuide_20_22.toc"), "## X-ForeverGuide-Data: 20_22\n");
         writeFileSync(join(root, "ForeverGuide/Data/old-guide.lua"), "");
         mkdirSync(join(root, "ForeverGuide_Gone"));
         writeFileSync(join(root, "ForeverGuide_Gone/ForeverGuide_Gone.toc"), "## X-ForeverGuide-Data: Gone\n");
         expect(staleFiles(root, files).sort()).toEqual([
           "ForeverGuide/Data/old-guide.lua is not generated any more",
-          "ForeverGuide_20_25/ForeverGuide_20_25.toc is out of date",
+          "ForeverGuide_20_22/ForeverGuide_20_22.toc is out of date",
           "ForeverGuide_Barrens/Data/barrens-12-20.lua missing",
           "ForeverGuide_Gone/ForeverGuide_Gone.toc is not generated any more",
         ]);

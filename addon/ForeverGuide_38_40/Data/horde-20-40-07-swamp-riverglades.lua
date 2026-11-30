@@ -6,9 +6,12 @@ NS.packs["horde-20-40-07-swamp-riverglades"] = function()
   -- + all of them, ! not. classes = only these.
   local F = {}
   local D = {{1}, {3}, {3, 5}, {3, 4}, {5}, {2}, {1, 3}}
+  local A = {{}} -- action lists of more than one task
   return {
     id = "horde-20-40-07-swamp-riverglades", title = "Swamp of Sorrows & Riverglades", levels = {38, 40},
-    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional.
+    -- Who gives (a) and takes (t) which quest; n NPC, o object.
+    npcs = " n1776a1389t1389t1392 n254770a93430t93430 n254775a93429t93429 n1442a1418 n256418t95141a93786a93787t93786t93787a94480a94483t95062t94483 n256657a93788t93788a93976a94535t94535 n263190t95143a95951t95951a95955t95955 n258031a96107t96103t96107a96104a96108t96104t96108a96109t96109a94532t94532 n256655t94480a94481t94481 n263316a96103 n263367a96063t96063a96067t96067 n255897t93976a95062 n259962a95121t95121 n256710a94672a94680t94672t94680 n259158a94961t94961 n6986a2283 n3368t95697 ",
+    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-20-40-07-swamp-riverglades:arrive"] = {flags = "A"},
       ["horde-20-40:accept-1389"] = {heading = "Town stop 1, the Harborage, neutral (level ~37.8):", notes = "Run east on the road to Stonard."},
@@ -35,7 +38,7 @@ NS.packs["horde-20-40-07-swamp-riverglades"] = function()
     -- {stepId, idx, kind (1 stop, 2 field, 3 travel), map, x, y, actions, text, deps, filter, sim, gotoFilter}
     -- A text with filters is a list of {line, filter, what the others read instead}.
     tasks = {
-      {"horde-20-40-07-swamp-riverglades:arrive", 1, 3, 1435, 25.98, 31.4, {}, "You come from: Undercity, by the zeppelin to Grom'gol, level ~38.\nGet there: from Grom'gol take the jungle road north into Duskwood, then the road east. Go around Darkshire (Alliance guards) and on into Deadwind Pass. Keep to the road and its northern edge: the mobs there are far above you. The Swamp of Sorrows begins at the east end; the Harborage is at 26, 31.\nWith you: Report to Rog'mar for Krom'rosh and Finding Tan'jani for Tan'jani, both in Rog'mar; Armory of Sunnyglade, whose book is in Riverglades and which goes back to Undercity at the start of the next guide. Hearthstone at Grom'gol: leave it there, it takes you out of Riverglades at 40. No flight paths in the swamp or Riverglades yet.\nFirst: Magtoor in the Harborage (26.0, 31.4).", nil, nil, 37.81},
+      {"horde-20-40-07-swamp-riverglades:arrive", 1, 3, 1435, 25.98, 31.4, A[1], "You come from: Undercity, by the zeppelin to Grom'gol, level ~38.\nGet there: from Grom'gol take the jungle road north into Duskwood, then the road east. Go around Darkshire (Alliance guards) and on into Deadwind Pass. Keep to the road and its northern edge: the mobs there are far above you. The Swamp of Sorrows begins at the east end; the Harborage is at 26, 31.\nWith you: Report to Rog'mar for Krom'rosh and Finding Tan'jani for Tan'jani, both in Rog'mar; Armory of Sunnyglade, whose book is in Riverglades and which goes back to Undercity at the start of the next guide. Hearthstone at Grom'gol: leave it there, it takes you out of Riverglades at 40. No flight paths in the swamp or Riverglades yet.\nFirst: Magtoor in the Harborage (26.0, 31.4).", nil, nil, 37.81},
       {"horde-20-40:accept-1389", 1, 1, 1435, 25.98, 31.4, {{"A", 1389}}, "Magtoor (26.0, 31.4): accept Draenethyst Crystals.", nil, nil, 37.81},
       {"horde-20-40:accept-1389", 2, 1, 1435, 26.51, 30.35, {{"A", 93430}}, "Pelluk (26.5, 30.4): accept Taking the Bait Back.", nil, nil, 37.81},
       {"horde-20-40:accept-1389", 3, 1, 1435, 24.72, 32.64, {{"A", 93429}}, "Karana (24.7, 32.6): accept Blood of My Blood.", nil, nil, 37.81},
@@ -50,7 +53,7 @@ NS.packs["horde-20-40-07-swamp-riverglades"] = function()
       {"horde-20-40:turnin-1389", 2, 1, 1435, 26.51, 30.35, {{"T", 93430}}, "Pelluk (26.5, 30.4): turn in Taking the Bait Back.", nil, nil, 38.13},
       {"horde-20-40:turnin-1389", 3, 1, 1435, 24.72, 32.64, {{"T", 93429}}, "Karana (24.7, 32.6): turn in Blood of My Blood.", nil, nil, 38.13},
       {"horde-20-40:turnin-1392", 1, 1, 1435, 25.98, 31.4, {{"T", 1392}}, "Only if you have the club:\nMagtoor (26.0, 31.4): turn in Noboru the Cudgel.", nil, nil, 38.13},
-      {"horde-20-40:to-riverglades", 1, 3, 2548, 59.6, 45, {}, "To Riverglades on foot: run to the swamp's north-east shore and follow the coast north. You come out below Wheeler's Grange; go on to Rog'mar (59.6, 45.0). Keep away from Farholde in the south, it is Alliance.\nThis way is not play-tested. If you find no way through, the other one is the road north of Lakeshire in Redridge, right fork, into the Bristle Hills. Lakeshire is Alliance: go around it.", nil, nil, 38.13},
+      {"horde-20-40:to-riverglades", 1, 3, 2548, 59.6, 45, A[1], "To Riverglades on foot: run to the swamp's north-east shore and follow the coast north. You come out below Wheeler's Grange; go on to Rog'mar (59.6, 45.0). Keep away from Farholde in the south, it is Alliance.\nThis way is not play-tested. If you find no way through, the other one is the road north of Lakeshire in Redridge, right fork, into the Bristle Hills. Lakeshire is Alliance: go around it.", nil, nil, 38.13},
       {"horde-20-40:fp-255993", 1, 1, 2548, 59.59, 45.08, {{"F", "Rog'mar"}}, "Grakna (59.6, 45.1): take the flight path.", nil, nil, 38.14},
       {"horde-20-40:fp-255993", 2, 1, 2548, 59.37, 45.6, {{"T", 95141}, {"A", 93786}, {"A", 93787}}, "Krom'rosh (59.4, 45.6): turn in Report to Rog'mar. Accept A Message in Blood, Food for the Taking.", nil, nil, 38.14},
       {"horde-20-40:fp-255993", 3, 1, 2548, 59.92, 45.97, {{"A", 93788}}, "Kreza Darkthorn (59.9, 46.0): accept Borrowed Blades.", nil, nil, 38.14},
@@ -98,8 +101,8 @@ NS.packs["horde-20-40-07-swamp-riverglades"] = function()
       {"horde-20-40-07-swamp-riverglades:sunnyglade", 4, 2, 2548, 46.9, 49.9, {{"C", 97884}, {"X", 40, 2721}}, "Armory of Sunnyglade: the book lies at 46.9, 49.9. Chogg'Zac (elite 41) walks near it, 45-48, 48-51: wait until he is away.", nil, nil, 40.06},
       {"horde-20-40-07-swamp-riverglades:sunnyglade", 5, 1, 2548, 47.32, 51.38, {{"T", 94961}}, "Fuzzle (47.3, 51.4): turn in Biting the Hand. Leave the second part.", D[7], nil, 40.06},
       {"horde-20-40-07-swamp-riverglades:rogmar-last", 1, 1, 2548, 59.5, 44, {{"T", 94672}, {"T", 94680}}, "Town stop 11, Rog'mar (level ~40.1):\nTran'gul (59.5, 44.0): turn in Encroaching Twilight, Twilight Missives. Digging for Answers is for a later guide.\nBe 40 before you go; if you are not, kill buzzards and tallstriders (37-38) east of the village.", nil, nil, 40.12},
-      {"horde-20-40:handoff-to-40-60", 1, 3, 1434, 31.38, 30.07, {}, "Hearth to Grom'gol and take the zeppelin to Orgrimmar.", nil, nil, 40.12},
-      {"horde-20-40:train-20", 1, 3, 1454, 69.2, 13.2, {}, "Town stop 12, Orgrimmar (level ~40.1):\nTrain your level 40 spells. If you have the gold, learn to ride and buy a mount from your race's trainer: Orcs here in the Valley of Honor (69.2, 13.2).\nWarlocks and Paladins get their mount from a class quest: ask your class trainer.\nThe next guide starts here, with the zeppelin to Undercity.", nil, nil, 40.12},
+      {"horde-20-40:handoff-to-40-60", 1, 3, 1434, 31.38, 30.07, A[1], "Hearth to Grom'gol and take the zeppelin to Orgrimmar.", nil, nil, 40.12},
+      {"horde-20-40:train-20", 1, 3, 1454, 69.2, 13.2, A[1], "Town stop 12, Orgrimmar (level ~40.1):\nTrain your level 40 spells. If you have the gold, learn to ride and buy a mount from your race's trainer: Orcs here in the Valley of Honor (69.2, 13.2).\nWarlocks and Paladins get their mount from a class quest: ask your class trainer.\nThe next guide starts here, with the zeppelin to Undercity.", nil, nil, 40.12},
       {"horde-20-40:train-20+dungeons:uldaman:accept:2283", 1, 1, 1454, 59.5, 36.6, {{"A", 2283}}, "Accept Necklace Recovery from Dran Droffers in Orgrimmar (level 37+, quest level 41)"},
       {"horde-20-40:train-20+dungeons:forever:excavation-site-wetlands:turnin:95697", 1, 1, 1454, 57.2, 53.32, {{"T", 95697}}, "[Forever] Turn in Changing Tastes `95697` to Borstan (Orgrimmar)"},
     },

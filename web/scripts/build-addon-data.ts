@@ -106,7 +106,7 @@ export interface StepHead {
   heading?: AddonText;
   notes?: AddonText;
   mergedIds?: string[];
-  /** A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional. */
+  /** A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order. */
   flags?: string;
   dungeon?: string;
   dungeonPart?: string;
@@ -148,6 +148,9 @@ export interface QuestMeta {
   preGroup?: number[];
   exclusiveTo?: number[];
   breadcrumbFor?: number;
+  /** Who gives it and who takes it: "n" + NPC id or "o" + object id. Not in the quest's row: see `npcsOf`. */
+  givers?: string[];
+  enders?: string[];
 }
 
 export interface AddonData {
@@ -538,6 +541,8 @@ function stepHead(step: Step, heading: AddonText | undefined, notes: AddonText |
   if (step.dungeonsOffRoutes?.includes("balanced")) flags += "B";
   flags += dungeonFlag(step);
   if (step.tags?.optional) flags += "P";
+  if (step.elite?.length) flags += "E";
+  if ((step.tags as { ordered?: unknown } | undefined)?.ordered) flags += "S";
   const head: StepHead = {};
   if (heading) head.heading = heading;
   if (notes) head.notes = notes;
@@ -691,7 +696,29 @@ export function questMeta(id: number, q: DbQuest | undefined): QuestMeta {
   if (q.pre?.group?.length) m.preGroup = [...q.pre.group].sort((a, b) => a - b);
   if (q.exclusiveTo?.length) m.exclusiveTo = [...q.exclusiveTo].sort((a, b) => a - b);
   if (typeof q.breadcrumbFor === "number") m.breadcrumbFor = q.breadcrumbFor;
+  const who = (g: { npc?: number[]; object?: number[] } | undefined) => [...(g?.npc ?? []).map((i) => `n${i}`), ...(g?.object ?? []).map((i) => `o${i}`)];
+  const givers = who(q.start);
+  const enders = who(q.end);
+  if (givers.length) m.givers = givers;
+  if (enders.length) m.enders = enders;
   return m;
+}
+
+/**
+ * Who in this guide gives (a) and takes (t) which quest, as one text: " n1938a421t421 o55a7 ". Looked at only when the
+ * player talks to somebody, and far smaller than tables.
+ */
+export function npcsOf(pack: AddonPack, quests: readonly QuestMeta[]): string | undefined {
+  const byId = new Map(quests.map((q) => [q.id, q]));
+  const out = new Map<string, Set<string>>();
+  for (const t of pack.tasks) {
+    for (const a of t.actions) {
+      if (a[0] !== "A" && a[0] !== "T") continue;
+      const q = byId.get(a[1] as number);
+      for (const who of (a[0] === "A" ? q?.givers : q?.enders) ?? []) out.set(who, (out.get(who) ?? new Set()).add(`${a[0].toLowerCase()}${a[1]}`));
+    }
+  }
+  return out.size ? ` ${[...out].map(([who, what]) => who + [...what].join("")).join(" ")} ` : undefined;
 }
 
 /** Quest facts for the unbatcher from the DB rows and the site's QuestInfo (giver and objective names). */
@@ -909,16 +936,15 @@ const MODULE_PREFIX = "ForeverGuide_";
 
 /**
  * The load-on-demand addon of a guide (§5.4): the guides of one start share that start's, shared guides below 20 have
- * their own, and the rest go by five levels: a module loads in one frame, so none may be big. A newly rebuilt guide finds
- * its module by the same rule.
+ * their own, and so do the rest, named by their levels: a module loads in one frame, and the builders in it are in memory
+ * from then on, so none may be big. A newly rebuilt guide finds its module by the same rule.
  */
 export function moduleOf(pack: Pick<AddonPack, "id" | "levels">): string {
   const word = (id: string) => id.charAt(0).toUpperCase() + /^[a-z]+/.exec(id)![0].slice(1);
   const chains = ADDON_CHAINS.filter((c) => c.packs.includes(pack.id));
   if (chains.length === 1) return word(chains[0]!.start);
   if (pack.levels[0] < 20) return word(pack.id);
-  const from = Math.floor(pack.levels[0] / 5) * 5;
-  return `${from}_${from + 5}`;
+  return `${pack.levels[0]}_${pack.levels[1]}`;
 }
 
 const questsOf = (pack: AddonPack, data: AddonData): QuestMeta[] => {
@@ -951,11 +977,20 @@ export function packLua(pack: AddonPack, quests: readonly QuestMeta[] = []): str
   const luaLine = (l: { t: string; f?: AddonFilter; alt?: string }) =>
     `{${luaString(l.t)}${l.f || l.alt != null ? `, ${ref(l.f) ?? "nil"}` : ""}${l.alt != null ? `, ${luaString(l.alt)}` : ""}}`;
   const luaText = (t: AddonText | undefined): string | undefined => (t == null || typeof t === "string" ? opt(t) : luaList(t.map(luaLine)));
+  // Action lists that come up more than once ("train here") are one table.
+  const listOf = (t: AddonTask) =>
+    `{${t.actions
+      .map((a, i) => {
+        const f = ref(t.actionFilters?.[i]);
+        return f ? `{${a.map(luaValue).join(", ")}, f = ${f}}` : luaArray(a);
+      })
+      .join(", ")}}`;
+  const times = new Map<string, number>();
+  for (const t of pack.tasks) times.set(listOf(t), (times.get(listOf(t)) ?? 0) + 1);
+  const shared = [...times].filter(([, n]) => n > 1).map(([list]) => list);
   const rows = pack.tasks.map((t) => {
-    const actions = t.actions.map((a, i) => {
-      const f = ref(t.actionFilters?.[i]);
-      return f ? `{${a.map(luaValue).join(", ")}, f = ${f}}` : luaArray(a);
-    });
+    const list = listOf(t);
+    const at = shared.indexOf(list);
     const cells = [
       luaString(t.stepId),
       luaNumber(t.idx),
@@ -963,7 +998,7 @@ export function packLua(pack: AddonPack, quests: readonly QuestMeta[] = []): str
       t.map != null ? luaNumber(t.map) : "nil",
       t.x != null ? luaNumber(t.x) : "nil",
       t.y != null ? luaNumber(t.y) : "nil",
-      `{${actions.join(", ")}}`,
+      at < 0 ? list : `A[${at + 1}]`,
       luaText(t.text) ?? '""',
       depsRef(t.deps) ?? "nil",
       ref(t.filter) ?? "nil",
@@ -995,9 +1030,15 @@ export function packLua(pack: AddonPack, quests: readonly QuestMeta[] = []): str
   for (const f of filters) L.push(`    ${f},`);
   if (filters.length) L.push("  }");
   if (deps.length) L.push(`  local D = {${deps.join(", ")}}`);
+  if (shared.length) L.push(`  local A = {${shared.join(", ")}} -- action lists of more than one task`);
   L.push("  return {");
   L.push(`    id = ${luaString(pack.id)}, title = ${luaString(pack.title)}, levels = ${luaArray(pack.levels)},`);
-  L.push("    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional.");
+  const npcs = npcsOf(pack, quests);
+  if (npcs) {
+    L.push("    -- Who gives (a) and takes (t) which quest; n NPC, o object.");
+    L.push(`    npcs = ${luaString(npcs)},`);
+  }
+  L.push("    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.");
   L.push("    steps = {");
   L.push(...heads);
   L.push("    },");
@@ -1105,19 +1146,45 @@ export function moduleToc(name: string, packs: readonly AddonPack[], mainToc: st
   ].join("\n");
 }
 
-/** The decision code as text (Game/State.lua compiles it when it is needed): without comments and indentation. */
-export function suggestText(source: string): string {
-  const lines = source.replace(/\r\n/g, "\n").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("--"));
-  const code = lines.join("\n");
-  if (code.includes("]==]")) throw new Error("Suggest.lua must not contain ]==]");
-  return `-- Generated from Suggest.lua by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.\nForeverGuideNS.suggestText = [==[\n${code}\n]==]\n`;
+const LUA_TOKEN = /--[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|0[xX][\da-fA-F]+|\d+\.?\d*(?:[eE][+-]?\d+)?|[A-Za-z_]\w*|\.\.\.|\.\.|[=~<>]=|\S/g;
+
+/** Code as text (NS.lazy compiles it when it is needed): without comments and without the blanks nobody needs. */
+export function codeText(source: string, file: string, key: string): string {
+  const lines = source.replace(/\r\n/g, "\n").split("\n").map((line) => {
+    let out = "";
+    for (const token of line.match(LUA_TOKEN) ?? []) {
+      if (token.startsWith("--")) break;
+      // A blank only where two tokens would become one.
+      if (/[\w.]$/.test(out) && /^[\w.]/.test(token) && !(/[A-Za-z_]\w*$/.test(out) && /^\.(?!\.)/.test(token)) && !/(^|[^.\d])\.$/.test(out)) out += " ";
+      else if (/[-[=~<>]$/.test(out) && /^[-[=]/.test(token)) out += " ";
+      out += token;
+    }
+    return out;
+  });
+  const code = lines.filter(Boolean).join("\n");
+  if (code.includes("]==]")) throw new Error(`${file} must not contain ]==]`);
+  if (/\[=*\[|--\[/.test(source)) throw new Error(`${file}: long strings and comments are not supported`);
+  return `-- Generated from ${file} by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.\nForeverGuideNS.${key} = [==[\n${code}\n]==]\n`;
 }
+
+/** Code files kept as text: source, where the text goes, and its name in the addon's namespace. */
+export const CODE_TEXTS = [
+  ["ForeverGuide_Suggest/Suggest.lua", "ForeverGuide_Suggest/Text.lua", "suggestText"],
+  ["ForeverGuide_Suggest/Start.lua", "ForeverGuide_Suggest/StartText.lua", "startText"],
+  ["ForeverGuide_Cold/Cold.lua", "ForeverGuide/ColdText.lua", "coldText"],
+  ["ForeverGuide_Commands/Commands.lua", "ForeverGuide_Commands/CommandsText.lua", "commandsText"],
+  ["ForeverGuide_Nav/ArrowRare.lua", "ForeverGuide_Nav/ArrowText.lua", "arrowText"],
+  ["ForeverGuide_Planner/Plan.lua", "ForeverGuide_Planner/PlanText.lua", "planText"],
+  ["ForeverGuide_Planner/Rare.lua", "ForeverGuide_Planner/RareText.lua", "plannerText"],
+] as const;
 
 /** Every generated file, by its path under addon/. */
 export function outputFiles(data: AddonData, mainToc: string): Map<string, string> {
   const content = renderFiles(data);
   const out = new Map([["ForeverGuide/Data/Index.lua", content.get("Index.lua")!]]);
-  out.set("ForeverGuide_Suggest/Text.lua", suggestText(readFileSync(join(ADDON_ROOT, "ForeverGuide_Suggest/Suggest.lua"), "utf8")));
+  for (const [source, target, key] of CODE_TEXTS) {
+    out.set(target, codeText(readFileSync(join(ADDON_ROOT, source), "utf8"), source.split("/")[1]!, key));
+  }
   for (const [name, packs] of modules(data)) {
     const dir = MODULE_PREFIX + name;
     out.set(`${dir}/${dir}.toc`, moduleToc(name, packs, mainToc));

@@ -91,6 +91,7 @@ T.add({
     measure = function()
         local NS, why = playing()
         if not NS then return nil, nil, why end
+        NS.Loader.part("Planner") -- arrow and planner are part of it
         safe(collectgarbage, "collect")
         local total, each = T.memory()
         local built, ahead = NS.Loader.list()

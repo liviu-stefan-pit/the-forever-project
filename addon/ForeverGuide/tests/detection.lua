@@ -157,7 +157,7 @@ local function step() return NS.Progress.current() and NS.Progress.current()[1] 
 local function pending() return (NS.State.suggestion()) end
 local function kind() return pending() and pending().kind end
 local function position() return tostring(route()) .. " " .. tostring(step()) end
-local PARTS = { Commands = true, Suggest = true, Perf = true }
+local PARTS = { Cold = true, Planner = true, Commands = true, Suggest = true, Perf = true }
 local function dataModules()
     local n = 0
     for _, name in ipairs(W.loaded) do if not PARTS[name] then n = n + 1 end end

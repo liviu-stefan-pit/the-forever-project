@@ -56,7 +56,8 @@ local function timed(name, fn)
 end
 
 local function put(owner, name, label)
-    local fn = owner[name]
+    local fn = rawget(owner, name)
+    if not fn then return end -- rare code (NS.lazy): it goes again, and must not be kept here
     wrapped[#wrapped + 1] = { owner, name, fn }
     owner[name] = timed(label, fn)
 end
@@ -89,7 +90,7 @@ function Perf.memory()
     safe(update)
     local total = safe(get, NS.name)
     if type(total) ~= "number" then return nil end
-    local names = { "All" }
+    local names = { "All", "Suggest", "Nav", "Planner", "Commands", "Perf" }
     for _, name in ipairs(NS.Loader.loads) do names[#names + 1] = name end
     for _, name in ipairs(names) do
         local kb = safe(get, "ForeverGuide_" .. name)

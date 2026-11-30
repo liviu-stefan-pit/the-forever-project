@@ -28,13 +28,14 @@ C_QuestLog = {
 local function passedSteps(NS, packId)
     local I, out, notPassed = NS.Progress.inner, {}, {}
     local pack = NS.packs[packId]()
-    I.activate(I.open(packId, pack))
+    local _, char, _, _, dungeons = I.at()
+    I.activate(NS.Progress.open(packId, pack, char, dungeons))
     local G = I.at()
     for i, t in ipairs(G.tasks) do
         if not I.isPassed(i) then notPassed[t[1]] = true end
     end
     for i, t in ipairs(G.tasks) do
-        if t[2] == 1 and I.isPassed(i) and not notPassed[t[1]] and not G.questStep[t[1]] then out[#out + 1] = t[1] end
+        if t[2] == 1 and I.isPassed(i) and not notPassed[t[1]] and G.last[i] > 0 then out[#out + 1] = t[1] end
     end
     return out
 end
@@ -47,6 +48,7 @@ for case in io.lines(CASES) do
     local NS = {}
     local function load(path) assert(loadfile(path))("ForeverGuide", NS) end
     load(ADDON .. "/Core.lua")
+    load(ADDON .. "/ColdText.lua")
     load(DATA .. "/Index.lua")
     for _, id in ipairs(NS.data.order) do load(DATA .. "/" .. id .. ".lua") end
     load(ADDON .. "/Game/State.lua")

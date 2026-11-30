@@ -249,6 +249,7 @@ for _, mode in ipairs({ "demand", "all" }) do
 end
 
 dofile(here .. "/nav.lua")(ROOT, tocFiles, check)
+dofile(here .. "/planner.lua")(ROOT, tocFiles, check)
 
 io.write(failures == 0 and "OK\n" or ("FAILED " .. failures .. "\n"))
 os.exit(failures == 0 and 0 or 1)
