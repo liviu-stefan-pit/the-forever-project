@@ -27,8 +27,7 @@ C_QuestLog = {
 -- The steps without quests of a guide that count as passed. Opens that guide.
 local function passedSteps(NS, packId)
     local I, out, notPassed = NS.Progress.inner, {}, {}
-    local pack = NS.Loader.now(packId)
-    if not pack then return out end
+    local pack = NS.packs[packId]()
     I.activate(I.open(packId, pack))
     local G = I.at()
     for i, t in ipairs(G.tasks) do

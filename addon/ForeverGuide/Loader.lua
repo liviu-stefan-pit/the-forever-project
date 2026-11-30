@@ -202,13 +202,6 @@ function Loader.part(name)
     end
 end
 
--- For tests: everything at once.
-function Loader.now(id)
-    if not began then begin() end
-    if not built[id] and (NS.packs[id] or (not used[id] and loadModule(id))) then build(id) end
-    return built[id]
-end
-
 -- The guide on its way and why it is not here yet ("combat" or nil); nil when there is none.
 function Loader.pending()
     if not job then return nil end

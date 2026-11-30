@@ -28,6 +28,13 @@ end
 function S.combat() return read(InCombatLockdown) == true end
 function S.taxi() return read(UnitOnTaxi, "player") == true end
 
+-- North, west, instance in world yards; nil when the client does not tell. No garbage: the arrow asks 20 times a second.
+function S.position()
+    local n, w, _, i = safe(UnitPosition, "player")
+    if not isSecret(n) and not isSecret(w) and not isSecret(i) and type(n) == "number" and type(w) == "number" then return n, w, i end
+end
+function S.facing() return read(GetPlayerFacing) end
+
 function S.after(seconds, fn)
     if C_Timer and type(C_Timer.After) == "function" then
         C_Timer.After(seconds, fn)

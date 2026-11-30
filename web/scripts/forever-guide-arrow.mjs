@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Draws ForeverGuide's navigation arrow (own art, no game files) and writes it as an uncompressed 32-bit TGA:
- *   addon/ForeverGuide/media/arrow.tga   64×64, points straight up, white fill with a dark outline
+ * Draws ForeverGuide's navigation art (own art, no game files) as uncompressed 32-bit TGAs, 64×64, white fill with a
+ * dark outline:
+ *   addon/ForeverGuide/media/arrow.tga   points straight up
+ *   addon/ForeverGuide/media/here.tga    check mark, shown on arrival
  *
  * The addon tints it with SetVertexColor and turns it with Texture:SetRotation. Deterministic output: the
  * same bytes on every run, so the file only changes when this script does.
@@ -22,6 +24,15 @@ const INNER = [
   [0.84, 0.86],
   [0.5, 0.68],
   [0.16, 0.86],
+];
+// Check mark: the player is there.
+const CHECK = [
+  [0.16, 0.54],
+  [0.28, 0.42],
+  [0.42, 0.56],
+  [0.74, 0.2],
+  [0.86, 0.32],
+  [0.43, 0.8],
 ];
 const OUTLINE = 0.03; // outline width in unit coordinates
 
@@ -48,7 +59,7 @@ function edgeDist(poly, x, y) {
   return d;
 }
 
-function renderArrow(size = SIZE) {
+function render(shape, size = SIZE) {
   const header = Buffer.alloc(18);
   header[2] = 2; // uncompressed true-colour
   header.writeUInt16LE(size, 12);
@@ -64,8 +75,8 @@ function renderArrow(size = SIZE) {
         for (let sx = 0; sx < SAMPLES; sx++) {
           const x = (col + (sx + 0.5) / SAMPLES) / size;
           const y = (row + (sy + 0.5) / SAMPLES) / size;
-          const inPoly = inside(INNER, x, y);
-          const near = edgeDist(INNER, x, y) <= OUTLINE;
+          const inPoly = inside(shape, x, y);
+          const near = edgeDist(shape, x, y) <= OUTLINE;
           if (inPoly && !near) fill++;
           else if (inPoly || near) edge++;
         }
@@ -85,10 +96,12 @@ function renderArrow(size = SIZE) {
 }
 
 function main() {
-  const out = join(repo, "addon/ForeverGuide/media/arrow.tga");
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, renderArrow());
-  console.log(`[arrow] wrote ${out}`);
+  for (const [name, shape] of [["arrow", INNER], ["here", CHECK]]) {
+    const out = join(repo, `addon/ForeverGuide/media/${name}.tga`);
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, render(shape));
+    console.log(`[arrow] wrote ${out}`);
+  }
 }
 
 main();

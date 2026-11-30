@@ -28,6 +28,7 @@ local function widget(kind)
     function m.SetScript(self, name, fn) self.scripts[name] = fn end
     function m.RegisterEvent(self, e) self.events[e] = true end
     function m.UnregisterEvent(self, e) self.events[e] = nil end
+    function m.GetScript(self, name) return self.scripts[name] end
     function m.UnregisterAllEvents(self) self.events = {} end
     function m.Show(self)
         local was = self.shown
@@ -119,8 +120,10 @@ local function client(char)
     function GetFramerate() return 60 end
     function InCombatLockdown() return M.combat end
     function UnitOnTaxi() return M.taxi end
-    function GetPlayerFacing() return 1 end
-    function UnitPosition() return M.x or 900, 1200, 0, 1 end
+    function GetPlayerFacing() return M.facing or 1 end
+    function UnitPosition() return M.x or 900, M.y or 1200, 0, M.instance or 1 end
+    function IsInInstance() return M.dungeon == true end
+    function UnitIsDeadOrGhost() return false end
     function CreateVector2D(x, y) return { x = x, y = y, GetXY = function(s) return s.x, s.y end } end
     function debugprofilestop() return 0 end
     function geterrorhandler() return M.errorHandler end
@@ -175,7 +178,7 @@ local function client(char)
     }
 end
 
-local withPhase4, withPhase5 = false, false
+local withPhase4, withPhase5, withPhase6 = false, false, false
 
 -- Loads the addons as the client does and logs in. `extra(T)` runs after the checks are registered.
 local function login(extra, withoutGuide)
@@ -190,7 +193,8 @@ local function login(extra, withoutGuide)
     -- The walk through the window is written for the phase 3 checks; phase 4 has its own part below.
     for i = #T.checks, 1, -1 do
         local c = T.checks[i]
-        if not c.auto and ((c.phase == "4" and not withPhase4) or (c.phase == "5" and not withPhase5)) then table.remove(T.checks, i) end
+        if not c.auto and ((c.phase == "4" and not withPhase4) or (c.phase == "5" and not withPhase5)
+            or (c.phase == "6" and not withPhase6)) then table.remove(T.checks, i) end
     end
     if extra then extra(T) end
     fire("ADDON_LOADED", "ForeverGuide_Test")
@@ -660,6 +664,140 @@ do
     check(NS.char.cursor.step == cursor and next(NS.char.declined) == nil, "phase 5: the checks change no progress")
     withPhase5 = false
     UnitExists = nil
+end
+
+-- Phase 6: the arrow. ---------------------------------------------------------------------------------
+
+do
+    withPhase6 = true
+    local function res(id) return T.db.results[id] end
+    local function only(id)
+        for _ = 1, 40 do
+            if not T.current or T.current.id == id then break end
+            click("skip")
+        end
+        return T.current ~= nil and T.current.id == id
+    end
+    local function win(name) return ForeverGuideTestFrame[name].shown end
+    -- Half seconds of the window and of the arrow.
+    local function both(n)
+        local A = T.guide().Arrow
+        for _ = 1, n * 2 do
+            for _ = 1, 10 do
+                local f = A.frame
+                if f and f.shown and f.scripts.OnUpdate then f.scripts.OnUpdate(f, 0.05) end
+            end
+            seconds(0.5)
+        end
+    end
+    ForeverGuideTestAccount = nil
+    client(ORC)
+    T = login()
+    local NS = T.guide()
+    check(#T.db.errors == 0, "phase 6: no errors" .. (T.db.errors[1] and ": " .. T.db.errors[1].msg or ""))
+    check(res("p6.api").s == "pass", "phase 6: calls read (" .. tostring(res("p6.api").data.missing) .. ")")
+    check(res("p6.rects").s == "fail" and res("p6.rects").data.bad:find("1412", 1, true) ~= nil
+        and res("p6.rects").data.m2548:find("inst 1 top 1400.00 left 2200.00 2000.00 x 1000.00", 1, true) ~= nil, "phase 6: every map of the guides")
+    local p = res("p6.position")
+    check(p.s == "pass" and p.data.yards == 0 and p.data.half == 10 and p.data.width == 2000, "phase 6: position and scale")
+    local A = NS.Arrow
+    NS.db.arrow = false
+    A.point(1411, 10, 10, "Kaltunk")
+    local cursor = NS.char.cursor and NS.char.cursor.step
+    local function same()
+        local _, _, _, name, t = A.text()
+        return NS.db.arrow == false and A.off == nil and name == "Kaltunk" and t[2] == 10 and not (A.frame and A.frame.shown)
+    end
+
+    check(only("p6.arrow.east"), "phase 6: the arrow test first")
+    both(1)
+    check(not win("yes") and T.hint:find("face north", 1, true) ~= nil, "phase 6: waits for north")
+    M.facing = 6.25
+    both(1)
+    check(win("yes"), "phase 6: then asks (§6.3)")
+    click("yes")
+    local d = res("p6.arrow.east").data
+    check(res("p6.arrow.east").s == "pass" and d.yards == 50 and d.state == "arrow", "phase 6: 50 yards east")
+    check(T.current.id == "p6.arrow.turn", "phase 6: then turned")
+    both(0.5)
+    check(not win("yes"), "phase 6: waits for the turn")
+    M.facing = 1.5 * math.pi
+    both(1)
+    check(win("yes"), "phase 6: turned to the target")
+    click("skip")
+
+    check(only("p6.arrow.arrive"), "phase 6: arrival next")
+    M.facing = 0
+    both(1)
+    check(T.hint:find("Walk where", 1, true) ~= nil, "phase 6: walk")
+    for k = 1, 8 do
+        M.x = 900 + k * 3.5
+        both(0.5)
+    end
+    both(2)
+    check(T.hint:find("walk back", 1, true) ~= nil, "phase 6: arrived, then back")
+    M.x = 905
+    both(3)
+    click("yes")
+    check(res("p6.arrow.arrive").s == "pass" and res("p6.arrow.arrive").data.hereAt <= 10, "phase 6: arrival seen")
+    M.x = nil
+
+    check(only("p6.cost"), "phase 6: cost next")
+    both(0.5)
+    check(res("p6.cost").s == "pass" and res("p6.cost").data.tick.n == 2000 and res("p6.cost").data.tick.kb < 0.001, "phase 6: a tick costs nothing")
+    check(only("p6.far"), "phase 6: another continent next")
+    both(0.5)
+    click("yes")
+    check(res("p6.far").s == "fail" and res("p6.far").data.state == "map", "phase 6: a map without a size is told")
+    check(only("p6.taxi"), "phase 6: flight next")
+    both(1)
+    M.taxi = true
+    fire("PLAYER_CONTROL_LOST")
+    both(2)
+    check(T.hint:find("In the air", 1, true) ~= nil and A.frame.scripts.OnUpdate == nil, "phase 6: nothing runs in the air")
+    M.taxi = false
+    fire("PLAYER_CONTROL_GAINED")
+    both(0.5)
+    click("yes")
+    check(res("p6.taxi").s == "pass" and res("p6.taxi").data.quiet, "phase 6: gone in the air, back after it")
+    check(only("p6.dungeon") and not win("no"), "phase 6: a dungeon is a place to go to")
+    M.dungeon, M.instance = true, 48
+    both(0.5)
+    check(res("p6.dungeon").s == "pass" and res("p6.dungeon").data.state == "none" and res("p6.dungeon").data.instance == 48, "phase 6: no arrow in a dungeon")
+    M.dungeon, M.instance = nil, nil
+    check(same(), "phase 6: the arrow and the setting are as they were")
+    check((NS.char.cursor and NS.char.cursor.step) == cursor and next(NS.char.ticks) == nil, "phase 6: the checks change no progress")
+
+    for map, char in pairs({ [2521] = { first = "Aria", last = "Cloud", race = "Skyborne", raceID = 95, level = 3, map = 2521 },
+        [2548] = { first = "Old", last = "Timer", race = "Tauren", level = 38, map = 2548 } }) do
+        ForeverGuideTestAccount = nil
+        client(char)
+        M.facing = 0
+        T = login()
+        check(only("p6.arrow." .. map), "phase 6: the arrow on map " .. map)
+        both(1)
+        click("yes")
+        check(res("p6.arrow." .. map).s == "pass" and res("p6.arrow." .. map).data.yards == 0, "phase 6: position and arrow on map " .. map)
+    end
+    -- Without the guide, without its navigation, without the calls.
+    ForeverGuideTestAccount = nil
+    client(ORC)
+    T = login(nil, true)
+    check(res("p6.api").s == "fail" and res("p6.rects").s == "fail", "phase 6: no guide, no crash")
+    check(only("p6.arrow.east"), "phase 6: asked all the same")
+    seconds(0.5)
+    check(T.hint:find("not loaded", 1, true) ~= nil and #T.db.errors == 0, "phase 6: and says why")
+    ForeverGuideTestAccount = nil
+    client(ORC)
+    UnitPosition, GetPlayerFacing, IsInInstance = nil, nil, nil
+    C_Map.GetMapWorldSize = nil
+    T = login()
+    check(res("p6.api").s == "fail" and res("p6.api").data.missing:find("UnitPosition", 1, true) ~= nil and res("p6.position").s == "info"
+        and #T.db.errors == 0, "phase 6: missing calls are named")
+    check(only("p6.arrow.east"), "phase 6: no position")
+    seconds(0.5)
+    check(T.hint:find("No position here", 1, true) ~= nil and not win("yes"), "phase 6: no position, no Yes")
+    withPhase6 = false
 end
 
 -- Login in a fight: everything waits.

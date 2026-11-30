@@ -64,7 +64,7 @@ in the Valley of Trials; rects for 1411/1412/1413/1420/1421/1454/1456/1458 are u
 - `C_AddOns.LoadAddOn` on a load-on-demand addon: loads, `ADDON_LOADED` fires, works in combat (§5.4);
 - `UnitRace` for a **Skyborne** (token and id): `Route.character()` relies on it and nobody has read it;
 - `C_QuestLog.GetNumQuestLogEntries` / `GetInfo`, `GetProfessions`, `C_SpellBook.IsSpellKnown`, `UNIT_FLAGS` on taxi;
-- the minimap radius in yards, and the §6.3 test with a target 50 yd east (needs the arrow).
+- the minimap radius in yards, and the §6.3 test with a target 50 yd east (`p6.arrow.east`).
 
 ---
 
@@ -140,16 +140,16 @@ addon/ForeverGuide/
   Model/Route.lua          the task list for the character (filters, chain)
   Model/Progress.lua       done / skipped / postponed, cursor, catch-up queue
   Model/Planner.lua        next-task choice: nearest stop inside a batch, level gating (§7)
-  Nav/Geo.lua              map rects cache, map→world, distance/bearing (pure functions, unit tested)
-  Nav/Arrow.lua            the arrow frame (20 Hz while shown)
   UI/Tracker.lua           left, resizable tracker: current task, Behind you, catch-up, ☰ list
   UI/StepList.lua          ☰ flyout, fixed pool of row frames
   UI/Minimap.lua           own minimap button (drag, toggle, menu)
   UI/Handoff.lua           level-40 hand-off card with copyable URL
-  media/arrow.tga, icon.tga, minimap.tga   own art
+  media/arrow.tga, here.tga, icon.tga, minimap.tga   own art
   tests/                   Lua tests (mock client), not shipped
 addon/ForeverGuide_Suggest/    start, guide, step and reason (§7.0), first positions, /fg suggest and guide. Kept as text
                            (Text.lua, generated from Suggest.lua), compiled when a decision is due, let go 2 s later
+addon/ForeverGuide_Nav/        loaded by the first `NS.Loader.part("Nav")`: Geo.lua (map rects cache, map→world, distance/bearing; pure
+                               functions, unit tested) and Arrow.lua (the arrow frame, 20 Hz while shown). §6.4
 addon/ForeverGuide_Commands/, _Perf/   the other commands; /fg perf. Loaded by the first use
 addon/ForeverGuide_<Module>/   generated load-on-demand data addons, shipped in the same zip (§5.4)
 ```
@@ -296,14 +296,41 @@ north. dW = +347.6 yd, dN = −228.8 yd → **416 yd**, bearing **123°** CCW fr
 
 ### 6.3 Verification
 - Unit tests for Geo (pure functions) with fixed rects, including all four quadrants and the worked example.
-- In-game probe: stand still, face north, set a target 50 yd east; the arrow must point right. Then turn
-  90° left; the arrow must point up. Record in the PR.
+- In-game: stand still, face north, set a target 50 yd east; the arrow must point right. Then turn 90° **right**, to the
+  target; the arrow must point up (this said "left", which turns the arrow down). Checks `p6.arrow.east` / `.turn`.
 - **Client answers phase 3 asks for** are checks of the test recorder (`addon/ForeverGuide_Test`, phase 3b), which replaced
   `/fg probe` and `ForeverGuide_LoadTest`: `p3.load.calm` / `p3.load.combat` (LoadAddOn), `p3.rect*` (2548, 2521 and the Darkspear
   Islands included), `p3.races` / `p3.skyborne`, `p3.position.2521` / `.2548` (§6.1 formula, off by < 1 yd), `p3.taxi`,
-  `p3.minimap`, `p3.api.*`, `p3.events`, `p3.memory`. The test with a target 50 yd east needs the arrow: phase 6 registers it.
+  `p3.minimap`, `p3.api.*`, `p3.events`, `p3.memory`. The test with a target 50 yd east is `p6.arrow.east`.
 - Cross-check: target = the player's own position ±0.5% on each axis → distances must match
   `GetMapWorldSize` scale.
+
+### 6.4 As built (phase 6)
+`NS.Loader.part("Nav")` brings `NS.Geo` and `NS.Arrow`; nothing in the core loads it. Load it out of combat. Nothing points anywhere until
+somebody calls `Arrow.point`: phase 7 decides at what, phase 8 shows it.
+
+| For | Call | |
+|---|---|---|
+| Planner | `State.position()` → north, west, instance; `State.facing()` | nil when missing or secret |
+| | `Geo.distance(north, west, instance, map, x, y)` → yards or nil | no garbage, any number of targets. `Geo.world`, `Geo.vector`, `Geo.rotation`, `Geo.rect` below it |
+| | `Arrow.onMove(key, yards, fn)`; without fn: let go | fn(north, west, instance) after that many yards, first at once; only while the arrow is on screen and has a position. Do not add keys inside fn |
+| | `Arrow.point(map, x, y, name, row)`, `Arrow.clear()` | the same place again only changes the name. Without coordinates: name only |
+| | `Arrow.onArrive = fn(row, cursor)` | cursor (for `P.undo`) only when the row was ticked |
+| UI | `Arrow.anchor(...)` as SetPoint, `Arrow.frame`, `Arrow.show(on)`, `Arrow.show()` after `db.arrow` changed | |
+| | `Arrow.text()` → state, text, yards, name, target; `Arrow.onChange = fn(state, text)` | not called for yards |
+
+- A map that has no rect is remembered; the arrow asks again when it is pointed at it and at every event, never in a tick.
+- Instance ids decide, not names: the same id has an arrow, another one is "another continent", or a dungeon when the client says so.
+  The zeppelin is only named between instances 0 and 1. `UnitPosition` without an instance id counts as no position.
+- Taxi: `PLAYER_CONTROL_LOST` / `_GAINED`, looked at again a second later, and 20 yd a second without either. No position or
+  facing: asked again every 2 s while the arrow is on screen, so it comes back without an event.
+- Arrival: two samples 0.5 s apart within 10 yd, and not faster than 10 yd a second between them: two samples alone would tick what
+  a mounted player only rides through. A ghost does not arrive.
+- **Travel tasks are only the rows of arrival steps** (flag A, kind 3, no action). Of the 117 kind-3 rows without an action that
+  have or lack a place, most are kills, errands and hand-ins in prose ("kill 8 Enchanted Skyhoppers"): being near proves nothing, so
+  they stay a click. More can tick by themselves when the route data marks them as travel. A tick by arrival is made once a session for a
+  row, and never against a tick or untick by hand, so Undo is not fought.
+- The "Here" check mark is own art too (`media/here.tga`, `web/scripts/forever-guide-arrow.mjs`).
 
 ---
 
@@ -633,6 +660,33 @@ Same rules, other speed: `tests/compare.lua` plays the new Progress next to the 
   reference its own command table; the recorder's level 12 without history now opens the Barrens, as on the site.
 - Room for the UI at the worst moment: 23 KB, about 38 when no `/fg` command was typed (the gate types one).
 
+**After phase 6** (`tests/perf.lua --times`, 64-bit Lua 5.1.5, mock client; before = after phase 5, measured again). The gate now
+plays 1-40 **with** the arrow loaded, on screen and pointed at every task.
+
+| What | Before | After | Budget |
+|---|---|---|---|
+| Loaded at login, no guide | 168.8 KB (169.3 in today's gate) | **169.2 KB**, **over** (gate 170) | 150 |
+| The arrow (Geo and Arrow), loaded | – | 24 KB, with its frame 26 | – |
+| In play, worst moment, without the arrow | 677 KB | **665 KB** | 700 |
+| In play, worst moment, with the arrow | – | **691 KB** | 700 |
+| The same by start: Durotar / Mulgore / Tirisfal / Zephras | 665 / 621 / 609 / 677 | 683 / 639 / 634 / 691 | 700 |
+| Fallback (`ForeverGuide_All`), worst moment | 1126 KB | 1140 KB, **over** (gate 1150) | 700 |
+| Growth a finished guide | 8 KB | 8–9 KB | 20 |
+| Arrow tick, running and turning | – | 0.0016 ms, **0 bytes**, 2 client calls (`UnitPosition`, `GetPlayerFacing`), no `C_Map` | 0.02 ms, 0 |
+| 10 000 ticks; 10 000 frames at 250 a second | – | 0 bytes; 20 looks a second | 0; 20 |
+| Distances to a whole guide (119 tasks) | – | 0.035 ms, 0 bytes | – |
+| A new target | – | 0.003 ms | – |
+| Unchanged update; one quest changed | 0 bytes; 0.034–0.040 ms | the same | 0; 0.1 ms |
+
+- The first version of the arrow took 38 KB. It is written small (numbers in place, one look for every state), and Progress keeps two lists
+  a guide less (the task lists of the quests are one number an entry): 12 KB back, which pays for half of it.
+- `Loader.now` (tests only) left the core and pays for `State.position` / `facing`. The gate empties unused registers before it weighs.
+- **Not met:** core 169 of 150, fallback, and a decision on the worst moment: 691 + 61 = **752 KB for 2 s**. **The UI has 9 KB left** at
+  the worst moment (about 24 when no `/fg` command was typed). It will not fit without this: the next guide, loaded ahead, waits as
+  its builder instead of its tables (`Loader`, stage 2 only when it is needed). Estimated at 20–30 KB at that moment; the guide
+  then has to be built at the change, also in a fight. Phase 9, or phase 8 if it needs it sooner.
+- Real milliseconds and memory are checks `p6.cost` and `p4.memory` (which now has the arrow in it).
+
 **Where phase 2 stood** (old routes, mock client, Lua 5.1 on a desktop; the game is slower and its API calls cost more):
 
 | Case | Time | Garbage | Client calls |
@@ -680,7 +734,7 @@ and 4. Every later phase records its own in its PR.
 
 **Perf gate in CI** (`tests/perf.lua`, mock client, counts not clocks, so it cannot flake): allocations per unchanged update, client
 calls per update, tasks touched per quest change, modules loaded per character, memory after GC for each of the 13
-guides, and growth over a full simulated 1–40 run of all four starts. 10 000 arrow ticks (phase 6) and 500 quest events must not
+guides, and growth over a full simulated 1–40 run of all four starts. 10 000 arrow ticks and 500 quest events must not
 grow `collectgarbage("count")`. Real milliseconds are checked in the game with `/fg perf` (per-section
 `debugprofilestop`, worst frame, memory, loaded modules); off by default, no cost when off.
 
@@ -753,7 +807,7 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | **3b. Test recorder** ✅ | `addon/ForeverGuide_Test/`, a development-only addon (never in the release zip, no cost to the main addon): a small window that walks the tester through the checks one by one, measures what it can by itself, asks Yes / No / note for what only eyes can judge, and logs errors, perf numbers, client build, race, class, level, zone and time. Writes its own per-character SavedVariables, resumes after `/reload`, relog and crash (answers since the last save are asked again), caps its size, stores no player names. Each check has an id and the phase it belongs to; other phases register theirs (`addon/ForeverGuide_Test/README.md`). `npm run addon:results` finds the WTF files, prints a short pass / fail / not run summary by check id, full detail of one id on request. Replaced `/fg probe` copy-paste (`Probe.lua` is gone from the main addon) and absorbed `ForeverGuide_LoadTest` (now `ForeverGuide_TestLoadA` / `B`). `npm run addon:install` copies the addon folders to the game | Built 2026-11-30, game test open: mock-client tests of recorder, reader and installer pass; every open probe of §2 is a check; `FOREVER_GUIDE_INGAME_TESTS.md` started. Never run in a client: the window's look, `ReloadUI` from its Save button and the error hook included | |
 | **4. Performance core** ✅ | §5.4 loader and load-on-demand modules, slim index, §9 incremental progress, `/fg perf`, perf gate in CI | Built 2026-11-30, game test open (`p4.*`). Met: every §9 budget the mock client can measure, except core at login (165 of 150 KB on 64-bit) and, on the fallback path only, memory in play (§9). Existing tests unchanged (setup only) and run on both paths; new and old Progress agree on 1–40 for all starts, dungeons on and off, both paths, and on random sequences | **Opus 5.5, high** |
 | **5. Detection and suggestion** ✅ | `Game/State.lua`, `ForeverGuide_Suggest`, markers in the index, commands (§7.0, §7.6) | Built 2026-11-30, game test open (`p5.*`): chat-only suggestion right for a fresh and an existing character. Detection suite green on four client kinds (modules on demand or not, text compiled or not): every race x start by evidence, log, place, race and choice; `guideForLevel` equals the site's for 4 starts x 60 levels. Not met: core 169 of 150 KB, 738 KB for 2 s when a decision falls on the worst moment (§9) | Opus 5.5 |
-| **6. Navigation** | Geo, Arrow, states, arrival | Geo tests and in-game direction check pass, 2548 and 2521 included | Opus 5.5 |
+| **6. Navigation** ✅ | Geo, Arrow, states, arrival (§6.4) | Built 2026-11-30, game test open (`p6.*`: the direction check, positions on 2521 and 2548, every map's rect). Geo, state and arrival tests green; 10 000 ticks with 0 bytes; memory in play with the arrow 691 of 700 KB. Not met: core 169 of 150 KB, 752 KB for 2 s when a decision falls on the worst moment, 9 KB left for the UI there (§9) | Opus 5.5 |
 | **7. Planner** | Nearest stop, hysteresis, level gating, postpone / return, NPC highlight | Planner tests; Brill and Crossroads town stops play in distance order in the game | Opus 5.5 |
 | **8. UI** | Tracker, suggestion and arrival cards, Behind you, catch-up, ☰ list with row pool, minimap button, hand-off | Matches the Tracker v2 mockup; reload keeps layout; budgets hold with the UI open | Opus 5.5 |
 | **9. Perf pass + polish** | Whole-addon profile in the game, combat behaviour, options, README, art | Every §9 budget met on a real client at levels 5, 15, 25 and 35 | **Opus 5.5, high** |

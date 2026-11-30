@@ -351,12 +351,13 @@ end
 -- to resume then (skipFlagsForGuide on the site). A task of the same step does not count: its
 -- order is free. The tasks of a step are in one piece, so the last done one answers it.
 local function isLater(i)
-    return not G.backed[i] and G.lastDone > G.stepEnd[i]
+    local last = G.last[i]
+    return last and G.lastDone > last
 end
 
 -- ... and it counts as done. In a step that has quests, the other tasks go with them.
 local function isPassed(i)
-    if G.backed[i] then return false end
+    if not G.last[i] then return false end
     if G.questStep[G.tasks[i][STEP]] then return isLater(i) end
     local o = G.old[i]
     return o == ALWAYS or (o == LATER and isLater(i))
@@ -378,9 +379,9 @@ end
 local function link(g, q, i)
     local k = track(g, q)
     local e = g.head[k]
-    if e > 0 and g.task[e] == i then return end
-    local n = #g.task + 1
-    g.task[n], g.nextOf[n], g.head[k] = i, e, n
+    if e > 0 and g.link[e] % 1024 == i then return end
+    local n = #g.link + 1
+    g.link[n], g.head[k] = e * 1024 + i, n
 end
 
 -- Filters the guide for this character and indexes it. Reads nothing from the client.
@@ -394,10 +395,10 @@ local function open(id, pack)
         code = {},                    -- k -> state number
         log = {}, logN = 0, at = {},  -- the k of those in the log; k -> position there
         read = {},                    -- k -> when its objectives were read last
-        head = {}, nextOf = {}, task = {}, -- k -> the tasks it decides (linked lists)
+        head = {}, link = {},         -- k -> the tasks it decides: entries of 1024 * the next entry + task
         acceptAt = {}, turninAt = {}, -- k -> index of its first accept / turn-in task
         questStep = {},               -- step id -> true: it has quest actions, seen by this character or not
-        backed = {}, stepEnd = {},    -- task index -> has a quest; last task of its step
+        last = {},                    -- task index -> false: it has a quest; else the last task of its step
         st = {}, old = {},            -- task index -> status; NEVER / ALWAYS / LATER
         lastDone = 0,                 -- last quest task that is done
         stamp = 0, hidden = 0, pendingSum = 0, preloadAt = 1, hasXP = false,
@@ -440,13 +441,13 @@ local function open(id, pack)
                 g.hasXP = true
             end
         end
-        g.backed[i] = backed
+        g.last[i] = not backed
     end
-    local steps = 0
+    local steps, last = 0, 0
     for i = #tasks, 1, -1 do
         local same = tasks[i + 1] and tasks[i + 1][STEP] == tasks[i][STEP]
-        g.stepEnd[i] = same and g.stepEnd[i + 1] or i
-        if not same then steps = steps + 1 end
+        if not same then steps, last = steps + 1, i end
+        if g.last[i] then g.last[i] = last end
         if steps == PRELOAD + 1 then g.preloadAt = i end
     end
     return g
@@ -467,12 +468,12 @@ local function setStatus(i)
     local s = status(G.tasks[i])
     G.st[i] = s
     P.touched = P.touched + 1
-    if not G.backed[i] then return end
+    if G.last[i] then return end
     if s == "done" then
         if i > G.lastDone then G.lastDone = i end
     elseif i == G.lastDone then
         local j = i - 1
-        while j > 0 and not (G.backed[j] and G.st[j] == "done") do j = j - 1 end
+        while j > 0 and (G.last[j] or G.st[j] ~= "done") do j = j - 1 end
         G.lastDone = j
     end
 end
@@ -493,7 +494,7 @@ local function readEnv(force)
     end
     G.level, G.bind, G.xp, G.flights, G.joined = lvl, bind, xp, flights, NS.char.joinedLevel
     for i, t in ipairs(G.tasks) do
-        if not G.backed[i] then
+        if G.last[i] then
             setStatus(i)
             G.old[i] = outgrown(t, lvl)
         end
@@ -513,7 +514,7 @@ local function dropStaleOverrides()
     for i = 1, #G.tasks do
         if dropStaleOverride(i) then
             setStatus(i)
-            if not G.backed[i] then other = true end
+            if G.last[i] then other = true end
         end
     end
     if other then readEnv(true) end
@@ -547,10 +548,10 @@ end
 local function touch(k)
     local e = G.head[k]
     while e > 0 do
-        local i = G.task[e]
+        local i = G.link[e] % 1024
         dropStaleOverride(i)
         setStatus(i)
-        e = G.nextOf[e]
+        e = (G.link[e] - i) / 1024
     end
 end
 
@@ -585,7 +586,7 @@ local function readAll()
     G.lastDone = 0
     readEnv(true)
     for i = 1, #G.tasks do
-        if G.backed[i] then setStatus(i) end
+        if not G.last[i] then setStatus(i) end
     end
     return changed
 end
@@ -987,7 +988,7 @@ function P.stepDone(stepId)
     for i, t in ipairs(G.tasks) do
         if t[STEP] == stepId then
             local s = status(t)
-            if not G.backed[i] then
+            if G.last[i] then
                 others, othersDone = others + 1, othersDone + ((s == "done" or isPassed(i)) and 1 or 0)
             elseif s ~= "na" then
                 quests, questsDone = quests + 1, questsDone + (s == "done" and 1 or 0)

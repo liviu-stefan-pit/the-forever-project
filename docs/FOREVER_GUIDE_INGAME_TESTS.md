@@ -101,6 +101,24 @@ By itself: the calls and events the detection needs (`p5.api`). Use the characte
 (another race, another starting zone, level 40 or more) log in, the better. None has to be leveled or moved. While you play you may see
 real suggestions in chat ("/fg suggest yes or /fg suggest no"): answer them or leave them, nothing moves without a yes.
 
+### Phase 6: the arrow
+
+| # | Check | Who | You do | Should happen |
+|---|---|---|---|---|
+| 1 | `p6.arrow.east` The arrow points right | Any | Stand still outdoors, turn without walking until your own small arrow on the minimap points straight up (north) | The bronze arrow at the top of the screen points right, "50 yd" under it |
+| 2 | `p6.arrow.turn` The arrow turns with you | Any | Stay there, turn right until you face east | It points straight up and turned smoothly |
+| 3 | `p6.arrow.arrive` Arriving | Any | Follow the arrow 30 yards straight ahead, stop at "Here", walk back 20 yards or more | A check mark and "Here" come and go |
+| 4 | `p6.cost` Cost of the arrow | Horde, every character | Stand still | Done by itself: under 0.02 ms, no memory |
+| 5 | `p6.far` A target on another continent | Any | Read the text at the top of the screen | "Go to" a zone of the other continent, no arrow |
+| 6 | `p6.taxi` The arrow during a flight | Level 6+ | Take any flight, leave the window open | No arrow in the air, back after the landing |
+| 7 | `p6.dungeon` Inside a dungeon | Any, only if one is near | Step just past the portal, wait two seconds | Done by itself |
+| 8 | `p6.arrow.2521` The arrow on Zephras Isle | A Skyborne, or anyone there | As 1, on the isle | As 1; the position is measured too |
+| 9 | `p6.arrow.2548` The arrow in the Riverglades | Horde level 36+, or anyone there | As 1, in the Riverglades | As 1; the position is measured too |
+
+By itself: the calls the arrow needs (`p6.api`), the size of all 22 maps of the guides (`p6.rects`) and the position of every character
+that logs in (`p6.position`). The flights of `p3.taxi` and `p6.taxi` are two flights. Tests 1 to 3 need about 50 yards of open
+ground; "Stand still" matters in 1, 2, 8 and 9: after two steps the target is set again. The arrow of the test goes away by itself.
+
 ## For Claude
 
 After "tests done": `npm run addon:results` in `web/` (`-- --id <check>`, `-- --errors`, `-- --perf` for more). It only reads.

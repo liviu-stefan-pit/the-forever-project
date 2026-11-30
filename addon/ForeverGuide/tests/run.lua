@@ -5,6 +5,7 @@
 --   * /fg dispatch
 --   * every generated data pack: builder shape, task fields, quest meta
 --   * progress, cursor and events (tests/progress.lua)
+--   * map maths, arrow and arrival (tests/nav.lua)
 --
 --   lua5.1 addon/ForeverGuide/tests/run.lua
 -- Exits non-zero on the first failure.
@@ -246,6 +247,8 @@ for _, mode in ipairs({ "demand", "all" }) do
     io.write("INFO loading: ", mode, "\n")
     dofile(here .. "/progress.lua")(ROOT, tocFiles, check, widget, mode)
 end
+
+dofile(here .. "/nav.lua")(ROOT, tocFiles, check)
 
 io.write(failures == 0 and "OK\n" or ("FAILED " .. failures .. "\n"))
 os.exit(failures == 0 and 0 or 1)

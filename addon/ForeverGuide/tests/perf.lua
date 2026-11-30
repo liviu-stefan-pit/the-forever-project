@@ -15,7 +15,13 @@ local function check(cond, name)
 end
 local function info(...) io.write("INFO ", string.format(...), "\n") end
 
+-- Registers of this file that are not in use still hold what was in them last (a loaded chunk): not the addon's.
+local function scrub() end
 local function kb()
+    scrub(nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil,
+        nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil,
+        nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil,
+        nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
     collectgarbage("collect")
     collectgarbage("collect")
     return collectgarbage("count")
@@ -36,6 +42,24 @@ function CreateFrame()
     frames[#frames + 1] = f
     return f
 end
+-- The arrow's frame: the only one that comes on screen and goes.
+function frameMethods.Show(self)
+    if not self.on and self.scripts.OnShow then
+        self.on = true
+        self.scripts.OnShow(self)
+    end
+end
+function frameMethods.Hide(self)
+    if self.on and self.scripts.OnHide then
+        self.on = nil
+        self.scripts.OnHide(self)
+    end
+end
+local function nothing() end
+local region = setmetatable({}, { __index = function(_, key) return key:match("^%u") and nothing or nil end })
+function frameMethods.CreateTexture() return region end
+function frameMethods.CreateFontString() return region end
+UIParent = region
 SlashCmdList = {}
 local said
 DEFAULT_CHAT_FRAME = { AddMessage = function(_, text) said = text end }
@@ -60,6 +84,27 @@ local function about(q)
     calls = calls + 1
     if q and not W.log[q] then loose = loose + 1 end
 end
+-- World: every map is 1000 x 1000 yards around 0, 0 of one continent. What the arrow asks is counted apart.
+local mapCalls, positionCalls = 0, 0
+UnitPosition = function()
+    positionCalls = positionCalls + 1
+    return W.north or 0, W.west or 0, 0, 1
+end
+GetPlayerFacing = function() return W.facing or 0 end
+CreateVector2D = function(x, y) return { GetXY = function() return x, y end } end
+C_Map = {
+    GetMapWorldSize = function()
+        mapCalls = mapCalls + 1
+        return 1000, 1000
+    end,
+    GetWorldPosFromMapPos = function()
+        mapCalls = mapCalls + 1
+        return 1, CreateVector2D(0, 0)
+    end,
+    GetMapInfo = function()
+        mapCalls = mapCalls + 1
+    end,
+}
 local NONE = {}
 local entries = {}
 local function relist()
@@ -126,7 +171,7 @@ local function core(opts)
     for _, file in ipairs(FILES) do assert(loadfile(ROOT .. "/" .. file))("ForeverGuide", addon) end
     W.modules = dofile(here .. "/modules.lua")(ROOT, addon.data)
     W.load = function(name)
-        if not name:find("^ForeverGuide_[CPS]%l") then W.loaded[#W.loaded + 1] = name:sub(14) end
+        if not name:find("^ForeverGuide_[CNPS]%l") then W.loaded[#W.loaded + 1] = name:sub(14) end
         return W.modules.load(name)
     end
     if W.mode == "all" then W.modules.loadAll() end
@@ -202,6 +247,15 @@ local LIMIT = 700
 local active = {}
 local function play(onGuide, opts)
     login(opts)
+    -- The arrow is on screen and points at every task, as with the UI.
+    addon.Loader.part("Nav")
+    addon.Arrow.onMove("planner", 8, function() end)
+    local function follow()
+        local t = addon.Progress.current()
+        if t then addon.Arrow.point(t[4], t[5], t[6], "x", t) else addon.Arrow.clear() end
+    end
+    addon.Progress.onChange(follow)
+    follow()
     local lastId, lastTask, rounds
     rounds = 0
     while addon.Progress.current() and rounds < 4000 do
@@ -302,6 +356,7 @@ end
 for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
     local function weigh()
         addon.Progress.forgetPrevious()
+        if addon.Arrow then addon.Arrow.clear() end
         W.modules, W.load = nil, nil
         return kb()
     end
@@ -319,6 +374,8 @@ for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
     local builtPlayed = #addon.Loader.list()
     clear()
     login({ race = race, level = saved.level, done = saved.done, log = saved.log, saved = saved.char })
+    addon.Loader.part("Nav")
+    addon.Arrow.point(1, 1, 1, "x")
     local now = weigh()
     local growth = (played - now) / n
     info("%s: %.1f KB a finished guide", race, growth)
@@ -523,6 +580,110 @@ do
     for _, f in ipairs(frames) do if f.scripts.OnUpdate then idle = idle + 1 end end
     wait(10)
     check(idle == 0 and timers == 0, "idle: no OnUpdate and no timer running")
+end
+
+-- The arrow ---------------------------------------------------------------------------------
+
+do
+    clear()
+    login({ race = "Orc", level = 12, saved = { sure = true, cursor = { pack = "barrens-12-20", step = "barrens-12-20:117", idx = 1 } } })
+    wait(60)
+    local function onUpdate()
+        for _, f in ipairs(frames) do if f.scripts.OnUpdate then return f.scripts.OnUpdate, f end end
+    end
+    check(addon.Arrow == nil and onUpdate() == nil, "a guide alone brings no arrow")
+    local before = kb()
+    addon.Loader.part("Nav")
+    local A, Geo = addon.Arrow, addon.Geo
+    local arrowKB = kb() - before
+    info("the arrow: %.1f KB", arrowKB)
+    check(arrowKB < 28, "the arrow's code stays under 28 KB")
+    local moved = 0
+    A.onMove("planner", 8, function() moved = moved + 1 end)
+    A.point(1, 10, 10, "x")
+    local tick, frame = onUpdate()
+    check(tick ~= nil, "shown: an OnUpdate")
+    local i = 0
+    local function run(n, step)
+        for _ = 1, n do
+            i = i + 1
+            -- Back and forth: never a jump.
+            W.north, W.west, W.facing = math.abs((i * step) % 600 - 300), math.abs((i * step * 0.7) % 400 - 200), (i * 0.05) % 6.28
+            tick(frame, 0.05)
+        end
+    end
+    run(200, 0.35)
+    mapCalls, positionCalls, calls, moved = 0, 0, 0, 0
+    local bytes = garbage(function() run(10000, 0.35) end)
+    check(bytes == 0, "10000 arrow ticks while running and turning allocate nothing (" .. bytes .. " bytes)")
+    check(mapCalls == 0 and calls == 0 and positionCalls == 10000, "one position a tick, no map call, nothing else")
+    check(moved > 300 and moved < 600, "and tell the planner every 8 yards (" .. moved .. " times)")
+    positionCalls = 0
+    bytes = garbage(function() for _ = 1, 10000 do tick(frame, 0.004) end end)
+    check(positionCalls <= 801 and bytes == 0, "at 250 frames a second it looks 20 times a second (" .. positionCalls .. " in 40 s)")
+    -- Arrived and leaving again, ten times.
+    W.north, W.west = 400, 400
+    for _ = 1, 100 do tick(frame, 0.05) end
+    check(A.text() == "here", "arrived")
+    bytes = garbage(function() for _ = 1, 10000 do tick(frame, 0.05) end end)
+    check(bytes == 0, "10000 ticks after it allocate nothing")
+    -- The planner's question: how far is every task of the guide.
+    W.north, W.west = 0, 0
+    local tasks, sum, n = addon.Progress.route().tasks, 0, 0
+    local function all()
+        local north, west, instance = addon.State.position()
+        n, sum = 0, 0
+        for i = 1, #tasks do
+            local t = tasks[i]
+            local yards = Geo.distance(north, west, instance, t[4], t[5], t[6])
+            if yards then n, sum = n + 1, sum + yards end
+        end
+    end
+    all()
+    mapCalls = 0
+    bytes = garbage(function() for _ = 1, 100 do all() end end)
+    check(bytes == 0 and mapCalls == 0 and n > 100 and sum > 0, "distances to " .. n .. " tasks allocate nothing")
+    -- Hidden, on a taxi, without a target, no position: no OnUpdate, no events beyond the taxi's.
+    A.show(false)
+    check(onUpdate() == nil, "hidden: no OnUpdate")
+    positionCalls = 0
+    fire("ZONE_CHANGED_NEW_AREA")
+    fire("PLAYER_CONTROL_LOST")
+    wait(30)
+    check(positionCalls == 0, "and no look at the player")
+    A.show(true)
+    check(onUpdate() ~= nil, "shown again")
+    W.taxi = true
+    fire("PLAYER_CONTROL_LOST")
+    check(onUpdate() == nil, "taxi: no OnUpdate")
+    wait(5)
+    timers, positionCalls = 0, 0
+    wait(60)
+    check(timers == 0 and positionCalls == 0, "and nothing running during a flight")
+    W.taxi = false
+    fire("PLAYER_CONTROL_GAINED")
+    wait(5)
+    check(onUpdate() ~= nil and timers == 0, "landed")
+    A.clear()
+    check(onUpdate() == nil, "no target: no OnUpdate")
+    -- New targets all the time: nothing piles up.
+    for i = 1, 50 do A.point(1, i, 1, "x") end
+    local base = kb()
+    for i = 1, 2000 do A.point(1, i % 90, 1, "x") end
+    check(kb() - base < 1, "2000 targets leave nothing behind")
+    if TIMES then
+        A.point(1, 10, 10, "x")
+        local start = os.clock()
+        run(1000000, 0.35)
+        info("TIME arrow tick, running and turning %.5f ms", (os.clock() - start) * 1000 / 1000000)
+        start = os.clock()
+        for _ = 1, 5000 do all() end
+        info("TIME distances to %d tasks %.4f ms", n, (os.clock() - start) * 1000 / 5000)
+        start = os.clock()
+        for i = 1, 100000 do A.point(1, i % 90 + 1, 1, "x") end
+        info("TIME a new target %.4f ms", (os.clock() - start) * 1000 / 100000)
+    end
+    A.clear()
 end
 
 -- Nothing loads in a fight, on a taxi or right after a loading screen unless it was asked for ---------
