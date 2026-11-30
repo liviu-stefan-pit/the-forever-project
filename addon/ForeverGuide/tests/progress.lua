@@ -53,8 +53,8 @@ return function(ROOT, tocFiles, check, widget)
     -- A small route: t(step, idx, actions, extra).
     local function t(step, idx, actions, extra)
         extra = extra or {}
-        return { "p1:" .. step, idx, 1, 1411, 50, 50, actions, step .. "." .. idx, nil,
-            extra.route or 3, extra.filter, extra.sim or 1 }
+        return { "p1:" .. step, idx, 1, 1411, 50, 50, actions, extra.text or (step .. "." .. idx), nil,
+            extra.filter, extra.sim or 1, extra.gotoFilter }
     end
     local function defaultTasks()
         return {
@@ -91,12 +91,19 @@ return function(ROOT, tocFiles, check, widget)
         if not W.realData then
             NS.data = {
                 quests = quests(),
-                starts = { Orc = "p1", Undead = "p1" },
-                packs = { p1 = { "One", 1, 10, "p2", nil, 0 }, p2 = { "Two", 10, 20, "handoff", nil, 0 } },
+                starts = { Orc = "p1", Undead = "p1", Tauren = "q1" },
+                chains = { p1 = { "p1", "p2" }, q1 = { "q1", "p2" } },
+                handoff = "handoff",
+                packs = { p1 = { "One", 1, 10, "p2", 0 }, q1 = { "Other", 1, 10, "p2", 0 }, p2 = { "Two", 10, 20, "handoff", 0 } },
             }
             local tasks = W.tasks or defaultTasks()
             NS.packs = {
                 p1 = function() return { title = "One", steps = W.steps or {}, tasks = tasks } end,
+                q1 = function()
+                    local first = t("q", 1, { { "A", 20 } })
+                    first[1] = "q1:q"
+                    return { title = "Other", steps = {}, tasks = { first } }
+                end,
                 p2 = function()
                     local last = t("z", 1, { { "A", 20 } })
                     last[1] = "p2:z"
@@ -396,44 +403,109 @@ return function(ROOT, tocFiles, check, widget)
     login({ level = 12 })
     is(at(), "z.1", "a level above the pack starts in the next pack")
 
-    -- Filters and route style -----------------------------------------------------------------
+    -- Filters ---------------------------------------------------------------------------------
     local function filtered()
         return {
             t("a", 1, { { "A", 1 } }, { filter = { { "r:Undead" } } }),
             t("b", 1, { { "A", 2 } }, { filter = { classes = { "Mage" } } }),
-            t("c", 1, { { "A", 3 } }, { route = 2 }),
             t("d", 1, { { "A", 4 } }, { filter = { { "!r:Undead", "c:Warrior" } } }),
-            t("e", 1, { { "A", 6 } }, { route = 1 }),
+            t("e", 1, { { "A", 6 } }),
+            t("f", 1, { { "A", 3 } }, { filter = { { "r:Orc+c:Shaman" }, { "r:Undead+c:Mage" } } }),
+            t("g", 1, { { "A", 3 } }, { filter = { { "s:q1" } } }),
+            t("h", 1, { { "A", 3 } }, { filter = { { "r:Orc+s:p1", "!c:Mage" } } }),
+            t("i", 1, { { "A", 3 } }, { filter = { { "!r:Orc+c:Shaman" } } }),
         }
     end
     login({ tasks = filtered() })
-    is(#NS.Progress.route().tasks, 2, "race, class and style filters (Orc Warrior, balanced)")
+    local function list()
+        local out = {}
+        for _, task in ipairs(NS.Progress.route().tasks) do out[#out + 1] = task[8] end
+        return table.concat(out, " ")
+    end
+    is(list(), "d.1 e.1 h.1 i.1", "race, class and start filters (Orc Warrior)")
     is(at(), "d.1", "negated race and class group")
-    cmd("route speedrun")
-    is(#NS.Progress.route().tasks, 2, "speedrun shows its own tasks")
-    is(at(), "d.1", "changing the style keeps the position")
     login({ tasks = filtered(), race = "Scourge", class = "Mage" })
-    is(at(), "a.1", "the Scourge token is the site's Undead")
-    login({ tasks = { t("a", 1, { { "A", 1 } }), t("b", 1, { { "A", 2 } }) }, steps = { ["p1:a"] = { nil, nil, nil, "D" } } })
-    is(at(), "b.1", "dungeon steps are hidden by default")
+    is(list(), "a.1 b.1 e.1 f.1 i.1", "a term with race and class needs both; the Scourge token is the site's Undead")
+    login({ tasks = filtered(), class = "Shaman" })
+    is(list(), "e.1 f.1 h.1", "a negated term with race and class hides only that pair")
+    login({ tasks = filtered(), race = "Human" })
+    check(NS.Progress.route() == nil, "progress: no start for an unknown race")
+    local build = NS.Route.build("p1", { race = "Human", class = "Rogue" }, false)
+    local names2 = {}
+    for _, task in ipairs(build.tasks) do names2[#names2 + 1] = task[8] end
+    is(table.concat(names2, " "), "e.1 g.1 i.1", "an unknown start matches every start")
+    is(#NS.Route.build("p1", {}, false).tasks, 8, "nothing known about the character: everything shows")
+
+    -- Filters on actions, text lines and gotos
+    local sky = { { "r:Undead" } }
+    local function lines()
+        return {
+            t("a", 1, { { "A", 1 } }),
+            t("a", 2, { { "A", 2, f = sky }, { "A", 3 } }, { text = { { "both", sky, "only three" } }, gotoFilter = sky }),
+            t("a", 3, { { "T", 2, f = sky } }, { text = { { "hidden", sky } }, gotoFilter = sky }),
+            t("a", 4, {}, { text = { { "walk", sky }, { "always" } } }),
+        }
+    end
+    login({ tasks = lines() })
+    NS.Progress.route().tasks[1][5] = 11
+    is(list(), "a.1 only three always", "filtered actions, lines and gotos are gone")
+    is(#row("only three")[7], 1, "the task has only the action that is left")
+    is(row("only three")[5], 50, "a hidden goto uses the place of the task before it")
+    accept(1)
+    accept(3)
+    cmd("done")
+    check(not NS.Progress.stepDone("p1:a"), "progress: a step counts all its quest actions, as on the site")
+    login({ tasks = lines(), race = "Undead" })
+    is(list(), "a.1 both hidden walk\nalways", "the others see all of it")
+
+    login({ tasks = { t("a", 1, { { "A", 1 }, { "A", 2, f = sky } }), t("b", 1, { { "A", 3 } }) } })
+    is(#row("a.1")[7], 1, "an action filter alone hides its action")
+    accept(1)
+    is(at(), "b.1", "and the task is done without it")
+
+    -- Starting zone: the player's choice, else race
+    login({ tasks = filtered() })
+    cmd("start q")
+    is(at(), "q.1", "/fg start moves to the chosen start")
+    is(ForeverGuideCharDB.start, "q1", "and saves it")
+    relog()
+    is(at(), "q.1", "the choice survives a relog")
+    accept(20)
+    cmd("start auto")
+    is(ForeverGuideCharDB.start, nil, "/fg start auto forgets it")
+    cmd("start nowhere")
+    is(ForeverGuideCharDB.start, nil, "an unknown start changes nothing")
+    login({ race = "Human", saved = { char = { start = "p1" } } })
+    is(at(), "a.1", "a chosen start works for any race")
+    login({ race = "Tauren", saved = { char = { start = "gone-1-12" } } })
+    is(at(), "q.1", "a start that no longer exists is the race's own")
+    login({ race = "Tauren", saved = { char = { start = "p1" } }, tasks = filtered() })
+    is(list(), "d.1 e.1 i.1", "start filters follow the choice, race filters the race")
+    login({ tasks = { t("a", 1, { { "A", 1 } }), t("b", 1, { { "A", 2 } }), t("c", 1, { { "A", 3 } }) },
+        steps = { ["p1:a"] = { flags = "D" }, ["p1:b"] = { flags = "O" } } })
+    is(list(), "b.1 c.1", "dungeon steps are hidden by default")
+    cmd("dungeons on")
+    is(list(), "a.1 c.1", "/fg dungeons on shows them and hides their alternative")
+    check(ForeverGuideCharDB.dungeons == true, "progress: dungeons are saved per character")
+    login({ tasks = { t("a", 1, { { "A", 1 } }), t("b", 1, { { "A", 2 } }) }, steps = { ["p1:a"] = { flags = "BD" } }, saved = { char = { dungeons = true } } })
+    is(list(), "b.1", "a step the dungeon replaces is hidden with dungeons on")
     login({ race = "Human" })
     check(NS.Progress.route() == nil and at() == nil, "progress: no route for another race, no error")
     cmd("status")
     cmd("skip")
     cmd("start 5")
+    cmd("level 5")
     cmd("undo")
     login({ done = { [1] = true } })
-    cmd("start 4")
-    is(at(), "e.1", "/fg start goes to the first task of that level")
+    cmd("level 4")
+    is(at(), "e.1", "/fg level goes to the first task of that level")
 
     -- Hearthstone, flight path, level ---------------------------------------------------------
     local soft = {
-        t("home", 1, { { "H" } }), t("fp", 1, { { "F" } }), t("xp", 1, { { "X", 5, 100 } }),
+        t("home", 1, { { "H", "Razor Hill" } }), t("fp", 1, { { "F", "Orgrimmar" } }), t("xp", 1, { { "X", 5, 100 } }),
         t("go", 1, {}), t("end", 1, { { "A", 1 } }),
     }
     login({ tasks = soft })
-    NS.places.home["p1:home"] = { "Razor Hill" }
-    NS.places.flight["p1:fp"] = { "Orgrimmar" }
     fire("HEARTHSTONE_BOUND")
     wait(0.3)
     is(at(), "home.1", "talking to the innkeeper is no proof")
@@ -460,6 +532,61 @@ return function(ROOT, tocFiles, check, widget)
     accept(1)
     is(at(), "z.1", "a plain waypoint before a finished quest task is behind the player")
 
+    check(NS.placeMatches("The Crossroads", "Crossroads, The Barrens") and NS.placeMatches("Grom'gol", "Grom'gol Base Camp")
+        and NS.placeMatches("Brackenwall", "Brackenwall Village, Dustwallow Marsh"), "progress: place names match in whole words")
+    check(not NS.placeMatches("Brill", "Brillance") and not NS.placeMatches("The Barrens", "Ratchet, The Barrens")
+        and not NS.placeMatches(nil, "Brill") and not NS.placeMatches("Brill", nil) and not NS.placeMatches("Brill", ""),
+        "progress: other places and missing names do not")
+
+    -- Passed steps (web/src/lib/passedSteps.test.ts) -------------------------------------------
+    local function errands(extra)
+        return {
+            t("train", 1, { { "R" } }, { sim = 8.5 }), t("q", 1, { { "T", 1 } }, { sim = 9 }),
+            t("grind", 1, { { "X", 11, 7300 } }, { sim = 11.8 }), t("late", 1, { { "R" } }, { sim = 23 }), extra,
+        }
+    end
+    local function outgrown(step) return NS.Progress.stepDone("p1:" .. step) end
+    login({ tasks = errands(t("end", 1, { { "A", 2 } }, { sim = 24 })), level = 10, saved = { char = { joinedLevel = 10 } } })
+    check(outgrown("train") and not outgrown("grind") and not outgrown("late"), "progress: passed below the level the character joined at")
+    is(at(), "q.1", "a higher level character is not sent back to train")
+    login({ tasks = errands(), level = 9, saved = { char = { joinedLevel = 1 } } })
+    check(not outgrown("train"), "progress: leveled here: the level alone is not enough")
+    accept(1)
+    turnin(1)
+    check(outgrown("train"), "progress: the level and something done further on are")
+    login({ tasks = errands(), level = 8, done = { [1] = true }, saved = { char = { joinedLevel = 1, cursor = { pack = "p1", step = "p1:late", idx = 1 } } } })
+    check(not outgrown("train"), "progress: not before the level after it")
+    is(#NS.Progress.behind(), 2, "it waits behind you, with the grind")
+    login({ tasks = errands(), level = 10, saved = { char = { joinedLevel = 10 } } })
+    NS.Progress.tick(row("train.1"), false)
+    check(not outgrown("train"), "progress: unticking a passed step brings it back")
+    login({ tasks = errands(), level = 11, xp = 7000,
+        saved = { char = { joinedLevel = 12, cursor = { pack = "p1", step = "p1:train", idx = 1 } } } })
+    check(not outgrown("grind"), "progress: a grind waits for its level and XP")
+    W.xp = 7300
+    NS.Progress.recompute(true)
+    check(outgrown("grind"), "progress: and is done with them")
+    local function fp() return { t("fp", 1, { { "F", "Ratchet" } }, { sim = 8 }), t("end", 1, { { "A", 2 } }, { sim = 24 }) } end
+    login({ tasks = fp(), level = 20, saved = { char = { joinedLevel = 20, cursor = { pack = "p1", step = "p1:fp", idx = 1 } } } })
+    check(outgrown("fp"), "progress: flight paths not read yet: passed")
+    ForeverGuideCharDB.flights["Orgrimmar, Durotar"] = true
+    check(not outgrown("fp"), "progress: a flight path that is missing is still worth getting")
+    local function arrive() return { t("arrive", 1, {}, { sim = 8 }), t("q", 1, { { "T", 1 } }, { sim = 9 }), t("end", 1, { { "A", 2 } }) } end
+    login({ tasks = arrive(), level = 9, steps = { ["p1:arrive"] = { flags = "A" } }, saved = { char = { joinedLevel = 9 } } })
+    is(at(), "arrive.1", "an arrival step is never outlevelled")
+    check(not outgrown("arrive"), "progress: it stays until something after it is done")
+    accept(1)
+    turnin(1)
+    check(outgrown("arrive"), "progress: then it is passed")
+    login({ tasks = { t("run", 1, { { "R" } }, { sim = 2 }), t("end", 1, { { "A", 2 } }) }, level = 9,
+        steps = { ["p1:run"] = { flags = "D" } }, saved = { char = { joinedLevel = 9, dungeons = true } } })
+    check(not outgrown("run"), "progress: a dungeon step is never passed")
+    login({ level = 7 })
+    is(ForeverGuideCharDB.joinedLevel, 7, "the joined level is the level the addon first sees")
+    W.level = 8
+    relog()
+    is(ForeverGuideCharDB.joinedLevel, 7, "and stays")
+
     -- Same step: the trainer stays when only a later stop of the same step is done
     login({ tasks = { t("a", 1, { { "R" } }), t("a", 2, { { "A", 1 } }), t("b", 1, { { "A", 2 } }) } })
     accept(1)
@@ -470,6 +597,22 @@ return function(ROOT, tocFiles, check, widget)
     is(at(), "a.1", "a step that no longer exists falls back to the first position")
     login({ saved = { char = { cursor = { pack = "nope" }, ticks = "broken" } } })
     is(at(), "a.1", "broken saved data is tolerated")
+    login({ saved = { char = { cursor = { pack = "p1", step = "p1:old", idx = 2 } } }, steps = { ["p1:d"] = { merged = { "p1:old" } } },
+        done = { [1] = true }, log = { [2] = {} } })
+    is(at(), "d.1", "a step that became part of another one keeps the position")
+    login({ saved = { char = { cursor = { pack = "p1", step = "p1:gone", idx = 1 } } }, done = { [1] = true, [2] = true } })
+    is(at(), "e.1", "a step that is gone falls back to the frontier, not to step 1")
+    login({ saved = {
+        db = { version = 1, routeStyle = "speedrun", dungeons = true, scale = 1.2 },
+        char = { version = 1, cursor = { pack = "p1", step = "p1:e", idx = 1 }, ticks = { ["p1:c"] = { { done = true, sig = "" } } } },
+    }, level = 9, done = { [1] = true, [2] = true } })
+    is(at(), "e.1", "version 1 data keeps the cursor")
+    is(st("c.1"), "done", "and the ticks")
+    check(ForeverGuideDB.version == 2 and ForeverGuideCharDB.version == 2 and ForeverGuideDB.routeStyle == nil
+        and ForeverGuideCharDB.dungeons == true and ForeverGuideDB.scale == 1.2, "progress: version 2, no route style, dungeons moved to the character")
+    is(ForeverGuideCharDB.joinedLevel, 1, "a character that already played did not join at today's level")
+    login({ saved = { char = { version = 1, cursor = { pack = "p2", finished = true } } }, level = 20 })
+    check(NS.Progress.finished(), "progress: version 1 data at the end of the last guide")
     check(type(issecretvalue) ~= "function", "progress: mock has no secret values until this case")
     local secret = {}
     issecretvalue = function(v) return v == secret end
@@ -481,49 +624,80 @@ return function(ROOT, tocFiles, check, widget)
     C_QuestLog.IsQuestFlaggedCompleted = function() return false end
     issecretvalue = function(v) return v == "Razor Hill" end
     login({ tasks = soft, bind = "Razor Hill" })
-    NS.places.home["p1:home"] = { "Razor Hill" }
     NS.Progress.recompute(true)
     is(at(), "home.1", "a secret bind location proves nothing")
     issecretvalue = nil
     C_QuestLog.IsQuestFlaggedCompleted = function(q) return W.done[q] == true end
 
-    -- Real data: play every chain by proof only ----------------------------------------------
-    for _, who in ipairs({ "Orc", "Troll", "Tauren", "Undead", "Skyborne" }) do
-        for _, style in ipairs({ "balanced", "speedrun" }) do
-            login({ realData = true, race = who, level = 1, saved = { db = { routeStyle = style } } })
-            local steps, stuck, lastTask, hand = 0, nil, nil, 0
-            while NS.Progress.current() and steps < 2000 do
-                steps = steps + 1
-                local task = NS.Progress.current()
-                if task == lastTask then
-                    hand = hand + 1
-                    cmd("done") -- trainer, travel, vendor, hearth
-                    if NS.Progress.current() == task then
-                        stuck = task[1]
-                        break
-                    end
-                else
-                    for _, a in ipairs(task[7]) do
-                        if a[1] == "A" then
-                            if not W.done[a[2]] then W.log[a[2]] = { objectives = {} } end
-                        elseif a[1] == "C" or (a[1] == "I" and a[4]) then
-                            local q = a[1] == "C" and a[2] or a[4]
-                            if not W.done[q] then W.log[q] = { ready = true, objectives = {} } end
-                        elseif a[1] == "T" then
-                            W.log[a[2]], W.done[a[2]] = nil, true
-                        elseif a[1] == "X" then
-                            W.level, W.xp = math.max(W.level, a[2]), 1000000
-                        end
-                    end
-                    fire("QUEST_LOG_UPDATE")
-                    wait(0.3)
-                end
-                lastTask = task
+    -- Real data: play 1-40 from every start, by proof only, the player's level following the
+    -- route. "start" is the player's choice, so any race may play any of them.
+    local CASES = {
+        { "Orc", "Warrior" }, { "Troll", "Shaman" }, { "Tauren", "Druid" }, { "Undead", "Mage" }, { "Skyborne", "Shaman" },
+        { "Orc", "Shaman", "mulgore" }, { "Skyborne", "Warrior", "durotar" }, { "Tauren", "Shaman", "tirisfal" },
+        { "Undead", "Priest", "zephras" }, { "Orc", "Rogue", nil, true }, { "Tauren", "Warrior", nil, true },
+        { "Undead", "Warlock", nil, true }, { "Skyborne", "Hunter", nil, true },
+    }
+    for _, case in ipairs(CASES) do
+        local race, class, start, dungeons = unpack(case)
+        login({ realData = true, race = race, class = class, level = 1, saved = { char = { dungeons = dungeons } } })
+        if start then cmd("start " .. start) end
+        local name = race .. " " .. class .. (start and (" in " .. start) or "") .. (dungeons and " with dungeons" or "")
+        local steps, stuck, lastTask, hand, wrong = 0, nil, nil, 0, nil
+        local seen, arrivals, missing = {}, 0, nil
+        local chain = NS.data.chains[start and ForeverGuideCharDB.start or NS.data.starts[race]]
+        while NS.Progress.current() and steps < 4000 do
+            steps = steps + 1
+            local task, route = NS.Progress.current(), NS.Progress.route()
+            if not seen[route.id] then
+                seen[route.id] = true
+                seen[#seen + 1] = route.id
+                -- Every guide after the first opens on its one arrival step, unticked.
+                if #seen > 1 and not NS.Route.flag(route.steps[task[1]], "A") then missing = missing or route.id end
             end
-            check(not stuck and NS.Progress.finished(), "progress: " .. who .. " " .. style ..
-                " plays through to the hand-off" .. (stuck and (" (stuck at " .. stuck .. ")") or ""))
-            io.write(string.format("INFO %s %s: %d rounds, %d by hand, %d behind\n", who, style, steps, hand, #NS.Progress.behind()))
+            if NS.Route.flag(route.steps[task[1]], "A") and task ~= lastTask then arrivals = arrivals + 1 end
+            for _, a in ipairs(task[7]) do
+                if a.f and not NS.Route.matches(a.f, NS.Route.character()) then wrong = task[1] end
+            end
+            if type(task[8]) ~= "string" then wrong = task[1] end
+            if task[11] then W.level = math.max(W.level, math.floor(task[11])) end
+            if task == lastTask then
+                hand = hand + 1
+                cmd("done") -- trainer, travel, vendor, hearth
+                if NS.Progress.current() == task then
+                    stuck = task[1]
+                    break
+                end
+            else
+                for _, a in ipairs(task[7]) do
+                    if a[1] == "A" then
+                        if not W.done[a[2]] then W.log[a[2]] = { objectives = {} } end
+                    elseif a[1] == "C" or (a[1] == "I" and a[4]) then
+                        local q = a[1] == "C" and a[2] or a[4]
+                        if not W.done[q] then W.log[q] = { ready = true, objectives = {} } end
+                    elseif a[1] == "T" then
+                        W.log[a[2]], W.done[a[2]] = nil, true
+                    elseif a[1] == "X" then
+                        W.level, W.xp = math.max(W.level, a[2]), 1000000
+                    elseif a[1] == "H" then
+                        W.bind = a[2]
+                    elseif a[1] == "F" then
+                        W.nodes[#W.nodes + 1] = { name = a[2] .. ", Somewhere", state = 1 }
+                        fire("TAXIMAP_OPENED")
+                    end
+                end
+                fire("QUEST_LOG_UPDATE")
+                wait(0.3)
+            end
+            lastTask = task
         end
+        check(not stuck and NS.Progress.finished(), "progress: " .. name ..
+            " plays through to the hand-off" .. (stuck and (" (stuck at " .. stuck .. ")") or ""))
+        check(table.concat(seen, " ") == table.concat(chain, " "), "progress: " .. name .. " plays every guide of the chain, in order")
+        check(not missing, "progress: " .. name .. " opens every guide on its arrival step" .. (missing and (" (not " .. missing .. ")") or ""))
+        check(not wrong, "progress: " .. name .. " is never shown someone else's task" .. (wrong and (" (" .. wrong .. ")") or ""))
+        check(NS.Route.next(NS.Progress.route().id) == nil and NS.Progress.handoffURL():find(NS.data.handoff, 1, true) ~= nil,
+            "progress: " .. name .. " ends at the website")
+        io.write(string.format("INFO %s: %d rounds, %d by hand, %d arrivals, %d behind\n", name, steps, hand, arrivals, #NS.Progress.behind()))
     end
 
     CreateFrame = realCreateFrame

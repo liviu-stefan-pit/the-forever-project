@@ -4,17 +4,21 @@
  *   node --experimental-strip-types scripts/build-addon-data.ts [--data DIR] [--check]
  *   npm run addon:data [-- --data public/data] [-- --check]
  *
- * 1. Gets the **built** Horde 1–20 guides from the site build: by default it runs `buildData` and the XP sim
- *    into a temporary folder; `--data DIR` reads an existing `npm run data` output instead (CI does this).
+ * 1. Gets the **built** Horde guides from the site build: every pack on `ROUTE_CHAINS` up to the first one in
+ *    `NOT_REBUILT` (the hand-off). By default it runs `buildData` and the XP sim into a temporary folder;
+ *    `--data DIR` reads an existing `npm run data` output instead (CI does this).
  * 2. Unbatches every step into tasks: one task per `goto` (plus one for actions before the first goto, or one
  *    for a step with no goto). Each task keeps the site step id (progress stays keyed by site step ids), its
  *    1-based index in the step, one location, its actions, its text line, a kind (stop / field / travel) and the
- *    tasks of the same step it depends on.
- * 3. Attaches quest meta from the merged quest DB (QuestieDB + tpf-db, as the site): level, reqLevel, name, pre,
- *    exclusiveTo, breadcrumbFor.
- * 4. Writes deterministic Lua to `addon/ForeverGuide/Data/`: `Index.lua` (packs, race starts, quest meta) and
- *    one file per pack that registers a builder function (lazy, §5.3). `--check` writes nothing and exits 1
- *    when the committed files differ.
+ *    tasks of the same step it depends on. Every task of an arrival step carries all its lines.
+ * 3. Encodes filters whole (race, class, start, not) on steps, text lines and actions. A filter it cannot encode
+ *    fails the export.
+ * 4. Attaches quest meta from the merged quest DB (QuestieDB + tpf-db, as the site): level, reqLevel, name, pre,
+ *    exclusiveTo, breadcrumbFor. Adds the place that proves a hearthstone / flight path action.
+ * 5. Writes deterministic Lua to `addon/ForeverGuide/Data/`: `Index.lua` (packs, chains, starts, dungeons, quest
+ *    meta) and one file per pack with two lazy builders (§5.3): the tasks, and the tips / elites / profession
+ *    hooks, so each can be split into a load-on-demand module. `--check` writes nothing and exits 1 when the
+ *    committed files differ.
  *
  * Text: in a batched step the first line is the heading and then one line per location. When the counts or
  * the names don't line up, each task takes the next unused line (else the previous task's line) that names
@@ -25,8 +29,11 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { Action, Filter, Guide, QuestInfo, Step } from "../../contracts/schema.ts";
+import type { Action, Filter, Guide, QuestInfo, Step, Tip } from "../../contracts/schema.ts";
 import { buildData, buildQuests, loadBuildQuestDb, type QuestDb } from "./build-data.ts";
+import { FLIGHT_PATH_ALIASES } from "../src/data/flightPathAliases.ts";
+import { isRebuilt } from "../src/lib/routeBuild.ts";
+import { ROUTE_CHAINS } from "../src/lib/routeChains.ts";
 import { routesOf } from "./compact-steps.ts";
 import { runXpSimPipeline } from "./xp-sim.ts";
 
@@ -34,15 +41,30 @@ const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 export const ADDON_DIR = join(ROOT, "addon/ForeverGuide");
 export const DATA_DIR = join(ADDON_DIR, "Data");
 
-/** The packs of the first release, in load order (Horde 1–20). */
-export const ADDON_PACKS = ["durotar-1-12", "mulgore-1-12", "tirisfal-1-12", "zephras-isle", "silverpine-11-15", "barrens-12-20"] as const;
+/** The part of each chain the addon covers: up to the first guide that is not rebuilt, which is the hand-off. */
+export const ADDON_CHAINS: readonly { start: string; packs: readonly string[] }[] = ROUTE_CHAINS.map((c) => {
+  const all = c.packs.balanced;
+  const end = all.findIndex((id) => !isRebuilt(id));
+  const packs = end < 0 ? all : all.slice(0, end);
+  if (!packs.length) throw new Error(`chain ${c.id}: its first guide is not rebuilt`);
+  return { start: packs[0]!, packs };
+});
+
+/** Every pack the addon ships, in load order: the parts only some chains have first, then the shared ones. */
+export const ADDON_PACKS: readonly string[] = (() => {
+  const shared = ADDON_CHAINS[0]!.packs.filter((id) => ADDON_CHAINS.every((c) => c.packs.includes(id)));
+  const own = ADDON_CHAINS.flatMap((c) => c.packs.filter((id) => !shared.includes(id)));
+  return [...new Set([...own, ...shared])];
+})();
+
+/** The first guide after the addon's data (shown at the end); undefined once the whole route is rebuilt. */
+export const HANDOFF: string | undefined = ROUTE_CHAINS.map((c) => c.packs.balanced.find((id) => !isRebuilt(id))).find(Boolean);
+
+const STARTS: ReadonlySet<string> = new Set(ROUTE_CHAINS.map((c) => c.packs.balanced[0]!));
 
 /** Task kinds, as stored in Lua (positional numbers keep the tables small). */
 export const KIND = { stop: 1, field: 2, travel: 3 } as const;
 export type TaskKind = keyof typeof KIND;
-
-/** Route bits: 1 balanced, 2 speedrun, 3 both. */
-export const ROUTE_BIT = { balanced: 1, speedrun: 2 } as const;
 
 /** One addon action: a short code and its arguments (see ACTION_CODES). */
 export type AddonAction = [string, ...(number | string)[]];
@@ -56,29 +78,53 @@ export interface AddonTask {
   x?: number;
   y?: number;
   actions: AddonAction[];
-  text: string;
-  /** Indexes of earlier tasks of the same step that must be done first. */
+  text: AddonText;
+  /** Indexes of earlier tasks of the same step that must be done first (one of them may be filtered out). */
   deps: number[];
-  route: number;
   filter?: AddonFilter;
-  /** Simulated level at the end of the step, balanced and speedrun (speedrun only when it differs). */
-  simB?: number;
-  simS?: number;
+  /** Filter per action, same order as `actions`. */
+  actionFilters?: (AddonFilter | undefined)[];
+  /** Filter of the goto itself. A character it hides does the remaining actions where the task before is. */
+  gotoFilter?: AddonFilter;
+  /** Simulated level at the end of the step. */
+  sim?: number;
 }
 
-/** OR of AND-groups of terms ("r:Undead", "!r:Skyborne", "c:Paladin"), plus a `classes` whitelist. */
+/** Plain text, or lines shown only to some characters: `alt` is what the others read instead. */
+export type AddonText = string | { t: string; f?: AddonFilter; alt?: string }[];
+
+/**
+ * OR of AND-groups of terms, plus a `classes` whitelist. A term is "r:Undead", "c:Druid", "s:durotar-1-12" or
+ * several joined by "+" (all must hold), with "!" in front to negate the whole term.
+ */
 export interface AddonFilter {
   any: string[][];
   classes?: string[];
 }
 
 export interface StepHead {
-  heading?: string;
-  notes?: string;
+  heading?: AddonText;
+  notes?: AddonText;
   mergedIds?: string[];
-  /** D dungeon, O open-world alternative, b/s dungeonsOffRoutes balanced/speedrun, P optional. */
+  /** A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional. */
   flags?: string;
   dungeon?: string;
+  dungeonPart?: string;
+}
+
+/** What a card can show next to the step. Kept out of the task rows, in a builder of its own. */
+export interface StepNotes {
+  tips?: AddonTip[];
+  elite?: { name: string; level?: number; group?: number; tips?: AddonTip[] }[];
+  professions?: { profession: string; note: string; itemId?: number; itemName?: string; qty?: number; skill?: number }[];
+}
+
+export interface AddonTip {
+  kind: string;
+  text: string;
+  classes?: string[];
+  roles?: string[];
+  dungeons?: boolean;
 }
 
 export interface AddonPack {
@@ -86,8 +132,8 @@ export interface AddonPack {
   title: string;
   levels: [number, number];
   next?: string;
-  nextSpeedrun?: string;
   steps: Record<string, StepHead>;
+  notes: Record<string, StepNotes>;
   tasks: AddonTask[];
 }
 
@@ -105,9 +151,15 @@ export interface QuestMeta {
 export interface AddonData {
   packs: AddonPack[];
   starts: Record<string, string>;
-  handoff?: string;
+  /** Dungeon id → its name and level range. */
+  dungeons: Record<string, DungeonMeta>;
   quests: QuestMeta[];
   warnings: string[];
+}
+
+export interface DungeonMeta {
+  name: string;
+  levels?: [number, number];
 }
 
 /** Quest facts the unbatcher reads: prerequisites for dependencies, names for text matching. */
@@ -160,8 +212,36 @@ function questIdOf(a: Action): number | undefined {
   return "questId" in a && typeof a.questId === "number" ? a.questId : undefined;
 }
 
+const TRAVEL_CODE = { home: "H", hs: "S", fp: "F", fly: "Y" } as const;
+const CITY_MAPS = new Set([1454, 1456, 1458]);
+
+/** Where a hearthstone, flight path or flight action takes place: what the client must report to prove it. */
+export function placeOf(a: Extract<Action, { type: "fp" | "vendor" | "trainer" | "fly" | "home" | "hs" | "zone" | "subzone" | "deathskip" }>, step?: Pick<Step, "actions" | "text">): string | undefined {
+  if (a.place) return a.place;
+  if (a.type === "hs" || a.type === "fly") return /\bto (?:the )?([A-Z].+)$/.exec(a.label)?.[1]?.trim();
+  if (a.type === "fp") {
+    const alias = FLIGHT_PATH_ALIASES[norm(a.label)]?.[0];
+    if (alias) return alias.replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+    const named = /^(?:Get the )?(\S.*?) flight path\b/.exec(a.label)?.[1];
+    if (named && named !== "Get the") return named;
+  }
+  // "Town stop 1, the Crossroads (level 12.1) …" names the inn's town when the label only names the innkeeper.
+  const first = step?.text[0]?.segments.map((x) => x.t).join("") ?? "";
+  const stop = /Town stop \d+, (?:the )?([^(,:.]+?)(?: (?:north|south|east|west) side)? \(/.exec(first)?.[1];
+  if (a.type === "home" && stop) return stop;
+  const label = /\bat (?:the )?(.+)$/.exec(a.label)?.[1];
+  if (a.type === "home" && label && !/^Innkeeper\b/.test(label)) return label;
+  // A city is a map of its own: the waypoint of the action says which one.
+  let zone: string | undefined;
+  for (const x of step?.actions ?? []) {
+    if (x.type === "goto") zone = CITY_MAPS.has(x.at?.mapId) ? x.at.zone : undefined;
+    if (x === (a as Action)) return zone;
+  }
+  return undefined;
+}
+
 /** Lua action code and arguments; `undefined` for actions with no meaning in game (links, raw commands). */
-export function encodeAction(a: Action): AddonAction | undefined {
+export function encodeAction(a: Action, step?: Pick<Step, "actions" | "text">): AddonAction | undefined {
   switch (a.type) {
     case "accept":
       return ["A", a.questId];
@@ -172,13 +252,12 @@ export function encodeAction(a: Action): AddonAction | undefined {
     case "collect":
       return a.questId != null ? ["I", a.itemId, a.count, a.questId, a.objective ?? 0] : ["I", a.itemId, a.count];
     case "home":
-      return ["H"];
     case "hs":
-      return ["S"];
     case "fp":
-      return a.place ? ["F", a.place] : ["F"];
-    case "fly":
-      return a.place ? ["Y", a.place] : ["Y"];
+    case "fly": {
+      const place = placeOf(a, step);
+      return place ? [TRAVEL_CODE[a.type], place] : [TRAVEL_CODE[a.type]];
+    }
     case "trainer":
       return ["R"];
     case "train":
@@ -225,7 +304,7 @@ function keysOf(seg: Segment, quests: QuestLookup): string[] {
     const q = qid != null ? quests(qid) : undefined;
     if ("label" in a && typeof a.label === "string") {
       if (qid != null) add(a.label);
-      else add(NPC_IN_LABEL.exec(a.label)?.[1]);
+      else if (a.type !== "xp") add(NPC_IN_LABEL.exec(a.label)?.[1]);
     }
     if (q) {
       add(q.name);
@@ -243,7 +322,7 @@ function lineMatches(line: string | undefined, keys: readonly string[]): boolean
   const n = ` ${norm(line)} `;
   // Plurals: "Pesky Cirrusfly" is written "Pesky Cirrusflies", "Wolf" "Wolves".
   const variants = (k: string) => [k, k.replace(/y$/, "ies"), k.replace(/f$/, "ves")];
-  return keys.some((k) => variants(k).some((v) => n.includes(` ${v}`)));
+  return keys.some((k) => variants(k).some((v) => n.includes(` ${v} `) || n.includes(` ${v}s `) || n.includes(` ${v}es `)));
 }
 
 function labelOf(a: Action): string | undefined {
@@ -281,32 +360,32 @@ export function generatedText(actions: readonly Action[], quests: QuestLookup): 
   return `${s.charAt(0).toUpperCase()}${s.slice(1)}.`;
 }
 
-function textLines(step: Step): string[] {
-  return step.text.map((l) => l.segments.map((s) => s.t).join("").trim()).filter(Boolean);
-}
-
 interface TextResult {
   texts: string[];
   heading?: string;
   notes?: string;
   /** "text:" when a task fell back to generated text (fix the route text), "text-order:" when names resolved it. */
   warning?: string;
+  /** Line each text came from; undefined when it was built from the actions. */
+  from: (number | undefined)[];
+  headingAt?: number;
+  notesAt: number[];
 }
 
 /** Matches text lines to the step's locations (see the file header). */
 export function alignText(stepId: string, lines: readonly string[], segs: readonly Segment[], quests: QuestLookup): TextResult {
   const g = segs.length;
-  if (g <= 1) return { texts: [lines.join("\n")] };
-  if (lines.length === 1) return { texts: segs.map(() => lines[0]!) }; // one sentence for the whole step
+  if (g <= 1) return { texts: [lines.join("\n")], from: [0], notesAt: [] };
+  if (lines.length === 1) return { texts: segs.map(() => lines[0]!), from: segs.map(() => 0), notesAt: [] }; // one sentence for the whole step
   const keys = segs.map((s) => keysOf(s, quests));
   if (!lines.length) {
-    return { texts: segs.map((s) => generatedText(s.actions, quests)), warning: `text: ${stepId}: ${g} locations but no text; all text generated` };
+    return { texts: segs.map((s) => generatedText(s.actions, quests)), from: segs.map(() => undefined), notesAt: [], warning: `text: ${stepId}: ${g} locations but no text; all text generated` };
   }
 
   if (lines.length === g + 1) {
     const body = lines.slice(1);
     const bad = segs.findIndex((_, i) => !lineMatches(body[i], keys[i]!));
-    if (bad < 0) return { texts: body.slice(), heading: lines[0] };
+    if (bad < 0) return { texts: body.slice(), heading: lines[0], from: body.map((_, i) => i + 1), headingAt: 0, notesAt: [] };
   }
 
   // Names decide (see the file header).
@@ -314,7 +393,8 @@ export function alignText(stepId: string, lines: readonly string[], segs: readon
   const heading = headingNamesTask ? undefined : lines[0];
   const body = headingNamesTask ? lines.slice() : lines.slice(1);
   const used = new Set<number>();
-  const texts: (string | undefined)[] = [];
+  const base = headingNamesTask ? 0 : 1;
+  const from: (number | undefined)[] = [];
   let cursor = 0;
   for (let i = 0; i < g; i++) {
     const k = keys[i]!;
@@ -331,27 +411,31 @@ export function alignText(stepId: string, lines: readonly string[], segs: readon
       if (j < body.length && !keys.some((other) => other.length && lineMatches(body[j], other))) found = j;
     }
     if (found >= 0) {
-      texts.push(body[found]);
+      from.push(found + base);
       used.add(found);
       cursor = found;
     } else {
-      texts.push(undefined);
+      from.push(undefined);
     }
   }
   // A waypoint with no line of its own shares the line of the task it leads to (else the one before it).
   for (let i = 0; i < g; i++) {
-    if (texts[i] != null || keys[i]!.length) continue;
-    texts[i] = texts.slice(i + 1).find((t) => t != null) ?? texts.slice(0, i).reverse().find((t) => t != null);
+    if (from[i] != null || keys[i]!.length) continue;
+    from[i] = from.slice(i + 1).find((t) => t != null) ?? from.slice(0, i).reverse().find((t) => t != null);
   }
-  const generated = texts.map((t, i) => (t == null ? i + 1 : 0)).filter(Boolean);
-  const notes = body.filter((_, j) => !used.has(j));
+  const generated = from.map((t, i) => (t == null ? i + 1 : 0)).filter(Boolean);
+  const notesAt = [...body.keys()].filter((j) => !used.has(j)).map((j) => j + base);
+  const notes = notesAt.map((j) => lines[j]!);
   const reason = lines.length === g + 1 ? "lines do not name their locations in order" : `${g} locations, ${lines.length} text lines`;
   const detail = [
     generated.length ? `generated text for task ${generated.join(", ")}` : "",
     notes.length ? `${notes.length} line(s) kept as notes` : "",
   ].filter(Boolean);
   return {
-    texts: texts.map((t, i) => t ?? generatedText(segs[i]!.actions, quests)),
+    texts: from.map((j, i) => (j == null ? generatedText(segs[i]!.actions, quests) : lines[j]!)),
+    from,
+    ...(heading != null ? { headingAt: 0 } : {}),
+    notesAt,
     heading,
     notes: notes.length ? notes.join("\n") : undefined,
     warning: `${generated.length ? "text" : "text-order"}: ${stepId}: ${reason}${detail.length ? `; ${detail.join("; ")}` : ""}`,
@@ -400,90 +484,189 @@ function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
 
-export function encodeFilter(step: Step): AddonFilter | undefined {
-  const any = (step.filter as Filter | undefined)?.any?.map((group) =>
-    group.map((t) => `${t.not ? "!" : ""}${t.race != null ? `r:${t.race}` : `c:${t.cls}`}`),
-  );
-  const classes = step.classes?.length ? [...step.classes] : undefined;
-  if (!any?.length && !classes) return undefined;
-  return { any: any ?? [], ...(classes ? { classes } : {}) };
+const TERM_KEYS = new Set(["race", "cls", "start", "not"]);
+
+function encodeTerm(t: Filter["any"][number][number], where: string): string {
+  const bad = Object.keys(t).filter((k) => !TERM_KEYS.has(k));
+  if (bad.length) throw new Error(`${where}: filter field ${bad.join(", ")} has no encoding in the addon`);
+  const part = (kind: string, v: string | undefined): string[] => {
+    if (v == null) return [];
+    if (!v || /[+:!]/.test(v)) throw new Error(`${where}: filter value ${JSON.stringify(v)} cannot be encoded`);
+    return [`${kind}:${v}`];
+  };
+  if (t.start != null && !STARTS.has(t.start)) throw new Error(`${where}: ${t.start} is not a starting zone`);
+  const parts = [...part("r", t.race === "Scourge" ? "Undead" : t.race), ...part("c", t.cls), ...part("s", t.start)];
+  if (!parts.length) throw new Error(`${where}: filter term with no race, class or start`);
+  return `${t.not ? "!" : ""}${parts.join("+")}`;
 }
 
-function routeBits(step: Step): number {
-  return routesOf(step).reduce((n, r) => n | ROUTE_BIT[r], 0);
+/** A whole filter (`any` + `classes`), or undefined when everyone matches. Throws on anything it cannot express. */
+export function encodeFilter(filter: Filter | undefined, where: string, classes?: readonly string[]): AddonFilter | undefined {
+  const bad = Object.keys(filter ?? {}).filter((k) => k !== "any");
+  if (bad.length) throw new Error(`${where}: filter field ${bad.join(", ")} has no encoding in the addon`);
+  const any = (filter?.any ?? []).map((group) => {
+    if (!group.length) throw new Error(`${where}: empty filter group`);
+    return group.map((t) => encodeTerm(t, where));
+  });
+  if (!any.length && !classes?.length) return undefined;
+  return { any, ...(classes?.length ? { classes: [...classes] } : {}) };
 }
 
-function stepHead(step: Step, text: TextResult): StepHead | undefined {
-  let flags = "";
-  if (step.dungeon) flags += "D";
-  if (step.dungeonsOff) flags += "O";
-  if (step.dungeonsOffRoutes?.includes("balanced")) flags += "b";
-  if (step.dungeonsOffRoutes?.includes("speedrun")) flags += "s";
+/** Same rule as `dungeonMode` in web/src/state/visibility.ts. */
+function dungeonFlag(step: Step): string {
+  if (step.dungeon) return "D";
+  if (step.dungeonsOff) return "O";
+  const c = step.conditions.find((x) => x.cmd === "dungeon");
+  return !c ? "" : /^\s*!/.test(c.args) ? "O" : "D";
+}
+
+/** Dungeon id of a step. Expanded steps have it in their tags, the others only name the dungeon. */
+export function dungeonId(step: Step): string | undefined {
+  const tag = (step.tags as { dungeonId?: unknown }).dungeonId;
+  if (typeof tag === "string" && tag) return tag;
+  return step.dungeon?.name ? norm(step.dungeon.name).replace(/ /g, "-") : undefined;
+}
+
+function stepHead(step: Step, heading: AddonText | undefined, notes: AddonText | undefined): StepHead | undefined {
+  let flags = step.tags?.arrival ? "A" : "";
+  if (step.dungeonsOffRoutes?.includes("balanced")) flags += "B";
+  flags += dungeonFlag(step);
   if (step.tags?.optional) flags += "P";
   const head: StepHead = {};
-  if (text.heading) head.heading = text.heading;
-  if (text.notes) head.notes = text.notes;
+  if (heading) head.heading = heading;
+  if (notes) head.notes = notes;
   if (step.mergedIds?.length) head.mergedIds = [...step.mergedIds];
   if (flags) head.flags = flags;
-  if (step.dungeon?.name) head.dungeon = step.dungeon.name;
+  const id = dungeonId(step);
+  if (id) head.dungeon = id;
+  if (step.tags?.dungeonPart) head.dungeonPart = step.tags.dungeonPart;
   return Object.keys(head).length ? head : undefined;
+}
+
+function encodeTips(tips: readonly Tip[] | undefined): AddonTip[] {
+  return (tips ?? [])
+    .filter((t) => !t.routes?.length || t.routes.includes("balanced"))
+    .map((t) => ({
+      kind: t.kind,
+      text: t.text,
+      ...(t.classes?.length ? { classes: [...t.classes] } : {}),
+      ...(t.roles?.length ? { roles: [...t.roles] } : {}),
+      ...(t.dungeons != null ? { dungeons: t.dungeons } : {}),
+    }));
+}
+
+export function stepNotes(step: Step): StepNotes | undefined {
+  const tips = encodeTips(step.tips);
+  const elite = (step.elite ?? []).map((e) => ({ name: e.name, level: e.level, group: e.groupSize, tips: encodeTips(e.tips) }));
+  const professions = (step.professionHooks ?? []).map((h) => ({
+    profession: h.profession,
+    note: h.note,
+    itemId: h.itemId,
+    itemName: h.itemName,
+    qty: h.qty,
+    skill: h.skillTarget,
+  }));
+  const out: StepNotes = {};
+  if (tips.length) out.tips = tips;
+  if (elite.length) out.elite = elite;
+  if (professions.length) out.professions = professions;
+  return Object.keys(out).length ? out : undefined;
+}
+
+interface FilteredLine {
+  t: string;
+  f?: AddonFilter;
+}
+
+function textLines(step: Step): FilteredLine[] {
+  return step.text
+    .map((l, i) => ({ t: l.segments.map((s) => s.t).join("").trim(), f: encodeFilter(l.filter, `${step.id} text line ${i + 1}`) }))
+    .filter((l) => l.t);
+}
+
+function joinLines(lines: readonly FilteredLine[]): AddonText | undefined {
+  if (!lines.length) return undefined;
+  if (lines.every((l) => !l.f)) return lines.map((l) => l.t).join("\n");
+  return lines.map((l) => (l.f ? { t: l.t, f: l.f } : { t: l.t }));
+}
+
+/** The step's lines on its tasks, each line with its own filter. */
+function stepText(step: Step, segs: readonly Segment[], quests: QuestLookup, warnings: string[]): { texts: AddonText[]; heading?: AddonText; notes?: AddonText } {
+  const lines = textLines(step);
+  if (step.tags?.arrival || segs.length <= 1) return { texts: segs.map(() => joinLines(lines) ?? "") };
+  // Alternative first lines, one per start ("Fly there." / "Walk the road east."), are one heading.
+  let lead = 0;
+  while (lead < lines.length && lines[lead]!.f) lead++;
+  const drop = lead >= 2 ? lead - 1 : 0;
+  const rest = lines.slice(drop);
+  const r = alignText(step.id, rest.map((l) => l.t), segs, quests);
+  if (r.warning) warnings.push(r.warning);
+  const texts = segs.map((s, i): AddonText => {
+    const line = r.from[i] == null ? undefined : rest[r.from[i]!];
+    if (!line?.f) return r.texts[i]!;
+    // Someone the line is not for still does the task's other actions: their line, else text from those actions.
+    const open = s.actions.filter((a) => !a.filter?.any.length);
+    if (!open.length) return [{ t: line.t, f: line.f }];
+    const keys = keysOf({ actions: open }, quests);
+    const other = keys.length ? rest.find((l) => !l.f && lineMatches(l.t, keys)) : undefined;
+    return [{ t: line.t, f: line.f, alt: other?.t ?? generatedText(open, quests) }];
+  });
+  const heading = r.headingAt == null ? undefined : joinLines(lines.slice(0, drop + 1));
+  return { texts, heading, notes: joinLines(r.notesAt.map((j) => rest[j]!)) };
 }
 
 /** One site step → its tasks (+ the step's heading / notes / flags). */
 export function unbatchStep(step: Step, quests: QuestLookup, warnings: string[]): { head?: StepHead; tasks: AddonTask[] } {
   const segs = segmentsOf(step);
-  const text = alignText(step.id, textLines(step), segs, quests);
-  if (text.warning) warnings.push(text.warning);
-  const deps = taskDeps(segs, text.texts, quests, step.id, warnings);
-  const route = routeBits(step);
-  const filter = encodeFilter(step);
-  const simB = step.sim?.balanced?.level;
-  const simS = step.sim?.speedrun?.level;
+  const text = stepText(step, segs, quests, warnings);
+  const plain = text.texts.map((t) => (typeof t === "string" ? t : t.map((l) => l.t).join("\n")));
+  const deps = taskDeps(segs, plain, quests, step.id, warnings);
+  const filter = encodeFilter(step.filter, step.id, step.classes);
+  const sim = step.sim?.balanced?.level;
   const tasks = segs.map((s, i): AddonTask => {
     const at = s.goto?.at;
     if (s.goto && !at) warnings.push(`goto: ${step.id}: no map coordinates (task ${i + 1})`);
-    const actions = s.actions.map(encodeAction).filter((a): a is AddonAction => !!a);
-    const t: AddonTask = {
-      stepId: step.id,
-      idx: i + 1,
-      kind: kindOf(s.actions),
-      actions,
-      text: text.texts[i]!,
-      deps: deps[i]!,
-      route,
-    };
+    const actions: AddonAction[] = [];
+    const actionFilters: (AddonFilter | undefined)[] = [];
+    for (const a of s.actions) {
+      const f = encodeFilter(a.filter, `${step.id} ${a.type}`);
+      const code = encodeAction(a, step);
+      if (!code) continue;
+      if ((a.type === "home" || a.type === "fp") && code.length < 2) warnings.push(`place: ${step.id}: no place in "${a.label}"; the player ticks it by hand`);
+      actions.push(code);
+      actionFilters.push(f);
+    }
+    const gotoFilter = encodeFilter(s.goto?.filter, `${step.id} goto`);
+    const t: AddonTask = { stepId: step.id, idx: i + 1, kind: kindOf(s.actions), actions, text: text.texts[i]!, deps: deps[i]! };
     if (at && Number.isFinite(at.x) && Number.isFinite(at.y)) {
       t.map = at.mapId;
       t.x = round2(at.x);
       t.y = round2(at.y);
     }
     if (filter) t.filter = filter;
-    if (typeof simB === "number") t.simB = round2(simB);
-    if (typeof simS === "number" && (simB == null || round2(simS) !== round2(simB))) t.simS = round2(simS);
+    if (actionFilters.some(Boolean)) t.actionFilters = actionFilters;
+    if (gotoFilter) t.gotoFilter = gotoFilter;
+    if (typeof sim === "number") t.sim = round2(sim);
     return t;
   });
-  return { head: stepHead(step, text), tasks };
+  return { head: stepHead(step, text.heading, text.notes), tasks };
 }
 
 export function packFromGuide(guide: Guide, quests: QuestLookup, warnings: string[]): AddonPack {
+  if (guide.filter?.any.length) throw new Error(`${guide.slug}: a filter on the whole guide has no encoding in the addon`);
   const steps: Record<string, StepHead> = {};
+  const notes: Record<string, StepNotes> = {};
   const tasks: AddonTask[] = [];
   for (const step of guide.steps) {
+    if (!routesOf(step).includes("balanced")) continue;
     const r = unbatchStep(step, quests, warnings);
     if (r.head) steps[step.id] = r.head;
+    const n = stepNotes(step);
+    if (n) notes[step.id] = n;
     tasks.push(...r.tasks);
   }
   const next = guide.nextByRoute?.balanced ?? guide.next;
-  const speed = guide.nextByRoute?.speedrun;
-  return {
-    id: guide.slug,
-    title: guide.displayName,
-    levels: [guide.minLevel, guide.maxLevel],
-    ...(next ? { next } : {}),
-    ...(speed && speed !== next ? { nextSpeedrun: speed } : {}),
-    steps,
-    tasks,
-  };
+  return { id: guide.slug, title: guide.displayName, levels: [guide.minLevel, guide.maxLevel], ...(next ? { next } : {}), steps, notes, tasks };
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -543,7 +726,7 @@ function taskQuestIds(packs: readonly AddonPack[]): number[] {
 /** Race → first pack, from the guide index "starts" (fallback: the plan's chains). */
 export function raceStarts(starts: readonly { race: string[]; firstGuide: string }[] | undefined): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const s of starts ?? []) for (const r of s.race) if (ADDON_PACKS.includes(s.firstGuide as never)) out[r] = s.firstGuide;
+  for (const s of starts ?? []) for (const r of s.race) if (STARTS.has(s.firstGuide)) out[r] = s.firstGuide;
   return out;
 }
 
@@ -558,8 +741,14 @@ export function buildAddonData(guides: readonly Guide[], db: QuestDb, starts: Re
   const packs = ADDON_PACKS.map((id) => packFromGuide(bySlug.get(id)!, lookup, warnings));
   const quests = taskQuestIds(packs).map((id) => questMeta(id, db.quests[String(id)]));
   for (const q of quests) if (!q.name) warnings.push(`quest: ${q.id} is not in the quest DB`);
-  const last = packs.find((p) => p.id === "barrens-12-20");
-  return { packs, starts, handoff: last?.next, quests, warnings };
+  const dungeons: Record<string, DungeonMeta> = {};
+  for (const id of ADDON_PACKS) {
+    for (const s of bySlug.get(id)!.steps) {
+      const d = dungeonId(s);
+      if (d && s.dungeon && !dungeons[d]) dungeons[d] = { name: s.dungeon.name, ...(s.dungeon.levels ? { levels: s.dungeon.levels } : {}) };
+    }
+  }
+  return { packs, starts, dungeons, quests, warnings };
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -610,46 +799,76 @@ function luaFilter(f: AddonFilter): string {
   return `{${groups}${classes}}`;
 }
 
+/** Keyed table of the given fields, in the given order; missing ones left out. */
+function luaFields(fields: readonly (readonly [string, string | undefined])[]): string {
+  return `{${fields
+    .filter(([, v]) => v != null)
+    .map(([k, v]) => `${k} = ${v}`)
+    .join(", ")}}`;
+}
+
+const opt = (v: unknown): string | undefined => (v == null || (Array.isArray(v) && !v.length) ? undefined : luaValue(v));
+
+const luaList = (items: readonly string[] | undefined): string | undefined => (items?.length ? `{${items.join(", ")}}` : undefined);
+
+function luaTip(t: AddonTip): string {
+  return luaFields([
+    ["kind", opt(t.kind)],
+    ["text", opt(t.text)],
+    ["classes", opt(t.classes)],
+    ["roles", opt(t.roles)],
+    ["dungeons", opt(t.dungeons)],
+  ]);
+}
+
+function luaNotes(n: StepNotes): string {
+  const elite = n.elite?.map((e) =>
+    luaFields([
+      ["name", opt(e.name)],
+      ["level", opt(e.level)],
+      ["group", opt(e.group)],
+      ["tips", luaList(e.tips?.map(luaTip))],
+    ]),
+  );
+  const professions = n.professions?.map((h) =>
+    luaFields([
+      ["profession", opt(h.profession)],
+      ["note", opt(h.note)],
+      ["item", opt(h.itemId)],
+      ["itemName", opt(h.itemName)],
+      ["qty", opt(h.qty)],
+      ["skill", opt(h.skill)],
+    ]),
+  );
+  return luaFields([
+    ["tips", luaList(n.tips?.map(luaTip))],
+    ["elite", luaList(elite)],
+    ["professions", luaList(professions)],
+  ]);
+}
+
 const HEADER = "-- Generated by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit: change the route packs.";
 
 export function packLua(pack: AddonPack): string {
   const filters: string[] = [];
   const filterIndex = new Map<string, number>();
-  for (const t of pack.tasks) {
-    if (!t.filter) continue;
-    const k = filterKey(t.filter);
+  const ref = (f: AddonFilter | undefined): string | undefined => {
+    if (!f) return undefined;
+    const k = filterKey(f);
     if (!filterIndex.has(k)) {
       filterIndex.set(k, filters.length + 1);
-      filters.push(luaFilter(t.filter));
+      filters.push(luaFilter(f));
     }
-  }
-  const L: string[] = [];
-  L.push(HEADER);
-  L.push("-- Quest data derived from QuestieDB (GPL-3.0). See CREDITS.md.");
-  L.push("local _, NS = ...");
-  L.push("NS.packs = NS.packs or {}");
-  L.push(`NS.packs[${luaString(pack.id)}] = function()`);
-  L.push("  -- Race / class filters shared by tasks: OR of AND-groups; r: race, c: class, ! not.");
-  L.push(`  local F = {${filters.length ? "" : "}"}`);
-  for (const f of filters) L.push(`    ${f},`);
-  if (filters.length) L.push("  }");
-  L.push("  return {");
-  L.push(`    id = ${luaString(pack.id)}, title = ${luaString(pack.title)}, levels = ${luaArray(pack.levels)},`);
-  if (pack.next) L.push(`    next = ${luaString(pack.next)},`);
-  if (pack.nextSpeedrun) L.push(`    nextSpeedrun = ${luaString(pack.nextSpeedrun)},`);
-  L.push("    -- step id -> {heading, notes, mergedIds, flags, dungeon}; flags: D dungeon, O open-world alternative,");
-  L.push("    -- b/s hidden on balanced/speedrun when dungeons are on, P optional.");
-  L.push("    steps = {");
-  for (const id of Object.keys(pack.steps)) {
-    const h = pack.steps[id]!;
-    L.push(`      [${luaString(id)}] = ${luaArray([h.heading, h.notes, h.mergedIds, h.flags, h.dungeon])},`);
-  }
-  L.push("    },");
-  L.push("    -- {stepId, idx, kind (1 stop, 2 field, 3 travel), map, x, y, actions, text, deps, route (1 balanced,");
-  L.push("    --  2 speedrun, 3 both), filter, simBalanced, simSpeedrun}");
-  L.push("    tasks = {");
-  for (const t of pack.tasks) {
-    const f = t.filter ? `F[${filterIndex.get(filterKey(t.filter))}]` : "nil";
+    return `F[${filterIndex.get(k)}]`;
+  };
+  const luaLine = (l: { t: string; f?: AddonFilter; alt?: string }) =>
+    `{${luaString(l.t)}${l.f || l.alt != null ? `, ${ref(l.f) ?? "nil"}` : ""}${l.alt != null ? `, ${luaString(l.alt)}` : ""}}`;
+  const luaText = (t: AddonText | undefined): string | undefined => (t == null || typeof t === "string" ? opt(t) : luaList(t.map(luaLine)));
+  const rows = pack.tasks.map((t) => {
+    const actions = t.actions.map((a, i) => {
+      const f = ref(t.actionFilters?.[i]);
+      return f ? `{${a.map(luaValue).join(", ")}, f = ${f}}` : luaArray(a);
+    });
     const cells = [
       luaString(t.stepId),
       luaNumber(t.idx),
@@ -657,20 +876,59 @@ export function packLua(pack: AddonPack): string {
       t.map != null ? luaNumber(t.map) : "nil",
       t.x != null ? luaNumber(t.x) : "nil",
       t.y != null ? luaNumber(t.y) : "nil",
-      luaArray(t.actions),
-      luaString(t.text),
+      `{${actions.join(", ")}}`,
+      luaText(t.text) ?? '""',
       t.deps.length ? luaArray(t.deps) : "nil",
-      luaNumber(t.route),
-      f,
-      t.simB != null ? luaNumber(t.simB) : "nil",
-      t.simS != null ? luaNumber(t.simS) : "nil",
+      ref(t.filter) ?? "nil",
+      t.sim != null ? luaNumber(t.sim) : "nil",
+      ref(t.gotoFilter) ?? "nil",
     ];
     while (cells.length && cells[cells.length - 1] === "nil") cells.pop();
-    L.push(`      {${cells.join(", ")}},`);
-  }
+    return `      {${cells.join(", ")}},`;
+  });
+  const heads = Object.entries(pack.steps).map(([id, h]) => {
+    const fields = luaFields([
+      ["heading", luaText(h.heading)],
+      ["notes", luaText(h.notes)],
+      ["merged", opt(h.mergedIds)],
+      ["flags", opt(h.flags)],
+      ["dungeon", opt(h.dungeon)],
+      ["part", opt(h.dungeonPart)],
+    ]);
+    return `      [${luaString(id)}] = ${fields},`;
+  });
+  const L: string[] = [];
+  L.push(HEADER);
+  L.push("-- Quest data derived from QuestieDB (GPL-3.0). See CREDITS.md.");
+  L.push("local _, NS = ...");
+  L.push(`NS.packs[${luaString(pack.id)}] = function()`);
+  L.push("  -- Filters shared by tasks, actions (f) and text lines: OR of AND-groups; r: race, c: class, s: start zone,");
+  L.push("  -- + all of them, ! not. classes = only these.");
+  L.push(`  local F = {${filters.length ? "" : "}"}`);
+  for (const f of filters) L.push(`    ${f},`);
+  if (filters.length) L.push("  }");
+  L.push("  return {");
+  L.push(`    id = ${luaString(pack.id)}, title = ${luaString(pack.title)}, levels = ${luaArray(pack.levels)},`);
+  L.push("    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional.");
+  L.push("    steps = {");
+  L.push(...heads);
+  L.push("    },");
+  L.push("    -- {stepId, idx, kind (1 stop, 2 field, 3 travel), map, x, y, actions, text, deps, filter, sim, gotoFilter}");
+  L.push("    -- A text with filters is a list of {line, filter, what the others read instead}.");
+  L.push("    tasks = {");
+  L.push(...rows);
   L.push("    },");
   L.push("  }");
   L.push("end");
+  const notes = Object.entries(pack.notes);
+  if (notes.length) {
+    L.push("-- Step id -> tips, elites and profession hooks. Built only to show a card.");
+    L.push(`NS.notes[${luaString(pack.id)}] = function()`);
+    L.push("  return {");
+    for (const [id, n] of notes) L.push(`    [${luaString(id)}] = ${luaNotes(n)},`);
+    L.push("  }");
+    L.push("end");
+  }
   return `${L.join("\n")}\n`;
 }
 
@@ -682,19 +940,29 @@ export function indexLua(data: AddonData): string {
   L.push("NS.data = NS.data or {}");
   L.push("local D = NS.data");
   L.push("");
-  L.push("-- Packs in load order: id -> {title, minLevel, maxLevel, next, nextSpeedrun, tasks}");
+  L.push("-- Packs in load order: id -> {title, minLevel, maxLevel, next, tasks}");
   L.push(`D.order = ${luaArray(data.packs.map((p) => p.id))}`);
   L.push("D.packs = {");
-  for (const p of data.packs) {
-    L.push(`  [${luaString(p.id)}] = ${luaArray([p.title, p.levels[0], p.levels[1], p.next, p.nextSpeedrun, p.tasks.length])},`);
-  }
+  for (const p of data.packs) L.push(`  [${luaString(p.id)}] = ${luaArray([p.title, p.levels[0], p.levels[1], p.next, p.tasks.length])},`);
   L.push("}");
   L.push("");
-  L.push("-- Race (site name) -> first pack");
+  L.push("-- Starting zone (its first pack) -> packs in play order");
+  L.push("D.chains = {");
+  for (const c of ADDON_CHAINS) L.push(`  [${luaString(c.start)}] = ${luaArray(c.packs)},`);
+  L.push("}");
+  L.push("-- Race (site name) -> starting zone unless the player chose another");
   L.push("D.starts = {");
   for (const race of Object.keys(data.starts).sort()) L.push(`  [${luaString(race)}] = ${luaString(data.starts[race]!)},`);
   L.push("}");
-  if (data.handoff) L.push(`D.handoff = ${luaString(data.handoff)}`);
+  if (HANDOFF) L.push(`D.handoff = ${luaString(HANDOFF)}`);
+  L.push("");
+  L.push("-- Dungeon id -> {name, minLevel, maxLevel}");
+  L.push("D.dungeons = {");
+  for (const id of Object.keys(data.dungeons).sort()) {
+    const d = data.dungeons[id]!;
+    L.push(`  [${luaString(id)}] = ${luaArray([d.name, ...(d.levels ?? [])])},`);
+  }
+  L.push("}");
   L.push("");
   L.push("-- Quest id -> {level, reqLevel, name, preSingle, preGroup, exclusiveTo, breadcrumbFor}");
   L.push("D.quests = {");
@@ -725,7 +993,7 @@ function readJson<T>(p: string): T {
   return JSON.parse(readFileSync(p, "utf8")) as T;
 }
 
-/** The built 1–20 guides + race starts from an `npm run data` output folder. */
+/** The built guides of the addon + race starts from an `npm run data` output folder. */
 export function loadBuilt(dataDir: string): { guides: Guide[]; starts: Record<string, string> } {
   const guides = ADDON_PACKS.map((id) => {
     const p = join(dataDir, "guides", `${id}.json`);

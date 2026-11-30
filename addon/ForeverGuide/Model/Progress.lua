@@ -13,13 +13,14 @@ local _, NS = ...
 local safe, isSecret = NS.safe, NS.isSecret
 local Route = NS.Route
 local T = Route.T
-local STEP, IDX, ACTIONS = T.STEP, T.IDX, T.ACTIONS
+local STEP, IDX, ACTIONS, SIM = T.STEP, T.IDX, T.ACTIONS, T.SIM
 
 local P = { ready = false, count = 0 }
 NS.Progress = P
 
-local char, style, dungeons
+local char, dungeons
 local route                     -- Route.build result of the active pack
+local questStep = {}            -- step id -> true: it has quest actions, seen by this character or not
 local tracked = {}              -- quest ids whose state decides something in this pack
 local acceptAt, turninAt = {}, {} -- quest id -> index of its first accept / turn-in task
 local cache = {}                -- quest id -> state, for the current recompute
@@ -135,14 +136,19 @@ local function satisfied(k, q, n)
 end
 
 -- Game state that proves an action which is not about a quest.
-local function proven(t, a)
+local function flightKnown(place)
+    for name in pairs(NS.char.flights) do
+        if NS.placeMatches(place, name) then return true end
+    end
+    return false
+end
+
+local function proven(a)
     local k = a[1]
     if k == "H" then
-        return NS.placeMatches(NS.places.home[t[STEP]], read(GetBindLocation))
+        return NS.placeMatches(a[2], read(GetBindLocation))
     elseif k == "F" then
-        for name in pairs(NS.char.flights) do
-            if NS.placeMatches(NS.places.flight[t[STEP]], name) then return true end
-        end
+        return flightKnown(a[2])
     elseif k == "X" then
         local level = read(UnitLevel, "player")
         if type(level) ~= "number" then return false end
@@ -176,7 +182,7 @@ local function derived(t)
     -- No quest: done only when every action is proven. A trainer, a vendor or a plain
     -- waypoint is never ticked automatically.
     for _, a in ipairs(t[ACTIONS]) do
-        if not proven(t, a) then return "open" end
+        if not proven(a) then return "open" end
     end
     return #t[ACTIONS] > 0 and "done" or "open"
 end
@@ -243,28 +249,54 @@ local function blockedBy(i)
     return nil
 end
 
--- Tasks without a quest (trainer, travel) before a later finished quest task are
--- behind the player. A task of the same step does not count: its order is free.
+local function level()
+    local l = read(UnitLevel, "player")
+    return type(l) == "number" and l or 1
+end
+
+-- Port of isPassedStep (web/src/lib/passedSteps.ts) for a task of a step without quests.
+-- Outgrown training, shopping and travel lies behind the character; a grind not reached, a
+-- flight path still missing, or an arrival step with nothing done after it never does.
+-- later: a quest task of another step further on is done.
+local function outgrown(t, later)
+    local head = route.steps[t[STEP]]
+    if override(t) or Route.flag(head, "D") then return false end
+    if Route.flag(head, "A") then return later end
+    for _, a in ipairs(t[ACTIONS]) do
+        if a[1] == "X" and not proven(a) then return false end
+        if a[1] == "F" and next(NS.char.flights) ~= nil and not flightKnown(a[2]) then return false end
+    end
+    local sim = t[SIM] and math.floor(t[SIM])
+    if not sim then return false end
+    if NS.char.joinedLevel and sim < NS.char.joinedLevel then return true end
+    return later and level() >= sim + 1
+end
+
+-- For every task without a quest: passed (counts as done) and later (a quest task of another
+-- step further on is done, so it is no place to resume, skipFlagsForGuide on the site). A
+-- task of the same step does not count: its order is free. In a step that has quests, the
+-- other tasks go with it.
 local function passedFlags()
-    local passed, nearest, several = {}, nil, false
+    local passed, skip, nearest, several = {}, {}, nil, false
     for i = #route.tasks, 1, -1 do
         local t = route.tasks[i]
         if not questBacked(t) then
-            if several or (nearest and nearest ~= t[STEP]) then passed[i] = true end
+            local later = several or (nearest ~= nil and nearest ~= t[STEP])
+            if questStep[t[STEP]] then
+                passed[i] = later or nil
+            else
+                passed[i] = outgrown(t, later) or nil
+            end
+            skip[i] = later or passed[i]
         elseif status(t) == "done" then
             if nearest and nearest ~= t[STEP] then several = true end
             nearest = t[STEP]
         end
     end
-    return passed
+    return passed, skip
 end
 
 -- Cursor ---------------------------------------------------------------------
-
-local function level()
-    local l = read(UnitLevel, "player")
-    return type(l) == "number" and l or 1
-end
 
 local function saveCursor(i)
     local t = route.tasks[i]
@@ -283,13 +315,23 @@ local function cursorIndex()
 end
 
 local function load(packId)
-    route = Route.build(packId, char, style, dungeons)
-    tracked, acceptAt, turninAt, shown = {}, {}, {}, nil
+    route = Route.build(packId, char, dungeons)
+    tracked, acceptAt, turninAt, questStep, shown = {}, {}, {}, {}, nil
     if not route then return false end
+    for stepId, actions in pairs(route.dropped) do
+        for _, a in ipairs(actions) do
+            local k, q = questOf(a)
+            if k then
+                questStep[stepId] = true
+                tracked[q] = true
+            end
+        end
+    end
     for i, t in ipairs(route.tasks) do
         for _, a in ipairs(t[ACTIONS]) do
             local k, q = questOf(a)
             if k then
+                questStep[t[STEP]] = true
                 tracked[q] = true
                 if k == "A" and not acceptAt[q] then acceptAt[q] = i end
                 if k == "T" and not turninAt[q] then turninAt[q] = i end
@@ -331,24 +373,25 @@ local function frontier()
 end
 
 local function place()
-    local id = Route.start(char)
+    local id = char.start
     if not id or not load(id) then return false end
     local i = frontier()
-    local nextId = Route.next(id, style)
+    local nextId = Route.next(id)
     while nextId and (i > #route.tasks or level() > NS.data.packs[route.id][3]) do
         load(nextId)
         i = frontier()
-        nextId = Route.next(nextId, style)
+        nextId = Route.next(nextId)
     end
     saveCursor(i)
     return true
 end
 
 -- First finished-run end from c, and the first task after it that can be done now.
-local function scan(c, passed)
-    while route.tasks[c] and (status(route.tasks[c]) ~= "open" or passed[c]) do c = c + 1 end
+local function scan(c)
+    local _, skip = passedFlags()
+    while route.tasks[c] and (status(route.tasks[c]) ~= "open" or skip[c]) do c = c + 1 end
     for i = c, #route.tasks do
-        if status(route.tasks[i]) == "open" and not passed[i] and not blockedBy(i) then return c, i end
+        if status(route.tasks[i]) == "open" and not skip[i] and not blockedBy(i) then return c, i end
     end
     return c, nil
 end
@@ -375,14 +418,14 @@ local function advance()
         c = shown + 1
     end
     local i
-    c, i = scan(c, passedFlags())
+    c, i = scan(c)
     -- The next pack starts only when this one is really finished: blocked tasks alone
     -- (c still inside the pack) could be a quest log that is not loaded yet.
-    local nextId = c > #route.tasks and Route.next(route.id, style)
+    local nextId = c > #route.tasks and Route.next(route.id)
     while nextId do
         load(nextId)
-        c, i = scan(1, passedFlags())
-        nextId = c > #route.tasks and Route.next(route.id, style)
+        c, i = scan(1)
+        nextId = c > #route.tasks and Route.next(route.id)
     end
     saveCursor(c)
     shown = i
@@ -448,15 +491,25 @@ end
 function P.route() return route end
 P.status = status
 
--- Site step: done when all of its quest tasks are. Other tasks only count when the
--- step has no quest task, as in isStepDone.
+function P.handoffURL()
+    return "https://theforeverproject.app" .. (NS.data and NS.data.handoff and "/guide/" .. NS.data.handoff or "")
+end
+
+-- Site step: done when all of its quest tasks are. Other tasks only count when the step has
+-- no quest task, as in isStepDone, and then a passed one counts as done. Quest actions this
+-- character does not see count too, as on the site.
 function P.stepDone(stepId)
+    for _, a in ipairs(route and route.dropped[stepId] or {}) do
+        local k, q, n = questOf(a)
+        if k and not satisfied(k, q, n) then return false end
+    end
+    local passed = route and passedFlags()
     local quests, questsDone, others, othersDone = 0, 0, 0, 0
-    for _, t in ipairs(route and route.tasks or {}) do
+    for i, t in ipairs(route and route.tasks or {}) do
         if t[STEP] == stepId then
             local s = status(t)
             if not questBacked(t) then
-                others, othersDone = others + 1, othersDone + (s == "done" and 1 or 0)
+                others, othersDone = others + 1, othersDone + ((s == "done" or passed[i]) and 1 or 0)
             elseif s ~= "na" then
                 quests, questsDone = quests + 1, questsDone + (s == "done" and 1 or 0)
             end
@@ -464,6 +517,21 @@ function P.stepDone(stepId)
     end
     if quests > 0 then return quests == questsDone end
     return others > 0 and others == othersDone
+end
+
+-- For tests: the steps without quests of a guide that count as passed. Opens that guide.
+function P.passedSteps(packId)
+    cache = {}
+    local out, open = {}, {}
+    if not load(packId) then return out end
+    local passed = passedFlags()
+    for i, t in ipairs(route.tasks) do
+        if not passed[i] then open[t[STEP]] = true end
+    end
+    for i, t in ipairs(route.tasks) do
+        if t[IDX] == 1 and passed[i] and not open[t[STEP]] and not questStep[t[STEP]] then out[#out + 1] = t[STEP] end
+    end
+    return out
 end
 
 -- Open tasks behind the cursor (not the one shown), newest first: { task, abandoned = quest id or nil }.
@@ -516,31 +584,43 @@ function P.skip()
     P.recompute(true)
 end
 
--- Reads race, class, route style and dungeon setting again; keeps the position.
+-- Reads race, class, starting zone and dungeon setting again; keeps the position, unless
+-- the cursor is in a guide that is not on this start's line.
 function P.configure()
     char = Route.character()
-    style = NS.db.routeStyle == "speedrun" and "speedrun" or "balanced"
-    dungeons = NS.db.dungeons and true or false
+    dungeons = NS.char.dungeons and true or false
+    if NS.char.joinedLevel == nil then
+        local l = read(UnitLevel, "player")
+        if type(l) == "number" and l > 0 then NS.char.joinedLevel = l end
+    end
+    local chain = char.start and NS.data.chains and NS.data.chains[char.start]
+    local cursor = NS.char.cursor
+    if chain and type(cursor) == "table" and cursor.pack then
+        local on = false
+        for _, id in ipairs(chain) do
+            if id == cursor.pack then on = true end
+        end
+        if not on then NS.char.cursor = nil end
+    end
     route, shown = nil, nil
 end
 
 -- Cursor to the first task the route reaches at this level.
 function P.start(wanted)
     if not P.ready then return false end
-    local id = Route.start(char)
+    local id = char.start
     if not id then return false end
     NS.char.reaccept = nil
     while id do
         load(id)
         for i, t in ipairs(route.tasks) do
-            local sim = style == "speedrun" and t[T.SIMS] or t[T.SIMB]
-            if sim and sim >= wanted then
+            if t[SIM] and t[SIM] >= wanted then
                 saveCursor(i)
                 P.recompute(true)
                 return true
             end
         end
-        id = Route.next(id, style)
+        id = Route.next(id)
     end
     saveCursor(#route.tasks + 1)
     P.recompute(true)

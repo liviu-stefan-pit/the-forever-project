@@ -1,16 +1,24 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Guide, Step } from "../../contracts/schema.ts";
+import { NOT_REBUILT } from "../src/lib/routeBuild.ts";
+import { ROUTE_CHAINS } from "../src/lib/routeChains.ts";
 import type { QuestDb } from "./build-data.ts";
 import {
+  ADDON_CHAINS,
   ADDON_PACKS,
   alignText,
   buildAddonData,
+  dungeonId,
+  encodeFilter,
   generatedText,
   luaString,
   packFromGuide,
+  HANDOFF,
   packLua,
+  placeOf,
   renderFiles,
+  stepNotes,
   unbatchStep,
   type QuestFacts,
   type QuestLookup,
@@ -51,7 +59,7 @@ describe("unbatching a town stop (tirisfal-1-12:044, Brill)", () => {
   });
 
   it("encodes the actions of each stop", () => {
-    expect(tasks[0]!.actions).toEqual([["H"], ["T", 8]]);
+    expect(tasks[0]!.actions).toEqual([["H", "Brill"], ["T", 8]]);
     expect(tasks[1]!.actions).toEqual([["T", 383], ["A", 427], ["A", 99134], ["A", 99141]]);
     expect(tasks[2]!.actions).toEqual([["C", 99134, 1]]);
     expect(tasks[9]!.actions).toEqual([["R"], ["R"]]);
@@ -78,11 +86,9 @@ describe("unbatching a town stop (tirisfal-1-12:044, Brill)", () => {
     expect(tasks.map((t) => t.kind)).toEqual(["stop", "stop", "field", "stop", "stop", "stop", "stop", "stop", "stop", "stop"]);
   });
 
-  it("keeps route, filter and simulated level on every task", () => {
-    expect(new Set(tasks.map((t) => t.route))).toEqual(new Set([3]));
+  it("keeps filter and simulated level on every task", () => {
     expect(tasks[0]!.filter).toEqual({ any: [["r:Undead"]] });
-    expect(tasks[0]!.simB).toBe(6.21);
-    expect(tasks[0]!.simS).toBeUndefined();
+    expect(tasks[0]!.sim).toBe(6.21);
   });
 });
 
@@ -175,6 +181,125 @@ describe("dependency edges inside a step", () => {
   });
 });
 
+describe("packs and hand-off", () => {
+  it("takes every rebuilt pack of every chain, in play order, and hands off to the first one that is not", () => {
+    expect(ADDON_PACKS).toHaveLength(13);
+    expect(new Set(ADDON_PACKS).size).toBe(13);
+    for (const c of ROUTE_CHAINS) {
+      const mine = ADDON_CHAINS.find((x) => x.start === c.packs.balanced[0])!;
+      expect([...mine.packs, HANDOFF]).toEqual(c.packs.balanced.slice(0, mine.packs.length + 1));
+      expect(mine.packs.every((id) => ADDON_PACKS.includes(id) && !NOT_REBUILT.has(id))).toBe(true);
+      expect([...mine.packs].sort((a, b) => ADDON_PACKS.indexOf(a) - ADDON_PACKS.indexOf(b))).toEqual(mine.packs);
+    }
+    expect(NOT_REBUILT.has(HANDOFF!)).toBe(true);
+  });
+});
+
+describe("filters", () => {
+  const enc = (any: unknown, classes?: string[]) => encodeFilter({ any } as never, "here", classes);
+  it("keeps every field of a term", () => {
+    expect(enc([[{ race: "Tauren", cls: "Druid" }], [{ start: "durotar-1-12" }, { race: "Orc", not: true }]])).toEqual({
+      any: [["r:Tauren+c:Druid"], ["s:durotar-1-12", "!r:Orc"]],
+    });
+    expect(enc([[{ race: "Scourge" }]], ["Mage"])).toEqual({ any: [["r:Undead"]], classes: ["Mage"] });
+    expect(encodeFilter(undefined, "here")).toBeUndefined();
+    expect(enc([])).toBeUndefined();
+  });
+  it("fails on anything it cannot express, naming the place", () => {
+    expect(() => enc([[{ faction: "Horde" }]])).toThrow(/here: filter field faction/);
+    expect(() => enc([[{ race: "Orc", level: 3 }]])).toThrow(/level/);
+    expect(() => enc([[{}]])).toThrow(/no race, class or start/);
+    expect(() => enc([[{ not: true }]])).toThrow(/no race, class or start/);
+    expect(() => enc([[{ race: "" }]])).toThrow(/cannot be encoded/);
+    expect(() => enc([[]])).toThrow(/empty filter group/);
+    expect(() => enc([[{ start: "nowhere-1-12" }]])).toThrow(/not a starting zone/);
+    expect(() => encodeFilter({ any: [], all: [] } as never, "here")).toThrow(/filter field all/);
+  });
+
+  const skyborne = { any: [[{ race: "Skyborne" }]] };
+  it("keeps the filter of every action, goto and text line, with what the others read", () => {
+    const s = synthetic("t:f", [], [
+      goto(1, 1),
+      { type: "accept", questId: 1, label: "First" },
+      { ...goto(2, 2), filter: skyborne },
+      { type: "accept", questId: 2, label: "Second", filter: skyborne },
+      { type: "accept", questId: 3, label: "Third" },
+      { ...goto(3, 3), filter: skyborne },
+      { type: "turnin", questId: 2, label: "Second", filter: skyborne },
+    ]);
+    s.text = [line("Heading"), line("Ana: accept First."), { ...line("Bo: accept Second."), filter: skyborne }, { ...line("Cy: turn in Second."), filter: skyborne }];
+    const { tasks } = unbatchStep(s, () => undefined, []);
+    const f = { any: [["r:Skyborne"]] };
+    expect(tasks.map((t) => t.gotoFilter)).toEqual([undefined, f, f]);
+    expect(tasks.map((t) => t.actionFilters)).toEqual([undefined, [f, undefined], [f]]);
+    expect(tasks.map((t) => t.text)).toEqual(["Ana: accept First.", [{ t: "Bo: accept Second.", f, alt: "Accept Third." }], [{ t: "Cy: turn in Second.", f }]]);
+  });
+  it("treats alternative first lines as one heading and keeps filters on notes", () => {
+    const s = synthetic("t:h", [], [goto(1, 1), { type: "accept", questId: 1, label: "First" }, goto(2, 2), { type: "accept", questId: 2, label: "Second" }]);
+    const a = { any: [[{ start: "durotar-1-12" }]] };
+    const b = { any: [[{ start: "zephras-isle" }]] };
+    s.text = [{ ...line("Fly there."), filter: a }, { ...line("Walk there."), filter: b }, line("Ana: accept First."), line("Bo: accept Second."), { ...line("Leave the rest."), filter: b }];
+    const { head, tasks } = unbatchStep(s, () => undefined, []);
+    expect(head!.heading).toEqual([{ t: "Fly there.", f: { any: [["s:durotar-1-12"]] } }, { t: "Walk there.", f: { any: [["s:zephras-isle"]] } }]);
+    expect(head!.notes).toEqual([{ t: "Leave the rest.", f: { any: [["s:zephras-isle"]] } }]);
+    expect(tasks.map((t) => t.text)).toEqual(["Ana: accept First.", "Bo: accept Second."]);
+  });
+});
+
+describe("step fields", () => {
+  it("marks arrival steps and gives every task all their lines", () => {
+    const s = { ...synthetic("t:a", ["You come from: x.", "Get there: y.", "With you: z.", "First: w."], [goto(1, 1), goto(2, 2)]), tags: { arrival: true } };
+    const warnings: string[] = [];
+    const { head, tasks } = unbatchStep(s, () => undefined, warnings);
+    expect(head!.flags).toBe("A");
+    expect(tasks.map((t) => t.text)).toEqual(Array(2).fill("You come from: x.\nGet there: y.\nWith you: z.\nFirst: w."));
+    expect(warnings).toEqual([]);
+  });
+  it("exports dungeon id and part, and flags", () => {
+    const s = synthetic("t:d", ["Go."], [goto(1, 1)]);
+    const dungeon = { name: "Ragefire Chasm", levels: [13, 18] as [number, number] };
+    expect(unbatchStep({ ...s, dungeon, tags: { dungeonId: "ragefire-chasm", dungeonPart: "run", optional: true } as never }, () => undefined, []).head).toEqual({
+      flags: "DP",
+      dungeon: "ragefire-chasm",
+      dungeonPart: "run",
+    });
+    expect(dungeonId({ ...s, dungeon })).toBe("ragefire-chasm");
+    expect(unbatchStep({ ...s, dungeonsOffRoutes: ["balanced"] }, () => undefined, []).head!.flags).toBe("B");
+    expect(unbatchStep({ ...s, dungeonsOff: true }, () => undefined, []).head!.flags).toBe("O");
+  });
+  it("exports tips, elites and profession hooks without their sources", () => {
+    const src = { sources: [{ url: "https://example.com", label: "x" }], verified: true };
+    const s = {
+      ...synthetic("t:n", ["Go."], [goto(1, 1)]),
+      tips: [{ kind: "speed" as const, text: "Fast.", dungeons: false, ...src }, { kind: "advice" as const, text: "Pull.", roles: ["tank" as const], classes: ["Warrior" as const], ...src }],
+      elite: [{ name: "Ogre", npcId: 1, level: 12, groupSize: 2, tips: [{ kind: "elite" as const, text: "Kite.", ...src }], ...src }],
+      professionHooks: [{ profession: "Cooking" as const, note: "Keep meat.", itemName: "Meat", qty: 5, skillTarget: 60, ...src }],
+    };
+    expect(stepNotes(s)).toEqual({
+      tips: [{ kind: "speed", text: "Fast.", dungeons: false }, { kind: "advice", text: "Pull.", classes: ["Warrior"], roles: ["tank"] }],
+      elite: [{ name: "Ogre", level: 12, group: 2, tips: [{ kind: "elite", text: "Kite." }] }],
+      professions: [{ profession: "Cooking", note: "Keep meat.", itemId: undefined, itemName: "Meat", qty: 5, skill: 60 }],
+    });
+    expect(stepNotes(synthetic("t:e", ["Go."], []))).toBeUndefined();
+  });
+  it("finds the place of a hearthstone or flight path action", () => {
+    const at = (type: "home" | "fp" | "fly" | "hs", label: string, first = "") => placeOf({ type, label }, synthetic("t:p", [first], []));
+    expect(at("home", "Set your hearthstone at Innkeeper Grosk", "Town stop 1, Razor Hill (level ~6.7). Take it:")).toBe("Razor Hill");
+    expect(at("home", "Set your hearthstone at Donaal Downbreeze", "Town stop 1, Valanaar east side (level 9). Walk in")).toBe("Valanaar");
+    expect(at("home", "Set your hearthstone at the Crossroads", "Fly to the Crossroads.")).toBe("Crossroads");
+    expect(at("home", "Set your hearthstone at Innkeeper Grosk")).toBeUndefined();
+    expect(at("fp", "Get the Brackenwall flight path from Shardi")).toBe("Brackenwall");
+    expect(at("fp", "Sun Rock Retreat flight path")).toBe("Sun Rock Retreat");
+    expect(at("fp", "Get the flight path from Doras")).toBe("Orgrimmar");
+    expect(at("fp", "Get the flight path from Nobody")).toBeUndefined();
+    const fp = { type: "fp" as const, label: "Get the flight path from Nobody" };
+    const city = { ...goto(47, 49), at: { mapId: 1456, x: 47, y: 49, zone: "Thunder Bluff", exact: true } };
+    expect(placeOf(fp, synthetic("t:p", ["Up."], [city, fp]))).toBe("Thunder Bluff");
+    expect(at("fly", "Fly from Ratchet to Camp Taurajo")).toBe("Camp Taurajo");
+    expect(at("hs", "Use your hearthstone")).toBeUndefined();
+  });
+});
+
 describe("text and action mismatch warnings", () => {
   const segs = (n: number) => Array.from({ length: n }, (_, i) => ({ goto: goto(i, i), actions: [{ type: "accept" as const, questId: 100 + i, label: `Quest ${i}` }] }));
   const quests: QuestLookup = () => undefined;
@@ -237,7 +362,7 @@ describe("Lua output", () => {
     minLevel: 1,
     maxLevel: 12,
     next: "silverpine-11-15",
-    nextByRoute: { balanced: "silverpine-11-15", speedrun: "barrens-12-20" },
+    nextByRoute: { balanced: "silverpine-11-15" },
     zones: ["Tirisfal Glades"],
     source: "builtin",
     sections: [],
@@ -254,10 +379,9 @@ describe("Lua output", () => {
   it("writes one task per line with shared filters and the lazy builder of §5.3", () => {
     const lua = packLua(packFromGuide(guide(fixture.steps), lookup, []));
     expect(lua).toContain('NS.packs["tirisfal-1-12"] = function()');
-    expect(lua).toContain('nextSpeedrun = "barrens-12-20"');
     expect(lua).toContain("    {{\"r:Undead\"}},\n");
     expect(lua).toContain(
-      '      {"tirisfal-1-12:044", 1, 1, 1420, 61.72, 52.05, {{"H"}, {"T", 8}}, "Innkeeper Renee: set your hearthstone, turn in A Rogue\'s Deal.", nil, 3, F[1], 6.21},\n',
+      '      {"tirisfal-1-12:044", 1, 1, 1420, 61.72, 52.05, {{"H", "Brill"}, {"T", 8}}, "Innkeeper Renee: set your hearthstone, turn in A Rogue\'s Deal.", nil, F[1], 6.21},\n',
     );
     expect(lua).toContain('{"tirisfal-1-12:044", 3, 2, 1420, 60.6, 52.3, {{"C", 99134, 1}}, ');
     expect(lua.match(/^ {6}\{"tirisfal-1-12:/gm)).toHaveLength(13);

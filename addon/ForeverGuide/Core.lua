@@ -1,4 +1,4 @@
--- ForeverGuide: The Forever Project leveling guide in game (Horde 1-20).
+-- ForeverGuide: The Forever Project leveling guide in game (Horde 1-40).
 -- Plan: docs/FOREVER_GUIDE_ADDON_PLAN.md.
 --
 -- Core: the addon namespace, safe() / eventAllowed() helpers, saved variables
@@ -16,6 +16,8 @@ NS = NS or {}
 NS.name = ADDON_NAME
 -- Generated data files (Data/*.lua) register one builder function per pack here.
 NS.packs = NS.packs or {}
+-- ... and, where the guide has any, one for its tips, elites and profession hooks.
+NS.notes = NS.notes or {}
 
 local COLOR = "|cffe0b85a" -- bronze, docs/DESIGN.md
 
@@ -60,14 +62,12 @@ end
 
 -- Saved variables -----------------------------------------------------------
 
-NS.DB_VERSION = 1
+NS.DB_VERSION = 2
 
 local DB_DEFAULTS = {
     version = NS.DB_VERSION,
     minimap = { angle = 200, hide = false },
     arrow = true,
-    routeStyle = "balanced",
-    dungeons = false,
     scale = 1,
     lock = false,
 }
@@ -80,6 +80,7 @@ local CHAR_DEFAULTS = {
     catchup = {},
     abandoned = {}, -- quest id -> true
     flights = {}, -- known taxi node name -> true
+    dungeons = false,
     tracker = {},
 }
 
@@ -97,9 +98,26 @@ local function mergeDefaults(dst, src)
 end
 NS.mergeDefaults = mergeDefaults
 
+-- Version 1 -> 2: there is one route (no routeStyle), dungeons are per character.
+-- Ticks and cursor stay: they are keyed by step ids, which never change.
+local function migrate(db, char)
+    if type(db.version) ~= "number" or db.version < 2 then
+        db.routeStyle = nil
+        db.version = 2
+    end
+    if type(char.version) ~= "number" or char.version < 2 then
+        -- A character that already played: it did not join at today's level.
+        if type(char.cursor) == "table" and char.joinedLevel == nil then char.joinedLevel = 1 end
+        char.version = 2
+    end
+    -- The account's old switch, until every character has its own.
+    if type(db.dungeons) == "boolean" and char.dungeons == nil then char.dungeons = db.dungeons end
+end
+
 local function initDB()
     if type(ForeverGuideDB) ~= "table" then ForeverGuideDB = {} end
     if type(ForeverGuideCharDB) ~= "table" then ForeverGuideCharDB = {} end
+    migrate(ForeverGuideDB, ForeverGuideCharDB)
     NS.db = mergeDefaults(ForeverGuideDB, DB_DEFAULTS)
     NS.char = mergeDefaults(ForeverGuideCharDB, CHAR_DEFAULTS)
 end

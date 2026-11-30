@@ -1,6 +1,6 @@
 # ForeverGuide: in-game guide addon plan
 
-Status: **phases 0–2 built for the old 1–20 routes; phases 3–10 open (§13).** Plan revised 2026-11-30 after the
+Status: **phases 0–3 built, data and progress cover 1–40; phases 4–10 open (§13).** Plan revised 2026-11-30 after the
 routes were rebuilt to 40. Folder `addon/ForeverGuide/`, slash `/fg`.
 Scope of the first release: **Horde 1–40**, the 13 rebuilt guides. At 40 the addon hands the player to the live site.
 
@@ -58,7 +58,7 @@ Three research passes (existing guide addons, the Forever client API, this repo)
 in the Valley of Trials; rects for 1411/1412/1413/1420/1421/1454/1456/1458 are usable; the minimap frame is
 198 x 198 units; `MenuUtil` and `SetResizeBounds` exist, `SetMinResize` does not.
 
-**Still to confirm in the game** (one `/fg probe` run each; extend the probe in phase 3):
+**Still to confirm in the game** (`/fg probe` covers all of it since phase 3; what to run where is in §6.3):
 - rects of the 20–40 maps: 1416, 1417, 1424, 1434, 1435, 1437, 1440, 1441, 1442, 1443, 1445, 1450 and **2548
   Riverglades** (new in Forever); `UnitPosition` on Zephras Isle and in the Riverglades; the Darkspear Islands rect;
 - `C_AddOns.LoadAddOn` on a load-on-demand addon: loads, `ADDON_LOADED` fires, works in combat (§5.4);
@@ -105,8 +105,8 @@ in the Valley of Trials; rects for 1411/1412/1413/1420/1421/1454/1456/1458 are u
 13 guides, 835 steps, 1699 tasks. Slugs are kept for old links; show the title, not the slug. A step's id prefix does
 not name its guide (`horde-20-40:*` is in all seven), so always look the guide up.
 
-Measured on this branch right after the rebase (2026-11-30). **Phases 1 and 2 need these repairs before anything is
-built on top**, in phase 3:
+Measured right after the rebase (2026-11-30). **All of these were repaired in phase 3**; kept as the record of what the
+tests guard (`build-addon-data.test.ts`, `addon-conformance.test.ts`, `addon/ForeverGuide/tests/`):
 
 | Problem | Effect |
 |---|---|
@@ -135,6 +135,7 @@ addon/ForeverGuide/
   Data/Loader.lua          loads a guide's module on demand, builds it, drops what is not needed (§5.4)
   Game/State.lua           the one place that reads the client: character, quests, bags, flight paths (§7.6)
   Game/Events.lua          events -> what changed -> one update after the burst settles
+  Model/Places.lua         does a bind location / taxi node match the place generated with the action
   Model/Suggest.lua        start, guide and step for this character, with the reason (§7.0)
   Model/Route.lua          the task list for the character (filters, chain)
   Model/Progress.lua       done / skipped / postponed, cursor, catch-up queue
@@ -289,6 +290,14 @@ north. dW = +347.6 yd, dN = −228.8 yd → **416 yd**, bearing **123°** CCW fr
 - Unit tests for Geo (pure functions) with fixed rects, including all four quadrants and the worked example.
 - In-game probe: stand still, face north, set a target 50 yd east; the arrow must point right. Then turn
   90° left; the arrow must point up. Record in the PR.
+- **Client answers phase 3 asks for** (one paste each, saved as `research/client-probes/<date>-<zone>.md`). Install
+  `addon/ForeverGuide` and `addon/ForeverGuide_LoadTest` (development only, not in a release zip) into `Interface/AddOns`:
+  1. any character, anywhere out of combat: `/fg probe load`, then `/reload`;
+  2. the same character while fighting a mob: `/fg probe load`, then `/reload` after the fight;
+  3. `/fg probe`, *Select all*, Ctrl+C. That paste has both load tests, every map rect (2548 and the Darkspear Islands
+     included), the race tokens of every race, the new API checks and the memory after garbage collection;
+  4. `/fg probe` again on a Skyborne (line "guide character" must say Skyborne and `zephras-isle`), standing on Zephras
+     Isle, and on any character in the Riverglades: the "plan 6.1 check" line must be under 1 yd in both.
 - Cross-check: target = the player's own position ±0.5% on each axis → distances must match
   `GetMapWorldSize` scale.
 
@@ -339,7 +348,11 @@ invent routes. Class matters through `classes` / filters and class quests, race 
 `race`, `cls`, `start`, `not`, AND inside a group, OR between groups, exactly `matchesFilter`. Undead is also
 "Scourge". Action and line filters apply when the task row is built for the character. Step done-ness follows the
 site (a step counts as done from all its quest actions, whatever their filters say), but a task never *shows* an
-action filtered out; a conformance test runs the same fixtures through the TypeScript and the Lua code.
+action filtered out; `web/scripts/addon-conformance.test.ts` runs every start × race × class × dungeons setting through the TypeScript and
+the Lua code. A filter in the data is a list of groups of terms: `"r:Tauren+c:Druid"`, `"!r:Orc"`, `"s:durotar-1-12"`.
+An action carries its own (`{"A", 1, f = F[2]}`), a text with filters is a list of `{line, filter, what others read}`.
+A start the addon does not know matches every start, as on the site. A dependency may point at a task that was
+filtered out for this character: the planner (phase 7) must treat it as done.
 
 #### Cursor and groups
 The **route cursor** marks where the player is in the authored route. The planner decides which task inside
@@ -521,7 +534,31 @@ for bug reports) · `/fg perf` (memory + timing) · `/fg start <zone>|auto` · `
 | Login frontier over the chain | < 10 ms, split over frames |
 | Worst single frame, any action, combat included | < 4 ms |
 
-**Where phase 2 stands** (mock client, Lua 5.1 on a desktop; the game is slower and its API calls cost more):
+**After phase 3** (`lua addon/ForeverGuide/tests/measure.lua`, desktop Lua 5.1 64-bit, mock client; the game is slower):
+
+| What | Reading |
+|---|---|
+| Whole addon loaded, no guide built | **1106 KB**, 975 KB of it data (`Index.lua` 158 KB). On disk 630 KB of Lua |
+| A guide: built / its builder function | Barrens 102 / 51 KB, Durotar 82 / 44, 30–35 58 / 32, smallest (Silverpine) 23 / 13 |
+| Tips, elites and profession hooks, only if built | 0–19 KB a guide, 98 KB for all 13 |
+| Core + index + the 30–35 guide, every other guide dropped | **453 KB** (budget 700) |
+| Building a guide | 0.05–0.15 ms |
+
+| Recompute | Time | Garbage | Client calls |
+|---|---|---|---|
+| Unchanged, Durotar (143 visible tasks) | 0.16 ms | 25.4 KB | 186 |
+| Changed, Durotar | 0.48 ms | 42.4 KB | 186 |
+| Unchanged, Barrens (124) | 0.10 ms | 14.7 KB | 112 |
+| Changed, Barrens | 0.35 ms | 28.1 KB | 112 |
+| Unchanged, 30–35 (134) | 0.15 ms | 20.8 KB | 142 |
+| Changed, 30–35 | 0.42 ms | 36.1 KB | 142 |
+
+The recompute is phase 2's, untouched; the loaded size is over every budget until phase 4 splits the modules. For that
+split: each `Data/<guide>.lua` is self-contained and registers two builders, `NS.packs[id]` (tasks) and `NS.notes[id]`
+(tips); only the quest meta (about 130 KB of the index) still has to move into the modules. No in-game memory reading
+yet: `/fg probe` prints it after a full garbage collection.
+
+**Where phase 2 stood** (old routes, mock client, Lua 5.1 on a desktop; the game is slower and its API calls cost more):
 
 | Case | Time | Garbage | Client calls |
 |---|---|---|---|
@@ -580,7 +617,8 @@ grow `collectgarbage("count")`. Real milliseconds are checked in the game with `
 - `ForeverGuideCharDB` (per character): `ticks[stepId]`, `skipped`, `postponed`, cursor (step id + task
   index), catch-up queue, tracker point/size, chosen start, `joinedLevel`, dungeons on/off, declined suggestions, schema `version` for migrations.
 - Initialise in `ADDON_LOADED`, merge defaults, tolerate a missing or partial table (Forever restore bug).
-- Schema **version 2**: drops `routeStyle`; `/fg` data of version 1 keeps ticks and cursor. A cursor whose step id is
+- Schema **version 2**: drops `routeStyle`, moves dungeons to the character; `/fg` data of version 1 keeps ticks and
+  cursor (its `joinedLevel` is 1: nobody knows at what level it joined). A cursor whose step id is
   gone falls back to the frontier, never to step 1.
 - Step ids are the site's ids; never renumbered (ROUTE_FILES.md rule), so progress survives data updates.
 
@@ -628,7 +666,7 @@ numbers are in its commit or PR. It ends by updating this table.
 | **0. Probe** ✅ | `/fg probe`, facing, rotation, map sizes | Done 2026-11-29 (1–20 maps) | |
 | **1. Data** ✅ | Exporter, unbatching, quest meta, freshness check | Done for the old 1–20 routes | |
 | **2. Core + progress** ✅ | TOC, DB, events, derived done-ness, cursor, commands | Done for the old 1–20 routes; its tests pass | |
-| **3. Data to 40** | Everything in the §3.1 repair table: chains from `ROUTE_CHAINS`, whole filters, line and action filters, arrival and dungeon fields, generated places, no speedrun (save version 2), passed steps, the 17 text fixes, probe extended to 20–40 maps, Skyborne and `LoadAddOn` | 13 guides export; `tsc`, all tests and freshness green; conformance suite passes; full 1–40 mock run for 4 starts | Opus 5.5 |
+| **3. Data to 40** ✅ | Everything in the §3.1 repair table: chains from `ROUTE_CHAINS`, whole filters, line and action filters, arrival and dungeon fields, generated places, no speedrun (save version 2), passed steps, the 17 text fixes, probe extended to 20–40 maps, Skyborne and `LoadAddOn` | Done 2026-11-30: 13 guides, 570 characters conform, 1–40 mock runs for all starts with dungeons on and off. Client probe answers still open (§6.3) | |
 | **4. Performance core** | §5.4 loader and load-on-demand modules, slim index, §9 incremental progress, `/fg perf`, perf gate in CI | All §9 budgets that apply without UI; every existing test unchanged and green | **Opus 5.5, high** |
 | **5. Detection and suggestion** | `Game/State.lua`, `Model/Suggest.lua`, markers in the index, commands (§7.0, §7.6) | Detection suite green; chat-only suggestion right for a fresh and an existing character in the game | Opus 5.5 |
 | **6. Navigation** | Geo, Arrow, states, arrival | Geo tests and in-game direction check pass, 2548 and 2521 included | Opus 5.5 |

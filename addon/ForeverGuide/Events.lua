@@ -77,11 +77,12 @@ local function showCurrent()
     if not P.ready then
         NS.msg("waiting for the quest log.")
     elseif not route then
-        NS.msg("no route for this character (Horde 1-20 only).")
+        NS.msg("no route for this character (Horde only). Choose a starting zone with /fg start <zone>.")
     elseif t then
         NS.msg(route.title .. ", " .. t[T.STEP] .. ": " .. t[T.TEXT])
     elseif P.finished() then
-        NS.msg("the 1-20 route is finished.")
+        local last = NS.data.packs[route.id]
+        NS.msg("the route to level " .. (last and last[3] or "?") .. " is finished. It goes on at " .. P.handoffURL())
     else
         NS.msg("everything left in " .. route.title .. " needs a quest you skipped.")
     end
@@ -110,21 +111,50 @@ NS.addCommand("skip", function()
     P.skip()
     showCurrent()
 end, "leave the current task behind")
-NS.addCommand("route", function(rest)
-    local style = rest:lower()
-    if style ~= "balanced" and style ~= "speedrun" then
-        return NS.msg("the route is " .. NS.db.routeStyle .. "; use /fg route balanced or /fg route speedrun.")
-    end
-    NS.db.routeStyle = style
+
+local function reconfigure()
     if P.ready then
         P.configure()
         P.recompute(true)
     end
-    showCurrent()
-end, "balanced or speedrun")
+end
+
+-- "durotar" -> "durotar-1-12"; nil when no starting zone begins with it.
+local function startNamed(word)
+    for id in pairs(NS.data and NS.data.chains or {}) do
+        if word ~= "" and id:sub(1, #word) == word then return id end
+    end
+    return nil
+end
+
 NS.addCommand("start", function(rest)
+    local word = rest:lower()
+    local id = startNamed(word)
+    if word == "auto" then
+        NS.char.start = nil
+    elseif id then
+        NS.char.start = id
+    else
+        local names = {}
+        for start in pairs(NS.data and NS.data.chains or {}) do names[#names + 1] = start:match("^%a+") end
+        table.sort(names)
+        return NS.msg("/fg start " .. table.concat(names, "|") .. "|auto. To start at a level: /fg level 8.")
+    end
+    reconfigure()
+    showCurrent()
+end, "your starting zone: durotar, mulgore, tirisfal, zephras or auto")
+NS.addCommand("level", function(rest)
     local wanted = tonumber(rest)
-    if not wanted then return NS.msg("/fg start <level>, for example /fg start 8.") end
+    if not wanted then return NS.msg("/fg level <level>, for example /fg level 8.") end
     P.start(wanted)
     showCurrent()
 end, "start at a level")
+NS.addCommand("dungeons", function(rest)
+    local word = rest:lower()
+    if word ~= "on" and word ~= "off" then
+        return NS.msg("dungeon steps are " .. (NS.char.dungeons and "on" or "off") .. ". /fg dungeons on|off.")
+    end
+    NS.char.dungeons = word == "on"
+    reconfigure()
+    showCurrent()
+end, "on or off: dungeon quests in the route")

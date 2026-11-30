@@ -14,7 +14,14 @@ local TWO_PI = 2 * PI
 local ARROW = "Interface\\AddOns\\ForeverGuide\\media\\arrow"
 -- Durotar, Mulgore, The Barrens, Tirisfal Glades, Silverpine Forest,
 -- Orgrimmar, Thunder Bluff, Undercity, Zephras Isle.
-local MAPS = { 1411, 1412, 1413, 1420, 1421, 1454, 1456, 1458, 2521 }
+-- 20-40: Alterac, Arathi, Hillsbrad, Stranglethorn, Swamp of Sorrows, Ashenvale, Thousand
+-- Needles, Stonetalon, Desolace, Dustwallow, Wetlands, Moonglade, and the Riverglades (new in Forever).
+local MAPS = { 1411, 1412, 1413, 1420, 1421, 1454, 1456, 1458, 2521,
+    1416, 1417, 1424, 1434, 1435, 1440, 1441, 1442, 1443, 1445, 1437, 1450, 2548 }
+-- Maps whose id nobody has read yet: looked up by name.
+local NAMED = { "Darkspear" }
+-- A load-on-demand addon with nothing in it but a marker (plan 5.4).
+local LOD = "ForeverGuide_LoadTest"
 
 local state = {
     samples = {}, -- label -> sample (see takeSample)
@@ -138,6 +145,73 @@ local function memoryKB()
     return safe(get, NS.name)
 end
 
+-- Zones of the NAMED list, found by name over the whole map id range.
+local function namedMaps()
+    local out = {}
+    if not has(C_Map, "GetMapInfo") then return out end
+    for id = 1, 3500 do
+        local info = safe(C_Map.GetMapInfo, id)
+        local name = type(info) == "table" and info.name
+        if type(name) == "string" and not isSecret(name) then
+            for _, part in ipairs(NAMED) do
+                if name:find(part, 1, true) then out[#out + 1] = id end
+            end
+        end
+    end
+    return out
+end
+
+-- Every race the client knows, with its token: UnitRace only says the player's own.
+local function raceTokens()
+    local out = {}
+    if not has(C_CreatureInfo, "GetRaceInfo") then return "C_CreatureInfo.GetRaceInfo MISSING" end
+    for id = 1, 120 do
+        local info = safe(C_CreatureInfo.GetRaceInfo, id)
+        if type(info) == "table" and info.clientFileString then
+            out[#out + 1] = id .. "=" .. fmt(info.raceName) .. "/" .. fmt(info.clientFileString)
+        end
+    end
+    return table.concat(out, ", ")
+end
+
+-- /fg probe load: loads the test addon once. An addon loads once per session, so the answer
+-- out of combat and the answer in combat need a /reload between them. Both are kept.
+
+local function inCombat()
+    return safe(InCombatLockdown) == true
+end
+
+function NS.probeLoad()
+    local load = (C_AddOns and C_AddOns.LoadAddOn) or LoadAddOn
+    local isLoaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+    local list = NS.db.probeLoad or {}
+    NS.db.probeLoad = list
+    local combat = inCombat()
+    if safe(isLoaded, LOD) then
+        NS.msg("the test addon is already loaded in this session: /reload first.")
+        return
+    end
+    local seen = 0
+    local listener = CreateFrame("Frame")
+    listener:RegisterEvent("ADDON_LOADED")
+    listener:SetScript("OnEvent", function(_, _, name)
+        if name == LOD then seen = seen + 1 end
+    end)
+    local start = type(debugprofilestop) == "function" and debugprofilestop() or nil
+    local ok, loaded, reason = pcall(load, LOD)
+    local took = start and debugprofilestop() - start or nil
+    listener:UnregisterEvent("ADDON_LOADED")
+    local line = (combat and "in combat" or "out of combat") .. ": " ..
+        (type(load) ~= "function" and "LoadAddOn MISSING" or
+        ("call ok " .. yesno(ok) .. ", returned " .. fmt(loaded) .. " " .. fmt(reason))) ..
+        ", file ran " .. yesno(ForeverGuideLoadTest ~= nil) ..
+        ", ADDON_LOADED " .. seen ..
+        ", IsAddOnLoaded " .. fmt(safe(isLoaded, LOD)) ..
+        ", " .. fmt(took, 3) .. " ms"
+    list[combat and "combat" or "calm"] = line
+    NS.msg("load test " .. line)
+end
+
 -- Report ---------------------------------------------------------------------
 
 local function buildReport(window)
@@ -154,7 +228,12 @@ local function buildReport(window)
     add("player: " .. fmt(race) .. " " .. fmt(class) .. " " .. fmt(level, 0) .. ", " ..
         fmt(safe(GetZoneText)) .. " / " .. fmt(safe(GetSubZoneText)))
     -- The route filters use site race names; the addon maps them to these tokens.
+    local me = NS.Route and NS.Route.character() or {}
+    add("guide character: race " .. fmt(me.race) .. " class " .. fmt(me.class) .. " start " .. fmt(me.start) ..
+        (me.race and NS.data and NS.data.starts and not NS.data.starts[me.race] and " (RACE NOT KNOWN TO THE GUIDE)" or ""))
     add("race token " .. fmt(raceFile) .. " id " .. fmt(raceID, 0) .. ", class token " .. fmt(classFile) .. " id " .. fmt(classID, 0))
+
+    add("races: " .. raceTokens())
 
     add("")
     add("== position (stand still)")
@@ -206,7 +285,11 @@ local function buildReport(window)
 
     add("")
     add("== map rects: instance | GetMapWorldSize w x h | centre x,y | corner 0,0 | corner 1,1 | top, left")
-    for _, id in ipairs(MAPS) do
+    local maps = {}
+    for _, id in ipairs(MAPS) do maps[#maps + 1] = id end
+    local named = namedMaps()
+    for _, id in ipairs(named) do maps[#maps + 1] = id end
+    for _, id in ipairs(maps) do
         local r = mapRect(id)
         add(id .. " " .. fmt(r.name) .. ": inst " .. fmt(r.instance, 0) ..
             " | " .. fmt(r.w) .. " x " .. fmt(r.h) ..
@@ -215,6 +298,8 @@ local function buildReport(window)
             " | " .. fmt(r.x11) .. ", " .. fmt(r.y11) ..
             " | " .. fmt(r.top) .. ", " .. fmt(r.left))
     end
+
+    if #named == 0 then add("no map named " .. table.concat(NAMED, ", ")) end
 
     add("")
     add("== APIs")
@@ -236,6 +321,30 @@ local function buildReport(window)
     add("C_PlayerInfo.GetContentDifficultyQuestForPlayer " .. yesno(has(C_PlayerInfo, "GetContentDifficultyQuestForPlayer")) ..
         ", GetBindLocation " .. yesno(type(GetBindLocation) == "function") .. " = " .. fmt(safe(GetBindLocation)) ..
         ", C_TaxiMap.GetAllTaxiNodes " .. yesno(has(C_TaxiMap, "GetAllTaxiNodes")))
+    local entries, quests = nil, nil
+    if has(C_QuestLog, "GetNumQuestLogEntries") then entries, quests = safe(C_QuestLog.GetNumQuestLogEntries) end
+    local firstInfo = has(C_QuestLog, "GetInfo") and safe(C_QuestLog.GetInfo, 1) or nil
+    add("C_QuestLog.GetNumQuestLogEntries " .. yesno(has(C_QuestLog, "GetNumQuestLogEntries")) ..
+        " = " .. fmt(entries, 0) .. ", " .. fmt(quests, 0) ..
+        "; GetInfo " .. yesno(has(C_QuestLog, "GetInfo")) .. " type " .. type(firstInfo))
+    local prof = {}
+    if type(GetProfessions) == "function" then
+        local a, b, c, d, e = safe(GetProfessions)
+        for _, index in pairs({ a, b, c, d, e }) do
+            prof[#prof + 1] = type(GetProfessionInfo) == "function" and fmt((safe(GetProfessionInfo, index))) or fmt(index, 0)
+        end
+    end
+    add("GetProfessions " .. yesno(type(GetProfessions) == "function") .. " = " .. table.concat(prof, ", "))
+    add("C_SpellBook.IsSpellKnown " .. yesno(has(C_SpellBook, "IsSpellKnown")) ..
+        ", IsSpellKnown " .. yesno(type(IsSpellKnown) == "function") ..
+        ", C_Minimap.GetViewRadius " .. yesno(has(C_Minimap, "GetViewRadius")) ..
+        " = " .. fmt(has(C_Minimap, "GetViewRadius") and safe(C_Minimap.GetViewRadius) or nil) .. " yd")
+    add("C_AddOns.LoadAddOn " .. yesno(has(C_AddOns, "LoadAddOn")) ..
+        ", LoadAddOn " .. yesno(type(LoadAddOn) == "function") ..
+        ", IsAddOnLoadOnDemand(" .. LOD .. ") " .. fmt(has(C_AddOns, "IsAddOnLoadOnDemand") and safe(C_AddOns.IsAddOnLoadOnDemand, LOD) or nil))
+    local results = NS.db and NS.db.probeLoad or {}
+    add("load test (/fg probe load) out of combat: " .. fmt(results.calm or "not run"))
+    add("load test (/fg probe load) in combat: " .. fmt(results.combat or "not run"))
     add("issecretvalue " .. yesno(type(issecretvalue) == "function") ..
         ", C_EventUtils.IsEventValid " .. yesno(has(C_EventUtils, "IsEventValid")) ..
         ", C_Timer.After " .. yesno(has(C_Timer, "After")) ..
@@ -246,6 +355,8 @@ local function buildReport(window)
     add("events: " .. eventList({ "GOSSIP_SHOW", "GOSSIP_CLOSED", "QUEST_DETAIL", "QUEST_FINISHED",
         "TAXIMAP_OPENED", "TAXIMAP_CLOSED", "HEARTHSTONE_BOUND", "MERCHANT_CLOSED", "TRAINER_CLOSED",
         "PLAYER_REGEN_ENABLED", "ZONE_CHANGED_NEW_AREA" }))
+    add("events: " .. eventList({ "UNIT_FLAGS", "PLAYER_CONTROL_LOST", "PLAYER_CONTROL_GAINED",
+        "SKILL_LINES_CHANGED", "SPELLS_CHANGED", "BAG_UPDATE_DELAYED", "PLAYER_DEAD", "PLAYER_UNGHOST" }))
 
     add("")
     add("== screen")
@@ -276,8 +387,10 @@ local function buildReport(window)
         names[#names + 1] = id
     end
     table.sort(names)
+    local collect = type(collectgarbage) == "function"
+    if collect then safe(collectgarbage, "collect") end
     add("data packs registered: " .. packs .. (packs > 0 and (" (" .. table.concat(names, ", ") .. ")") or ""))
-    add("memory: " .. fmt(memoryKB(), 1) .. " KB")
+    add("memory: " .. fmt(memoryKB(), 1) .. " KB" .. (collect and " (after a full garbage collection)" or ""))
     return table.concat(L, "\n")
 end
 
@@ -492,4 +605,6 @@ function NS.probeReport()
     return buildReport(window)
 end
 
-NS.addCommand("probe", function() NS.runProbe() end, "client check: copy the window text into a bug report")
+NS.addCommand("probe", function(rest)
+    if rest:lower() == "load" then NS.probeLoad() else NS.runProbe() end
+end, "client check: copy the window text into a bug report (/fg probe load: load-on-demand test)")
