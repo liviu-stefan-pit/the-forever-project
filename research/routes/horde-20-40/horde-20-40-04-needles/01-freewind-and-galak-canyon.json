@@ -1,0 +1,766 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-04-needles",
+ "title": "Freewind Post and the Galak canyon",
+ "steps": [
+  {
+   "id": "horde-20-40:to-needles",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, the Great Lift (level ~27.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Grish Longrunner (top of the lift, 31.9, 21.7): turn in Calling in the Reserves."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brave Moonhorn (32.2, 22.2): accept Message to Freewind Post."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Take the lift down and ride east to Freewind Post. Be 27.75 there (about 46 kills on Pesterhide Hyenas, 26-27, along the road). The camp has 46 spawn points."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 31.86,
+      "y": 21.66,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5881,
+     "label": "Calling in the Reserves"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 32.24,
+      "y": 22.17,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4542,
+     "label": "Message to Freewind Post"
+    },
+    {
+     "type": "xp",
+     "level": 27,
+     "label": "Leave at level 27.75. Kill Pesterhide Hyena until then; skip it if you are already there.",
+     "mobId": 4248,
+     "mobName": "Pesterhide Hyena",
+     "mobLevel": 27,
+     "extra": 29175
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5881",
+     "label": "Wowhead quest 5881 (Calling in the Reserves)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4542",
+     "label": "Wowhead quest 4542 (Message to Freewind Post)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "horde-20-40:fp-4317",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Freewind Post (level ~27.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nyse (flight master, 45.1, 49.1): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Abeqwa (inn, 46.1, 51.5): set your hearthstone here."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Cliffwatcher Longhorn (45.7, 50.7): turn in Message to Freewind Post. Accept Pacify the Centaur."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wanted Poster - Arnak Grimtotem (46.0, 50.9): accept WANTED: Arnak Grimtotem."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hagar Lightninghoof (44.6, 50.3): accept Alien Egg."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elu (44.9, 48.9): accept Wind Rider."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rau Cliffrunner (46.1, 51.7): turn in The Sacred Flame. Accept The Sacred Flame."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jandia (46.2, 51.5): accept Stolen Freewind Supplies, Stop the Screeching."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 45.14,
+      "y": 49.11,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Freewind Post flight path",
+     "place": "Freewind Post"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 46.07,
+      "y": 51.52,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Freewind Post"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 45.67,
+      "y": 50.74,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4542,
+     "label": "Message to Freewind Post"
+    },
+    {
+     "type": "accept",
+     "questId": 4841,
+     "label": "Pacify the Centaur"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 46,
+      "y": 50.86,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5147,
+     "label": "WANTED: Arnak Grimtotem"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 44.64,
+      "y": 50.29,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4821,
+     "label": "Alien Egg"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 44.93,
+      "y": 48.92,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4767,
+     "label": "Wind Rider"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 46.14,
+      "y": 51.71,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1196,
+     "label": "The Sacred Flame"
+    },
+    {
+     "type": "accept",
+     "questId": 1197,
+     "label": "The Sacred Flame"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 46.21,
+      "y": 51.51,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 98069,
+     "label": "Stolen Freewind Supplies"
+    },
+    {
+     "type": "accept",
+     "questId": 98070,
+     "label": "Stop the Screeching"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4542",
+     "label": "Wowhead quest 4542 (Message to Freewind Post)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4841",
+     "label": "Wowhead quest 4841 (Pacify the Centaur)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5147",
+     "label": "Wowhead quest 5147 (WANTED: Arnak Grimtotem)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4821",
+     "label": "Wowhead quest 4821 (Alien Egg)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4767",
+     "label": "Wowhead quest 4767 (Wind Rider)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1196",
+     "label": "Wowhead quest 1196 (The Sacred Flame)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1197",
+     "label": "Wowhead quest 1197 (The Sacred Flame)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98069",
+     "label": "Wowhead quest 98069 (Stolen Freewind Supplies)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98070",
+     "label": "Wowhead quest 98070 (Stop the Screeching)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "horde-20-40:turnin-1149",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "The Weathered Nook, north-east of Freewind (level ~27.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dorn Plainstalker (54.0, 41.5): accept Test of Faith."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leap from the planks overlooking the canyon, then go back up to him."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dorn Plainstalker (54.0, 41.5): turn in Test of Faith. Accept Test of Endurance."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 53.95,
+      "y": 41.49,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1149,
+     "label": "Test of Faith"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 53.95,
+      "y": 41.49,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1149,
+     "label": "Test of Faith"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 53.95,
+      "y": 41.49,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1149,
+     "label": "Test of Faith"
+    },
+    {
+     "type": "accept",
+     "questId": 1150,
+     "label": "Test of Endurance"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1149",
+     "label": "Wowhead quest 1149 (Test of Faith)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1150",
+     "label": "Wowhead quest 1150 (Test of Endurance)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "horde-20-40:complete-4841",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 1, Galak canyon north of Freewind (34-56, 28-56), level ~27.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pacify the Centaur: 12 Scouts (24-25), 10 Wranglers (25-26) and 6 Windchasers (24-25), from 49.6, 41.5 west to 43, 39."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Sacred Flame: the Ancient Brazier is at 42.0, 31.5. Maulers (27-28) and Marauders (26-27) hold the ground around it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Galak Messenger (26) walks past 39.4, 33.1: loot the Assassination Note and accept Assassination Plot."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Alien Egg: look at 37.6, 56.1, then 52.3, 55.3 and 56.4, 50.4 on the way back."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 28.15 (about 49 kills on Pesterhide Snarlers, 28-29, and Maulers, 27-28, between the camps). The camp has 35 spawn points."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 49.55,
+      "y": 41.48,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 43.35,
+      "y": 38.55,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4841,
+     "label": "Pacify the Centaur"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 42.01,
+      "y": 31.47,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1197,
+     "label": "The Sacred Flame"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 39.43,
+      "y": 33.1,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4881,
+     "label": "Assassination Plot"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 37.6,
+      "y": 56.1,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 52.34,
+      "y": 55.25,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 56.36,
+      "y": 50.39,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4821,
+     "label": "Alien Egg"
+    },
+    {
+     "type": "xp",
+     "level": 28,
+     "label": "Leave at level 28.15. Kill Pesterhide Snarler until then; skip it if you are already there.",
+     "mobId": 4249,
+     "mobName": "Pesterhide Snarler",
+     "mobLevel": 29,
+     "extra": 6210
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4841",
+     "label": "Wowhead quest 4841 (Pacify the Centaur)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1197",
+     "label": "Wowhead quest 1197 (The Sacred Flame)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4881",
+     "label": "Wowhead quest 4881 (Assassination Plot)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4821",
+     "label": "Wowhead quest 4821 (Alien Egg)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "horde-20-40:turnin-4841",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, Freewind Post (level ~28.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Cliffwatcher Longhorn (45.7, 50.7): turn in Pacify the Centaur. Accept Grimtotem Spying."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hagar Lightninghoof (44.6, 50.3): turn in Alien Egg. Accept Serpent Wild."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rau Cliffrunner (46.1, 51.7): turn in The Sacred Flame."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 45.67,
+      "y": 50.74,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4841,
+     "label": "Pacify the Centaur"
+    },
+    {
+     "type": "accept",
+     "questId": 5064,
+     "label": "Grimtotem Spying"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 44.64,
+      "y": 50.29,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4821,
+     "label": "Alien Egg"
+    },
+    {
+     "type": "accept",
+     "questId": 4865,
+     "label": "Serpent Wild"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 46.14,
+      "y": 51.71,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1197,
+     "label": "The Sacred Flame"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4841",
+     "label": "Wowhead quest 4841 (Pacify the Centaur)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5064",
+     "label": "Wowhead quest 5064 (Grimtotem Spying)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4821",
+     "label": "Wowhead quest 4821 (Alien Egg)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4865",
+     "label": "Wowhead quest 4865 (Serpent Wild)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1197",
+     "label": "Wowhead quest 1197 (The Sacred Flame)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  }
+ ]
+}
