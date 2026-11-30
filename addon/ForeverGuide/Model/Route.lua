@@ -107,7 +107,7 @@ end
 function Route.next(packId)
     local meta = NS.data and NS.data.packs and NS.data.packs[packId]
     local id = meta and meta[4]
-    if id and NS.packs[id] then return id end
+    if id and NS.data.packs[id] then return id end
     return nil
 end
 
@@ -146,33 +146,41 @@ local function rowFor(t, char, dropped, before)
     return row
 end
 
--- { id, title, steps, tasks = visible rows in order, raw = row -> position in the whole
---   pack, rawIndex = "step#idx" -> position in the whole pack, dropped = step id -> its
---   actions this character does not see (a step's done-ness still counts them) }
-function Route.build(packId, char, dungeons)
-    local builder = NS.packs[packId]
-    if not builder then return nil end
-    local pack = builder()
-    local route = { id = packId, title = pack.title, steps = pack.steps, tasks = {}, raw = {}, rawIndex = {}, dropped = {} }
-    local rawIndex, step, visible = route.rawIndex, nil, false
+-- pack: the guide's tables (Loader), by default built here. Returns
+-- { id, title, steps, quests, tasks = visible rows in order, rawAt = their position in the
+--   whole pack, first / count = step id -> its first position there and its number of tasks,
+--   dropped = step id -> its actions this character does not see (a step's done-ness still
+--   counts them) }
+function Route.build(packId, char, dungeons, pack)
+    if not pack then
+        local builder = NS.packs[packId]
+        if not builder then return nil end
+        pack = builder()
+    end
+    local route = {
+        id = packId, title = pack.title, steps = pack.steps, quests = pack.quests or {},
+        tasks = {}, rawAt = {}, first = {}, count = {}, dropped = {},
+    }
+    local tasks, rawAt, first, count = route.tasks, route.rawAt, route.first, route.count
+    local step, visible = nil, false
     for i, t in ipairs(pack.tasks) do
         local id = t[T.STEP]
-        rawIndex[id .. "#" .. t[T.IDX]] = i
         if id ~= step then
             step = id
+            first[id] = i
             visible = matches(t[T.FILTER], char) and headVisible(pack.steps[id], dungeons)
         end
-        local row = visible and rowFor(t, char, route.dropped, route.tasks[#route.tasks])
+        count[id] = t[T.IDX]
+        local row = visible and rowFor(t, char, route.dropped, tasks[#tasks])
         if row then
-            route.tasks[#route.tasks + 1] = row
-            route.raw[row] = i
+            tasks[#tasks + 1] = row
+            rawAt[#tasks] = i
         end
     end
     -- A cursor saved on a step that is now part of another one.
     for id, head in pairs(pack.steps) do
         for _, old in ipairs(head.merged or {}) do
-            local key = old .. "#1"
-            if not rawIndex[key] then rawIndex[key] = rawIndex[id .. "#1"] end
+            if not first[old] then first[old], count[old] = first[id], 1 end
         end
     end
     return route
@@ -181,10 +189,11 @@ end
 -- Index of the task in the visible list; when it is hidden now, the next visible one.
 -- nil when the data no longer has that step.
 function Route.locate(route, stepId, idx)
-    local want = route.rawIndex[tostring(stepId) .. "#" .. tostring(idx)] or route.rawIndex[tostring(stepId) .. "#1"]
+    local want = stepId and route.first[stepId]
     if not want then return nil end
-    for i, t in ipairs(route.tasks) do
-        if route.raw[t] >= want then return i end
+    if type(idx) == "number" and idx >= 1 and idx <= route.count[stepId] then want = want + idx - 1 end
+    for i, raw in ipairs(route.rawAt) do
+        if raw >= want then return i end
     end
     return #route.tasks + 1
 end

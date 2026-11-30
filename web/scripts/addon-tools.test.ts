@@ -169,6 +169,19 @@ describe("installer", () => {
     expect(log).toContain("delete by hand if unused: ForeverGuide_Old");
   });
 
+  it("makes the copy of every module, off by default", () => {
+    write(join(source, "ForeverGuide_X/ForeverGuide_X.toc"), "## Interface: 1\n## Version: 2\n## LoadOnDemand: 1\n## X-ForeverGuide-Data: X\n\nData\\x.lua\n");
+    write(join(source, "ForeverGuide_X/Data/x.lua"), "x");
+    expect(install(source, game, true).join("\n")).toContain("would add ForeverGuide_All");
+    expect(tree(addons)).not.toContain("ForeverGuide_All");
+    install(source, game, false);
+    expect(tree(join(addons, "ForeverGuide_All"))).toEqual(["Data", "Data/x.lua", "ForeverGuide_All.toc"]);
+    const toc = readFileSync(join(addons, "ForeverGuide_All/ForeverGuide_All.toc"), "utf8").split("\n");
+    expect(toc).toEqual(expect.arrayContaining(["## Interface: 1", "## Version: 2", "## DefaultState: disabled", "Data\\x.lua"]));
+    expect(toc.join("\n")).not.toContain("LoadOnDemand");
+    expect(install(source, game, false).join("\n")).toContain("replace ForeverGuide_All");
+  });
+
   it("refuses a missing game folder, and a file in the way before changing anything", () => {
     expect(() => install(source, join(game, "nowhere"), false)).toThrow("No AddOns folder");
     writeFileSync(join(addons, "ForeverGuide_Test"), "a file");

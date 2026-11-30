@@ -13,7 +13,7 @@ import { isPassedStep } from "../src/lib/passedSteps.ts";
 import { ROUTE_CHAINS, startOf } from "../src/lib/routeChains.ts";
 import { isStepDone, NO_QUEST_STEPS, skipFlagsForGuide } from "../src/state/questProgress.ts";
 import { createProfileEvaluator, type VisibilityEvaluator } from "../src/state/visibility.ts";
-import { ADDON_DIR, ADDON_PACKS, buildAddonData, encodeAction, loadBuilt, renderFiles, type AddonData } from "./build-addon-data.ts";
+import { ADDON_DIR, ADDON_PACKS, ADDON_ROOT, buildAddonData, encodeAction, loadBuilt, modules, renderFiles, type AddonData } from "./build-addon-data.ts";
 import { loadBuildQuestDb } from "./build-data.ts";
 
 const LUA = ["lua5.1", "lua"].find((bin) => /Lua 5\.1/.test(`${spawnSync(bin, ["-v"]).stderr ?? ""}${spawnSync(bin, ["-v"]).stdout ?? ""}`));
@@ -90,7 +90,8 @@ run("addon conformance", () => {
   });
 
   it("the committed TOC lists the generated files", () => {
-    const toc = readFileSync(join(ADDON_DIR, "ForeverGuide.toc"), "utf8");
+    const tocs = ["", ...[...modules(data).keys()].map((m) => `_${m}`)].map((m) => `ForeverGuide${m}`);
+    const toc = tocs.map((n) => readFileSync(join(ADDON_ROOT, n, `${n}.toc`), "utf8")).join("\n");
     for (const id of ADDON_PACKS) expect(toc).toContain(`Data\\${id}.lua`);
   });
 

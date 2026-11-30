@@ -34,6 +34,7 @@ for case in io.lines(CASES) do
     load(ADDON .. "/Core.lua")
     load(DATA .. "/Index.lua")
     for _, id in ipairs(NS.data.order) do load(DATA .. "/" .. id .. ".lua") end
+    load(ADDON .. "/Loader.lua")
     load(ADDON .. "/Model/Route.lua")
     load(ADDON .. "/Model/Places.lua")
     load(ADDON .. "/Model/Progress.lua")

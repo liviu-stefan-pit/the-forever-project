@@ -1,0 +1,695 @@
+-- The perf gate of docs/FOREVER_GUIDE_ADDON_PLAN.md §9: counts, not clocks, so it cannot flake.
+--
+--   lua5.1 addon/ForeverGuide/tests/perf.lua [--times]
+--
+-- --times also prints desktop milliseconds; they decide nothing.
+
+local here = (arg and arg[0] or ""):match("^(.*)[/\\]") or "."
+local ROOT = here .. "/.."
+local TIMES = arg and arg[1] == "--times"
+
+local failures = 0
+local function check(cond, name)
+    io.write(cond and "PASS " or "FAIL ", name, "\n")
+    if not cond then failures = failures + 1 end
+end
+local function info(...) io.write("INFO ", string.format(...), "\n") end
+
+local function kb()
+    collectgarbage("collect")
+    collectgarbage("collect")
+    return collectgarbage("count")
+end
+
+-- Mock client. Nothing in it allocates while an update runs: timers sit in fixed arrays.
+local W, frames
+local calls, loose = 0, 0 -- client calls; those that are not about a quest in the log
+local frameMethods = {}
+frameMethods.__index = function(_, key)
+    return frameMethods[key] or (type(key) == "string" and key:match("^%u") and function() end) or nil
+end
+function frameMethods.SetScript(self, name, fn) self.scripts[name] = fn end
+function frameMethods.RegisterEvent(self, e) self.events[e] = true end
+function frameMethods.UnregisterEvent(self, e) self.events[e] = nil end
+function CreateFrame()
+    local f = setmetatable({ scripts = {}, events = {} }, frameMethods)
+    frames[#frames + 1] = f
+    return f
+end
+SlashCmdList = {}
+local said
+DEFAULT_CHAT_FRAME = { AddMessage = function(_, text) said = text end }
+local function other(v)
+    calls, loose = calls + 1, loose + 1
+    return v
+end
+UnitRace = function() return W.race, W.race end
+UnitClass = function() return W.class, W.class:upper() end
+UnitLevel = function() return other(W.level) end
+UnitXP = function() return other(0) end
+GetBindLocation = function() return other("Nowhere") end
+InCombatLockdown = function() return W.combat end
+UnitOnTaxi = function() return W.taxi end
+GetTime = function() return W.now end -- cheap and not about the quest log: not counted
+local timerAt, timerFn, timers = {}, {}, 0
+C_Timer = { After = function(s, fn)
+    timers = timers + 1
+    timerAt[timers], timerFn[timers] = W.now + s, fn
+end }
+local function about(q)
+    calls = calls + 1
+    if q and not W.log[q] then loose = loose + 1 end
+end
+local NONE = {}
+local entries = {}
+local function relist()
+    entries = {}
+    for q in pairs(W.log) do entries[#entries + 1] = q end
+end
+C_QuestLog = {
+    IsQuestFlaggedCompleted = function(q) about(q) return W.done[q] == true end,
+    GetLogIndexForQuestID = function(q) about(q) return W.log[q] and 1 or nil end,
+    ReadyForTurnIn = function(q) about(q) return W.log[q] ~= nil and W.log[q].ready == true end,
+    GetQuestObjectives = function(q)
+        about(q)
+        W.objectiveReads = W.objectiveReads + 1
+        return W.log[q] and W.log[q].objectives or NONE
+    end,
+    GetNumQuestLogEntries = function() about() return #entries, #entries end,
+    GetQuestIDForLogIndex = function(i) about(entries[i]) return entries[i] end,
+}
+C_AddOns = { LoadAddOn = function(name) return W.load(name) end, GetAddOnMetadata = function() return "1" end }
+local loadAddOn = C_AddOns.LoadAddOn
+
+local addon
+local function fire(event, ...)
+    for i = 1, #frames do
+        local f = frames[i]
+        if f.events[event] and f.scripts.OnEvent then f.scripts.OnEvent(f, event, ...) end
+    end
+end
+-- Every timer due within s seconds, in order; one frame each for those of 0 seconds.
+local ran
+local function wait(s)
+    local stop = W.now + s
+    ran = 0
+    while true do
+        local best
+        for i = 1, timers do
+            if timerAt[i] <= stop and (not best or timerAt[i] < timerAt[best]) then best = i end
+        end
+        if not best then break end
+        local fn = timerFn[best]
+        W.now = timerAt[best]
+        for i = best, timers - 1 do timerAt[i], timerFn[i] = timerAt[i + 1], timerFn[i + 1] end
+        timers = timers - 1
+        ran = ran + 1
+        fn()
+    end
+    W.now = stop
+end
+
+local FILES = {}
+for line in io.lines(ROOT .. "/ForeverGuide.toc") do
+    local file = line:gsub("\r$", ""):match("^(%w[^#]*%.lua)$")
+    if file then FILES[#FILES + 1] = (file:gsub("\\", "/")) end
+end
+
+-- A fresh client with only the core loaded.
+local function core(opts)
+    W = { now = 0, done = {}, log = {}, race = "Orc", class = "Warrior", level = 1, loaded = {}, objectiveReads = 0 }
+    for k, v in pairs(opts or {}) do W[k] = v end
+    frames, addon, timers = {}, {}, 0
+    relist()
+    ForeverGuideDB, ForeverGuideCharDB, ForeverGuideNS = {}, W.saved, nil
+    C_AddOns.LoadAddOn = W.mode ~= "all" and loadAddOn or nil
+    for _, file in ipairs(FILES) do assert(loadfile(ROOT .. "/" .. file))("ForeverGuide", addon) end
+    W.modules = dofile(here .. "/modules.lua")(ROOT, addon.data)
+    W.load = function(name)
+        if name ~= "ForeverGuide_Commands" then W.loaded[#W.loaded + 1] = name:sub(14) end
+        return W.modules.load(name)
+    end
+    if W.mode == "all" then W.modules.loadAll() end
+    fire("ADDON_LOADED", "ForeverGuide")
+end
+local function enter()
+    fire("PLAYER_ENTERING_WORLD")
+    fire("QUEST_LOG_UPDATE")
+    wait(6)
+end
+local function login(opts)
+    core(opts)
+    enter()
+end
+
+-- Core at login ------------------------------------------------------------------------
+
+-- Lets go of everything the last addon is held by.
+local function clear()
+    W, frames, addon, entries, timers, said = nil, nil, nil, {}, 0, nil
+    for i = 1, #timerFn do timerFn[i] = nil end
+    for i = 1, #timerAt do timerAt[i] = nil end
+    ForeverGuideNS, ForeverGuideDB, ForeverGuideCharDB, SlashCmdList = nil, nil, nil, {}
+    ForeverGuide_OnAddonCompartmentClick = nil
+end
+clear()
+local empty = kb()
+core()
+W.modules = nil
+local coreKB = kb() - empty
+do
+    local before = kb()
+    local index = {}
+    assert(loadfile(ROOT .. "/Data/Index.lua"))("ForeverGuide", index)
+    local indexKB = kb() - before
+    info("index %.1f KB, core with index %.0f KB, no module loaded", indexKB, coreKB)
+    check(indexKB < 20, "index under 20 KB")
+    -- Over its 150 KB on a 64-bit Lua, which is what the game and CI have (plan §9): the ceiling only
+    -- guards against it getting worse.
+    check(coreKB < 170, "core and index under 170 KB (budget 150)")
+    check(#index.data.order == 13 and index.data.quests == nil, "the index has no quest meta")
+end
+check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded with the core")
+
+-- Modules per character ------------------------------------------------------------------
+
+for _, case in ipairs({ { "Orc", 1, "Durotar" }, { "Tauren", 1, "Mulgore" }, { "Undead", 1, "Tirisfal" }, { "Skyborne", 1, "Zephras" },
+    { "Orc", 13, "Barrens" }, { "Orc", 21, "20_25" }, { "Orc", 26, "25_30" }, { "Orc", 31, "30_35" }, { "Orc", 39, "35_40" } }) do
+    login({ race = case[1], level = case[2] })
+    check(table.concat(W.loaded, " ") == case[3] and addon.Progress.route() ~= nil,
+        case[1] .. " " .. case[2] .. " loads " .. case[3] .. " and no other module (" .. table.concat(W.loaded, " ") .. ")")
+end
+
+-- One stage a frame: module, tables, opening, first update.
+core({ race = "Orc" })
+fire("PLAYER_ENTERING_WORLD")
+fire("QUEST_LOG_UPDATE")
+wait(0.1)
+do
+    local stages = {}
+    local step = addon.Loader.step
+    addon.Loader.step = function()
+        stages[#stages + 1] = addon.Loader.stage()
+        step()
+    end
+    wait(0.3)
+    check(table.concat(stages, " ") == "1 2 3 4", "a guide arrives over four frames (" .. table.concat(stages, " ") .. ")")
+end
+
+-- Memory of every guide, alone and with the next one ----------------------------------------
+
+local LIMIT = 700
+local active = {}
+local function play(onGuide, opts)
+    login(opts)
+    local lastId, lastTask, rounds
+    rounds = 0
+    while addon.Progress.current() and rounds < 4000 do
+        rounds = rounds + 1
+        local t, route = addon.Progress.current(), addon.Progress.route()
+        if route.id ~= lastId then
+            lastId = route.id
+            onGuide(route, false)
+        end
+        W.objectiveReads = 0
+        if t[11] and math.floor(t[11]) > W.level then
+            W.level = math.floor(t[11])
+            fire("PLAYER_LEVEL_UP", W.level)
+        end
+        if t == lastTask then
+            addon.runCommand("done")
+        else
+            for _, a in ipairs(t[7]) do
+                local q = (a[1] == "A" or a[1] == "T" or a[1] == "C") and a[2] or (a[1] == "I" and a[4]) or nil
+                if a[1] == "A" and not W.done[q] then
+                    W.log[q] = { objectives = {} }
+                elseif a[1] == "T" then
+                    W.log[q], W.done[q] = nil, true
+                    fire("QUEST_TURNED_IN", q)
+                elseif q and not W.done[q] then
+                    W.log[q] = { ready = true, objectives = {} }
+                elseif a[1] == "X" and W.level <= a[2] then
+                    W.level = a[2] + 1
+                    fire("PLAYER_LEVEL_UP", W.level)
+                end
+            end
+            relist()
+            fire("QUEST_LOG_UPDATE")
+        end
+        lastTask = t
+        wait(3)
+        local built = addon.Loader.list()
+        if #built > 1 then onGuide(addon.Progress.route(), true) end
+        W.most = math.max(W.most or 0, #built)
+    end
+    return rounds
+end
+
+for _, mode in ipairs({ "demand", "all" }) do
+    for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
+        for _, dungeons in ipairs({ false, true }) do
+            clear()
+            local base = kb()
+            local at, order, peak, peakIn, opened = {}, {}, 0, nil, {}
+            local world -- the mock's own bookkeeping grows with the quests done: not the addon's
+            local rounds = play(function(route, two)
+                local key = route.id .. (two and "+" or "")
+                if opened[key] then return end
+                opened[key] = true
+                local log, done = W.log, W.done
+                local mine = kb()
+                world = 0
+                -- Weigh the mock's tables by leaving them out for a moment.
+                W.log, W.done, entries = {}, {}, {}
+                local copyLog, copyDone = {}, {}
+                for q, v in pairs(log) do copyLog[q] = v end
+                for q, v in pairs(done) do copyDone[q] = v end
+                local before = kb()
+                log, done = nil, nil
+                world = before - kb()
+                W.log, W.done = copyLog, copyDone
+                relist()
+                mine = mine - base - world
+                if mine > peak then peak, peakIn = mine, key end
+                if not two then
+                    order[#order + 1] = route.id
+                    at[route.id] = mine
+                end
+            end, { race = race, mode = mode, saved = { dungeons = dungeons } })
+            local built, ahead = addon.Loader.list()
+            local label = race .. (dungeons and " with dungeons" or "") .. ", " .. mode
+            check(addon.Progress.finished(), label .. " plays 1-40")
+            -- A client that cannot load on demand has to keep the builders of every guide ahead: over the
+            -- budget until they are used up (plan §9). 1150 KB only guards against it getting worse.
+            check(peak < (mode == "demand" and LIMIT or 1150), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
+            check(W.most <= 2, label .. ": never more than two guides built (" .. tostring(W.most) .. ")")
+            check(#ahead == 0 and #built <= 2, label .. ": no guide left behind at the end")
+            if mode == "demand" then
+                for _, id in ipairs(order) do active[id] = math.max(active[id] or 0, at[id]) end
+            end
+            local rest = {}
+            for _, id in ipairs(order) do rest[#rest + 1] = string.format("%.0f", at[id]) end
+            info("%s: %d rounds, KB at each guide's start: %s", label, rounds, table.concat(rest, " "))
+        end
+    end
+end
+for _, id in ipairs(addon.data.order) do
+    check(active[id] ~= nil and active[id] < LIMIT, string.format("%s: %.0f KB", id, active[id] or -1))
+end
+
+-- Growth per finished guide: the last guide after playing the whole chain in one session, against
+-- the same guide, character and quests after a fresh login.
+for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
+    local function weigh()
+        addon.Progress.forgetPrevious()
+        W.modules, W.load = nil, nil
+        return kb()
+    end
+    local function copy(v)
+        if type(v) ~= "table" then return v end
+        local out = {}
+        for k, x in pairs(v) do out[k] = copy(x) end
+        return out
+    end
+    clear()
+    play(function() end, { race = race })
+    local n = #addon.data.chains[addon.data.starts[race]] - 1
+    local saved = copy({ char = addon.char, done = W.done, log = W.log, level = W.level })
+    local played = weigh()
+    local builtPlayed = #addon.Loader.list()
+    clear()
+    login({ race = race, level = saved.level, done = saved.done, log = saved.log, saved = saved.char })
+    local now = weigh()
+    local growth = (played - now) / n
+    info("%s: %.1f KB a finished guide", race, growth)
+    check(#addon.Loader.list() == builtPlayed and growth < 20 and growth > -20, race .. ": memory growth per finished guide within 20 KB")
+end
+
+-- Updates ----------------------------------------------------------------------------------
+
+local FIRST = { ["barrens-12-20"] = "barrens-12-20:117", ["horde-20-40-05-desolace"] = "horde-20-40-05-desolace:arrive" }
+
+-- 20 quests of the guide in the log, the player in the middle of it.
+local function busy(id, mode)
+    login({ race = "Orc", level = addon.data.packs[id][2], mode = mode,
+        saved = { joinedLevel = 1, cursor = id ~= "durotar-1-12" and { pack = id, step = FIRST[id], idx = 1 } or nil } })
+    wait(3)
+    local n, route = 0, addon.Progress.route()
+    for _, t in ipairs(route.tasks) do
+        for _, a in ipairs(t[7]) do
+            if a[1] == "A" and n < 20 and not W.log[a[2]] then
+                n = n + 1
+                W.log[a[2]] = { objectives = { { finished = false, numFulfilled = 0, numRequired = 10 } } }
+            end
+        end
+    end
+    relist()
+    fire("QUEST_LOG_UPDATE")
+    wait(3)
+    -- Let the second look at quests that went missing run out.
+    for _ = 1, 70 do
+        fire("QUEST_LOG_UPDATE")
+        wait(1.5)
+    end
+    return addon.Progress.route(), n
+end
+
+local function garbage(fn)
+    collectgarbage("collect")
+    collectgarbage("stop")
+    local before = collectgarbage("count")
+    fn()
+    local grew = collectgarbage("count") - before
+    collectgarbage("restart")
+    return grew * 1024
+end
+
+local function unchanged()
+    fire("QUEST_LOG_UPDATE")
+    wait(1.2)
+end
+
+for _, id in ipairs({ "durotar-1-12", "barrens-12-20", "horde-20-40-05-desolace" }) do
+    local route, n = busy(id)
+    local P = addon.Progress
+    check(route.id == id and n >= 15, id .. " is the guide, " .. n .. " quests in the log")
+    local count = P.count
+    unchanged()
+    calls, loose = 0, 0
+    local touched = P.touched
+    local bytes = garbage(function() for _ = 1, 100 do unchanged() end end)
+    info("%s: unchanged update %.1f client calls, %.2f not about a quest in the log, %.2f bytes", id, calls / 100, loose / 100, bytes / 100)
+    check(P.count == count and P.touched == touched, id .. ": an unchanged update touches no task")
+    check(bytes == 0, id .. ": an unchanged update allocates nothing (" .. bytes .. " bytes in 100)")
+    check(loose == 0, id .. ": an unchanged update asks only about quests in the log")
+    check(calls / 100 <= 3 * n + 1, id .. ": at most three calls a logged quest")
+
+    -- More than one update a second: objectives are read once a second at most.
+    W.objectiveReads = 0
+    local from = W.now
+    for _ = 1, 50 do
+        fire("QUEST_LOG_UPDATE")
+        wait(0.25)
+    end
+    local most = math.ceil(W.now - from + 1) * n
+    check(W.objectiveReads <= most, id .. ": objectives read at most once a second a quest (" .. W.objectiveReads .. " of " .. most .. ")")
+    wait(3)
+
+    -- 500 events with nothing new must not grow the heap.
+    local grew = garbage(function()
+        for _ = 1, 500 do
+            fire("QUEST_LOG_UPDATE")
+            fire("UNIT_QUEST_LOG_CHANGED", "player")
+        end
+        wait(3)
+    end)
+    check(grew == 0, id .. ": 500 bursts of events allocate nothing (" .. grew .. ")")
+
+    -- A kill: counts move, no state does. Then the objective is finished.
+    local q
+    for _, t in ipairs(route.tasks) do
+        for _, a in ipairs(t[7]) do if a[1] == "C" and W.log[a[2]] and not q then q = a[2] end end
+    end
+    local tasks = 0
+    for _, t in ipairs(route.tasks) do
+        local mine = false
+        for _, a in ipairs(t[7]) do
+            local aq = (a[1] == "A" or a[1] == "T" or a[1] == "C") and a[2] or (a[1] == "I" and a[4])
+            local m = aq and route.quests[aq]
+            if aq == q or (m and m[7] == q) then mine = true end
+            for _, x in ipairs(m and m[6] or {}) do if x == q then mine = true end end
+        end
+        if mine then tasks = tasks + 1 end
+    end
+    W.log[q].objectives[1].numFulfilled = 3
+    touched, count = P.touched, P.count
+    bytes = garbage(unchanged)
+    check(P.touched == touched and P.count == count and bytes == 0, id .. ": a kill that finishes nothing touches no task, allocates nothing")
+    W.log[q].objectives[1].numFulfilled = 10
+    unchanged()
+    check(P.count == count + 1 and P.touched - touched <= tasks,
+        string.format("%s: a finished objective touches only that quest's tasks (%d of %d, %d tasks in the guide)", id, P.touched - touched, tasks, #route.tasks))
+
+    -- Ten accepts in a row.
+    local more = 0
+    for _, t in ipairs(route.tasks) do
+        for _, a in ipairs(t[7]) do
+            if a[1] == "A" and not W.log[a[2]] and not W.done[a[2]] and more < 10 then
+                more = more + 1
+                W.log[a[2]] = { objectives = {} }
+                relist()
+                fire("QUEST_ACCEPTED", a[2])
+                fire("QUEST_LOG_UPDATE")
+            end
+        end
+    end
+    count = P.count
+    wait(1.2)
+    check(P.count == count + 1, id .. ": " .. more .. " accepts are one recompute")
+    wait(5)
+    if TIMES then
+        local recompute = P.recompute
+        local log, ids = W.log, entries
+        for _, size in ipairs({ 0, 5, 10, 20 }) do
+            W.log, entries = {}, {}
+            for i = 1, size do W.log[ids[i]], entries[i] = log[ids[i]], ids[i] end
+            for _ = 1, 100 do
+                W.now = W.now + 2
+                recompute()
+            end
+            local start = os.clock()
+            for _ = 1, 20000 do
+                W.now = W.now + 2
+                recompute()
+            end
+            info("TIME %s unchanged, %d quests in the log %.4f ms", id, size, (os.clock() - start) * 1000 / 20000)
+        end
+        W.log, entries = log, ids
+        recompute(true)
+        local n2, start = 5000, os.clock()
+        for _ = 1, n2 do
+            W.now = W.now + 2
+            recompute()
+        end
+        info("TIME %s unchanged, 30 quests in the log %.4f ms", id, (os.clock() - start) * 1000 / n2)
+        start = os.clock()
+        for i = 1, n2 do
+            W.now = W.now + 2
+            W.log[q].ready = i % 2 == 0
+            recompute()
+        end
+        info("TIME %s one quest changed %.4f ms", id, (os.clock() - start) * 1000 / n2)
+        start = os.clock()
+        for _ = 1, 200 do recompute(true) end
+        info("TIME %s everything read again %.3f ms", id, (os.clock() - start) * 1000 / 200)
+    end
+end
+
+-- Other events ---------------------------------------------------------------------------
+
+do
+    local P = addon.Progress
+    timers = 0
+    local bytes = garbage(function()
+        for _ = 1, 500 do fire("UNIT_QUEST_LOG_CHANGED", "party1") end
+    end)
+    check(timers == 0 and bytes == 0, "the quest logs of others start nothing")
+    local idle = 0
+    for _, f in ipairs(frames) do if f.scripts.OnUpdate then idle = idle + 1 end end
+    wait(10)
+    check(idle == 0 and timers == 0, "idle: no OnUpdate and no timer running")
+end
+
+-- Nothing loads in a fight, on a taxi or right after a loading screen unless it was asked for ---------
+
+do
+    core({ race = "Orc", combat = true })
+    enter()
+    check(#W.loaded == 0 and addon.Progress.route() == nil, "login in a fight loads nothing")
+    W.combat = false
+    fire("PLAYER_REGEN_ENABLED")
+    wait(1)
+    check(addon.Progress.route() ~= nil, "and loads when the fight is over")
+
+    -- The last steps of Durotar: the Barrens are ahead.
+    local function late(combat, taxi)
+        login({ race = "Orc" })
+        local tasks = addon.Progress.route().tasks
+        local t = tasks[#tasks - 1]
+        addon.char.cursor = { pack = "durotar-1-12", step = t[1], idx = t[2] }
+        local char = addon.char
+        core({ race = "Orc", saved = char })
+        fire("PLAYER_ENTERING_WORLD")
+        fire("QUEST_LOG_UPDATE")
+        wait(0.5)
+        W.combat, W.taxi = combat, taxi
+    end
+    late(false, false)
+    check(#W.loaded == 1, "nothing loads ahead right after a loading screen")
+    wait(3)
+    check(#W.loaded == 2 and W.loaded[2] == "Barrens", "then the next module does")
+    late(true, false)
+    wait(5)
+    check(#W.loaded == 1, "nothing loads ahead in a fight")
+    W.combat = false
+    fire("PLAYER_REGEN_ENABLED")
+    wait(1)
+    check(#W.loaded == 2, "after it, it does")
+    late(false, true)
+    wait(5)
+    check(#W.loaded == 1, "nothing loads ahead on a taxi")
+    W.taxi = false
+    fire("PLAYER_CONTROL_GAINED")
+    wait(1)
+    check(#W.loaded == 1, "nor at the landing")
+    wait(2)
+    check(#W.loaded == 2, "but soon after it")
+
+    -- The route goes on in a guide that is not here: it waits for the end of the fight.
+    late(true, false)
+    addon.char.cursor.finished = true
+    addon.Progress.recompute(true)
+    wait(3)
+    check(#W.loaded == 1 and addon.Progress.current() == nil and not addon.Progress.finished(), "the next guide is not loaded in a fight")
+    local id, why = addon.Progress.loading()
+    check(id == "barrens-12-20" and why == "combat", "and says what it waits for")
+    W.combat = false
+    fire("PLAYER_REGEN_ENABLED")
+    wait(1)
+    check(addon.Progress.route().id == "barrens-12-20" and addon.Progress.current() ~= nil, "then the route goes on")
+
+    -- Asked for by the player: also in a fight.
+    login({ race = "Orc" })
+    W.combat = true
+    addon.runCommand("level 31")
+    wait(1)
+    check(addon.Progress.route().id == "horde-20-40-05-desolace" and table.concat(W.loaded, " ") == "Durotar 30_35",
+        "/fg level loads the one module it needs, also in a fight (" .. table.concat(W.loaded, " ") .. ")")
+    -- Back: the guide left last is still there. One left before that needs a /reload, which remembers.
+    W.combat = false
+    addon.runCommand("level 38")
+    wait(1)
+    local all, say = "", addon.msg
+    addon.msg = function(text) all = all .. text end
+    addon.runCommand("level 2")
+    addon.msg = say
+    wait(1)
+    check(addon.Loader.reloadFor == "durotar-1-12" and all:find("/reload", 1, true) ~= nil and addon.Progress.current() ~= nil,
+        "a dropped guide asks for a /reload and the current one stays")
+    local char = addon.char
+    login({ race = "Orc", saved = char })
+    check(addon.Progress.route().id == "durotar-1-12" and table.concat(W.loaded, " ") == "Durotar" and addon.char.startLevel == nil,
+        "after the /reload it is built first")
+end
+
+-- Loading on demand does not work ------------------------------------------------------------
+
+do
+    -- The client refuses: the copy of everything is switched on, one /reload later it works.
+    local enabled
+    C_AddOns.EnableAddOn = function(name) enabled = name end
+    C_AddOns.GetAddOnInfo = function(name) return name, name, "", false, "DISABLED" end
+    core({ race = "Orc" })
+    W.load = function() return nil, "ERROR" end
+    enter()
+    check(enabled == "ForeverGuide_All" and said:find("/reload", 1, true) ~= nil, "no loading on demand: the copy of everything is switched on")
+    check(addon.Progress.route() == nil and addon.Progress.current() == nil, "nothing is shown until then")
+    local db = ForeverGuideDB
+    core({ race = "Orc" })
+    ForeverGuideDB.loader = db.loader
+    W.load = function() error("not asked") end
+    W.modules.loadAll()
+    enter()
+    check(addon.Progress.route().id == "durotar-1-12" and addon.Loader.mode() == "all", "after the /reload it plays from the copy")
+    check(addon.packs["mulgore-1-12"] == nil and addon.packs["barrens-12-20"] ~= nil, "guides off this character's chain are dropped")
+
+    -- A module switched off in the AddOns list is switched on.
+    enabled = nil
+    core({ race = "Orc" })
+    local load = W.load
+    W.load = function(name)
+        if enabled ~= name then return nil, "DISABLED" end
+        return load(name)
+    end
+    enter()
+    check(enabled == "ForeverGuide_Durotar" and addon.Progress.route() ~= nil, "a switched off module is switched on")
+
+    -- The copy is loaded although loading on demand works: it is not used and does not stay.
+    C_AddOns.IsAddOnLoaded = function(name) return name == "ForeverGuide_All" end
+    core({ race = "Orc" })
+    W.modules.loadAll()
+    enter()
+    check(addon.Loader.mode() == "demand" and next(addon.packs) == nil, "with both, guides still load one by one")
+    -- ... and when it then fails, the copy is used at once.
+    core({ race = "Orc" })
+    W.modules.loadAll()
+    W.load = function() return nil, "ERROR" end
+    enter()
+    check(addon.Loader.mode() == "all" and addon.Progress.route().id == "durotar-1-12", "and the copy steps in when that fails")
+    C_AddOns.IsAddOnLoaded = nil
+
+    -- Nothing installed.
+    C_AddOns.GetAddOnInfo = function(name) return name, nil, nil, false, "MISSING" end
+    core({ race = "Orc" })
+    W.load = function() return nil, "MISSING" end
+    enter()
+    check(said:find("ForeverGuide_Durotar installed", 1, true) ~= nil and addon.Progress.route() == nil, "missing data is named")
+    fire("QUEST_LOG_UPDATE")
+    wait(1)
+    addon.runCommand("status")
+    C_AddOns.EnableAddOn, C_AddOns.GetAddOnInfo = nil, nil
+end
+
+-- /fg perf -----------------------------------------------------------------------------------
+
+do
+    login({ race = "Orc" })
+    local P, L = addon.Progress, addon.Loader
+    local recompute, loaderStep = P.recompute, L.step
+    addon.runCommand("perf")
+    check(P.recompute == recompute and not addon.Perf.on, "off by default")
+    addon.runCommand("perf on")
+    check(not addon.Perf.on, "a client without the timer says so")
+    local ms = 0
+    debugprofilestop = function()
+        ms = ms + 0.5
+        return ms
+    end
+    addon.runCommand("perf on")
+    check(addon.Perf.on and P.recompute ~= recompute, "on: the functions are timed")
+    fire("QUEST_LOG_UPDATE")
+    wait(1)
+    addon.runCommand("level 31")
+    wait(1)
+    local r = addon.Perf.report()
+    check(r.sections.update.n >= 1 and r.sections["load module"].max == 0.5 and r.sections["build guide"] and r.worst >= 0.5,
+        "sections and worst frame")
+    check(r.mode == "demand" and r.modules[2] == "30_35" and #r.built >= 1, "modules and guides")
+    addon.runCommand("perf")
+    addon.runCommand("perf off")
+    check(P.recompute == recompute and L.step == loaderStep, "off: the functions themselves are back, so it costs nothing")
+    debugprofilestop = nil
+end
+
+-- A throttled objective is read when its second is over.
+do
+    busy("durotar-1-12")
+    local P = addon.Progress
+    local q
+    for _, t in ipairs(P.route().tasks) do
+        for _, a in ipairs(t[7]) do if a[1] == "C" and not a[3] and W.log[a[2]] and not q then q = a[2] end end
+    end
+    if not q then for id in pairs(W.log) do q = q or id end end
+    fire("QUEST_LOG_UPDATE")
+    wait(0.3)
+    local count = P.count
+    W.log[q].objectives[1].numFulfilled = 10
+    fire("QUEST_LOG_UPDATE")
+    wait(0.3)
+    check(P.count == count, "objectives read less than a second ago are not read again")
+    wait(1.2)
+    check(P.count == count + 1, "but without another event when the second is over")
+end
+
+io.write(failures == 0 and "OK\n" or ("FAILED " .. failures .. "\n"))
+os.exit(failures == 0 and 0 or 1)

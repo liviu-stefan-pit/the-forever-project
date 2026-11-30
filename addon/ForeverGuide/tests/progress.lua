@@ -1,8 +1,9 @@
 -- ForeverGuide progress tests (plan §7.4, §7.5, §12). Run by tests/run.lua.
 -- Each case is a fresh login: the addon is loaded into a new namespace against a
--- scripted quest log and a fake clock.
+-- scripted quest log and a fake clock. mode: "demand" (modules through LoadAddOn, the client
+-- lists its quest log) or "all" (builders registered at login, it does not).
 
-return function(ROOT, tocFiles, check, widget)
+return function(ROOT, tocFiles, check, widget, mode)
     local W -- the world of the current case
 
     local realCreateFrame = CreateFrame
@@ -26,6 +27,16 @@ return function(ROOT, tocFiles, check, widget)
         ReadyForTurnIn = function(q) return W.log[q] ~= nil and W.log[q].ready == true end,
         GetQuestObjectives = function(q) return W.log[q] and W.log[q].objectives or {} end,
     }
+    if mode == "demand" then
+        local ids = {}
+        C_QuestLog.GetNumQuestLogEntries = function()
+            ids = {}
+            for q in pairs(W.log) do ids[#ids + 1] = q end
+            return #ids, #ids
+        end
+        C_QuestLog.GetQuestIDForLogIndex = function(i) return ids[i] end
+    end
+    C_AddOns.LoadAddOn = mode == "demand" and function(name) return W.load(name) end or nil
     C_Timer = { After = function(s, fn) W.timers[#W.timers + 1] = { at = W.now + s, fn = fn } end }
 
     local function fire(event, ...)
@@ -84,32 +95,46 @@ return function(ROOT, tocFiles, check, widget)
         ForeverGuideDB, ForeverGuideCharDB = saved and saved.db, saved and saved.char
         NS = {}
         for _, file in ipairs(tocFiles()) do
-            if not file:match("^Data/") or W.realData then
+            if file ~= "Data/Index.lua" or W.realData then
                 assert(loadfile(ROOT .. "/" .. file))("ForeverGuide", NS)
             end
         end
-        if not W.realData then
+        if W.realData then
+            local Modules = dofile(ROOT .. "/tests/modules.lua")(ROOT, NS.data)
+            W.load = Modules.load
+            if mode == "all" then Modules.loadAll() end
+        else
             NS.data = {
-                quests = quests(),
                 starts = { Orc = "p1", Undead = "p1", Tauren = "q1" },
                 chains = { p1 = { "p1", "p2" }, q1 = { "q1", "p2" } },
                 handoff = "handoff",
-                packs = { p1 = { "One", 1, 10, "p2", 0 }, q1 = { "Other", 1, 10, "p2", 0 }, p2 = { "Two", 10, 20, "handoff", 0 } },
+                packs = { p1 = { "One", 1, 10, "p2", 0, "p1" }, q1 = { "Other", 1, 10, "p2", 0, "q1" }, p2 = { "Two", 10, 20, "handoff", 0, "p2" } },
             }
             local tasks = W.tasks or defaultTasks()
-            NS.packs = {
-                p1 = function() return { title = "One", steps = W.steps or {}, tasks = tasks } end,
+            local builders = {
+                p1 = function() return { title = "One", steps = W.steps or {}, tasks = tasks, quests = quests() } end,
                 q1 = function()
                     local first = t("q", 1, { { "A", 20 } })
                     first[1] = "q1:q"
-                    return { title = "Other", steps = {}, tasks = { first } }
+                    return { title = "Other", steps = {}, tasks = { first }, quests = quests() }
                 end,
                 p2 = function()
                     local last = t("z", 1, { { "A", 20 } })
                     last[1] = "p2:z"
-                    return { title = "Two", steps = {}, tasks = { last } }
+                    return { title = "Two", steps = {}, tasks = { last }, quests = quests() }
                 end,
             }
+            local commands = dofile(ROOT .. "/tests/modules.lua")(ROOT, { order = {} }).commands
+            if mode == "all" then
+                NS.packs = builders
+                commands()
+            end
+            W.load = function(name)
+                if name == "ForeverGuide_Commands" then return commands() end
+                local id = name:match("^ForeverGuide_(.+)$")
+                NS.packs[id] = builders[id]
+                return true
+            end
         end
         fire("ADDON_LOADED", "ForeverGuide")
     end
@@ -167,7 +192,12 @@ return function(ROOT, tocFiles, check, widget)
     local function is(got, want, name)
         check(got == want, "progress: " .. name .. (got == want and "" or (" (got " .. tostring(got) .. ", want " .. tostring(want) .. ")")))
     end
-    local function cmd(s) SlashCmdList.FOREVERGUIDE(s) end
+    -- A guide that has to load first is there some frames later; one that was dropped, after a /reload.
+    local function cmd(s)
+        SlashCmdList.FOREVERGUIDE(s)
+        wait(0)
+        if NS.Loader.reloadFor then relog() end
+    end
 
     -- Accept, objectives and turn-in tick the right tasks ---------------------------
     login()
@@ -430,6 +460,7 @@ return function(ROOT, tocFiles, check, widget)
     is(list(), "e.1 f.1 h.1", "a negated term with race and class hides only that pair")
     login({ tasks = filtered(), race = "Human" })
     check(NS.Progress.route() == nil, "progress: no start for an unknown race")
+    if mode == "demand" then W.load("ForeverGuide_p1") end
     local build = NS.Route.build("p1", { race = "Human", class = "Rogue" }, false)
     local names2 = {}
     for _, task in ipairs(build.tasks) do names2[#names2 + 1] = task[8] end

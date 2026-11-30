@@ -15,7 +15,7 @@ photographed: a small window in the game asks one thing at a time and writes the
    It copies the ForeverGuide folders into the game and changes nothing else.
 3. Start the game. On the character screen click **AddOns** and make sure **ForeverGuide**, **ForeverGuide test recorder**
    and the two **ForeverGuide test load** entries are ticked. If they are marked as out of date, also tick *Load out of
-   date AddOns*.
+   date AddOns*. Leave **ForeverGuide data: all guides** unticked; the other *ForeverGuide* lines stay ticked.
 
 ## 2. Which characters
 
@@ -72,6 +72,21 @@ By itself: client build (`p3.client`), guide and character (`p3.guide`), race to
 (`p3.rects.1-20`, `p3.rects.20-40`, `p3.rect.2548`, `p3.rect.2521`, `p3.rect.darkspear`), position (`p3.position.here`),
 client calls (`p3.api.*`), events (`p3.events`), minimap radius (`p3.minimap`), memory (`p3.memory`). Lua errors of the
 guide are collected the whole time. For the minimap reading the zoom jumps for an instant and goes back.
+
+### Phase 4: speed, memory and loading
+
+| # | Check | Who | You do | Should happen |
+|---|---|---|---|---|
+| 1 | `p4.load.login` Loading the guide at login | Horde | Wait a few seconds, out of combat | Done by itself: no step over 4 ms, 15 ms together |
+| 2 | `p4.memory` Memory with a guide in use | Horde, every character | Nothing | Done by itself: under 700 KB |
+| 3 | `p4.update` Update when nothing changed | Horde, every character | Stand still, quests in the log | Done by itself: under 0.02 ms |
+| 4 | `p4.frame` Worst frame while playing | Horde | Take, do and hand in quests, with a fight among them | No stutter; no frame over 4 ms |
+| 5 | `p4.load.calm` Loading a real guide | Horde | Stand somewhere safe | Done by itself: module and tables under 4 ms each |
+| 6 | `p4.load.combat` The same during a fight | Horde | Fight an easy monster | No stutter |
+| 7 | `p4.login.combat` Reload during a fight | Horde | Type `/reload` in a fight, then finish the fight | The guide loads only after the fight |
+
+By itself: the calls the fast ways need (`p4.api`; the slower ways are used when one is missing) and memory at login
+(`p4.memory.core`). Best on characters of about level 5, 15, 25 and 35: memory and update cost are asked on each.
 
 ## For Claude
 

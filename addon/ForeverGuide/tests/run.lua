@@ -132,6 +132,11 @@ for _, file in ipairs(tocFiles()) do
     chunk("ForeverGuide", NS)
 end
 
+local Modules = dofile(here .. "/modules.lua")(ROOT, NS.data)
+C_AddOns.LoadAddOn = Modules.load
+Modules.loadAll()
+NS.data.quests = Modules.quests(NS.packs)
+
 -- Saved variables: a partial table from an earlier session keeps its values.
 ForeverGuideDB = { minimap = { angle = 45 }, scale = 1.2, routeStyle = "speedrun", version = 1 }
 ForeverGuideCharDB = nil
@@ -221,9 +226,9 @@ if #packIds > 0 then
     collectgarbage("collect")
     local packsKB = collectgarbage("count") - before
     local dataKB = 0
-    for _, file in ipairs(tocFiles()) do
-        if file:match("^Data/") then
-            local f = assert(io.open(ROOT .. "/" .. file, "rb"))
+    for _, name in ipairs(Modules.names) do
+        for _, path in ipairs(Modules.files(name)) do
+            local f = assert(io.open(path, "rb"))
             dataKB = dataKB + #f:read("*a") / 1024
             f:close()
         end
@@ -235,7 +240,12 @@ if #packIds > 0 then
     check(type(q) == "table" and type(q[1]) == "number", "quest meta for A Rogue's Deal (8)")
 end
 
-dofile(here .. "/progress.lua")(ROOT, tocFiles, check, widget)
+-- The same tests twice: modules on demand and a client that lists its quest log, then every
+-- builder there at login and a client that cannot list it.
+for _, mode in ipairs({ "demand", "all" }) do
+    io.write("INFO loading: ", mode, "\n")
+    dofile(here .. "/progress.lua")(ROOT, tocFiles, check, widget, mode)
+end
 
 io.write(failures == 0 and "OK\n" or ("FAILED " .. failures .. "\n"))
 os.exit(failures == 0 and 0 or 1)

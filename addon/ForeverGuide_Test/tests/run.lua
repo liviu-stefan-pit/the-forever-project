@@ -81,6 +81,15 @@ end
 
 local RECT = { [1411] = true, [2548] = true, [2521] = true }
 
+local function tocFiles(dir, name)
+    local files = {}
+    for line in io.lines(dir .. "/" .. name .. ".toc") do
+        local file = line:gsub("\r$", ""):match("^(%w[^#]*%.lua)$")
+        if file then files[#files + 1] = (file:gsub("\\", "/")) end
+    end
+    return files
+end
+
 -- A client with a character and no saved variables.
 local function client(char)
     M = { frames = {}, timers = {}, zoom = 2, combat = false, taxi = false, map = char.map or 1411, reloads = 0, errorHandler = function() end }
@@ -155,21 +164,18 @@ local function client(char)
         IsAddOnLoaded = function(n) return loaded[n] or false end,
         LoadAddOn = function(n)
             loaded[n] = true
-            assert(loadfile(ROOT .. "/../" .. n .. "/Marker.lua"))(n, {})
+            if n:find("^ForeverGuide_Test") then
+                assert(loadfile(ROOT .. "/../" .. n .. "/Marker.lua"))(n, {})
+            else
+                for _, file in ipairs(tocFiles(ROOT .. "/../" .. n, n)) do assert(loadfile(ROOT .. "/../" .. n .. "/" .. file))(n, {}) end
+            end
             fire("ADDON_LOADED", n)
             return true
         end,
     }
 end
 
-local function tocFiles(dir, name)
-    local files = {}
-    for line in io.lines(dir .. "/" .. name .. ".toc") do
-        local file = line:gsub("\r$", ""):match("^(%w[^#]*%.lua)$")
-        if file then files[#files + 1] = (file:gsub("\\", "/")) end
-    end
-    return files
-end
+local withPhase4 = false
 
 -- Loads the addons as the client does and logs in. `extra(T)` runs after the checks are registered.
 local function login(extra, withoutGuide)
@@ -181,6 +187,12 @@ local function login(extra, withoutGuide)
     end
     local T = {}
     for _, file in ipairs(tocFiles(ROOT, "ForeverGuide_Test")) do assert(loadfile(ROOT .. "/" .. file))("ForeverGuide_Test", T) end
+    -- The walk through the window is written for the phase 3 checks; phase 4 has its own part below.
+    if not withPhase4 then
+        for i = #T.checks, 1, -1 do
+            if T.checks[i].phase == "4" and not T.checks[i].auto then table.remove(T.checks, i) end
+        end
+    end
     if extra then extra(T) end
     fire("ADDON_LOADED", "ForeverGuide_Test")
     fire("PLAYER_ENTERING_WORLD")
@@ -477,6 +489,117 @@ check(T.db.results["p3.minimap"].s == "fail" and T.db.results["p3.api.map"].s ==
 click("yes")
 seconds(0.5)
 check(T.db.results["p3.load.calm"].s == "fail" and T.db.results["p3.load.calm"].data.exists == false, "no LoadAddOn: recorded as a fail")
+
+-- Phase 4: loading, memory, update cost ----------------------------------------------
+
+do
+    withPhase4 = true
+    local clock, log = 0, {}
+    local function fresh(perStep)
+        ForeverGuideTestAccount = nil
+        client(ORC)
+        clock = 0
+        debugprofilestop = function()
+            clock = clock + perStep
+            return clock
+        end
+        C_QuestLog = {
+            GetLogIndexForQuestID = function(q) return log[q] end,
+            GetNumQuestLogEntries = function() return 1, 1 end,
+            GetQuestIDForLogIndex = function() return 99999 end,
+        }
+    end
+    local function at(id)
+        for _ = 1, 30 do
+            if not T.current or T.current.id == id then break end
+            click("skip")
+        end
+        return T.current ~= nil and T.current.id == id
+    end
+    local function res(id) return T.db.results[id] end
+
+    fresh(0.5)
+    T = login()
+    fire("QUEST_LOG_UPDATE")
+    settle()
+    check(#T.db.errors == 0, "phase 4: no errors" .. (T.db.errors[1] and ": " .. T.db.errors[1].msg or ""))
+    check(res("p4.api").s == "pass" and res("p4.api").data.found == 1, "phase 4: fast paths read")
+    check(res("p4.memory.core").s == "info", "phase 4: memory at login")
+    local me, NS = T.guide().Progress.route(), T.guide()
+    check(me and me.id == "durotar-1-12" and NS.Loader.mode() == "demand", "phase 4: the guide is loaded")
+    check(at("p4.load.login"), "phase 4: login stages next")
+    seconds(0.5)
+    check(res("p4.load.login").s == "pass" and #res("p4.load.login").data.stages == 4, "phase 4: four stages timed at login")
+    check(at("p4.memory"), "phase 4: memory next")
+    seconds(0.5)
+    check(res("p4.memory").s == "pass" and res("p4.memory").data.built == "durotar-1-12", "phase 4: memory with the guide")
+    check(at("p4.update"), "phase 4: update next")
+    seconds(3)
+    check(res("p4.update").s == "pass" and res("p4.update").data.n == 200, "phase 4: unchanged update timed")
+    local count, cursor = NS.Progress.count, NS.char.cursor.step
+    check(at("p4.frame") and NS.Perf.on, "phase 4: readings on while the frame check is shown")
+    for _ = 1, 12 do NS.Progress.recompute() end
+    seconds(0.5)
+    check(T.hint:find("no fight", 1, true) ~= nil, "phase 4: waits for a fight")
+    M.combat = true
+    seconds(0.5)
+    M.combat = false
+    check(ForeverGuideTestFrame.yes.shown, "phase 4: then asks")
+    click("yes")
+    check(res("p4.frame").s == "pass" and res("p4.frame").data.worst > 0 and not NS.Perf.on, "phase 4: worst frame, readings off again")
+    check(at("p4.load.calm"), "phase 4: loading next")
+    seconds(0.5)
+    local out = res("p4.load.calm")
+    check(out.s == "pass" and out.data.registered and out.data.built and NS.packs[out.data.guide] == nil, "phase 4: a spare module loads and is let go")
+    check(T.current.id == "p4.load.combat", "phase 4: then in a fight")
+    M.combat = true
+    seconds(0.5)
+    M.combat = false
+    click("yes")
+    check(res("p4.load.combat").s == "pass" and res("p4.load.combat").data.combat, "phase 4: loaded in a fight")
+    check(NS.Progress.count == count and NS.char.cursor.step == cursor, "phase 4: the checks change no progress")
+
+    -- /reload in a fight.
+    check(at("p4.login.combat"), "phase 4: reload in a fight next")
+    seconds(0.5)
+    check(res("p4.login.combat") == nil, "phase 4: waits for the reload")
+    fresh(0.5)
+    M.combat = true
+    local n, real = 0, C_Timer.After
+    C_Timer.After = function(s, fn)
+        n = n + 1
+        if n == 8 then
+            M.combat = false
+            real(0, function() fire("PLAYER_REGEN_ENABLED") end)
+        end
+        real(s, fn)
+    end
+    T = login()
+    fire("QUEST_LOG_UPDATE")
+    settle()
+    check(at("p4.login.combat"), "phase 4: asked again after the reload")
+    seconds(0.5)
+    check(ForeverGuideTestFrame.yes.shown, "phase 4: the guide came after the fight")
+    click("yes")
+    check(res("p4.login.combat").s == "pass", "phase 4: reload in a fight passes")
+
+    -- A slow client fails, without a crash; one without the calls is an answer.
+    fresh(5)
+    T = login()
+    fire("QUEST_LOG_UPDATE")
+    settle()
+    at("p4.load.login")
+    seconds(0.5)
+    check(res("p4.load.login").s == "fail" and res("p4.load.login").data.worst == 5, "phase 4: a stage over 4 ms fails")
+    fresh(0.5)
+    C_AddOns.LoadAddOn, C_QuestLog.GetQuestIDForLogIndex = nil, nil
+    T = login()
+    fire("QUEST_LOG_UPDATE")
+    settle()
+    check(res("p4.api").s == "fail" and res("p4.api").data["C_AddOns.LoadAddOn"] == "nil", "phase 4: missing calls are named")
+    withPhase4 = false
+    function debugprofilestop() return 0 end
+end
 
 -- Login in a fight: everything waits.
 client(ORC)

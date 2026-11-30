@@ -127,11 +127,18 @@ end
 -- Slash commands ------------------------------------------------------------
 
 local commands, order = {}, {}
+local complete = false -- ForeverGuide_Commands was asked for
 
 -- name: first word after /fg; fn(rest); help: one line for /fg help.
 function NS.addCommand(name, fn, help)
     if not commands[name] then order[#order + 1] = name end
     commands[name] = { fn = fn, help = help }
+end
+
+local function loadCommands()
+    if complete then return end
+    complete = true
+    NS.Loader.part("Commands")
 end
 
 local function showHelp()
@@ -144,6 +151,7 @@ end
 NS.addCommand("help", showHelp, "this list")
 
 function NS.runCommand(input)
+    loadCommands()
     local text = type(input) == "string" and input or ""
     local name, rest = text:match("^%s*(%S*)%s*(.-)%s*$")
     name = (name or ""):lower()
@@ -164,7 +172,7 @@ end
 
 -- Addon Compartment entry (## AddonCompartmentFunc in the .toc).
 function ForeverGuide_OnAddonCompartmentClick()
-    showHelp()
+    NS.runCommand("")
 end
 
 -- Events --------------------------------------------------------------------

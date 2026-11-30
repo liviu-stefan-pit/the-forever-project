@@ -1,4 +1,6 @@
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Guide, Step } from "../../contracts/schema.ts";
 import { NOT_REBUILT } from "../src/lib/routeBuild.ts";
@@ -17,7 +19,11 @@ import {
   HANDOFF,
   packLua,
   placeOf,
+  modules,
+  moduleToc,
+  outputFiles,
   renderFiles,
+  staleFiles,
   stepNotes,
   unbatchStep,
   type QuestFacts,
@@ -404,7 +410,51 @@ describe("Lua output", () => {
     const two = renderFiles(buildAddonData(guides, db(reversed), { Undead: "tirisfal-1-12" }));
     expect([...one.keys()]).toEqual(["Index.lua", ...ADDON_PACKS.map((p) => `${p}.lua`)]);
     expect([...one.entries()]).toEqual([...two.entries()]);
-    expect(one.get("Index.lua")).toContain('[8] = {5, 1, "A Rogue\'s Deal"}');
+    expect(one.get("tirisfal-1-12.lua")).toContain('[8] = {5, 1, "A Rogue\'s Deal"}');
     expect(one.get("Index.lua")).toContain('["Undead"] = "tirisfal-1-12"');
+  });
+
+  describe("load-on-demand modules", () => {
+    const toc = "## Interface: 16001\n## Author: A\n## X-License: GPL-3.0-or-later\n## Version: 1.2.3\n";
+    const db = { quests: {}, npcs: {}, objects: {}, items: {}, zones: {} } as unknown as QuestDb;
+    const LEVELS = [1, 1, 1, 11, 1, 12, 20, 22, 25, 27, 30, 35, 38];
+    const data = buildAddonData(ADDON_PACKS.map((slug, i) => ({ ...guide([]), slug, minLevel: LEVELS[i]! })), db, { Undead: "tirisfal-1-12" });
+
+    it("puts every guide in one module, a start with its own guides, the shared ones by five levels", () => {
+      expect([...modules(data)].map(([name, packs]) => [name, packs.length])).toEqual([
+        ["Durotar", 1], ["Mulgore", 1], ["Tirisfal", 2], ["Zephras", 1], ["Barrens", 1], ["20_25", 2], ["25_30", 2], ["30_35", 1], ["35_40", 2],
+      ]);
+    });
+    it("writes a load-on-demand TOC that depends on the addon and has its version", () => {
+      const text = moduleToc("Tirisfal", modules(data).get("Tirisfal")!, toc);
+      for (const l of ["## LoadOnDemand: 1", "## Dependencies: ForeverGuide", "## Version: 1.2.3", "Data\\tirisfal-1-12.lua", "Data\\silverpine-11-15.lua"]) {
+        expect(text.split("\n")).toContain(l);
+      }
+      expect(() => moduleToc("Tirisfal", [], "")).toThrow("no ## Interface");
+    });
+    it("sees a missing, changed and left over file", () => {
+      const root = mkdtempSync(join(tmpdir(), "fg-modules-"));
+      try {
+        const files = outputFiles(data, toc);
+        for (const [name, text] of files) {
+          mkdirSync(dirname(join(root, name)), { recursive: true });
+          writeFileSync(join(root, name), text);
+        }
+        expect(staleFiles(root, files)).toEqual([]);
+        rmSync(join(root, "ForeverGuide_Barrens/Data/barrens-12-20.lua"));
+        writeFileSync(join(root, "ForeverGuide_20_25/ForeverGuide_20_25.toc"), "## X-ForeverGuide-Data: 20_25\n");
+        writeFileSync(join(root, "ForeverGuide/Data/old-guide.lua"), "");
+        mkdirSync(join(root, "ForeverGuide_Gone"));
+        writeFileSync(join(root, "ForeverGuide_Gone/ForeverGuide_Gone.toc"), "## X-ForeverGuide-Data: Gone\n");
+        expect(staleFiles(root, files).sort()).toEqual([
+          "ForeverGuide/Data/old-guide.lua is not generated any more",
+          "ForeverGuide_20_25/ForeverGuide_20_25.toc is out of date",
+          "ForeverGuide_Barrens/Data/barrens-12-20.lua missing",
+          "ForeverGuide_Gone/ForeverGuide_Gone.toc is not generated any more",
+        ]);
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    });
   });
 });

@@ -1,6 +1,6 @@
 # ForeverGuide: in-game guide addon plan
 
-Status: **phases 0–3 built, data and progress cover 1–40; phases 4–10 open (§13).** Plan revised 2026-11-30 after the
+Status: **phases 0–4 built, game tests open; phases 5–10 open (§13).** Plan revised 2026-11-30 after the
 routes were rebuilt to 40. Folder `addon/ForeverGuide/`, slash `/fg`.
 Scope of the first release: **Horde 1–40**, the 13 rebuilt guides. At 40 the addon hands the player to the live site.
 
@@ -129,10 +129,10 @@ tests guard (`build-addon-data.test.ts`, `addon-conformance.test.ts`, `addon/For
 addon/ForeverGuide/
   ForeverGuide.toc         ## Interface: 16001, SavedVariables: ForeverGuideDB,
                            ## SavedVariablesPerCharacter: ForeverGuideCharDB, AddonCompartmentFunc
-  Core.lua                 namespace, safe(), events bus, DB init + defaults merge, slash /fg
+  Core.lua                 namespace, safe(), events bus, DB init + defaults merge, slash /fg (loads ForeverGuide_Commands)
   Data/Index.lua           generated, small: chains, guide titles / levels / next, module of each guide, start
                            evidence (§7.0). No quest meta, no steps.
-  Data/Loader.lua          loads a guide's module on demand, builds it, drops what is not needed (§5.4)
+  Loader.lua               loads a guide's module on demand, builds it, drops what is not needed (§5.4)
   Game/State.lua           the one place that reads the client: character, quests, bags, flight paths (§7.6)
   Game/Events.lua          events -> what changed -> one update after the burst settles
   Model/Places.lua         does a bind location / taxi node match the place generated with the action
@@ -228,7 +228,7 @@ end
 The lazy function alone is **not enough**: see §5.4.
 
 ### 5.4 Loading: only what this character plays
-Measured with the 13 guides exported (Lua 5.1, 64-bit, exporter as it is today):
+Measured with the 13 guides exported (Lua 5.1, 32-bit, exporter as it is today):
 
 | What | Memory |
 |---|---|
@@ -243,22 +243,27 @@ double it. Design:
 
 1. **Load-on-demand data addons** (`## LoadOnDemand: 1`, `## Dependencies: ForeverGuide`), loaded with
    `C_AddOns.LoadAddOn`: `ForeverGuide_Durotar`, `_Mulgore`, `_Tirisfal` (with Silverpine), `_Zephras`, `_Barrens`,
-   `_20_30` (guides 01–04), `_30_40` (guides 05–07). One zip. `release-addons.yml` ships one folder per addon today,
-   so phase 10 teaches it folder groups. An Orc at level 5 loads one module of 7.
-2. **Index under 20 KB.** Only what is needed to choose a guide without loading any.
+   `_20_25`, `_25_30`, `_30_35`, `_35_40`. A module loads in one frame that cannot be split, so the planned 20–30 and
+   30–40 ones (2.0–2.3 ms on a desktop, close to 4 ms on a slow PC) are cut in two. TOCs and files are generated;
+   `--check` covers them. The slash commands and `/fg perf` are a tenth one, `ForeverGuide_Commands`, written by hand. One zip. `release-addons.yml` ships one folder per addon today, so phase 10 teaches it folder
+   groups. A character at level 5 loads one module of 9.
+2. **Index under 20 KB.** Only what is needed to choose a guide without loading any. Quest meta is in the guide that uses it.
 3. **Build, then forget.** A guide in use is built and its builder set to nil. When the cursor leaves a guide, its
-   tables go too; only its open steps stay, as complete rows (text included), so Behind you and catch-up keep working.
-   Builders stay only for guides still ahead in a loaded module. An addon loads once per session, so choosing a guide
-   that was already dropped asks for a `/reload`; after it the Loader builds that guide first. That is the price for
-   the same memory at level 39 as at level 5.
+   tables go too; only its open steps stay, as complete rows (text included, the newest 40), so Behind you and catch-up
+   can show them (`P.left`). The guide left last stays until the next one loads, so `/fg undo` still works: never more
+   than two are built. Builders stay only for guides still ahead in a loaded module. An addon loads once per session, so
+   choosing a guide that was already dropped asks for a `/reload`; after it the Loader builds that guide first.
 4. **Preload early, never late.** The next module loads when 5 steps are left in the guide, out of combat, not on a
-   taxi landing or loading screen; building a guide over 2 ms is split over frames. Nothing loads in combat unless
-   the player asks for it.
-5. **Fallback.** If the probe shows `LoadAddOn` does not work on Forever, the same Loader reads builders from the main
-   TOC, with the builders of guides off this character's chain dropped after login.
-   Nothing outside Loader knows which of the two it is.
-6. Interned strings and shared filter / deps tables; text kept apart from the task rows, so a guide that is only
-   consulted for progress does not build its texts.
+   taxi and not within 2 s of a landing or loading screen. Module, tables, opening and first update are a frame each; what is
+   loaded ahead stops at the tables and is opened when the route gets there.
+   Nothing loads in combat unless the player asks for it: a login in combat waits for the end of the fight.
+5. **Fallback**, chosen at runtime. When `LoadAddOn` does not deliver, the Loader switches on `ForeverGuide_All`, an
+   ordinary addon with every module's data that is off by default, and asks for one `/reload`; builders off this
+   character's chain are dropped after login. `npm run addon:install` makes it from the modules (nothing of it is in
+   the repo); the release zip needs it too (phase 10). Nothing outside Loader knows which of the two it is.
+   It is over the memory budget, see §9.
+6. Interned strings, shared filter and deps tables. Text stays in the task rows: the strings live as long as the builder
+   or the row either way, and no guide is built only to read progress from it and then kept.
 
 ---
 
@@ -530,7 +535,7 @@ ticks off what they've done. Below 40 nothing is ever handed off.
 | Login frontier over the chain | < 10 ms, split over frames |
 | Worst single frame, any action, combat included | < 4 ms |
 
-**After phase 3** (`lua addon/ForeverGuide/tests/measure.lua`, desktop Lua 5.1 64-bit, mock client; the game is slower):
+**After phase 3** (`lua addon/ForeverGuide/tests/measure.lua`, desktop Lua 5.1 32-bit, mock client; the game is slower):
 
 | What | Reading |
 |---|---|
@@ -549,10 +554,44 @@ ticks off what they've done. Below 40 nothing is ever handed off.
 | Unchanged, 30–35 (134) | 0.15 ms | 20.8 KB | 142 |
 | Changed, 30–35 | 0.42 ms | 36.1 KB | 142 |
 
-The recompute is phase 2's, untouched; the loaded size is over every budget until phase 4 splits the modules. For that
-split: each `Data/<guide>.lua` is self-contained and registers two builders, `NS.packs[id]` (tasks) and `NS.notes[id]`
-(tips); only the quest meta (about 130 KB of the index) still has to move into the modules. Phase 3b moved the
-probe out of the main addon: 1052 KB loaded, 382 KB for the third row. No in-game memory reading yet: check `p3.memory`.
+That is where phase 4 started (1052 KB after phase 3b took the probe out).
+
+**After phase 4** (`lua5.1 addon/ForeverGuide/tests/perf.lua --times`, mock client). Found on the way: the Lua on the
+development PC is **32-bit**, so every memory figure above this line and in §5.4 is too low for the game and for CI. "Before" and
+"after" here are both 64-bit Lua 5.1.5.
+
+| What | Before | After | Budget |
+|---|---|---|---|
+| Loaded at login, no guide | 1181 KB | **165 KB** (index 7.1), **over** | 150 (index 20) |
+| In play, worst moment of 1–40, 4 starts × dungeons on/off | over 1181 KB | **681 KB** (Barrens and the guide before or after it built) | 700 |
+| Growth a finished guide | – | 8–9 KB (the rows left open) | 20 |
+| Modules loaded at level 5 / 39 | all 13 guides | 1 / 1 | – |
+| Unchanged update: garbage (Barrens, 30–35) | 20.9, 29.1 KB | **0 bytes** | 0 |
+| Unchanged update: client calls | 112, 142, whatever the log | 61 with 20 quests in the log (3 each + 1), none for others | logged only |
+| Unchanged update: time | 0.10 ms, empty log | **0.0008 ms** empty, 0.010–0.013 ms with 20 quests | 0.02 ms |
+| One quest changed | 0.21–0.26 ms, every task | 0.02–0.04 ms, that quest's 3–4 tasks of about 130 | 0.1 ms |
+| Everything read again (click, loading screen) | – | 0.16–0.24 ms | 4 ms |
+| Module load | – | 0.6–1.0 ms | 4 ms a frame |
+| 500 events without news | – | 0 bytes | 0 |
+
+Not met, with numbers:
+- **Core at login: 165 KB of 150** (64-bit). 158 KB is our own code, 88 of it Progress. It was 185 before the slash
+  commands and `/fg perf` became a load-on-demand part (`ForeverGuide_Commands`). What is left is needed as soon as there is a
+  route; moving it into another addon would change the number, not the memory. The gate stops it at 170.
+- **Fallback memory: 1031–1119 KB of 700** in play at the start of the chain. A client without load-on-demand has to hold the builders
+  of every guide ahead: a file cannot be read later. Only if `LoadAddOn` does not work on Forever (`p4.api`, `p4.load.*`).
+  The gate stops it at 1150.
+- **The UI has 19 KB left** of the 700 at the worst moment (about 80 in the usual one). Phase 8 has to look at this again.
+
+To know:
+- Without `GetQuestIDForLogIndex` the update asks `GetLogIndexForQuestID` for every quest of the guide (one call each, no
+  garbage). A quest that left the log without a completed flag is asked again in the next 60 updates.
+- `GetQuestObjectives` at most once a second a quest: a second objective finished within the same second shows up to a
+  second later. The throttle needs `GetTime`; the old progress tests have none, `tests/perf.lua` tests it.
+- Level, hearthstone and XP are read when their event says so (with every update where the client lacks the event).
+- Real milliseconds, frames and memory are not measured yet: checks `p4.*`.
+
+Same rules, other speed: `tests/compare.lua` plays the new Progress next to the frozen old one (`tests/reference/`).
 
 **Where phase 2 stood** (old routes, mock client, Lua 5.1 on a desktop; the game is slower and its API calls cost more):
 
@@ -599,9 +638,9 @@ and 4. Every later phase records its own in its PR.
 9. **Combat.** No protected calls; the UI keeps working in combat but skips layout recomputes until
    `PLAYER_REGEN_ENABLED` if any frame size would change.
 
-**Perf gate in CI** (mock client, counts not clocks, so it cannot flake): allocations per unchanged update, client
+**Perf gate in CI** (`tests/perf.lua`, mock client, counts not clocks, so it cannot flake): allocations per unchanged update, client
 calls per update, tasks touched per quest change, modules loaded per character, memory after GC for each of the 13
-guides, and growth over a full simulated 1–40 run of all four starts. 10 000 arrow ticks and 500 quest events must not
+guides, and growth over a full simulated 1–40 run of all four starts. 10 000 arrow ticks (phase 6) and 500 quest events must not
 grow `collectgarbage("count")`. Real milliseconds are checked in the game with `/fg perf` (per-section
 `debugprofilestop`, worst frame, memory, loaded modules); off by default, no cost when off.
 
@@ -671,7 +710,7 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | **2. Core + progress** ✅ | TOC, DB, events, derived done-ness, cursor, commands | Done for the old 1–20 routes; its tests pass | |
 | **3. Data to 40** ✅ | Everything in the §3.1 repair table: chains from `ROUTE_CHAINS`, whole filters, line and action filters, arrival and dungeon fields, generated places, no speedrun (save version 2), passed steps, the 17 text fixes, probe extended to 20–40 maps, Skyborne and `LoadAddOn` | Done 2026-11-30: 13 guides, 570 characters conform, 1–40 mock runs for all starts with dungeons on and off. Client answers open: game test (§6.3) | |
 | **3b. Test recorder** ✅ | `addon/ForeverGuide_Test/`, a development-only addon (never in the release zip, no cost to the main addon): a small window that walks the tester through the checks one by one, measures what it can by itself, asks Yes / No / note for what only eyes can judge, and logs errors, perf numbers, client build, race, class, level, zone and time. Writes its own per-character SavedVariables, resumes after `/reload`, relog and crash (answers since the last save are asked again), caps its size, stores no player names. Each check has an id and the phase it belongs to; other phases register theirs (`addon/ForeverGuide_Test/README.md`). `npm run addon:results` finds the WTF files, prints a short pass / fail / not run summary by check id, full detail of one id on request. Replaced `/fg probe` copy-paste (`Probe.lua` is gone from the main addon) and absorbed `ForeverGuide_LoadTest` (now `ForeverGuide_TestLoadA` / `B`). `npm run addon:install` copies the addon folders to the game | Built 2026-11-30, game test open: mock-client tests of recorder, reader and installer pass; every open probe of §2 is a check; `FOREVER_GUIDE_INGAME_TESTS.md` started. Never run in a client: the window's look, `ReloadUI` from its Save button and the error hook included | |
-| **4. Performance core** | §5.4 loader and load-on-demand modules, slim index, §9 incremental progress, `/fg perf`, perf gate in CI | All §9 budgets that apply without UI; every existing test unchanged and green | **Opus 5.5, high** |
+| **4. Performance core** ✅ | §5.4 loader and load-on-demand modules, slim index, §9 incremental progress, `/fg perf`, perf gate in CI | Built 2026-11-30, game test open (`p4.*`). Met: every §9 budget the mock client can measure, except core at login (165 of 150 KB on 64-bit) and, on the fallback path only, memory in play (§9). Existing tests unchanged (setup only) and run on both paths; new and old Progress agree on 1–40 for all starts, dungeons on and off, both paths, and on random sequences | **Opus 5.5, high** |
 | **5. Detection and suggestion** | `Game/State.lua`, `Model/Suggest.lua`, markers in the index, commands (§7.0, §7.6) | Detection suite green; chat-only suggestion right for a fresh and an existing character in the game | Opus 5.5 |
 | **6. Navigation** | Geo, Arrow, states, arrival | Geo tests and in-game direction check pass, 2548 and 2521 included | Opus 5.5 |
 | **7. Planner** | Nearest stop, hysteresis, level gating, postpone / return, NPC highlight | Planner tests; Brill and Crossroads town stops play in distance order in the game | Opus 5.5 |
@@ -692,7 +731,7 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | Postponing removes a quest the route relies on later | Postponed quests come back on level-up and are always listed; the route cursor never skips past a dependency of the current group. |
 | SavedVariables restore failure | Defaults merge; derived done-ness from the quest log means progress largely rebuilds itself. |
 | Data drift between site and addon | Same exporter run in CI; CI fails when generated Lua is stale. |
-| `LoadAddOn` missing or different on Forever | Probe in phase 3, fallback in Loader (§5.4), same tests run both ways. |
+| `LoadAddOn` missing or different on Forever | Probe in phase 3, fallback in Loader (§5.4), same tests run both ways. The fallback costs about 1 MB. |
 | Wrong start or guide detected | Player's choice always wins, the reason is shown, nothing moves without a yes. |
 | Routes are edited while the addon is built | Generated data plus the freshness check; a guide is picked up from the chain, not a list. |
 | Phase 4 changes behaviour while chasing speed | Tests are frozen first; old and new progress run side by side on the full 1–40 simulation and must agree. |

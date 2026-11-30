@@ -49,7 +49,7 @@ jobs:
       - name: Test
         run: npm test
 
-      # ForeverGuide's generated Lua (addon/ForeverGuide/Data) must match the route packs.
+      # ForeverGuide's generated Lua (addon/ForeverGuide*/Data) must match the route packs.
       - name: ForeverGuide data is up to date
         run: npm run addon:data -- --data public/data --check
 
@@ -110,8 +110,18 @@ jobs:
         run: |
           set -euo pipefail
           status=0
+          core_version=$(grep -E '^## Version:' addon/ForeverGuide/ForeverGuide.toc | tr -d '\r')
           for toc in addon/*/*.toc; do
             dir=$(dirname "$toc")
+            # The load-on-demand parts of ForeverGuide: never loaded at login, always the addon's version.
+            if grep -qE '^## X-ForeverGuide-(Data|Part):' "$toc"; then
+              for want in "## LoadOnDemand: 1" "## Dependencies: ForeverGuide" "$core_version"; do
+                if ! tr -d '\r' < "$toc" | grep -qxF "$want"; then
+                  echo "::error file=$toc::missing '$want'"
+                  status=1
+                fi
+              done
+            fi
             echo "Checking $toc"
             for key in Interface Version; do
               if ! grep -Eq "^## ${key}: *[^[:space:]]" "$toc"; then
@@ -149,6 +159,14 @@ jobs:
       # every generated data pack (docs/FOREVER_GUIDE_ADDON_PLAN.md).
       - name: ForeverGuide mock-client tests
         run: lua5.1 addon/ForeverGuide/tests/run.lua
+
+      # Speed, memory and loading as counts, never milliseconds (plan §9).
+      - name: ForeverGuide perf gate
+        run: lua5.1 addon/ForeverGuide/tests/perf.lua
+
+      # The incremental Progress against the plain one, side by side.
+      - name: ForeverGuide side-by-side comparison
+        run: lua5.1 addon/ForeverGuide/tests/compare.lua 60
 
       # The in-game test recorder (development only) on a mocked client.
       - name: ForeverGuide_Test mock-client tests
