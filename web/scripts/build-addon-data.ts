@@ -1195,12 +1195,19 @@ function main(argv: string[]): number {
   const i = argv.indexOf("--data");
   const dataDir = i >= 0 && argv[i + 1] ? resolve(argv[i + 1]!) : undefined;
   const check = argv.includes("--check");
+  // Part of `npm run data`, dev and build. Not in CI: it builds the data right before `--check`, and
+  // regenerating there would make that check pass whatever is committed.
+  const withSite = argv.includes("--with-site");
+  if (withSite && process.env.CI) {
+    console.log("[addon-data] CI is set: committed addon data left as it is");
+    return 0;
+  }
   try {
     const built = dataDir ? loadBuilt(dataDir) : buildFresh();
     const data = buildAddonData(built.guides, loadBuildQuestDb(), built.starts);
     const mainToc = readFileSync(join(ADDON_DIR, "ForeverGuide.toc"), "utf8");
     const files = outputFiles(data, mainToc);
-    for (const w of data.warnings) console.warn(`[addon-data] warn: ${w}`);
+    if (!withSite) for (const w of data.warnings) console.warn(`[addon-data] warn: ${w}`);
     const byKind = new Map<string, number>();
     for (const w of data.warnings) byKind.set(w.split(":")[0]!, (byKind.get(w.split(":")[0]!) ?? 0) + 1);
     if (byKind.size) console.log(`[addon-data] warnings: ${[...byKind].map(([k, n]) => `${k} ${n}`).join(", ")} (text: a task got text built from its actions; text-order: lines matched by name)`);

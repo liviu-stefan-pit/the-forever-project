@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Guide, GuideIndex, Step } from "../../contracts/schema.ts";
 import { isPassedStep } from "../src/lib/passedSteps.ts";
+import { isRebuilt } from "../src/lib/routeBuild.ts";
 import { ROUTE_CHAINS, startOf } from "../src/lib/routeChains.ts";
 import { guideForLevel } from "../src/lib/startHere.ts";
 import { isStepDone, NO_QUEST_STEPS, skipFlagsForGuide } from "../src/state/questProgress.ts";
@@ -85,8 +86,8 @@ run("addon conformance", () => {
     return r.stdout.split(/\r?\n/).filter(Boolean);
   }
 
-  it("exports 13 guides without generated text and with a place for every hearthstone and flight path", () => {
-    expect(ADDON_PACKS).toHaveLength(13);
+  it("exports every rebuilt guide without generated text and with a place for every hearthstone and flight path", () => {
+    expect(ADDON_PACKS).toHaveLength(new Set(ROUTE_CHAINS.flatMap((c) => c.packs.balanced).filter(isRebuilt)).size);
     expect(data.warnings.filter((w) => /^(text|place|goto|quest):/.test(w))).toEqual([]);
   });
 

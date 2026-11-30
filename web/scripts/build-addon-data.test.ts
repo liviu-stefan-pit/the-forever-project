@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Guide, Step } from "../../contracts/schema.ts";
-import { NOT_REBUILT } from "../src/lib/routeBuild.ts";
+import { isRebuilt, NOT_REBUILT } from "../src/lib/routeBuild.ts";
 import { ROUTE_CHAINS } from "../src/lib/routeChains.ts";
 import type { QuestDb } from "./build-data.ts";
 import {
@@ -189,8 +189,10 @@ describe("dependency edges inside a step", () => {
 
 describe("packs and hand-off", () => {
   it("takes every rebuilt pack of every chain, in play order, and hands off to the first one that is not", () => {
-    expect(ADDON_PACKS).toHaveLength(13);
-    expect(new Set(ADDON_PACKS).size).toBe(13);
+    const rebuilt = new Set(ROUTE_CHAINS.flatMap((c) => c.packs.balanced).filter(isRebuilt));
+    expect(rebuilt.size).toBeGreaterThan(0);
+    expect(ADDON_PACKS).toHaveLength(rebuilt.size);
+    expect(new Set(ADDON_PACKS)).toEqual(rebuilt);
     for (const c of ROUTE_CHAINS) {
       const mine = ADDON_CHAINS.find((x) => x.start === c.packs.balanced[0])!;
       expect([...mine.packs, HANDOFF]).toEqual(c.packs.balanced.slice(0, mine.packs.length + 1));

@@ -56,6 +56,10 @@ now ends below the level the next pack starts at (with 0.5 slack), the 20–40 b
 route ends below 59.5. Ending higher than needed always passes. If it fails, the route lost too much XP:
 add quests or a grind step back before the hand-off it names.
 
+`npm run data`, `npm run dev` and `npm run build` update the site data **and** ForeverGuide's generated Lua
+(`addon/ForeverGuide*/Data/`, and the guide modules' `.toc` files). Edit `research/routes/`, never those files, and commit what
+changed there. CI does not regenerate them: it checks that what you committed matches the routes.
+
 If you touch the addons, also check the Lua syntax with `luac5.1 -p` on the files you changed, and if you
 change GuideWebExport, regenerate its sample:
 `lua5.1 addon/tests/mock_client.lua > contracts/fixtures/GuideWebExport.sample.lua`.

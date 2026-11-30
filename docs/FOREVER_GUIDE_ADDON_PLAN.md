@@ -757,7 +757,7 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | **7. Planner** | Nearest stop, hysteresis, level gating, postpone / return, NPC highlight | Planner tests; Brill and Crossroads town stops play in distance order in the game | Opus 5.5 |
 | **8. UI** | Tracker, suggestion and arrival cards, Behind you, catch-up, ☰ list with row pool, minimap button, hand-off | Matches the Tracker v2 mockup; reload keeps layout; budgets hold with the UI open | Opus 5.5 |
 | **9. Perf pass + polish** | Whole-addon profile in the game, combat behaviour, options, README, art | Every §9 budget met on a real client at levels 5, 15, 25 and 35 | **Opus 5.5, high** |
-| **10. Release** | `release-addons.yml` (folder groups), README table, site download link, CREDITS | Everything ready for `foreverguide-v0.1.0`. Publishing waits for the game tests and the user's yes | Opus 5.5 |
+| **10. Release** | `release-addons.yml` (folder groups), README table, site download link, CREDITS. **Every data change ships with a new addon version**: a release check fails when the generated data differs from the last release and `## Version` does not | Everything ready for `foreverguide-v0.1.0`. Publishing waits for the game tests and the user's yes | Opus 5.5 |
 | Later | Guidebook window, site sync of ticks, 40–60 guides as they are rebuilt, Alliance | — | |
 
 ---
