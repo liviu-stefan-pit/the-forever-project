@@ -631,6 +631,7 @@ end
 
 local function cursorIndex()
     local c = NS.char.cursor
+    if not c then return nil end
     if c.finished then return #G.tasks + 1 end
     return Route.locate(G.route, c.step, c.idx)
 end
@@ -814,7 +815,7 @@ end
 -- was turned in without being in the log and without QUEST_TURNED_IN. True when it does.
 function P.markXP()
     xpDirty = true
-    local t = P.focus or G and shown and G.tasks[shown]
+    local t = G and (P.focus or shown and G.tasks[shown])
     if not t then return false end
     local care = G.shownXP
     for _, a in ipairs(t[ACTIONS]) do
@@ -938,7 +939,9 @@ local WAITS = { 1, 2, 4, 8, 15, 30 }
 
 local function verify(q, token, n)
     if pending[q] ~= token then return end
-    if isTaken(fresh(q)) or turnedIn[q] then
+    if not G then -- the guide was changed while it was not known yet
+        pending[q] = nil
+    elseif isTaken(fresh(q)) or turnedIn[q] then
         pending[q] = nil
         P.markQuest(q)
         P.recompute()

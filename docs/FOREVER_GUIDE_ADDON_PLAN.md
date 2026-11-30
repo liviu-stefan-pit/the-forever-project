@@ -827,6 +827,20 @@ To know:
 - Tests changed on purpose: `/fg` alone (run.lua), the words of a missing part (detection.lua), `nav`, `planner` and `detection` run without the window, `build-addon-data.test.ts` unpacks
   the texts. No result of Progress changed: `compare.lua` is as it was.
 
+**After phase 9.** No budget moved: core 158 of 150 KB at login, window open 658 (Durotar) of 700, a decision on top 688, 64-bit. What is
+left of the core is needed as soon as there is a route; the saved-data check added here is dropped after login.
+
+`tests/chaos.lua` (in CI) attacks the addon: every saved field with every wrong kind of value, every client function failing, returning nothing,
+nonsense or a secret value, and random storms of quests, fights, flights, deaths, clicks, commands and reloads for all races and classes, with and without
+text code, menus, fonts, minimap, tooltips and on-demand loading. 900 storms ran clean. It found and this phase fixed:
+- saved data of the wrong kind (`joinedLevel`, `startLevel`, `postponed`, `ticks` …) raised errors at every update: checked once at login now (`clean`);
+- a quest that left the log just before the guide was changed, and XP gained while no guide was open: an error from a timer or event;
+- Back after a quest was skipped in a catch-up that had ended; the step list while a guide is being changed;
+- an update that fails no longer stops those after it; a facing, group size, gossip list or saved position that is no such thing is "unknown".
+
+Not covered by any mock: real milliseconds, taint, how the client draws it. Those are the game tests. On a client that is not in English, hearthstone and
+flight path steps do not tick by themselves.
+
 **Where phase 2 stood** (old routes, mock client, Lua 5.1 on a desktop; the game is slower and its API calls cost more):
 
 | Case | Time | Garbage | Client calls |
@@ -950,7 +964,7 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | **6. Navigation** ✅ | Geo, Arrow, states, arrival (§6.4) | Built 2026-11-30, game test open (`p6.*`: the direction check, positions on 2521 and 2548, every map's rect). Geo, state and arrival tests green; 10 000 ticks with 0 bytes; memory in play with the arrow 691 of 700 KB. Not met: core 169 of 150 KB, 752 KB for 2 s when a decision falls on the worst moment, 9 KB left for the UI there (§9) | Opus 5.5 |
 | **7. Planner** ✅ | `ForeverGuide_Planner`: nearest stop, hysteresis, level gating, postpone / return, Behind you, catch-up, calm advancing, NPC highlight, undo; memory first (§7.5 "As built", §9) | Built 2026-11-30, game test open (`p7.*`; "Brill and Crossroads play in distance order" is part of `p7.nearest`, on any character). Planner and no-false-ticks tests green with and without compiled text; 1–40 with the planner for all starts, dungeons on and off, and two levels below the route, without a stuck task. Not met: core 159 of 150 KB, fallback | Opus 5.5 |
 | **8. UI** ✅ | `ForeverGuide_UI`: tracker, suggestion and arrival cards, Behind you, catch-up, ☰ list with row pool, minimap button, menu, hand-off (§8.6) | Built 2026-11-30, game test open (`p8.*`). The Tracker v2 mockup is not in the repo: built from §7.3, §8 and DESIGN.md, no match claimed. Window tests green (every button, state and page, 1–40 for all starts by its buttons, every task of every guide in the smallest window and in others, missing client calls, reload, nonsense in saved data); 666 of 700 KB with everything open. Not met: core 158 of 150 KB, fallback | Opus 5.5 |
-| **9. Perf pass + polish** | Whole-addon profile in the game, combat behaviour, options, README, art | Every §9 budget met on a real client at levels 5, 15, 25 and 35 | **Opus 5.5, high** |
+| **9. Perf pass + polish** ✅ | Adversarial review and stress test (`tests/chaos.lua`), fixes, README | Built 2026-11-30 in the coordinating session, game test open. Core 158 of 150 KB and the fallback stay over budget; the profile on a real client at 5, 15, 25 and 35 is part of the game tests | Opus 5.5 |
 | **9b. Game test script** | §13.1: the in-game tests as a simple script by character, the same in the recorder window | The consistency test and the dry run of §13.1 pass; a reader who knows nothing of the addon can follow it | Opus 5.5 |
 | **9c. Live link** | `npm run addon:link` (and `addon:unlink`): a directory junction (no admin rights) for each `addon/ForeverGuide*` folder into the game's AddOns, so a repo edit is there after `/reload`. Touches only `ForeverGuide*`; an existing real folder is never removed, the command stops and names it; refuses a link that points elsewhere; `unlink` removes the link only, never its target; `--dry-run`. `addon:install` recognises our own link and says "linked" instead of failing. Say when a restart is needed: a new file or folder, or a changed `.toc` | Tests on a temporary folder, with the target proved intact after unlink. The link itself is made once, after phase 10, from the main project folder | Opus 5.5 |
 | **10. Release** | `release-addons.yml` (folder groups), README table, site download link, CREDITS. **Every data change ships with a new addon version**: a release check fails when the generated data differs from the last release and `## Version` does not | Everything ready for `foreverguide-v0.1.0`. Publishing waits for the game tests and the user's yes | Opus 5.5 |

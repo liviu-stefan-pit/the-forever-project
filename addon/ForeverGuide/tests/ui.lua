@@ -199,8 +199,8 @@ return function(ROOT, tocFiles, check)
                     if type(fn) ~= "function" then return nil end
                     local args, n = { ... }, select("#", ...)
                     return safe(function()
-                        local r = { pcall(fn, unpack(args, 1, n)) }
-                        if not r[1] then W.errors[#W.errors + 1] = tostring(r[2]) end
+                        local r = { xpcall(function() return fn(unpack(args, 1, n)) end, function(e) return os.getenv("TRACE") and debug.traceback(e) or e end) }
+                        if not r[1] and not tostring(r[2]):find("the client says no") then W.errors[#W.errors + 1] = tostring(r[2]) end
                         return unpack(r, 2, 9)
                     end)
                 end

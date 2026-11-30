@@ -165,9 +165,43 @@ local function migrate(db, char)
     if type(db.dungeons) == "boolean" and char.dungeons == nil then char.dungeons = db.dungeons end
 end
 
+-- A file edited by hand or half written: what has the wrong kind is dropped here, once, so that nothing has to look again.
+local function clean(db, char)
+    local function only(t, name, kind)
+        if type(t[name]) ~= kind or t[name] ~= t[name] then t[name] = nil end
+    end
+    local function each(t, ok)
+        if type(t) ~= "table" then return end
+        for k, v in pairs(t) do
+            if not ok(k, v) then t[k] = nil end
+        end
+    end
+    local function quest(k) return type(k) == "number" end
+    for _, name in ipairs({ "joinedLevel", "startLevel", "reaccept" }) do only(char, name, "number") end
+    for _, name in ipairs({ "start", "detected" }) do only(char, name, "string") end
+    for _, name in ipairs({ "dungeons", "sure" }) do only(char, name, "boolean") end
+    for _, name in ipairs({ "cursor", "place", "ticks", "skipped", "postponed", "catchup", "abandoned", "flights", "declined", "tracker" }) do
+        only(char, name, "table")
+    end
+    each(char.abandoned, quest)
+    each(char.flights, function(k) return type(k) == "string" end)
+    each(char.postponed, function(k, v) return quest(k) and type(v) == "number" and v == v end)
+    each(char.ticks, function(k, v)
+        each(v, function(_, o) return type(o) == "table" end)
+        return type(k) == "string" and type(v) == "table"
+    end)
+    if char.catchup then
+        for _, name in ipairs({ "skip", "back" }) do only(char.catchup, name, "table") end
+    end
+    for _, name in ipairs({ "arrow", "lock", "fade" }) do only(db, name, "boolean") end
+    for _, name in ipairs({ "scale", "opacity" }) do only(db, name, "number") end
+    only(db, "loader", "string")
+end
+
 local function initDB()
     if type(ForeverGuideDB) ~= "table" then ForeverGuideDB = {} end
     if type(ForeverGuideCharDB) ~= "table" then ForeverGuideCharDB = {} end
+    clean(ForeverGuideDB, ForeverGuideCharDB)
     migrate(ForeverGuideDB, ForeverGuideCharDB)
     NS.db = mergeDefaults(ForeverGuideDB, DB_DEFAULTS)
     NS.char = mergeDefaults(ForeverGuideCharDB, CHAR_DEFAULTS)
@@ -229,7 +263,7 @@ frame:SetScript("OnEvent", function(self, event, arg1, ...)
     for _, fn in ipairs(handlers[event] or NONE) do NS.safe(fn, arg1, ...) end
     if event == "ADDON_LOADED" and arg1 == ADDON_NAME then
         initDB()
-        initDB, migrate, mergeDefaults = nil, nil, nil -- done for this session
+        initDB, migrate, mergeDefaults, clean = nil, nil, nil, nil -- done for this session
         self:UnregisterEvent("ADDON_LOADED")
         if type(NS.onLoaded) == "function" then NS.safe(NS.onLoaded) end
     end

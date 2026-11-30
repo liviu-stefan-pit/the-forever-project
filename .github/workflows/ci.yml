@@ -161,6 +161,9 @@ jobs:
         run: lua5.1 addon/ForeverGuide/tests/run.lua
 
       # Speed, memory and loading as counts, never milliseconds (plan §9).
+      - name: ForeverGuide stress test
+        run: lua5.1 addon/ForeverGuide/tests/chaos.lua 60
+
       - name: ForeverGuide perf gate
         run: lua5.1 addon/ForeverGuide/tests/perf.lua
 

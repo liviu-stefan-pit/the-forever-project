@@ -33,7 +33,10 @@ function S.position()
     local n, w, _, i = safe(UnitPosition, "player")
     if not isSecret(n) and not isSecret(w) and not isSecret(i) and type(n) == "number" and type(w) == "number" then return n, w, i end
 end
-function S.facing() return read(GetPlayerFacing) end
+function S.facing()
+    local f = read(GetPlayerFacing)
+    return type(f) == "number" and f == f and f or nil
+end
 
 function S.after(seconds, fn)
     if C_Timer and type(C_Timer.After) == "function" then
@@ -84,7 +87,7 @@ end
 -- Somebody joined or left the party; registered while the guide has a dungeon to offer.
 function S.group()
     local n = read(GetNumGroupMembers)
-    if n and n >= 3 then S.look() end
+    if type(n) == "number" and n >= 3 then S.look() end
 end
 
 -- The fight is over.

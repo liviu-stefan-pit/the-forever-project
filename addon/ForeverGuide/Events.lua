@@ -19,7 +19,8 @@ local function settle()
         P.markEnv()
         P.markXP()
     end
-    P.recompute()
+    local ok, why = pcall(P.recompute) -- bare: a wrapper would cost a little every time
+    if not ok then NS.safe(error, why) end -- (where the test recorder sees it)
 end
 local function schedule()
     if dirty then return end

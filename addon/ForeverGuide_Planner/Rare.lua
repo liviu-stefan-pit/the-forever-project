@@ -199,6 +199,7 @@ function M.talk()
     end
     local list = C_GossipInfo and State.read(C_GossipInfo.GetAvailableQuests)
     for _, o in ipairs(type(list) == "table" and list or {}) do
+        if NS.isSecret(o) or type(o) ~= "table" then break end
         local q, title = o.questID, o.title
         if not NS.isSecret(q) and not NS.isSecret(title) and type(q) == "number" and not G.route.quests[q] then
             table.insert(out.other, type(title) == "string" and title or ("quest " .. q))
@@ -318,7 +319,7 @@ function M.undo()
             cu.on, cu.pick = nil, nil
         elseif c.kind == "skipquest" then
             cu.on = true
-            cu.skip[c.key] = nil
+            if cu.skip then cu.skip[c.key] = nil end
         elseif c.tasks then
             for _, t in ipairs(c.tasks) do
                 local o = NS.char.ticks[t[STEP]]

@@ -189,6 +189,7 @@ function M.page(name)
     UI.offset = math.max(0, math.min(UI.offset, n - ROWS))
     local to = math.min(ROWS, n - UI.offset)
     local got = steps and to > 0 and L.rows(UI.offset + 1, UI.offset + to, {})
+    if got and not got[to * 3 - 2] then to = 0 end -- the guide is being changed: drawn again when it is there
     f.title:SetText( (steps and P.route() and P.route().title or TITLES[name])
         .. (n > ROWS and ("  %d-%d of %d"):format(UI.offset + 1, UI.offset + to, n) or ""))
     for k = 1, ROWS do
