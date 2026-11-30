@@ -25,7 +25,7 @@ export function StartHere({ defaultOpen = false }: { defaultOpen?: boolean }) {
 
   if (!index?.entries) return null;
   const route = progress.routeStyle;
-  const start = pickRaceStart(index, active?.race);
+  const start = pickRaceStart(index, active?.race, active?.options.start);
   const lv = Number(level);
   const valid = Number.isInteger(lv) && lv >= 1 && lv <= 60;
 

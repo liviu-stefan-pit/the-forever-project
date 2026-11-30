@@ -136,15 +136,6 @@
     }
    ],
    "verified": true,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Undead"
-      }
-     ]
-    ]
-   },
    "pins": [
     {
      "kind": "mobArea",
@@ -438,15 +429,6 @@
     }
    ],
    "verified": true,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Undead"
-      }
-     ]
-    ]
-   },
    "pins": [
     {
      "kind": "mobArea",
@@ -637,15 +619,6 @@
     }
    ],
    "verified": false,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Undead"
-      }
-     ]
-    ]
-   },
    "pins": [
     {
      "kind": "mobArea",
@@ -1047,16 +1020,7 @@
      "label": "Tirisfal Glades route plan 2026-11-27 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Undead"
-      }
-     ]
-    ]
-   }
+   "verified": false
   },
   {
    "id": "tirisfal-1-12:089",
@@ -1133,16 +1097,64 @@
      "label": "Tirisfal Glades route plan 2026-11-27 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
-   "filter": {
-    "any": [
-     [
+   "verified": true
+  },
+  {
+   "id": "tirisfal-1-12:accept-445-sr",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
       {
-       "race": "Undead"
+       "t": "Speedrun: Apothecary Johaan in Brill: accept Delivery to Silverpine Forest."
       }
      ]
-    ]
-   }
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 59.45,
+      "y": 52.4,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 445,
+     "label": "Delivery to Silverpine Forest"
+    }
+   ],
+   "conditions": [],
+   "routes": [
+    "speedrun"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=405",
+     "label": "Wowhead quest 405 (The Prodigal Lich)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=408",
+     "label": "Wowhead quest 408 (The Family Crypt)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=445",
+     "label": "Wowhead quest 445 (Delivery to Silverpine Forest)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-27 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
   }
  ]
 }

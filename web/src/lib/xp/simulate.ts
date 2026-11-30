@@ -694,7 +694,7 @@ export interface LevelingChain {
   title: string;
   /**
    * Canonical play order for XP simulation and integrity.
-   * This is the speedrun list from `routeChains.ts` (Undead is Tirisfal → Barrens, not Silverpine).
+   * This is the speedrun list from `routeChains.ts`.
    */
   packs: string[];
   /** How this chain was discovered from pack endings. */

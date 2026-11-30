@@ -371,6 +371,7 @@ export function importProfileJson(json: string, opts: { id: string; now: number 
       showOptional: !!options.showOptional,
       hideDone: !!options.hideDone,
       dungeons: !!options.dungeons,
+      ...(typeof options.start === "string" ? { start: options.start } : {}),
       ...((): { xpMods?: Profile["options"]["xpMods"] } => {
         const xpMods = packXpMods(options.xpMods);
         return xpMods ? { xpMods } : {};
@@ -723,7 +724,7 @@ export function createProfileEngine(opts: EngineOptions = {}) {
   let hasCurrentCursorSel = false;
   let routeStyleSel: RouteStyle | undefined;
   let profileUiKeySel: string | undefined;
-  let profileSummarySel: { id: string; name: string; race: typeof guest.race; cls: typeof guest.cls; level?: number } | null | undefined;
+  let profileSummarySel: { id: string; name: string; race: typeof guest.race; cls: typeof guest.cls; level?: number; start?: string } | null | undefined;
 
   let loadError: string | null = null;
   let backups: BackupEntry[] = [];
@@ -1436,7 +1437,7 @@ export function createProfileEngine(opts: EngineOptions = {}) {
       routeStyleSel = v;
       return v;
     },
-    selectProfileSummary(): { id: string; name: string; race: typeof guest.race; cls: typeof guest.cls; level?: number } | null {
+    selectProfileSummary(): { id: string; name: string; race: typeof guest.race; cls: typeof guest.cls; level?: number; start?: string } | null {
       const p = active();
       if (!p) {
         if (profileSummarySel === null) return null;
@@ -1450,11 +1451,12 @@ export function createProfileEngine(opts: EngineOptions = {}) {
         prev.name === p.name &&
         prev.race === p.race &&
         prev.cls === p.cls &&
-        prev.level === p.level
+        prev.level === p.level &&
+        prev.start === p.options.start
       ) {
         return prev;
       }
-      const next = { id: p.id, name: p.name, race: p.race, cls: p.cls, level: p.level };
+      const next = { id: p.id, name: p.name, race: p.race, cls: p.cls, level: p.level, start: p.options.start };
       profileSummarySel = next;
       return next;
     },
@@ -1473,6 +1475,7 @@ export function createProfileEngine(opts: EngineOptions = {}) {
         p.options.showOptional ? "1" : "0",
         p.options.hideDone ? "1" : "0",
         p.options.dungeons ? "1" : "0",
+        p.options.start ?? "",
         JSON.stringify(p.options.xpMods ?? null),
         p.xpRested ?? "",
         (p.professions ?? []).join(","),

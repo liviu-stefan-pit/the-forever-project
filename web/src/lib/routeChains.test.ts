@@ -15,16 +15,16 @@ describe("resolveNextGuide / resolvePrevGuide", () => {
     }
   });
 
-  it("skips Silverpine on the Tirisfal speedrun and enters it on balanced", () => {
-    expect(resolveNextGuide("tirisfal-1-12", "speedrun")).toBe("barrens-12-20");
+  it("goes from Tirisfal into Silverpine in both styles", () => {
+    expect(resolveNextGuide("tirisfal-1-12", "speedrun")).toBe("silverpine-11-15");
     expect(resolvePrevGuide("tirisfal-1-12", "speedrun")).toBeUndefined();
     expect(resolveNextGuide("tirisfal-1-12", "balanced")).toBe("silverpine-11-15");
     expect(resolvePrevGuide("tirisfal-1-12", "balanced")).toBeUndefined();
   });
 
-  it("keeps Silverpine off the speedrun route and hands it to Barrens on balanced", () => {
-    expect(resolveNextGuide("silverpine-11-15", "speedrun")).toBeUndefined();
-    expect(resolvePrevGuide("silverpine-11-15", "speedrun")).toBeUndefined();
+  it("hands Silverpine to Barrens in both styles", () => {
+    expect(resolveNextGuide("silverpine-11-15", "speedrun")).toBe("barrens-12-20");
+    expect(resolvePrevGuide("silverpine-11-15", "speedrun")).toBe("tirisfal-1-12");
     expect(resolveNextGuide("silverpine-11-15", "balanced")).toBe("barrens-12-20");
     expect(resolvePrevGuide("silverpine-11-15", "balanced")).toBe("tirisfal-1-12");
   });
@@ -44,12 +44,9 @@ describe("resolveNextGuide / resolvePrevGuide", () => {
 });
 
 describe("LEVELING_CHAINS", () => {
-  it("uses the speedrun undead list (Tirisfal → Barrens, Silverpine omitted)", () => {
+  it("takes Undead through Silverpine before the Barrens", () => {
     const undead = LEVELING_CHAINS.find((c) => c.id === "undead");
     expect(undead?.packs[0]).toBe("tirisfal-1-12");
-    expect(undead?.packs[1]).toBe("barrens-12-20");
-    expect(undead?.packs).not.toContain("silverpine-11-15");
-    expect(undead?.handoff).toMatch(/Speedrun tirisfal-1-12 takes the zeppelin/);
-    expect(undead?.handoff).toMatch(/Silverpine is not on this route/);
+    expect(undead?.packs.slice(1, 3)).toEqual(["silverpine-11-15", "barrens-12-20"]);
   });
 });

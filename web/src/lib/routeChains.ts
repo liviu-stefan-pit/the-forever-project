@@ -1,7 +1,7 @@
 /**
  * Horde 1–60 play order. One definition for both route styles.
  * Shared tail packs (Barrens and 20–60) have the same neighbor in every chain.
- * `LevelingChain.packs` in the XP sim uses the speedrun list (Tirisfal → Barrens).
+ * `LevelingChain.packs` in the XP sim uses the speedrun list.
  */
 import type { RouteStyle } from "../data/schema";
 
@@ -63,13 +63,13 @@ export const ROUTE_CHAINS: readonly RouteChain[] = [
   },
   {
     id: "undead",
-    title: "Tirisfal → Barrens → 20-60",
+    title: "Tirisfal → Silverpine → Barrens → 20-60",
     packs: {
-      speedrun: ["tirisfal-1-12", ...TAIL],
+      speedrun: ["tirisfal-1-12", "silverpine-11-15", ...TAIL],
       balanced: ["tirisfal-1-12", "silverpine-11-15", ...TAIL],
     },
     handoff:
-      "Speedrun tirisfal-1-12 takes the zeppelin and hands off to barrens-12-20 at about 12 (Silverpine is not on this route). Balanced tirisfal-1-12 goes south into silverpine-11-15 (Delivery to Silverpine Forest); silverpine then joins barrens-12-20. XP simulation uses the speedrun pack list (Tirisfal → Barrens). Then 20-60.",
+      "tirisfal-1-12 goes south into silverpine-11-15 (Delivery to Silverpine Forest) in both styles; silverpine ends at about 16, then the zeppelin joins barrens-12-20. Then 20-60.",
   },
   {
     id: "skyborne",

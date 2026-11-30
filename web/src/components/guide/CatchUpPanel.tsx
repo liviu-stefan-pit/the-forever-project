@@ -58,11 +58,11 @@ export function CatchUpPanel({
 
   const routeIds = useMemo(() => {
     if (!index?.entries || !questSteps || !active) return undefined;
-    const start = pickRaceStart(index, active.race);
+    const start = pickRaceStart(index, active.race, active.options.start);
     if (!start) return undefined;
     const chain = [...new Set([...chainFor(start.firstGuide, "balanced"), ...chainFor(start.firstGuide, "speedrun")])];
     return routeQuestIds(chain, index.entries, questSteps);
-  }, [index, questSteps, active?.race]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [index, questSteps, active?.race, active?.options.start]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const plans = useMemo(() => {
     if (!active?.level) return undefined;

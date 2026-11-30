@@ -81,7 +81,7 @@ export function useRoutePosition(): RoutePosition {
   const engine = useEngine();
   const routeStyle = useRouteStyle();
   // No cursor yet: the race start for a new character, the guide for their level otherwise.
-  const start = index ? pickRaceStart(index, profile?.race) : undefined;
+  const start = index ? pickRaceStart(index, profile?.race, profile?.start) : undefined;
   const guideSlug = cursor?.guide ?? (index && start ? levelStartGuide(index, start.firstGuide, profile?.level, routeStyle) : undefined);
   const guide = dataOf(useGuide(guideSlug));
   const completion = useGuideCompletion(guideSlug, { defer: true });

@@ -35,6 +35,7 @@ import type {
   Giver,
   Guide,
   GuideIndex,
+  GuideIndexEntry,
   QuestDetail,
   QuestGeo,
   QuestMin,
@@ -537,14 +538,28 @@ export function guideIndexEntries(index: GuideIndex, guides: readonly Guide[]): 
   return entries;
 }
 
-/** XP-sim level at the first simulated step, per route (the start picker places a level on the route with it). */
-export function guideStartLevel(g: Guide): { startLevel?: Partial<Record<RouteStyle, number>> } {
-  const out: Partial<Record<RouteStyle, number>> = {};
-  for (const r of ["balanced", "speedrun"] as const) {
-    const lv = g.steps.find((s) => s.sim?.[r]?.level !== undefined)?.sim?.[r]?.level;
-    if (lv !== undefined) out[r] = Math.round(lv * 100) / 100;
+/** The index is built before the XP sim runs, so the sim's start levels are added to it afterwards. */
+export function writeStartLevels(dataDir: string): void {
+  const path = join(dataDir, "guide_index.json");
+  const index = JSON.parse(readFileSync(path, "utf-8")) as GuideIndex;
+  for (const e of index.entries ?? []) {
+    const file = join(dataDir, "guides", `${e.slug}.json`);
+    if (existsSync(file)) Object.assign(e, guideStartLevel(JSON.parse(readFileSync(file, "utf-8")) as Guide));
   }
-  return Object.keys(out).length ? { startLevel: out } : {};
+  writeFileSync(path, JSON.stringify(index));
+}
+
+/** XP-sim level at the first simulated step, per route (the start picker places a level on the route with it). */
+export function guideStartLevel(g: Guide): Pick<GuideIndexEntry, "startLevel" | "endLevel"> {
+  const start: Partial<Record<RouteStyle, number>> = {};
+  const end: Partial<Record<RouteStyle, number>> = {};
+  for (const r of ["balanced", "speedrun"] as const) {
+    const levels = g.steps.flatMap((s) => s.sim?.[r]?.level ?? []);
+    if (!levels.length) continue;
+    start[r] = Math.round(levels[0]! * 100) / 100;
+    end[r] = Math.round(levels[levels.length - 1]! * 100) / 100;
+  }
+  return Object.keys(start).length ? { startLevel: start, endLevel: end } : {};
 }
 
 /**
@@ -1513,6 +1528,7 @@ function main(argv: string[]): number {
     console.log(`[data] integrity: ${integrity.errors} errors, ${integrity.warnings} warnings, ${integrity.info} info`);
     const sim = runXpSimPipeline({ dataDir: out, root: ROOT });
     writeDungeonOnSim({ dataDir: out, root: ROOT });
+    writeStartLevels(out);
     console.log(
       `[data] xp-sim: ${sim.chainEnds.map((e) => `${e.chainId}/${e.mode}=${e.endLevel.toFixed(2)}`).join(" ")}; ` +
         `below-req ${sim.belowReq}, sub-70% ${sim.sub70} → ${relative(ROOT, sim.reportDir)}`,

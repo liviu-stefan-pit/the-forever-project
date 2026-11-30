@@ -75,11 +75,10 @@ function render(opts: { routeStyle: "speedrun" | "balanced"; done?: number; tota
 }
 
 describe("GuideHeader next guide", () => {
-  it("links to Barrens on speedrun and labels it with the loaded display name", () => {
+  it("links Tirisfal to Silverpine on speedrun and labels it with the loaded display name", () => {
     const markup = render({ routeStyle: "speedrun", done: 0, total: 95 });
-    expect(markup).toContain("Next guide: The Barrens 12-20");
-    expect(markup).toContain('href="/guide/barrens-12-20"');
-    expect(markup).not.toContain('href="/guide/silverpine-11-15"');
+    expect(markup).toContain("Next guide: Silverpine Forest 11-15");
+    expect(markup).toContain('href="/guide/silverpine-11-15"');
   });
 
   it("highlights the next-guide link when the visible route is complete", () => {

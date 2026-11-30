@@ -98,6 +98,8 @@ export interface GuideIndexEntry {
   minutesEstimated?: boolean;
   /** XP-sim level at the guide's first simulated step, per route. */
   startLevel?: Partial<Record<RouteStyle, number>>;
+  /** XP-sim level at the guide's last simulated step, per route. */
+  endLevel?: Partial<Record<RouteStyle, number>>;
   /** Pack status from `pack.json`. Missing = experimental. */
   status?: GuideStatus;
   playtested?: GuidePlaytest;
@@ -502,6 +504,8 @@ export interface Profile {
     hideDone: boolean;
     /** Dungeon steps on (true) or open-world alternatives (false). Missing = false. */
     dungeons?: boolean;
+    /** `firstGuide` of the chosen starting zone. Any race can level in any of them. Missing = the race's own. */
+    start?: string;
     /** Missing or all off: reader keeps the baked worst-case sim. */
     xpMods?: XpMods;
   };
