@@ -200,7 +200,7 @@ end
 clear()
 local empty = kb()
 core()
-W.modules = nil
+W.modules, W.load = nil, nil
 local coreKB = kb() - empty
 do
     local before = kb()
@@ -211,7 +211,7 @@ do
     check(indexKB < 20, "index under 20 KB")
     -- Over its 150 KB on a 64-bit Lua, which is what the game and CI have (plan §9): the ceiling only
     -- guards against it getting worse.
-    check(coreKB < 170, "core and index under 170 KB (budget 150)")
+    check(coreKB < 165, "core and index under 165 KB (budget 150)")
     check(#index.data.order == 13 and index.data.quests == nil, "the index has no quest meta")
 end
 check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded with the core")
@@ -219,7 +219,7 @@ check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded
 -- Modules per character ------------------------------------------------------------------
 
 for _, case in ipairs({ { "Orc", 1, "Durotar" }, { "Tauren", 1, "Mulgore" }, { "Undead", 1, "Tirisfal" }, { "Skyborne", 1, "Zephras" },
-    { "Orc", 13, "Barrens" }, { "Orc", 21, "20_25" }, { "Orc", 26, "25_30" }, { "Orc", 31, "30_35" }, { "Orc", 39, "35_40" } }) do
+    { "Orc", 13, "Barrens" }, { "Orc", 21, "20_22" }, { "Orc", 26, "25_27" }, { "Orc", 31, "30_35" }, { "Orc", 39, "38_40" } }) do
     login({ race = case[1], level = case[2] })
     check(table.concat(W.loaded, " ") == case[3] and addon.Progress.route() ~= nil,
         case[1] .. " " .. case[2] .. " loads " .. case[3] .. " and no other module (" .. table.concat(W.loaded, " ") .. ")")
@@ -244,23 +244,23 @@ end
 -- Memory of every guide, alone and with the next one ----------------------------------------
 
 local LIMIT = 700
+local PLAY = 645 -- arrow and planner included: what is left of the 700 is for the UI
 local active = {}
 local function play(onGuide, opts)
     login(opts)
-    -- The arrow is on screen and points at every task, as with the UI.
-    addon.Loader.part("Nav")
-    addon.Arrow.onMove("planner", 8, function() end)
-    local function follow()
-        local t = addon.Progress.current()
-        if t then addon.Arrow.point(t[4], t[5], t[6], "x", t) else addon.Arrow.clear() end
-    end
-    addon.Progress.onChange(follow)
-    follow()
+    -- The planner plans and the arrow is on screen and points at its task, as with the UI.
+    addon.Loader.part("Planner")
+    local L = addon.Planner
+    L.start()
+    L.listen(function() end)
     local lastId, lastTask, rounds
     rounds = 0
-    while addon.Progress.current() and rounds < 4000 do
+    while L.current() and rounds < 4000 do
         rounds = rounds + 1
-        local t, route = addon.Progress.current(), addon.Progress.route()
+        local t, route = L.current(), addon.Progress.route()
+        local _, _, why = L.current()
+        W.why = W.why or {}
+        W.why[why] = (W.why[why] or 0) + 1
         if route.id ~= lastId then
             lastId = route.id
             onGuide(route, false)
@@ -275,7 +275,7 @@ local function play(onGuide, opts)
         else
             for _, a in ipairs(t[7]) do
                 local q = (a[1] == "A" or a[1] == "T" or a[1] == "C") and a[2] or (a[1] == "I" and a[4]) or nil
-                if a[1] == "A" and not W.done[q] then
+                if a[1] == "A" and not W.done[q] and not W.log[q] then
                     W.log[q] = { objectives = {} }
                 elseif a[1] == "T" then
                     W.log[q], W.done[q] = nil, true
@@ -291,9 +291,15 @@ local function play(onGuide, opts)
             fire("QUEST_LOG_UPDATE")
         end
         lastTask = t
+        t, route = nil, nil -- the weighing must not find the guide just left here
         wait(3)
-        local built = addon.Loader.list()
-        if #built > 1 then onGuide(addon.Progress.route(), true) end
+        local built, ahead = addon.Loader.list()
+        local now = addon.Progress.route()
+        -- Two in memory: the one left last, or the next one, which waits as its builder.
+        local coming = addon.Route.next(now.id)
+        local two = #built > 1 and "left" or coming and addon.packs[coming] and W.mode ~= "all" and "ahead" or rounds % 60 == 0 and rounds
+        if two then onGuide(now, two) end
+        now = nil
         W.most = math.max(W.most or 0, #built)
     end
     return rounds
@@ -306,8 +312,10 @@ for _, mode in ipairs({ "demand", "all" }) do
             local base = kb()
             local at, order, peak, peakIn, opened = {}, {}, 0, nil, {}
             local world -- the mock's own bookkeeping grows with the quests done: not the addon's
+            local harness
+            local decided = 0
             local rounds = play(function(route, two)
-                local key = route.id .. (two and "+" or "")
+                local key = route.id .. (two and "+" .. two or "")
                 if opened[key] then return end
                 opened[key] = true
                 local log, done = W.log, W.done
@@ -323,7 +331,20 @@ for _, mode in ipairs({ "demand", "all" }) do
                 world = before - kb()
                 W.log, W.done = copyLog, copyDone
                 relist()
-                mine = mine - base - world
+                if not harness then -- the list of modules the mock client keeps
+                    local before2 = kb()
+                    local list = dofile(here .. "/modules.lua")(ROOT, addon.data)
+                    harness = kb() - before2
+                    list = nil
+                end
+                mine = mine - base - world - harness
+                -- A route decision at the worst moment.
+                if two == "ahead" then
+                    local before2 = kb()
+                    local code = addon.Suggest.check
+                    decided = math.max(decided, mine + kb() - before2)
+                    code = nil
+                end
                 if mine > peak then peak, peakIn = mine, key end
                 if not two then
                     order[#order + 1] = route.id
@@ -335,7 +356,10 @@ for _, mode in ipairs({ "demand", "all" }) do
             check(addon.Progress.finished(), label .. " plays 1-40")
             -- A client that cannot load on demand has to keep the builders of every guide ahead: over the
             -- budget until they are used up (plan §9). 1150 KB only guards against it getting worse.
-            check(peak < (mode == "demand" and LIMIT or 1150), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
+            check(peak < (mode == "demand" and PLAY or 1150), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
+            if mode == "demand" then
+                check(decided > peak - 20 and decided < LIMIT, string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
+            end
             check(W.most <= 2, label .. ": never more than two guides built (" .. tostring(W.most) .. ")")
             check(#ahead == 0 and #built <= 2, label .. ": no guide left behind at the end")
             if mode == "demand" then
@@ -374,8 +398,9 @@ for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
     local builtPlayed = #addon.Loader.list()
     clear()
     login({ race = race, level = saved.level, done = saved.done, log = saved.log, saved = saved.char })
-    addon.Loader.part("Nav")
-    addon.Arrow.point(1, 1, 1, "x")
+    addon.Loader.part("Planner")
+    addon.Planner.start()
+    wait(3)
     local now = weigh()
     local growth = (played - now) / n
     info("%s: %.1f KB a finished guide", race, growth)
@@ -684,6 +709,152 @@ do
         info("TIME a new target %.4f ms", (os.clock() - start) * 1000 / 100000)
     end
     A.clear()
+end
+
+-- The planner ------------------------------------------------------------------------------------
+
+do
+    clear()
+    login({ race = "Orc", level = 12, saved = { sure = true, joinedLevel = 1, cursor = { pack = "barrens-12-20", step = "barrens-12-20:005", idx = 1 } } })
+    wait(60)
+    addon.Loader.part("Nav")
+    addon.Arrow.point(1, 1, 1, "x")
+    addon.Arrow.clear()
+    wait(1)
+    local before = kb()
+    addon.Loader.part("Planner")
+    local L, P = addon.Planner, addon.Progress
+    local plannerKB = kb() - before
+    info("the planner: %.1f KB (code in use and text)", plannerKB)
+    check(plannerKB < 46, "the planner stays under 46 KB")
+    wait(60)
+    check(L.current() == nil and timers == 0, "it does nothing before it is started")
+    local told = {}
+    L.listen(function(what) told[what] = (told[what] or 0) + 1 end)
+    L.start()
+    wait(5)
+    local function onUpdate()
+        for _, f in ipairs(frames) do if f.scripts.OnUpdate then return f.scripts.OnUpdate, f end end
+    end
+    local _, _, _, _, _, cands = L.at()
+    check(L.current() ~= nil and cands >= 5, "a town stop with " .. cands .. " stops to choose from")
+    local updates = 0
+    for _, f in ipairs(frames) do if f.scripts.OnUpdate then updates = updates + 1 end end
+    check(updates == 1 and timers == 0, "one OnUpdate, the arrow's, and no timer")
+    wait(10)
+    unchanged()
+    told.list = 0
+    local bytes = garbage(function() for _ = 1, 100 do unchanged() end end)
+    check(bytes == 0 and told.list == 0, "an unchanged update plans nothing and allocates nothing (" .. bytes .. " bytes in 100)")
+    -- Far off, so that the nearest stays the nearest: every look compares all of them.
+    local tick, frame = onUpdate()
+    local now = L.current()
+    local k = 0
+    local function run(times)
+        for _ = 1, times do
+            k = k + 1
+            W.north, W.west = -2000 + math.abs(k % 600 - 300), -2000 + math.abs(k % 500 - 250)
+            tick(frame, 0.05)
+        end
+    end
+    run(200)
+    wait(5)
+    now = L.current()
+    mapCalls, told.task = 0, 0
+    bytes = garbage(function() run(10000) end)
+    check(bytes == 0 and mapCalls == 0, "10000 ticks while walking among them allocate nothing (" .. bytes .. " bytes)")
+    check(L.current() == now and told.task == 0, "and the arrow does not turn")
+    -- The arrow hidden: asleep.
+    addon.Arrow.show(false)
+    check(onUpdate() == nil and timers == 0, "asleep while the arrow is hidden")
+    addon.Arrow.show(true)
+    wait(1)
+    -- Ten accepts in a row: one plan.
+    local more = 0
+    for _, t in ipairs(P.route().tasks) do
+        for _, a in ipairs(t[7]) do
+            if a[1] == "A" and not W.log[a[2]] and not W.done[a[2]] and more < 10 then
+                more = more + 1
+                W.log[a[2]] = { objectives = { { finished = false, numFulfilled = 0, numRequired = 9 } } }
+                relist()
+                fire("QUEST_ACCEPTED", a[2])
+                fire("QUEST_LOG_UPDATE")
+            end
+        end
+    end
+    told.list, told.task = 0, 0
+    wait(0.5)
+    check(told.list == 1 and (told.task or 0) <= 1, more .. " accepts are one plan (" .. told.list .. ")")
+    wait(5)
+    -- A kill that finishes nothing.
+    unchanged()
+    local q = next(W.log)
+    told.list = 0
+    W.log[q].objectives[1].numFulfilled = 3
+    bytes = garbage(unchanged)
+    check(told.list == 0 and bytes == 0, "a kill that finishes nothing plans nothing")
+    if TIMES then
+        local start = os.clock()
+        for _ = 1, 5000 do L.update() end
+        info("TIME plan of a group, nothing new to show %.4f ms", (os.clock() - start) * 1000 / 5000)
+        local tasks = P.route().tasks
+        start = os.clock()
+        for i = 1, 500 do
+            P.jump(i % 100 + 1)
+            wait(0)
+        end
+        info("TIME a jump to another group: everything read again, planned, shown, rare code compiled %.3f ms", (os.clock() - start) * 1000 / 500)
+        start = os.clock()
+        for _ = 1, 200 do
+            L.behind(3)
+            wait(0)
+        end
+        info("TIME behind you, code compiled each time %.3f ms", (os.clock() - start) * 1000 / 200)
+    end
+end
+
+-- A guide that was loaded ahead is built at the change, in a fight too: one stage a frame, none of them long.
+do
+    for _, case in ipairs({ { "durotar-1-12", "barrens-12-20" }, { "barrens-12-20", "horde-20-40-01-barrens-a" } }) do
+        login({ race = "Orc", level = addon.data.packs[case[1]][2] })
+        addon.Progress.place(case[1], "open", "asked")
+        wait(5)
+        local tasks = addon.Progress.route().tasks
+        addon.Progress.jump(#tasks)
+        wait(5)
+        check(addon.packs[case[2]] ~= nil and #(addon.Loader.list()) == 1, case[2] .. " waits as its builder")
+        W.combat = true
+        local stages, worst = {}, 0
+        local step = addon.Loader.step
+        addon.Loader.step = function()
+            local stage, start = addon.Loader.stage(), os.clock()
+            step()
+            stages[#stages + 1] = stage
+            worst = math.max(worst, (os.clock() - start) * 1000)
+        end
+        addon.Progress.jump(#tasks + 1)
+        wait(0.5)
+        check(table.concat(stages, " ") == "2 3 4" and addon.Progress.route().id == case[2], case[2] .. " is built in a fight, over three frames")
+        if TIMES then info("TIME %s: longest of the three frames %.2f ms", case[2], worst) end
+        addon.Loader.step = step
+        local function time(fn)
+            local start = os.clock()
+            for _ = 1, 50 do fn() end
+            return (os.clock() - start) * 1000 / 50
+        end
+        if TIMES then
+            local pack
+            for _, path in ipairs(W.modules.files(addon.data.packs[case[2]][6])) do assert(loadfile(path))("x", {}) end
+            local builder = addon.packs[case[2]]
+            info("TIME %s: tables %.2f ms", case[2], time(function() pack = builder() end))
+            local _, char = addon.Progress.inner.at()
+            info("TIME %s: opened %.2f ms, the rare code compiled with it", case[2], time(function()
+                addon.Progress.open(case[2], pack, char, false)
+                wait(0)
+            end))
+        end
+        W.combat = false
+    end
 end
 
 -- Nothing loads in a fight, on a taxi or right after a loading screen unless it was asked for ---------

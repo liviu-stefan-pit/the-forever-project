@@ -44,31 +44,12 @@ function S.after(seconds, fn)
 end
 local after = S.after
 
--- The decision code: using any function of NS.Suggest brings it. A client that cannot compile text
--- runs the file itself, and then it stays (ForeverGuide_Suggest/Suggest.lua).
-local asked, token
-NS.Suggest = setmetatable({}, { __index = function(t, key)
-    if not asked then
-        asked = true
-        if not NS.suggestText then NS.Loader.part("Suggest") end
-    end
-    if NS.suggestText and loadstring and not rawget(t, "check") then
-        local chunk = loadstring(NS.suggestText, "=ForeverGuide_Suggest")
-        if chunk then
-            NS.compiling = true
-            NS.safe(chunk)
-            NS.compiling = nil
-            local mine = {}
-            token = mine
-            local function drop()
-                if token ~= mine then return end
-                for k in pairs(t) do t[k] = nil end
-            end
-            if C_Timer and C_Timer.After then after(STAY, drop) end
-        end
-    end
-    return rawget(t, key)
-end })
+-- The decision code. Its text comes with the first use.
+-- What a decision in play does not need is a text of its own.
+NS.SuggestStart = NS.lazy("startText", "Suggest", STAY)
+local start = {}
+for name in ("login position seek recheck accept decline options choose command flights strange"):gmatch("%a+") do start[name] = 1 end
+NS.Suggest = NS.lazy("suggestText", "Suggest", STAY, start, "SuggestStart")
 
 -- Calls a function of the decision code; nothing when it is not installed.
 function S.ask(name, ...)

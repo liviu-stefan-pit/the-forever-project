@@ -16,6 +16,7 @@ end
 SlashCmdList = {}
 local function load(path) assert(loadfile(path))("ForeverGuide", NS) end
 load(ADDON .. "/Core.lua")
+load(ADDON .. "/ColdText.lua")
 load(ADDON .. "/Model/Route.lua")
 load(DATA .. "/Index.lua")
 for _, id in ipairs(NS.data.order) do load(DATA .. "/" .. id .. ".lua") end

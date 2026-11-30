@@ -23,11 +23,14 @@ local T = Route.T
 local STEP, IDX, ACTIONS, SIM = T.STEP, T.IDX, T.ACTIONS, T.SIM
 local floor = math.floor
 
-local P = { ready = false, count = 0, touched = 0 }
+-- The rest of it is rarely used: ForeverGuide_Cold.
+local P = NS.cold("Progress", { open = 1, keepLeft = 1, stepDone = 1, behind = 1, left = 1, abandon = 1, signature = 1,
+    openCursor = 1, tellReload = 1, start = 1, place = 1 })
+P.ready, P.count, P.touched = false, 0, 0
+P.told, P.focus = false, false -- the task the planner shows, when it is not the next one
 NS.Progress = P
 
-local LEFT_MAX = 40  -- open tasks of finished guides that are kept
-local PRELOAD = 5    -- steps left in the guide when the next one starts to load
+local BOTH = 220   -- tasks: the guide left last stays for an undo while it and the next one have no more together
 local LOOKS = 60     -- updates during which a quest that left the log is looked at again
 
 local char, dungeons, chain
@@ -146,19 +149,6 @@ local function objectiveMet(c, n)
     return n ~= nil and n >= 1 and n <= count and floor(bits / 2 ^ (n - 1)) % 2 == 1
 end
 
--- The same as text, for saved ticks: "D" completed, "R" ready, "L" in the log, plus the
--- finished objectives.
-local function codeText(q)
-    local c = code(q)
-    local s = q .. (isDone(c) and "D" or "") .. (isReadyCode(c) and "R" or (inLog(c) and "L" or ""))
-    local bits = floor(c / 256)
-    for _ = 1, floor(c / 8) % 32 do
-        s = s .. (bits % 2 == 1 and "1" or "0")
-        bits = floor(bits / 2)
-    end
-    return s
-end
-
 -- Rules ----------------------------------------------------------------------
 
 local function taken(q) return isTaken(code(q)) end
@@ -257,15 +247,6 @@ local function derived(t)
     return #t[ACTIONS] > 0 and "done" or "open"
 end
 
-local function taskSignature(t)
-    local parts = {}
-    for _, a in ipairs(t[ACTIONS]) do
-        local k, q = questOf(a)
-        if k then parts[#parts + 1] = codeText(q) end
-    end
-    return table.concat(parts, ",")
-end
-
 -- Manual layer: ticks[stepId][task index] = { done, sig = game state when set }.
 local function override(t)
     local step = NS.char.ticks[t[STEP]]
@@ -288,18 +269,31 @@ local function status(t)
     return derived(t)
 end
 
+-- Index of a quest's first accept / turn-in task in the guide.
+local function acceptAt(q)
+    local k = G.slot[q]
+    local i = k and floor(G.info[k] / 1024) % 1024 or 0
+    return i > 0 and i or nil
+end
+local function turninAt(q)
+    local k = G.slot[q]
+    local i = k and G.info[k] % 1024 or 0
+    return i > 0 and i or nil
+end
+
 -- The quest that was left behind and keeps this open task from being done, or nil.
 local function blockedBy(i)
-    local acceptAt, turninAt, slot = G.acceptAt, G.turninAt, G.slot
+    local postponed = NS.char.postponed
     for _, a in ipairs(G.tasks[i][ACTIONS]) do
         local k, q, n = questOf(a)
         if k and not satisfied(k, q, n) and not pending[q] then
+            if k ~= "A" and (postponed[q] or 0) > 0 and not isReadyCode(code(q)) then return q end
             if k == "A" then
                 local m = meta(q)
                 local all, some = m and m[5], m and m[4]
                 if all then
                     for _, p in ipairs(all) do
-                        local at = turninAt[slot[p]]
+                        local at = turninAt(p)
                         if not isDone(code(p)) and not pending[p] and at and at < i then return p end
                     end
                 end
@@ -307,18 +301,34 @@ local function blockedBy(i)
                     local any, behind = false, nil
                     for _, p in ipairs(some) do
                         if isDone(code(p)) or pending[p] then any = true end
-                        local at = turninAt[slot[p]]
+                        local at = turninAt(p)
                         if at and at < i then behind = behind or p end
                     end
                     if behind and not any then return behind end
                 end
             elseif not inLog(code(q)) then
-                local at = acceptAt[slot[q]]
+                local at = acceptAt(q)
                 if at and at < i then return q end
             end
         end
     end
     return nil
+end
+
+-- The level an open task waits for: its quest, or one it needs, was put off by the planner (§7.2). Else nil.
+local function deferred(i)
+    if next(NS.char.postponed) == nil then return nil end
+    local q = blockedBy(i)
+    local n = q and NS.char.postponed[q] or 0
+    if not q or n > 0 then return q and n end
+    local j = inLog(code(q)) and turninAt(q) or acceptAt(q)
+    return j and j < i and deferred(j) or nil
+end
+
+-- The route goes on without this task: skipped by hand, or put off.
+local function aside(i)
+    local t, skipped = G.tasks[i], NS.char.skipped
+    return next(skipped) ~= nil and skipped[t[STEP] .. "#" .. t[IDX]] == true or deferred(i) ~= nil
 end
 
 local function level()
@@ -352,113 +362,26 @@ end
 -- order is free. The tasks of a step are in one piece, so the last done one answers it.
 local function isLater(i)
     local last = G.last[i]
-    return last and G.lastDone > last
+    return last and G.lastDone > (last < 0 and -last or last)
 end
 
 -- ... and it counts as done. In a step that has quests, the other tasks go with them.
 local function isPassed(i)
-    if not G.last[i] then return false end
-    if G.questStep[G.tasks[i][STEP]] then return isLater(i) end
+    local last = G.last[i]
+    if not last then return false end
+    if last < 0 then return isLater(i) end
     local o = G.old[i]
     return o == ALWAYS or (o == LATER and isLater(i))
 end
 
 -- An opened guide ----------------------------------------------------------------
 
--- The place of a quest in the guide's lists; a new one when it has none.
-local function track(g, q)
-    local k = g.slot[q]
-    if not k then
-        k = #g.quests + 1
-        g.slot[q], g.quests[k], g.seen[k], g.head[k] = k, q, 0, 0
-        g.acceptAt[k], g.turninAt[k] = false, false
-    end
-    return k
-end
-
-local function link(g, q, i)
-    local k = track(g, q)
-    local e = g.head[k]
-    if e > 0 and g.link[e] % 1024 == i then return end
-    local n = #g.link + 1
-    g.link[n], g.head[k] = e * 1024 + i, n
-end
-
--- Filters the guide for this character and indexes it. Reads nothing from the client.
-local function open(id, pack)
-    local route = Route.build(id, char, dungeons, pack)
-    local tasks = route.tasks
-    local g = {
-        id = id, route = route, tasks = tasks,
-        quests = {}, slot = {},       -- quest ids that decide something in this guide; id -> k, its place there
-        seen = {},                    -- k -> the update that last saw it in the log
-        code = {},                    -- k -> state number
-        log = {}, logN = 0, at = {},  -- the k of those in the log; k -> position there
-        read = {},                    -- k -> when its objectives were read last
-        head = {}, link = {},         -- k -> the tasks it decides: entries of 1024 * the next entry + task
-        acceptAt = {}, turninAt = {}, -- k -> index of its first accept / turn-in task
-        questStep = {},               -- step id -> true: it has quest actions, seen by this character or not
-        last = {},                    -- task index -> false: it has a quest; else the last task of its step
-        st = {}, old = {},            -- task index -> status; NEVER / ALWAYS / LATER
-        lastDone = 0,                 -- last quest task that is done
-        stamp = 0, hidden = 0, pendingSum = 0, preloadAt = 1, hasXP = false,
-    }
-    for stepId, actions in pairs(route.dropped) do
-        for _, a in ipairs(actions) do
-            local k, q = questOf(a)
-            if k then
-                g.questStep[stepId] = true
-                track(g, q)
-            end
-        end
-    end
-    for i, t in ipairs(tasks) do
-        local backed = false
-        for _, a in ipairs(t[ACTIONS]) do
-            local k, q = questOf(a)
-            if k then
-                backed = true
-                g.questStep[t[STEP]] = true
-                link(g, q, i)
-                local s = g.slot[q]
-                if k == "A" and not g.acceptAt[s] then g.acceptAt[s] = i end
-                if k == "T" and not g.turninAt[s] then g.turninAt[s] = i end
-                local m = route.quests[q]
-                if m then
-                    for field = 4, 6 do
-                        if m[field] then
-                            for _, other in ipairs(m[field]) do
-                                track(g, other)
-                                if field == 6 then link(g, other, i) end
-                            end
-                        end
-                    end
-                    if m[7] then
-                        link(g, m[7], i)
-                    end
-                end
-            elseif a[1] == "X" then
-                g.hasXP = true
-            end
-        end
-        g.last[i] = not backed
-    end
-    local steps, last = 0, 0
-    for i = #tasks, 1, -1 do
-        local same = tasks[i + 1] and tasks[i + 1][STEP] == tasks[i][STEP]
-        if not same then steps, last = steps + 1, i end
-        if g.last[i] then g.last[i] = last end
-        if steps == PRELOAD + 1 then g.preloadAt = i end
-    end
-    return g
-end
-
 -- The guide, opened, or nil and why not ("wait", "reload", "failed").
 local function need(id, how)
     if guides[id] then return guides[id] end
     local pack, why = Loader.get(id, how)
     if not pack then return nil, why end
-    guides[id] = open(id, pack)
+    guides[id] = P.open(id, pack, char, dungeons)
     return guides[id]
 end
 
@@ -504,7 +427,7 @@ end
 local function dropStaleOverride(i)
     local t = G.tasks[i]
     local o = override(t)
-    if not o or o.sig == taskSignature(t) then return false end
+    if not o or o.sig == P.signature(t) then return false end
     setOverride(t, nil)
     return true
 end
@@ -535,7 +458,7 @@ local function store(k, c)
         if at then
             local lastOne = G.log[G.logN]
             G.log[at], G.at[lastOne] = lastOne, at
-            G.log[G.logN], G.at[k] = nil, false
+            G.log[G.logN], G.at[k] = nil, nil
             G.logN = G.logN - 1
             if not isDone(c) then limbo[q] = LOOKS end
         end
@@ -546,7 +469,7 @@ end
 
 -- Looks again at the tasks this quest decides.
 local function touch(k)
-    local e = G.head[k]
+    local e = floor(G.info[k] / 1048576)
     while e > 0 do
         local i = G.link[e] % 1024
         dropStaleOverride(i)
@@ -579,9 +502,8 @@ local function readAll()
     clearDirty()
     local changed, now = false, clock and clock() or nil
     for k, q in ipairs(G.quests) do
-        G.at[k] = G.at[k] or false
         if store(k, fresh(q)) then changed = true end
-        G.read[k] = now and G.at[k] and now or G.read[k] or false
+        if now and G.at[k] then G.read[k] = now end
     end
     G.lastDone = 0
     readEnv(true)
@@ -719,8 +641,10 @@ local function activate(g)
     readAll()
 end
 
--- Only the active guide stays opened; one more stays built.
+-- Only the active guide stays opened; one more stays built, when the two are small enough.
 local function keepOnly(other)
+    local D = NS.data.packs
+    if other == previous and D[other] and D[G.id] and (D[other][5] or 0) + (D[G.id][5] or 0) > BOTH then other = nil end
     local keep = { [G.id] = true }
     if other then keep[other] = other == previous and "left" or true end
     for id in pairs(guides) do
@@ -732,9 +656,9 @@ end
 -- First finished-run end from c, and the first task after it that can be done now.
 local function scan(c)
     local st, n = G.st, #G.tasks
-    while c <= n and (st[c] ~= "open" or isLater(c) or isPassed(c)) do c = c + 1 end
+    while c <= n and (st[c] ~= "open" or isLater(c) or isPassed(c) or aside(c)) do c = c + 1 end
     for i = c, n do
-        if st[i] == "open" and not isLater(i) and not isPassed(i) and not blockedBy(i) then return c, i end
+        if st[i] == "open" and not isLater(i) and not isPassed(i) and not blockedBy(i) and not aside(i) then return c, i end
     end
     return c, nil
 end
@@ -742,30 +666,13 @@ end
 -- The quest the player abandoned while it was the current task: offer it again.
 local function reacceptIndex()
     local q = NS.char.reaccept
-    local i = q and G.slot[q] and G.acceptAt[G.slot[q]]
+    local i = q and acceptAt(q)
     if not i or taken(q) or G.st[i] ~= "open" then
         NS.char.reaccept = nil
         return nil
     end
     return i
 end
-
--- The open tasks of a guide that was finished stay, as whole rows (plan §5.4): its tables go.
-local function keepLeft()
-    for i, t in ipairs(G.tasks) do
-        if G.st[i] == "open" and not isPassed(i) and not blockedBy(i) then
-            local metas = {}
-            for _, a in ipairs(t[ACTIONS]) do
-                local k, q = questOf(a)
-                if k then metas[q] = meta(q) or {} end
-            end
-            left[#left + 1] = { pack = G.id, title = G.route.title, task = t, quests = metas }
-            if #left > LEFT_MAX then table.remove(left, 1) end
-        end
-    end
-end
-
-local tellReload
 
 local function advance()
     waiting = false
@@ -787,10 +694,10 @@ local function advance()
         local g, why = need(nextId, "need")
         if not g then
             waiting = true
-            if why == "reload" then tellReload(nextId) end
+            if why == "reload" then P.tellReload(nextId) end
             break
         end
-        keepLeft()
+        P.keepLeft(G, left)
         activate(g)
         c, i = scan(1)
         nextId = c > #G.tasks and Route.next(G.id)
@@ -805,46 +712,11 @@ end
 local function preload()
     local nextId = Route.next(G.id)
     if not nextId or (shown or cursorIndex()) < G.preloadAt then return end
-    previous = nil
-    keepOnly(nextId)
+    if not G.ahead then
+        G.ahead, previous = true, nil
+        keepOnly(nextId)
+    end
     Loader.get(nextId, waiting and "need" or "early")
-end
-
-local told
-function tellReload(id)
-    Loader.reloadFor = id
-    if told == id then return end
-    told = id
-    local m = NS.data.packs[id]
-    NS.msg("type /reload to go to " .. (m and m[1] or id) .. ": it was dropped to save memory.")
-end
-
--- Makes a guide the active one. False when none is here (yet).
-local function openCursor()
-    local c = NS.char.cursor
-    if type(c) == "table" and c.pack and NS.data.packs[c.pack] then
-        local g, why = need(c.pack, "need")
-        if not g then
-            if why == "reload" then tellReload(c.pack) end
-            return false
-        end
-        activate(g)
-        if cursorIndex() then return true end
-    end
-    local ok, why, id = ask("position")
-    if ok == nil and char.start then -- no decision code: at least say why there is no guide either
-        local g
-        g, why = need(char.start, "need")
-        ok, id = g ~= nil, char.start
-        if g then
-            activate(g)
-            saveCursor(1)
-        end
-    end
-    if ok then return true end
-    if why == "reload" then tellReload(id) end
-    G = nil
-    return false
 end
 
 -- NS.char.place = { guide, how, when }: where a suggestion goes; NS.char.startLevel: where /fg level does.
@@ -855,7 +727,7 @@ local function trySeek()
     local ok, why, id = ask("seek")
     if ok then shown = nil end
     if ok or (why ~= "wait" and why ~= "reload") then NS.char.startLevel, NS.char.place = nil, nil end
-    if why == "reload" then tellReload(id) end
+    if why == "reload" then P.tellReload(id) end
     return ok
 end
 
@@ -866,7 +738,10 @@ function P.recompute(force)
     local full = seeking() and trySeek()
     if not G then
         if seeking() and Loader.pending() then return false end
-        if not openCursor() then return false end
+        if not P.openCursor() then
+            G = nil
+            return false
+        end
         full = true
     elseif not full then
         if force or allDirty then
@@ -905,7 +780,7 @@ end
 
 -- Called by the Loader, each in a frame of its own.
 function P.opened(id, pack)
-    if not guides[id] then guides[id] = open(id, pack) end
+    if not guides[id] then guides[id] = P.open(id, pack, char, dungeons) end
 end
 function P.arrived(how)
     if how ~= "early" or waiting then P.recompute(true) end
@@ -913,8 +788,10 @@ end
 
 -- For the decision code (ForeverGuide_Suggest): the first position, /fg level and suggestions are decided there.
 P.inner = { need = need, activate = activate, saveCursor = saveCursor, scan = scan, questOf = questOf, excluded = excluded,
-    satisfied = satisfied, isTaken = isTaken, level = level, open = open, isPassed = isPassed }
-function P.inner.at() return G, char, passedOver end
+    satisfied = satisfied, isTaken = isTaken, level = level, isPassed = isPassed, blockedBy = blockedBy, status = status,
+    meta = meta, code = code, fresh = fresh, readEnv = readEnv, cursorIndex = cursorIndex, acceptAt = acceptAt, left = left, deferred = deferred, ask = ask,
+    aside = aside }
+function P.inner.at() return G, char, passedOver, shown, dungeons end
 
 function P.onChange(fn) listeners[#listeners + 1] = fn end
 
@@ -937,7 +814,7 @@ end
 -- was turned in without being in the log and without QUEST_TURNED_IN. True when it does.
 function P.markXP()
     xpDirty = true
-    local t = G and shown and G.tasks[shown]
+    local t = P.focus or G and shown and G.tasks[shown]
     if not t then return false end
     local care = G.shownXP
     for _, a in ipairs(t[ACTIONS]) do
@@ -974,72 +851,10 @@ function P.handoffURL()
     return "https://theforeverproject.app" .. (NS.data and NS.data.handoff and "/guide/" .. NS.data.handoff or "")
 end
 
--- Site step: done when all of its quest tasks are. Other tasks only count when the step has
--- no quest task, as in isStepDone, and then a passed one counts as done. Quest actions this
--- character does not see count too, as on the site.
-function P.stepDone(stepId)
-    if not G then return false end
-    readEnv()
-    for _, a in ipairs(G.route.dropped[stepId] or {}) do
-        local k, q, n = questOf(a)
-        if k and not satisfied(k, q, n) then return false end
-    end
-    local quests, questsDone, others, othersDone = 0, 0, 0, 0
-    for i, t in ipairs(G.tasks) do
-        if t[STEP] == stepId then
-            local s = status(t)
-            if G.last[i] then
-                others, othersDone = others + 1, othersDone + ((s == "done" or isPassed(i)) and 1 or 0)
-            elseif s ~= "na" then
-                quests, questsDone = quests + 1, questsDone + (s == "done" and 1 or 0)
-            end
-        end
-    end
-    if quests > 0 then return quests == questsDone end
-    return others > 0 and others == othersDone
-end
-
 -- For tests: lets the guide left last go before its time.
 function P.forgetPrevious()
     previous = nil
     if G then keepOnly(nil) end
-end
-
--- Open tasks behind the cursor (not the one shown), newest first: { task, abandoned = quest id or nil }.
-function P.behind()
-    local out = {}
-    if not G then return out end
-    readEnv()
-    for i = math.min(cursorIndex() - 1, #G.tasks), 1, -1 do
-        local t = G.tasks[i]
-        if i ~= shown and status(t) == "open" and not isPassed(i) and not blockedBy(i) then
-            local gone
-            for _, a in ipairs(t[ACTIONS]) do
-                if a[1] == "A" and NS.char.abandoned[a[2]] then gone = a[2] end
-            end
-            out[#out + 1] = { task = t, abandoned = gone }
-        end
-    end
-    return out
-end
-
--- Tasks left open in guides finished this session, newest first: { pack, title, task, quests =
--- quest id -> meta }. One whose quests are all done by now is gone from it.
-function P.left()
-    local out = {}
-    for n = #left, 1, -1 do
-        local quests, undone = 0, 0
-        for q in pairs(left[n].quests) do
-            quests = quests + 1
-            if not isDone(fresh(q)) then undone = undone + 1 end
-        end
-        if quests > 0 and undone == 0 then
-            table.remove(left, n)
-        else
-            out[#out + 1] = left[n]
-        end
-    end
-    return out
 end
 
 -- Manual layer: done true / false, or nil to go back to what the game says.
@@ -1049,14 +864,19 @@ function P.tick(t, done)
         setOverride(t, nil)
     else
         readAll()
-        setOverride(t, { done = done and true or false, sig = taskSignature(t) })
+        setOverride(t, { done = done and true or false, sig = P.signature(t) })
     end
     P.recompute(true)
 end
 
--- Takes a manual tick back and returns to the position it was made from.
-function P.undo(t, cursor)
-    setOverride(t, nil)
+-- Takes a manual tick back and returns to the position it was made from. open: also against what the game says.
+function P.undo(t, cursor, open)
+    setOverride(t, open and { done = false, sig = P.signature(t) } or nil)
+    P.back(cursor)
+end
+
+-- Returns to a position.
+function P.back(cursor)
     NS.char.cursor = cursor
     if G and cursor and G.id == cursor.pack then
         shown = nil
@@ -1076,6 +896,14 @@ function P.skip()
         saveCursor(shown + 1)
     end
     shown = nil
+    P.recompute(true)
+end
+
+-- Moves the position to the i-th task.
+function P.jump(i)
+    if not G then return end
+    NS.char.reaccept, shown = nil, nil
+    saveCursor(i)
     P.recompute(true)
 end
 
@@ -1099,46 +927,14 @@ function P.configure()
         if not on then NS.char.cursor = nil end
     end
     previous = G and G.id or previous
-    guides, passedOver, waiting, told = {}, {}, false, nil
+    guides, passedOver, waiting, P.told = {}, {}, false, false
     G, shown, Loader.reloadFor = nil, nil, nil
-end
-
--- Cursor to the first task the route reaches at this level.
-function P.start(wanted)
-    if not P.ready or not char.start then return false end
-    NS.char.reaccept = nil
-    NS.char.startLevel, NS.char.place = wanted, nil
-    P.recompute(true)
-    return true
-end
-
--- Cursor into that guide. how: see spot(). when: "need" waits for the end of a fight, "asked" does not.
-function P.place(id, how, when)
-    if not P.ready then return false end
-    NS.char.reaccept, NS.char.startLevel = nil, nil
-    NS.char.place = { id, how or "level", when }
-    P.recompute(true)
-    return true
 end
 
 -- Quest removal: turned in, or abandoned? -------------------------------------
 -- QUEST_TURNED_IN can be late or missing, so ask the completed flag for 60 s.
 
 local WAITS = { 1, 2, 4, 8, 15, 30 }
-
-local function abandon(q)
-    local m = meta(q)
-    local wasCurrent = false
-    local t = P.current()
-    for _, a in ipairs(t and t[ACTIONS] or {}) do
-        local k, id = questOf(a)
-        if k and k ~= "A" and id == q then wasCurrent = true end
-    end
-    NS.char.abandoned[q] = true
-    if wasCurrent and G.slot[q] and G.acceptAt[G.slot[q]] then NS.char.reaccept = q end
-    NS.msg("abandoned " .. (m and m[3] or ("quest " .. q)) .. ", its step is open again.")
-    P.recompute(true)
-end
 
 local function verify(q, token, n)
     if pending[q] ~= token then return end
@@ -1148,7 +944,7 @@ local function verify(q, token, n)
         P.recompute()
     elseif not WAITS[n] then
         pending[q] = nil
-        abandon(q)
+        P.abandon(q)
     elseif C_Timer and C_Timer.After then
         C_Timer.After(WAITS[n], function() verify(q, token, n + 1) end)
     else
@@ -1159,7 +955,7 @@ end
 function P.questRemoved(q)
     P.markQuest(q)
     local k = G and q and G.slot[q]
-    if not k or not (G.acceptAt[k] or G.turninAt[k]) then return end
+    if not k or G.info[k] % 1048576 == 0 then return end
     local token = {}
     pending[q] = token
     verify(q, token, 1)

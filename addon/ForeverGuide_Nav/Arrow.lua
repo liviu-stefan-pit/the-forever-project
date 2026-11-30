@@ -15,7 +15,9 @@ if NS.Arrow then return end
 local Geo, State, safe, read = NS.Geo, NS.State, NS.safe, NS.State.read
 local position, facingNow, vector = State.position, State.facing, Geo.vector
 
-local Arrow = {}
+-- What is rare is kept as text: ArrowRare.lua.
+NS.ArrowRare = NS.lazy("arrowText", "Nav", 0)
+local Arrow = NS.cold("Arrow", { isTravel = "ArrowRare", arrived = "ArrowRare", place = "ArrowRare", make = "ArrowRare" })
 NS.Arrow = Arrow
 
 local frame, icon, line, title
@@ -43,47 +45,6 @@ local function moved(north, west, instance)
             safe(m[2], north, west, instance)
         end
     end
-end
-
--- What says nothing but "go there": the arrival steps of the guides. Other rows without an action may be a
--- kill or an errand (the data does not say), so being near proves nothing.
-function Arrow.isTravel(t)
-    local route = NS.Progress.route()
-    return route and t and t[3] == 3 and not t[7][1] and t[5] and NS.Route.flag(route.steps[t[1]], "A") or false
-end
-
--- The player stands at the target: a travel task is proven. Never against a tick or untick by hand.
-local function arrived()
-    local t, P, before = target[5], NS.Progress, nil
-    if t and t == P.current() and Arrow.isTravel(t) then
-        local step = NS.char.ticks[t[1]]
-        if not ticked[t[1] .. t[2]] and not (type(step) == "table" and step[t[2]]) then
-            ticked[t[1] .. t[2]] = true
-            before = NS.char.cursor
-            P.tick(t, true)
-        end
-    end
-    -- onArrive(row, cursor): the cursor, for P.undo, only when the row was ticked.
-    if Arrow.onArrive then safe(Arrow.onArrive, t, before) end
-end
-
--- Where the target is, in words. far: on another continent; only between the two old ones (0 and 1) there is
--- a zeppelin.
-local function place(instance)
-    local id, zone, land = target[1], nil, nil
-    for _ = 1, instance and 8 or 1 do
-        local info = id and C_Map and read(C_Map.GetMapInfo, id)
-        if type(info) ~= "table" or NS.isSecret(info.name) then break end
-        land = info.name
-        zone = zone or land
-        if info.mapType == 2 then break end -- the continent
-        id = info.parentMapID
-    end
-    local at = ("%.1f, %.1f"):format(target[2], target[3])
-    if not zone then return at end
-    if not instance then return zone .. " " .. at end
-    return "Go to " .. zone .. (land ~= zone and " (" .. land .. ")" or "")
-        .. (target[8] + instance == 1 and target[8] * instance == 0 and ", take the zeppelin. " or ". ") .. at
 end
 
 -- Every tick: two client calls, no C_Map, nothing new in memory. 20 a second; 2 a second once arrived.
@@ -168,11 +129,11 @@ function look(flip)
     elseif State.taxi() then
         new = "taxi"
     elseif not target[6] then
-        new, words = "map", place() .. ", see minimap"
+        new, words = "map", Arrow.place(target) .. ", see minimap"
     elseif not instance then
         new = "none"
     elseif instance ~= target[8] then
-        if read(IsInInstance) == true then new = "none" else new, words = "far", place(instance) end
+        if read(IsInInstance) == true then new = "none" else new, words = "far", Arrow.place(target, instance) end
     elseif not facingNow() then
         new = "none"
     elseif (state == "here") == (flip == true) then
@@ -182,7 +143,7 @@ function look(flip)
     end
     local moving = new == "arrow" or new == "here"
     local old, oldText = state, text
-    state, text = new, new ~= "arrow" and (words or place()) or nil
+    state, text = new, new ~= "arrow" and (words or Arrow.place(target)) or nil
     if new ~= old then
         -- The first tick comes at once.
         since, sampled, streak, sNorth, turned = 0.5, 0, 0, nil, 0
@@ -197,24 +158,12 @@ function look(flip)
     if x and new == "none" then later(2) end
     if instance then moved(north, west, instance) end
     if (old ~= new or oldText ~= text) and Arrow.onChange then safe(Arrow.onChange, state, text) end
-    if flip and new == "here" then arrived() end
+    if flip and new == "here" then Arrow.arrived(target, ticked) end
 end
 
 local function build()
     if frame then return end
-    frame = CreateFrame("Frame", nil, UIParent)
-    Arrow.frame = frame
-    frame:Hide()
-    frame:SetSize(160, 90)
-    frame:SetPoint("TOP", 0, -120)
-    icon = frame:CreateTexture(nil, "ARTWORK")
-    icon:SetSize(48, 48)
-    icon:SetPoint("TOP")
-    icon:SetVertexColor(0.88, 0.72, 0.35)
-    title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    title:SetPoint("TOP", icon, "BOTTOM", 0, -2)
-    line = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    line:SetPoint("TOP", title, "BOTTOM", 0, -2)
+    frame, icon, line, title = Arrow.make()
     local function shown(on)
         visible, state = on, nil
         frame:SetScript("OnUpdate", nil)

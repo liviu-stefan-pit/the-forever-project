@@ -12,13 +12,13 @@ D.packs = {
   ["silverpine-11-15"] = {"Silverpine Forest", 11, 15, "barrens-12-20", 56, "Tirisfal", 15.18, 12.69},
   ["zephras-isle"] = {"Zephras Isle", 1, 14, "barrens-12-20", 192, "Zephras", 13.78, 1.1},
   ["barrens-12-20"] = {"The Barrens", 12, 20, "horde-20-40-01-barrens-a", 225, "Barrens", 20, 12.26},
-  ["horde-20-40-01-barrens-a"] = {"Stonetalon Mountains (first visit)", 20, 22, "horde-20-40-02-barrens-b", 81, "20_25", 22.07, 20},
-  ["horde-20-40-02-barrens-b"] = {"Hillsbrad & Ashenvale", 22, 25, "horde-20-40-03-stonetalon-ashenvale-hillsbrad", 113, "20_25", 25.86, 22.07},
-  ["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = {"Stonetalon (second visit) & Southern Barrens", 25, 27, "horde-20-40-04-needles", 73, "25_30", 27.86, 25.86},
-  ["horde-20-40-04-needles"] = {"Thousand Needles & Shimmering Flats", 27, 30, "horde-20-40-05-desolace", 102, "25_30", 30.56, 27.77},
+  ["horde-20-40-01-barrens-a"] = {"Stonetalon Mountains (first visit)", 20, 22, "horde-20-40-02-barrens-b", 81, "20_22", 22.07, 20},
+  ["horde-20-40-02-barrens-b"] = {"Hillsbrad & Ashenvale", 22, 25, "horde-20-40-03-stonetalon-ashenvale-hillsbrad", 113, "22_25", 25.86, 22.07},
+  ["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = {"Stonetalon (second visit) & Southern Barrens", 25, 27, "horde-20-40-04-needles", 73, "25_27", 27.86, 25.86},
+  ["horde-20-40-04-needles"] = {"Thousand Needles & Shimmering Flats", 27, 30, "horde-20-40-05-desolace", 102, "27_30", 30.56, 27.77},
   ["horde-20-40-05-desolace"] = {"Desolace, Stranglethorn & Arathi", 30, 35, "horde-20-40-06-stv-arathi", 141, "30_35", 35.05, 30.56},
-  ["horde-20-40-06-stv-arathi"] = {"Stranglethorn, Dustwallow & Arathi", 35, 38, "horde-20-40-07-swamp-riverglades", 116, "35_40", 37.81, 35.05},
-  ["horde-20-40-07-swamp-riverglades"] = {"Swamp of Sorrows & Riverglades", 38, 40, "horde-40-60-01-riverglades-stv", 67, "35_40", 40.12, 37.81},
+  ["horde-20-40-06-stv-arathi"] = {"Stranglethorn, Dustwallow & Arathi", 35, 38, "horde-20-40-07-swamp-riverglades", 116, "35_38", 37.81, 35.05},
+  ["horde-20-40-07-swamp-riverglades"] = {"Swamp of Sorrows & Riverglades", 38, 40, "horde-40-60-01-riverglades-stv", 67, "38_40", 40.12, 37.81},
 }
 
 -- Starting zone (its first pack) -> packs in play order

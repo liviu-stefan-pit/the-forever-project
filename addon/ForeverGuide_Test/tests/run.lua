@@ -178,7 +178,7 @@ local function client(char)
     }
 end
 
-local withPhase4, withPhase5, withPhase6 = false, false, false
+local withPhase4, withPhase5, withPhase6, withPhase7 = false, false, false, false
 
 -- Loads the addons as the client does and logs in. `extra(T)` runs after the checks are registered.
 local function login(extra, withoutGuide)
@@ -194,7 +194,7 @@ local function login(extra, withoutGuide)
     for i = #T.checks, 1, -1 do
         local c = T.checks[i]
         if not c.auto and ((c.phase == "4" and not withPhase4) or (c.phase == "5" and not withPhase5)
-            or (c.phase == "6" and not withPhase6)) then table.remove(T.checks, i) end
+            or (c.phase == "6" and not withPhase6) or (c.phase == "7" and not withPhase7)) then table.remove(T.checks, i) end
     end
     if extra then extra(T) end
     fire("ADDON_LOADED", "ForeverGuide_Test")
@@ -798,6 +798,118 @@ do
     seconds(0.5)
     check(T.hint:find("No position here", 1, true) ~= nil and not win("yes"), "phase 6: no position, no Yes")
     withPhase6 = false
+end
+
+-- Phase 7: the planner. -----------------------------------------------------------------------------
+
+do
+    withPhase7 = true
+    local function res(id) return T.db.results[id] end
+    local function only(id)
+        for _ = 1, 40 do
+            if not T.current or T.current.id == id then break end
+            click("skip")
+        end
+        return T.current ~= nil and T.current.id == id
+    end
+    local function win(name) return ForeverGuideTestFrame[name].shown end
+    local function both(n)
+        local A = T.guide().Arrow
+        for _ = 1, n * 2 do
+            for _ = 1, 10 do
+                local f = A.frame
+                if f and f.shown and f.scripts.OnUpdate then f.scripts.OnUpdate(f, 0.05) end
+            end
+            seconds(0.5)
+        end
+    end
+    ForeverGuideTestAccount = nil
+    local log = { [4641] = true }
+    local function start()
+        client({ first = "Grommet", last = "Skullpipe", race = "Orc", level = 1 })
+        M.facing = 0
+        C_QuestLog = { GetLogIndexForQuestID = function(q) return log[q] and 1 or nil end, IsQuestFlaggedCompleted = function() return false end,
+            GetQuestIDForLogIndex = function(i) return i == 1 and 4641 or nil end, ReadyForTurnIn = function() return false end,
+            GetQuestObjectives = function() return {} end }
+        C_PlayerInfo = { GetContentDifficultyQuestForPlayer = function() return 1 end }
+        C_GossipInfo = { GetAvailableQuests = function() return { { questID = 5, title = "Other" } } end }
+        function UnitExists(unit) return unit == "npc" and M.npc == true end
+        function UnitGUID(unit) return unit == "npc" and M.npc and "Creature-0-1-1-1-3143-000001" or nil end
+        T = login()
+        fire("QUEST_LOG_UPDATE")
+        settle()
+    end
+    start()
+    local NS = T.guide()
+    check(#T.db.errors == 0, "phase 7: no errors" .. (T.db.errors[1] and ": " .. T.db.errors[1].msg or ""))
+    check(res("p7.api").s == "fail" and res("p7.api").data.missing == "TRAINER_CLOSED", "phase 7: calls and events (" .. tostring(res("p7.api").data.missing) .. ")")
+    check(res("p7.difficulty") ~= nil and res("p7.plan").s == "info", "phase 7: what can be read is read")
+    check(NS.Planner == nil and NS.Arrow ~= nil, "phase 7: the planner is not loaded by the automatic ones")
+    local cursor, ticks = NS.char.cursor.step, next(NS.char.ticks)
+    NS.char.postponed[99] = 7
+
+    check(only("p7.nearest"), "phase 7: the nearest task first")
+    both(0.5)
+    check(not win("yes") and T.hint:find("of 50 yards", 1, true) ~= nil and NS.Arrow.frame.shown, "phase 7: the arrow is there, walk")
+    for k = 1, 10 do
+        M.x = 900 + k * 6
+        both(0.5)
+        settle()
+    end
+    check(win("yes"), "phase 7: then asks")
+    click("yes")
+    check(res("p7.nearest").s == "pass" and res("p7.nearest").data.task:find("durotar-1-12:", 1, true) ~= nil, "phase 7: the planned task is recorded")
+    M.x = nil
+    check(only("p7.cost"), "phase 7: cost next")
+    both(3)
+    settle()
+    check(res("p7.cost").s == "pass" and res("p7.cost").data.plan.n == 200, "phase 7: planning is cheap")
+    check(only("p7.window"), "phase 7: looking next")
+    both(0.5)
+    check(T.hint:find("talk to somebody", 1, true) ~= nil, "phase 7: waits for a conversation")
+    M.npc = true
+    fire("GOSSIP_SHOW")
+    both(1)
+    check(T.hint:find("close it", 1, true) ~= nil, "phase 7: then close it")
+    M.npc = false
+    fire("GOSSIP_CLOSED")
+    both(2)
+    click("yes")
+    check(res("p7.window").s == "pass" and res("p7.window").data.npc == "n3143" and res("p7.window").data.other == 1,
+        "phase 7: nothing changed, and who it was")
+    check(only("p7.calm"), "phase 7: calm next")
+    both(0.5)
+    check(T.hint:find("Waiting for a quest", 1, true) ~= nil, "phase 7: waits for a quest")
+    local row = NS.Planner.current()
+    M.npc = true
+    for _, a in ipairs(row[7]) do
+        if a[1] == "A" or a[1] == "T" then log[a[2]] = true end
+    end
+    C_QuestLog.IsQuestFlaggedCompleted = function(q)
+        for _, a in ipairs(row[7]) do if a[1] == "T" and a[2] == q then return true end end
+        return false
+    end
+    NS.Progress.recompute(true)
+    both(0.5)
+    check(T.hint:find("close the window", 1, true) ~= nil and select(2, NS.Planner.current()) == true, "phase 7: done, and the card waits")
+    M.npc = false
+    fire("GOSSIP_CLOSED")
+    settle()
+    both(0.5)
+    click("yes")
+    check(res("p7.calm").s == "pass", "phase 7: the window is closed, the card goes on")
+    click("skip")
+    check(NS.char.postponed[99] == 7 and next(NS.char.skipped) == nil and next(NS.char.ticks) == ticks, "phase 7: the checks change nothing")
+    check(NS.Arrow.off == true and not NS.Arrow.frame.shown, "phase 7: the arrow is gone again")
+
+    ForeverGuideTestAccount = nil
+    client(ORC)
+    T = login(nil, true)
+    check(only("p7.nearest"), "phase 7: without the guide")
+    seconds(0.5)
+    check(T.hint:find("not loaded", 1, true) ~= nil and #T.db.errors == 0, "phase 7: says so, no crash")
+    UnitExists, UnitGUID, C_PlayerInfo, C_GossipInfo = nil, nil, nil, nil
+    withPhase7 = false
 end
 
 -- Login in a fight: everything waits.

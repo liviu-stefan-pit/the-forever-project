@@ -9,9 +9,12 @@ NS.packs["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = function()
     {{"!r:Skyborne"}},
   }
   local D = {{1}, {1, 2}, {1, 3}, {2}, {3}}
+  local A = {{}} -- action lists of more than one task
   return {
     id = "horde-20-40-03-stonetalon-ashenvale-hillsbrad", title = "Stonetalon (second visit) & Southern Barrens", levels = {25, 27},
-    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional.
+    -- Who gives (a) and takes (t) which quest; n NPC, o object.
+    npcs = " n11860a6282a86576t6284t6282a6283t6283a5881 n11862a6393t6393 n11864a6381t6381 n4198a1087t1087 n11861t86576 n4201t1095a1096t1096 n3995t1058 n4049t1068 n3433a893t893a1153 n3341a843t843a846t846a849t849 n14242a98093t98093 n5899t1534a220 n3387t885 n3430t879a906 n3388t874a873t873 n5901t220a63t96 o113791t63a100 n5895t100a96 n3443t862 n3428t868 n3429t906 ",
+    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-20-40-03-stonetalon-ashenvale-hillsbrad:arrive"] = {flags = "A"},
       ["horde-20-40:accept-6282"] = {notes = "Innkeeper Jayka (inn, 47.5, 62.1): set your hearthstone here.\nAt 25 pick your Legacy choice (Thrill of Adventure or Well Rested) and set it on your profile page."},
@@ -38,19 +41,19 @@ NS.packs["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = function()
     -- {stepId, idx, kind (1 stop, 2 field, 3 travel), map, x, y, actions, text, deps, filter, sim, gotoFilter}
     -- A text with filters is a list of {line, filter, what the others read instead}.
     tasks = {
-      {"horde-20-40-03-stonetalon-ashenvale-hillsbrad:arrive", 1, 3, 1442, 45.12, 59.84, {}, "You come from: Thunder Bluff, by the flight to Sun Rock Retreat in Stonetalon, level ~25.7.\nGet there: you land at Sun Rock Retreat (45.1, 59.8).\nWith you: The Sacred Flame and Steelsnap for Thousand Needles; Betrayal from Within, Mahren Skyseer, Egg Hunt and Dig Rat Stew for the Barrens. Hearthstone still at Splintertree Post.\nFirst: Town stop 1 at Sun Rock Retreat (next step). Set your hearthstone there.", nil, nil, 25.86},
+      {"horde-20-40-03-stonetalon-ashenvale-hillsbrad:arrive", 1, 3, 1442, 45.12, 59.84, A[1], "You come from: Thunder Bluff, by the flight to Sun Rock Retreat in Stonetalon, level ~25.7.\nGet there: you land at Sun Rock Retreat (45.1, 59.8).\nWith you: The Sacred Flame and Steelsnap for Thousand Needles; Betrayal from Within, Mahren Skyseer, Egg Hunt and Dig Rat Stew for the Barrens. Hearthstone still at Splintertree Post.\nFirst: Town stop 1 at Sun Rock Retreat (next step). Set your hearthstone there.", nil, nil, 25.86},
       {"horde-20-40:accept-6282", 1, 1, 1442, 47.47, 62.13, {{"H", "Sun Rock Retreat"}}, "Town stop 1, Sun Rock Retreat (level ~25.9). The whole Charred Vale opens now:", nil, nil, 25.86},
       {"horde-20-40:accept-6282", 2, 1, 1442, 47.2, 61.16, {{"A", 6282}, {"A", 86576}}, "Maggran Earthbinder (47.2, 61.2): accept Harpies Threaten, Bloodfury Trinkets.", nil, nil, 25.86},
       {"horde-20-40:accept-6282", 3, 1, 1442, 47.36, 64.25, {{"A", 6393}}, "Tsunaman (47.4, 64.3): accept Elemental War.", nil, nil, 25.86},
       {"horde-20-40:accept-6282", 4, 1, 1442, 47.46, 58.38, {{"A", 6381}}, "Tammra Windfield (47.5, 58.4): accept New Life.", nil, nil, 25.86},
       {"horde-20-40:accept-6282", 5, 1, 1442, 45.94, 60.42, {{"A", 1087}}, "Braelyn Firehand (45.9, 60.4): accept Cenarius' Legacy.", nil, nil, 25.86},
       {"horde-20-40:turnin-6284", 1, 1, 1442, 47.2, 61.16, {{"T", 6284}}, "Maggran Earthbinder (Sun Rock Retreat, 47.2, 61.2): turn in Arachnophobia.", nil, nil, 25.86},
-      {"horde-20-40:complete-6282-1", 1, 3, 1442, 30.93, 59.23, {}, "Harpies Threaten: 7 Bloodfury Harpies (23-24, 31, 59) and 7 Ambushers (23-24, 30, 62). Bloodfury Trinkets: start on 15 Glittering Sunstones, the same harpies drop them.", nil, nil, 26.2},
+      {"horde-20-40:complete-6282-1", 1, 3, 1442, 30.93, 59.23, A[1], "Harpies Threaten: 7 Bloodfury Harpies (23-24, 31, 59) and 7 Ambushers (23-24, 30, 62). Bloodfury Trinkets: start on 15 Glittering Sunstones, the same harpies drop them.", nil, nil, 26.2},
       {"horde-20-40:complete-6282-1", 2, 2, 1442, 29.64, 62.62, {{"C", 6282}}, "Harpies Threaten: 7 Bloodfury Harpies (23-24, 31, 59) and 7 Ambushers (23-24, 30, 62). Bloodfury Trinkets: start on 15 Glittering Sunstones, the same harpies drop them.", nil, nil, 26.2},
       {"horde-20-40:complete-6282-1", 3, 2, 1442, 37.34, 60.45, {{"C", 6393}, {"X", 26, 7280}}, "Elemental War: start on 10 Incendrites from Rogue Flame Spirits (23-24, 37, 55) and Burning Ravagers (24-25, 31, 66).", nil, nil, 26.2},
-      {"horde-20-40:complete-6282-3", 1, 3, 1442, 26.79, 69.53, {}, "Harpies Threaten: 7 Slayers (25-26, 27, 70) and 7 Roguefeathers (25-26, 29, 70).", nil, nil, 26.45},
+      {"horde-20-40:complete-6282-3", 1, 3, 1442, 26.79, 69.53, A[1], "Harpies Threaten: 7 Slayers (25-26, 27, 70) and 7 Roguefeathers (25-26, 29, 70).", nil, nil, 26.45},
       {"horde-20-40:complete-6282-3", 2, 2, 1442, 29.3, 70.31, {{"C", 86576}}, "Bloodfury Trinkets: finish the Glittering Sunstones on the same harpies.", nil, nil, 26.45},
-      {"horde-20-40:complete-6282-3", 3, 3, 1442, 31.36, 68.54, {}, "New Life: plant 10 Gaea Seeds in the Gaea Dirt Mounds (31.4, 68.5 to 36.1, 68.0).", nil, nil, 26.45},
+      {"horde-20-40:complete-6282-3", 3, 3, 1442, 31.36, 68.54, A[1], "New Life: plant 10 Gaea Seeds in the Gaea Dirt Mounds (31.4, 68.5 to 36.1, 68.0).", nil, nil, 26.45},
       {"horde-20-40:complete-6282-3", 4, 2, 1442, 36.06, 67.96, {{"C", 6381}, {"X", 26, 16380}}, "New Life: plant 10 Gaea Seeds in the Gaea Dirt Mounds (31.4, 68.5 to 36.1, 68.0).", nil, nil, 26.45},
       {"horde-20-40:turnin-6282", 1, 3, nil, nil, nil, {{"S", "Sun Rock Retreat"}}, "Hearth to Sun Rock Retreat. Town stop 2 (level ~26.5):", nil, nil, 26.68},
       {"horde-20-40:turnin-6282", 2, 1, 1442, 47.2, 61.16, {{"T", 6282}}, "Maggran Earthbinder (47.2, 61.2): turn in Harpies Threaten.", nil, nil, 26.68},
@@ -60,15 +63,15 @@ NS.packs["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = function()
       {"horde-20-40:accept-6283", 1, 1, 1442, 47.2, 61.16, {{"A", 6283}}, "Maggran Earthbinder (Sun Rock Retreat, 47.2, 61.2): accept Bloodfury Bloodline.", nil, nil, 26.68},
       {"horde-20-40:accept-6283", 2, 2, 1442, 30.75, 61.91, {{"C", 6283}}, "Maggran Earthbinder (Sun Rock Retreat, 47.2, 61.2): turn in Bloodfury Bloodline.", D[1], nil, 26.68},
       {"horde-20-40:accept-6283", 3, 1, 1442, 47.2, 61.16, {{"T", 6283}}, "Maggran Earthbinder (Sun Rock Retreat, 47.2, 61.2): turn in Bloodfury Bloodline.", D[2], nil, 26.68},
-      {"horde-20-40:complete-1087-1", 1, 3, 1442, 35.44, 15.28, {}, "Cenarius' Legacy: 4 Sons (24-25), 4 Daughters (23-25) and 4 Cenarion Botanists (23-24) around 35, 13.", nil, nil, 26.85},
+      {"horde-20-40:complete-1087-1", 1, 3, 1442, 35.44, 15.28, A[1], "Cenarius' Legacy: 4 Sons (24-25), 4 Daughters (23-25) and 4 Cenarion Botanists (23-24) around 35, 13.", nil, nil, 26.85},
       {"horde-20-40:complete-1087-1", 2, 2, 1442, 35.35, 12.1, {{"C", 1087}}, "Cenarius' Legacy: 4 Sons (24-25), 4 Daughters (23-25) and 4 Cenarion Botanists (23-24) around 35, 13.", nil, nil, 26.85},
-      {"horde-20-40:complete-1087-1", 3, 3, 1442, 44, 20, {}, "Jin'Zil's Forest Magic, all on the way in: 30 Courser Eyes (Antlered Coursers 22-23, 44, 20), 5 Stonetalon Sap (Sap Beasts 22-23, 36, 18), 5 Twilight Whiskers (Twilight Runners 23-24, 34, 11), 1 Fey Dragon Scale (24-25, 39.8, 13.8).", nil, nil, 26.85},
-      {"horde-20-40:complete-1087-1", 4, 3, 1442, 36, 18, {}, "Jin'Zil's Forest Magic, all on the way in: 30 Courser Eyes (Antlered Coursers 22-23, 44, 20), 5 Stonetalon Sap (Sap Beasts 22-23, 36, 18), 5 Twilight Whiskers (Twilight Runners 23-24, 34, 11), 1 Fey Dragon Scale (24-25, 39.8, 13.8).", nil, nil, 26.85},
+      {"horde-20-40:complete-1087-1", 3, 3, 1442, 44, 20, A[1], "Jin'Zil's Forest Magic, all on the way in: 30 Courser Eyes (Antlered Coursers 22-23, 44, 20), 5 Stonetalon Sap (Sap Beasts 22-23, 36, 18), 5 Twilight Whiskers (Twilight Runners 23-24, 34, 11), 1 Fey Dragon Scale (24-25, 39.8, 13.8).", nil, nil, 26.85},
+      {"horde-20-40:complete-1087-1", 4, 3, 1442, 36, 18, A[1], "Jin'Zil's Forest Magic, all on the way in: 30 Courser Eyes (Antlered Coursers 22-23, 44, 20), 5 Stonetalon Sap (Sap Beasts 22-23, 36, 18), 5 Twilight Whiskers (Twilight Runners 23-24, 34, 11), 1 Fey Dragon Scale (24-25, 39.8, 13.8).", nil, nil, 26.85},
       {"horde-20-40:complete-1087-1", 5, 2, 1442, 39.77, 13.76, {{"C", 1058}, {"X", 26, 30940}}, "Jin'Zil's Forest Magic, all on the way in: 30 Courser Eyes (Antlered Coursers 22-23, 44, 20), 5 Stonetalon Sap (Sap Beasts 22-23, 36, 18), 5 Twilight Whiskers (Twilight Runners 23-24, 34, 11), 1 Fey Dragon Scale (24-25, 39.8, 13.8).", nil, nil, 26.85},
       {"horde-20-40:turnin-1087", 1, 1, 1442, 45.94, 60.42, {{"T", 1087}}, "Braelyn Firehand (45.9, 60.4): turn in Cenarius' Legacy. Skip Ordanus: he stands in Ashenvale and the rest of the chain is among elites.", nil, nil, 26.89},
       {"horde-20-40:turnin-1087", 2, 1, 1442, 47.2, 61.16, {{"A", 5881}}, "Maggran Earthbinder (47.2, 61.2): accept Calling in the Reserves. It pays at the Great Lift.", nil, nil, 26.89},
       {"horde-20-40:turnin-1095", 1, 1, 1442, 58.99, 62.6, {{"T", 1095}, {"A", 1096}}, "Ziz Fizziks (59.0, 62.6): turn in Further Instructions. Accept Gerenzo Wrenchwhistle. Run there from Sun Rock: this trip ends at the Barrens border.", nil, nil, 26.92},
-      {"horde-20-40:complete-1096", 1, 3, 1442, 64.09, 56.62, {}, "Shredding Machines: XT:9 (23, 64.1, 56.6) and XT:4 (23, 67.2, 46.7).", nil, nil, 26.97},
+      {"horde-20-40:complete-1096", 1, 3, 1442, 64.09, 56.62, A[1], "Shredding Machines: XT:9 (23, 64.1, 56.6) and XT:4 (23, 67.2, 46.7).", nil, nil, 26.97},
       {"horde-20-40:complete-1096", 2, 2, 1442, 67.2, 46.69, {{"C", 1068}}, "Shredding Machines: XT:9 (23, 64.1, 56.6) and XT:4 (23, 67.2, 46.7).", nil, nil, 26.97},
       {"horde-20-40:complete-1096", 3, 2, 1442, 64.49, 40.25, {{"C", 1096}}, "Gerenzo Wrenchwhistle (27, 64.5, 40.3): loot the Mechanical Arm. Engineers (20-21) stand around him.", nil, nil, 26.97},
       {"horde-20-40:turnin-1096", 1, 1, 1442, 58.99, 62.6, {{"T", 1096}}, "Ziz Fizziks (59.0, 62.6): turn in Gerenzo Wrenchwhistle.", nil, nil, 27.03},
@@ -80,12 +83,12 @@ NS.packs["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = function()
       {"horde-20-40:accept-843", 1, 1, 1413, 45.89, 77, {{"A", 843}}, "Gann Stonespire (on the road, 45.9, 77.0): accept Gann's Reclamation. He walks up and down this stretch.", nil, nil, 27.13},
       {"horde-20-40:accept-843", 2, 1, 1413, 47.93, 77.62, {{"A", 98093}}, "Sulhasa (at the tree, 47.9, 77.6): accept Field to Clear.", nil, nil, 27.13},
       {"horde-20-40:complete-893", 1, 2, 1413, 46, 77, {{"C", 98093}}, "Field to Clear, on the way in: 7 Stormhides and 7 Hecklefang Stalkers (22-23).", nil, nil, 27.14},
-      {"horde-20-40:complete-893", 2, 3, 1413, 45.12, 80.07, {}, "Betrayal from Within: Kuz (21, 45.1, 80.1), Nak (23, 43.8, 83.3) and Lok Orcbane (25, 40.2, 80.5).", nil, nil, 27.14},
-      {"horde-20-40:complete-893", 3, 3, 1413, 43.75, 83.26, {}, "Betrayal from Within: Kuz (21, 45.1, 80.1), Nak (23, 43.8, 83.3) and Lok Orcbane (25, 40.2, 80.5).", nil, nil, 27.14},
+      {"horde-20-40:complete-893", 2, 3, 1413, 45.12, 80.07, A[1], "Betrayal from Within: Kuz (21, 45.1, 80.1), Nak (23, 43.8, 83.3) and Lok Orcbane (25, 40.2, 80.5).", nil, nil, 27.14},
+      {"horde-20-40:complete-893", 3, 3, 1413, 43.75, 83.26, A[1], "Betrayal from Within: Kuz (21, 45.1, 80.1), Nak (23, 43.8, 83.3) and Lok Orcbane (25, 40.2, 80.5).", nil, nil, 27.14},
       {"horde-20-40:complete-893", 4, 2, 1413, 40.15, 80.54, {{"C", 879}}, "Betrayal from Within: Kuz (21, 45.1, 80.1), Nak (23, 43.8, 83.3) and Lok Orcbane (25, 40.2, 80.5).", nil, nil, 27.14},
       {"horde-20-40:complete-893", 5, 2, 1413, 42.5, 80, {{"C", 893}}, "Weapons of Choice: Razormane Backstabber (Pathfinders and Stalkers 20-23), Charred Razormane Wand (Seers 23-24), Razormane War Shield (Warfrenzies 24-25).", nil, nil, 27.14},
       {"horde-20-40:complete-885", 1, 1, 1413, 44.81, 78.88, {{"A", 885}}, "Optional, if you see it: Washte Pawne (25) moves between 43.2, 80.9 and 47.4, 79.9. Loot the feather and accept Washte Pawne (1,500 XP at Jorn).", nil, nil, 27.14},
-      {"horde-20-40:complete-843", 1, 3, 1413, 48.42, 86.01, {}, "Gann's Reclamation: 15 Bael'dun Excavators (21-22), 5 Foremen (22-23), and Khazgorm's Journal from Prospector Khazgorm (26, 47.5, 85.5).", nil, nil, 27.19},
+      {"horde-20-40:complete-843", 1, 3, 1413, 48.42, 86.01, A[1], "Gann's Reclamation: 15 Bael'dun Excavators (21-22), 5 Foremen (22-23), and Khazgorm's Journal from Prospector Khazgorm (26, 47.5, 85.5).", nil, nil, 27.19},
       {"horde-20-40:complete-843", 2, 2, 1413, 47.44, 85.75, {{"C", 843}}, "Gann's Reclamation: 15 Bael'dun Excavators (21-22), 5 Foremen (22-23), and Khazgorm's Journal from Prospector Khazgorm (26, 47.5, 85.5).", nil, nil, 27.19},
       {"horde-20-40:turnin-843", 1, 1, 1413, 45.89, 77, {{"T", 843}, {"A", 846}}, "Gann Stonespire (on the road, 45.9, 77.0): turn in Gann's Reclamation. Accept Revenge of Gann.", nil, nil, 27.29},
       {"horde-20-40:turnin-843", 2, 1, 1413, 47.93, 77.62, {{"T", 98093}}, "Sulhasa (at the tree, 47.9, 77.6): turn in Field to Clear.", nil, nil, 27.29},
@@ -100,7 +103,7 @@ NS.packs["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = function()
       {"horde-20-40:turnin-893", 2, 1, 1413, 45.1, 57.68, {{"T", 893}, {"A", 1153}}, "Tatternack Steelforge (45.1, 57.7): turn in Weapons of Choice. Accept A New Ore Sample.", nil, nil, 27.6},
       {"horde-20-40:turnin-893", 3, 1, 1413, 44.55, 59.26, {{"T", 879}, {"A", 906}, {"Y", "Ratchet"}}, "Mangletooth (44.6, 59.3): turn in Betrayal from Within. Accept Betrayal from Within.", nil, nil, 27.6},
       {"horde-20-40:turnin-874", 1, 1, 1413, 65.84, 43.86, {{"T", 874}, {"A", 873}}, "Mahren Skyseer (south-east of Ratchet, 65.8, 43.9): turn in Mahren Skyseer. Accept Isha Awak.", nil, F[2], 27.69},
-      {"horde-20-40:turnin-874", 2, 3, 1413, 65.49, 47.18, {}, "Isha Awak (27) swims off the coast: 65.5, 47.2, 64.1, 50.9 or 63.6, 53.9. Pull it to the beach and loot the heart.", nil, F[2], 27.69},
+      {"horde-20-40:turnin-874", 2, 3, 1413, 65.49, 47.18, A[1], "Isha Awak (27) swims off the coast: 65.5, 47.2, 64.1, 50.9 or 63.6, 53.9. Pull it to the beach and loot the heart.", nil, F[2], 27.69},
       {"horde-20-40:turnin-874", 3, 2, 1413, 63.55, 53.94, {{"C", 873}}, "Isha Awak (27) swims off the coast: 65.5, 47.2, 64.1, 50.9 or 63.6, 53.9. Pull it to the beach and loot the heart.", D[1], F[2], 27.69},
       {"horde-20-40:turnin-874", 4, 1, 1413, 65.84, 43.86, {{"T", 873}}, "Mahren Skyseer (same place, 65.8, 43.9): turn in Isha Awak.", D[3], F[2], 27.69},
       {"horde-20-40:turnin-220", 1, 1, 1413, 65.83, 43.78, {{"T", 220}, {"A", 63}}, "Islen Waterseer (next to Mahren, 65.8, 43.8): turn in Call of Water. Accept Call of Water.", nil, F[1], 27.69},

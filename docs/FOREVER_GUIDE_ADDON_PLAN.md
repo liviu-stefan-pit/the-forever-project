@@ -1,6 +1,6 @@
 # ForeverGuide: in-game guide addon plan
 
-Status: **phases 0–4 built, game tests open; phases 5–10 open (§13).** Plan revised 2026-11-30 after the
+Status: **phases 0–7 built, game tests open; phases 8–10 open (§13).** Plan revised 2026-11-30 after the
 routes were rebuilt to 40. Folder `addon/ForeverGuide/`, slash `/fg`.
 Scope of the first release: **Horde 1–40**, the 13 rebuilt guides. At 40 the addon hands the player to the live site.
 
@@ -139,7 +139,7 @@ addon/ForeverGuide/
   Model/Places.lua         does a bind location / taxi node match the place generated with the action
   Model/Route.lua          the task list for the character (filters, chain)
   Model/Progress.lua       done / skipped / postponed, cursor, catch-up queue
-  Model/Planner.lua        next-task choice: nearest stop inside a batch, level gating (§7)
+  ColdText.lua             generated: the text of ForeverGuide_Cold
   UI/Tracker.lua           left, resizable tracker: current task, Behind you, catch-up, ☰ list
   UI/StepList.lua          ☰ flyout, fixed pool of row frames
   UI/Minimap.lua           own minimap button (drag, toggle, menu)
@@ -147,7 +147,12 @@ addon/ForeverGuide/
   media/arrow.tga, here.tga, icon.tga, minimap.tga   own art
   tests/                   Lua tests (mock client), not shipped
 addon/ForeverGuide_Suggest/    start, guide, step and reason (§7.0), first positions, /fg suggest and guide. Kept as text
-                           (Text.lua, generated from Suggest.lua), compiled when a decision is due, let go 2 s later
+                           (Text.lua, generated from Suggest.lua), compiled when a decision is due, let go 2 s later.
+                               Start.lua / StartText.lua (phase 7): the part only a login, an answer or a command needs
+addon/ForeverGuide_Cold/       rare code of Route, Loader and Progress (a guide opened, left, jumped to). The core has it as text and compiles it
+                               for a frame (`NS.lazy`, Core.lua); the part itself is only for a client that cannot compile text
+addon/ForeverGuide_Planner/    the planner (§7): Planner.lua stays; Plan.lua and Rare.lua are text. Loaded by the first
+                               `NS.Loader.part("Planner")`, which brings Nav; plans after `NS.Planner.start()`
 addon/ForeverGuide_Nav/        loaded by the first `NS.Loader.part("Nav")`: Geo.lua (map rects cache, map→world, distance/bearing; pure
                                functions, unit tested) and Arrow.lua (the arrow frame, 20 Hz while shown). §6.4
 addon/ForeverGuide_Commands/, _Perf/   the other commands; /fg perf. Loaded by the first use
@@ -246,19 +251,20 @@ double it. Design:
 
 1. **Load-on-demand data addons** (`## LoadOnDemand: 1`, `## Dependencies: ForeverGuide`), loaded with
    `C_AddOns.LoadAddOn`: `ForeverGuide_Durotar`, `_Mulgore`, `_Tirisfal` (with Silverpine), `_Zephras`, `_Barrens`,
-   `_20_25`, `_25_30`, `_30_35`, `_35_40`. A module loads in one frame that cannot be split, so the planned 20–30 and
-   30–40 ones (2.0–2.3 ms on a desktop, close to 4 ms on a slow PC) are cut in two. TOCs and files are generated;
+   and one a guide from 20 on, named by its levels (`_20_22` … `_38_40`). A module loads in one frame that cannot be split, so the planned 20–30 and
+   30–40 ones (2.0–2.3 ms on a desktop, close to 4 ms on a slow PC) were cut in two, and in phase 7 once more: a builder in memory is 70–105 KB. TOCs and files are generated;
    `--check` covers them. The slash commands and `/fg perf` are a tenth one, `ForeverGuide_Commands`, written by hand. One zip. `release-addons.yml` ships one folder per addon today, so phase 10 teaches it folder
-   groups. A character at level 5 loads one module of 9.
+   groups. A character at level 5 loads one module of 12.
 2. **Index under 20 KB.** Only what is needed to choose a guide without loading any. Quest meta is in the guide that uses it.
 3. **Build, then forget.** A guide in use is built and its builder set to nil. When the cursor leaves a guide, its
    tables go too; only its open steps stay, as complete rows (text included, the newest 40), so Behind you and catch-up
-   can show them (`P.left`). The guide left last stays until the next one loads, so `/fg undo` still works: never more
-   than two are built. Builders stay only for guides still ahead in a loaded module. An addon loads once per session, so
+   can show them (`P.left`). The guide left last stays until the next one loads, so `/fg undo` still works, when it and the new one have at
+   most 220 tasks together (since phase 7; else an undo back into it asks for a `/reload`): never more than two are built. Builders stay only for guides still ahead in a loaded module. An addon loads once per session, so
    choosing a guide that was already dropped asks for a `/reload`; after it the Loader builds that guide first.
 4. **Preload early, never late.** The next module loads when 5 steps are left in the guide, out of combat, not on a
    taxi and not within 2 s of a landing or loading screen. Module, tables, opening and first update are a frame each; what is
-   loaded ahead stops at the tables and is opened when the route gets there.
+   loaded ahead stops at the module and waits as its builder. It is built and opened when the route gets there, also in a fight: three
+   frames of under 1 ms each on a desktop.
    Nothing loads in combat unless the player asks for it: a login in combat waits for the end of the fight.
 5. **Fallback**, chosen at runtime. When `LoadAddOn` does not deliver, the Loader switches on `ForeverGuide_All`, an
    ordinary addon with every module's data that is off by default, and asks for one `/reload`; builders off this
@@ -501,6 +507,47 @@ NPC are marked "not on the route" so the player can skip them. Closing the windo
   login, so the guide starts in the right place without any clicking.
 - Never: combat log, other players' actions, target selection, or mouse-over.
 
+**As built (phase 7).** `NS.Loader.part("Planner")` (out of combat; it brings Nav), then `NS.Planner.start()`. Nothing in the core loads it: until the UI
+exists `/fg next`, `list`, `behind`, `go`, `stop` or `here` does. Progress stays the one that knows what is done; the planner shows one task of the group of
+`P.current()`. `P.current()` is still the next one of the route, and not always the one on show.
+
+| For | Call (`L = NS.Planner`) | |
+|---|---|---|
+| Card | `L.current()` → row, done, why | done: proven, but the player still talks. why: "route", "group" (another one of the step), "catchup". nil: see `P.loading()`, `P.finished()`; else everything left needs a skipped quest and `L.skip()` goes on with the next guide |
+| List | `L.count()`, `L.row(i)`, `L.rows(from, to, out)` | row, state, what it waits for: now, can, done, na, passed, skipped, later (level), blocked (quest), open. `rows` fills `out`, three values a row: for a list that scrolls |
+| Behind you | `L.behind(3)` → rows, how many in all | { key, name, steps, task, guide, yards, minutes, abandoned, back } |
+| Catch-up | `L.catchup()` → rows or nil | the picked one first |
+| Later | `L.postponed()` | { quest, name, level } |
+| At an NPC | `L.talk()` | { accept, turnin, later, other } as names, or nil |
+| Player | `L.go(x)`, `L.skip()`, `L.stop()`, `L.tick(row, done)`, `L.undo()` | go: a row of behind(), a quest id (a put-off one: "I want it now"), or a task. `L.change` = { kind, tasks, cursor, at }: what undo takes back, automatic or not |
+| Hear | `L.listen(fn)` | fn(what, name): "task", "list", "talk", "later", "back", "caughtup" |
+
+- **A group** is one site step of the built data: that is where `compact-steps.ts` already merged the stops of a hub.
+- **Free order** only where it is proven: a task with a place whose actions are all quests, hearthstone, flight path, trainer or vendor, whose line
+  has none of *after, then, before, last, first, once, until*, not an arrival step and not `tags.ordered` (exported as flag S). Anything else keeps its place:
+  what is before it comes first, what is after it waits. Of tasks that share one line the later waits for the earlier. A quest whose required level
+  the player does not have is not offered while something else is. In 1–40 runs 128–146 of about 800 tasks come out of authored order.
+- **Too hard** also asks the route: a task it simulates for the player's level or one above is never put off, whatever the quest's level says (some quests of
+  the route are 5 and more levels above its own level on purpose: "Hides for the Forsaken" 11 at 6.4). So a character on the route's levels is never sent
+  away; one that is behind is. Elite steps (flag E) allow very hard, dungeon steps anything. `postponed[quest]` = level, 0 = the player wants it. The quest's turn-in and what
+  follows from it wait with it (`I.deferred`); the cursor passes them, a guide can finish without them, and they come along in `P.left()`.
+- **Skip** is a mark on the task (`skipped["step#idx"]`) until the cursor is past it, so that skipping the nearest stop does not skip those before it.
+- **Catch-up** is only `{ on, pick, skip }`; its list is derived every time. Rows of guides that are gone are in it, with those that need a skipped
+  quest (marked `blocked` in `P.left`'s list, not returned by it).
+- **Calm:** held while `UnitExists("npc")` or `"questnpc"`; let go 0.3 s after a window closes without another one following, after 5 yards, or at a look every
+  2 s where the client tells neither. A tick, skip or go by hand never waits.
+- **NPC ids:** one text a guide (`npcs = " n1938a421t421 o55a7 "`, n NPC, o object), 1–2 KB, looked at when the player talks to somebody. Windows are
+  listened to only while the group has quests to take or hand in and somebody listens.
+- `UnitExists` / `UnitGUID` are read by `State.talking()` and `Rare.lua`; they and the window events live in the part, not in the core.
+
+**Wishes for the route data** (not done here):
+1. `tags.ordered` on steps whose order matters although the text does not say so; the exporter and the planner already know it.
+2. A travel mark on steps that only say "go there" (`to-riverglades`, `to-arathi`, `return-stv`, `handoff-to-40-60`, …), so that they tick by arrival (§6.4).
+3. A line of its own for each stop that shares one now (Devrak and Innkeeper Boorand in `barrens-12-20:005`, the Sarkoth line, Foreman Thazz'ril): only then
+   their order is free.
+4. The words above only where order is meant. "then" inside one NPC's line holds the whole rest of a town stop in order.
+5. `sim` levels on dungeon steps (they have none), and the level meant where a quest's own level is far above its mobs.
+
 ### 7.6 What the addon is aware of
 One module (`Game/State.lua`) reads the client; the rest reads State. Each signal has one owner event, one cost and one
 use. A signal without a use in the route is not collected.
@@ -687,6 +734,40 @@ plays 1-40 **with** the arrow loaded, on screen and pointed at every task.
   then has to be built at the change, also in a fight. Phase 9, or phase 8 if it needs it sooner.
 - Real milliseconds and memory are checks `p6.cost` and `p4.memory` (which now has the arrow in it).
 
+**After phase 7** (`tests/perf.lua --times`, 64-bit Lua 5.1.5, mock client; before = after phase 6, measured again). The gate plays 1–40 with arrow **and**
+planner started, weighs also while the next guide waits and every 60 rounds, and leaves out the test's own list of modules (6 KB).
+
+| What | Before | After | Budget |
+|---|---|---|---|
+| Loaded at login, no guide | 169 KB | **159 KB**, **over** (gate 170 → 165) | 150 |
+| In play, worst moment, arrow (after: and planner) | 691 KB | **639 KB** (gate 700 → 645) | 700 |
+| The same by start: Durotar / Mulgore / Tirisfal / Zephras | 683 / 639 / 634 / 691 | 636 / 605 / 598 / 639 | 700 |
+| **Free for the UI at the worst moment** | 9 KB | **61 KB** (a target of 60) | – |
+| A decision at that moment | 752 KB for 2 s | **673 KB for 2 s** (decision code 61 → 34 KB), in the gate now | 700 |
+| Fallback (`ForeverGuide_All`), worst moment | 1140 KB | 1103 KB, **over** (gate 1150) | 700 |
+| Growth a finished guide | 8–9 KB | 8 KB | 20 |
+| The planner | – | 42 KB: 28 code in use, 14 text | – |
+| The arrow | 24.4 KB | 24.1 KB | – |
+| Unchanged update, planner started; a kill that finishes nothing | 0 bytes | 0 bytes, nothing planned | 0 |
+| 10 000 ticks while walking among 5 stops and more | – | 0 bytes, no `C_Map` call | 0 |
+| Plan of a group, nothing new to show | – | 0.01 ms | 1 ms |
+| Jump to another group: all read again, planned, shown, text compiled | – | 0.34–0.41 ms | 4 ms a frame |
+| `L.behind(3)`, text compiled each time | – | 0.39–0.47 ms | 4 ms a frame |
+| Guide change, also in a fight: tables / opened | – | 0.3 / 0.3–0.9 ms, a frame each | 4 ms a frame |
+| Unchanged update, 20 quests; one quest changed | 0.016–0.017; 0.031–0.041 ms | 0.012–0.019; 0.031–0.047 ms | 0.02; 0.1 |
+
+Where it came from (worst moment): the next guide waits as its builder (about 85 KB for the Barrens; §9 "After phase 6" guessed 20–30), one module a guide from 20 on,
+the guide left last only when both are small, rare code as text (core, arrow, commands, planner), shared action lists, three lists a quest of Progress in one number and three kept
+only for quests in the log.
+
+- **Text code costs a moment of memory:** 15 KB (Plan, a new group or task), about 35 (Rare: lists and what the player does) or 40 (Cold: a guide opened or left) for one
+  frame, then it is garbage. Phase 8 should ask for lists when something changed, not every frame, and `L.rows` once a scroll.
+- **Not met:** core 159 of 150 at login in the gate, which also weighs Lua's growing string table (149.8 measured with the table already grown); fallback.
+- Undo back into a big guide that was just left (Durotar, Barrens …), and "finish the guide before first", ask for a `/reload`; before it was immediate.
+- A client with neither `loadstring` nor on-demand loading gets a message and no guide until `ForeverGuide_All` is switched on by hand.
+- Tests changed on purpose: module names (perf gate, exporter tests), `passed.lua` and `conformance.lua` load the cold text, `detection.lua` does not count the
+  Cold and Planner parts as modules. No result of Progress changed: `compare.lua` is as it was.
+
 **Where phase 2 stood** (old routes, mock client, Lua 5.1 on a desktop; the game is slower and its API calls cost more):
 
 | Case | Time | Garbage | Client calls |
@@ -743,8 +824,8 @@ grow `collectgarbage("count")`. Real milliseconds are checked in the game with `
 ## 10. Saved data
 
 - `ForeverGuideDB` (account): minimap angle/hide, arrow on/off, scale, lock.
-- `ForeverGuideCharDB` (per character): `ticks[stepId]`, `skipped`, `postponed`, cursor (step id + task
-  index), catch-up queue, tracker point/size, chosen start, `detected` start and `sure` (there was evidence), `place` (a guide that still has to
+- `ForeverGuideCharDB` (per character): `ticks[stepId]`, `skipped["step#idx"]`, `postponed[quest]` (level, 0 = wanted), cursor (step id + task
+  index), `catchup` (`on`, `pick`, `skip`, `back`), tracker point/size, chosen start, `detected` start and `sure` (there was evidence), `place` (a guide that still has to
   load), `joinedLevel`, dungeons on/off, declined suggestions, schema `version` for migrations.
 - Initialise in `ADDON_LOADED`, merge defaults, tolerate a missing or partial table (Forever restore bug).
 - Schema **version 2**: drops `routeStyle`, moves dungeons to the character; `/fg` data of version 1 keeps ticks and
@@ -808,7 +889,7 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | **4. Performance core** ✅ | §5.4 loader and load-on-demand modules, slim index, §9 incremental progress, `/fg perf`, perf gate in CI | Built 2026-11-30, game test open (`p4.*`). Met: every §9 budget the mock client can measure, except core at login (165 of 150 KB on 64-bit) and, on the fallback path only, memory in play (§9). Existing tests unchanged (setup only) and run on both paths; new and old Progress agree on 1–40 for all starts, dungeons on and off, both paths, and on random sequences | **Opus 5.5, high** |
 | **5. Detection and suggestion** ✅ | `Game/State.lua`, `ForeverGuide_Suggest`, markers in the index, commands (§7.0, §7.6) | Built 2026-11-30, game test open (`p5.*`): chat-only suggestion right for a fresh and an existing character. Detection suite green on four client kinds (modules on demand or not, text compiled or not): every race x start by evidence, log, place, race and choice; `guideForLevel` equals the site's for 4 starts x 60 levels. Not met: core 169 of 150 KB, 738 KB for 2 s when a decision falls on the worst moment (§9) | Opus 5.5 |
 | **6. Navigation** ✅ | Geo, Arrow, states, arrival (§6.4) | Built 2026-11-30, game test open (`p6.*`: the direction check, positions on 2521 and 2548, every map's rect). Geo, state and arrival tests green; 10 000 ticks with 0 bytes; memory in play with the arrow 691 of 700 KB. Not met: core 169 of 150 KB, 752 KB for 2 s when a decision falls on the worst moment, 9 KB left for the UI there (§9) | Opus 5.5 |
-| **7. Planner** | Nearest stop, hysteresis, level gating, postpone / return, NPC highlight | Planner tests; Brill and Crossroads town stops play in distance order in the game | Opus 5.5 |
+| **7. Planner** ✅ | `ForeverGuide_Planner`: nearest stop, hysteresis, level gating, postpone / return, Behind you, catch-up, calm advancing, NPC highlight, undo; memory first (§7.5 "As built", §9) | Built 2026-11-30, game test open (`p7.*`; "Brill and Crossroads play in distance order" is part of `p7.nearest`, on any character). Planner and no-false-ticks tests green with and without compiled text; 1–40 with the planner for all starts, dungeons on and off, and two levels below the route, without a stuck task. Not met: core 159 of 150 KB, fallback | Opus 5.5 |
 | **8. UI** | Tracker, suggestion and arrival cards, Behind you, catch-up, ☰ list with row pool, minimap button, hand-off | Matches the Tracker v2 mockup; reload keeps layout; budgets hold with the UI open | Opus 5.5 |
 | **9. Perf pass + polish** | Whole-addon profile in the game, combat behaviour, options, README, art | Every §9 budget met on a real client at levels 5, 15, 25 and 35 | **Opus 5.5, high** |
 | **9b. Game test script** | §13.1: the in-game tests as a simple script by character, the same in the recorder window | The consistency test and the dry run of §13.1 pass; a reader who knows nothing of the addon can follow it | Opus 5.5 |

@@ -27,7 +27,7 @@ return function(ROOT, data)
     -- What C_AddOns.LoadAddOn does with one of them.
     function M.load(addon)
         local name = addon:match("^ForeverGuide_(.+)$")
-        if name == "Commands" or name == "Suggest" or name == "Perf" or name == "Nav" then return M.part(name) end
+        if name == "Commands" or name == "Suggest" or name == "Perf" or name == "Nav" or name == "Cold" or name == "Planner" then return M.part(name) end
         if not name or not seen[name] then return nil, "MISSING" end
         for _, path in ipairs(M.files(name)) do assert(loadfile(path))(addon, {}) end
         return true
@@ -38,9 +38,11 @@ return function(ROOT, data)
         return true
     end
     function M.commands()
+        M.part("Cold")
         M.part("Suggest")
         M.part("Perf")
         M.part("Nav")
+        M.part("Planner")
         return M.part("Commands")
     end
 

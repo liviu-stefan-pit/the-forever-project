@@ -3,8 +3,7 @@
 --
 -- Core: the addon namespace, safe() / eventAllowed() helpers, saved variables
 -- (initialised in ADDON_LOADED with a defaults merge, because SavedVariables can
--- fail to restore on a cold start) and the /fg slash command. Other files add
--- their subcommands with NS.addCommand.
+-- fail to restore on a cold start), code kept as text, and the /fg slash command.
 --
 -- Lua 5.1, WoW Forever 1.60.1 (Interface 16001, Mainline C_* API). No libraries.
 -- Every client API is feature-detected and called through safe().
@@ -60,6 +59,45 @@ function NS.addonVersion()
     local get = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
     local v = NS.safe(get, ADDON_NAME, "Version")
     return type(v) == "string" and v or "?"
+end
+
+-- Code that is rarely needed is kept as text (NS[key]): using any function of the table compiles it, and after a
+-- moment it goes again. A client that cannot compile text gets the addon part that has the code itself, and keeps it.
+-- other: names that are in another such table, which is NS[elsewhere].
+function NS.lazy(key, part, stay, other, elsewhere)
+    local asked, here
+    return setmetatable({}, { __index = function(t, k)
+        if other and other[k] then return NS[elsewhere][k] end
+        if not asked then
+            asked = true
+            if not (NS[key] and loadstring) then NS.Loader.part(part) end
+        end
+        local chunk = not here and NS[key] and loadstring and loadstring(NS[key], "=" .. part)
+        if chunk then
+            here = true
+            NS.compiling = true
+            NS.safe(chunk)
+            NS.compiling = nil
+            if C_Timer and C_Timer.After then
+                C_Timer.After(stay, function()
+                    here = nil
+                    for name in pairs(t) do t[name] = nil end
+                end)
+            end
+        end
+        return rawget(t, k)
+    end })
+end
+
+-- A module's table whose functions called so in names are in the rare code: name -> 1 (ForeverGuide_Cold) or the
+-- name of another NS.lazy table in NS.
+NS.Cold = NS.lazy("coldText", "Cold", 0)
+function NS.cold(module, names)
+    return setmetatable({}, { __index = function(_, k)
+        local from = names[k]
+        local code = from and NS[from == 1 and "Cold" or from][module]
+        return code and code[k]
+    end })
 end
 
 -- Saved variables -----------------------------------------------------------
@@ -128,15 +166,13 @@ end
 
 -- Slash commands ------------------------------------------------------------
 
--- The commands are in ForeverGuide_Commands, loaded by the first /fg: it replaces this function.
+-- The commands are text in ForeverGuide_Commands, loaded by the first /fg.
+NS.Commands = NS.lazy("commandsText", "Commands", 2)
 function NS.runCommand(input)
-    local this = NS.runCommand
-    NS.Loader.part("Commands")
-    if NS.runCommand == this then
-        NS.msg("version " .. NS.addonVersion() .. ". ForeverGuide_Commands is not installed or switched off in the AddOns list.")
-    else
-        NS.runCommand(input)
+    if not NS.Commands.run then
+        return NS.msg("version " .. NS.addonVersion() .. ". ForeverGuide_Commands is not installed or switched off in the AddOns list.")
     end
+    NS.Commands.run(input)
 end
 
 SLASH_FOREVERGUIDE1 = "/fg"

@@ -13,9 +13,12 @@ NS.packs["horde-20-40-04-needles"] = function()
     {classes = {"Warrior"}},
   }
   local D = {{1}, {1, 2}, {1, 4}, {2}, {3}, {4}, {2, 3}}
+  local A = {{}} -- action lists of more than one task
   return {
     id = "horde-20-40-04-needles", title = "Thousand Needles & Shimmering Flats", levels = {27, 30},
-    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional.
+    -- Who gives (a) and takes (t) which quest; n NPC, o object.
+    npcs = " n12576t5881 n10079a4542 n10537t4542a4841t4841a5064t5064t5147 o176115a5147 n10539a4821t4821a4865 n10377a4767t4767 n4722t1196a1197t1197a79360t79360 n4877a98069a98070t98069t98070 n2986a1149t1149a1150t1150 n10428t4865a5062 n10638t4881a4966t4966 n10941a5151t5151 n10646a4904 n10645t4904 n4453a1105t1105 n4454a1104t1104t1114 n4452a1110t1110a1111t1112a1114a1115 n4630a1176t1176 n4629a1175t1175 n3433t1153 n3428a1145 n6247t1740 n5906a1532 n4046t5062 n3441t1131 n3978a1049 n9087t6561 n4485t1145 n5892a1531 n5905t1531t1532a79360 n6176t79360 n3041a1718 n3354a1718 n4595a1718 n5113a1718 n5479a1718 n6236t1718a1719t1719 n3453t1111a1112 n773t1115 n2519a629t629a95748t95748a95770t95770 n2464a95773t95773 ",
+    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-20-40-04-needles:arrive"] = {flags = "A"},
       ["horde-20-40:to-needles"] = {heading = "Town stop 1, the Great Lift (level ~27.9):", notes = "Take the lift down and run east to Freewind Post. Be 28.05 there (about 36 kills on Pesterhide Hyenas, 26-27, along the road). The camp has 46 spawn points."},
@@ -50,7 +53,7 @@ NS.packs["horde-20-40-04-needles"] = function()
     -- {stepId, idx, kind (1 stop, 2 field, 3 travel), map, x, y, actions, text, deps, filter, sim, gotoFilter}
     -- A text with filters is a list of {line, filter, what the others read instead}.
     tasks = {
-      {"horde-20-40-04-needles:arrive", 1, 3, 1441, 31.86, 21.66, {}, "You come from: the Barrens, by the flight from the Crossroads to Camp Taurajo, level ~27.7.\nGet there: run south from Camp Taurajo on the Gold Road, all the way to the top of the Great Lift (31.9, 21.7 on the Thousand Needles map).\nWith you: Calling in the Reserves, handed in at the top of the lift; The Sacred Flame for Freewind Post; Steelsnap and A New Ore Sample. Hearthstone at Camp Taurajo.\nFirst: Town stop 1 at the Great Lift (next step), then Freewind Post, where you set your hearthstone.", nil, nil, 27.77},
+      {"horde-20-40-04-needles:arrive", 1, 3, 1441, 31.86, 21.66, A[1], "You come from: the Barrens, by the flight from the Crossroads to Camp Taurajo, level ~27.7.\nGet there: run south from Camp Taurajo on the Gold Road, all the way to the top of the Great Lift (31.9, 21.7 on the Thousand Needles map).\nWith you: Calling in the Reserves, handed in at the top of the lift; The Sacred Flame for Freewind Post; Steelsnap and A New Ore Sample. Hearthstone at Camp Taurajo.\nFirst: Town stop 1 at the Great Lift (next step), then Freewind Post, where you set your hearthstone.", nil, nil, 27.77},
       {"horde-20-40:to-needles", 1, 1, 1441, 31.86, 21.66, {{"T", 5881}}, "Grish Longrunner (top of the lift, 31.9, 21.7): turn in Calling in the Reserves.", nil, nil, 28.05},
       {"horde-20-40:to-needles", 2, 1, 1441, 32.24, 22.17, {{"A", 4542}, {"X", 28, 2070}}, "Brave Moonhorn (32.2, 22.2): accept Message to Freewind Post.", nil, nil, 28.05},
       {"horde-20-40:fp-4317", 1, 1, 1441, 45.14, 49.11, {{"F", "Freewind Post"}}, "Town stop 2, Freewind Post (level ~28.1):", nil, nil, 28.08},
@@ -65,12 +68,12 @@ NS.packs["horde-20-40-04-needles"] = function()
       {"horde-20-40:turnin-1149", 2, 2, 1441, 53.95, 41.49, {{"C", 1149}}, "Dorn Plainstalker (54.0, 41.5): turn in Test of Faith. Accept Test of Endurance.", D[1], nil, 28.1},
       {"horde-20-40:turnin-1149", 3, 1, 1441, 53.95, 41.49, {{"T", 1149}, {"A", 1150}}, "Dorn Plainstalker (54.0, 41.5): turn in Test of Faith. Accept Test of Endurance.", D[2], nil, 28.1},
       {"horde-20-40-04-needles:cloud-serpents", 1, 2, 1441, 48, 46, {{"X", 28, 10350}}, "Between the Nook and the canyon, level ~28.1:\nLeave at level 28.25 (about 34 kills on Elder Cloud Serpents, 27-29). The camp has 20 spawn points.", nil, nil, 28.25},
-      {"horde-20-40:complete-4841", 1, 3, 1441, 49.55, 41.48, {}, "Pacify the Centaur: 12 Scouts (24-25), 10 Wranglers (25-26) and 6 Windchasers (24-25), from 49.6, 41.5 west to 43, 39.", nil, nil, 28.5},
+      {"horde-20-40:complete-4841", 1, 3, 1441, 49.55, 41.48, A[1], "Pacify the Centaur: 12 Scouts (24-25), 10 Wranglers (25-26) and 6 Windchasers (24-25), from 49.6, 41.5 west to 43, 39.", nil, nil, 28.5},
       {"horde-20-40:complete-4841", 2, 2, 1441, 43.35, 38.55, {{"C", 4841}}, "Pacify the Centaur: 12 Scouts (24-25), 10 Wranglers (25-26) and 6 Windchasers (24-25), from 49.6, 41.5 west to 43, 39.", nil, nil, 28.5},
       {"horde-20-40:complete-4841", 3, 2, 1441, 42.01, 31.47, {{"C", 1197}}, "The Sacred Flame: the Ancient Brazier is at 42.0, 31.5. Maulers (27-28) and Marauders (26-27) hold the ground around it.", nil, nil, 28.5},
       {"horde-20-40:complete-4841", 4, 1, 1441, 39.43, 33.1, {{"A", 4881}}, "Galak Messenger (26) walks past 39.4, 33.1: loot the Assassination Note and accept Assassination Plot.", nil, nil, 28.5},
-      {"horde-20-40:complete-4841", 5, 3, 1441, 37.6, 56.1, {}, "Alien Egg: look at 37.6, 56.1, then 52.3, 55.3 and 56.4, 50.4 on the way back.", nil, nil, 28.5},
-      {"horde-20-40:complete-4841", 6, 3, 1441, 52.34, 55.25, {}, "Alien Egg: look at 37.6, 56.1, then 52.3, 55.3 and 56.4, 50.4 on the way back.", nil, nil, 28.5},
+      {"horde-20-40:complete-4841", 5, 3, 1441, 37.6, 56.1, A[1], "Alien Egg: look at 37.6, 56.1, then 52.3, 55.3 and 56.4, 50.4 on the way back.", nil, nil, 28.5},
+      {"horde-20-40:complete-4841", 6, 3, 1441, 52.34, 55.25, A[1], "Alien Egg: look at 37.6, 56.1, then 52.3, 55.3 and 56.4, 50.4 on the way back.", nil, nil, 28.5},
       {"horde-20-40:complete-4841", 7, 2, 1441, 56.36, 50.39, {{"C", 4821}, {"X", 28, 20700}}, "Alien Egg: look at 37.6, 56.1, then 52.3, 55.3 and 56.4, 50.4 on the way back.", nil, nil, 28.5},
       {"horde-20-40:turnin-4841", 1, 1, 1441, 45.67, 50.74, {{"T", 4841}, {"A", 5064}}, "Cliffwatcher Longhorn (45.7, 50.7): turn in Pacify the Centaur. Accept Grimtotem Spying.", nil, nil, 28.66},
       {"horde-20-40:turnin-4841", 2, 1, 1441, 44.64, 50.29, {{"T", 4821}, {"A", 4865}}, "Hagar Lightninghoof (44.6, 50.3): turn in Alien Egg. Accept Serpent Wild.", nil, nil, 28.66},
@@ -85,10 +88,10 @@ NS.packs["horde-20-40-04-needles"] = function()
       {"horde-20-40:complete-4767", 1, 2, 1441, 17.57, 42.25, {{"C", 4767}}, "Wind Rider: 10 Highperch Wyvern Eggs (17.6, 42.3 and around). Wyverns and Consorts are 28-29.", nil, nil, 29.05},
       {"horde-20-40:complete-4767", 2, 2, 1441, 17.79, 19.79, {{"C", 1131}}, "Steelsnap (30, around 17.8, 19.8): pull him away from other hyenas and loot the rib.", nil, nil, 29.05},
       {"horde-20-40:complete-4767", 3, 2, 1441, 11.85, 21.31, {{"C", 1153}, {"X", 29, 2215}}, "A New Ore Sample: one Unrefined Ore Sample from Gravelsnout Diggers (28-29, 11.9, 21.3). Surveyors (29-30) at 44, 39 and 64, 47 drop it too.", nil, nil, 29.05},
-      {"horde-20-40:complete-5064", 1, 3, 1441, 36.59, 38.77, {}, "Sacred Fire: 10 Incendia Agave (33.4, 32.9 and 36.6, 38.8). Boiling and Scalding Elementals there are 27-29.", nil, nil, 29.2},
+      {"horde-20-40:complete-5064", 1, 3, 1441, 36.59, 38.77, A[1], "Sacred Fire: 10 Incendia Agave (33.4, 32.9 and 36.6, 38.8). Boiling and Scalding Elementals there are 27-29.", nil, nil, 29.2},
       {"horde-20-40:complete-5064", 2, 2, 1441, 33.37, 32.86, {{"C", 5062}}, "Sacred Fire: 10 Incendia Agave (33.4, 32.9 and 36.6, 38.8). Boiling and Scalding Elementals there are 27-29.", nil, nil, 29.2},
-      {"horde-20-40:complete-5064", 3, 3, 1441, 39.34, 41.53, {}, "Grimtotem Spying: the three Document Chests (39.3, 41.5, then 33.8, 40.0, then 31.8, 32.6).", nil, nil, 29.2},
-      {"horde-20-40:complete-5064", 4, 3, 1441, 33.76, 39.99, {}, "Grimtotem Spying: the three Document Chests (39.3, 41.5, then 33.8, 40.0, then 31.8, 32.6).", nil, nil, 29.2},
+      {"horde-20-40:complete-5064", 3, 3, 1441, 39.34, 41.53, A[1], "Grimtotem Spying: the three Document Chests (39.3, 41.5, then 33.8, 40.0, then 31.8, 32.6).", nil, nil, 29.2},
+      {"horde-20-40:complete-5064", 4, 3, 1441, 33.76, 39.99, A[1], "Grimtotem Spying: the three Document Chests (39.3, 41.5, then 33.8, 40.0, then 31.8, 32.6).", nil, nil, 29.2},
       {"horde-20-40:complete-5064", 5, 2, 1441, 31.79, 32.58, {{"C", 5064}}, "Grimtotem Spying: the three Document Chests (39.3, 41.5, then 33.8, 40.0, then 31.8, 32.6).", nil, nil, 29.2},
       {"horde-20-40:complete-5064", 6, 2, 1441, 38.11, 26.87, {{"C", 5147}, {"X", 29, 8860}}, "WANTED: Arnak Grimtotem (29, 38.1, 26.9): loot his hoof.", nil, nil, 29.2},
       {"horde-20-40-04-needles:escort-4904", 1, 1, 1441, 37.95, 26.45, {{"A", 4904}, {"C", 4904}}, "Lakota Windsong (next to Arnak, 38.0, 26.5): accept Free at Last.", nil, nil, 29.2},
@@ -106,13 +109,13 @@ NS.packs["horde-20-40-04-needles"] = function()
       {"horde-20-40:accept-1105", 3, 1, 1441, 77.79, 77.27, {{"A", 1110}}, "Kravel Koalbeard (77.8, 77.3): accept Rocket Car Parts.", nil, nil, 29.72},
       {"horde-20-40:accept-1105", 4, 1, 1441, 80.18, 75.88, {{"A", 1176}}, "Pozzik (80.2, 75.9): accept Load Lightening.", nil, nil, 29.72},
       {"horde-20-40:complete-1105", 1, 2, 1441, 76.44, 58.2, {{"C", 1105}, {"X", 29, 42085}}, "Field trip 5, northern salt flats (72-84, 52-64), level ~29.7. Stay north: the southern half is 33-35.\nHardened Shells: 9 shells from Sparkleshell Tortoises (30-31, 76.4, 58.2).\nRocket Car Parts: pick up every Rocket Car Rubble you pass. Load Lightening: Salt Flats Scavengers (30-32, 81, 64) drop the bones.\nLeave at level 29.95 (about 39 kills on tortoises and Saltstone Basilisks, 30-31). The camp has 42 spawn points.", nil, nil, 29.95},
-      {"horde-20-40:complete-1110", 1, 3, 1441, 80.71, 59.47, {}, "Load Lightening: 10 Hollow Vulture Bones from Scavengers (30-32, 81, 64) and Vultures (32-34, 83, 71). Take the 32s and leave the rest.", nil, nil, 30.2},
+      {"horde-20-40:complete-1110", 1, 3, 1441, 80.71, 59.47, A[1], "Load Lightening: 10 Hollow Vulture Bones from Scavengers (30-32, 81, 64) and Vultures (32-34, 83, 71). Take the 32s and leave the rest.", nil, nil, 30.2},
       {"horde-20-40:complete-1110", 2, 2, 1441, 82.99, 70.69, {{"C", 1176}}, "Load Lightening: 10 Hollow Vulture Bones from Scavengers (30-32, 81, 64) and Vultures (32-34, 83, 71). Take the 32s and leave the rest.", nil, nil, 30.2},
       {"horde-20-40:complete-1110", 3, 2, 1441, 77, 62, {{"C", 1104}}, "Salt Flat Venom: 6 venoms from Scorpid Reavers (31-32, 77, 62).", nil, nil, 30.2},
       {"horde-20-40:complete-1110", 4, 2, 1441, 77.46, 71.3, {{"C", 1110}, {"X", 30, 9480}}, "Rocket Car Parts: 30 parts from the rubble along the track (77.5, 71.3).", nil, nil, 30.2},
       {"horde-20-40:complete-1175", 1, 1, 1441, 81.63, 77.95, {{"A", 1175}}, "Trackmaster Zherin (81.6, 78.0): accept A Bump in the Road.", nil, nil, 30.2},
-      {"horde-20-40:complete-1175", 2, 3, 1441, 74.74, 60.18, {}, "A Bump in the Road: 10 Saltstone Basilisks (30-31, 75, 60), 10 Crystalhides (32-33, 80, 75), 6 Gazers (34-35, 71, 91).", nil, nil, 30.2},
-      {"horde-20-40:complete-1175", 3, 3, 1441, 80, 75, {}, "A Bump in the Road: 10 Saltstone Basilisks (30-31, 75, 60), 10 Crystalhides (32-33, 80, 75), 6 Gazers (34-35, 71, 91).", nil, nil, 30.2},
+      {"horde-20-40:complete-1175", 2, 3, 1441, 74.74, 60.18, A[1], "A Bump in the Road: 10 Saltstone Basilisks (30-31, 75, 60), 10 Crystalhides (32-33, 80, 75), 6 Gazers (34-35, 71, 91).", nil, nil, 30.2},
+      {"horde-20-40:complete-1175", 3, 3, 1441, 80, 75, A[1], "A Bump in the Road: 10 Saltstone Basilisks (30-31, 75, 60), 10 Crystalhides (32-33, 80, 75), 6 Gazers (34-35, 71, 91).", nil, nil, 30.2},
       {"horde-20-40:complete-1175", 4, 2, 1441, 71.19, 90.71, {{"C", 1175}}, "A Bump in the Road: 10 Saltstone Basilisks (30-31, 75, 60), 10 Crystalhides (32-33, 80, 75), 6 Gazers (34-35, 71, 91).", D[1], nil, 30.2},
       {"horde-20-40:complete-1175", 5, 1, 1441, 81.63, 77.95, {{"T", 1175}}, "Trackmaster Zherin (81.6, 78.0): turn in A Bump in the Road.", D[3], nil, 30.2},
       {"horde-20-40:turnin-1105", 1, 1, 1441, 78.14, 77.12, {{"T", 1105}}, "Wizzle Brassbolts (78.1, 77.1): turn in Hardened Shells.", nil, nil, 30.38},

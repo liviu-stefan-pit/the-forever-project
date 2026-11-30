@@ -119,6 +119,20 @@ By itself: the calls the arrow needs (`p6.api`), the size of all 22 maps of the 
 that logs in (`p6.position`). The flights of `p3.taxi` and `p6.taxi` are two flights. Tests 1 to 3 need about 50 yards of open
 ground; "Stand still" matters in 1, 2, 8 and 9: after two steps the target is set again. The arrow of the test goes away by itself.
 
+### Phase 7: which task next
+
+| # | Check | Who | You do | Should happen |
+|---|---|---|---|---|
+| 1 | `p7.nearest` The nearest task | Horde | Walk or ride about 60 yards anywhere, outdoors | The arrow at the top of the screen points at a place your guide would send you to now; click Yes or No |
+| 2 | `p7.cost` Cost of planning | Horde, every character | Stand still | Done by itself: under 1 ms |
+| 3 | `p7.window` Looking is not doing | Horde | Talk to anybody with a quest, read it, close the window. Take nothing, hand in nothing | The guide stays as it was: no message, the arrow does not move on |
+| 4 | `p7.calm` The card waits until you are done talking | Horde | Follow the arrow to where your guide takes or hands in quests, do all it asks there, keep the window open a second longer | The arrow stays until you close the window, then it moves on |
+
+By itself: the calls and events the planner needs (`p7.api`), how hard the game finds the quests in your log against the guide's
+own rule (`p7.difficulty`), and what was put off (`p7.plan`). Any character works, wherever it is in its guide: nothing has to be
+leveled, moved or started over. Best are two or three of different levels. Test 4 is the only one that does something in the game: do it when
+you take or hand in a quest anyway, else skip it. The arrow of the tests goes away by itself. `p4.memory` now has arrow and planner in it.
+
 ## For Claude
 
 After "tests done": `npm run addon:results` in `web/` (`-- --id <check>`, `-- --errors`, `-- --perf` for more). It only reads.

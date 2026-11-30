@@ -8,9 +8,12 @@ NS.packs["silverpine-11-15"] = function()
     {{"r:Undead"}},
   }
   local D = {{1}, {3}, {5}, {2}, {2, 3}}
+  local A = {{}} -- action lists of more than one task
   return {
     id = "silverpine-11-15", title = "Silverpine Forest", levels = {11, 15},
-    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional.
+    -- Who gives (a) and takes (t) which quest; n NPC, o object.
+    npcs = " n1938a421t421a422t422a423t423a424t424t481a482 n2121a477t478a481t482a479t479 n1952a428a437t449a3221t437a438t439a440 n1937t445a447t3221t429a430a1359t91920a91921 n6389a6321 n2226t6321a6323 n1950t428a429t435a449a425t425 n1978a435 n1951t430a91920t91921 o1593t438a439 o1627t477a478 n4556t6323a6322 n4551t6322 n7683a97891 n11044t97891 n2055t447 n5204t1359a1358 n266484a92421 n2425a5725 n1499t440 ",
+    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["silverpine-11-15:arrive"] = {flags = "A"},
       ["silverpine-11-15:001"] = {heading = "Town stop 1, the Sepulcher (level ~12.8; below 12.5, kill bears and worgs along the road first). Take everything now, the quests are done in four loops."},
@@ -30,7 +33,7 @@ NS.packs["silverpine-11-15"] = function()
     -- {stepId, idx, kind (1 stop, 2 field, 3 travel), map, x, y, actions, text, deps, filter, sim, gotoFilter}
     -- A text with filters is a list of {line, filter, what the others read instead}.
     tasks = {
-      {"silverpine-11-15:arrive", 1, 3, 1421, 45.62, 42.6, {}, "You come from: Tirisfal Glades, by the road south across the border, level 12.3 or better.\nGet there: stay on that road south to the Sepulcher (45.6, 42.6). Worgs of 10-11 walk the border, 10-13 further south. Still in Tirisfal? Leave Brill by the road south-west, past the Undercity.\nWith you: Delivery to Silverpine Forest, handed in to Apothecary Renferrel at the Sepulcher. Hearthstone still at Brill, Undercity flight path known.\nFirst: Town stop 1 at the Sepulcher (next step). Get the flight path and set your hearthstone there.", nil, nil, 12.69},
+      {"silverpine-11-15:arrive", 1, 3, 1421, 45.62, 42.6, A[1], "You come from: Tirisfal Glades, by the road south across the border, level 12.3 or better.\nGet there: stay on that road south to the Sepulcher (45.6, 42.6). Worgs of 10-11 walk the border, 10-13 further south. Still in Tirisfal? Leave Brill by the road south-west, past the Undercity.\nWith you: Delivery to Silverpine Forest, handed in to Apothecary Renferrel at the Sepulcher. Hearthstone still at Brill, Undercity flight path known.\nFirst: Town stop 1 at the Sepulcher (next step). Get the flight path and set your hearthstone there.", nil, nil, 12.69},
       {"silverpine-11-15:001", 1, 1, 1421, 45.6, 42.6, {{"F", "The Sepulcher"}}, "Karos Razok (the bat handler, 45.6, 42.6): get the flight path.", nil, nil, 12.75},
       {"silverpine-11-15:001", 2, 1, 1421, 44.2, 39.8, {{"A", 421}}, "Dalar Dawnweaver (44.2, 39.8): accept Prove Your Worth.", nil, nil, 12.75},
       {"silverpine-11-15:001", 3, 1, 1421, 44, 40.9, {{"A", 477}}, "Shadow Priest Allister (44.0, 40.9): accept Border Crossings. Carry it for the south loop.", nil, nil, 12.75},
@@ -40,7 +43,7 @@ NS.packs["silverpine-11-15"] = function()
       {"silverpine-11-15:005", 1, 1, 1421, 43.4, 41.7, {{"A", 6321}}, "Undead: Deathguard Podrig (43.4, 41.7): accept Supplying the Sepulcher. Karos Razok (45.6, 42.6), on the way out: turn it in and accept Ride to the Undercity. Carry that one until you fly out at the end.", nil, F[1], 12.77},
       {"silverpine-11-15:005", 2, 1, 1421, 45.6, 42.6, {{"T", 6321}, {"A", 6323}}, "Undead: Deathguard Podrig (43.4, 41.7): accept Supplying the Sepulcher. Karos Razok (45.6, 42.6), on the way out: turn it in and accept Ride to the Undercity. Carry that one until you fly out at the end.", D[1], F[1], 12.77},
       {"silverpine-11-15:007", 1, 2, 1421, 52.8, 26, {{"C", 421, 1}}, "Prove Your Worth: 5 Moonrage Whitescalps (10-11) around 52-55, 22-28.", nil, nil, 12.99},
-      {"silverpine-11-15:007", 2, 3, 1421, 57.4, 21.2, {}, "Vile Fin Shredders (12-13) on the shore right next to them (57, 19-23): loot 3 Murloc Eyes. Wild Eyes asks for them later. Leave the Tidehunters (13-14) if you are still 12.", nil, nil, 12.99},
+      {"silverpine-11-15:007", 2, 3, 1421, 57.4, 21.2, A[1], "Vile Fin Shredders (12-13) on the shore right next to them (57, 19-23): loot 3 Murloc Eyes. Wild Eyes asks for them later. Leave the Tidehunters (13-14) if you are still 12.", nil, nil, 12.99},
       {"silverpine-11-15:007", 3, 1, 1421, 53.5, 13.4, {{"T", 428}, {"A", 429}}, "Rane Yorick (53.5, 13.4): turn in Lost Deathstalkers, accept Wild Hearts.", nil, nil, 12.99},
       {"silverpine-11-15:007", 4, 2, 1421, 56.2, 12.5, {{"C", 429, 1}}, "Wild Hearts: 6 Discolored Worg Hearts from Mottled Worgs (11-12), 54-58, 8-16.", D[2], nil, 12.99},
       {"silverpine-11-15:007", 5, 1, 1421, 56.2, 9.2, {{"A", 435}, {"C", 435, 1}}, "Deathstalker Erland (56.2, 9.2): with the worgs around him dead, accept Escorting Erland. It is a short escort back to Rane, against worgs; stay next to him. If he is missing or stuck, abandon it and go on (you lose the Zinge chain to the Crossroads).", nil, nil, 12.99},
@@ -51,7 +54,7 @@ NS.packs["silverpine-11-15"] = function()
       {"silverpine-11-15:024", 1, 2, 1421, 52.83, 28.58, {{"C", 422, 1}}, "Arugal's Folly: loot the Dusty Spellbooks in the house at 52.8, 28.6.", nil, nil, 13.25},
       {"silverpine-11-15:024", 2, 1, 1421, 53.4, 12.6, {{"T", 430}, {"A", 91920}, {"C", 91920, 1}}, "Quinn Yorick (53.4, 12.6): turn in Return to Quinn, accept Wild Eyes. Short of 3 Murloc Eyes: the shore at 57, 19-23.", nil, nil, 13.25},
       {"silverpine-11-15:024", 3, 2, 1421, 45, 21, {{"C", 437, 1}}, "The Dead Fields (45, 21): kill Rot Hide Gladerunners and Mystics (11-13) until Nightlash (14) comes, and loot her essence.", nil, nil, 13.25},
-      {"silverpine-11-15:024", 4, 3, 1421, 35.5, 14.5, {}, "A Recipe For Death: 6 Skittering Blood from Moss Stalkers (12-13) at 34-37, 12-17. The Mist Creepers (13-14) north of them drop it too. More bears on the walk there and back.", nil, nil, 13.25},
+      {"silverpine-11-15:024", 4, 3, 1421, 35.5, 14.5, A[1], "A Recipe For Death: 6 Skittering Blood from Moss Stalkers (12-13) at 34-37, 12-17. The Mist Creepers (13-14) north of them drop it too. More bears on the walk there and back.", nil, nil, 13.25},
       {"silverpine-11-15:w2-422-3", 1, 1, 1421, 44.2, 39.8, {{"T", 422}, {"A", 423}}, "Dalar Dawnweaver (44.2, 39.8): turn in Arugal's Folly, accept the next one (shackles).", nil, nil, 13.45},
       {"silverpine-11-15:w2-422-3", 2, 1, 1421, 43.4, 40.9, {{"T", 437}, {"A", 438}}, "High Executor Hadrec (43.4, 40.9): turn in The Dead Fields, accept The Decrepit Ferry.", nil, nil, 13.45},
       {"silverpine-11-15:w2-422-3", 3, 1, 1421, 42.8, 40.9, {{"T", 91920}, {"A", 91921}}, "Apothecary Renferrel (42.8, 40.9): turn in Wild Eyes, accept Return to Quinn (Again).", nil, nil, 13.45},
@@ -69,10 +72,10 @@ NS.packs["silverpine-11-15"] = function()
       {"silverpine-11-15:035", 2, 1, 1421, 44.2, 39.8, {{"T", 424}, {"T", 481}, {"A", 482}}, "Dalar Dawnweaver (44.2, 39.8): turn in Arugal's Folly and Dalar's Analysis, accept Dalaran's Intentions. Leave the next Arugal's Folly: its shackles come from Pyrewood elites.", D[1], nil, 14.46},
       {"silverpine-11-15:035", 3, 1, 1421, 44, 40.9, {{"T", 482}, {"A", 479}}, "Allister: turn in Dalaran's Intentions, accept Ambermill Investigations. Leave Watching the Roads: its mobs are 18-20.", D[4], nil, 14.46},
       {"silverpine-11-15:035", 4, 1, 1421, 43.4, 40.9, {{"T", 439}, {"A", 440}}, "High Executor Hadrec (43.4, 40.9): turn in Rot Hide Clues, accept The Engraved Ring (carry it to Brill). Leave Rot Hide Ichor: Fenris Isle is 16-19.", nil, nil, 14.46},
-      {"silverpine-11-15:w2-479-2", 1, 3, 1421, 55.5, 58, {}, "Ambermill Investigations: 8 Dalaran Pendants from Dalaran Protectors (14-15) and Mages (15-16). Work from the edge inwards: 54-57, 54-61, then 57-61, 61-64.", nil, nil, 14.85},
+      {"silverpine-11-15:w2-479-2", 1, 3, 1421, 55.5, 58, A[1], "Ambermill Investigations: 8 Dalaran Pendants from Dalaran Protectors (14-15) and Mages (15-16). Work from the edge inwards: 54-57, 54-61, then 57-61, 61-64.", nil, nil, 14.85},
       {"silverpine-11-15:w2-479-2", 2, 2, 1421, 58.6, 62.5, {{"C", 479, 1}, {"X", 14, 11000}}, "Ambermill Investigations: 8 Dalaran Pendants from Dalaran Protectors (14-15) and Mages (15-16). Work from the edge inwards: 54-57, 54-61, then 57-61, 61-64.", nil, nil, 14.85},
       {"silverpine-11-15:016", 1, 3, nil, nil, nil, {{"S", "Sepulcher"}}, "Hearth to the Sepulcher.", nil, nil, 14.85},
-      {"silverpine-11-15:016", 2, 3, 1421, 43.2, 41.3, {}, "Hearth to the Sepulcher.", nil, nil, 14.85},
+      {"silverpine-11-15:016", 2, 3, 1421, 43.2, 41.3, A[1], "Hearth to the Sepulcher.", nil, nil, 14.85},
       {"silverpine-11-15:w2-479-3", 1, 1, 1421, 44, 40.9, {{"T", 479}}, "Shadow Priest Allister (44.0, 40.9): turn in Ambermill Investigations. The Weaver and Beren's Peril are 19-22: leave them.", nil, nil, 14.94},
       {"silverpine-11-15:w2-479-3", 2, 3, 1421, 45.6, 42.6, {{"Y", "Undercity"}}, "Karos Razok (45.6, 42.6): fly to the Undercity.", nil, nil, 14.94},
       {"silverpine-11-15:undead-6323", 1, 1, 1458, 61.5, 41.8, {{"T", 6323}, {"A", 6322}}, "Undead, in the Undercity: Gordon Wendham (61.5, 41.8): turn in Ride to the Undercity, accept Michael Garrett. Michael is the bat handler you landed at (63.2, 48.6): turn it in. Leave Return to Podrig, it means flying back.", nil, F[1], 14.99},
@@ -85,7 +88,7 @@ NS.packs["silverpine-11-15"] = function()
       {"silverpine-11-15:w2-451-3", 1, 1, nil, nil, nil, {{"R"}}, "Still in the Undercity: train your level 14 spells (and 12, if you skipped them), repair and sell. The Barrens have no class trainers until Orgrimmar or Thunder Bluff.", nil, nil, 15.14},
       {"silverpine-11-15:w2-451-3+dungeons:ragefire-chasm:accept:5725+Undead", 1, 1, 1458, 56.2, 92.2, {{"A", 5725}}, "Accept The Power to Destroy... from Varimathras in Undercity (level 9+, quest level 16). Bring Spells of Shadow and Incantations from the Nether out of Ragefire Chasm.", nil, F[1]},
       {"silverpine-11-15:w2-440-2", 1, 1, 1420, 61.3, 50.8, {{"T", 440}}, "Walk out of the Undercity and north past the zeppelin tower to Brill, about a minute. Magistrate Sevren (61.3, 50.8): turn in The Engraved Ring. Leave Raleigh and the Undercity, it sends you back inside.", nil, nil, 15.18},
-      {"silverpine-11-15:036", 1, 3, 1420, 60.74, 58.87, {}, "Back to the zeppelin tower (Zapetta, 60.7, 58.9): take the zeppelin to Orgrimmar. Get the Orgrimmar flight path from Doras (45.1, 63.9) if you don't have it, then go on to the Crossroads.\nYou leave at about level 15.4. Carry Sample for Helbrim.", nil, nil, 15.18},
+      {"silverpine-11-15:036", 1, 3, 1420, 60.74, 58.87, A[1], "Back to the zeppelin tower (Zapetta, 60.7, 58.9): take the zeppelin to Orgrimmar. Get the Orgrimmar flight path from Doras (45.1, 63.9) if you don't have it, then go on to the Crossroads.\nYou leave at about level 15.4. Carry Sample for Helbrim.", nil, nil, 15.18},
     },
     -- Quest id -> {level, reqLevel, name, preSingle, preGroup, exclusiveTo, breadcrumbFor}
     quests = {

@@ -31,6 +31,10 @@ end
 local inWorld = false
 local function begin()
     if P.ready or not inWorld or not NS.char or not State.decide() then return end
+    if not NS.Route.build then -- neither its text can be compiled nor the part that has the code loaded
+        inWorld = false
+        return NS.msg("ForeverGuide_Cold is not installed or switched off in the AddOns list.")
+    end
     P.configure()
     P.ready = true
     schedule()
