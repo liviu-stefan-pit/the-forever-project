@@ -64,7 +64,7 @@ Kept against the guides: Hidden Enemies (both parts finish in Orgrimmar, no dung
 
 - Single-class walks: Orc Warrior, Shaman, Warlock; Troll Hunter, Mage, Priest; Undead Mage. No quest is accepted below its required level in any of them.
 - The walk counts **one kill per quest item**, so the real level should be higher: about 15 extra cultists and 10-15 crocolisks alone are 2,000 XP.
-- Skull Rock: the gap is about 3,600 XP, **about 40 kills at most, including the ones the collars need**. Durotar has no more solo quests to close it with; 13 would take about 80 kills more, at level 9-11 mobs that pay less every level, so the route stops at 12.25 (Far Watch and the Crossroads conscription add 1,820 XP at once).
+- Skull Rock: the gap is about 3,600 XP, **about 40 kills at most, including the ones the collars need**. Durotar has no more solo quests to close it with; 13 would take about 100 kills more, at level 9-11 mobs that pay less every level, so the route stops at 12.25 (Far Watch and the Crossroads conscription add 1,820 XP at once).
 
 ## 5. Spikes left
 
