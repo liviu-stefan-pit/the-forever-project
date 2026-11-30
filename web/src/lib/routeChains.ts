@@ -47,7 +47,7 @@ export const ROUTE_CHAINS: readonly RouteChain[] = [
       balanced: ["durotar-1-12", ...TAIL],
     },
     handoff:
-      "durotar-1-12 last step leaves Orgrimmar west gate into the Barrens (Far Watch). barrens-12-20 ends on grind-to-20 (Stormsnouts south of Camp Taurajo until level 20), which the first 20-40 pack names as its start. 40-60 continues from the end of 20-40.",
+      "durotar-1-12 last step leaves Orgrimmar west gate into the Barrens (Far Watch). barrens-12-20 ends on grind-to-20 (Stormsnouts north of Camp Taurajo until level 20), which the first 20-40 pack names as its start. 40-60 continues from the end of 20-40.",
   },
   {
     id: "tauren",

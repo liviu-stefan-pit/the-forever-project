@@ -424,7 +424,9 @@ export function packToGuide(pack: RoutePack, steps: Step[]): Guide {
 }
 
 function isDungeonPack(pack: RoutePack, steps: readonly Step[]): boolean {
-  return steps.length > 0 && steps.filter((s) => s.dungeon).length / steps.length > 0.5 || /dungeon/i.test(pack.id ?? "");
+  // Only the pack's own steps: a leveling pack can carry more spliced-in dungeon steps than steps of its own.
+  const own = steps.filter((s) => !/\+(?:dungeons|prep):/.test(s.id));
+  return own.length > 0 && own.filter((s) => s.dungeon).length / own.length > 0.5 || /dungeon/i.test(pack.id ?? "");
 }
 
 export function routeCounts(steps: readonly Step[]): Record<RouteStyle, number> {

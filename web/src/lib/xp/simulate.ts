@@ -8,6 +8,7 @@
  */
 import type { Action, Guide, RouteStyle, Step, StepSim } from "../../data/schema";
 import { HORDE_20_60_PACKS, ROUTE_CHAINS } from "../routeChains.ts";
+import { CLASS_MASK, RACE_MASK, maskExcludes } from "../../state/raceClassMask.ts";
 import { applyXpMods, grindKillXpForGap, initialRestedPool, type XpMods } from "./mods.ts";
 import { mobsForGap, mobXp, questXpForPlayer, xpToNext } from "./rules.ts";
 
@@ -78,6 +79,9 @@ export interface SimQuest {
   name?: string;
   level: number;
   reqLevel: number;
+  /** QuestieDB masks; 0 / missing = not restricted. */
+  races?: number;
+  classes?: number;
   xp?: number;
   objectives?: {
     creatures?: { id: number; count?: number }[];
@@ -770,6 +774,34 @@ export interface SimulateGuidesResult {
   simByPack: Record<string, Record<string, Partial<Record<RouteStyle, StepSim>>>>;
 }
 
+/**
+ * Who each chain is walked as. One character, so the levels are what a player really has: class notes,
+ * race chains and optional steps of everyone else must not add up. Warrior exists for every race.
+ */
+const WALKER_RACE: Record<string, string> = { orc: "Orc", tauren: "Tauren", undead: "Undead", skyborne: "Skyborne" };
+const WALKER_CLASS = "Warrior";
+
+/** The step as one character plays it: without the actions of quests they can't take. Undefined when they skip it. */
+export function stepForWalker(step: Step, race: string, quests: SimTables["quests"]): Step | undefined {
+  if (step.tags?.optional) return undefined;
+  if (step.classes?.length && !step.classes.includes(WALKER_CLASS)) return undefined;
+  if (step.filter?.any.length) {
+    const ok = step.filter.any.some((group) =>
+      group.every((t) => {
+        const hit = (t.race === undefined || t.race === race) && (t.cls === undefined || t.cls === WALKER_CLASS);
+        return t.not ? !hit : hit;
+      }),
+    );
+    if (!ok) return undefined;
+  }
+  const locked = (id: number) => {
+    const q = quests.get(id);
+    return maskExcludes(q?.races, RACE_MASK[race]) || maskExcludes(q?.classes, CLASS_MASK[WALKER_CLASS]);
+  };
+  const actions = step.actions.filter((a) => !("questId" in a && typeof a.questId === "number" && locked(a.questId)));
+  return actions.length === step.actions.length ? step : { ...step, actions };
+}
+
 function chainItems(
   guides: Map<string, Guide>,
   packIds: string[],
@@ -843,7 +875,7 @@ export function simulateGuides(
   live?: { xpMods?: XpMods; xpRested?: number; dungeons?: boolean },
 ): SimulateGuidesResult {
   const guides = new Map(guidesIn.filter((g) => g.subgroup !== "Dungeons").map((g) => [g.slug, g]));
-  const chainWalks: { chain: LevelingChain; mode: RouteStyle; walk: WalkResult }[] = [];
+  const chainWalks: { chain: LevelingChain; mode: RouteStyle; walk: WalkResult; everyone: WalkResult }[] = [];
   const belowReq: BelowReqAccept[] = [];
   const sub70: Sub70TurnIn[] = [];
   const missingXp = new Set<number>();
@@ -857,14 +889,22 @@ export function simulateGuides(
   for (const chain of LEVELING_CHAINS) {
     for (const mode of ROUTES) {
       const items = chainItems(guides, chain.packs, mode, !!live?.dungeons);
-      const walk = simulateWalk(items, {
+      const race = WALKER_RACE[chain.id];
+      const own = race
+        ? items.flatMap((it) => {
+            const step = stepForWalker(it.step, race, tables.quests);
+            return step ? [{ ...it, step }] : [];
+          })
+        : items;
+      const walkOpts: SimulateWalkOpts = {
         mode,
         start: { level: 1, xpInto: 0 },
         tables,
         ...(live?.dungeons ? { dungeons: true } : {}),
         ...(live?.xpMods !== undefined ? { xpMods: live.xpMods, xpRested: live.xpRested } : {}),
-      });
-      chainWalks.push({ chain, mode, walk });
+      };
+      const walk = simulateWalk(own, walkOpts);
+      chainWalks.push({ chain, mode, walk, everyone: own.length === items.length ? walk : simulateWalk(items, walkOpts) });
       belowReq.push(...walk.belowReq);
       sub70.push(...walk.sub70);
       for (const id of walk.missingXp) missingXp.add(id);
@@ -943,10 +983,16 @@ export function simulateGuides(
       arrivalLevels[packId] ??= {};
       arrivalLevels[packId]![mode] = Object.fromEntries(candidates.map((c) => [c.chain.id, c.walk.packArrivals[packId] ?? 0]));
       simByPack[packId] ??= {};
-      for (const w of chosen.walk.steps) {
+      const own = new Map(chosen.walk.steps.filter((w) => w.packId === packId).map((w) => [w.step.id, w.sim]));
+      // Steps the walker skips still show their XP, at the level the walker has there.
+      let level = chosen.walk.packArrivals[packId] ?? 1;
+      for (const w of chosen.everyone.steps) {
         if (w.packId !== packId) continue;
+        const mine = own.get(w.step.id);
+        if (mine) level = mine.level;
+        const sim: StepSim = mine ?? { level, gained: w.sim.gained, side: true, ...(w.sim.questXp ? { questXp: w.sim.questXp } : {}) };
         simByPack[packId]![w.step.id] ??= {};
-        simByPack[packId]![w.step.id]![mode] = w.sim;
+        simByPack[packId]![w.step.id]![mode] = sim;
       }
     }
   }

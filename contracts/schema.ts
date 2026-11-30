@@ -176,6 +176,8 @@ export interface Stop {
 export interface StepSim {
   /** Fractional player level AFTER this step, e.g. 13.42 */
   level: number;
+  /** Not part of the one-character walk (another class or race, or optional): `level` is the level on arrival. */
+  side?: boolean;
   /** XP this step actually awards on this route (turn-ins + objective kills + grind). 0 when none. */
   gained: number;
   /** Set to the level just reached when this step crosses into it. */

@@ -8,6 +8,7 @@
  */
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isHordeFriendlyNpc } from "../src/lib/xp/simulate.ts";
 import { loadBuiltGuides, loadSimTables } from "./xp-sim.ts";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -29,7 +30,7 @@ for (const g of loadBuiltGuides(join(ROOT, "web/public/data"))) {
         for (const c of q?.objectives?.creatures ?? []) {
           const npc = tables.npcs.get(c.id);
           const mob = npc?.minLevel;
-          if (mob === undefined) continue;
+          if (mob === undefined || isHordeFriendlyNpc(npc)) continue;
           const elite = npc!.rank === 1 || npc!.rank === 2;
           const over = mob - Math.floor(level);
           if (elite ? over >= 0 : over >= SPIKE) {
