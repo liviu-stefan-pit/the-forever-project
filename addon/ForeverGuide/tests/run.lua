@@ -4,6 +4,7 @@
 --   * saved-variable defaults merge (missing / partial tables survive)
 --   * /fg dispatch and /fg probe (report lines, feature detection, no errors)
 --   * every generated data pack: builder shape, task fields, quest meta
+--   * progress, cursor and events (tests/progress.lua)
 --
 --   lua5.1 addon/ForeverGuide/tests/run.lua
 -- Exits non-zero on the first failure.
@@ -308,6 +309,8 @@ if #packIds > 0 then
     local q = NS.data.quests[8]
     check(type(q) == "table" and type(q[1]) == "number", "quest meta for A Rogue's Deal (8)")
 end
+
+dofile(here .. "/progress.lua")(ROOT, tocFiles, check, widget)
 
 io.write(failures == 0 and "OK\n" or ("FAILED " .. failures .. "\n"))
 os.exit(failures == 0 and 0 or 1)
