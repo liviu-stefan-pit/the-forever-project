@@ -14,6 +14,8 @@ ADDON_NAME = ADDON_NAME or "ForeverGuide"
 NS = NS or {}
 
 NS.name = ADDON_NAME
+-- For ForeverGuide_Test (development only): its checks read the addon through this.
+ForeverGuideNS = NS
 -- Generated data files (Data/*.lua) register one builder function per pack here.
 NS.packs = NS.packs or {}
 -- ... and, where the guide has any, one for its tips, elites and profession hooks.

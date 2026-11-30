@@ -111,6 +111,12 @@ jobs:
             local dir="addon/${name}"
             local toc="${dir}/${name}.toc"
 
+            # The in-game test recorder and its helper addons never ship.
+            if [[ "$name" == ForeverGuide_Test* ]]; then
+              echo "::error::${name} is development only and is never released"
+              return 1
+            fi
+
             echo "::group::${name}"
             if [[ ! -f "$toc" ]]; then
               echo "::error file=${toc}::missing .toc"

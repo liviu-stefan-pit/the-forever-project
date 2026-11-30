@@ -407,8 +407,11 @@ export function professionsOf(ch: GameExportCharacter): GameProfession[] {
 class LuaParser {
   s: string;
   i = 0;
-  constructor(s: string) {
+  /** Keep "maps" tables: only GuideWebExport has huge ones nobody reads. */
+  keepMaps: boolean;
+  constructor(s: string, keepMaps = false) {
     this.s = s;
+    this.keepMaps = keepMaps;
   }
 
   err(what: string): Error {
@@ -617,7 +620,7 @@ class LuaParser {
         else this.i = saved;
       }
       const skipHuge =
-        key === "maps" ||
+        (key === "maps" && !this.keepMaps) ||
         (keepKeys !== undefined && (typeof key !== "string" || !keepKeys.has(key)));
       if (skipHuge) {
         this.skipValue();
@@ -682,6 +685,11 @@ class LuaParser {
 function asRecord(v: unknown): Record<string, unknown> {
   if (v && typeof v === "object" && !Array.isArray(v)) return v as Record<string, unknown>;
   return {};
+}
+
+/** Every global of a saved variables file as plain values (no Lua execution). Throws on a damaged file. */
+export function parseSavedVariables(text: string): Record<string, unknown> {
+  return new LuaParser(text, true).assignments();
 }
 
 export function parseGuideWebExport(text: string): GameExport {

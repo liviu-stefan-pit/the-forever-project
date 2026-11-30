@@ -58,7 +58,7 @@ Three research passes (existing guide addons, the Forever client API, this repo)
 in the Valley of Trials; rects for 1411/1412/1413/1420/1421/1454/1456/1458 are usable; the minimap frame is
 198 x 198 units; `MenuUtil` and `SetResizeBounds` exist, `SetMinResize` does not.
 
-**Still to confirm in the game** (`/fg probe` covers all of it since phase 3; what to run where is in §6.3):
+**Still to confirm in the game** (each one is a check `p3.*` of the test recorder, `docs/FOREVER_GUIDE_INGAME_TESTS.md`):
 - rects of the 20–40 maps: 1416, 1417, 1424, 1434, 1435, 1437, 1440, 1441, 1442, 1443, 1445, 1450 and **2548
   Riverglades** (new in Forever); `UnitPosition` on Zephras Isle and in the Riverglades; the Darkspear Islands rect;
 - `C_AddOns.LoadAddOn` on a load-on-demand addon: loads, `ADDON_LOADED` fires, works in combat (§5.4);
@@ -290,14 +290,10 @@ north. dW = +347.6 yd, dN = −228.8 yd → **416 yd**, bearing **123°** CCW fr
 - Unit tests for Geo (pure functions) with fixed rects, including all four quadrants and the worked example.
 - In-game probe: stand still, face north, set a target 50 yd east; the arrow must point right. Then turn
   90° left; the arrow must point up. Record in the PR.
-- **Client answers phase 3 asks for** (one paste each, saved as `research/client-probes/<date>-<zone>.md`). Install
-  `addon/ForeverGuide` and `addon/ForeverGuide_LoadTest` (development only, not in a release zip) into `Interface/AddOns`:
-  1. any character, anywhere out of combat: `/fg probe load`, then `/reload`;
-  2. the same character while fighting a mob: `/fg probe load`, then `/reload` after the fight;
-  3. `/fg probe`, *Select all*, Ctrl+C. That paste has both load tests, every map rect (2548 and the Darkspear Islands
-     included), the race tokens of every race, the new API checks and the memory after garbage collection;
-  4. `/fg probe` again on a Skyborne (line "guide character" must say Skyborne and `zephras-isle`), standing on Zephras
-     Isle, and on any character in the Riverglades: the "plan 6.1 check" line must be under 1 yd in both.
+- **Client answers phase 3 asks for** are checks of the test recorder (`addon/ForeverGuide_Test`, phase 3b), which replaced
+  `/fg probe` and `ForeverGuide_LoadTest`: `p3.load.calm` / `p3.load.combat` (LoadAddOn), `p3.rect*` (2548, 2521 and the Darkspear
+  Islands included), `p3.races` / `p3.skyborne`, `p3.position.2521` / `.2548` (§6.1 formula, off by < 1 yd), `p3.taxi`,
+  `p3.minimap`, `p3.api.*`, `p3.events`, `p3.memory`. The test with a target 50 yd east needs the arrow: phase 6 registers it.
 - Cross-check: target = the player's own position ±0.5% on each axis → distances must match
   `GetMapWorldSize` scale.
 
@@ -511,8 +507,8 @@ hand-off, not hard-coded) in a selectable EditBox (WoW can't open a browser), an
 ticks off what they've done. Below 40 nothing is ever handed off.
 
 ### 8.5 Slash commands
-`/fg` toggle · `/fg list` · `/fg reset` (position) · `/fg suggest` · `/fg guide <name>` · `/fg dungeons on|off` · `/fg probe` (client check
-for bug reports) · `/fg perf` (memory + timing) · `/fg start <zone>|auto` · `/fg level <level>` (start at your level).
+`/fg` toggle · `/fg list` · `/fg reset` (position) · `/fg suggest` · `/fg guide <name>` · `/fg dungeons on|off` ·
+`/fg perf` (memory + timing) · `/fg start <zone>|auto` · `/fg level <level>` (start at your level).
 
 ---
 
@@ -555,8 +551,8 @@ for bug reports) · `/fg perf` (memory + timing) · `/fg start <zone>|auto` · `
 
 The recompute is phase 2's, untouched; the loaded size is over every budget until phase 4 splits the modules. For that
 split: each `Data/<guide>.lua` is self-contained and registers two builders, `NS.packs[id]` (tasks) and `NS.notes[id]`
-(tips); only the quest meta (about 130 KB of the index) still has to move into the modules. No in-game memory reading
-yet: `/fg probe` prints it after a full garbage collection.
+(tips); only the quest meta (about 130 KB of the index) still has to move into the modules. Phase 3b moved the
+probe out of the main addon: 1052 KB loaded, 382 KB for the third row. No in-game memory reading yet: check `p3.memory`.
 
 **Where phase 2 stood** (old routes, mock client, Lua 5.1 on a desktop; the game is slower and its API calls cost more):
 
@@ -673,8 +669,8 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | **0. Probe** ✅ | `/fg probe`, facing, rotation, map sizes | Done 2026-11-29 (1–20 maps) | |
 | **1. Data** ✅ | Exporter, unbatching, quest meta, freshness check | Done for the old 1–20 routes | |
 | **2. Core + progress** ✅ | TOC, DB, events, derived done-ness, cursor, commands | Done for the old 1–20 routes; its tests pass | |
-| **3. Data to 40** ✅ | Everything in the §3.1 repair table: chains from `ROUTE_CHAINS`, whole filters, line and action filters, arrival and dungeon fields, generated places, no speedrun (save version 2), passed steps, the 17 text fixes, probe extended to 20–40 maps, Skyborne and `LoadAddOn` | Done 2026-11-30: 13 guides, 570 characters conform, 1–40 mock runs for all starts with dungeons on and off. Client probe answers still open (§6.3) | |
-| **3b. Test recorder** | `addon/ForeverGuide_Test/`, a development-only addon (never in the release zip, no cost to the main addon): a small window that walks the tester through the checks one by one, measures what it can by itself, asks Yes / No / note for what only eyes can judge, and logs errors, perf numbers, client build, race, class, level, zone and time. Writes its own per-character SavedVariables, resumes after `/reload`, relog and crash, caps its size, stores no player names. Each check has an id and the phase it belongs to; other phases register theirs. `npm run addon:results` finds the WTF files, prints a short pass / fail / not run summary by check id, full detail of one id on request. Replaces `/fg probe` copy-paste and absorbs `ForeverGuide_LoadTest`. `npm run addon:install` copies the addon folders to the game | Mock-client tests for recorder and reader; every open probe of §2 is a check; `FOREVER_GUIDE_INGAME_TESTS.md` started | Opus 5.5 |
+| **3. Data to 40** ✅ | Everything in the §3.1 repair table: chains from `ROUTE_CHAINS`, whole filters, line and action filters, arrival and dungeon fields, generated places, no speedrun (save version 2), passed steps, the 17 text fixes, probe extended to 20–40 maps, Skyborne and `LoadAddOn` | Done 2026-11-30: 13 guides, 570 characters conform, 1–40 mock runs for all starts with dungeons on and off. Client answers open: game test (§6.3) | |
+| **3b. Test recorder** ✅ | `addon/ForeverGuide_Test/`, a development-only addon (never in the release zip, no cost to the main addon): a small window that walks the tester through the checks one by one, measures what it can by itself, asks Yes / No / note for what only eyes can judge, and logs errors, perf numbers, client build, race, class, level, zone and time. Writes its own per-character SavedVariables, resumes after `/reload`, relog and crash (answers since the last save are asked again), caps its size, stores no player names. Each check has an id and the phase it belongs to; other phases register theirs (`addon/ForeverGuide_Test/README.md`). `npm run addon:results` finds the WTF files, prints a short pass / fail / not run summary by check id, full detail of one id on request. Replaced `/fg probe` copy-paste (`Probe.lua` is gone from the main addon) and absorbed `ForeverGuide_LoadTest` (now `ForeverGuide_TestLoadA` / `B`). `npm run addon:install` copies the addon folders to the game | Built 2026-11-30, game test open: mock-client tests of recorder, reader and installer pass; every open probe of §2 is a check; `FOREVER_GUIDE_INGAME_TESTS.md` started. Never run in a client: the window's look, `ReloadUI` from its Save button and the error hook included | |
 | **4. Performance core** | §5.4 loader and load-on-demand modules, slim index, §9 incremental progress, `/fg perf`, perf gate in CI | All §9 budgets that apply without UI; every existing test unchanged and green | **Opus 5.5, high** |
 | **5. Detection and suggestion** | `Game/State.lua`, `Model/Suggest.lua`, markers in the index, commands (§7.0, §7.6) | Detection suite green; chat-only suggestion right for a fresh and an existing character in the game | Opus 5.5 |
 | **6. Navigation** | Geo, Arrow, states, arrival | Geo tests and in-game direction check pass, 2548 and 2521 included | Opus 5.5 |

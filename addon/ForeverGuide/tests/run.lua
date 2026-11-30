@@ -2,7 +2,7 @@
 -- Lua 5.1. Loads every file the .toc lists (in order, with the addon's
 -- namespace table, as the client does), fires ADDON_LOADED and checks:
 --   * saved-variable defaults merge (missing / partial tables survive)
---   * /fg dispatch and /fg probe (report lines, feature detection, no errors)
+--   * /fg dispatch
 --   * every generated data pack: builder shape, task fields, quest meta
 --   * progress, cursor and events (tests/progress.lua)
 --
@@ -79,10 +79,7 @@ function CreateFrame(kind, name)
     return f
 end
 UIParent = widget("Frame")
-Minimap = widget("Frame")
-UISpecialFrames = {}
 SlashCmdList = {}
-WOW_PROJECT_ID = 18
 
 local function fire(event, ...)
     for _, f in ipairs(frames) do
@@ -103,49 +100,6 @@ function GetBindLocation() return "Brill" end
 function time() return 1795219200 end
 function date(fmt) return os.date(fmt, 1795219200) end
 
--- Tirisfal Glades rect (centre + size) and the player at 61.72, 52.05 (Brill inn).
-local RECTS = {
-    [1420] = { inst = 0, cx = 1500, cy = 1000, w = 4500, h = 3000 },
-}
-local PLAYER = { map = 1420, mx = 0.6172, my = 0.5205, facing = 0.05 }
-local function rectWorld(id, nx, ny)
-    local r = RECTS[id]
-    if not r then return nil end
-    local top, left = r.cx + r.h / 2, r.cy + r.w / 2
-    return r.inst, top - r.h * ny, left - r.w * nx
-end
-local px, py
-do
-    local _, x, y = rectWorld(PLAYER.map, PLAYER.mx, PLAYER.my)
-    px, py = x, y
-end
-function UnitPosition() return px, py, 50, 0 end
-function GetPlayerFacing() return PLAYER.facing end
-function CreateVector2D(x, y)
-    return { x = x, y = y, GetXY = function(self) return self.x, self.y end }
-end
-
-C_Map = {}
-function C_Map.GetBestMapForUnit() return PLAYER.map end
-function C_Map.GetPlayerMapPosition() return CreateVector2D(PLAYER.mx, PLAYER.my) end
-function C_Map.GetMapInfo(id)
-    if id == 1420 then return { name = "Tirisfal Glades", mapType = 3 } end
-    if id == 2777 then return { name = "Darkspear Islands", mapType = 3 } end
-    if id == 2521 then return { name = "Zephras Isle", mapType = 3 } end
-    return nil
-end
-function C_Map.GetWorldPosFromMapPos(id, v)
-    if id == 2521 then return 2600, CreateVector2D(0, 0) end -- separate instance, zero rect
-    local inst, x, y = rectWorld(id, v.x, v.y)
-    if not inst then return nil end
-    return inst, CreateVector2D(x, y)
-end
-function C_Map.GetMapWorldSize(id)
-    local r = RECTS[id]
-    if not r then return 0, 0 end
-    return r.w, r.h
-end
-
 C_QuestLog = {
     GetLogIndexForQuestID = function() return nil end,
     IsQuestFlaggedCompleted = function() return false end,
@@ -161,15 +115,6 @@ C_AddOns = {
     UpdateAddOnMemoryUsage = function() end,
     GetAddOnMemoryUsage = function() return 123.4 end,
 }
-C_CreatureInfo = {
-    GetRaceInfo = function(id)
-        if id == 2 then return { raceName = "Orc", clientFileString = "Orc", raceID = 2 } end
-        if id == 95 then return { raceName = "Skyborne", clientFileString = "Skyborne", raceID = 95 } end
-    end,
-}
-MenuUtil = { CreateContextMenu = function() end }
-GameFontHighlightSmall, GameFontNormal, ChatFontNormal = {}, {}, {}
-
 -- Load the addon the way the client does ------------------------------------------
 
 local function tocFiles()
@@ -208,90 +153,7 @@ before = #chat
 SlashCmdList.FOREVERGUIDE("nonsense")
 check(chat[before + 1]:find("unknown command", 1, true) ~= nil, "/fg unknown command")
 
--- Probe.
-SlashCmdList.FOREVERGUIDE("probe")
-local win = ForeverGuideProbeFrame
-check(win ~= nil and win.shown, "probe window shown")
-local report = win.edit.text or ""
-local function has(s) return report:find(s, 1, true) ~= nil end
-check(has("client: 1.60.1 build 71037 toc 16001 project 18"), "probe: client line")
-check(has("race token Scourge id 5, class token MAGE id 8"), "probe: race and class tokens")
-check(has("best map: 1420 xy 0.6172, 0.5205"), "probe: best map")
-check(has("UnitPosition: x="), "probe: UnitPosition")
-check(has("instanceID=0"), "probe: instance id (8th return of GetInstanceInfo)")
-check(has("off from UnitPosition by 0.00 yd"), "probe: map->world formula matches UnitPosition")
-check(has("at open (face north): 0.0500 rad = 2.9 deg"), "probe: facing")
-check(has("1420 Tirisfal Glades: inst 0 | 4500.00 x 3000.00"), "probe: Tirisfal rect")
-check(has("2521 Zephras Isle: inst 2600 | 0.00 x 0.00"), "probe: Zephras zero rect")
-check(has("1411 nil: inst nil"), "probe: unknown map does not error")
-for _, id in ipairs({ 1416, 1417, 1424, 1434, 1435, 1437, 1440, 1441, 1442, 1443, 1445, 1450, 2548 }) do
-    check(has("\n" .. id .. " "), "probe: 20-40 map " .. id .. " listed")
-end
-check(has("2777 Darkspear Islands"), "probe: a map found by its name")
-check(has("95=Skyborne/Skyborne"), "probe: race tokens of every race")
-check(has("guide character: race Undead class Mage start tirisfal-1-12"), "probe: race, class and start the guide uses")
-check(has("load test (/fg probe load) in combat: not run"), "probe: load test not run yet")
-check(has("UNIT_FLAGS=yes"), "probe: taxi event")
-check(has("MenuUtil: yes (CreateContextMenu yes)"), "probe: MenuUtil")
-check(has("SetResizeBounds: yes, SetMinResize: no"), "probe: resize API detection")
-check(has("Texture:SetRotation: yes"), "probe: SetRotation")
-check(has("TRAINER_CLOSED=no"), "probe: invalid event reported")
-check(has("Minimap: 140.0 x 140.0"), "probe: minimap size")
-check(has("memory: 123.4 KB"), "probe: memory")
-check(NS.db.probe and NS.db.probe.text == report, "probe text saved to ForeverGuideDB")
-
--- Facing samples: turning right to face east on a CCW client gives ~3π/2.
-check(report:find("not sampled (button 2)", 1, true) ~= nil, "probe: east sample pending until clicked")
-PLAYER.facing = 0.05
-NS.probeSample("open")
-PLAYER.facing = 4.75
-NS.probeSample("east")
-check(NS.probeReport():find("CCW from north (as planned)", 1, true) ~= nil, "probe: CCW facing verdict")
-PLAYER.facing = 1.6
-NS.probeSample("east")
-check(NS.probeReport():find("CW from north (flip the sign", 1, true) ~= nil, "probe: CW facing verdict")
-px = px + 20
-NS.probeSample("walked")
-check(NS.probeReport():find("after walking north: dX=20.00 dY=0.00", 1, true) ~= nil, "probe: walk sample")
-px = px - 20
-
--- Live arrow: OnUpdate turns the green arrow by -facing, only while shown.
-PLAYER.facing = 1.0
-win.scripts.OnUpdate(win, 0.1)
-check(math.abs(win.live.rotation + 1.0) < 1e-9, "live arrow rotation = -facing")
-win:Hide()
-check(win.scripts.OnUpdate == nil, "no OnUpdate while the probe window is hidden")
-win:Show()
-check(win.scripts.OnUpdate ~= nil, "OnUpdate back when shown")
-win:Hide()
-
--- Secret / missing facing does not error.
-GetPlayerFacing = nil
-check(NS.probeReport():find("GetPlayerFacing: MISSING", 1, true) ~= nil, "probe: missing GetPlayerFacing")
-
--- Load test: a load-on-demand addon that works, then a client without LoadAddOn.
-do
-    local loadedNow = false
-    C_AddOns.IsAddOnLoaded = function() return loadedNow end
-    C_AddOns.LoadAddOn = function(name)
-        loadedNow, ForeverGuideLoadTest = true, true
-        fire("ADDON_LOADED", name)
-        return true
-    end
-    SlashCmdList.FOREVERGUIDE("probe load")
-    check(NS.probeReport():find("out of combat: call ok yes, returned yes nil, file ran yes, ADDON_LOADED 1", 1, true) ~= nil,
-        "probe load: loads, runs the file and fires ADDON_LOADED")
-    SlashCmdList.FOREVERGUIDE("probe load")
-    check(chat[#chat]:find("/reload first", 1, true) ~= nil, "probe load: once per session")
-    loadedNow, ForeverGuideLoadTest = false, nil
-    C_AddOns.LoadAddOn = nil
-    InCombatLockdown = function() return true end
-    SlashCmdList.FOREVERGUIDE("probe load")
-    local text = NS.probeReport()
-    check(text:find("in combat: LoadAddOn MISSING, file ran no", 1, true) ~= nil
-        and text:find("out of combat: call ok yes", 1, true) ~= nil, "probe load: missing API reported, the other answer kept")
-    InCombatLockdown = nil
-end
+check(ForeverGuideNS == NS, "the test recorder can reach the addon")
 
 -- Data packs (generated by web/scripts/build-addon-data.ts) ----------------------
 

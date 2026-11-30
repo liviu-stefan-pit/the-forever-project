@@ -1,0 +1,501 @@
+-- Offline tests for the test recorder on a mocked WoW Forever client. Lua 5.1.
+--
+--   lua5.1 addon/ForeverGuide_Test/tests/run.lua [--dump <file>]
+--
+-- --dump writes the saved variables of a finished run the way the client does (for the reader's test).
+-- Exits non-zero when a check fails.
+
+local here = (arg and arg[0] or ""):match("^(.*)[/\\]") or "."
+local ROOT = here .. "/.."
+local GUIDE = ROOT .. "/../ForeverGuide"
+local dumpTo = arg and arg[1] == "--dump" and arg[2] or nil
+
+local failures = 0
+local function check(cond, name)
+    io.write(cond and "PASS " or "FAIL ", name, "\n")
+    if not cond then failures = failures + 1 end
+end
+
+-- Mock client --------------------------------------------------------------------
+
+local M -- the client of the running test
+
+local function widget(kind)
+    local w = { kind = kind, scripts = {}, events = {}, shown = true, text = "" }
+    local m = {}
+    function m.CreateTexture() return widget("Texture") end
+    function m.CreateFontString() return widget("FontString") end
+    function m.SetScript(self, name, fn) self.scripts[name] = fn end
+    function m.RegisterEvent(self, e) self.events[e] = true end
+    function m.UnregisterEvent(self, e) self.events[e] = nil end
+    function m.UnregisterAllEvents(self) self.events = {} end
+    function m.Show(self)
+        local was = self.shown
+        self.shown = true
+        if not was and self.scripts.OnShow then self.scripts.OnShow(self) end
+    end
+    function m.Hide(self)
+        local was = self.shown
+        self.shown = false
+        if was and self.scripts.OnHide then self.scripts.OnHide(self) end
+    end
+    function m.IsShown(self) return self.shown end
+    function m.SetText(self, t) self.text = t end
+    function m.GetText(self) return self.text end
+    function m.GetPoint() return "CENTER", nil, "CENTER", 1, 2 end
+    function m.GetZoom() return M.zoom end
+    function m.SetZoom(_, z) M.zoom = z end
+    function m.GetZoomLevels() return 6 end
+    function m.GetWidth() return 198 end
+    function m.GetHeight() return 198 end
+    function m.GetEffectiveScale() return 0.71 end
+    local noop = function() end
+    return setmetatable(w, { __index = function(_, key)
+        if key == "SetMinResize" then return nil end
+        return m[key] or (type(key) == "string" and key:match("^%u") and noop) or nil
+    end })
+end
+
+local function fire(event, ...)
+    for _, f in ipairs({ unpack(M.frames) }) do
+        if f.events[event] and f.scripts.OnEvent then f.scripts.OnEvent(f, event, ...) end
+    end
+end
+
+-- Runs the timers until none is left (a timer may start the next one).
+local function settle()
+    for _ = 1, 500 do
+        local t = table.remove(M.timers, 1)
+        if not t then return end
+        t()
+    end
+    error("timers never settle")
+end
+
+local function seconds(n)
+    local f = ForeverGuideTestFrame
+    for _ = 1, n * 2 do
+        if f and f.shown and f.scripts.OnUpdate then f.scripts.OnUpdate(f, 0.5) end
+    end
+end
+
+local RECT = { [1411] = true, [2548] = true, [2521] = true }
+
+-- A client with a character and no saved variables.
+local function client(char)
+    M = { frames = {}, timers = {}, zoom = 2, combat = false, taxi = false, map = char.map or 1411, reloads = 0, errorHandler = function() end }
+    ForeverGuideTestDB, ForeverGuideTestFrame, ForeverGuideTestLoad, ForeverGuideNS = nil, nil, nil, nil
+    SlashCmdList = {}
+    DEFAULT_CHAT_FRAME = { AddMessage = function() end }
+    function CreateFrame(_, name)
+        local f = widget("Frame")
+        M.frames[#M.frames + 1] = f
+        if name then _G[name] = f end
+        return f
+    end
+    UIParent, Minimap = widget("Frame"), widget("Frame")
+    GameFontHighlight, GameFontNormal = {}, {}
+    WOW_PROJECT_ID = 18
+    function time() return 1796000000 end
+    function GetBuildInfo() return "1.60.1", "71139", "Nov 28 2026", 16001 end
+    function GetLocale() return "enUS" end
+    function UnitName() return char.first, char.last end
+    function GetUnitName() return char.first .. " " .. char.last end
+    function UnitRace() return char.race, char.raceFile or char.race, char.raceID or 2 end
+    function UnitClass() return "Warrior", "WARRIOR", 1 end
+    function UnitLevel() return char.level end
+    function UnitFactionGroup() return "Horde" end
+    function GetZoneText() return "Durotar" end
+    function GetBindLocation() return "Razor Hill" end
+    function GetFramerate() return 60 end
+    function InCombatLockdown() return M.combat end
+    function UnitOnTaxi() return M.taxi end
+    function GetPlayerFacing() return 1 end
+    function UnitPosition() return M.x or 900, 1200, 0, 1 end
+    function CreateVector2D(x, y) return { x = x, y = y, GetXY = function(s) return s.x, s.y end } end
+    function debugprofilestop() return 0 end
+    function geterrorhandler() return M.errorHandler end
+    function seterrorhandler(fn) M.errorHandler = fn end
+    function debugstack() return "stack" end
+    function ReloadUI() M.reloads = M.reloads + 1 end
+    function GetProfessions() return nil, 4 end
+    function GetProfessionInfo() return "Skinning", 1, 30, 75, 0, 0, 393 end
+    -- 2000 x 1000 yard maps with the player in the middle, at north 900 / west 1200.
+    C_Map = {
+        GetBestMapForUnit = function() return M.map end,
+        GetPlayerMapPosition = function() return CreateVector2D(0.5, 0.5) end,
+        GetMapInfo = function(id)
+            if RECT[id] then return { name = "Map " .. id, parentMapID = 1 } end
+            if id == 2777 then return { name = "Darkspear Islands", parentMapID = 1 } end
+            if id == 9998 then return { name = "A cave", parentMapID = 2548 } end
+        end,
+        GetWorldPosFromMapPos = function(id, v)
+            if RECT[id] then return 1, CreateVector2D(1400 - 1000 * v.y, 2200 - 2000 * v.x) end
+        end,
+        GetMapWorldSize = function(id)
+            if RECT[id] then return 2000, 1000 end
+            return 0, 0
+        end,
+    }
+    C_Minimap = { GetViewRadius = function() return 233 - M.zoom * 33 end }
+    C_QuestLog = { GetLogIndexForQuestID = function() end }
+    C_CreatureInfo = { GetRaceInfo = function(id)
+        if id == 2 then return { raceName = "Orc", clientFileString = "Orc" } end
+        if id == 95 then return { raceName = "Skyborne", clientFileString = "Skyborne" } end
+    end }
+    C_EventUtils = { IsEventValid = function(e) return e ~= "TRAINER_CLOSED" end }
+    C_Timer = { After = function(_, fn) M.timers[#M.timers + 1] = fn end }
+    local loaded = { ForeverGuide = true, ForeverGuide_Test = true }
+    C_AddOns = {
+        GetAddOnMetadata = function() return "0.0.1" end,
+        UpdateAddOnMemoryUsage = function() end,
+        GetAddOnMemoryUsage = function(n) return n == "ForeverGuide" and 420 or 33 end,
+        GetNumAddOns = function() return 4 end,
+        GetAddOnInfo = function(i) return ({ "Details", "ForeverGuide", "ForeverGuide_Test", "ForeverGuide_TestLoadA" })[i] end,
+        IsAddOnLoaded = function(n) return loaded[n] or false end,
+        LoadAddOn = function(n)
+            loaded[n] = true
+            assert(loadfile(ROOT .. "/../" .. n .. "/Marker.lua"))(n, {})
+            fire("ADDON_LOADED", n)
+            return true
+        end,
+    }
+end
+
+local function tocFiles(dir, name)
+    local files = {}
+    for line in io.lines(dir .. "/" .. name .. ".toc") do
+        local file = line:gsub("\r$", ""):match("^(%w[^#]*%.lua)$")
+        if file then files[#files + 1] = (file:gsub("\\", "/")) end
+    end
+    return files
+end
+
+-- Loads the addons as the client does and logs in. `extra(T)` runs after the checks are registered.
+local function login(extra, withoutGuide)
+    if not withoutGuide then
+        ForeverGuideDB, ForeverGuideCharDB = nil, nil
+        local NS = {}
+        for _, file in ipairs(tocFiles(GUIDE, "ForeverGuide")) do assert(loadfile(GUIDE .. "/" .. file))("ForeverGuide", NS) end
+        fire("ADDON_LOADED", "ForeverGuide")
+    end
+    local T = {}
+    for _, file in ipairs(tocFiles(ROOT, "ForeverGuide_Test")) do assert(loadfile(ROOT .. "/" .. file))("ForeverGuide_Test", T) end
+    if extra then extra(T) end
+    fire("ADDON_LOADED", "ForeverGuide_Test")
+    fire("PLAYER_ENTERING_WORLD")
+    settle()
+    return T
+end
+
+local function click(name)
+    local b = ForeverGuideTestFrame[name]
+    if b.shown then b.scripts.OnClick(b) end
+end
+
+-- A value the way the client writes saved variables.
+local function serialize(v, indent)
+    if type(v) == "table" then
+        local out = {}
+        for i, item in ipairs(v) do out[#out + 1] = indent .. "\t" .. serialize(item, indent .. "\t") .. ", -- [" .. i .. "]" end
+        for k, item in pairs(v) do
+            if not (type(k) == "number" and k >= 1 and k <= #v and k % 1 == 0) then
+                local key = type(k) == "number" and tostring(k) or string.format("%q", k)
+                out[#out + 1] = indent .. "\t[" .. key .. "] = " .. serialize(item, indent .. "\t") .. ","
+            end
+        end
+        return "{\n" .. table.concat(out, "\n") .. "\n" .. indent .. "}"
+    end
+    if type(v) == "string" then return (string.format("%q", v):gsub("\\\n", "\\n")) end
+    assert(type(v) == "number" or type(v) == "boolean", "cannot be saved: " .. type(v))
+    return tostring(v)
+end
+
+-- /reload or relog: everything goes through the text form.
+local function reload(char)
+    fire("PLAYER_LOGOUT")
+    local db, account = "return " .. serialize(ForeverGuideTestDB, ""), "return " .. serialize(ForeverGuideTestAccount, "")
+    client(char)
+    ForeverGuideTestDB, ForeverGuideTestAccount = assert(loadstring(db))(), assert(loadstring(account))()
+    return login()
+end
+
+local ORC = { first = "Grommet", last = "Skullpipe", race = "Orc", level = 12 }
+
+-- Auto checks ---------------------------------------------------------------------
+
+client(ORC)
+local T = login()
+local R = T.db.results
+check(#T.db.errors == 0, "no errors at login" .. (T.db.errors[1] and ": " .. T.db.errors[1].msg or ""))
+check(R["p3.client"].s == "pass" and R["p3.client"].data.build == "71139", "client build read")
+check(R["p3.guide"].s == "pass" and R["p3.guide"].data.start == "durotar-1-12", "the guide knows the character")
+check(R["p3.rect.2548"].s == "pass" and R["p3.rect.2521"].s == "pass", "rect found")
+check(R["p3.rects.20-40"].s == "fail" and R["p3.rects.20-40"].data.bad:find("1416", 1, true) ~= nil, "missing rects named")
+for _, id in ipairs({ 1416, 1417, 1424, 1434, 1435, 1437, 1440, 1441, 1442, 1443, 1445, 1450 }) do
+    check(R["p3.rects.20-40"].data.rects["m" .. id] ~= nil, "20-40 map " .. id .. " listed")
+end
+check(R["p3.rect.darkspear"].s == "info" and R["p3.rect.darkspear"].data.bad == "2777", "Darkspear found by name, zero rect is an answer")
+check(R["p3.position.here"].s == "pass" and R["p3.position.here"].data.off == 0, "map formula checked")
+check(R["p3.races"].s == "pass" and R["p3.races"].data.races.r95 == "Skyborne/Skyborne", "race tokens")
+check(R["p3.skyborne"] == nil, "the Skyborne check does not run on an Orc")
+check(R["p3.api.questlog"].s == "fail" and R["p3.api.questlog"].data.missing:find("C_QuestLog.GetInfo", 1, true) ~= nil, "missing API named")
+check(R["p3.api.professions"].s == "pass" and R["p3.api.professions"].data.values[1].line == 393, "professions read")
+check(R["p3.api.ui"].data.values.SetMinResize == "nil", "API kinds recorded")
+check(R["p3.events"].s == "fail" and R["p3.events"].data.missing == "TRAINER_CLOSED", "unknown event named")
+check(R["p3.minimap"].s == "pass" and R["p3.minimap"].data.radius.zoom5 == 68 and M.zoom == 2, "minimap radius at every zoom, zoom restored")
+check(R["p3.memory"].s == "info" and R["p3.memory"].data.kb == 420, "memory of the guide without the test addons")
+check(#T.db.perf == 1 and T.db.perf[1].fps == 60, "performance line at login")
+check(T.db.me.race == "Orc" and T.db.client.build == "71139", "who and which build")
+for _, id in ipairs({ "p3.api.spells", "p3.api.addons", "p3.api.map", "p3.rects.1-20" }) do check(R[id] ~= nil, id .. " ran") end
+
+-- The window -----------------------------------------------------------------------
+
+local win = ForeverGuideTestFrame
+check(win and win.shown and T.current.id == "p3b.window", "the window opens by itself on the first check")
+check(win.progress.text:find("Check 1 of 4", 1, true) ~= nil, "progress count")
+check(win.yes.shown and win.no.shown and win.skip.shown and not win.back.shown, "Yes / No / Skip shown")
+check(win.save.label.text:find("screen reloads", 1, true) ~= nil, "the save button says what it does")
+win.note:SetText("  text too small for Grommet Skullpipe ")
+click("no")
+check(R["p3b.window"].s == "fail" and R["p3b.window"].by == "player", "No is recorded as fail")
+check(T.db.notes["p3b.window"] == "text too small for <me> <me>", "note kept without the name")
+check(T.current.id == "p3.load.calm" and win.save.label.text:find("Save 2", 1, true) ~= nil, "a fail does not block; unsaved count")
+check(win.note.text == "", "the note box is empty for the next check")
+check(not win.yes.shown and win.no.label.text == "Does not work", "a measured check has no Yes")
+click("back")
+check(T.current.id == "p3b.window" and win.note.text ~= "", "Previous goes back, with the note")
+click("yes")
+check(R["p3b.window"].s == "pass" and R["p3b.window"].n == 2 and not R["p3b.window"].redo, "the new answer replaces the old one")
+
+-- Loading, out of combat and in combat.
+seconds(0.5)
+check(R["p3.load.calm"].s == "pass" and R["p3.load.calm"].data.events == 1 and R["p3.load.calm"].data.ran, "load-on-demand, calm")
+check(T.current.id == "p3.load.combat", "goes on by itself")
+seconds(2)
+check(R["p3.load.combat"] == nil and win.hint.text:find("Waiting for a fight", 1, true) ~= nil, "waits for a fight")
+M.combat = true
+win.note:SetText("typed in the fight")
+seconds(0.5)
+M.combat = false
+check(R["p3.load.combat"].s == "pass" and R["p3.load.combat"].data.combat == true and R["p3.load.combat"].combat, "load-on-demand, in combat")
+check(T.db.notes["p3.load.combat"] == "typed in the fight", "a note typed while a check answers itself is kept")
+
+-- Flying.
+check(T.current.id == "p3.taxi", "taxi check next")
+seconds(1)
+M.taxi = true
+fire("PLAYER_CONTROL_LOST")
+fire("UNIT_FLAGS", "player")
+fire("UNIT_FLAGS", "target")
+seconds(2)
+check(R["p3.taxi"] == nil and win.hint.text:find("In the air", 1, true) ~= nil, "in the air")
+M.taxi = false
+fire("PLAYER_CONTROL_GAINED")
+seconds(0.5)
+check(R["p3.taxi"].s == "pass" and R["p3.taxi"].data.UNIT_FLAGS == 1, "flight seen, only the player's flags counted")
+local listening = 0
+for _, f in ipairs(M.frames) do if f.events.PLAYER_CONTROL_LOST then listening = listening + 1 end end
+check(listening == 0, "a left check listens to nothing")
+
+-- The end.
+check(T.current == nil and win.title.text == "Finished", "finished")
+check(win.body.text:find("a Skyborne", 1, true) ~= nil and win.body.text:find("level 36", 1, true) ~= nil, "says which characters are needed")
+check(win.body.text:find("tests done", 1, true) ~= nil and not win.yes.shown, "says how to finish")
+click("save")
+check(M.reloads == 1 and #T.db.perf == 2, "Save reloads")
+click("close")
+check(not win.shown and T.db.closed, "closed")
+
+local text = serialize(T.db, "") .. serialize(T.account, "")
+check(not text:find("Grommet", 1, true) and not text:find("Skullpipe", 1, true), "no player name in the saved data")
+io.write("INFO saved data ", #text, " characters\n")
+check(#text < 40000, "saved data stays small")
+if dumpTo then
+    local f = assert(io.open(dumpTo, "wb"))
+    f:write("\nForeverGuideTestDB = ", serialize(T.db, ""), "\n")
+    f:close()
+end
+
+-- Resume -------------------------------------------------------------------------
+
+T = reload(ORC)
+check(not ForeverGuideTestFrame, "a closed window stays closed after a reload")
+SlashCmdList.FOREVERGUIDETEST("")
+check(ForeverGuideTestFrame.shown and T.current == nil, "/fgtest opens it, nothing left to do")
+check(T.db.results["p3.taxi"].s == "pass" and T.db.session == 2, "answers survive the reload")
+check(T.db.results["p3.client"].n == 2, "auto checks run again in the new session")
+
+-- Stopped half way: the next login goes on at the same check.
+ForeverGuideTestAccount = nil
+client(ORC)
+T = login()
+click("yes")
+check(T.current.id == "p3.load.calm", "half way")
+T = reload(ORC)
+check(ForeverGuideTestFrame.shown and T.current.id == "p3.load.calm", "goes on where it stopped")
+seconds(0.5)
+T.repeatAll()
+T.db.results["p3.load.calm"].redo = true
+T.advance()
+seconds(0.5)
+check(T.hint and T.hint:find("Click Save", 1, true) ~= nil and T.db.results["p3.load.calm"].s == "pass", "a load test repeats only after a reload")
+
+-- Another character of the account: what passed is not asked again, what fits it is.
+client({ first = "Aria", last = "Cloud", race = "Skyborne", raceFile = "ForeverBird", raceID = 95, level = 3, map = 2521 })
+T = login()
+check(T.db.results["p3.skyborne"].s == "pass" and T.db.results["p3.skyborne"].data.token == "ForeverBird", "an unknown race token runs the Skyborne check")
+check(T.current.id == "p3b.window", "the first check is asked on every character")
+click("yes")
+check(T.current.id == "p3.load.combat", "what passed on another character is not asked again")
+click("skip")
+check(T.current.id == "p3.position.2521", "a check that fits only this character")
+M.x = 950
+seconds(0.5)
+check(T.db.results["p3.position.2521"].s == "fail" and T.db.results["p3.position.2521"].data.off == 50, "a wrong position fails, with the distance")
+check(ForeverGuideTestFrame.yes.shown and ForeverGuideTestFrame.yes.label.text == "Do those again", "offers to repeat")
+M.x = 900
+click("yes")
+click("skip")
+seconds(0.5)
+check(T.db.results["p3.position.2521"].s == "pass", "repeated and passed")
+
+-- Not there yet, then arriving (in a cave of that map).
+ForeverGuideTestAccount = nil
+client({ first = "Old", last = "Timer", race = "Tauren", level = 40, map = 9999 })
+T = login()
+click("yes")
+for _ = 1, 3 do click("skip") end
+check(T.current.id == "p3.position.2548" and not ForeverGuideTestFrame.no.shown, "a check in another place cannot be answered from here")
+seconds(0.5)
+check(ForeverGuideTestFrame.hint.text:find("not in the Riverglades", 1, true) ~= nil, "says where to go")
+M.map = 9998
+check(T.onMap(2548), "a map inside the zone counts")
+M.map = 2548
+seconds(0.5)
+check(T.db.results["p3.position.2548"].s == "pass", "runs on arrival")
+check(#T.repeatable() == 3 and T.account.done["p3.taxi"] == nil, "skipped checks are offered again")
+click("yes")
+check(T.current and T.current.id == "p3.load.calm", "skipped checks come back")
+
+-- Hiding the interface (Alt+Z) leaves the check, showing it goes on.
+ForeverGuideTestFrame:Hide()
+check(T.current == nil, "a hidden window runs nothing")
+ForeverGuideTestFrame:Show()
+check(T.current and T.current.id == "p3.load.calm", "and goes on when shown")
+
+-- Broken checks, errors ------------------------------------------------------------
+
+ForeverGuideTestAccount = nil
+client(ORC)
+local stopped = 0
+T = login(function(t)
+    t.checks, t.byId = {}, {}
+    t.add({ id = "x.auto", phase = "x", title = "x", auto = true, measure = function() error("auto boom for Grommet") end })
+    t.add({ id = "x.start", phase = "x", title = "x", text = "x", ask = "x", start = function() error("start boom") end })
+    t.add({ id = "x.fit", phase = "x", title = "x", text = "x", ask = "x", fit = function() error("fit boom") end,
+        stop = function() stopped = stopped + 1 error("stop boom") end })
+    t.add({ id = "x.measure", phase = "x", title = "x", text = "x", ask = "x?", measure = function() error("measure boom") end })
+    t.add({ id = "x.status", phase = "x", title = "x", text = "x", measure = function() return "maybe" end })
+    local n = 0
+    t.add({ id = "x.both", phase = "x", title = "x", text = "x", ask = "x?", measure = function()
+        n = n + 1
+        if n < 2 then return nil, nil, "turn" end
+        return true, { f = function() end, inf = math.huge, nan = 0 / 0, deep = { { { { { {} } } } } } }
+    end })
+    t.add({ id = "x.big", phase = "x", title = "x", text = "x", measure = function()
+        local big = {}
+        for i = 1, 60 do big[i] = string.rep("x", 250) end
+        return true, big
+    end })
+    check(not t.add({ id = "x.big", phase = "x", title = "again", text = "x", ask = "x" }), "a duplicate id is refused")
+    check(not t.add({ id = "x.none", phase = "x", title = "x", text = "x" }), "a check without measure and ask is refused")
+end)
+R = T.db.results
+check(R["x.auto"].s == "error" and R["x.auto"].data.error:find("auto boom for <me>", 1, true) ~= nil, "a broken auto check is an error")
+check(R["x.start"].s == "error" and T.current.id == "x.fit", "a broken start is recorded and passed over")
+click("yes")
+check(R["x.fit"].s == "pass" and stopped == 1, "a broken fit and stop do not lose the answer")
+seconds(0.5)
+check(R["x.measure"].s == "error", "a broken measure is recorded")
+seconds(0.5)
+check(R["x.status"].s == "error", "an unknown status is an error, not a pass")
+check(T.current.id == "x.both", "and the next one runs")
+seconds(0.5)
+check(not ForeverGuideTestFrame.yes.shown and T.hint == "turn", "Yes waits for the measurement")
+seconds(0.5)
+check(ForeverGuideTestFrame.yes.shown and not R["x.both"], "then Yes / No")
+click("yes")
+check(R["x.both"].s == "pass" and R["x.both"].data.f == "function" and type(R["x.both"].data.inf) == "string", "data made storable")
+seconds(0.5)
+check(R["x.big"].s == "pass" and R["x.big"].data:find("over the size cap", 1, true) ~= nil, "too much data is dropped, the answer stays")
+check(pcall(serialize, T.db, ""), "everything can be saved")
+
+local errors = T.db.errors
+local count = #errors
+M.errorHandler("Interface/AddOns/ForeverGuide/Core.lua:1: boom Grommet")
+M.errorHandler("Interface/AddOns/ForeverGuide/Core.lua:1: boom Grommet")
+M.errorHandler("Interface/AddOns/Details/x.lua:1: not ours")
+check(#errors == count + 1 and errors[#errors].n == 2 and errors[#errors].msg:find("boom <me>", 1, true) ~= nil, "Lua errors logged once, counted, ours only")
+ForeverGuideNS.on("QUEST_REMOVED", function() error("handler boom") end)
+fire("QUEST_REMOVED", 1)
+check(errors[#errors].msg:find("handler boom", 1, true) ~= nil, "an error the guide swallows is logged")
+fire("ADDON_ACTION_BLOCKED", "ForeverGuide", "Foo()")
+fire("ADDON_ACTION_BLOCKED", "Details", "Foo()")
+check(errors[#errors].where == "ADDON_ACTION_BLOCKED" and errors[#errors].n == 1, "blocked actions of ours logged")
+for i = 1, 100 do T.logError("test", "error " .. i) end
+check(#errors == T.CAP.errors and T.db.errorsDropped > 0, "error log capped")
+for _ = 1, 60 do T.samplePerf("x") end
+check(#T.db.perf == T.CAP.perf, "performance log capped")
+check(#T.clean(string.rep("a", 1000)) <= T.CAP.string + 3, "strings capped")
+local loop = {}
+loop.me = loop
+check(type(T.clean(loop)) == "table", "a table in itself is survived")
+check(T.perf(function() return {} end, 10).n == 10, "T.perf measures")
+issecretvalue = function(v) return v == "hush" end
+check(T.clean({ a = "hush" }).a == "SECRET", "secret values are never stored")
+issecretvalue = nil
+
+-- Damaged saved data, a missing guide, a client without most APIs ------------------------
+
+client(ORC)
+ForeverGuideTestDB, ForeverGuideTestAccount = { results = { ["p3.taxi"] = 5 }, errors = { "x" }, notes = 3, session = "x" }, "gone"
+T = login()
+check(T.db.results["p3.taxi"] == nil and T.db.session == 1 and ForeverGuideTestFrame.shown, "damaged saved data is repaired")
+
+ForeverGuideTestAccount = nil
+client(ORC)
+T = login(nil, true)
+check(T.db.results["p3.guide"].s == "fail" and T.current.id == "p3b.window", "without the guide addon the recorder still works")
+
+ForeverGuideTestAccount = nil
+client(ORC)
+C_Map, C_Minimap, C_QuestLog, C_CreatureInfo, C_EventUtils, C_AddOns = nil, nil, nil, nil, nil, nil
+Minimap, GetProfessions, seterrorhandler = nil, nil, nil
+T = login(nil, true)
+check(T.db.results["p3.minimap"].s == "fail" and T.db.results["p3.api.map"].s == "fail", "missing APIs are fails, not crashes")
+click("yes")
+seconds(0.5)
+check(T.db.results["p3.load.calm"].s == "fail" and T.db.results["p3.load.calm"].data.exists == false, "no LoadAddOn: recorded as a fail")
+
+-- Login in a fight: everything waits.
+client(ORC)
+M.combat = true
+local waits, after = 0, C_Timer.After
+C_Timer.After = function(s, fn)
+    waits = waits + 1
+    if waits > 4 then M.combat = false end
+    after(s, fn)
+end
+T = login()
+check(waits > 4 and T.ready and T.db.results["p3.client"].combat == nil, "auto checks wait for the end of the fight")
+
+-- The guide addon does not know the recorder exists, apart from the one comment.
+for _, file in ipairs(tocFiles(GUIDE, "ForeverGuide")) do
+    local f = assert(io.open(GUIDE .. "/" .. file, "rb"))
+    if f:read("*a"):find("ForeverGuideTest", 1, true) then check(false, file .. " refers to the recorder") end
+    f:close()
+end
+
+io.write(failures == 0 and "OK\n" or ("FAILED " .. failures .. "\n"))
+os.exit(failures == 0 and 0 or 1)
