@@ -32,6 +32,10 @@ for training, and the flight home.
   bones are part of these counts), and nothing for rested, food or aggro on the road. Every target says skip it if
   you are already there.
 - Optional escorts marked in the packs (Kaya, Torek, Ruul, Muglash, Kanati, Lakota, Gilthares: 16k XP) replace about 100 kills.
+- **Cost of leaving ten quests to barrens-12-20** (15,250 quest XP, plus about 11k of kills they brought): top-offs went
+  from 172k to 188k. Two old stops went (13.9k) and four new ones came in (Thunderheads, Windshear camps, Pridewing cliffs,
+  Elder Cloud Serpents: 29.5k). The end fell from 30.5 to 30.4 strict. Without that extra 16k, 04 would end at about 30.0 strict
+  and about 30.6 on the site sim. Delete the four stops if a lower end is preferred.
 - **XP gate:** 01–04 reach their floors (04: 30.95 on the site sim, 30.5 needed; the strict walk ends at 30.4). Later packs no longer do,
   because 04 used to end at 33.9 with Hillsbrad, Arathi and Stranglethorn quests taken below their level:
 
