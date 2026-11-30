@@ -11,5 +11,4 @@ export const FLIGHT_PATH_ALIASES: Record<string, readonly string[]> = {
   "get the flight path from tal": ["thunder bluff"],
   "get the flight path from michael garrett": ["undercity"],
   "get the flight path from karos razok": ["the sepulcher", "sepulcher"],
-  riverglades: ["revantusk village", "the hinterlands"],
 };

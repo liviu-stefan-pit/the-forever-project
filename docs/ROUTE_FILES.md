@@ -8,7 +8,7 @@ How route packs are laid out on disk and how to edit them. The step format itsel
 Edit `research/routes/` and run `npm run data` in `web/` (`npm run dev` and `npm run build` do it too). That rebuilds
 the site data and the in-game addon's data in `addon/ForeverGuide*/Data/`. Never edit the generated Lua by hand; commit
 it together with the route edit. With `CI` set nothing is regenerated, so `npm run addon:data -- --check` can catch
-committed files that are out of date. Route edits happen on `one-route-1-30-continuity` only.
+committed files that are out of date.
 
 ## Layout
 
