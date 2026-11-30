@@ -1,0 +1,434 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "barrens-12-20",
+ "title": "Camp Taurajo and the quilboar",
+ "steps": [
+  {
+   "id": "barrens-12-20:119",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 10, Camp Taurajo (level 17.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Omusa Thunderhorn (44.4, 59.1): get the flight path if you don't have it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jorn Skyseer (44.9, 59.1): turn in Jorn Skyseer. Accept Ishamuhale. Carry it: Ishamuhale is on the way from the Sludge Fen to Ratchet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mangletooth (44.5, 59.3): accept Tribes at War."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.45,
+      "y": 59.15,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Camp Taurajo flight path",
+     "place": "Camp Taurajo"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.86,
+      "y": 59.14,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3261,
+     "label": "Jorn Skyseer"
+    },
+    {
+     "type": "accept",
+     "questId": 882,
+     "label": "Ishamuhale"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.55,
+      "y": 59.26,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 878,
+     "label": "Tribes at War"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3261",
+     "label": "Wowhead quest 3261 (Jorn Skyseer)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=882",
+     "label": "Wowhead quest 882 (Ishamuhale)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 10378,
+     "name": "Omusa Thunderhorn",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 44.5,
+      "y": 59.1
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=10378",
+       "label": "Wowhead Classic NPC 10378"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "barrens-12-20:w2-821-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 9: the plains north of Camp Taurajo (level 17.3, mobs 16-19)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chen's Empty Keg: 1 Thunder Lizard Horn from Stormsnouts (18-19) around 47-49, 48-55, plus the tusks and kidneys you are missing (Savannah lions and plainstriders anywhere to the north)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Her Name Is Olgra: 4 Adornments from Razormane Raiders (16-19), around 47-50, 50-57. Tribes at War, first part: 6 Bristleback Water Seekers (16-17) around 45-52, 52-55. Loot every Bristleback: Consumed by Hatred wants 60 tusks, and Tribes a Blood Shard later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 48.92,
+      "y": 51.37,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 821,
+     "label": "Chen's Empty Keg"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 47.2,
+      "y": 53.8,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95774,
+     "objective": 1,
+     "label": "Her Name Is Olgra"
+    },
+    {
+     "type": "complete",
+     "questId": 878,
+     "objective": 1,
+     "label": "Tribes at War"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=821",
+     "label": "Wowhead quest 821 (Chen's Empty Keg)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "horde-20-40:complete-878",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 9, second part: the Bristleback thickets north-west of Camp Taurajo (level 17.6, mobs 17-20)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thornweavers (18-19): 12 at 43-45, 51-53, with Hunters (17-18) between them. Collect the 60 tusks for Consumed by Hatred here and kill until 18.25 before you go on; the same kills count for both. Keep one Blood Shard."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Geomancers (19-20): 12 at 40-42, 44-47. Not before 18.25: at 18 they are +2 at most."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A few tusks short? Hunters on the way back."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 43.4,
+      "y": 51.6,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 899,
+     "objective": 1,
+     "label": "Consumed by Hatred"
+    },
+    {
+     "type": "complete",
+     "questId": 878,
+     "objective": 2,
+     "label": "Tribes at War"
+    },
+    {
+     "type": "xp",
+     "level": 18,
+     "extra": 4850,
+     "label": "Kill Bristleback Hunters until 18.25",
+     "mobId": 3258,
+     "mobName": "Bristleback Hunter",
+     "mobLevel": 18
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 41.57,
+      "y": 44.93,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 878,
+     "objective": 3,
+     "label": "Tribes at War"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=899",
+     "label": "Wowhead quest 899 (Consumed by Hatred)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=878",
+     "label": "Wowhead quest 878 (Tribes at War)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "horde-20-40:turnin-899",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 11, Camp Taurajo, then the Crossroads (level 18.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mangletooth (44.5, 59.3): turn in Tribes at War. Accept Blood Shards of Agamaggan."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mangletooth (44.5, 59.3): turn in Blood Shards of Agamaggan. Use the Blood Shard you looted; if none dropped, take the next one on Trip 11 and hand it in at the end. Leave Betrayal from Within."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fly to the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mankrik (52.0, 31.6): turn in Consumed by Hatred, Her Name Is Olgra."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.55,
+      "y": 59.26,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 878,
+     "label": "Tribes at War"
+    },
+    {
+     "type": "accept",
+     "questId": 5052,
+     "label": "Blood Shards of Agamaggan"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.55,
+      "y": 59.26,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5052,
+     "label": "Blood Shards of Agamaggan"
+    },
+    {
+     "type": "fly",
+     "label": "Fly to the Crossroads",
+     "place": "The Crossroads"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.95,
+      "y": 31.58,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 899,
+     "label": "Consumed by Hatred"
+    },
+    {
+     "type": "turnin",
+     "questId": 95774,
+     "label": "Her Name Is Olgra"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

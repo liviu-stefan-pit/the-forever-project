@@ -1,0 +1,1145 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "barrens-12-20",
+ "title": "The north, the Sludge Fen and the end at Camp Taurajo",
+ "steps": [
+  {
+   "id": "horde-20-40:complete-876",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 10: north (level 18.6, mobs 13-20). It goes west to east and ends in Ratchet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Serena Bloodfeather (20): the western end of the Dry Hills (39.2, 12.2). Pull the Slayers (16-17) around her first. Kill harpies here until 18.8 (about 35) and take her at 18.25 or later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "xp",
+     "level": 18,
+     "extra": 15520,
+     "label": "Kill Witchwing Slayers until 18.8",
+     "mobId": 3278,
+     "mobName": "Witchwing Slayer",
+     "mobLevel": 17
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 39.16,
+      "y": 12.17,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 876,
+     "objective": 1,
+     "label": "Serena Bloodfeather"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=876",
+     "label": "Wowhead quest 876 (Serena Bloodfeather)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:058",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 10, the Venture Co. site (level 18.8, mobs 13-16), east of the Dry Hills."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Samophlange: use the Control Console (52.4, 11.7). Kill the Peons (13-14) and Drudgers (14-15) around it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Close the three valves next to it (52.3-52.4, 11.4-11.6)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.4,
+      "y": 11.7,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 894,
+     "label": "Samophlange"
+    },
+    {
+     "type": "turnin",
+     "questId": 894,
+     "label": "Samophlange"
+    },
+    {
+     "type": "accept",
+     "questId": 900,
+     "label": "Samophlange"
+    },
+    {
+     "type": "complete",
+     "questId": 900,
+     "objective": 1,
+     "label": "Samophlange"
+    },
+    {
+     "type": "complete",
+     "questId": 900,
+     "objective": 2,
+     "label": "Samophlange"
+    },
+    {
+     "type": "complete",
+     "questId": 900,
+     "objective": 3,
+     "label": "Samophlange"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=894",
+     "label": "Wowhead quest 894 (Samophlange)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=900",
+     "label": "Wowhead quest 900 (Samophlange)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:061",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Control Console again: hand it in, take the next part. Kill Tinkerer Sniggles (16) at 52.8, 10.4 for the Console Key and hand that in too. Take the Samophlange part for Sputtervalve."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.4,
+      "y": 11.7,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 900,
+     "label": "Samophlange"
+    },
+    {
+     "type": "accept",
+     "questId": 901,
+     "label": "Samophlange"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.8,
+      "y": 10.4,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 901,
+     "objective": 1,
+     "label": "Samophlange"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.4,
+      "y": 11.7,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 901,
+     "label": "Samophlange"
+    },
+    {
+     "type": "accept",
+     "questId": 902,
+     "label": "Samophlange"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=900",
+     "label": "Wowhead quest 900 (Samophlange)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=901",
+     "label": "Wowhead quest 901 (Samophlange)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=902",
+     "label": "Wowhead quest 902 (Samophlange)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3471
+     ],
+     "name": "Tinkerer Sniggles (Console Key)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 52.8,
+      "y": 10.4
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3471",
+       "label": "Wowhead Classic NPC 3471"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5089",
+       "label": "Wowhead Classic item 5089"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "barrens-12-20:081",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "The Sludge Fen (level 18.9)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wizzlecrank's Shredder (56.5, 7.5): accept Ignition."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Supervisor Lugwizzle (18) walks the tower ramp at 56.3, 8.6, with Mercenaries (15-16). Take the Ignition Key back to the shredder."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Miner's Fortune: east to the Boulder Lode Mine (60-62, 3-5). The Cats Eye Emerald drops from Venture Co. Overseers (15-18) and Enforcers (14-17). Takk the Leaper (19 elite) runs around 59.6, 8.3 and Boss Copperplug (19) sits inside: avoid both."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Do the mine first if you are under 18: it evens out Lugwizzle."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 56.5,
+      "y": 7.5,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 858,
+     "label": "Ignition"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 56.3,
+      "y": 8.6,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 858,
+     "objective": 1,
+     "label": "Ignition"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 56.5,
+      "y": 7.5,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 858,
+     "label": "Ignition"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 61.0,
+      "y": 4.0,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 896,
+     "objective": 1,
+     "label": "Miner's Fortune"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=858",
+     "label": "Wowhead quest 858 (Ignition)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=896",
+     "label": "Wowhead quest 896 (Miner's Fortune)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3445
+     ],
+     "name": "Supervisor Lugwizzle (Ignition Key)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 56.3,
+      "y": 8.6
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3445",
+       "label": "Wowhead Classic NPC 3445"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5050",
+       "label": "Wowhead Classic item 5050"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "barrens-12-20:083",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional: The Escape, right after Ignition. Wizzlecrank's Shredder walks out of the Fen, you guard him for a few minutes, and 1,700 XP is paid by Sputtervalve in Ratchet, where this trip ends. Venture Co. come in groups: not below 18, and fail it rather than die."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 56.5,
+      "y": 7.5,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:122",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "South along the river to Ratchet (level 19.0)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ishamuhale (19): carry a zhevra carcass to the dead tree at 59.8, 30.6 (kill a Zhevra Runner or Charger nearby and loot it), use it, and kill him. He is alone; Savannah Matriarchs (17-18) nearby are not a problem any more."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 59.82,
+      "y": 30.57,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 882,
+     "objective": 1,
+     "label": "Ishamuhale"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=882",
+     "label": "Wowhead quest 882 (Ishamuhale)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:125",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 12, Ratchet (level 19.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sputtervalve (63.0, 37.2): turn in Samophlange. Leave Wenikee Boltbucket: it walks back to where you just were."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mebok Mizzyrix (62.4, 37.6): turn in Raptor Horns."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Dizzywig (63.4, 38.5): turn in Miner's Fortune."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brewmaster Drohn (62.3, 38.4): turn in Chen's Empty Keg. The third part needs level 22-24 mobs: skip it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.98,
+      "y": 37.22,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 902,
+     "label": "Samophlange"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.37,
+      "y": 37.62,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 865,
+     "label": "Raptor Horns"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.35,
+      "y": 38.45,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 896,
+     "label": "Miner's Fortune"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.26,
+      "y": 38.39,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 821,
+     "label": "Chen's Empty Keg"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=902",
+     "label": "Wowhead quest 902 (Samophlange)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=865",
+     "label": "Wowhead quest 865 (Raptor Horns)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=896",
+     "label": "Wowhead quest 896 (Miner's Fortune)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=821",
+     "label": "Wowhead quest 821 (Chen's Empty Keg)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:103",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Wailing Caverns: on the way in, climb to the cave above the entrance."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nalpak (46.0, 35.7): accept Deviate Hides."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 45.99,
+      "y": 35.66,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1486,
+     "label": "Deviate Hides"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1486",
+     "label": "Wowhead quest 1486 (Deviate Hides)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "dungeon": {
+    "name": "Wailing Caverns",
+    "instanceId": 718,
+    "levels": [
+     17,
+     24
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:134",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hearth to the Crossroads (fly if it is not ready)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "hs",
+     "label": "Use your hearthstone",
+     "place": "The Crossroads"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:135",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 13, the Crossroads (level 19.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Darsok Swiftdagger (51.6, 30.9): turn in Serena Bloodfeather."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then fly to Camp Taurajo."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "fly",
+     "label": "Fly to Camp Taurajo",
+     "place": "Camp Taurajo"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.62,
+      "y": 30.9,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 876,
+     "label": "Serena Bloodfeather"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:105",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Wailing Caverns: after the run, with 20 Deviate Hides."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nalpak (46.0, 35.7): turn in Deviate Hides."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 45.99,
+      "y": 35.66,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1486,
+     "label": "Deviate Hides"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1486",
+     "label": "Wowhead quest 1486 (Deviate Hides)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "dungeon": {
+    "name": "Wailing Caverns",
+    "instanceId": 718,
+    "levels": [
+     17,
+     24
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:123",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 14, Camp Taurajo (level 19.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jorn Skyseer (44.9, 59.1): turn in Ishamuhale. Accept Enraged Thunder Lizards."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.86,
+      "y": 59.14,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 882,
+     "label": "Ishamuhale"
+    },
+    {
+     "type": "accept",
+     "questId": 907,
+     "label": "Enraged Thunder Lizards"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=882",
+     "label": "Wowhead quest 882 (Ishamuhale)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "horde-20-40:turnin-913",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 11: Stormsnouts (18-19) at 47-49, 48-55 for 3 Thunder Lizard Blood (level 19.4)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jorn Skyseer (44.9, 59.1): turn in Enraged Thunder Lizards. Accept Cry of the Thunderhawk."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Back to the same plain: a Thunderhawk Hatchling (18-20) at 46.8, 51.0 for the wings. Kill until 19.7 here (about 30)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jorn Skyseer (44.9, 59.1): turn in Cry of the Thunderhawk."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 48.92,
+      "y": 51.37,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 907,
+     "objective": 1,
+     "label": "Enraged Thunder Lizards"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.86,
+      "y": 59.14,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 907,
+     "label": "Enraged Thunder Lizards"
+    },
+    {
+     "type": "accept",
+     "questId": 913,
+     "label": "Cry of the Thunderhawk"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 46.8,
+      "y": 51.0,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 913,
+     "objective": 1,
+     "label": "Cry of the Thunderhawk"
+    },
+    {
+     "type": "xp",
+     "level": 19,
+     "extra": 14910,
+     "label": "Kill Stormsnouts until 19.7",
+     "mobId": 3240,
+     "mobName": "Stormsnout",
+     "mobLevel": 19
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.86,
+      "y": 59.14,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 913,
+     "label": "Cry of the Thunderhawk"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=907",
+     "label": "Wowhead quest 907 (Enraged Thunder Lizards)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=913",
+     "label": "Wowhead quest 913 (Cry of the Thunderhawk)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:grind-to-20",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Top-off: kill Stormsnouts (18-19) and Thunderhawk Hatchlings (18-20) north of Camp Taurajo until you are 20, and loot what they drop on the way. Each is 130 XP or more, so a tenth of a level is about 16 kills (about 35 in all). Skip it if you are 20."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "You end in Camp Taurajo at 20, hearth set at the Crossroads, with flight paths at the Crossroads, Ratchet and Camp Taurajo. Train before you go on."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 48.92,
+      "y": 51.37,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 20,
+     "extra": 0,
+     "label": "Kill Stormsnouts north of Camp Taurajo until 20",
+     "mobId": 3240,
+     "mobName": "Stormsnout",
+     "mobLevel": 19
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3240
+     ],
+     "name": "Stormsnout",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 48.92,
+      "y": 51.37
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3240",
+       "label": "Wowhead Classic NPC 3240"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

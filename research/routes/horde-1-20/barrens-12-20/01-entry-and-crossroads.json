@@ -1,0 +1,1023 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "barrens-12-20",
+ "title": "Entry and first Crossroads trip",
+ "steps": [
+  {
+   "id": "barrens-12-20:117",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Where to start. The Barrens is one route with three ways in; every later quest picks up where you join:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "From Durotar (12-13): cross the bridge to Far Watch Post and start with the next steps."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "From Mulgore (12-13): get the Camp Taurajo flight path on the way, then go to Town stop 1 at the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "From Zephras Isle (14-15, through Thunder Bluff): Camp Taurajo flight path, then straight to Town stop 5 at the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "From Silverpine (about 15, zeppelin to Orgrimmar): take the Orgrimmar west gate, walk south to the Crossroads and start at Town stop 5. Keep Sample for Helbrim for the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "If you are still under 12, kill what you pass on the road until you ding 12 before Town stop 1."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Levels at the stops are for an arrival at 12. If you are higher, skip the kill targets you have already passed."
+      }
+     ]
+    }
+   ],
+   "actions": [],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:001",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orc or Troll from Durotar: Far Watch Post (level ~12). If you came another way, skip this stop."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kargal Battlescar (62.3, 19.4): turn in Conscript of the Horde. Accept Crossroads Conscription."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ak'Zeloth (62.3, 20.1): turn in Ak'Zeloth. Only if you have it. Leave The Demon Seed: the altar trip is a long timed walk there and back."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.26,
+      "y": 19.38,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 840,
+     "label": "Conscript of the Horde"
+    },
+    {
+     "type": "accept",
+     "questId": 842,
+     "label": "Crossroads Conscription"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.34,
+      "y": 20.07,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 809,
+     "label": "Ak'Zeloth"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=840",
+     "label": "Wowhead quest 840 (Conscript of the Horde)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=842",
+     "label": "Wowhead quest 842 (Crossroads Conscription)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=809",
+     "label": "Wowhead quest 809 (Ak'Zeloth)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ],
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "mayBeSkipped": {
+    "expectedLevel": 14,
+    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
+   }
+  },
+  {
+   "id": "barrens-12-20:far-watch-others",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Other races from Durotar: Far Watch Post (level ~12). Same stop: Kargal Battlescar (62.3, 19.4) takes Conscript of the Horde and gives Crossroads Conscription for Sergra; Ak'Zeloth (62.3, 20.1) takes his letter. If you came another way, skip it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.27,
+      "y": 19.4,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc",
+       "not": true
+      },
+      {
+       "race": "Troll",
+       "not": true
+      }
+     ]
+    ]
+   },
+   "mayBeSkipped": {
+    "expectedLevel": 14,
+    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
+   }
+  },
+  {
+   "id": "barrens-12-20:118",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Camp Taurajo, from Mulgore or Zephras Isle: Omusa Thunderhorn (44.4, 59.1), get the flight path if you don't have it. The road north passes mobs of 15-19: stay on it. Leave Journey to the Crossroads, it can block Plainstrider Menace."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.45,
+      "y": 59.15,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Camp Taurajo flight path",
+     "place": "Camp Taurajo"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 10378,
+     "name": "Omusa Thunderhorn",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 44.5,
+      "y": 59.1
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=10378",
+       "label": "Wowhead Classic NPC 10378"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "barrens-12-20:005",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, the Crossroads (level 12.1). Take everything here before going out:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Devrak (51.5, 30.3): get the flight path. Innkeeper Boorand Plainswind (52.0, 29.9): set your hearthstone."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sergra Darkthorn (52.2, 31.0): accept Plainstrider Menace. Hand in Crossroads Conscription if you have it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thork (51.5, 30.9): accept Disrupt the Attacks, Supplies for the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gazrog (51.9, 30.3): accept Raptor Thieves."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Helbrim (51.4, 30.1): accept Wharfmaster Dizzywig. Carry the crate to Ratchet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Anything you loot marked Shipping Label goes to Dokimi (50.1, 29.4), just west of town."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.5,
+      "y": 30.34,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Crossroads flight path",
+     "place": "The Crossroads"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.99,
+      "y": 29.89,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Innkeeper Boorand Plainswind"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.23,
+      "y": 31.01,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 844,
+     "label": "Plainstrider Menace"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.5,
+      "y": 30.87,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 871,
+     "label": "Disrupt the Attacks"
+    },
+    {
+     "type": "accept",
+     "questId": 5041,
+     "label": "Supplies for the Crossroads"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.93,
+      "y": 30.32,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 869,
+     "label": "Raptor Thieves"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.44,
+      "y": 30.15,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1492,
+     "label": "Wharfmaster Dizzywig"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 50.13,
+      "y": 29.37,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "vendor",
+     "label": "Durotar Supply and Logistics"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=844",
+     "label": "Wowhead quest 844 (Plainstrider Menace)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=871",
+     "label": "Wowhead quest 871 (Disrupt the Attacks)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5041",
+     "label": "Wowhead quest 5041 (Supplies for the Crossroads)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=869",
+     "label": "Wowhead quest 869 (Raptor Thieves)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1492",
+     "label": "Wowhead quest 1492 (Wharfmaster Dizzywig)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 3934,
+     "name": "Innkeeper Boorand Plainswind",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 52,
+      "y": 29.9
+     },
+     "service": "innkeeper",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3934",
+       "label": "Wowhead Classic NPC 3934"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "npc",
+     "npcId": 3615,
+     "name": "Devrak",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 51.5,
+      "y": 30.3
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3615",
+       "label": "Wowhead Classic NPC 3615"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "npc",
+     "npcId": 256386,
+     "name": "Dokimi",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 50.1,
+      "y": 29.3
+     },
+     "service": "vendor",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=256386",
+       "label": "Wowhead Classic NPC 256386"
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "mayBeSkipped": {
+    "expectedLevel": 14,
+    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
+   }
+  },
+  {
+   "id": "barrens-12-20:turnin-842",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orc or Troll from Durotar, on the same stop:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sergra Darkthorn (52.2, 31.0): turn in Crossroads Conscription."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.23,
+      "y": 31.01,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 842,
+     "label": "Crossroads Conscription"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=842",
+     "label": "Wowhead quest 842 (Crossroads Conscription)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ],
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "mayBeSkipped": {
+    "expectedLevel": 14,
+    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
+   }
+  },
+  {
+   "id": "barrens-12-20:017",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 1: the western Razormane camp and the road to it (level 12.1, mobs 10-13)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Plainstrider Menace: 7 beaks from Greater (11-12) and Fleeting Plainstriders (12-13), all around the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Disrupt the Attacks: 8 Water Seekers (10-11), 8 Thornweavers (10-11) and 3 Hunters (11-12). Keep to the edge: Razormane Berserkers and Flesheaters (level 18 elite) stand around 55, 24.5."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Supplies for the Crossroads: the crates lie at the huts of the eastern camp (58.5-59.4, 24.8-27.3; mobs 12-13). Grab the nearest one. Leave Chol'aruk (57.5, 27.1, level 20 elite) and Kreenig alone for now."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill raptors for Raptor Thieves and everything else green or yellow on the way back."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 50,
+      "y": 29.8,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 844,
+     "objective": 1,
+     "label": "Plainstrider Menace"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 54.4,
+      "y": 25.0,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 871,
+     "objective": 1,
+     "label": "Disrupt the Attacks"
+    },
+    {
+     "type": "complete",
+     "questId": 871,
+     "objective": 2,
+     "label": "Disrupt the Attacks"
+    },
+    {
+     "type": "complete",
+     "questId": 871,
+     "objective": 3,
+     "label": "Disrupt the Attacks"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 59.36,
+      "y": 24.86,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5041,
+     "objective": 1,
+     "label": "Supplies for the Crossroads"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=844",
+     "label": "Wowhead quest 844 (Plainstrider Menace)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=871",
+     "label": "Wowhead quest 871 (Disrupt the Attacks)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5041",
+     "label": "Wowhead quest 5041 (Supplies for the Crossroads)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3267
+     ],
+     "name": "Razormane Water Seeker",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 55,
+      "y": 26.4
+     },
+     "radius": 2.4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3267",
+       "label": "Wowhead Classic NPC 3267"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3268
+     ],
+     "name": "Razormane Thornweaver",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 55,
+      "y": 26.2
+     },
+     "radius": 1.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3268",
+       "label": "Wowhead Classic NPC 3268"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3265
+     ],
+     "name": "Razormane Hunter",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 57.8,
+      "y": 25.2
+     },
+     "radius": 2.9,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3265",
+       "label": "Wowhead Classic NPC 3265"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3246
+     ],
+     "name": "Fleeting Plainstrider (Plainstrider Beak)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 50,
+      "y": 29.8
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3246",
+       "label": "Wowhead Classic NPC 3246"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5087",
+       "label": "Wowhead Classic item 5087"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3244
+     ],
+     "name": "Greater Plainstrider (Plainstrider Beak)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 51.3,
+      "y": 24.3
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3244",
+       "label": "Wowhead Classic NPC 3244"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5087",
+       "label": "Wowhead Classic item 5087"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "object",
+     "objectId": 175708,
+     "name": "Crossroads' Supply Crates",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 59,
+      "y": 25.4
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=175708",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "mayBeSkipped": {
+    "expectedLevel": 14,
+    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
+   }
+  },
+  {
+   "id": "barrens-12-20:018",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, the Crossroads (level 12.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sergra Darkthorn (52.2, 31.0): turn in Plainstrider Menace. Accept The Zhevra."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thork (51.5, 30.9): turn in Disrupt the Attacks, Supplies for the Crossroads. Accept The Disruption Ends."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Next trip goes east and ends in Ratchet. Empty your bags."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.23,
+      "y": 31.01,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 844,
+     "label": "Plainstrider Menace"
+    },
+    {
+     "type": "accept",
+     "questId": 845,
+     "label": "The Zhevra"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.5,
+      "y": 30.87,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 871,
+     "label": "Disrupt the Attacks"
+    },
+    {
+     "type": "turnin",
+     "questId": 5041,
+     "label": "Supplies for the Crossroads"
+    },
+    {
+     "type": "accept",
+     "questId": 872,
+     "label": "The Disruption Ends"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=844",
+     "label": "Wowhead quest 844 (Plainstrider Menace)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=845",
+     "label": "Wowhead quest 845 (The Zhevra)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=871",
+     "label": "Wowhead quest 871 (Disrupt the Attacks)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5041",
+     "label": "Wowhead quest 5041 (Supplies for the Crossroads)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=872",
+     "label": "Wowhead quest 872 (The Disruption Ends)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "mayBeSkipped": {
+    "expectedLevel": 14,
+    "reason": "if you come from Zephras Isle or Silverpine, start at Town stop 5 instead."
+   }
+  }
+ ]
+}

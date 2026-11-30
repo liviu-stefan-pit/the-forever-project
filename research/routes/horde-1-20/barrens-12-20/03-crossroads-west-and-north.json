@@ -1,0 +1,1945 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "barrens-12-20",
+ "title": "Shared Crossroads stop, the west and the north",
+ "steps": [
+  {
+   "id": "barrens-12-20:009",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, the Crossroads (level 14 or higher): everyone meets here. From Zephras Isle or Silverpine this is your first stop; from Durotar or Mulgore the first three quests are already done, skip this step."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Devrak (51.5, 30.3): get the flight path. Innkeeper Boorand Plainswind (52.0, 29.9): set your hearthstone."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sergra Darkthorn (52.2, 31.0): accept Plainstrider Menace."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gazrog (51.9, 30.3): accept Raptor Thieves."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Run one circle around the town: 7 beaks from plainstriders (11-13), and raptor heads as you meet Screechers (13-15). Then back to Sergra."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sergra: turn in Plainstrider Menace, accept The Zhevra."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Second circle, west and south of town: 4 hooves from Zhevra Runners (13-14) and the rest of the 12 raptor heads."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.5,
+      "y": 30.34,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Crossroads flight path",
+     "place": "The Crossroads"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.99,
+      "y": 29.89,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Innkeeper Boorand Plainswind"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.23,
+      "y": 31.01,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 844,
+     "label": "Plainstrider Menace"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.93,
+      "y": 30.32,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 869,
+     "label": "Raptor Thieves"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 50,
+      "y": 29.8,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 844,
+     "objective": 1,
+     "label": "Plainstrider Menace"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.23,
+      "y": 31.01,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 845,
+     "label": "The Zhevra"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 48.5,
+      "y": 33.0,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 845,
+     "objective": 1,
+     "label": "The Zhevra"
+    },
+    {
+     "type": "complete",
+     "questId": 869,
+     "objective": 1,
+     "label": "Raptor Thieves"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=844",
+     "label": "Wowhead quest 844 (Plainstrider Menace)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=869",
+     "label": "Wowhead quest 869 (Raptor Thieves)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=845",
+     "label": "Wowhead quest 845 (The Zhevra)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:helbrim-1358",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "If you carry Sample for Helbrim (from Silverpine), on the same stop:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Helbrim (51.4, 30.1): turn in Sample for Helbrim."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.44,
+      "y": 30.15,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1358,
+     "label": "Sample for Helbrim"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1358",
+     "label": "Wowhead quest 1358 (Sample for Helbrim)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:012",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, everyone (level 14.2). Hand in what you have and take:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thork (51.5, 30.9): turn in The Disruption Ends. Only if you did it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gazrog (51.9, 30.3): turn in Raptor Thieves. Accept Stolen Silver."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sergra Darkthorn (52.2, 31.0): turn in The Zhevra. Accept Prowlers of the Barrens."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tonga Runetotem (52.3, 31.9): accept The Forgotten Pools."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Helbrim (51.4, 30.1): accept Fungal Spores."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Darsok Swiftdagger (51.6, 30.9): accept Harpy Raiders."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keep Stolen Silver for later. Buy food and ammo: the west trip is long."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.5,
+      "y": 30.87,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 872,
+     "label": "The Disruption Ends"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.93,
+      "y": 30.32,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 869,
+     "label": "Raptor Thieves"
+    },
+    {
+     "type": "accept",
+     "questId": 3281,
+     "label": "Stolen Silver"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.23,
+      "y": 31.01,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 845,
+     "label": "The Zhevra"
+    },
+    {
+     "type": "accept",
+     "questId": 903,
+     "label": "Prowlers of the Barrens"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.26,
+      "y": 31.93,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 870,
+     "label": "The Forgotten Pools"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.44,
+      "y": 30.15,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 848,
+     "label": "Fungal Spores"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.62,
+      "y": 30.9,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 867,
+     "label": "Harpy Raiders"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=872",
+     "label": "Wowhead quest 872 (The Disruption Ends)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=869",
+     "label": "Wowhead quest 869 (Raptor Thieves)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3281",
+     "label": "Wowhead quest 3281 (Stolen Silver)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=845",
+     "label": "Wowhead quest 845 (The Zhevra)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=903",
+     "label": "Wowhead quest 903 (Prowlers of the Barrens)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=870",
+     "label": "Wowhead quest 870 (The Forgotten Pools)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=848",
+     "label": "Wowhead quest 848 (Fungal Spores)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=867",
+     "label": "Wowhead quest 867 (Harpy Raiders)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:023",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 5: the Forgotten Pools, the Kolkar and the first harpies (level 14.4, mobs 12-16)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Regthar Deathgate (45.3, 28.4): accept Centaur Bracers, Kolkar Leaders. He is west of the Crossroads, on the road."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Forgotten Pools: swim down to the bubbling fissure in the middle of the pool. Fungal Spores: 4 Laden Mushrooms on the bank."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Centaur Bracers: 15 from Kolkar Wranglers (12-13) and Stormers (13-14) around the pool."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kolkar Leaders: Barak Kodobane (16) in the camp at 42.8, 23.5. He has company, so do the bracers first."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Prowlers of the Barrens: 7 claws from Savannah Prowlers (14-15) around 43-45, 24-33."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Harpy Raiders: 8 talons from Witchwing Harpies (14-15) and Roguefeathers (15-16) on the eastern edge of the Dry Hills. Stay out of the middle (16-18)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill harpies, prowlers and raptors here until 15.0 (about 35)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 45.34,
+      "y": 28.41,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 855,
+     "label": "Centaur Bracers"
+    },
+    {
+     "type": "accept",
+     "questId": 850,
+     "label": "Kolkar Leaders"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 45.18,
+      "y": 23.27,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 870,
+     "objective": 1,
+     "label": "The Forgotten Pools"
+    },
+    {
+     "type": "complete",
+     "questId": 848,
+     "objective": 1,
+     "label": "Fungal Spores"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.0,
+      "y": 23.4,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 855,
+     "objective": 1,
+     "label": "Centaur Bracers"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 42.8,
+      "y": 23.5,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 850,
+     "objective": 1,
+     "label": "Kolkar Leaders"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.2,
+      "y": 24.3,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 903,
+     "objective": 1,
+     "label": "Prowlers of the Barrens"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 40.6,
+      "y": 17.5,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 867,
+     "objective": 1,
+     "label": "Harpy Raiders"
+    },
+    {
+     "type": "xp",
+     "level": 15,
+     "extra": 0,
+     "label": "Kill Savannah Prowlers until 15",
+     "mobId": 3425,
+     "mobName": "Savannah Prowler",
+     "mobLevel": 15
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=855",
+     "label": "Wowhead quest 855 (Centaur Bracers)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=850",
+     "label": "Wowhead quest 850 (Kolkar Leaders)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=870",
+     "label": "Wowhead quest 870 (The Forgotten Pools)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=848",
+     "label": "Wowhead quest 848 (Fungal Spores)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=903",
+     "label": "Wowhead quest 903 (Prowlers of the Barrens)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=867",
+     "label": "Wowhead quest 867 (Harpy Raiders)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "object",
+     "objectId": 3640,
+     "name": "Laden Mushroom",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 46.4,
+      "y": 39.4
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=3640",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3272
+     ],
+     "name": "Kolkar Wrangler (Centaur Bracers)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 45.7,
+      "y": 26.4
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3272",
+       "label": "Wowhead Classic NPC 3272"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5030",
+       "label": "Wowhead Classic item 5030"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3273
+     ],
+     "name": "Kolkar Stormer (Centaur Bracers)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 45.5,
+      "y": 36.8
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3273",
+       "label": "Wowhead Classic NPC 3273"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5030",
+       "label": "Wowhead Classic item 5030"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3394
+     ],
+     "name": "Barak Kodobane (Barak's Head)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 42.8,
+      "y": 23.5
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3394",
+       "label": "Wowhead Classic NPC 3394"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5022",
+       "label": "Wowhead Classic item 5022"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3425
+     ],
+     "name": "Savannah Prowler (Prowler Claws)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 44.2,
+      "y": 24.3
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3425",
+       "label": "Wowhead Classic NPC 3425"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5096",
+       "label": "Wowhead Classic item 5096"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3278
+     ],
+     "name": "Witchwing Slayer (Witchwing Talon)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 38.8,
+      "y": 14.9
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3278",
+       "label": "Wowhead Classic NPC 3278"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5064",
+       "label": "Wowhead Classic item 5064"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3276
+     ],
+     "name": "Witchwing Harpy (Witchwing Talon)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 40.9,
+      "y": 16.8
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3276",
+       "label": "Wowhead Classic NPC 3276"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5064",
+       "label": "Wowhead Classic item 5064"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "barrens-12-20:109",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "On the way back (level 15.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Regthar Deathgate (45.3, 28.4): turn in Centaur Bracers, Kolkar Leaders. Then accept Verog the Dervish: carried to the Stagnant Oasis."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 45.34,
+      "y": 28.41,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 855,
+     "label": "Centaur Bracers"
+    },
+    {
+     "type": "turnin",
+     "questId": 850,
+     "label": "Kolkar Leaders"
+    },
+    {
+     "type": "accept",
+     "questId": 851,
+     "label": "Verog the Dervish"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=855",
+     "label": "Wowhead quest 855 (Centaur Bracers)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=850",
+     "label": "Wowhead quest 850 (Kolkar Leaders)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:090",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, the Crossroads (level 15.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Darsok Swiftdagger (51.6, 30.9): turn in Harpy Raiders. Accept Harpy Lieutenants."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tonga Runetotem (52.3, 31.9): turn in The Forgotten Pools. Accept The Stagnant Oasis."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Helbrim (51.4, 30.1): turn in Fungal Spores. Leave his next quest for now: it is timed."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sergra Darkthorn (52.2, 31.0): turn in Prowlers of the Barrens. Accept Echeyakee. She gives you the horn for Echeyakee."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.62,
+      "y": 30.9,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 867,
+     "label": "Harpy Raiders"
+    },
+    {
+     "type": "accept",
+     "questId": 875,
+     "label": "Harpy Lieutenants"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.26,
+      "y": 31.93,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 870,
+     "label": "The Forgotten Pools"
+    },
+    {
+     "type": "accept",
+     "questId": 877,
+     "label": "The Stagnant Oasis"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.44,
+      "y": 30.15,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 848,
+     "label": "Fungal Spores"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.23,
+      "y": 31.01,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 903,
+     "label": "Prowlers of the Barrens"
+    },
+    {
+     "type": "accept",
+     "questId": 881,
+     "label": "Echeyakee"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=867",
+     "label": "Wowhead quest 867 (Harpy Raiders)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=875",
+     "label": "Wowhead quest 875 (Harpy Lieutenants)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=870",
+     "label": "Wowhead quest 870 (The Forgotten Pools)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=877",
+     "label": "Wowhead quest 877 (The Stagnant Oasis)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=848",
+     "label": "Wowhead quest 848 (Fungal Spores)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=903",
+     "label": "Wowhead quest 903 (Prowlers of the Barrens)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=881",
+     "label": "Wowhead quest 881 (Echeyakee)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:098",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 6: the Dry Hills, Vrang and Echeyakee (level 15.4, mobs 14-18). West to east, one loop."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Harpy Lieutenants: 6 rings from Witchwing Slayers (16-17). Work along the slope from the south and leave Serena Bloodfeather (20, 39.2, 12.2) alone."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chen's Empty Keg: the keg stands by Vrang's camp (43.8, 12.2); if it is gone, at 37.9, 16.2 in the Dry Hills. Loot it and accept the quest from the item."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Vrang Wildgore (43.8, 12.2): accept Bruised Pride and Lion Hides, Vrang's Game."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Vrang's Game: 8 Trapped Game from the Sprung Traps between 42 and 48, 11-17. Bruised Pride and Lion Hides: 6 hides from Savannah Patriarchs (15-16) on the same ground."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Vrang Wildgore (43.8, 12.2): turn in Bruised Pride and Lion Hides, Vrang's Game."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Top-off: lions, Ornery Plainstriders (16-17) and Zhevra Chargers (17-18) on the way east until 16.0 (about 35)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Echeyakee (16): use the horn at 55.9, 17.2, kill him, take the hide."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 38.91,
+      "y": 14.31,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 875,
+     "objective": 1,
+     "label": "Harpy Lieutenants"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 43.83,
+      "y": 12.15,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 819,
+     "label": "Chen's Empty Keg"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 43.8,
+      "y": 12.2,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95494,
+     "label": "Bruised Pride and Lion Hides"
+    },
+    {
+     "type": "accept",
+     "questId": 95507,
+     "label": "Vrang's Game"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.5,
+      "y": 15.0,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95507,
+     "objective": 1,
+     "label": "Vrang's Game"
+    },
+    {
+     "type": "complete",
+     "questId": 95494,
+     "objective": 1,
+     "label": "Bruised Pride and Lion Hides"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 43.8,
+      "y": 12.2,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95494,
+     "label": "Bruised Pride and Lion Hides"
+    },
+    {
+     "type": "turnin",
+     "questId": 95507,
+     "label": "Vrang's Game"
+    },
+    {
+     "type": "xp",
+     "level": 16,
+     "extra": 0,
+     "label": "Kill Zhevra Chargers until 16",
+     "mobId": 3426,
+     "mobName": "Zhevra Charger",
+     "mobLevel": 18
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 55.86,
+      "y": 17.19,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 881,
+     "objective": 1,
+     "label": "Echeyakee"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=875",
+     "label": "Wowhead quest 875 (Harpy Lieutenants)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=819",
+     "label": "Wowhead quest 819 (Chen's Empty Keg)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=95494",
+     "label": "Wowhead quest 95494 (Bruised Pride and Lion Hides)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=95507",
+     "label": "Wowhead quest 95507 (Vrang's Game)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=881",
+     "label": "Wowhead quest 881 (Echeyakee)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "object",
+     "objectId": 640104,
+     "name": "Sprung Trap",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 45.4,
+      "y": 14
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=640104",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3241
+     ],
+     "name": "Savannah Patriarch (Savannah Lion Hide)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 44.5,
+      "y": 15.8
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3241",
+       "label": "Wowhead Classic NPC 3241"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/items.json",
+       "label": "github.com"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3416
+     ],
+     "name": "Savannah Matriarch (Savannah Lion Hide)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 61.9,
+      "y": 33.1
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3416",
+       "label": "Wowhead Classic NPC 3416"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/items.json",
+       "label": "github.com"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "barrens-12-20:072",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, before you go east for Echeyakee (about 8 minutes for 2,485 XP): The Hermit Tanner, Trouble in the Valley and Unwelcome Guests. Only at 17 or higher: Corporal Adamore is 18, and Terry Longdrink (19) arrives with marines, so it is easier with a friend. Start from Vrang, then Walton (42.0, 11.4), then the wrecked caravan (41.8, 15.8)."
+      }
+     ]
+    }
+   ],
+   "actions": [],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:100",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 7, the Crossroads (level 16.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Darsok Swiftdagger (51.6, 30.9): turn in Harpy Lieutenants. Accept Serena Bloodfeather: level 20, carried until 18."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sergra Darkthorn (52.2, 31.0): turn in Echeyakee. Accept The Angry Scytheclaws."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mankrik (52.0, 31.6): accept Lost in Battle."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train: fly to a city whose flight path you have (Orgrimmar or Thunder Bluff), learn your spells and come back. The next steps are for that flight."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.62,
+      "y": 30.9,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 875,
+     "label": "Harpy Lieutenants"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.23,
+      "y": 31.01,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 881,
+     "label": "Echeyakee"
+    },
+    {
+     "type": "accept",
+     "questId": 905,
+     "label": "The Angry Scytheclaws"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    },
+    {
+     "type": "accept",
+     "questId": 876,
+     "label": "Serena Bloodfeather"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.95,
+      "y": 31.58,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4921,
+     "label": "Lost in Battle"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=875",
+     "label": "Wowhead quest 875 (Harpy Lieutenants)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=881",
+     "label": "Wowhead quest 881 (Echeyakee)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=905",
+     "label": "Wowhead quest 905 (The Angry Scytheclaws)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:accept-853",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Only if you know the Thunder Bluff flight path (you came from Mulgore or Zephras Isle), before that flight:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Helbrim (51.4, 30.1): accept Apothecary Zamah. It is timed, so fly at once."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Zamah (22.8, 20.9): turn in Apothecary Zamah. She is in the pools cave under Spirit Rise."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.44,
+      "y": 30.15,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 853,
+     "label": "Apothecary Zamah"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 22.81,
+      "y": 20.89,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 853,
+     "label": "Apothecary Zamah"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=853",
+     "label": "Wowhead quest 853 (Apothecary Zamah)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:ride-6361",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren: the Ride to Thunder Bluff pays 1,890 XP for the same flight."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jahan Hawkwing (51.2, 29.1): accept A Bundle of Hides."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Devrak (51.5, 30.3): turn in A Bundle of Hides. Accept Ride to Thunder Bluff."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ahanu (45.8, 55.8): turn in Ride to Thunder Bluff. Accept Tal the Wind Rider Master."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tal (47.0, 49.8): turn in Tal the Wind Rider Master. Accept Return to Jahan."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jahan Hawkwing (51.2, 29.1): turn in Return to Jahan. Fly back first."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.21,
+      "y": 29.05,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6361,
+     "label": "A Bundle of Hides"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.5,
+      "y": 30.34,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6361,
+     "label": "A Bundle of Hides"
+    },
+    {
+     "type": "accept",
+     "questId": 6362,
+     "label": "Ride to Thunder Bluff"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 45.77,
+      "y": 55.84,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6362,
+     "label": "Ride to Thunder Bluff"
+    },
+    {
+     "type": "accept",
+     "questId": 6363,
+     "label": "Tal the Wind Rider Master"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 47,
+      "y": 49.83,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6363,
+     "label": "Tal the Wind Rider Master"
+    },
+    {
+     "type": "accept",
+     "questId": 6364,
+     "label": "Return to Jahan"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.21,
+      "y": 29.05,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6364,
+     "label": "Return to Jahan"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6361",
+     "label": "Wowhead quest 6361 (A Bundle of Hides)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6362",
+     "label": "Wowhead quest 6362 (Ride to Thunder Bluff)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6363",
+     "label": "Wowhead quest 6363 (Tal the Wind Rider Master)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6364",
+     "label": "Wowhead quest 6364 (Return to Jahan)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:ride-6365",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orc and Troll: the Ride to Orgrimmar pays 1,890 XP for the same flight."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zargh (52.6, 29.8): accept Meats to Orgrimmar."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Devrak (51.5, 30.3): turn in Meats to Orgrimmar. Accept Ride to Orgrimmar."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Gryshka (54.1, 68.4): turn in Ride to Orgrimmar. Accept Doras the Wind Rider Master."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Doras (45.1, 63.9): turn in Doras the Wind Rider Master. Accept Return to the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zargh (52.6, 29.8): turn in Return to the Crossroads. Fly back first."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.62,
+      "y": 29.84,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6365,
+     "label": "Meats to Orgrimmar"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.5,
+      "y": 30.34,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6365,
+     "label": "Meats to Orgrimmar"
+    },
+    {
+     "type": "accept",
+     "questId": 6384,
+     "label": "Ride to Orgrimmar"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 54.1,
+      "y": 68.41,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6384,
+     "label": "Ride to Orgrimmar"
+    },
+    {
+     "type": "accept",
+     "questId": 6385,
+     "label": "Doras the Wind Rider Master"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6385,
+     "label": "Doras the Wind Rider Master"
+    },
+    {
+     "type": "accept",
+     "questId": 6386,
+     "label": "Return to the Crossroads."
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.62,
+      "y": 29.84,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6386,
+     "label": "Return to the Crossroads."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6365",
+     "label": "Wowhead quest 6365 (Meats to Orgrimmar)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6384",
+     "label": "Wowhead quest 6384 (Ride to Orgrimmar)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6385",
+     "label": "Wowhead quest 6385 (Doras the Wind Rider Master)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6386",
+     "label": "Wowhead quest 6386 (Return to the Crossroads.)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ],
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   }
+  }
+ ]
+}
