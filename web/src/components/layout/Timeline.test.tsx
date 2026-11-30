@@ -26,7 +26,7 @@ vi.mock("../../data/hooks", async () => {
   };
 });
 
-function render(routeStyle: "speedrun" | "balanced") {
+function render(routeStyle: "balanced") {
   return renderToStaticMarkup(
     createElement(
       MemoryRouter,

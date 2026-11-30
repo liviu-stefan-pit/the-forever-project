@@ -30,13 +30,13 @@ function dungeonSteps(): Step[] {
     step("dungeons:uldaman:run", { ...d, actions: [{ type: "goto", at }] }),
     step("dungeons:uldaman:turnin:1", { ...d, actions: [turnin(1)] }),
     step("dungeons:uldaman:turnin:2", { ...d, actions: [turnin(2)] }),
-    step("dungeons:uldaman:off", { dungeonsOff: true, alternativeTo: ["dungeons:uldaman:run"], routes: ["balanced", "speedrun"] }),
-    step("dungeons:forever:krol-dok-stronghold:q1", { dungeon: { name: "Krol'dok Stronghold" }, tags: { dungeonId: "kroldok-stronghold" } as Step["tags"], routes: ["balanced", "speedrun"], actions: [accept(3)] }),
-    step("dungeons:forever:krol-dok-stronghold:run", { dungeon: { name: "Krol'dok Stronghold" }, tags: { dungeonId: "kroldok-stronghold" } as Step["tags"], routes: ["balanced", "speedrun"] }),
+    step("dungeons:uldaman:off", { dungeonsOff: true, alternativeTo: ["dungeons:uldaman:run"], routes: ["balanced"] }),
+    step("dungeons:forever:krol-dok-stronghold:q1", { dungeon: { name: "Krol'dok Stronghold" }, tags: { dungeonId: "kroldok-stronghold" } as Step["tags"], routes: ["balanced"], actions: [accept(3)] }),
+    step("dungeons:forever:krol-dok-stronghold:run", { dungeon: { name: "Krol'dok Stronghold" }, tags: { dungeonId: "kroldok-stronghold" } as Step["tags"], routes: ["balanced"] }),
   ];
 }
 
-function placeholder(id: string, dungeonId: string, routes: Step["routes"] = ["balanced", "speedrun"]): Step[] {
+function placeholder(id: string, dungeonId: string, routes: Step["routes"] = ["balanced"]): Step[] {
   return [
     step(id, { tags: { dungeonId } as Step["tags"], dungeon: ULD, routes }),
     step(`${id}:off`, { dungeonsOff: true, alternativeTo: [id], routes }),
@@ -113,9 +113,6 @@ describe("expandDungeonPlaceholders", () => {
   it("only inserts a step on routes both the placeholder and the dungeon step allow", () => {
     const both = run([{ id: "p", steps: placeholder("p:u", "uldaman") }]).out[0]!.steps;
     for (const s of both.filter((x) => x.id.includes("+"))) expect(s.routes).toEqual(["balanced"]);
-    const speed = run([{ id: "p", steps: placeholder("p:u", "uldaman", ["speedrun"]) }]).out[0]!;
-    expect(speed.stats.inserted).toBe(0);
-    expect(speed.stats.skippedRoutes).toBe(5);
   });
 
   it("skips quests the leveling packs already accept or turn in, per route", () => {
@@ -137,13 +134,6 @@ describe("expandDungeonPlaceholders", () => {
     expect(out[0]!.stats.skippedDuplicateQuests).toBe(3);
   });
 
-  it("drops only the routes where the quest is already turned in earlier", () => {
-    const dsteps = [step("dungeons:alcaz-prison:turnin:9", { dungeon: { name: "Alcaz Prison" }, routes: ["balanced", "speedrun"], actions: [turnin(9)] })];
-    const steps = [step("lv:t9", { routes: ["speedrun"], actions: [turnin(9)] }), ...placeholder("p:a", "alcaz-prison")];
-    const s = run([{ id: "lv", steps }], dsteps).out[0]!.steps.find((x) => x.id === "p:a+dungeons:alcaz-prison:turnin:9")!;
-    expect(s.routes).toEqual(["balanced"]);
-  });
-
   it("expands a dungeon once across packs (first by level) and warns on repeats", () => {
     const { out, warnings } = run([
       { id: "p20", steps: placeholder("p20:u", "uldaman") },
@@ -158,7 +148,7 @@ describe("expandDungeonPlaceholders", () => {
   it("resolveRoute shows the expanded steps only with dungeons on, and the alternative only with dungeons off", () => {
     const steps = [step("a", { actions: [accept(50)] }), ...placeholder("p:u", "uldaman"), step("b", { actions: [turnin(50)] })];
     const expanded = run([{ id: "p", steps }]).out[0]!.steps as unknown as WebStep[];
-    const vis = (dungeons: boolean, route: "balanced" | "speedrun") => ids(resolveRoute(expanded, { route, dungeons }).steps);
+    const vis = (dungeons: boolean, route: "balanced") => ids(resolveRoute(expanded, { route, dungeons }).steps);
     expect(vis(true, "balanced")).toEqual([
       "a",
       "p:u+dungeons:uldaman:accept:1",
@@ -170,8 +160,6 @@ describe("expandDungeonPlaceholders", () => {
       "b",
     ]);
     expect(vis(false, "balanced")).toEqual(["a", "p:u:off", "b"]);
-    expect(vis(true, "speedrun")).toEqual(["a", "p:u", "b"]); // dungeon quests are balanced-only
-    expect(vis(false, "speedrun")).toEqual(["a", "p:u:off", "b"]);
     const hidden = resolveRoute(expanded, { route: "balanced", dungeons: false }).hidden;
     expect(hidden["p:u+dungeons:uldaman:run"]).toBe("dungeons");
     expect(assertNoDuplicateTurnIns([{ id: "p", steps: expanded as unknown as Step[] }])).toEqual([]);
@@ -231,7 +219,7 @@ describe("expandDungeonPlaceholders anchors mode", () => {
     ]);
 
   it("inserts pickup, prep, and run after the anchor in the anchor section, dungeon-gated, with no Dungeon: section", () => {
-    const anchor = step("lv:anchor", { section: "Badlands", routes: ["balanced", "speedrun"], actions: [accept(50)] });
+    const anchor = step("lv:anchor", { section: "Badlands", routes: ["balanced"], actions: [accept(50)] });
     const packs = [{ id: "lv", steps: [anchor, step("lv:next", { section: "Badlands" })] }];
     const dsteps = dungeonSteps();
     const warnings: string[] = [];
@@ -267,43 +255,6 @@ describe("expandDungeonPlaceholders anchors mode", () => {
     expect(run.routes).toEqual(["balanced"]);
     expect(run.text[0]?.segments[0]?.t).toMatch(/about level 44/);
     expect(out.steps.some((s) => (s.section ?? "").startsWith("Dungeon:"))).toBe(false);
-  });
-
-  it("sets dungeonsOffRoutes on speedrun.replaces steps without removing them", () => {
-    const plan: IntegrationPlan = {
-      dungeons: [
-        {
-          id: "uldaman",
-          levels: [42, 52],
-          byRoute: {
-            speedrun: {
-              replaces: ["lv:ow"],
-              byRace: {
-                all: {
-                  includedQuestIds: [],
-                  pickups: [],
-                  prep: { afterStepId: "lv:anchor", estLevel: 44 },
-                  run: { afterStepId: "lv:anchor", estLevel: 44, insideQuestIds: [] },
-                  turnins: [],
-                },
-              },
-            },
-          },
-        },
-      ],
-    };
-    const steps = [
-      step("lv:ow", { routes: ["balanced", "speedrun"], actions: [accept(9)] }),
-      step("lv:anchor", { section: "Badlands", routes: ["balanced", "speedrun"] }),
-    ];
-    const dsteps = dungeonSteps();
-    const warnings: string[] = [];
-    const ctx = makeExpandContext(dsteps, steps, [...dsteps, ...steps].map((s) => s.id), warnings, undefined, plan, tinyDossier());
-    const out = expandDungeonPlaceholders("lv", steps, ctx);
-    const ow = out.steps.find((s) => s.id === "lv:ow")!;
-    expect(ow.dungeonsOffRoutes).toEqual(["speedrun"]);
-    expect(ow.dungeonsOff).toBeUndefined();
-    expect(ids(out.steps)).toContain("lv:ow");
   });
 
   it("drops plan-controlled placeholders instead of expanding them", () => {
@@ -362,7 +313,7 @@ describe("expandDungeonPlaceholders anchors mode", () => {
         actions: [{ type: "goto", at }, accept(5), { type: "collect" as const, itemId: 1, count: 1, questId: 5, label: "q5" }],
       }),
     ];
-    const steps = [step("lv:anchor", { section: "Tanaris", routes: ["balanced", "speedrun"] })];
+    const steps = [step("lv:anchor", { section: "Tanaris", routes: ["balanced"] })];
     const warnings: string[] = [];
     const prereq: PrereqGuard = {
       quests: { "5": { pre: { single: [99] } } },
@@ -423,9 +374,9 @@ describe("expandDungeonPlaceholders anchors mode", () => {
       step("dungeons:uldaman:turnin:2283", { ...d, text: [{ segments: [{ t: "Turn in Necklace Recovery to Dran Droffers (Orgrimmar)" }] }], actions: [{ type: "goto", at: org }, turnin(2283)] }),
     ];
     const steps = [
-      step("lv:early", { section: "Orgrimmar", routes: ["balanced", "speedrun"] }),
-      step("lv:run", { section: "Badlands", routes: ["balanced", "speedrun"] }),
-      step("lv:org", { section: "Orgrimmar", routes: ["balanced", "speedrun"] }),
+      step("lv:early", { section: "Orgrimmar", routes: ["balanced"] }),
+      step("lv:run", { section: "Badlands", routes: ["balanced"] }),
+      step("lv:org", { section: "Orgrimmar", routes: ["balanced"] }),
     ];
     const warnings: string[] = [];
     const prereq: PrereqGuard = {
@@ -445,56 +396,6 @@ describe("expandDungeonPlaceholders anchors mode", () => {
     expect(sentence).toContain("Necklace Recovery");
     expect(sentence).not.toContain("Take 2");
     expect(warnings.some((w) => w.includes("2284"))).toBe(false);
-  });
-
-  it("places a speedrun plan run even when the dungeon pack step is balanced-only", () => {
-    const plan: IntegrationPlan = {
-      dungeons: [
-        {
-          id: "city-of-dalaran",
-          levels: [30, 40],
-          byRoute: {
-            speedrun: {
-              byRace: {
-                all: {
-                  includedQuestIds: [],
-                  pickups: [],
-                  prep: { afterStepId: "lv:anchor", estLevel: 33 },
-                  run: { afterStepId: "lv:anchor", estLevel: 33, insideQuestIds: [] },
-                  turnins: [],
-                },
-              },
-            },
-          },
-        },
-      ],
-    };
-    const dossier: Map<string, DungeonDossier> = new Map([
-      [
-        "city-of-dalaran",
-        {
-          id: "city-of-dalaran",
-          name: "City of Dalaran",
-          runStepId: "dungeons:forever:city-of-dalaran:run",
-          prep: { hearth: "Undercity", consumables: ["food"], group: "5-player" },
-        },
-      ],
-    ]);
-    const dsteps = [
-      step("dungeons:forever:city-of-dalaran:run", {
-        dungeon: { name: "City of Dalaran" },
-        tags: { dungeonId: "city-of-dalaran" } as Step["tags"],
-        routes: ["balanced"],
-        actions: [{ type: "goto", at }],
-      }),
-    ];
-    const steps = [step("lv:anchor", { section: "Silverpine", routes: ["balanced", "speedrun"] })];
-    const warnings: string[] = [];
-    const ctx = makeExpandContext(dsteps, steps, [...dsteps, ...steps].map((s) => s.id), warnings, undefined, plan, dossier);
-    const out = expandDungeonPlaceholders("lv", steps, ctx);
-    const run = out.steps.find((s) => s.id.includes(":run"))!;
-    expect(run).toBeTruthy();
-    expect(run.routes).toEqual(["speedrun"]);
   });
 });
 
@@ -547,7 +448,7 @@ describe("buildData with dungeon expansion", () => {
 describe("dungeon pack order and the prerequisite guard", () => {
   const ZF = { name: "Zul'Farrak", instanceId: 1176, levels: [44, 54] as [number, number] };
   const d = (id: string, actions: Step["actions"], extra: Partial<Step> = {}) =>
-    step(`dungeons:zulfarrak:${id}`, { dungeon: ZF, routes: ["balanced", "speedrun"], actions, ...extra });
+    step(`dungeons:zulfarrak:${id}`, { dungeon: ZF, routes: ["balanced"], actions, ...extra });
   const collect = (q: number) => ({ type: "collect" as const, itemId: 1000 + q, count: 1, questId: q, label: `item for ${q}` });
 
   /** Run with the guard on: `packs` are walked in order (no race start packs), `quests` are QuestieDB rows. */
@@ -602,8 +503,8 @@ describe("dungeon pack order and the prerequisite guard", () => {
     const run = out[0]!.steps.find((s) => s.id.endsWith(":run"))!;
     expect(run.actions.some((a) => "questId" in a && a.questId === 5)).toBe(false); // objective of the dropped quest removed
     expect(run.actions.some((a) => "questId" in a && a.questId === 7)).toBe(true);
-    expect(out[0]!.stats).toMatchObject({ prereqSkippedQuests: 2, prereqCascaded: 0 }); // quest 5 on both routes
-    expect(warnings.filter((w) => /skipped dungeon quest 5 \(zulfarrak\) — prerequisite 99 not turned in earlier/.test(w))).toHaveLength(2);
+    expect(out[0]!.stats).toMatchObject({ prereqSkippedQuests: 1, prereqCascaded: 0 });
+    expect(warnings.filter((w) => /skipped dungeon quest 5 \(zulfarrak\) — prerequisite 99 not turned in earlier/.test(w))).toHaveLength(1);
   });
 
   it("cascades: a follow-up of a skipped quest is skipped too", () => {
@@ -611,7 +512,7 @@ describe("dungeon pack order and the prerequisite guard", () => {
     const dsteps = [d("accept:5", [accept(5)]), d("turnin:5", [turnin(5)]), d("accept:6", [accept(6)]), d("turnin:6", [turnin(6)]), d("accept:7", [accept(7)]), d("run", [{ type: "goto", at }]), d("turnin:7", [turnin(7)])];
     const { out } = runG([{ id: "lv", levels: [40, 60], steps: placeholder("lv:zf", "zulfarrak") }], dsteps, quests);
     expect(inserted(out[0]!.steps)).toEqual(["run"]);
-    expect(out[0]!.stats).toMatchObject({ prereqSkippedQuests: 2, prereqCascaded: 4 });
+    expect(out[0]!.stats).toMatchObject({ prereqSkippedQuests: 1, prereqCascaded: 2 });
     expect(out[0]!.stats.prereqSkips.filter((x) => x.route === "balanced").map((x) => [x.questId, x.reason])).toEqual([
       [5, "missing"],
       [6, "cascade"],
@@ -651,7 +552,7 @@ describe("dungeon pack order and the prerequisite guard", () => {
     );
     const got = out[1]!.steps.filter((s) => s.id.includes("+"));
     const routesOf = (k: string) => got.find((s) => s.id.endsWith(k))?.routes;
-    expect(routesOf(":accept:5")).toEqual(["balanced", "speedrun"]);
+    expect(routesOf(":accept:5")).toEqual(["balanced"]);
     expect(routesOf(":accept:6")).toEqual(["balanced"]); // prereq only on balanced
     expect(routesOf(":accept:7")).toBeUndefined(); // prereq only visible to Warriors → skipped for everyone else
     expect(warnings.some((w) => /quest 7 .*e\.g\. Orc\/Hunter/.test(w))).toBe(true);
@@ -677,9 +578,9 @@ describe("1-20 earlyRun suppresses the later anchor", () => {
   it("inserts Ragefire once at the 1-20 anchor and does not insert the 20-40 run", () => {
     const RFC = { name: "Ragefire Chasm", instanceId: 2437, levels: [13, 18] as [number, number] };
     const dsteps = [
-      step("dungeons:ragefire-chasm:accept:5728", { dungeon: RFC, routes: ["balanced", "speedrun"], actions: [accept(5728)] }),
-      step("dungeons:ragefire-chasm:run", { dungeon: RFC, routes: ["balanced", "speedrun"], actions: [{ type: "goto", at }] }),
-      step("dungeons:ragefire-chasm:turnin:5728", { dungeon: RFC, routes: ["balanced", "speedrun"], actions: [turnin(5728)] }),
+      step("dungeons:ragefire-chasm:accept:5728", { dungeon: RFC, routes: ["balanced"], actions: [accept(5728)] }),
+      step("dungeons:ragefire-chasm:run", { dungeon: RFC, routes: ["balanced"], actions: [{ type: "goto", at }] }),
+      step("dungeons:ragefire-chasm:turnin:5728", { dungeon: RFC, routes: ["balanced"], actions: [turnin(5728)] }),
     ];
     const plan: IntegrationPlan = {
       dungeons: [
@@ -707,8 +608,8 @@ describe("1-20 earlyRun suppresses the later anchor", () => {
     const dossier: Map<string, DungeonDossier> = new Map([
       ["ragefire-chasm", { id: "ragefire-chasm", name: "Ragefire Chasm", runStepId: "dungeons:ragefire-chasm:run", quests: [{ questId: 5728, name: "Hidden Enemies" }] }],
     ]);
-    const early = step("b12:early", { section: "The Barrens", routes: ["balanced", "speedrun"] });
-    const late = step("h20:late", { section: "Hillsbrad", routes: ["balanced", "speedrun"] });
+    const early = step("b12:early", { section: "The Barrens", routes: ["balanced"] });
+    const late = step("h20:late", { section: "Hillsbrad", routes: ["balanced"] });
     const warnings: string[] = [];
     const packs = [
       { id: "b12", steps: [early] },

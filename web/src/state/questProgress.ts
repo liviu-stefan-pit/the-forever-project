@@ -320,7 +320,7 @@ export interface ActiveRoute {
 }
 
 function stepOnActiveRoute(step: Step, route: ActiveRoute): boolean {
-  const routes: readonly RouteStyle[] = step.routes?.length ? step.routes : step.bonus ? ["balanced"] : ["balanced", "speedrun"];
+  const routes: readonly RouteStyle[] = step.routes?.length ? step.routes : ["balanced"];
   if (!routes.includes(route.route)) return false;
   const dungeons = !!route.dungeons;
   const dungeonOn =
@@ -332,7 +332,7 @@ function stepOnActiveRoute(step: Step, route: ActiveRoute): boolean {
   return true;
 }
 
-const ROUTE_STYLES: readonly RouteStyle[] = ["balanced", "speedrun"];
+const ROUTE_STYLES: readonly RouteStyle[] = ["balanced"];
 
 /** Per-quest accept/turnin positions on one (slug, route, dungeons) combination. */
 export interface GuideRouteIndex {

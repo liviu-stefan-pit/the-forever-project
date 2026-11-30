@@ -113,8 +113,7 @@ export interface TimelineStep {
   n?: number;
   estLevel?: {
     balanced?: number;
-    speedrun?: number;
-    calibrated?: { balanced?: number; speedrun?: number };
+    calibrated?: { balanced?: number };
   };
 }
 
@@ -170,7 +169,7 @@ export function flattenPlanBlocks(plan: IntegrationPlan, dossiers: Map<string, D
   const out: PlanBlock[] = [];
   for (const d of plan.dungeons) {
     const dossier = dossiers.get(d.id);
-    for (const route of ["balanced", "speedrun"] as RouteStyle[]) {
+    for (const route of ["balanced"] as RouteStyle[]) {
       const rb = d.byRoute?.[route];
       if (!rb?.byRace) continue;
       for (const [race, block] of Object.entries(rb.byRace)) {
@@ -204,14 +203,6 @@ export function planControlledDungeonIds(plan: IntegrationPlan): Set<string> {
   return ids;
 }
 
-/** speedrun.replaces step ids across the plan. */
-export function speedrunReplaceIds(plan: IntegrationPlan): Set<string> {
-  const ids = new Set<string>();
-  for (const d of plan.dungeons) {
-    for (const id of d.byRoute?.speedrun?.replaces ?? []) ids.add(id);
-  }
-  return ids;
-}
 
 /** Race key → Filter. "all" → undefined (no race gate). */
 export function raceFilterFor(race: PlanRaceKey): Filter | undefined {
@@ -583,7 +574,7 @@ export function assertPlannedRunsPresent(
       });
       continue;
     }
-    const routes = found.routes?.length ? found.routes : (["balanced", "speedrun"] as RouteStyle[]);
+    const routes = found.routes?.length ? found.routes : (["balanced"] as RouteStyle[]);
     if (!routes.includes(b.route)) {
       errors.push({
         code: "planned-run-route",

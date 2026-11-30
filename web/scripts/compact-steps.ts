@@ -29,8 +29,8 @@ const QUEST_TYPES = new Set(["accept", "turnin", "complete", "collect"]);
 const HOW_TO_LINE = /^(Kill|Collect|Use|Cast|Gain reputation with)\b/i;
 
 export function routesOf(step: Step): RouteStyle[] {
-  if (step.routes && step.routes.length) return step.routes.filter((r): r is RouteStyle => r === "balanced" || r === "speedrun");
-  return step.bonus ? ["balanced"] : ["balanced", "speedrun"];
+  if (step.routes && step.routes.length) return step.routes.filter((r): r is RouteStyle => r === "balanced");
+  return ["balanced"];
 }
 
 export function intersectRoutes(a: readonly RouteStyle[], b: readonly RouteStyle[]): RouteStyle[] {

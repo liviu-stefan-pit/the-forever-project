@@ -40,7 +40,7 @@ vi.mock("../../data/hooks", () => ({
   dataOf: (r: { status: string; data?: unknown }) => (r.status === "ready" ? r.data : undefined),
 }));
 
-const ctx: TipContext = { route: "speedrun", dungeons: false };
+const ctx: TipContext = { route: "balanced", dungeons: false };
 
 function render(profile: Profile | null) {
   return renderToStaticMarkup(createElement(ProfessionPanel, { profile, step: undefined, ctx }));

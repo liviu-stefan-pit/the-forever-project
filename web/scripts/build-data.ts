@@ -255,12 +255,10 @@ export function skippedQuestSummary(skips: readonly { questId: number; route: st
     e.reasons.add(s.reason);
     by.set(s.questId, e);
   }
-  const allRoutes = new Set(skips.map((s) => s.route));
   return [...by.entries()]
     .sort((a, b) => a[0] - b[0])
     .map(([q, e]) => {
-      const routeNote = e.routes.size < allRoutes.size || allRoutes.size === 1 ? `; ${[...e.routes].sort().join("+")} only` : "";
-      return `${q} (${[...e.reasons].sort().join("/")}${routeNote})`;
+      return `${q} (${[...e.reasons].sort().join("/")})`;
     })
     .join(", ");
 }
@@ -430,9 +428,9 @@ function isDungeonPack(pack: RoutePack, steps: readonly Step[]): boolean {
 }
 
 export function routeCounts(steps: readonly Step[]): Record<RouteStyle, number> {
-  const c = { balanced: 0, speedrun: 0 };
+  const c = { balanced: 0 };
   for (const s of steps) {
-    const r = s.routes?.length ? s.routes : s.bonus ? ["balanced"] : ["balanced", "speedrun"];
+    const r = s.routes?.length ? s.routes : ["balanced"];
     for (const x of r) c[x as RouteStyle]++;
   }
   return c;
@@ -500,11 +498,11 @@ export function buildIndex(guides: Guide[], generatedAt: string, packBracket?: R
   // The final wrapup pack has no successor and does not warn. Dungeon packs are not in `ordered`.
   for (const g of ordered) {
     const byRoute: Partial<Record<RouteStyle, string>> = {};
-    for (const style of ["balanced", "speedrun"] as const) {
+    for (const style of ["balanced"] as const) {
       const slug = resolveNextGuide(g.slug, style);
       if (slug) byRoute[style] = slug;
     }
-    if (byRoute.balanced || byRoute.speedrun) g.nextByRoute = byRoute;
+    if (byRoute.balanced) g.nextByRoute = byRoute;
     if (g.next?.trim()) {
       g.next = g.next.trim();
       continue;
@@ -553,7 +551,7 @@ export function writeStartLevels(dataDir: string): void {
 export function guideStartLevel(g: Guide): Pick<GuideIndexEntry, "startLevel" | "endLevel"> {
   const start: Partial<Record<RouteStyle, number>> = {};
   const end: Partial<Record<RouteStyle, number>> = {};
-  for (const r of ["balanced", "speedrun"] as const) {
+  for (const r of ["balanced"] as const) {
     const levels = g.steps.flatMap((s) => s.sim?.[r]?.level ?? []);
     if (!levels.length) continue;
     start[r] = Math.round(levels[0]! * 100) / 100;
@@ -579,7 +577,7 @@ export function fallbackStepMinutes(guides: readonly Guide[]): number {
  * is true when some steps had no authored minutes and used the fallback.
  */
 export function guideMinutes(g: Guide, fallback: number): { minutes: Record<RouteStyle, number>; minutesEstimated?: true } {
-  const minutes = { balanced: 0, speedrun: 0 } as Record<RouteStyle, number>;
+  const minutes = { balanced: 0 } as Record<RouteStyle, number>;
   let estimated = false;
   for (const s of g.steps) {
     // Dungeons off (the default): same rule as `isDungeonHidden` in src/state/visibility.ts.
@@ -587,11 +585,10 @@ export function guideMinutes(g: Guide, fallback: number): { minutes: Record<Rout
     if (s.dungeon || (!s.dungeonsOff && dungeonCond && !/^\s*!/.test(dungeonCond.args))) continue;
     const m = typeof s.minutes === "number" && s.minutes > 0 ? s.minutes : ((estimated = true), fallback);
     // Route membership: same rule as `stepRoutes` (explicit routes, else bonus → balanced only).
-    const routes = s.routes?.length ? s.routes : s.bonus ? (["balanced"] as const) : (["balanced", "speedrun"] as const);
+    const routes = s.routes?.length ? s.routes : (["balanced"] as const);
     for (const r of routes) minutes[r] += m;
   }
   minutes.balanced = Math.round(minutes.balanced);
-  minutes.speedrun = Math.round(minutes.speedrun);
   return estimated ? { minutes, minutesEstimated: true } : { minutes };
 }
 
@@ -852,7 +849,7 @@ export function buildQuests(db: QuestDb, questIds: Iterable<number>): QuestInfo[
   return out;
 }
 
-const BREADCRUMB_ROUTES: RouteStyle[] = ["balanced", "speedrun"];
+const BREADCRUMB_ROUTES: RouteStyle[] = ["balanced"];
 
 /**
  * Build-time breadcrumb checks for quests a guide actually uses. Prints nothing and never fails the build;
@@ -1422,7 +1419,6 @@ export function buildData(opts: BuildOptions): DataManifest {
     byLevel,
     routes: {
       balanced: manifestPacks.filter((p) => p.routes.balanced > 0).map((p) => p.id),
-      speedrun: manifestPacks.filter((p) => p.routes.speedrun > 0).map((p) => p.id),
     },
     files: {
       guideIndex: "guide_index.json",

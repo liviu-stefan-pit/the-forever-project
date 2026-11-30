@@ -154,7 +154,6 @@ export function ProfileProgressProvider({ children }: { children: ReactNode }) {
       get routeStyle() {
         return engine.routeStyle;
       },
-      setRouteStyle: (style) => engine.setRouteStyle(style),
     }),
     [engine],
   );

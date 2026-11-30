@@ -2,25 +2,7 @@ import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { writeDungeons } from "../../lib/profileExtras";
-import { ROUTE_OPTIONS, routeLabel } from "../../lib/routeStyle";
-import { InMemoryProgressProvider } from "../../state/progress";
-import { DungeonToggleView, GuideXpMeter, ROUTE_TOOLBAR_CLASS, RouteStyleSwitch } from "./TopBar";
-
-describe("route picker", () => {
-  it("labels the two routes Balanced and Speedrun, never Lean", () => {
-    const html = renderToStaticMarkup(createElement(InMemoryProgressProvider, { initial: { routeStyle: "speedrun" }, children: createElement(RouteStyleSwitch) }));
-    expect(html).toContain("Balanced");
-    expect(html).toContain("Speedrun");
-    expect(html).not.toMatch(/lean/i);
-    expect(html).toMatch(/aria-checked="true"[^>]*>.*?Speedrun/);
-  });
-
-  it("stores the schema values balanced | speedrun", () => {
-    expect(ROUTE_OPTIONS.map((o) => o.v)).toEqual(["balanced", "speedrun"]);
-    expect(routeLabel("lean")).toBe("Speedrun");
-    expect(routeLabel("balanced")).toBe("Balanced");
-  });
-});
+import { DungeonToggleView, GuideXpMeter, ROUTE_TOOLBAR_CLASS } from "./TopBar";
 
 describe("dungeon toggle", () => {
   it("is a labelled switch that reflects the option", () => {

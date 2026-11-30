@@ -42,7 +42,7 @@ describe("route-v2 JSON Schema", () => {
   it("accepts dungeonsOffRoutes and tags.dungeonPart", () => {
     const p = clone();
     const s = p.steps[0]!;
-    s.dungeonsOffRoutes = ["speedrun"];
+    s.dungeonsOffRoutes = ["balanced"];
     s.tags = { ...s.tags, dungeonPart: "run" };
     expect(validate(p), JSON.stringify(validate.errors)).toBe(true);
   });

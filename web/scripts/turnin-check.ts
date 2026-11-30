@@ -15,12 +15,12 @@
  */
 import type { ClassKey, Filter, RouteStyle, Step } from "../../contracts/schema.ts";
 
-export const ROUTES: readonly RouteStyle[] = ["balanced", "speedrun"];
+export const ROUTES: readonly RouteStyle[] = ["balanced"];
 
 /** Same rule as `stepRoutes` in src/state/visibility.ts (that module imports React, so it is mirrored here). */
 export function stepRoutes(step: Step): RouteStyle[] {
   if (step.routes && step.routes.length) return step.routes;
-  return step.bonus ? ["balanced"] : ["balanced", "speedrun"];
+  return ["balanced"];
 }
 
 /** Same rule as `dungeonMode` in src/state/visibility.ts. */

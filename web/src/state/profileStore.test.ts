@@ -27,7 +27,7 @@ const sample = (): Profile => ({
   race: "Orc",
   cls: "Warrior",
   level: 12,
-  routeStyle: "speedrun",
+  routeStyle: "balanced",
   options: { showOptional: false, hideDone: true },
   steps: { "g:a": { done: true, at: 9 }, "g:b": { skipped: true, at: 8 } },
   quests: { 788: "done", 4641: "accepted" },
@@ -39,14 +39,14 @@ const sample = (): Profile => ({
 });
 
 describe("migration", () => {
-  it("upgrades legacy routeStyle 'lean' to 'speedrun' (profiles, guest, import)", () => {
+  it("moves saved two-route profiles onto the one route (profiles, guest, import)", () => {
     const legacy = { ...sample(), routeStyle: "lean" };
     const loaded = migrate({ schema: 1, activeId: "keep-me", profiles: [legacy], guestRouteStyle: "lean" });
     expect(loaded.loadError).toBeNull();
-    expect(loaded.state.profiles[0]!.routeStyle).toBe("speedrun");
-    expect(loaded.state.guestRouteStyle).toBe("speedrun");
+    expect(loaded.state.profiles[0]!.routeStyle).toBe("balanced");
+    expect(loaded.state.guestRouteStyle).toBe("balanced");
     const imported = importProfileJson(JSON.stringify(legacy), { id: "x", now: 1 });
-    expect(imported.routeStyle).toBe("speedrun");
+    expect(imported.routeStyle).toBe("balanced");
     expect(imported.options.dungeons).toBe(false);
   });
 
@@ -175,7 +175,6 @@ describe("createProfileEngine", () => {
     a.create({ name: "Thrall", race: "Orc", cls: "Warrior" });
     a.toggle("g:a");
     a.setCurrent({ guide: "1-6-durotar", step: "g:a" });
-    a.setRouteStyle("speedrun");
     expect(a.isDone("g:a")).toBe(true);
     a.flush();
     expect(storage.getItem(STORAGE_KEY)).toBeTruthy();
@@ -184,7 +183,7 @@ describe("createProfileEngine", () => {
     expect(b.active()?.id).toBe("p1");
     expect(b.isDone("g:a")).toBe(true);
     expect(b.current).toEqual({ guide: "1-6-durotar", step: "g:a" });
-    expect(b.routeStyle).toBe("speedrun");
+    expect(b.routeStyle).toBe("balanced");
   });
 
   it("isolates ticks between two profiles", () => {
@@ -203,14 +202,13 @@ describe("createProfileEngine", () => {
     expect(e.active()).toBeNull();
     e.toggle("g:step");
     e.setCurrent({ guide: "1-6-durotar", step: "g:step" });
-    e.setRouteStyle("speedrun");
     expect(e.isDone("g:step")).toBe(true);
 
     const first = e.create({ name: "Thrall", race: "Orc", cls: "Warrior" });
     expect(first.steps["g:step"]).toEqual({ done: true, at: 1000 });
     expect(e.isDone("g:step")).toBe(true);
     expect(e.current).toEqual({ guide: "1-6-durotar", step: "g:step" });
-    expect(e.routeStyle).toBe("speedrun");
+    expect(e.routeStyle).toBe("balanced");
 
     e.create({ name: "Other", race: "Troll", cls: "Mage" });
     expect(e.isDone("g:step")).toBe(false);
@@ -270,7 +268,6 @@ describe("createProfileEngine", () => {
     const a = memoryEngine({ storage });
     a.toggle("g:step");
     a.setCurrent({ guide: "1-6-durotar", step: "g:step" });
-    a.setRouteStyle("speedrun");
     expect(a.isDone("g:step")).toBe(true);
 
     const b = memoryEngine({ storage });
@@ -787,7 +784,7 @@ describe("progress snapshot", () => {
 
   it("keeps selectMarkedCompletion total on the index step ids after the guide loads", () => {
     const counted = miniStep("g:counted", [{ type: "xp", level: 2, label: "c" }]);
-    const speedOnly = { ...miniStep("g:speed", [{ type: "xp", level: 3, label: "s" }]), routes: ["speedrun" as const] };
+    const speedOnly = { ...miniStep("g:speed", [{ type: "xp", level: 3, label: "s" }]), dungeon: { name: "X" } };
     const stepIds = [counted.id, speedOnly.id];
     const e = memoryEngine();
     e.create({ name: "A", race: "Orc", cls: "Warrior" });

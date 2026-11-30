@@ -1,7 +1,7 @@
 # The Forever Project
 
-A free, fan-made **Horde 1–60 leveling guide for WoW: Forever**. Pick a relaxed **Balanced** route or an
-optimised **Speedrun** route and follow it step by step, with per-zone route maps, quest details, class and
+A free, fan-made **Horde 1–60 leveling guide for WoW: Forever**. Pick your starting zone and follow one fast
+route, solo or with dungeons, step by step, with per-zone route maps, quest details, class and
 role tips, profession hooks, an optional dungeon line and local character profiles. Every route step is
 written for this project from open data (the GPL-3.0 QuestieDB quest database) and cited public pages; see
 [CREDITS.md](CREDITS.md). It runs entirely in your browser: no accounts, no server-side database.
@@ -15,8 +15,7 @@ written for this project from open data (the GPL-3.0 QuestieDB quest database) a
 
 ## Features
 
-- **Two Horde routes to 60:** **Balanced** (default) is the relaxed line with worthwhile extra quests;
-  **Speedrun** is the highly optimised line. Switch in the top bar at any time.
+- **One Horde route to 60:** every starting zone joins the same line; dungeons can be switched on or off.
 - **Starts for every Horde race:** Durotar (Orc, Troll), Mulgore (Tauren) and Tirisfal Glades (Undead),
   then the shared route through the Barrens and on to 60.
 - **Dungeons toggle:** the route is solo-first; turn on **Dungeons** to fold dungeon steps into the line.

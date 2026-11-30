@@ -3,13 +3,12 @@
  *
  * Components never evaluate `Filter`s themselves; they ask the `VisibilityEvaluator` in
  * context:
- * - `step(step)`   → is the whole step shown? If not, why (`filter` = race/class `<<`,
- *                    `speedrun` = bonus step in Speedrun mode, `optional` = profile hides `#optional`).
+ * - `step(step)`   → is the whole step shown? If not, why (`filter` = race/class `<<`, `optional` = profile hides `#optional`).
  *                    Hidden steps render as a collapsed "N hidden steps · show" row.
  * - `line(filter)` → is a line-level `<< …` text line / action shown for this character?
  *
  * P6 default (`createDefaultEvaluator`): every filter matches (no character yet), only
- * Speedrun mode hides bonus steps. P7 provides its own evaluator through `VisibilityContext`
+ * P7 provides its own evaluator through `VisibilityContext`
  * (e.g. `<VisibilityContext.Provider value={profileEvaluator}>`) built from the active
  * profile's race/class/options — `matchesFilter(filter, {race, cls})` is the piece to write.
  */
@@ -19,10 +18,9 @@ import { EngineContext, useRouteStyle, type RouteStyle } from "./progress";
 import type { StepStatus } from "./questProgress";
 
 /**
- * `speedrun` = not on the speedrun route (bonus / balanced-only), `route` = speedrun-only step in
- * Balanced, `dungeons` = dungeon toggle, `role` = not for the selected role.
+ * `route` = not on the route, `dungeons` = dungeon toggle, `role` = not for the selected role.
  */
-export type HiddenReason = "filter" | "speedrun" | "route" | "dungeons" | "role" | "optional" | "done" | "not_applicable";
+export type HiddenReason = "filter" | "route" | "dungeons" | "role" | "optional" | "done" | "not_applicable";
 
 export interface FilterChar {
   race?: RaceKey;
@@ -74,7 +72,7 @@ export function matchesFilter(filter: Filter | undefined, char?: FilterChar | nu
 /** Routes a step belongs to: explicit `routes`, else bonus → balanced only, else both. */
 export function stepRoutes(step: Step): SchemaRouteStyle[] {
   if (step.routes && step.routes.length) return step.routes;
-  return step.bonus ? ["balanced"] : ["balanced", "speedrun"];
+  return ["balanced"];
 }
 
 /** `on` = dungeon content, `off` = open-world alternative, `any` = always. */
@@ -106,7 +104,7 @@ export function isDungeonsOffRouteHidden(step: Step, route: SchemaRouteStyle, du
 
 function routeReason(step: Step, route: SchemaRouteStyle): StepVisibility | null {
   if (stepRoutes(step).includes(route)) return null;
-  return { visible: false, reason: route === "speedrun" ? "speedrun" : "route" };
+  return { visible: false, reason: "route" };
 }
 
 /** The pure rule used by P6. P7 extends it with `matchesFilter` and `options.showOptional`. */
@@ -255,8 +253,7 @@ export function VisibilityProvider({ value, children }: { value: VisibilityEvalu
 
 export const HIDDEN_REASON_TEXT: Record<HiddenReason, string> = {
   filter: "not for your character",
-  speedrun: "bonus · hidden in Speedrun mode",
-  route: "speedrun-only step",
+  route: "not on the route",
   dungeons: "dungeon toggle",
   role: "not for your role",
   optional: "optional",

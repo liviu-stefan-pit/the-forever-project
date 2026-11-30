@@ -3,7 +3,7 @@ import type { Filter, Step, StepSim } from "../../data/schema";
 import type { QuestNameLookup } from "../../lib/actions";
 import { buildBlockedBanner } from "../../lib/blockedBanner";
 import { checkpointNextSentence } from "../../lib/xp/checkpointText";
-import { cardHooks, cardTips, hookReached, hookSkillWarning, hookText, isUnverified, routeMembership, type TipContext } from "../../lib/stepExtras";
+import { cardHooks, cardTips, hookReached, hookSkillWarning, hookText, isUnverified, type TipContext } from "../../lib/stepExtras";
 import { useEngine, useIsCurrent, useStepDone, useStepRequirement, useStepStatus } from "../../state/progress";
 import type { ActiveRoute, StepsForQuest } from "../../state/questProgress";
 import { unavailableTag as tagFromRequirement } from "../../state/stepRequirement";
@@ -149,8 +149,6 @@ function StepCardImpl({
   const hooks = cardHooks(step, tipCtx);
   const [xpOpen, setXpOpen] = useState(false);
   const dungeon = step.dungeon;
-  const membership = routeMembership(step);
-  const showBalancedExtra = membership === "balanced" && !!tipCtx.guideHasSpeedrun;
   // In a play-tested guide, steps the run did not cover say "Unconfirmed" instead of the generic "Unverified".
   const unconfirmed = unconfirmedReason(step, tipCtx.playtested, tipCtx.quests);
   const unverified = !unconfirmed && isUnverified(step);
@@ -211,16 +209,6 @@ function StepCardImpl({
         </Tag>
       )}
       {tags.dungeonPart && <Tag tone="dungeon" title={`Dungeon ${tags.dungeonPart}`}>{DUNGEON_PART[tags.dungeonPart] ?? tags.dungeonPart}</Tag>}
-      {showBalancedExtra && (
-        <Tag title="Not on the Speedrun route">
-          <Icon name="sparkle" className="h-3 w-3" /> Balanced extra
-        </Tag>
-      )}
-      {membership === "speedrun" && (
-        <Tag title="Only on the Speedrun route">
-          <Icon name="zap" className="h-3 w-3" /> Speedrun only
-        </Tag>
-      )}
       {tags.label && <Tag tone="teal">{tags.label}</Tag>}
       {tags.loop && (
         <Tag title="Loop along the path until done">

@@ -83,3 +83,5 @@ Route JSON was edited in research. This note records what those edits may cite. 
 - OpenXP is CC BY-NC-SA. Facts and quest ids only. No OpenXP sentences were copied. Similarity audit passed: `research/external-review/reports/similarity-audit.md`.
 - Paid guides (RestedXP, Zygor, Dugi, Joana) were not used as sources.
 - `npm run data` exited 0 and wrote 9 packs, including zephras-isle. Pipeline tests: 70 passed. No browser pass on this pass.
+
+Files named here or in `research/external-review/reports/` that are no longer in the tree (`changesets/`, `research/nova/catalog/`, `research/gotos/`, the `research/horde-40-60/` tools and JSON) were working files nothing reads. They were removed on 2026-11-30 and are in the git history.

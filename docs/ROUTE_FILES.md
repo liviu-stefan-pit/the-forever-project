@@ -52,7 +52,7 @@ uses a segment folder.
 ## Segments
 
 - A segment is a **hub or zone visit**: Valley of Trials, Razor Hill, Ratchet, Crossroads second round. Not a
-  level. The level at a step depends on Balanced vs Speedrun and changes whenever XP or step order changes, so
+  level. The level at a step changes whenever XP or step order changes, so
   level boundaries would keep moving; hubs don't.
 - Aim for about 15-60 steps per segment. Split a segment that grows past that, and merge one that shrinks.
 - File names are `NN-slug.json`. The number is only for sorting in a file listing; the order the build uses is
@@ -101,6 +101,3 @@ too and was removed; dungeon placement in the leveling route still comes from
 `research/dungeons/integration-plan.json`. Old docs and review reports that name `research/nova/v2/`, `research/horde-20-40/`,
 `research/horde-40-60/packs/`, `research/catalog/` or `research/dungeons/steps-v2.json` describe that earlier layout.
 
-`research/routes/horde-20-40/class-professions.json` and `horde-40-60/class-professions.json` keep the
-`classProfessions` / `tipsMatrix` blocks that every pack in those brackets used to repeat. The build does not read them:
-`research/professions/class_professions.json` and `tips_matrix.json` are the live copies.

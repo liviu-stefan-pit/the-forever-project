@@ -8,22 +8,22 @@ import { resolveNextGuide } from "./routeChains";
 
 describe("successorSlug", () => {
   it("uses resolveNextGuide over nextByRoute when it returns a slug", () => {
-    for (const style of ["speedrun", "balanced"] as const) {
+    for (const style of ["balanced"] as const) {
       expect(successorSlug({ slug: "tirisfal-1-12", next: "x", nextByRoute: { [style]: "y" } }, style)).toBe("silverpine-11-15");
       expect(successorSlug({ slug: "silverpine-11-15", next: "x" }, style)).toBe("barrens-12-20");
     }
   });
 
   it("falls through to nextByRoute then next for a dungeon that is not on a chain", () => {
-    expect(resolveNextGuide("rfc", "speedrun")).toBeUndefined();
+    expect(resolveNextGuide("rfc", "balanced")).toBeUndefined();
     expect(
-      successorSlug({ slug: "rfc", next: "fallback", nextByRoute: { speedrun: "barrens-12-20" } }, "speedrun"),
+      successorSlug({ slug: "rfc", next: "fallback", nextByRoute: { balanced: "barrens-12-20" } }, "balanced"),
     ).toBe("barrens-12-20");
-    expect(successorSlug({ slug: "rfc", next: "barrens-12-20" }, "speedrun")).toBe("barrens-12-20");
+    expect(successorSlug({ slug: "rfc", next: "barrens-12-20" }, "balanced")).toBe("barrens-12-20");
   });
 
   it("has no successor for the wrapup pack", () => {
-    expect(successorSlug({ slug: "horde-40-60-09-wrapup" }, "speedrun")).toBeUndefined();
+    expect(successorSlug({ slug: "horde-40-60-09-wrapup" }, "balanced")).toBeUndefined();
     expect(successorSlug({ slug: "horde-40-60-09-wrapup" }, "balanced")).toBeUndefined();
   });
 });

@@ -79,7 +79,7 @@ describe("findAcceptStepId / buildBlockedBanner", () => {
     const turnin = step("silverpine-11-15:turnin", [{ type: "turnin", questId: 425, label: "Turn in" }]);
     const later = step("silverpine-11-15:later", [{ type: "accept", questId: 425, label: "Ivar" }]);
     const speed = step("silverpine-11-15:spd", [{ type: "accept", questId: 425, label: "Ivar" }]);
-    speed.routes = ["speedrun"];
+    speed.routes = ["balanced"];
     const steps = [first, speed, closer, turnin, later];
     const byId = new Map(steps.map((s) => [s.id, s]));
     const route = { route: "balanced" as const, steps };

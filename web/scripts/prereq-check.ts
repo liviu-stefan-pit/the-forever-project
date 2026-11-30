@@ -2,7 +2,7 @@
  * Quest-prerequisite check: walking a character's route in order, every accepted quest's QuestieDB
  * prerequisites must already be turned in earlier on that route.
  *
- * Per route (balanced, speedrun) × class (9 Horde classes incl. Paladin) × race start (Orc/Troll → Durotar,
+ * Per class (9 Horde classes incl. Paladin) × race start (Orc/Troll → Durotar,
  * Tauren → Mulgore, Undead → Tirisfal) × dungeons on/off, the sequence is: that race's start pack, then the
  * other leveling packs: 1–20 packs by level range, then the 20–60 sub-packs in play order
  * (the dungeon reference pack is not part of it). Steps are filtered

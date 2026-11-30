@@ -3,7 +3,7 @@ import type { RouteStyle } from "../data/schema";
 import { LEVELING_CHAINS } from "./xp/simulate";
 import { resolveNextGuide, resolvePrevGuide } from "./routeChains";
 
-const STYLES: RouteStyle[] = ["speedrun", "balanced"];
+const STYLES: RouteStyle[] = ["balanced"];
 
 describe("resolveNextGuide / resolvePrevGuide", () => {
   it("sends Durotar, Mulgore, and Zephras to Barrens in both styles, with no previous guide", () => {
@@ -16,15 +16,15 @@ describe("resolveNextGuide / resolvePrevGuide", () => {
   });
 
   it("goes from Tirisfal into Silverpine in both styles", () => {
-    expect(resolveNextGuide("tirisfal-1-12", "speedrun")).toBe("silverpine-11-15");
-    expect(resolvePrevGuide("tirisfal-1-12", "speedrun")).toBeUndefined();
+    expect(resolveNextGuide("tirisfal-1-12", "balanced")).toBe("silverpine-11-15");
+    expect(resolvePrevGuide("tirisfal-1-12", "balanced")).toBeUndefined();
     expect(resolveNextGuide("tirisfal-1-12", "balanced")).toBe("silverpine-11-15");
     expect(resolvePrevGuide("tirisfal-1-12", "balanced")).toBeUndefined();
   });
 
   it("hands Silverpine to Barrens in both styles", () => {
-    expect(resolveNextGuide("silverpine-11-15", "speedrun")).toBe("barrens-12-20");
-    expect(resolvePrevGuide("silverpine-11-15", "speedrun")).toBe("tirisfal-1-12");
+    expect(resolveNextGuide("silverpine-11-15", "balanced")).toBe("barrens-12-20");
+    expect(resolvePrevGuide("silverpine-11-15", "balanced")).toBe("tirisfal-1-12");
     expect(resolveNextGuide("silverpine-11-15", "balanced")).toBe("barrens-12-20");
     expect(resolvePrevGuide("silverpine-11-15", "balanced")).toBe("tirisfal-1-12");
   });

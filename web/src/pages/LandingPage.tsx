@@ -58,7 +58,7 @@ function LockIcon({ className }: { className?: string }) {
 }
 
 const FEATURES: { icon: IconName; text: string }[] = [
-  { icon: "zap", text: "Balanced & Speedrun routes" },
+  { icon: "zap", text: "One route, solo or with dungeons" },
   { icon: "map", text: "Zone route maps" },
   { icon: "sword", text: "Class & role tips" },
   { icon: "loop", text: "In-game sync addon" },

@@ -32,7 +32,7 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 
 /**
  * Catch-up for a character above the route: one question (skip the grey quests?) that acts on the
- * character's whole route, Balanced and Speedrun alike, from whichever guide it is asked in. Once
+ * character's whole route, from whichever guide it is asked in. Once
  * answered, a summary of what the game says is done and what was skipped, with one way back.
  */
 export function CatchUpPanel({
@@ -60,7 +60,7 @@ export function CatchUpPanel({
     if (!index?.entries || !questSteps || !active) return undefined;
     const start = pickRaceStart(index, active.race, active.options.start);
     if (!start) return undefined;
-    const chain = [...new Set([...chainFor(start.firstGuide, "balanced"), ...chainFor(start.firstGuide, "speedrun")])];
+    const chain = [...chainFor(start.firstGuide, "balanced")];
     return routeQuestIds(chain, index.entries, questSteps);
   }, [index, questSteps, active?.race, active?.options.start]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -120,7 +120,7 @@ export function CatchUpPanel({
           {greyHere > 0 ? `, ${greyHere} of them in this guide` : ""}.
         </p>
         <p className="text-sm text-muted">
-          This covers every guide on your route, Balanced and Speedrun. Quests in your log, class quests and quests that open a chain are kept.
+          This covers every guide on your route. Quests in your log, class quests and quests that open a chain are kept.
         </p>
         <div className="flex flex-wrap gap-2">
           <button

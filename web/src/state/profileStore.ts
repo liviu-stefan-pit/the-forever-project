@@ -107,20 +107,20 @@ export function emptyState(): StoredState {
   return { schema: SCHEMA, activeId: null, profiles: [], guestRouteStyle: "balanced" };
 }
 
-/** Legacy "lean" (pre route-schema v2) is the speedrun route. */
+/** There is one route. Saved "speedrun" / "lean" profiles (two-route days) move onto it. */
 export function normalizeRouteStyle(v: unknown): RouteStyle | undefined {
-  if (v === "lean") return "speedrun";
+  if (v === "lean" || v === "speedrun") return "balanced";
   return isRouteStyle(v) ? v : undefined;
 }
 
 function upgradeProfile(v: unknown): unknown {
   if (!v || typeof v !== "object") return v;
   const p = v as Record<string, unknown>;
-  return p.routeStyle === "lean" ? { ...p, routeStyle: "speedrun" } : v;
+  return p.routeStyle === "lean" || p.routeStyle === "speedrun" ? { ...p, routeStyle: "balanced" } : v;
 }
 
 function isRouteStyle(v: unknown): v is RouteStyle {
-  return v === "balanced" || v === "speedrun";
+  return v === "balanced";
 }
 
 function isProfile(v: unknown): v is Profile {
@@ -1485,9 +1485,6 @@ export function createProfileEngine(opts: EngineOptions = {}) {
       if (profileUiKeySel === key) return profileUiKeySel;
       profileUiKeySel = key;
       return key;
-    },
-    setRouteStyle(style: RouteStyle): void {
-      mutateProgress((p) => (p.routeStyle === style ? p : { ...p, routeStyle: style, updatedAt: now() }));
     },
     markQuestsDone(questIds: readonly number[]): void {
       mutateActive((p) => applyMarkQuestsDone(p, questIds, now()));

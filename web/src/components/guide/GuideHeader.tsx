@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { dataOf, guideTitleOf, useGuide } from "../../data/hooks";
-import type { Guide, GuideIndex, Insights } from "../../data/schema";
+import type { Guide, GuideIndex } from "../../data/schema";
 import { bracketOf } from "../../lib/levels";
 import { START_AT_TOP_STATE } from "../../lib/guideList";
 import {
@@ -20,10 +20,8 @@ import { ProgressRing } from "../ui/ProgressRing";
 export function GuideHeader({
   guide,
   index,
-  insights,
   done: doneProp,
   total: totalProp,
-  bonusHidden,
   onJumpCurrent,
   onMarkUpToHere,
   expectedLevel,
@@ -32,10 +30,8 @@ export function GuideHeader({
 }: {
   guide: Guide;
   index: GuideIndex | undefined;
-  insights: Insights | undefined;
   done?: number;
   total?: number;
-  bonusHidden: number;
   onJumpCurrent: () => void;
   onMarkUpToHere?: () => void;
   /** Fractional expected level at the reader's current step (`step.sim[route].level`). */
@@ -54,10 +50,7 @@ export function GuideHeader({
   const nextLabel = nextSlug ? guideName(nextSlug, nextLoaded?.displayName) : undefined;
   const nextInIndex = !!nextSlug && !!index?.brackets.some((b) => b.guides.includes(nextSlug));
   const nextComplete = total > 0 && done >= total;
-  const added = insights?.added[guide.slug] ?? [];
-  const bonusXp = added.reduce((n, a) => n + a.xp, 0);
   const frac = total ? done / total : 0;
-  const bonusCount = guide.steps.filter((s) => s.bonus).length;
   const minutes = guideMinutes(index, guide.slug, routeStyle);
   // The guide JSON carries its pack status; the index entry is the fallback for guides cached before it did.
   const entry = index?.entries?.find((e) => e.slug === guide.slug);
@@ -122,7 +115,7 @@ export function GuideHeader({
 
       {otherStart && <OtherStartNotice slug={guide.slug} firstStep={guide.steps[0]?.id} name={guide.displayName} {...otherStart} />}
 
-      {(bonusCount > 0 || nextSlug || onHideDone) && (
+      {(nextSlug || onHideDone) && (
         <div className="flex flex-wrap gap-2 text-xs">
           {onHideDone && (
             <button
@@ -135,18 +128,6 @@ export function GuideHeader({
               <Icon name={hideDone ? "eyeOff" : "eye"} className="h-3.5 w-3.5" />
               Hide completed steps: {hideDone ? "on" : "off"}
             </button>
-          )}
-          {bonusCount > 0 && (
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 ${
-                routeStyle === "balanced" ? "border-bronze-500/35 bg-bronze-900/30 text-bronze-300" : "border-stroke text-bronze-500/80"
-              }`}
-            >
-              <Icon name="sparkle" className="h-3.5 w-3.5" />
-              {routeStyle === "balanced"
-                ? `${bonusCount} bonus step${bonusCount === 1 ? "" : "s"}${bonusXp ? ` · +${bonusXp.toLocaleString()} XP` : ""}`
-                : `Speedrun: ${bonusHidden} Balanced extra${bonusHidden === 1 ? "" : "s"} hidden`}
-            </span>
           )}
           {nextSlug &&
             (nextInIndex ? (
@@ -195,7 +176,7 @@ function useOtherStart(slug: string, index: GuideIndex | undefined) {
   const mine = pickRaceStart(index, profile.race, profile.start);
   const owner = otherRaceStartOf(index, slug, mine);
   if (!mine || !owner) return undefined;
-  const myChain = [...chainFor(mine.firstGuide, "balanced"), ...chainFor(mine.firstGuide, "speedrun")];
+  const myChain = chainFor(mine.firstGuide, "balanced");
   const mySlug =
     cursorGuide && myChain.includes(cursorGuide) ? cursorGuide : levelStartGuide(index, mine.firstGuide, profile.level, routeStyle);
   // Still in a starting zone: choosing this one moves you here. Further along, only the line changes.

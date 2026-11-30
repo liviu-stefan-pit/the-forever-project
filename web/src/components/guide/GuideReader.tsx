@@ -9,7 +9,7 @@ import type { QuestMap, ZoneMap } from "../../data/loader";
 import type { Guide, GuideIndex, Insights, RouteStyle, Step, StepSim, Stop } from "../../data/schema";
 import { successorSlug, guideName } from "../../lib/nextGuide";
 import { splitBySection } from "../../lib/grouping";
-import { guideOffersSpeedrun, type TipContext } from "../../lib/stepExtras";
+import { type TipContext } from "../../lib/stepExtras";
 import { sectionStepPoints } from "../../lib/stepPoints";
 import { linePlainText } from "../../lib/richtext";
 import { commandForKey, navReducer, type NavCommand } from "../../state/keyboard";
@@ -140,7 +140,6 @@ export function GuideReader({
   const progressProfile = engine ? engine.progressProfile() : undefined;
   const active = engine?.active() ?? null;
   const profileId = active?.id ?? "guest";
-  const guideHasSpeedrun = useMemo(() => guideOffersSpeedrun(guide.steps), [guide]);
   const tipCtx = useMemo<TipContext>(
     () => ({
       route: routeStyle,
@@ -151,12 +150,11 @@ export function GuideReader({
       skills: active?.skills,
       profile: active,
       quests,
-      guideHasSpeedrun,
       playtested: guide.status === "play-tested" ? guide.playtested : undefined,
     }),
     // profileKey covers character / options identity without step ticks
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [routeStyle, profileKey, quests, guideHasSpeedrun, guide.status, guide.playtested],
+    [routeStyle, profileKey, quests, guide.status, guide.playtested],
   );
 
   const slug = guide.slug;
@@ -178,7 +176,7 @@ export function GuideReader({
     [progress, quests, stepById, guide.steps],
   );
 
-  // Reset reveals when the list rules change (e.g. Balanced ↔ Speedrun), not on every tick.
+  // Reset reveals when the list rules change, not on every tick.
   useEffect(() => setRevealed(new Set()), [rulesKey, slug]);
 
   const storedCurrent = useCurrentStepId(slug);
@@ -490,7 +488,6 @@ export function GuideReader({
   // Stats. Header ratio includes steps hidden only because Hide done is on.
   const visibleSteps = useMemo(() => guide.steps.filter((s) => vis.step(s).visible), [guide, vis, hiddenSig]); // eslint-disable-line react-hooks/exhaustive-deps
   const countsStep = useCallback((s: Step) => countsInProgress(progress.requirement(s, quests)), [progress, quests]);
-  const bonusHidden = guide.steps.filter((s) => s.bonus && vis.step(s).reason === "speedrun").length;
   const sectionPositions = useMemo(
     () => blocks.map((_, i) => ({ index: i + 1, total: blocks.length })),
     [blocks],
@@ -590,10 +587,8 @@ export function GuideReader({
           <GuideHeader
             guide={guide}
             index={index}
-            insights={insights}
             done={completion?.done}
             total={completion?.total}
-            bonusHidden={bonusHidden}
             expectedLevel={(currentStep && simByStep?.get(currentStep.id)?.level) ?? currentStep?.sim?.[routeStyle]?.level}
             onJumpCurrent={jumpToCurrent}
             hideDone={engine ? (progressProfile?.options.hideDone ?? false) : undefined}

@@ -15,7 +15,7 @@ export { applyXpMods, grindKillXpForGap, initialRestedPool, killPercentMultiplie
 export type { ApplyXpModsCtx, ApplyXpModsResult, GrindKillCtx, XpMods } from "./mods.ts";
 
 export const TOTAL_XP_1_TO_60 = 4084700;
-export const ROUTES: readonly RouteStyle[] = ["balanced", "speedrun"];
+export const ROUTES: readonly RouteStyle[] = ["balanced"];
 
 /** Same override ids as `web/scripts/build-data.ts` (`XP_CORRECT_QUESTS`). */
 const XP_CORRECT_QUESTS = new Set([421, 8410]);
@@ -58,7 +58,7 @@ export function dungeonMode(step: Step): "on" | "off" | "any" {
 
 export function stepRoutes(step: Step): RouteStyle[] {
   if (step.routes && step.routes.length) return step.routes;
-  return step.bonus ? ["balanced"] : ["balanced", "speedrun"];
+  return ["balanced"];
 }
 
 export function stepVisibleDungeonsOff(step: Step, mode: RouteStyle): boolean {
@@ -694,7 +694,6 @@ export interface LevelingChain {
   title: string;
   /**
    * Canonical play order for XP simulation and integrity.
-   * This is the speedrun list from `routeChains.ts`.
    */
   packs: string[];
   /** How this chain was discovered from pack endings. */
@@ -704,7 +703,7 @@ export interface LevelingChain {
 export const LEVELING_CHAINS: readonly LevelingChain[] = ROUTE_CHAINS.map((chain) => ({
   id: chain.id,
   title: chain.title,
-  packs: [...chain.packs.speedrun],
+  packs: [...chain.packs.balanced],
   handoff: chain.handoff,
 }));
 
@@ -1018,8 +1017,8 @@ export function formatReportMarkdown(report: SimReport): string {
   lines.push("");
   lines.push("## Shared-pack worst case (lowest arrival)");
   lines.push("");
-  lines.push("| pack | balanced | speedrun | arrivals |");
-  lines.push("| --- | --- | --- | --- |");
+  lines.push("| pack | lowest | arrivals |");
+  lines.push("| --- | --- | --- |");
   for (const pack of Object.keys(report.worstCaseChain).sort()) {
     const w = report.worstCaseChain[pack]!;
     const arr = report.arrivalLevels[pack];
@@ -1027,7 +1026,7 @@ export function formatReportMarkdown(report: SimReport): string {
       Object.entries(arr?.[mode] ?? {})
         .map(([ch, lv]) => `${ch} ${lv.toFixed(2)}`)
         .join(", ");
-    lines.push(`| ${pack} | ${w.balanced ?? "—"} | ${w.speedrun ?? "—"} | bal: ${fmt("balanced")}; spd: ${fmt("speedrun")} |`);
+    lines.push(`| ${pack} | ${w.balanced ?? "—"} | ${fmt("balanced")} |`);
   }
   lines.push("");
   lines.push("## Pack end vs declared range");

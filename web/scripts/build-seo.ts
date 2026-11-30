@@ -22,7 +22,7 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `;
 
 const DEFAULT_DESCRIPTION =
-  "Free, fan-made Horde 1–60 leveling routes for WoW Forever: Balanced and Speedrun paces, maps, quest details and class tips.";
+  "Free, fan-made Horde 1–60 leveling route for WoW Forever: every starting zone, solo or with dungeons, maps, quest details and class tips.";
 
 export interface SeoPage {
   /** Path beginning with `/`. `/` is the homepage. */
@@ -64,12 +64,12 @@ export const STATIC_PAGES: readonly SeoPage[] = [
   {
     path: "/horde",
     title: "Horde 1–60 · The Forever Project",
-    description: "Pick a Horde race and follow the Balanced or Speedrun route from level 1 to 60.",
+    description: "Pick a Horde race and follow the route from level 1 to 60.",
   },
   {
     path: "/overview",
     title: "Route overview · The Forever Project",
-    description: "The Horde route from 1 to 60: zones, level brackets, and where the Balanced and Speedrun lines go.",
+    description: "The Horde route from 1 to 60: zones, level brackets, and where the starting zones join.",
   },
   {
     path: "/gold",
@@ -87,7 +87,7 @@ export function guidePage(guide: GuideMeta): SeoPage {
   const description =
     guide.subgroup === "Dungeons"
       ? `Dungeon guide: ${guide.displayName}. Optional dungeon steps for the Horde route on WoW Forever.`
-      : `Horde ${guide.minLevel}–${guide.maxLevel} guide: ${guide.displayName}. Balanced and Speedrun routes for WoW Forever.`;
+      : `Horde ${guide.minLevel}–${guide.maxLevel} guide: ${guide.displayName}. Solo route and dungeons for WoW Forever.`;
   return { path: `/guide/${guide.slug}`, title, description };
 }
 

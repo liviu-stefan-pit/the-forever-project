@@ -33,7 +33,7 @@ describe("timeline line", () => {
 
   it("starts at 1 and falls back to the guide's own range without sim data", () => {
     expect(plannedLevels(index, slugs, "balanced")).toEqual([1, 12.4, 19.9, 31, 42, 50.1, 60]);
-    expect(plannedLevels(index, slugs, "speedrun")).toEqual([1, 12, 20, 30, 42, 50, 60]);
+    expect(plannedLevels({ ...index, entries: index.entries!.map(({ startLevel: _, ...e }) => e) }, slugs, "balanced")).toEqual([1, 12, 20, 30, 42, 50, 60]);
   });
 
   it("keeps reached levels above the current region and the rest below it", () => {
@@ -103,7 +103,6 @@ describe("branches", () => {
   it("shows the simulated range, else the guide's own", () => {
     const i: GuideIndex = { ...index, entries: [{ ...entry("a", 1, 1.1), maxLevel: 12, endLevel: { balanced: 14.3 } }] };
     expect(levelRange(i, "a", "balanced")).toBe("1–14");
-    expect(levelRange(i, "a", "speedrun")).toBe("1–12");
     expect(levelRange(i, "zzz", "balanced")).toBeUndefined();
   });
 });

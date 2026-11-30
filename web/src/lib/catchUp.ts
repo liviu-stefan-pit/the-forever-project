@@ -112,7 +112,7 @@ export function catchUpPlan(steps: readonly Step[], profile: Profile, quests: Qu
 }
 
 /**
- * Every quest on a character's route: the guides of its chain on both Balanced and Speedrun
+ * Every quest on a character's route: the guides of its chain
  * (`chainSlugs`), found through the index's step ids and `quest-steps.json`, so no guide has to load.
  */
 export function routeQuestIds(

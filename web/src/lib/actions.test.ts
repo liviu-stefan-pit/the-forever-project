@@ -75,8 +75,6 @@ describe("misc helpers", () => {
   it("hides bonus steps only in Speedrun mode (P6 default visibility)", () => {
     const bonus = guide.steps.find((s) => s.bonus) as Step;
     expect(defaultStepVisibility(bonus, { routeStyle: "balanced" })).toEqual({ visible: true });
-    expect(defaultStepVisibility(bonus, { routeStyle: "speedrun" })).toEqual({ visible: false, reason: "speedrun" });
-    expect(defaultStepVisibility(guide.steps[0]!, { routeStyle: "speedrun" }).visible).toBe(true);
   });
 
   it("in-memory progress reducer toggles, bulk-sets and keeps the cursor", () => {

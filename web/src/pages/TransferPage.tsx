@@ -80,7 +80,7 @@ export function TransferPage() {
         <p className="text-lg font-semibold">{payload.name}</p>
         <p className="text-muted">
           {payload.race} {payload.cls}
-          {payload.level ? ` · level ${payload.level}` : ""} · {payload.route === "speedrun" ? "Speedrun" : "Balanced"}
+          {payload.level ? ` · level ${payload.level}` : ""}
           {payload.opt.d ? " · dungeons on" : ""}
         </p>
         <p>{doneCount.toLocaleString()} steps done</p>

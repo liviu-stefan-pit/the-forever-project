@@ -4,7 +4,7 @@
  *   node --experimental-strip-types scripts/xp-gate.ts [--data DIR]
  *   npm run xp:gate            (after `npm run data`)
  *
- * Walks every leveling chain (each start, balanced and speedrun) with the same XP simulator and
+ * Walks every leveling chain (each start) with the same XP simulator and
  * tables as `xp-sim.ts`, and checks each pack's simulated end level:
  *
  * - a pack with a next pack must end at ≥ next pack minLevel − HANDOFF_SLACK,

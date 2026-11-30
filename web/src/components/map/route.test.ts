@@ -83,7 +83,7 @@ describe("mapMarkers", () => {
       ],
       stops: [stop({ n: 1, x: 10, y: 10, steps: ["a"] }), stop({ n: 2, x: 30, y: 30, steps: ["c"] })],
     };
-    const markers = mapMarkers(section, "balanced");
+    const markers = mapMarkers(section);
     expect(markers.map((m) => [m.x, m.y])).toEqual([
       [10, 10],
       [30, 30],
@@ -93,16 +93,6 @@ describe("mapMarkers", () => {
       [20, 20],
       [30, 30],
     ]);
-  });
-
-  it("drops bonus-only stops in speedrun mode and keeps mixed/quest stops", () => {
-    const bonus = durotar.stops.find((s) => s.kinds.length === 1 && s.kinds[0] === "bonus");
-    expect(bonus?.n).toBe(6);
-    expect(mapMarkers(durotar, "balanced").some((s) => s.n === 6)).toBe(true);
-    expect(mapMarkers(durotar, "speedrun").some((s) => s.n === 6)).toBe(false);
-    expect(mapMarkers(durotar, "speedrun").map((s) => s.n)).toEqual(
-      durotar.stops.filter((s) => !(s.kinds.length === 1 && s.kinds[0] === "bonus") && !(s.x === 0 && s.y === 0)).map((s) => s.n),
-    );
   });
 });
 

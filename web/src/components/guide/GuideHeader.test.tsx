@@ -34,7 +34,7 @@ function guide(over: Partial<Guide> = {}): Guide {
     minLevel: 1,
     maxLevel: 12,
     next: "silverpine-11-15",
-    nextByRoute: { speedrun: "barrens-12-20", balanced: "silverpine-11-15" },
+    nextByRoute: { balanced: "silverpine-11-15" },
     zones: ["Tirisfal Glades"],
     source: "builtin",
     sections: [],
@@ -50,7 +50,7 @@ function guide(over: Partial<Guide> = {}): Guide {
   };
 }
 
-function render(opts: { routeStyle: "speedrun" | "balanced"; done?: number; total?: number; g?: Guide }) {
+function render(opts: { routeStyle: "balanced"; done?: number; total?: number; g?: Guide }) {
   return renderToStaticMarkup(
     createElement(
       MemoryRouter,
@@ -62,8 +62,6 @@ function render(opts: { routeStyle: "speedrun" | "balanced"; done?: number; tota
           children: createElement(GuideHeader, {
             guide: opts.g ?? guide(),
             index,
-            insights: undefined,
-            bonusHidden: 0,
             done: opts.done,
             total: opts.total,
             onJumpCurrent: () => {},
@@ -75,15 +73,9 @@ function render(opts: { routeStyle: "speedrun" | "balanced"; done?: number; tota
 }
 
 describe("GuideHeader next guide", () => {
-  it("links Tirisfal to Silverpine on speedrun and labels it with the loaded display name", () => {
-    const markup = render({ routeStyle: "speedrun", done: 0, total: 95 });
-    expect(markup).toContain("Next guide: Silverpine Forest 11-15");
-    expect(markup).toContain('href="/guide/silverpine-11-15"');
-  });
-
   it("highlights the next-guide link when the visible route is complete", () => {
-    const done = render({ routeStyle: "speedrun", done: 95, total: 95 });
-    const open = render({ routeStyle: "speedrun", done: 10, total: 95 });
+    const done = render({ routeStyle: "balanced", done: 95, total: 95 });
+    const open = render({ routeStyle: "balanced", done: 10, total: 95 });
     expect(done).toContain("bg-bronze-500/25");
     expect(open).not.toContain("bg-bronze-500/25");
   });

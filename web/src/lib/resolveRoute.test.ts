@@ -26,7 +26,6 @@ function goto(x: number, y: number, extra: { hidden?: boolean; mapId?: number } 
 const steps: Step[] = [
   step("both"),
   step("bal-only", { routes: ["balanced"] }),
-  step("speed-only", { routes: ["speedrun"] }),
   step("legacy-bonus", { bonus: { questIds: [1], xp: 100, why: "near" } }),
   step("dng", { dungeon: { name: "Test Dungeon" } }),
   step("dng-alt", { dungeonsOff: true, alternativeTo: ["dng"] }),
@@ -39,21 +38,8 @@ const steps: Step[] = [
 const ids = (r: ReturnType<typeof resolveRoute>) => r.steps.map((s) => s.id);
 
 describe("resolveRoute: routes", () => {
-  it("balanced keeps both + balanced-only + legacy bonus, drops speedrun-only", () => {
-    const r = resolveRoute(steps, { route: "balanced", dungeons: false });
-    expect(ids(r)).toEqual(["both", "bal-only", "legacy-bonus", "dng-alt", "warrior", "tank", "troll-filter", "opt"]);
-    expect(r.hidden["speed-only"]).toBe("route");
-  });
-
-  it("speedrun keeps both + speedrun-only, drops balanced-only and legacy bonus", () => {
-    const r = resolveRoute(steps, { route: "speedrun", dungeons: false });
-    expect(ids(r)).toContain("speed-only");
-    expect(ids(r)).not.toContain("bal-only");
-    expect(r.hidden["legacy-bonus"]).toBe("speedrun");
-  });
-
   it("numbers resolved steps 1..n", () => {
-    const r = resolveRoute(steps, { route: "speedrun", dungeons: true });
+    const r = resolveRoute(steps, { route: "balanced", dungeons: true });
     expect(r.steps.map((s) => s.routeIndex)).toEqual(r.steps.map((_, i) => i + 1));
   });
 });
@@ -73,9 +59,9 @@ describe("resolveRoute: dungeon toggle", () => {
   });
 
   it("toggling off→on→off returns the identical route", () => {
-    const off1 = ids(resolveRoute(steps, { route: "speedrun", dungeons: false }));
-    const on = ids(resolveRoute(steps, { route: "speedrun", dungeons: true }));
-    const off2 = ids(resolveRoute(steps, { route: "speedrun", dungeons: false }));
+    const off1 = ids(resolveRoute(steps, { route: "balanced", dungeons: false }));
+    const on = ids(resolveRoute(steps, { route: "balanced", dungeons: true }));
+    const off2 = ids(resolveRoute(steps, { route: "balanced", dungeons: false }));
     expect(off2).toEqual(off1);
     expect(on).not.toEqual(off1);
     // Non-dungeon steps are identical in both directions.
@@ -128,7 +114,6 @@ describe("resolveRoute: tips, hooks, elites", () => {
       tip({ text: "any" }),
       tip({ text: "tank", roles: ["tank"] }),
       tip({ text: "mage", classes: ["Mage"] }),
-      tip({ text: "speed", kind: "speed", routes: ["speedrun"] }),
       tip({ text: "dng", dungeons: true }),
     ],
     professionHooks: [hook({ profession: "Cooking" }), hook({ profession: "Skinning", verified: false })],
@@ -138,8 +123,8 @@ describe("resolveRoute: tips, hooks, elites", () => {
   it("filters tips by role/class/route/dungeons", () => {
     const [s] = resolveRoute([rich], { route: "balanced", dungeons: false, cls: "Warrior", role: "tank" }).steps;
     expect(s!.tips!.map((t) => t.text)).toEqual(["any", "tank"]);
-    const [m] = resolveRoute([rich], { route: "speedrun", dungeons: true, cls: "Mage", role: "dps" }).steps;
-    expect(m!.tips!.map((t) => t.text)).toEqual(["any", "mage", "speed", "dng"]);
+    const [m] = resolveRoute([rich], { route: "balanced", dungeons: true, cls: "Mage", role: "dps" }).steps;
+    expect(m!.tips!.map((t) => t.text)).toEqual(["any", "mage", "dng"]);
   });
 
   it("no character = every role/class tip", () => {
@@ -170,13 +155,13 @@ describe("resolveRoute: tips, hooks, elites", () => {
   });
 
   it("tipApplies treats missing filters as everyone", () => {
-    expect(tipApplies({}, { route: "speedrun", dungeons: true, cls: "Rogue", role: "dps" })).toBe(true);
+    expect(tipApplies({}, { route: "balanced", dungeons: true, cls: "Rogue", role: "dps" })).toBe(true);
   });
 });
 
 describe("Guest and profile evaluators share one rule set", () => {
   it("guest (default evaluator) == profile with no character, for every route × dungeons", () => {
-    for (const route of ["balanced", "speedrun"] as const) {
+    for (const route of ["balanced"] as const) {
       for (const dungeons of [false, true]) {
         const guest = createDefaultEvaluator(route, { dungeons });
         const prof = createProfileEvaluator({ routeStyle: route, dungeons });
@@ -186,8 +171,8 @@ describe("Guest and profile evaluators share one rule set", () => {
   });
 
   it("resolver == profile evaluator", () => {
-    const vis = createProfileEvaluator({ race: "Orc", cls: "Warrior", role: "tank", routeStyle: "speedrun", dungeons: true });
-    const r = resolveRoute(steps, { route: "speedrun", dungeons: true, race: "Orc", cls: "Warrior", role: "tank" });
+    const vis = createProfileEvaluator({ race: "Orc", cls: "Warrior", role: "tank", routeStyle: "balanced", dungeons: true });
+    const r = resolveRoute(steps, { route: "balanced", dungeons: true, race: "Orc", cls: "Warrior", role: "tank" });
     expect(ids(r)).toEqual(steps.filter((s) => vis.step(s).visible).map((s) => s.id));
   });
 });
@@ -195,17 +180,17 @@ describe("Guest and profile evaluators share one rule set", () => {
 describe("visibleRoutePolyline", () => {
   const route = [
     step("a", { actions: [goto(10, 10), goto(20, 20, { hidden: true })] }),
-    step("b", { routes: ["balanced"], actions: [goto(30, 30)] }),
+    step("b", { dungeon: { name: "X" }, actions: [goto(30, 30)] }),
     step("c", { actions: [goto(20, 20), goto(40, 40), goto(0, 0), goto(50, 50, { mapId: 2 })] }),
   ];
   it("keeps hidden waypoints, drops filtered steps, placeholders, other maps, consecutive dupes", () => {
-    const vis = createProfileEvaluator({ routeStyle: "speedrun" });
+    const vis = createProfileEvaluator({ routeStyle: "balanced" });
     expect(visibleRoutePolyline(route, 1, (s) => vis.step(s).visible)).toEqual([
       { x: 10, y: 10 },
       { x: 20, y: 20 },
       { x: 40, y: 40 },
     ]);
-    const bal = createProfileEvaluator({ routeStyle: "balanced" });
+    const bal = createProfileEvaluator({ routeStyle: "balanced", dungeons: true });
     expect(visibleRoutePolyline(route, 1, (s) => bal.step(s).visible)).toHaveLength(5);
   });
 });
@@ -227,6 +212,7 @@ describe("pins derived from quests", () => {
   it("questPins: givers, turn-ins and objectives (no placeholders, no rep)", () => {
     expect(questPins(q).map((p) => `${p.kind}:${p.id}`)).toEqual(["start:100", "end:101", "mob:200", "mob:200", "object:300"]);
   });
+
   it("stepPins: accept→start, turnin→end, complete→objective, filtered by map", () => {
     const s = step("s", {
       actions: [

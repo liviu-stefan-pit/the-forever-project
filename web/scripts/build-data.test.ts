@@ -163,7 +163,6 @@ describe("breadcrumbWarnings", () => {
           steps: [
             step("s1", { actions: [{ type: "accept", questId: 2, label: "T" }], routes: ["balanced"] }),
             step("s2", { actions: [{ type: "turnin", questId: 1, label: "B" }], routes: ["balanced"] }),
-            step("s3", { actions: [{ type: "accept", questId: 1, label: "B" }, { type: "accept", questId: 2, label: "T" }], routes: ["speedrun"] }),
             step("s4", { actions: [{ type: "accept", questId: 5, label: "gone" }] }),
           ],
         },
@@ -175,8 +174,6 @@ describe("breadcrumbWarnings", () => {
       "[breadcrumb] missing: quest 5 breadcrumbFor 999 is not in Questie",
       "[breadcrumb] order: g balanced accepts 2 before turnin of breadcrumb 1",
       "[breadcrumb] open: g balanced accepts 5 (breadcrumbFor 999) but never turns it in",
-      "[breadcrumb] open: g speedrun accepts 1 (breadcrumbFor 2) but never turns it in",
-      "[breadcrumb] open: g speedrun accepts 5 (breadcrumbFor 999) but never turns it in",
     ]);
   });
 });
@@ -198,10 +195,9 @@ describe("skippedQuestSummary", () => {
     const skips = [
       { questId: 6135, route: "balanced", reason: "cascade" },
       { questId: 4810, route: "balanced", reason: "missing" },
-      { questId: 4810, route: "speedrun", reason: "missing" },
       { questId: 6135, route: "balanced", reason: "cascade" },
     ];
-    expect(skippedQuestSummary(skips)).toBe("4810 (missing), 6135 (cascade; balanced only)");
+    expect(skippedQuestSummary(skips)).toBe("4810 (missing), 6135 (cascade)");
     expect(skippedQuestSummary([])).toBe("");
   });
 });
@@ -327,7 +323,7 @@ describe("loadMapZoneAssets", () => {
 
 describe("buildData", () => {
   const good = pack("horde-1-12", [1, 12], [
-    step("p:1", { actions: [{ type: "goto", at: at(40, 60) }, { type: "accept", questId: 100, label: "Old Quest" }], routes: ["balanced", "speedrun"] }),
+    step("p:1", { actions: [{ type: "goto", at: at(40, 60) }, { type: "accept", questId: 100, label: "Old Quest" }], routes: ["balanced"] }),
     step("p:2", { actions: [{ type: "goto", at: at(41, 61) }, { type: "accept", questId: 79953, label: "book" }] }),
     step("p:3", { actions: [{ type: "goto", at: at(42, 62) }, { type: "accept", questId: 95000, label: "new" }], routes: ["balanced"] }),
     step("p:4", { actions: [{ type: "goto", at: at(50, 50, "Orgrimmar", 1454) }], tags: { dungeonId: "rfc", forever: true } as Step["tags"], dungeon: { name: "Ragefire Chasm", instanceId: 2437 } }),
@@ -351,7 +347,7 @@ describe("buildData", () => {
       ["horde-1-12", "leveling", "guides/horde-1-12.json", "research/horde-1-20/p.json"],
       ["horde-dungeons", "dungeons", "guides/horde-dungeons.json", "research/dungeons/d.json"],
     ]);
-    expect(m.packs[0]!.routes).toEqual({ balanced: 3, speedrun: 2 });
+    expect(m.packs[0]!.routes).toEqual({ balanced: 3 });
     expect(m.stats).toEqual({ strippedSteps: 1, forcedUnverified: 1, hooksJoined: 1, hooksSkipped: 0 });
     expect(read<DataManifest>(out, "manifest.json").byLevel.map((b) => b.label)).toEqual(["1-12", "13-60"]);
 
@@ -377,7 +373,7 @@ describe("buildData", () => {
         minLevel: 1,
         maxLevel: 12,
         // No authored minutes: 1.5 min a step; one step is on Balanced only.
-        minutes: { balanced: 3, speedrun: 2 },
+        minutes: { balanced: 3 },
         minutesEstimated: true,
         // No `status` in the pack: experimental.
         status: "experimental",
@@ -430,7 +426,7 @@ describe("buildData", () => {
     ]);
     const out = () => mkdtempSync(join(tmpdir(), "pf-out-"));
     expect(() => buildData({ research: writeResearch({ "a.json": a, "b.json": b, "dungeons/d.json": d }), out: out(), questDb: db })).toThrow(
-      /duplicate turn-in check \(leveling packs\) failed: 1 quest\(s\)[\s\S]*\[balanced\] quest 193 turned in by horde-20-40 \(a:1\) and horde-40-60 \(b:1\)[\s\S]*\[speedrun\] quest 193/,
+      /duplicate turn-in check \(leveling packs\) failed: 1 quest\(s\)[\s\S]*\[balanced\] quest 193 turned in by horde-20-40 \(a:1\) and horde-40-60 \(b:1\)/,
     );
     expect(buildData({ research: writeResearch({ "a.json": a, "dungeons/d.json": d }), out: out(), questDb: db }).packs).toHaveLength(2);
   });

@@ -310,20 +310,11 @@ describe("mixed-step regressions", () => {
       routes: ["balanced"],
       actions: [{ type: "turnin", questId: 425, label: "T" }],
     });
-    const speedOnly = step({
-      id: "g:spd",
-      n: 1,
-      routes: ["speedrun"],
-      actions: [{ type: "accept", questId: 425, label: "Ivar" }],
-    });
     const logged = profile({ questLog: [], questLogSyncedAt: "2026-01-01T00:00:00.000Z" });
     const route = { route: "balanced" as const, steps: [acceptBal, completeStep, turnin] };
     expect(stepStatus(logged, turnin, () => [], undefined, route).status).toBe("open");
     expect(stepStatus(logged, completeStep, () => [], undefined, route).status).toBe("open");
     expect(closestPriorAcceptStepId(425, turnin.id, route)).toBe(acceptBal.id);
-    expect(
-      stepStatus(logged, turnin, () => [], undefined, { route: "balanced", steps: [speedOnly, turnin] }).status,
-    ).toBe("blocked");
     expect(
       stepStatus(logged, turnin, () => [], undefined, { route: "balanced", steps: [turnin, acceptBal] }).status,
     ).toBe("blocked");
@@ -468,24 +459,12 @@ describe("mixed-step regressions", () => {
       routes: ["balanced"],
       actions: [{ type: "accept", questId: 425, label: "Ivar" }],
     });
-    const otherRouteTurnin = step({
-      id: "g:spd",
-      n: 1,
-      routes: ["speedrun"],
-      actions: [{ type: "turnin", questId: 91921, label: "Quinn" }],
-    });
     const logged = profile({ questLog: [], questLogSyncedAt: "2026-01-01T00:00:00.000Z" });
     const route = { route: "balanced" as const, steps: [prereqAccept, acceptFollow] };
     expect(stepStatus(logged, acceptFollow, () => [], { 425: ivarInfo() }, route)).toEqual({
       status: "blocked",
       missing: [91921],
     });
-    expect(
-      stepStatus(logged, acceptFollow, () => [], { 425: ivarInfo() }, {
-        route: "balanced",
-        steps: [otherRouteTurnin, acceptFollow],
-      }),
-    ).toEqual({ status: "blocked", missing: [91921] });
   });
 
   it("stepStatus: complete not in a known log is blocked; in_log but not ready stays open", () => {

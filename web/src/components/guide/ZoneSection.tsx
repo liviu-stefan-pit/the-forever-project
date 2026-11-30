@@ -68,8 +68,6 @@ export interface ZoneSectionProps {
 
 /** UI wording for hidden reasons (DESIGN.md §6); falls back to the engine's text. */
 const REASON_UI: Partial<Record<HiddenReason, string>> = {
-  speedrun: "not on the Speedrun route",
-  route: "Speedrun only",
   dungeons: "hidden because dungeons are off",
 };
 

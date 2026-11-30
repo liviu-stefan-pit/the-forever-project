@@ -61,7 +61,7 @@ function questActionIds(step: Step): number[] {
 
 function stepRoutes(step: Step): RouteStyle[] {
   if (step.routes && step.routes.length) return step.routes;
-  return step.bonus ? ["balanced"] : ["balanced", "speedrun"];
+  return ["balanced"];
 }
 
 function guideRoutes(steps: readonly Step[]): { routes: RouteStyle[]; split: boolean } {

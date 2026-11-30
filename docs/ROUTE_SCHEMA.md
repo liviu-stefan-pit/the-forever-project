@@ -21,10 +21,9 @@ them are in [ROUTE_FILES.md](ROUTE_FILES.md).
 
 | Field | Meaning |
 |---|---|
-| `routes` | `["balanced"]`, `["speedrun"]` or both. Default: legacy `bonus` steps → balanced only, everything else → both. Speedrun is its own optimized line, not "balanced minus bonus". |
 | `dungeon` | `{ name, instanceId?, levels? }`: dungeon content, shown only when `Profile.options.dungeons` is on. |
 | `dungeonsOff` | Open-world alternative, shown only when dungeons are off. Cannot be combined with `dungeon`. |
-| `dungeonsOffRoutes` | `["balanced"]`, `["speedrun"]` or both. When dungeons are on, hide this step only on these route styles (subject to `routes` when dungeons are off). |
+| `dungeonsOffRoutes` | `["balanced"]`: hide this step while dungeons are on. |
 | `tags.dungeonPart` | `pickup` \| `prep` \| `run` \| `turnin`. Labels a step's place in a dungeon detour. Does not affect visibility. |
 | `alternativeTo` | Step ids this one replaces when the toggle flips (QA / docs). |
 | `classes`, `roles` | Show only for these classes / roles (`tank`, `healer`, `dps`). The v1 race/class `filter` still works. |
@@ -41,7 +40,7 @@ reason, secondary, levelingPlan: milestones tied to stepIds or levels, sources, 
 
 ## Profile
 
-`routeStyle: "balanced" | "speedrun"` (legacy `"lean"` is migrated to `"speedrun"` on load and import),
+`routeStyle: "balanced"` (there is one route; saved `"lean"` / `"speedrun"` profiles move onto it),
 `role?`, `professions?`, `options.dungeons?` (missing = off).
 
 `Guide.nextByRoute` and `RoutePack.nextByRoute` are optional successors per route style. `next` stays the balanced default. `Step.simDungeons` has the same shape as `sim` and comes from a dungeons-on walk; solo `sim` stays the dungeons-off case, and the reader uses `simDungeons` when `Profile.options.dungeons` is on. `Profile.options.xpMods` (`XpMods`: Well Fed, rested policy, Legacy Well Rested rank, Sleeping Bag) is optional. When it is missing or every toggle is off, the reader keeps the baked worst-case sim. These fields are declared in `contracts/schema.ts`.
@@ -51,7 +50,7 @@ reason, secondary, levelingPlan: milestones tied to stepIds or levels, sources, 
 ```ts
 import { resolveRoute } from "web/src/lib/resolveRoute";
 const { steps, hidden } = resolveRoute(allSteps, {
-  route: "speedrun", dungeons: false, race: "Orc", class: "Warrior", role: "tank", professions: ["Mining", "Blacksmithing"],
+  route: "balanced", dungeons: false, race: "Orc", class: "Warrior", role: "tank", professions: ["Mining", "Blacksmithing"],
 });
 ```
 
@@ -75,8 +74,7 @@ against the JSON Schema in `web/src/data/routeSchema.test.ts`. A trimmed step:
     { "type": "goto", "at": { "mapId": 1411, "x": 40, "y": 60, "zone": "Example Zone", "exact": true } },
     { "type": "accept", "questId": 900001, "label": "Example Quest A" }
   ],
-  "routes": ["balanced", "speedrun"],
-  "tips": [{ "kind": "speed", "text": "…", "roles": ["dps"], "routes": ["speedrun"], "sources": [{ "url": "https://…", "label": "…" }], "verified": false }],
+  "tips": [{ "kind": "speed", "text": "…", "roles": ["dps"], "sources": [{ "url": "https://…", "label": "…" }], "verified": false }],
   "professionHooks": [{ "profession": "Cooking", "itemId": 900100, "qty": 5, "skillTarget": 50, "npc": { "id": 900200, "name": "…", "zone": "…", "x": 41.5, "y": 61.2 }, "note": "…", "sources": [], "verified": false }],
   "sources": [{ "url": "https://…", "label": "…" }], "verified": false
 }
