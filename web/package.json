@@ -17,6 +17,8 @@
     "data": "node --experimental-strip-types scripts/build-data.ts && node --experimental-strip-types scripts/build-addon-data.ts --data public/data --with-site",
     "addon:data": "node --experimental-strip-types scripts/build-addon-data.ts",
     "addon:results": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/addon-results.ts",
+    "addon:link": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/addon-link.ts",
+    "addon:unlink": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/addon-link.ts --remove",
     "addon:install": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/addon-install.ts",
     "xp:sim": "node --experimental-strip-types scripts/xp-sim.ts",
     "xp:gate": "node --experimental-strip-types scripts/xp-gate.ts",

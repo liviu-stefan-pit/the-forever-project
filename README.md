@@ -49,6 +49,7 @@ it into `World of Warcraft\_forever_\Interface\AddOns\`.
 |---|---|---|
 | **GuideWebExport** | [GuideWebExport.zip](https://github.com/liviu-stefan-pit/the-forever-project/releases/download/guidewebexport-latest/GuideWebExport.zip) | Exports your character's progress (completed quests, quest log, level, professions, gold, gear and more) to its SavedVariables file. Upload that file on the site's **Profile** page to tick off what you have already done. [README](addon/GuideWebExport/README.md) |
 | **AdventureLog** | [AdventureLog.zip](https://github.com/liviu-stefan-pit/the-forever-project/releases/download/adventurelog-latest/AdventureLog.zip) | Keeps a diary of one character while you play (where you go, quests, XP, loot, kills, deaths, time) so recorded play can improve the guides. [README](addon/AdventureLog/README.md) |
+| **ForeverGuide** | not released yet | The Horde 1-40 guide inside the game, with an arrow. [README](addon/ForeverGuide/README.md) |
 
 Neither addon sends anything anywhere. They write only to WoW's SavedVariables (and, for AdventureLog's
 export script, a local folder on your PC). Nothing is uploaded unless you upload it yourself.

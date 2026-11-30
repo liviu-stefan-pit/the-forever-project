@@ -1,160 +1,137 @@
-# ForeverGuide: the in-game tests
+# ForeverGuide: the game tests
 
-One round, after the last phase is built. You need no technical knowledge and nothing has to be copied, typed over or
-photographed: a small window in the game asks one thing at a time and writes the answers to a file. Claude reads the file.
+<!-- Made from addon/ForeverGuide_Test/Script.lua: lua5.1 addon/ForeverGuide_Test/tests/script.lua --write -->
 
-## 1. Install (once)
+**6 sessions, about 70 minutes** (12 more if you have the optional characters). You create **2 new characters**. Nothing has to be copied or
+photographed: a small window in the game shows these same steps, one at a time, and writes your answers to a file that Claude reads.
+
+## Before you start
 
 1. Close the game.
-2. Ask Claude to "install the test addon", or run this in the project's `web` folder:
+2. If Claude has not linked the addon to the game yet, run this in the project's `web` folder: `npm run addon:link`
+3. Start the game. On the character screen click **AddOns** and tick every line that starts with **ForeverGuide**.
+   If they are marked as out of date, also tick *Load out of date AddOns*.
+4. Switch off other leveling guides for the test, so that only one arrow is on the screen.
 
-   ```powershell
-   npm run addon:install
-   ```
+## How it works
 
-   It copies the ForeverGuide folders into the game and changes nothing else.
-3. Start the game. On the character screen click **AddOns** and make sure **ForeverGuide**, **ForeverGuide test recorder**
-   and the two **ForeverGuide test load** entries are ticked. If they are marked as out of date, also tick *Load out of
-   date AddOns*. Leave **ForeverGuide data: all guides** unticked; the other *ForeverGuide* lines stay ticked.
+- Log in with the character of the session. After a few seconds a window opens on the right: *Session 1, step 1 of 23*.
+  Not there? Type `/fgtest` and press Enter.
+- **Do** what it says. A question: click **Yes** or **No**. No question: it goes on by itself.
+- Nothing happens although you did it? Click **Does not work**. Cannot do it now? Click **Skip for now**. Neither stops the rest.
+- Something looks odd? Write a few words in the note line and press Enter.
+- At the end of a session click **Save** (the screen reloads), then log out. You can stop at any step and go on later.
 
-## 2. Which characters
+## Session 1: A Horde character you already have, level 12 to 39
 
-Any one of them is useful. The window leaves out what a character cannot do and says who else is needed.
+> About 40 minutes. Use an existing one, best one that knows two flight paths. Do not create one for this. Stand outdoors, near a town, with easy monsters and quest givers around.
 
-| Character | Why |
-|---|---|
-| **Any Horde character of level 6 or more** that knows two flight paths | Most checks. Start with this one |
-| **A Skyborne**, any level, best on Zephras Isle | How the game names the race, and positions on the island |
-| **A Horde character of level 36 or more** that can reach the Riverglades | Positions in the new zone |
+| Step | Do | You should see |
+|---|---|---|
+| 1 | Read this window. You can drag it. The X closes it, and `/fgtest` opens it again. | Can you read everything in this window? **Yes** / **No** |
+| 2 | Stand still and wait. Do not fight. The game may stop for an instant. | It goes on by itself after about half a minute. |
+| 3 | Look at the window of the guide on the left. Scroll it with the mouse wheel if there is more. If it is not there, type `/fg`. | Can you read it, and is it clear what to do next? **Yes** / **No** |
+| 4 | Read the last chat line of the test. It names the starting zone you played and the guide that fits you. | Are the starting zone and the guide right for this character? **Yes** / **No** |
+| 5 | Drag the red bar at the top of the guide's window to another place. | Did it go where you put it? **Yes** / **No** |
+| 6 | Drag the lower right corner of the guide's window: first as small as it gets, then bigger. | Did the text always fit, with no line over another? **Yes** / **No** |
+| 7 | In the guide's window click **Menu**, then click Window size a few times. | Did the window change its size, with all text readable? **Yes** / **No** |
+| 8 | In the guide's window click **Done**. When the next task is there, click **Back**. | Is the first task there again? **Yes** / **No** |
+| 9 | In the guide's window click **List**. Scroll it with the mouse wheel, then click **Close**. | Could you read the steps, and did it scroll and close? **Yes** / **No** |
+| 10 | Click the round bronze button at the minimap twice. Then right-click it and look at the menu. | Did the guide go and come back, and did a menu open? **Yes** / **No** |
+| 11 | Stand still outdoors. Turn, without walking, until the small arrow of your character on the minimap points straight up. | Does the bronze arrow at the top of the screen point right, with about 50 yd under it? **Yes** / **No** |
+| 12 | Stay there. Turn right, without walking, until the small arrow on the minimap points to the right. | Does the bronze arrow point straight up now, and did it turn smoothly? **Yes** / **No** |
+| 13 | Face about 30 yards of free ground. Walk where the bronze arrow points, stop at the word Here, then walk back 20 yards. | Did a check mark and Here appear, and go away when you left? **Yes** / **No** |
+| 14 | Read the text at the top of the screen, where the arrow was. | Does it send you to a zone on the other continent, without an arrow? **Yes** / **No** |
+| 15 | Walk or ride about 60 yards in any direction. | Does the arrow point at a place your guide would send you to now? **Yes** / **No** |
+| 16 | Talk to somebody who has a quest for you or takes one. Look at the guide's window. Then close theirs. | Did the guide's window say what to take or hand in there? **Yes** / **No** |
+| 17 | Talk to any innkeeper, vendor or quest giver. Keep the window open for three seconds, then close it. | It goes on by itself. |
+| 18 | Attack an easy monster. During the fight click **List** and **Menu** in the guide's window. | Did the window work, without a message that something was blocked? **Yes** / **No** |
+| 19 | Attack another easy monster and fight for a few seconds. | Was the fight smooth, without a stutter? **Yes** / **No** |
+| 20 | Attack an easy monster. During the fight type `/reload`. Then finish the fight and wait ten seconds. | Is the guide back, and was there no error message? **Yes** / **No** |
+| 21 | Play for about five minutes: take a quest, kill what it asks for, hand one in if you can. | Was the game smooth all the time? **Yes** / **No** |
+| 22 | Go to a flight master and fly anywhere. Leave this window open until you have landed. | Was the arrow gone in the air, and is it back now? **Yes** / **No** |
+| 23 | Only if a dungeon is near: walk just past its portal, wait two seconds, walk out again. Otherwise click **Skip for now**. | It goes on by itself. |
+| End | Click **Save**, then log out. | The window said *Finished* and which session comes next. |
 
-You do not have to make or level a character for this. A check without its character is reported as "not run".
+## Session 2: Create a new Orc Warrior
 
-## 3. Do the checks
+> About 25 minutes. Create a new character: Orc, Warrior, any name. Log in and skip the intro. You can delete it afterwards.
 
-1. Log in. After a few seconds the window **Check 1 of ...** opens on the right side. (Not there? Type `/fgtest` and
-   press Enter.) You can drag it.
-2. Do what it says. Then one of these happens:
-   - it asks a question: click **Yes** or **No**;
-   - it says "The addon sees by itself when it is done": just do it, the next check comes by itself. If you did it and
-     nothing happens, click **Does not work**.
-3. Cannot or do not want to do it now? **Skip for now**. Clicked wrong? **Previous check**. Something looks odd? Write it
-   in the **Note** line and press Enter.
-4. A check that fails never stops the rest. Go on with the next one.
-5. Stop whenever you like. Next time it goes on where you stopped.
+| Step | Do | You should see |
+|---|---|---|
+| 1 | Read this window. | Can you read everything in this window? **Yes** / **No** |
+| 2 | Look at the window of the guide on the left. Do not move yet. | Does it say Durotar 1-12 at the top, and tell you to go to Kaltunk? **Yes** / **No** |
+| 3 | Read the last chat line of the test. | Does it name Durotar? **Yes** / **No** |
+| 4 | Stand where you are. | It goes on by itself. |
+| 5 | Stand still and wait. | It goes on by itself after a few seconds. |
+| 6 | Read the guide's window again. | Is it clear what to do next, without knowing the addon? **Yes** / **No** |
+| 7 | Follow the arrow to Kaltunk, right in front of you. Talk to him, read, and close his window. Do not accept anything. | Did the guide stay on the same task? **Yes** / **No** |
+| 8 | Talk to Kaltunk again and accept his quest, Your Place In The World. Close his window. | Did the guide go on to the next task by itself? **Yes** / **No** |
+| 9 | Open your quest log with L, select Your Place In The World and abandon it. Wait until this window goes on (up to a minute and a half). | Does the guide tell you again to take that quest? **Yes** / **No** |
+| 10 | Talk to Kaltunk and accept the quest again. | Is the guide on the task after it again? **Yes** / **No** |
+| 11 | Follow the arrow to Gornek in the Den and hand the quest in. Do everything the guide names there. Keep his window open for a second after the last one. | Did the arrow stay until you closed the window, and then move on? **Yes** / **No** |
+| 12 | Follow the guide until you are level 3. It takes about ten minutes. | Did every step tick by itself, at the right moment? **Yes** / **No** |
+| End | Click **Save**, then log out. | The window said *Finished*. |
 
-**Saving.** The game writes answers to disk only when the screen reloads or you log out. Click **Save** now and then (the
-screen reloads for a moment, not while fighting, please) and log out normally at the end. If the game crashes, only the
-answers since the last Save are lost; the window asks them again.
+## Session 3: Create a new character of another Horde race
 
-## 4. Finish
+> About 5 minutes. Create a new Tauren, Undead or Troll, any class. A Skyborne is fine too. Log in and skip the intro. You can delete it afterwards.
 
-1. When the window says **Finished**, click **Save**. *Do those again* repeats what you skipped or what did not work.
-2. If it names another character that you have, log in with that one and go on.
-3. Log out of the game normally.
-4. Tell Claude: **tests done**. Nothing else is needed.
+| Step | Do | You should see |
+|---|---|---|
+| 1 | Read this window. | Can you read everything in this window? **Yes** / **No** |
+| 2 | Look at the top of the guide's window. Tauren: Mulgore. Undead: Tirisfal Glades. Troll: Durotar. Skyborne: Zephras Isle. | Does it name the right starting zone for your race? **Yes** / **No** |
+| 3 | Read the last chat line of the test. | Does it name that starting zone too? **Yes** / **No** |
+| 4 | Stand still and wait. | It goes on by itself after a few seconds. |
+| 5 | Read the guide's window. | Is it clear what to do first? **Yes** / **No** |
+| End | Click **Save**, then log out. | The window said *Finished*. |
 
-## 5. What each check asks
+## Session 4 (optional): A Skyborne on Zephras Isle
 
-By phase; later phases add theirs here. Everything in "by itself" needs no click: it runs a few seconds after login.
+> About 5 minutes. Use an existing Skyborne on the isle, or the new one of session 3 if you made a Skyborne. Otherwise skip this session.
 
-### Phases 0-3: the game client
+| Step | Do | You should see |
+|---|---|---|
+| 1 | Stand still outdoors on Zephras Isle. Turn, without walking, until the small arrow of your character on the minimap points straight up. | Does the bronze arrow point right, with about 50 yd under it? **Yes** / **No** |
+| End | Click **Save**, then log out. | The window said *Finished*. |
 
-| # | Check | Who | You do | Should happen |
-|---|---|---|---|---|
-| 1 | `p3b.window` This window | Everyone | Read the text | All of it is readable |
-| 2 | `p3.load.calm` Loading a piece of the guide | Any | Stand somewhere safe | Done by itself at once |
-| 3 | `p3.load.combat` Loading during a fight | Any | Fight an easy monster for a second or two | Done by itself, no stutter (write a note if there is one) |
-| 4 | `p3.taxi` Flying | Level 6+ | Take any flight, leave the window open | Done by itself when you land |
-| 5 | `p3.position.2521` Position on Zephras Isle | A Skyborne, or anyone there | Stand still outdoors on the isle | Done by itself |
-| 6 | `p3.position.2548` Position in the Riverglades | Horde level 36+, or anyone there | Stand still outdoors in the Riverglades | Done by itself |
+## Session 5 (optional): A Horde character of level 36 or more in the Riverglades
 
-By itself: client build (`p3.client`), guide and character (`p3.guide`), race tokens (`p3.races`, `p3.skyborne`), map sizes
-(`p3.rects.1-20`, `p3.rects.20-40`, `p3.rect.2548`, `p3.rect.2521`, `p3.rect.darkspear`), position (`p3.position.here`),
-client calls (`p3.api.*`), events (`p3.events`), minimap radius (`p3.minimap`), memory (`p3.memory`). Lua errors of the
-guide are collected the whole time. For the minimap reading the zoom jumps for an instant and goes back.
+> About 5 minutes. Use an existing one. If you have none, skip this session.
 
-### Phase 4: speed, memory and loading
+| Step | Do | You should see |
+|---|---|---|
+| 1 | Stand still outdoors in the Riverglades. Turn, without walking, until the small arrow of your character on the minimap points straight up. | Does the bronze arrow point right, with about 50 yd under it? **Yes** / **No** |
+| End | Click **Save**, then log out. | The window said *Finished*. |
 
-| # | Check | Who | You do | Should happen |
-|---|---|---|---|---|
-| 1 | `p4.load.login` Loading the guide at login | Horde | Wait a few seconds, out of combat | Done by itself: no step over 4 ms, 15 ms together |
-| 2 | `p4.memory` Memory with a guide in use | Horde, every character | Nothing | Done by itself: under 700 KB |
-| 3 | `p4.update` Update when nothing changed | Horde, every character | Stand still, quests in the log | Done by itself: under 0.02 ms |
-| 4 | `p4.frame` Worst frame while playing | Horde | Take, do and hand in quests, with a fight among them | No stutter; no frame over 4 ms |
-| 5 | `p4.load.calm` Loading a real guide | Horde | Stand somewhere safe | Done by itself: module and tables under 4 ms each |
-| 6 | `p4.load.combat` The same during a fight | Horde | Fight an easy monster | No stutter |
-| 7 | `p4.login.combat` Reload during a fight | Horde | Type `/reload` in a fight, then finish the fight | The guide loads only after the fight |
+## Session 6 (optional): A Horde character of level 40 or more
 
-By itself: the calls the fast ways need (`p4.api`; the slower ways are used when one is missing) and memory at login
-(`p4.memory.core`). Best on characters of about level 5, 15, 25 and 35: memory and update cost are asked on each.
+> About 2 minutes. Use an existing one. If you have none, skip this session.
 
-### Phase 5: who is playing and what to play next
+| Step | Do | You should see |
+|---|---|---|
+| 1 | The guide's window shows a web address. Click it, press Ctrl+C, and paste it into your browser. | Did a page of theforeverproject.app open? **Yes** / **No** |
+| End | Click **Save**, then log out. | The window said *Finished*. |
 
-| # | Check | Who | You do | Should happen |
-|---|---|---|---|---|
-| 1 | `p5.detect` Which guide fits this character | Horde, every character you log in with | Read the chat line of the test | It names the starting zone this character really played and a guide that fits; click Yes or No |
-| 2 | `p5.cost` Cost of a decision | Horde | Stand still for five seconds | Done by itself: under 4 ms, and the memory comes back |
-| 3 | `p5.place` Standing in a starting zone | Anyone in Durotar, Mulgore, Tirisfal Glades or on Zephras Isle | Stand there, a cave is fine | Done by itself |
-| 4 | `p5.wait` Suggestions wait while you talk | Horde | Talk to somebody, keep the window open three seconds, close it | Nothing is said before you close it |
+## When you are done
 
-By itself: the calls and events the detection needs (`p5.api`). Use the characters you have: the more different ones
-(another race, another starting zone, level 40 or more) log in, the better. None has to be leveled or moved. While you play you may see
-real suggestions in chat ("/fg suggest yes or /fg suggest no"): answer them or leave them, nothing moves without a yes.
+1. Click **Save** on the last character and log out of the game normally.
+2. Tell Claude: **tests done**. Nothing else is needed.
+3. You may delete the new characters. To get rid of the test window, untick **ForeverGuide test recorder** in the AddOns list.
 
-### Phase 6: the arrow
-
-| # | Check | Who | You do | Should happen |
-|---|---|---|---|---|
-| 1 | `p6.arrow.east` The arrow points right | Any | Stand still outdoors, turn without walking until your own small arrow on the minimap points straight up (north) | The bronze arrow at the top of the screen points right, "50 yd" under it |
-| 2 | `p6.arrow.turn` The arrow turns with you | Any | Stay there, turn right until you face east | It points straight up and turned smoothly |
-| 3 | `p6.arrow.arrive` Arriving | Any | Follow the arrow 30 yards straight ahead, stop at "Here", walk back 20 yards or more | A check mark and "Here" come and go |
-| 4 | `p6.cost` Cost of the arrow | Horde, every character | Stand still | Done by itself: under 0.02 ms, no memory |
-| 5 | `p6.far` A target on another continent | Any | Read the text at the top of the screen | "Go to" a zone of the other continent, no arrow |
-| 6 | `p6.taxi` The arrow during a flight | Level 6+ | Take any flight, leave the window open | No arrow in the air, back after the landing |
-| 7 | `p6.dungeon` Inside a dungeon | Any, only if one is near | Step just past the portal, wait two seconds | Done by itself |
-| 8 | `p6.arrow.2521` The arrow on Zephras Isle | A Skyborne, or anyone there | As 1, on the isle | As 1; the position is measured too |
-| 9 | `p6.arrow.2548` The arrow in the Riverglades | Horde level 36+, or anyone there | As 1, in the Riverglades | As 1; the position is measured too |
-
-By itself: the calls the arrow needs (`p6.api`), the size of all 22 maps of the guides (`p6.rects`) and the position of every character
-that logs in (`p6.position`). The flights of `p3.taxi` and `p6.taxi` are two flights. Tests 1 to 3 need about 50 yards of open
-ground; "Stand still" matters in 1, 2, 8 and 9: after two steps the target is set again. The arrow of the test goes away by itself.
-
-### Phase 7: which task next
-
-| # | Check | Who | You do | Should happen |
-|---|---|---|---|---|
-| 1 | `p7.nearest` The nearest task | Horde | Walk or ride about 60 yards anywhere, outdoors | The arrow at the top of the screen points at a place your guide would send you to now; click Yes or No |
-| 2 | `p7.cost` Cost of planning | Horde, every character | Stand still | Done by itself: under 1 ms |
-| 3 | `p7.window` Looking is not doing | Horde | Talk to anybody with a quest, read it, close the window. Take nothing, hand in nothing | The guide stays as it was: no message, the arrow does not move on |
-| 4 | `p7.calm` The card waits until you are done talking | Horde | Follow the arrow to where your guide takes or hands in quests, do all it asks there, keep the window open a second longer | The arrow stays until you close the window, then it moves on |
-
-By itself: the calls and events the planner needs (`p7.api`), how hard the game finds the quests in your log against the guide's
-own rule (`p7.difficulty`), and what was put off (`p7.plan`). Any character works, wherever it is in its guide: nothing has to be
-leveled, moved or started over. Best are two or three of different levels. Test 4 is the only one that does something in the game: do it when
-you take or hand in a quest anyway, else skip it. The arrow of the tests goes away by itself. `p4.memory` now has arrow and planner in it.
-
-### Phase 8: the guide's window
-
-| # | Check | Who | You do | Should happen |
-|---|---|---|---|---|
-| 1 | `p8.window` The guide's window | Horde, every character | Read the window on the left, scroll it if there is more | All of it can be read, and it is clear what to do next; click Yes or No |
-| 2 | `p8.move` Moving the window | Horde | Drag its red bar somewhere else | It stays where you put it |
-| 3 | `p8.size` Resizing the window | Horde | Drag its lower right corner: as small as it gets, then bigger | The text always fits, no line over another |
-| 4 | `p8.scale` Bigger and smaller letters | Horde | Click **Menu**, then **Window size** a few times | The window grows and shrinks, all text readable |
-| 5 | `p8.done` Done and Back | Horde | Click **Done**, then **Back** | The next task comes, then the first one again |
-| 6 | `p8.list` The list | Horde | Click **List**, scroll with the wheel and with Up and Down, close it with Close or Esc | The steps can be read, it scrolls and closes |
-| 7 | `p8.minimap` The minimap button | Horde | Click the round bronze button at the minimap, click it again, then right-click it | The guide goes, comes back, and a menu opens |
-| 8 | `p8.talk` At a quest giver | Horde | Talk to somebody who gives or takes a quest, look at the guide's window, close theirs | It says what to take or hand in there |
-| 9 | `p8.fight` In a fight | Horde | Fight an easy monster, click **List** or **Menu** meanwhile | The window keeps working, no "blocked" message |
-| 10 | `p8.cost` Cost of the window | Horde, every character | Stand still | Done by itself: under 4 ms |
-| 11 | `p8.link` The website's address | Horde level 40+ | Click the line, Ctrl+C, paste it into the browser | The right page opens |
-
-By itself: the calls the window would like to have (`p8.api`, it does without any of them) and whether place and size are as they were left (`p8.saved`, best after the
-**Save** that reloads the screen). Place, size and options are put back after each test. Since this phase `/fg` alone shows and hides the window, suggestions are
-in the window instead of the chat, and `p4.memory` has the window in it.
+**If something goes wrong.** An error window of the game: close it and go on, it is recorded. The test window is missing: type `/fgtest`. Still missing:
+check the AddOns list. The game crashed: log in again, it goes on where you last saved. The guide's window is missing: type `/fg`.
 
 ## For Claude
 
-After "tests done": `npm run addon:results` in `web/` (`-- --id <check>`, `-- --errors`, `-- --perf` for more). It only reads.
-Character names are folder names: do not print or commit them, and commit nothing from the game folder. Write the answers
-into the plan (§2, §13). Adding checks: `addon/ForeverGuide_Test/README.md`.
+After "tests done": `npm run addon:results` in `web/` (`-- --id <check>`, `-- --errors`, `-- --perf`). It only reads. Character names are folder names:
+do not print or commit them, and commit nothing from the game folder. Write the answers into the plan (§2, §9, §13). Checks without a step run by themselves.
+New checks: `addon/ForeverGuide_Test/README.md`, then a step in `Script.lua`, then `--write`.
+
+- Session 1: 1: p3b.window; 2: p3.load.calm p4.load.login p4.memory p4.update p4.load.calm p5.cost p6.cost p7.cost p8.cost; 3: p8.window; 4: p5.detect; 5: p8.move; 6: p8.size; 7: p8.scale; 8: p8.done; 9: p8.list; 10: p8.minimap; 11: p6.arrow.east; 12: p6.arrow.turn; 13: p6.arrow.arrive; 14: p6.far; 15: p7.nearest; 16: p8.talk; 17: p5.wait; 18: p8.fight; 19: p4.load.combat p3.load.combat; 20: p4.login.combat; 21: p4.frame; 22: p6.taxi p3.taxi; 23: p6.dungeon
+- Session 2: 1: p3b.window; 2: p9.first; 3: p5.detect; 4: p5.place; 5: p4.memory p4.update p6.cost p7.cost p8.cost; 6: p8.window; 7: p7.window; 8: p9.accept; 9: p9.abandon; 10: p9.again; 11: p7.calm; 12: p9.level
+- Session 3: 1: p3b.window; 2: p9.race; 3: p5.detect; 4: p4.memory p4.update p6.cost p7.cost p8.cost; 5: p8.window
+- Session 4: 1: p6.arrow.2521 p3.position.2521
+- Session 5: 1: p6.arrow.2548 p3.position.2548
+- Session 6: 1: p8.link
+- By itself: p3.client p3.guide p3.races p3.skyborne p3.rects.1-20 p3.rects.20-40 p3.rect.2548 p3.rect.2521 p3.rect.darkspear p3.position.here p3.api.questlog p3.api.professions p3.api.spells p3.api.addons p3.api.map p3.api.ui p3.events p3.minimap p3.memory p4.api p4.memory.core p5.api p6.api p6.rects p6.position p7.api p7.difficulty p7.plan p8.api p8.saved

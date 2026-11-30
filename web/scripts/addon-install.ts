@@ -6,7 +6,7 @@
  *   npm run addon:install                 copy (replaces ForeverGuide* folders, touches nothing else)
  *   npm run addon:install -- --game <folder>   the _forever_ folder (or the one above it)
  */
-import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -60,14 +60,20 @@ export function install(source: string, game: string, dryRun: boolean): string[]
   const targets = all.size ? [...names, ALL] : names;
   if (!names.includes("ForeverGuide")) throw new Error(`No ForeverGuide addon in ${source}.`);
   const present = (path: string) => lstatSync(path, { throwIfNoEntry: false });
+  // Links made by `npm run addon:link` already show what is in the repo; nothing is written through them.
+  const linked = new Set(names.filter((name) => {
+    const path = join(addons, name);
+    return present(path)?.isSymbolicLink() && existsSync(path) && realpathSync(path) === realpathSync(join(source, name));
+  }));
   // Everything is checked before the first folder changes.
   for (const name of targets) {
     const found = present(join(addons, name));
-    if (found && !found.isDirectory()) throw new Error(`${join(addons, name)} is a link or a file, not a folder. Nothing was changed.`);
+    if (!linked.has(name) && found && !found.isDirectory()) throw new Error(`${join(addons, name)} is a link or a file, not a folder. Nothing was changed.`);
   }
-  const log = targets.map((name) => `${dryRun ? "would " : ""}${present(join(addons, name)) ? "replace" : "add"} ${name}`);
+  const log = targets.map((name) => linked.has(name) ? `linked ${name}, nothing to do` : `${dryRun ? "would " : ""}${present(join(addons, name)) ? "replace" : "add"} ${name}`);
   if (!dryRun) {
     for (const name of names) {
+      if (linked.has(name)) continue;
       const to = join(addons, name);
       rmSync(to, { recursive: true, force: true });
       cpSync(join(source, name), to, {

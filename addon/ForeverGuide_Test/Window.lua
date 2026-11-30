@@ -164,9 +164,9 @@ end
 
 local function finalText()
     local lines = { "All checks for this character are answered. Thank you!", "", "Now click Save below." }
-    local others = T.otherCharacters()
+    local others = T.otherSessions and T.otherSessions() or T.otherCharacters()
     if #others > 0 then
-        lines[#lines + 1] = "Other checks need: " .. table.concat(others, "; ") .. ". If you have one, log in with it. If not, that is fine."
+        lines[#lines + 1] = "Next: log out and play " .. table.concat(others, "; ") .. "."
     end
     lines[#lines + 1] = "When you are finished, log out and tell Claude: tests done"
     return table.concat(lines, "\n")
@@ -177,10 +177,12 @@ function T.refresh()
     local c = T.current
     local done, total = T.progress()
     if c then
-        win.progress:SetText("Check " .. math.min(done + 1, total) .. " of " .. total .. " for this character")
+        local s = T.session and T.sessions[T.session]
+        win.progress:SetText(s and ("Session " .. T.session .. ", step " .. T.stepNo .. " of " .. #s.steps)
+            or ("Check " .. math.min(done + 1, total) .. " of " .. total .. " for this character"))
         win.title:SetText(c.title)
-        win.body:SetText(c.text)
-        win.ask:SetText(c.ask or "The addon sees by itself when it is done.")
+        win.body:SetText(T.step and T.plain(T.step.Do) or c.text)
+        win.ask:SetText(T.step and T.plain(T.step.See) or c.ask or "The addon sees by itself when it is done.")
         local hint = T.hint or (c.measure and not T.measured and "Waiting...") or ""
         win.hint:SetText("|cffe0b85a" .. hint .. "|r")
         win.yes.label:SetText("Yes")

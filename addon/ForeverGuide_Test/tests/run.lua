@@ -192,11 +192,12 @@ local function login(extra, withoutGuide)
     end
     local T = {}
     for _, file in ipairs(tocFiles(ROOT, "ForeverGuide_Test")) do assert(loadfile(ROOT .. "/" .. file))("ForeverGuide_Test", T) end
+    T.nextStep, T.otherSessions = nil, nil -- the script has its own tests (script.lua); here the checks come in file order
     -- The walk through the window is written for the phase 3 checks; phase 4 has its own part below.
     for i = #T.checks, 1, -1 do
         local c = T.checks[i]
         if not c.auto and ((c.phase == "4" and not withPhase4) or (c.phase == "5" and not withPhase5)
-            or (c.phase == "6" and not withPhase6) or (c.phase == "7" and not withPhase7) or (c.phase == "8" and not withPhase8)) then table.remove(T.checks, i) end
+            or (c.phase == "6" and not withPhase6) or (c.phase == "7" and not withPhase7) or (c.phase == "8" and not withPhase8) or c.phase == "9") then table.remove(T.checks, i) end
     end
     if extra then extra(T) end
     fire("ADDON_LOADED", "ForeverGuide_Test")

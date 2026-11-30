@@ -107,6 +107,34 @@ local function leave(c, env)
     env.listeners = {}
 end
 
+-- The checks that a step of the script measures in the background (Script.lua: with).
+local beside = {}
+local function besideStart(step)
+    for _, id in ipairs(step and step.with or {}) do
+        local c = T.byId[id]
+        if c and c.measure and T.isOpen(c) and T.fits(c) then
+            local env = newEnv()
+            if type(c.start) ~= "function" or pcall(c.start, env) then beside[#beside + 1] = { c, env } end
+        end
+    end
+end
+local function besideTick()
+    for i = #beside, 1, -1 do
+        local c, env = beside[i][1], beside[i][2]
+        local status, data
+        if T.isHere(c) then status, data = T.runMeasure(c, env) end
+        if status then
+            table.remove(beside, i)
+            leave(c, env)
+            T.record(c, status, data, "auto")
+        end
+    end
+end
+local function besideStop()
+    for _, b in ipairs(beside) do leave(b[1], b[2]) end
+    beside = {}
+end
+
 -- Checks that need nothing from the player: one at a time so that no frame is long, never in combat,
 -- again in every session.
 function T.runAuto(finished)
@@ -135,6 +163,7 @@ T.history = {} -- checks answered in this session, for "Previous"
 -- False when its start function broke: recorded, and the caller goes on.
 local function activate(c)
     T.current, T.env, T.hint, T.measured = c, newEnv(), nil, nil
+    besideStart(T.step)
     if type(c.start) ~= "function" then return true end
     local ok, err = pcall(c.start, T.env)
     if ok then return true end
@@ -147,11 +176,18 @@ end
 function T.leaveCurrent()
     local c, env = T.current, T.env
     T.current, T.env, T.hint, T.measured = nil, nil, nil, nil
+    besideStop()
     if c then leave(c, env) end
 end
 
 -- The first open check that can be done here, else the first open one anywhere.
 local function nextCheck()
+    T.session, T.stepNo, T.step = nil, nil, nil
+    if T.nextStep then -- the script decides
+        local c
+        T.session, T.stepNo, T.step, c = T.nextStep()
+        return c
+    end
     local far
     for _, c in ipairs(T.checks) do
         if not c.auto and T.isOpen(c) and T.fits(c) then
@@ -182,6 +218,7 @@ end
 function T.tick()
     local c = T.current
     if not c then return end
+    besideTick()
     if not T.isHere(c) then
         T.hint = c.go or "You are not in the right place yet."
     elseif c.measure and not T.measured then
@@ -234,7 +271,16 @@ function T.previous()
     local c = table.remove(T.history)
     if not c then return end
     T.leaveCurrent()
+    T.session, T.stepNo, T.step = nil, nil, nil
     if T.db.results[c.id] then T.db.results[c.id].redo = true end
+    for n, s in ipairs(T.sessions or {}) do
+        local ok, fits = pcall(s.fit)
+        for k, step in ipairs(ok and fits and not T.session and s.steps or {}) do
+            for _, id in ipairs(step[1]) do
+                if id == c.id then T.session, T.stepNo, T.step = n, k, step end
+            end
+        end
+    end
     if not activate(c) then T.advance() end
     if T.refresh then T.refresh() end
 end
