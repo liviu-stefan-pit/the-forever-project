@@ -20,6 +20,7 @@ import {
 import type { QuestLookup } from "./questAvailability";
 import { pickCurrentStepId } from "../lib/guideList";
 import { applyMergedProgress, storedMergedStepIsDone } from "../lib/mergedProgress";
+import { reopenRebuiltSteps } from "../lib/reopenRebuilt";
 import { isGreyStep } from "../lib/hideQuests";
 import { isPassedStep } from "../lib/passedSteps";
 import { startOf } from "../lib/routeChains";
@@ -402,6 +403,7 @@ export function importProfileJson(json: string, opts: { id: string; now: number 
     quests,
     addedQuests,
     current,
+    ...(Array.isArray(p.reopened) ? { reopened: p.reopened.filter((x) => typeof x === "string") } : {}),
     ...(typeof p.joinedLevel === "number" ? { joinedLevel: p.joinedLevel } : {}),
     ...importedSync(p),
     createdAt: typeof p.createdAt === "number" ? p.createdAt : opts.now,
@@ -671,6 +673,10 @@ export function reconcileProfile(
     current = remapped.current;
   }
 
+  const open = current ? guides.get(current.guide) : undefined;
+  let reopened = profile.reopened;
+  if (open && stepPickQuests) ({ steps, reopened } = reopenRebuiltSteps({ ...profile, steps }, open, stepPickQuests));
+
   // The route was rebuilt and the saved step is gone from its guide (removed, or moved to another one).
   const here = current ? guides.get(current.guide) : undefined;
   if (current?.step && here?.steps.length && !here.steps.some((s) => s.id === current!.step)) {
@@ -680,7 +686,7 @@ export function reconcileProfile(
 
   if (steps === profile.steps && current === profile.current) return profile;
   if (current?.guide === profile.current?.guide && current?.step === profile.current?.step && steps === profile.steps) return profile;
-  return { ...profile, steps, current, updatedAt: now };
+  return { ...profile, steps, current, ...(reopened ? { reopened } : {}), updatedAt: now };
 }
 
 function emptyGuest(): Profile {
