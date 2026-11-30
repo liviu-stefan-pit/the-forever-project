@@ -1,65 +1,16 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-20-40-02-barrens-b",
- "title": "Orgrimmar and Thunder Bluff",
+ "title": "Thunder Bluff",
  "steps": [
   {
-   "id": "horde-20-40:accept-1061",
+   "id": "horde-20-40:turnin-1067",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Town stop 7, Orgrimmar (level ~24.4). Nothing to turn in: train your level 22 and 24 spells and empty your bags."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Fly to Thunder Bluff."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1454,
-      "x": 45.12,
-      "y": 63.89,
-      "zone": "Orgrimmar",
-      "exact": true
-     }
-    },
-    {
-     "type": "trainer",
-     "label": "Visit your class trainer"
-    }
-   ],
-   "conditions": [],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
-     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
-    }
-   ],
-   "verified": false,
-   "minutes": 5
-  },
-  {
-   "id": "horde-20-40:turnin-1063",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Town stop 8, Thunder Bluff (level ~24.4):"
+       "t": "Town stop 14, Thunder Bluff (level ~25.7):"
       }
      ]
     },
@@ -73,7 +24,7 @@
     {
      "segments": [
       {
-       "t": "Tah Winterhoof (54.1, 47.1): turn in Pigments for Paints."
+       "t": "Apothecary Zamah (Pools of Vision, 22.8, 20.9): turn in Return to Thunder Bluff. Skip The Flying Machine Airport."
       }
      ]
     },
@@ -87,7 +38,7 @@
     {
      "segments": [
       {
-       "t": "Fly to Sun Rock Retreat."
+       "t": "Druids train here. Fly to Sun Rock Retreat."
       }
      ]
     }
@@ -117,16 +68,16 @@
      "type": "goto",
      "at": {
       "mapId": 1456,
-      "x": 54.14,
-      "y": 47.05,
+      "x": 22.81,
+      "y": 20.89,
       "zone": "Thunder Bluff",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 97538,
-     "label": "Pigments for Paints"
+     "questId": 1067,
+     "label": "Return to Thunder Bluff"
     },
     {
      "type": "goto",
@@ -142,6 +93,10 @@
      "type": "accept",
      "questId": 1131,
      "label": "Steelsnap"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
     },
     {
      "type": "fly",
@@ -163,8 +118,8 @@
      "label": "Wowhead quest 1196 (The Sacred Flame)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=97538",
-     "label": "Wowhead quest 97538 (Pigments for Paints)"
+     "url": "https://www.wowhead.com/classic/quest=1067",
+     "label": "Wowhead quest 1067 (Return to Thunder Bluff)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=1131",
