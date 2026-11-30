@@ -1,0 +1,1093 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-01-barrens-a",
+ "title": "Camp Taurajo, Thunder Bluff and Ratchet",
+ "steps": [
+  {
+   "id": "horde-20-40:handoff-from-1-20",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Camp Taurajo (level 20). The Barrens guide ends here. You have the Crossroads, Ratchet and Camp Taurajo flight paths, and Serena's harpy quests and Ishamuhale are done."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mangletooth (44.6, 59.3): accept Tribes at War. Carry it: the quilboars are on the way back from the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Legacy, rested and food bonuses are set on your profile page. Every \"leave at level\" target below assumes none of them, so you will usually be ahead of it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Next stop is Thunder Bluff, by air. If you don't have that flight path, ride west through Mulgore once and take it from Tal (47.0, 49.8): this line uses it twice more."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.55,
+      "y": 59.26,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 878,
+     "label": "Tribes at War"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=878",
+     "label": "Wowhead quest 878 (Tribes at War)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  },
+  {
+   "id": "horde-20-40:accept-907",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Jorn Skyseer (44.9, 59.1): accept Enraged Thunder Lizards. Stormsnouts and Thunderheads are on your way later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 44.86,
+      "y": 59.14,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 907,
+     "label": "Enraged Thunder Lizards"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=907",
+     "label": "Wowhead quest 907 (Enraged Thunder Lizards)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 0.5,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne",
+       "not": true
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "horde-20-40:accept-1740",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Doan Karhan (east of Camp Taurajo, 49.3, 57.2): accept The Orb of Soran'ruk. The fragments drop in Blackfathom Deeps and Shadowfang Keep."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 49.31,
+      "y": 57.21,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1740,
+     "label": "The Orb of Soran'ruk"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1740",
+     "label": "Wowhead quest 1740 (The Orb of Soran'ruk)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 1,
+   "classes": [
+    "Warlock"
+   ],
+   "dungeon": {
+    "name": "Blackfathom Deeps",
+    "instanceId": 719,
+    "levels": [
+     24,
+     32
+    ]
+   }
+  },
+  {
+   "id": "horde-20-40:accept-1195",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Fly to Thunder Bluff."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Thunder Bluff (level 20). Two pickups that cost no extra ground later:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tah Winterhoof (54.1, 47.1): accept Pigments for Paints. 30 Mirkweed Pods, gathered at Mirkfallon Lake."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zangen Stonehoof (55.0, 51.4): accept The Sacred Flame. The moonwell is beside your Ashenvale route."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bluff Runner Windstrider (44.3, 58.8): accept The Ashenvale Hunt. Skip the other two copies of it (Orgrimmar, Jorn): they cancel each other."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 20 spells. Rogues and Warlocks have no trainer here and train in Orgrimmar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "fly",
+     "label": "Fly to Thunder Bluff"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 54.14,
+      "y": 47.05,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97538,
+     "label": "Pigments for Paints"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 54.97,
+      "y": 51.41,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1195,
+     "label": "The Sacred Flame"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 44.33,
+      "y": 58.76,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 742,
+     "label": "The Ashenvale Hunt"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97538",
+     "label": "Wowhead quest 97538 (Pigments for Paints)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1195",
+     "label": "Wowhead quest 1195 (The Sacred Flame)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=742",
+     "label": "Wowhead quest 742 (The Ashenvale Hunt)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "horde-20-40:accept-98340",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turak Runetotem (Elder Rise, 76.5, 27.2): accept The Great Cat Spirit. Only Tauren druids get this version. It ends in Moonglade, which your class teleport reaches."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 76.48,
+      "y": 27.22,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 98340,
+     "label": "The Great Cat Spirit"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98340",
+     "label": "Wowhead quest 98340 (The Great Cat Spirit)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2,
+   "classes": [
+    "Druid"
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren",
+       "cls": "Druid"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "horde-20-40:turnin-98342",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Teleport to Moonglade for the cat form chain:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dendrite Starblaze (Nighthaven, 56.2, 30.6): turn in The Great Cat Spirit. Accept The Great Cat Spirit."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Great Cat Spirit (southern Moonglade, 58.4, 73.5): turn in The Great Cat Spirit. Accept The Great Cat Spirit."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stormrage Barrow Den: Relic of the Fang (72.4, 65.9), Relic of the Claw (75.2, 67.3), Relic of the Silent Shadow (74.4, 65.3)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Great Cat Spirit (southern Moonglade, 58.4, 73.5): turn in The Great Cat Spirit. Then make your way back to the Crossroads."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1450,
+      "x": 56.21,
+      "y": 30.64,
+      "zone": "Moonglade",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98340,
+     "label": "The Great Cat Spirit"
+    },
+    {
+     "type": "accept",
+     "questId": 98405,
+     "label": "The Great Cat Spirit"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1450,
+      "x": 58.39,
+      "y": 73.52,
+      "zone": "Moonglade",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98405,
+     "label": "The Great Cat Spirit"
+    },
+    {
+     "type": "accept",
+     "questId": 98342,
+     "label": "The Great Cat Spirit"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1450,
+      "x": 72.41,
+      "y": 65.91,
+      "zone": "Moonglade",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1450,
+      "x": 75.24,
+      "y": 67.33,
+      "zone": "Moonglade",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1450,
+      "x": 74.42,
+      "y": 65.27,
+      "zone": "Moonglade",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98342,
+     "label": "The Great Cat Spirit"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1450,
+      "x": 58.39,
+      "y": 73.52,
+      "zone": "Moonglade",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98342,
+     "label": "The Great Cat Spirit"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98340",
+     "label": "Wowhead quest 98340 (The Great Cat Spirit)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98405",
+     "label": "Wowhead quest 98405 (The Great Cat Spirit)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98342",
+     "label": "Wowhead quest 98342 (The Great Cat Spirit)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12,
+   "classes": [
+    "Druid"
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren",
+       "cls": "Druid"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "horde-20-40:accept-899",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Fly to the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, the Crossroads (level 20):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mankrik (52.0, 31.6): accept Consumed by Hatred, Lost in Battle."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Korran (51.1, 29.6): accept Egg Hunt."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Darsok Swiftdagger (51.6, 30.9): accept Serena Bloodfeather. Serena Bloodfeather is level 20: carry it until ~21.5."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Boorand Plainswind (inn, 52.0, 29.9): set your hearthstone here if it isn't."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Grub (road east of the Crossroads, 55.3, 31.8): accept Dig Rat Stew. Carry it to Bael Modan at ~27. Keep riding east to Ratchet."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "fly",
+     "label": "Fly to the Crossroads"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.95,
+      "y": 31.58,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 899,
+     "label": "Consumed by Hatred"
+    },
+    {
+     "type": "accept",
+     "questId": 4921,
+     "label": "Lost in Battle"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.07,
+      "y": 29.63,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 868,
+     "label": "Egg Hunt"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.62,
+      "y": 30.9,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 876,
+     "label": "Serena Bloodfeather"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.99,
+      "y": 29.89,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at the Crossroads"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 55.31,
+      "y": 31.79,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 862,
+     "label": "Dig Rat Stew"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=899",
+     "label": "Wowhead quest 899 (Consumed by Hatred)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4921",
+     "label": "Wowhead quest 4921 (Lost in Battle)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=868",
+     "label": "Wowhead quest 868 (Egg Hunt)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=876",
+     "label": "Wowhead quest 876 (Serena Bloodfeather)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=862",
+     "label": "Wowhead quest 862 (Dig Rat Stew)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "horde-20-40:accept-891",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Ratchet (level 20):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captain Thalo'thas Brightsun (62.3, 39.0): accept The Guns of Northwatch."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mebok Mizzyrix (62.4, 37.6): accept Deepmoss Spider Eggs. 15 eggs in Stonetalon, turned in when you come back through at ~22.5."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sputtervalve (63.0, 37.2): accept Ziz Fizziks."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.29,
+      "y": 39.03,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 891,
+     "label": "The Guns of Northwatch"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.37,
+      "y": 37.62,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1069,
+     "label": "Deepmoss Spider Eggs"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.98,
+      "y": 37.22,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1483,
+     "label": "Ziz Fizziks"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=891",
+     "label": "Wowhead quest 891 (The Guns of Northwatch)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1069",
+     "label": "Wowhead quest 1069 (Deepmoss Spider Eggs)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1483",
+     "label": "Wowhead quest 1483 (Ziz Fizziks)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  },
+  {
+   "id": "horde-20-40:accept-1530",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Islen Waterseer (on the hill south-east of Ratchet, 65.8, 43.8): accept Call of Water. Brine is on the way in the southern Barrens."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 65.83,
+      "y": 43.78,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1530,
+     "label": "Call of Water"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1530",
+     "label": "Wowhead quest 1530 (Call of Water)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2,
+   "classes": [
+    "Shaman"
+   ]
+  },
+  {
+   "id": "horde-20-40:complete-891",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Northwatch Hold, south of Ratchet (60-63, 53-57), level ~20:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Guns of Northwatch: kill Cannoneer Whessan (19, 60.4, 54.8), Captain Fairmount (20, 61.9, 54.7) and Cannoneer Smythe (19, 63.2, 56.6)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "10 Theramore Medals drop from the Marines (15-16) and Preservers (16-17) around them."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 60.43,
+      "y": 54.77,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 61.85,
+      "y": 54.65,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.18,
+      "y": 56.64,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 891,
+     "label": "The Guns of Northwatch"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=891",
+     "label": "Wowhead quest 891 (The Guns of Northwatch)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 9
+  },
+  {
+   "id": "horde-20-40-01-barrens-a:escort-898",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional escort, about 8 minutes, marines are 15-17 but respawn on the way out. 1,950 XP. Start it when the cannoneers are dead."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gilthares Firebough (in the hold, 62.0, 55.0): accept Free From the Hold."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captain Thalo'thas Brightsun (Ratchet, 62.3, 39.0): turn in Free From the Hold."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 61.96,
+      "y": 54.96,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 898,
+     "label": "Free From the Hold"
+    },
+    {
+     "type": "complete",
+     "questId": 898,
+     "label": "Free From the Hold"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.29,
+      "y": 39.03,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 898,
+     "label": "Free From the Hold"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=898",
+     "label": "Wowhead quest 898 (Free From the Hold)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "horde-20-40:turnin-891",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Captain Thalo'thas Brightsun (Ratchet, 62.3, 39.0): turn in The Guns of Northwatch. Fly back to the Crossroads and ride south."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.29,
+      "y": 39.03,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 891,
+     "label": "The Guns of Northwatch"
+    },
+    {
+     "type": "fly",
+     "label": "Fly to the Crossroads"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=891",
+     "label": "Wowhead quest 891 (The Guns of Northwatch)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  }
+ ]
+}
