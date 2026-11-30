@@ -791,7 +791,7 @@ Each open phase is **its own session** on its own branch off `feature/forevergui
 one starts (each edits files the one before it made). A phase is done when its row is met, CI is green, and `/fg perf`
 numbers are in its commit or PR. It ends by updating this table.
 
-**In-game testing happens once, after phase 10** (decided 2026-11-30). Until then every "in the game" condition in
+**In-game testing happens once, after phase 10, from the script of §13.1** (decided 2026-11-30). Until then every "in the game" condition in
 the table is *deferred*, never claimed: a phase is marked "built, game test open", and every check that needs the
 client becomes a check in the recorder (phase 3b) plus a step in `docs/FOREVER_GUIDE_INGAME_TESTS.md`, in plain
 words: which character, where to stand, what to do, what should happen. Code must not depend on an unanswered probe: where the
@@ -811,8 +811,45 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | **7. Planner** | Nearest stop, hysteresis, level gating, postpone / return, NPC highlight | Planner tests; Brill and Crossroads town stops play in distance order in the game | Opus 5.5 |
 | **8. UI** | Tracker, suggestion and arrival cards, Behind you, catch-up, ☰ list with row pool, minimap button, hand-off | Matches the Tracker v2 mockup; reload keeps layout; budgets hold with the UI open | Opus 5.5 |
 | **9. Perf pass + polish** | Whole-addon profile in the game, combat behaviour, options, README, art | Every §9 budget met on a real client at levels 5, 15, 25 and 35 | **Opus 5.5, high** |
+| **9b. Game test script** | §13.1: the in-game tests as a simple script by character, the same in the recorder window | The consistency test and the dry run of §13.1 pass; a reader who knows nothing of the addon can follow it | Opus 5.5 |
 | **10. Release** | `release-addons.yml` (folder groups), README table, site download link, CREDITS. **Every data change ships with a new addon version**: a release check fails when the generated data differs from the last release and `## Version` does not | Everything ready for `foreverguide-v0.1.0`. Publishing waits for the game tests and the user's yes | Opus 5.5 |
 | Later | Guidebook window, site sync of ticks, 40–60 guides as they are rebuilt, Alliance | — | |
+
+### 13.1 The game test script (phase 9b, its own session, after phase 9 and before phase 10)
+
+`docs/FOREVER_GUIDE_INGAME_TESTS.md` grows by phase while the addon is built. That is a reference, not something to play
+from. Phase 9b turns it into a script for one tester who just wants to be told what to do. Decided by the user 2026-11-30.
+
+**Shape.** Sessions, each on one character, in the order that needs the least work. Every session starts with a box:
+
+> **Session 2 · Create a new Orc Warrior** · about 15 minutes · start: the game's first step · finishes with **Save**, then log out
+
+and is then a numbered list. One line is one action, with three fixed parts:
+**Do** (one action, the exact text to type or the exact button) → **You should see** (one observable thing) →
+**Then** (nothing, "by itself", or which button: Yes / No / Does not work / Skip).
+
+**Sessions, at most six:** 1 an existing character of 6+ (install check, commands, arrow, flight, suggestion);
+2 a **new** character, level 1 to about 4 (first login, start detection, accept / abandon / turn in, tracker, "opening a
+window ticks nothing"); 3 a **new** character of another race in the same or another start zone (start detection by place
+and by choice), only as far as its checks need; 4 an existing character of about 12–20; 5 one of 20–40; 6 Skyborne or
+Zephras Isle. Each says **use an existing one if you have it, otherwise: create / skip**. New characters are welcome when
+they cost minutes; nothing ever asks to level one for hours, and whatever only a rare character can show is marked optional.
+
+**Rules**
+- Every check is in exactly one session, and no action is asked twice: checks that share an action (one flight, one fight,
+  one quest) share its line. Checks by themselves are not listed as actions.
+- No developer words, check ids, phase numbers or budgets in the script. Those go to an appendix "For Claude" with the map
+  line → check id. Exact places: town, NPC name, coordinates.
+- Every command appears exactly as typed. Every command, button and label named in the script exists in the code: a
+  Vitest test reads the script and compares it with the registered commands, buttons and checks, both ways.
+- The recorder window shows the **same sessions, order, wording and numbers** ("Session 2, step 4 of 18") from one shared
+  source, so the window alone is enough and the document is the overview. At login it says which session fits this
+  character, and at the end which character to play next and whether to create one.
+- A total at the top: sessions, minutes, new characters. Target: under 90 minutes; say so if it cannot be reached.
+- A dry run on the mock client walks every session as each character and proves that each step can be reached, finishes,
+  saves, resumes after a reload, and that the reader reports every check.
+- The last lines: what to do when the game shows an error or the window is missing, how to remove the test addon, and
+  "tell Claude: tests done".
 
 ---
 
