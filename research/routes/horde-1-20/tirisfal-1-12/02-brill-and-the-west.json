@@ -10,7 +10,7 @@
     {
      "segments": [
       {
-       "t": "Road east to Brill. Three quest givers stand on it:"
+       "t": "Road east to Brill (level ~5.4). Three quest givers stand on it:"
       }
      ]
     },
@@ -100,10 +100,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -123,19 +119,10 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
-     "label": "Tirisfal Glades route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Undead"
-      }
-     ]
-    ]
-   }
+   "verified": true
   },
   {
    "id": "tirisfal-1-12:adventurer-96656",
@@ -146,19 +133,42 @@
     {
      "segments": [
       {
-       "t": "Eleanor Shackleton (camp just south-west of Brill): turn in The Adventurer, accept The Great Outdoors. Sit at her campfire until you get Boosted Rest (about a minute), then turn it in."
+       "t": "Eleanor Shackleton's camp, just south-west of Brill (57.3, 55.5), level ~5.5:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Eleanor Shackleton: accept Camping 101: Cooking and Camping 101: First Aid (270 XP each)."
+       "t": "First kill the Rotting Dead (5-6) next to the road there until you're 5.45, about 2 for an Undead and 9 for anyone else (two Deathknell quests are Undead-only). That makes you 6 during the Brill hand-ins, where A New Plague needs it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Eleanor Shackleton: turn in The Adventurer, accept The Great Outdoors. Sit at her campfire until you get Boosted Rest (about a minute), then turn it in."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Eleanor again: accept Camping 101: Cooking and Camping 101: First Aid (270 XP each)."
       }
      ]
     }
    ],
    "actions": [
+    {
+     "type": "xp",
+     "level": 5,
+     "extra": 1260,
+     "label": "Kill Rotting Dead next to the road until you're 5.45",
+     "mobId": 1525,
+     "mobName": "Rotting Dead",
+     "mobLevel": 6
+    },
     {
      "type": "goto",
      "at": {
@@ -201,46 +211,33 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=96656",
+     "url": "https://www.wowhead.com/forever/quest=96656",
      "label": "Wowhead quest 96656 (The Adventurer)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=96607",
+     "url": "https://www.wowhead.com/forever/quest=96607",
      "label": "Wowhead quest 96607 (The Great Outdoors)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=96658",
+     "url": "https://www.wowhead.com/forever/quest=96658",
      "label": "Wowhead quest 96658 (Camping 101: Cooking)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=97955",
+     "url": "https://www.wowhead.com/forever/quest=97955",
      "label": "Wowhead quest 97955 (Camping 101: First Aid)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
-     "label": "Tirisfal Glades route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Undead"
-      }
-     ]
-    ]
-   },
    "tips": [
     {
      "kind": "general",
@@ -262,70 +259,70 @@
     {
      "segments": [
       {
-       "t": "Town stop 1, Brill (level ~6). Take everything here before going out:"
+       "t": "Town stop 1, Brill (level ~5.7, 6 after the hand-ins). Take everything here before going out:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Innkeeper Renee: set your hearthstone, turn in A Rogue's Deal."
+       "t": "Innkeeper Renee (inn, 61.7, 52.1): set your hearthstone, turn in A Rogue's Deal."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Executor Zygand: turn in Vital Intelligence, accept At War With The Scarlet Crusade, Discipline and Patience."
+       "t": "Nurse Neela (inn, 61.8, 52.8): learn First Aid."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Discipline: use the item on 5 Deathguards. They stand all around Brill."
+       "t": "William Pickman (61.8, 51.4): learn Cooking, turn in Camping 101: Cooking."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Deathguard Dillinger: accept A Putrid Task. Patience: take his report while you're there."
+       "t": "Magistrate Sevren (town hall, 61.3, 50.8): accept Graverobbers."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Deathguard Bartholomew (next to him): accept Sticks and Bones."
+       "t": "Executor Zygand (60.6, 51.8): turn in Vital Intelligence, accept At War With The Scarlet Crusade, Discipline and Patience."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Apothecary Johaan: accept A New Plague (needs level 6)."
+       "t": "Discipline: use the item on 5 Deathguards (60.6, 52.3 and all over town) while you walk to the rest."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Magistrate Sevren (town hall): accept Graverobbers."
+       "t": "Deathguard Dillinger (58.2, 51.5): accept A Putrid Task and take his report (Patience)."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Junior Apothecary Holland (graveyard, north-west edge): turn in Gordo's Task, accept Doom Weed."
+       "t": "Deathguard Bartholomew (next to him, 58.5, 51.4): accept Sticks and Bones (Orc, Undead and Tauren only)."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "William Pickman: learn Cooking, turn in Camping 101: Cooking. Nurse Neela: learn First Aid."
+       "t": "Junior Apothecary Holland (graveyard, north-west edge, 57.4, 48.9): turn in Gordo's Task, accept Doom Weed."
       }
      ]
     },
@@ -333,6 +330,13 @@
      "segments": [
       {
        "t": "Train your level 6 spells."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Johaan (59.5, 52.4), last: accept A New Plague. He needs level 6. Still short? 1-5 Decrepit Darkhounds (5-6) just east of town close it, and that field is your next step."
       }
      ]
     }
@@ -356,6 +360,54 @@
      "type": "turnin",
      "questId": 8,
      "label": "A Rogue's Deal"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.82,
+      "y": 52.83,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Learn First Aid from Nurse Neela"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.75,
+      "y": 51.44,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Learn Cooking from William Pickman"
+    },
+    {
+     "type": "turnin",
+     "questId": 96658,
+     "label": "Camping 101: Cooking"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.26,
+      "y": 50.84,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 358,
+     "label": "Graverobbers"
     },
     {
      "type": "goto",
@@ -443,36 +495,6 @@
      "type": "goto",
      "at": {
       "mapId": 1420,
-      "x": 59.45,
-      "y": 52.4,
-      "zone": "Tirisfal Glades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 367,
-     "label": "A New Plague"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1420,
-      "x": 61.26,
-      "y": 50.84,
-      "zone": "Tirisfal Glades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 358,
-     "label": "Graverobbers"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1420,
       "x": 57.44,
       "y": 48.85,
       "zone": "Tirisfal Glades",
@@ -490,48 +512,26 @@
      "label": "Doom Weed"
     },
     {
-     "type": "goto",
-     "at": {
-      "mapId": 1420,
-      "x": 61.75,
-      "y": 51.44,
-      "zone": "Tirisfal Glades",
-      "exact": true
-     }
-    },
-    {
-     "type": "trainer",
-     "label": "Learn Cooking from William Pickman"
-    },
-    {
-     "type": "turnin",
-     "questId": 96658,
-     "label": "Camping 101: Cooking"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1420,
-      "x": 61.82,
-      "y": 52.83,
-      "zone": "Tirisfal Glades",
-      "exact": true
-     }
-    },
-    {
-     "type": "trainer",
-     "label": "Learn First Aid from Nurse Neela"
-    },
-    {
      "type": "trainer",
      "label": "Visit your class trainer"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 59.45,
+      "y": 52.4,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 367,
+     "label": "A New Plague"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -542,6 +542,14 @@
      "label": "Wowhead quest 8 (A Rogue's Deal)"
     },
     {
+     "url": "https://www.wowhead.com/forever/quest=96658",
+     "label": "Wowhead quest 96658 (Camping 101: Cooking)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=358",
+     "label": "Wowhead quest 358 (Graverobbers)"
+    },
+    {
      "url": "https://www.wowhead.com/classic/quest=383",
      "label": "Wowhead quest 383 (Vital Intelligence)"
     },
@@ -550,11 +558,11 @@
      "label": "Wowhead quest 427 (At War With The Scarlet Crusade)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=99134",
+     "url": "https://www.wowhead.com/forever/quest=99134",
      "label": "Wowhead quest 99134 (Discipline)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=99141",
+     "url": "https://www.wowhead.com/forever/quest=99141",
      "label": "Wowhead quest 99141 (Patience)"
     },
     {
@@ -562,16 +570,8 @@
      "label": "Wowhead quest 404 (A Putrid Task)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=86784",
+     "url": "https://www.wowhead.com/forever/quest=86784",
      "label": "Wowhead quest 86784 (Sticks and Bones)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=367",
-     "label": "Wowhead quest 367 (A New Plague)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=358",
-     "label": "Wowhead quest 358 (Graverobbers)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=5481",
@@ -582,37 +582,15 @@
      "label": "Wowhead quest 5482 (Doom Weed)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=96658",
-     "label": "Wowhead quest 96658 (Camping 101: Cooking)"
+     "url": "https://www.wowhead.com/classic/quest=367",
+     "label": "Wowhead quest 367 (A New Plague)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
-     "label": "Tirisfal Glades route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Undead"
-      }
-     ]
-    ]
-   },
-   "tips": [
-    {
-     "kind": "general",
-     "text": "If you're still short of 6 at Johaan, take A New Plague after the east hop: it starts with the darkhounds right outside town.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
-       "label": "Tirisfal Glades route plan 2026-11-27 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "npc",
@@ -667,10 +645,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -765,10 +739,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -808,7 +778,7 @@
     {
      "segments": [
       {
-       "t": "East hop (about 3 minutes): Decrepit Darkhounds roam the fields between Brill and the Undercity (62-69, 46-59). Kill them for 5 Darkhound Blood."
+       "t": "East hop, about 3 minutes (level ~6): Decrepit Darkhounds (5-6) roam the fields between Brill and the Undercity (62-69, 46-59). Kill them for 5 Darkhound Blood."
       }
      ]
     },
@@ -877,10 +847,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -904,19 +870,10 @@
     }
    ],
    "verified": false,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Undead"
-      }
-     ]
-    ]
-   },
    "tips": [
     {
      "kind": "general",
-     "text": "Shelene's camp is the one you come back to on the east trip at level 10, so Hides is handed in there.",
+     "text": "Shelene's camp is the one you come back to on the east trip at level 9, so Hides is handed in there.",
      "sources": [
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
@@ -1061,21 +1018,21 @@
     {
      "segments": [
       {
-       "t": "Fields west of Brill (50-56, 46-58), on the way to the west trip:"
+       "t": "Fields west of Brill (50-56, 46-58), on the way to the west trip (level ~6.2):"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Kill Rotting Dead and Ravaged Corpses for 7 Putrid Claws."
+       "t": "Kill Rotting Dead (5-6) and Ravaged Corpses (6-7) for 7 Putrid Claws."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Pick up 6 Dry Branches from the ground (54-59, 51-56)."
+       "t": "Orc, Undead, Tauren: pick up 6 Dry Branches from the ground (54-59, 50-58)."
       }
      ]
     },
@@ -1089,7 +1046,7 @@
     {
      "segments": [
       {
-       "t": "Greater Duskbats along the road (40-47, 53-59): 8 Duskbat Wing Membranes."
+       "t": "Greater Duskbats (6-7) along the road (40-47, 53-59): 8 Duskbat Wing Membranes. Any you miss drop on the north trip too."
       }
      ]
     }
@@ -1161,10 +1118,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1192,15 +1145,6 @@
     }
    ],
    "verified": false,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Undead"
-      }
-     ]
-    ]
-   },
    "pins": [
     {
      "kind": "mobArea",
@@ -1279,35 +1223,35 @@
     {
      "segments": [
       {
-       "t": "West trip: Solliden Farm and the Crusader's Outpost, north of Deathknell:"
+       "t": "West trip: Solliden Farm and the Crusader's Outpost, north of Deathknell (level ~6.4):"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Decrepit Darkhounds north of the road (37-43, 40-47): 6 Darkhound Hides."
+       "t": "Decrepit Darkhounds (5-6) north of the road (37-43, 40-47): 6 Darkhound Hides."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Solliden Farm (32-38, 47-52): take 10 Tirisfal Pumpkins from the fields."
+       "t": "Solliden Farm (32-38, 47-52): take 10 Tirisfal Pumpkins from the fields. Farmers and farmhands are 5-7."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Crusader's Outpost next to it (30-34, 46-51): kill 10 Scarlet Warriors."
+       "t": "Crusader's Outpost next to it (30-34, 46-51): kill 10 Scarlet Warriors (6-7). Pull them one or two at a time from the edge."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Bareth Dawnstone (inside the outpost, 32.0, 46.4): accept Seeking Refuge and get him out. Clear the warriors first, it's easier."
+       "t": "Kill Scarlet Warriors until you're 6.8: the Brill quests at stop 2 need 7, and this gives you room to spare."
       }
      ]
     }
@@ -1362,39 +1306,23 @@
      "objective": 1
     },
     {
-     "type": "goto",
-     "at": {
-      "mapId": 1420,
-      "x": 31.96,
-      "y": 46.35,
-      "zone": "Tirisfal Glades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 99144,
-     "label": "Seeking Refuge"
-    },
-    {
-     "type": "complete",
-     "questId": 99144,
-     "label": "Seeking Refuge",
-     "objective": 1
+     "type": "xp",
+     "level": 6,
+     "extra": 2900,
+     "label": "Kill Scarlet Warriors until you're 6.8",
+     "mobId": 1535,
+     "mobName": "Scarlet Warrior",
+     "mobLevel": 7
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=97558",
+     "url": "https://www.wowhead.com/forever/quest=97558",
      "label": "Wowhead quest 97558 (Hides for the Forsaken)"
     },
     {
@@ -1406,24 +1334,46 @@
      "label": "Wowhead quest 427 (At War With The Scarlet Crusade)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=99144",
-     "label": "Wowhead quest 99144 (Seeking Refuge)"
-    },
-    {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
-     "label": "Tirisfal Glades route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
-   "filter": {
-    "any": [
-     [
+   "professionHooks": [
+    {
+     "profession": "Alchemy",
+     "itemName": "Recipe: Minor Mender's Potion",
+     "skillTarget": 30,
+     "npc": {
+      "id": 1934,
+      "name": "Tirisfal Farmer",
+      "zone": "Tirisfal Glades",
+      "x": 37.9,
+      "y": 50.6
+     },
+     "note": "Kill Tirisfal Farmer (Tirisfal Glades, lvl 6-7): the recipe Recipe: Minor Mender's Potion drops here. Forever-new potion recipe; drops from Tirisfal Farmer (also Gnarlpine Mystic, Alliance zone).",
+     "sources": [
       {
-       "race": "Undead"
+       "url": "https://www.wowhead.com/forever/guide/professions/alchemy-overview-trainer-locations-recipes",
+       "label": "Wowhead Forever: Alchemy overview (single page spot-check)"
+      },
+      {
+       "url": "https://github.com/Questie/Questie/blob/master/Database/Classic/classicNpcDB.lua",
+       "label": "QuestieDB classicNpcDB (GitHub)"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/npc=1934",
+       "label": "Wowhead Classic NPC"
+      },
+      {
+       "url": "https://db.icy-veins.com/wow-forever/items/250988",
+       "label": "Icy Veins WoW Forever DB: item"
       }
-     ]
-    ]
-   },
+     ],
+     "verified": false,
+     "itemId": 250988
+    }
+   ],
    "tips": [
     {
      "kind": "general",
@@ -1481,51 +1431,26 @@
      ],
      "verified": true
     }
-   ],
-   "professionHooks": [
-    {
-     "profession": "Alchemy",
-     "itemName": "Recipe: Minor Mender's Potion",
-     "skillTarget": 30,
-     "npc": {
-      "id": 1934,
-      "name": "Tirisfal Farmer",
-      "zone": "Tirisfal Glades",
-      "x": 37.9,
-      "y": 50.6
-     },
-     "note": "Kill Tirisfal Farmer (Tirisfal Glades, lvl 6-7): the recipe Recipe: Minor Mender's Potion drops here. Forever-new potion recipe; drops from Tirisfal Farmer (also Gnarlpine Mystic, Alliance zone).",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/guide/professions/alchemy-overview-trainer-locations-recipes",
-       "label": "Wowhead Forever: Alchemy overview (single page spot-check)"
-      },
-      {
-       "url": "https://github.com/Questie/Questie/blob/master/Database/Classic/classicNpcDB.lua",
-       "label": "QuestieDB classicNpcDB (GitHub)"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/npc=1934",
-       "label": "Wowhead Classic NPC"
-      },
-      {
-       "url": "https://db.icy-veins.com/wow-forever/items/250988",
-       "label": "Icy Veins WoW Forever DB: item"
-      }
-     ],
-     "verified": false,
-     "itemId": 250988
-    }
    ]
   },
   {
-   "id": "tirisfal-1-12:120",
-   "tags": {},
+   "id": "tirisfal-1-12:seeking-refuge-99144",
+   "tags": {
+    "optional": true,
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Balanced: Calvin Montague (38.2, 56.8, on your way back): accept A Rogue's Deal, beat him in the duel, turn it in."
+       "t": "Orc and Undead, optional: Bareth Dawnstone (inside the Crusader's Outpost, 32.0, 46.4): accept Seeking Refuge and get him out, once the Scarlet Warriors around him are dead. Hand it in to Shari Stilwell in Brill (60.2, 52.7) at your next stop."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "630 XP for an escort of unknown length: skip it if he walks far or dies."
       }
      ]
     }
@@ -1535,49 +1460,46 @@
      "type": "goto",
      "at": {
       "mapId": 1420,
-      "x": 38.23,
-      "y": 56.79,
+      "x": 31.96,
+      "y": 46.35,
       "zone": "Tirisfal Glades",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 590,
-     "label": "A Rogue's Deal"
+     "questId": 99144,
+     "label": "Seeking Refuge"
     },
     {
      "type": "complete",
-     "questId": 590,
-     "label": "A Rogue's Deal"
-    },
-    {
-     "type": "turnin",
-     "questId": 590,
-     "label": "A Rogue's Deal"
+     "questId": 99144,
+     "label": "Seeking Refuge"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=590",
-     "label": "Wowhead quest 590 (A Rogue's Deal)"
+     "url": "https://www.wowhead.com/forever/quest=99144",
+     "label": "Wowhead quest 99144 (Seeking Refuge)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
-     "label": "Tirisfal Glades route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "filter": {
     "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ],
      [
       {
        "race": "Undead"
@@ -1593,77 +1515,77 @@
     {
      "segments": [
       {
-       "t": "Town stop 2, Brill (level ~7.9). Hand in, then take the north quests:"
+       "t": "Town stop 2, Brill (level ~6.8, 7.7 after the hand-ins). Hand in, then take the south hop and the north trip:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Eleanor Shackleton (on the way in): turn in Sticks and Bones."
+       "t": "Eleanor Shackleton (on the way in, 57.3, 55.5): turn in Sticks and Bones."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Executor Zygand: turn in At War With The Scarlet Crusade, Discipline and Patience, accept the next At War With The Scarlet Crusade."
+       "t": "Deathguard Dillinger (58.2, 51.5): turn in A Putrid Task, accept The Mills Overrun."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Deathguard Burgess: accept Proof of Demise. Keep every Scarlet Insignia Ring from now on."
+       "t": "Apothecary Johaan (59.5, 52.4): turn in Fields of Grief and A New Plague, accept the next of both."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Apothecary Johaan: turn in Fields of Grief and A New Plague, accept the next A New Plague. Take the Laced Pumpkin down to the Captured Scarlet Zealot in the inn's cellar."
+       "t": "Executor Zygand (60.6, 51.8): turn in At War With The Scarlet Crusade, Discipline and Patience, accept the next At War With The Scarlet Crusade."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Shari Stilwell: turn in Seeking Refuge."
+       "t": "Wanted! poster (town hall, 60.7, 51.5): accept Wanted: Maggot Eye. He is level 11 and waits for your second trip north."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Deathguard Dillinger: turn in A Putrid Task, accept The Mills Overrun."
+       "t": "Deathguard Burgess (60.9, 52.0): accept Proof of Demise. Keep every Scarlet Insignia Ring from now on."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Coleman Farthing (inn): accept The Haunted Mills and Deaths in the Family (both need level 7)."
+       "t": "Mrs. Winters (61.2, 52.6): buy 1 Coarse Thread."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Gretchen Dedmar (inn): accept The Chill of Death. Buy 1 Coarse Thread from the trade goods vendor."
+       "t": "Coleman Farthing (inn, 61.7, 52.3): accept The Haunted Mills and Deaths in the Family (both need level 7)."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Wanted! poster outside the town hall: accept Wanted: Maggot Eye."
+       "t": "Gretchen Dedmar (inn, 61.9, 52.7): accept The Chill of Death (needs 7)."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Train your level 8 spells. ⚡ You arrive about 1-2 mobs short of 8: kill one more Scarlet or Rotting Dead on the walk in so you only train once."
+       "t": "Captured Scarlet Zealot (inn cellar, 62.0, 51.3): turn in Fields of Grief (the Laced Pumpkin)."
       }
      ]
     }
@@ -1688,46 +1610,21 @@
      "type": "goto",
      "at": {
       "mapId": 1420,
-      "x": 60.59,
-      "y": 51.76,
+      "x": 58.2,
+      "y": 51.45,
       "zone": "Tirisfal Glades",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 427,
-     "label": "At War With The Scarlet Crusade"
-    },
-    {
-     "type": "turnin",
-     "questId": 99134,
-     "label": "Discipline"
-    },
-    {
-     "type": "turnin",
-     "questId": 99141,
-     "label": "Patience"
+     "questId": 404,
+     "label": "A Putrid Task"
     },
     {
      "type": "accept",
-     "questId": 370,
-     "label": "At War With The Scarlet Crusade"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1420,
-      "x": 60.93,
-      "y": 52.01,
-      "zone": "Tirisfal Glades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 374,
-     "label": "Proof of Demise"
+     "questId": 426,
+     "label": "The Mills Overrun"
     },
     {
      "type": "goto",
@@ -1763,51 +1660,71 @@
      "type": "goto",
      "at": {
       "mapId": 1420,
-      "x": 61.97,
-      "y": 51.29,
+      "x": 60.59,
+      "y": 51.76,
       "zone": "Tirisfal Glades",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 407,
-     "label": "Fields of Grief"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1420,
-      "x": 60.22,
-      "y": 52.66,
-      "zone": "Tirisfal Glades",
-      "exact": true
-     }
+     "questId": 427,
+     "label": "At War With The Scarlet Crusade"
     },
     {
      "type": "turnin",
-     "questId": 99144,
-     "label": "Seeking Refuge"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1420,
-      "x": 58.2,
-      "y": 51.45,
-      "zone": "Tirisfal Glades",
-      "exact": true
-     }
+     "questId": 99134,
+     "label": "Discipline"
     },
     {
      "type": "turnin",
-     "questId": 404,
-     "label": "A Putrid Task"
+     "questId": 99141,
+     "label": "Patience"
     },
     {
      "type": "accept",
-     "questId": 426,
-     "label": "The Mills Overrun"
+     "questId": 370,
+     "label": "At War With The Scarlet Crusade"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 60.74,
+      "y": 51.5,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 398,
+     "label": "WANTED: Maggot Eye"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 60.93,
+      "y": 52.01,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 374,
+     "label": "Proof of Demise"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.16,
+      "y": 52.59,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
     },
     {
      "type": "goto",
@@ -1848,55 +1765,35 @@
      "type": "goto",
      "at": {
       "mapId": 1420,
-      "x": 60.74,
-      "y": 51.5,
+      "x": 61.97,
+      "y": 51.29,
       "zone": "Tirisfal Glades",
       "exact": true
      }
     },
     {
-     "type": "accept",
-     "questId": 398,
-     "label": "WANTED: Maggot Eye"
-    },
-    {
-     "type": "trainer",
-     "label": "Visit your class trainer"
+     "type": "turnin",
+     "questId": 407,
+     "label": "Fields of Grief"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=86784",
+     "url": "https://www.wowhead.com/forever/quest=86784",
      "label": "Wowhead quest 86784 (Sticks and Bones)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=427",
-     "label": "Wowhead quest 427 (At War With The Scarlet Crusade)"
+     "url": "https://www.wowhead.com/classic/quest=404",
+     "label": "Wowhead quest 404 (A Putrid Task)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=99134",
-     "label": "Wowhead quest 99134 (Discipline)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=99141",
-     "label": "Wowhead quest 99141 (Patience)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=370",
-     "label": "Wowhead quest 370 (At War With The Scarlet Crusade)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=374",
-     "label": "Wowhead quest 374 (Proof of Demise)"
+     "url": "https://www.wowhead.com/classic/quest=426",
+     "label": "Wowhead quest 426 (The Mills Overrun)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=365",
@@ -1915,16 +1812,28 @@
      "label": "Wowhead quest 368 (A New Plague)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=99144",
-     "label": "Wowhead quest 99144 (Seeking Refuge)"
+     "url": "https://www.wowhead.com/classic/quest=427",
+     "label": "Wowhead quest 427 (At War With The Scarlet Crusade)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=404",
-     "label": "Wowhead quest 404 (A Putrid Task)"
+     "url": "https://www.wowhead.com/forever/quest=99134",
+     "label": "Wowhead quest 99134 (Discipline)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=426",
-     "label": "Wowhead quest 426 (The Mills Overrun)"
+     "url": "https://www.wowhead.com/forever/quest=99141",
+     "label": "Wowhead quest 99141 (Patience)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=370",
+     "label": "Wowhead quest 370 (At War With The Scarlet Crusade)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=398",
+     "label": "Wowhead quest 398 (WANTED: Maggot Eye)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=374",
+     "label": "Wowhead quest 374 (Proof of Demise)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=362",
@@ -1939,91 +1848,23 @@
      "label": "Wowhead quest 375 (The Chill of Death)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=398",
-     "label": "Wowhead quest 398 (WANTED: Maggot Eye)"
-    },
-    {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
-     "label": "Tirisfal Glades route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Undead"
-      }
-     ]
-    ]
-   }
+   "verified": false
   },
   {
-   "id": "tirisfal-1-12:w2-95314-1",
-   "tags": {},
+   "id": "tirisfal-1-12:seeking-refuge-turnin",
+   "tags": {
+    "optional": true,
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Balanced: Carolai Anise (next to Johaan): accept That Shadowvale Green Elixir. Shadowvale is the balanced west trip at level 12."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1420,
-      "x": 59.43,
-      "y": 52.19,
-      "zone": "Tirisfal Glades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95314,
-     "label": "That Shadowvale Green Elixir"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=95314",
-     "label": "Wowhead quest 95314 (That Shadowvale Green Elixir)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
-     "label": "Tirisfal Glades route plan 2026-11-27 (research pass, not play-tested yet)"
-    }
-   ],
-   "verified": false,
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Undead"
-      }
-     ]
-    ]
-   }
-  },
-  {
-   "id": "tirisfal-1-12:126",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "At level 8, accept A Second Home from Shari Stilwell and report to Breton Samuels at Bandarion Keep"
+       "t": "Orc and Undead, if you freed Bareth: Shari Stilwell (60.2, 52.7): turn in Seeking Refuge."
       }
      ]
     }
@@ -2040,39 +1881,24 @@
      }
     },
     {
-     "type": "accept",
-     "questId": 91282,
-     "label": "A Second Home"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1420,
-      "x": 21.85,
-      "y": 45.23,
-      "zone": "Tirisfal Glades",
-      "exact": true
-     }
-    },
-    {
      "type": "turnin",
-     "questId": 91282,
-     "label": "A Second Home"
+     "questId": 99144,
+     "label": "Seeking Refuge"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB 91282, npcs 246152 and 246349"
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Ludovicus-Maior/WoW-Pro-Guides/blob/main/WoWPro_Leveling/Forever/Horde/01_12_Hendo_Tirisfal_Glades.lua",
-     "label": "WoW-Pro Forever Tirisfal (id and order only)"
+     "url": "https://www.wowhead.com/forever/quest=99144",
+     "label": "Wowhead quest 99144 (Seeking Refuge)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
@@ -2080,14 +1906,16 @@
     "any": [
      [
       {
+       "race": "Orc"
+      }
+     ],
+     [
+      {
        "race": "Undead"
       }
      ]
     ]
-   },
-   "classes": [
-    "Paladin"
-   ]
+   }
   }
  ]
 }

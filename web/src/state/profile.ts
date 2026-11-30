@@ -14,6 +14,8 @@ export interface ActiveProfileSummary {
   race?: RaceKey;
   cls?: ClassKey;
   level?: number;
+  /** Chosen starting zone (`Profile.options.start`). */
+  start?: string;
 }
 
 export interface ProfileApi {
@@ -64,12 +66,12 @@ export function useActiveProfileSummary(): ActiveProfileSummary | null {
     if (engine) return engine.selectProfileSummary();
     const p = api?.active ?? null;
     if (!p) return null;
-    return { id: p.id, name: p.name, race: p.race, cls: p.cls, level: p.level };
+    return { id: p.id, name: p.name, race: p.race, cls: p.cls, level: p.level, start: p.options.start };
   };
   return useSyncExternalStore(engine?.subscribe ?? noopSubscribe, get, get);
 }
 
-/** The race start for a race (first start when unknown). */
-export function pickRaceStart(index: GuideIndex, race?: RaceKey): GuideIndex["starts"][number] | undefined {
-  return (race ? index.starts.find((s) => s.race.includes(race)) : undefined) ?? index.starts[0];
+/** The chosen starting zone, else the race's own (first start when unknown). */
+export function pickRaceStart(index: GuideIndex, race?: RaceKey, chosen?: string): GuideIndex["starts"][number] | undefined {
+  return (chosen ? index.starts.find((s) => s.firstGuide === chosen) : undefined) ?? (race ? index.starts.find((s) => s.race.includes(race)) : undefined) ?? index.starts[0];
 }

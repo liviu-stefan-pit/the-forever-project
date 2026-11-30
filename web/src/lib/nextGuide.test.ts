@@ -2,53 +2,28 @@ import { describe, expect, it } from "vitest";
 import {
   formatGuideStepCount,
   guideName,
-  isBalancedOnlyPack,
   successorSlug,
 } from "./nextGuide";
 import { resolveNextGuide } from "./routeChains";
 
 describe("successorSlug", () => {
-  it("uses resolveNextGuide when it returns a slug (Tirisfal speedrun skips Silverpine)", () => {
-    expect(resolveNextGuide("tirisfal-1-12", "speedrun")).toBe("barrens-12-20");
-    expect(
-      successorSlug(
-        {
-          slug: "tirisfal-1-12",
-          next: "silverpine-11-15",
-          nextByRoute: { speedrun: "barrens-12-20", balanced: "silverpine-11-15" },
-        },
-        "speedrun",
-      ),
-    ).toBe("barrens-12-20");
-    expect(
-      successorSlug(
-        {
-          slug: "tirisfal-1-12",
-          next: "silverpine-11-15",
-          nextByRoute: { speedrun: "barrens-12-20", balanced: "silverpine-11-15" },
-        },
-        "balanced",
-      ),
-    ).toBe("silverpine-11-15");
-  });
-
-  it("falls through to guide.next when Silverpine is opened on speedrun", () => {
-    expect(resolveNextGuide("silverpine-11-15", "speedrun")).toBeUndefined();
-    expect(successorSlug({ slug: "silverpine-11-15", next: "barrens-12-20" }, "speedrun")).toBe(
-      "barrens-12-20",
-    );
+  it("uses resolveNextGuide over nextByRoute when it returns a slug", () => {
+    for (const style of ["balanced"] as const) {
+      expect(successorSlug({ slug: "tirisfal-1-12", next: "x", nextByRoute: { [style]: "y" } }, style)).toBe("silverpine-11-15");
+      expect(successorSlug({ slug: "silverpine-11-15", next: "x" }, style)).toBe("barrens-12-20");
+    }
   });
 
   it("falls through to nextByRoute then next for a dungeon that is not on a chain", () => {
-    expect(resolveNextGuide("rfc", "speedrun")).toBeUndefined();
+    expect(resolveNextGuide("rfc", "balanced")).toBeUndefined();
     expect(
-      successorSlug({ slug: "rfc", next: "fallback", nextByRoute: { speedrun: "barrens-12-20" } }, "speedrun"),
+      successorSlug({ slug: "rfc", next: "fallback", nextByRoute: { balanced: "barrens-12-20" } }, "balanced"),
     ).toBe("barrens-12-20");
-    expect(successorSlug({ slug: "rfc", next: "barrens-12-20" }, "speedrun")).toBe("barrens-12-20");
+    expect(successorSlug({ slug: "rfc", next: "barrens-12-20" }, "balanced")).toBe("barrens-12-20");
   });
 
   it("has no successor for the wrapup pack", () => {
-    expect(successorSlug({ slug: "horde-40-60-09-wrapup" }, "speedrun")).toBeUndefined();
+    expect(successorSlug({ slug: "horde-40-60-09-wrapup" }, "balanced")).toBeUndefined();
     expect(successorSlug({ slug: "horde-40-60-09-wrapup" }, "balanced")).toBeUndefined();
   });
 });
@@ -67,13 +42,5 @@ describe("formatGuideStepCount", () => {
 
   it("falls back to the full length when the ring total is 0", () => {
     expect(formatGuideStepCount(0, 154)).toBe("154 steps");
-  });
-});
-
-describe("isBalancedOnlyPack", () => {
-  it("flags Silverpine and not Barrens or a dungeon slug", () => {
-    expect(isBalancedOnlyPack("silverpine-11-15")).toBe(true);
-    expect(isBalancedOnlyPack("barrens-12-20")).toBe(false);
-    expect(isBalancedOnlyPack("rfc")).toBe(false);
   });
 });

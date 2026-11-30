@@ -16,7 +16,7 @@ const guides = new Map([
   ["end-40-60", { minLevel: 40 }],
 ]);
 
-function summary(mode: "balanced" | "speedrun", packEnds: Record<string, number>, endLevel = 60): ChainModeSummary {
+function summary(mode: "balanced", packEnds: Record<string, number>, endLevel = 60): ChainModeSummary {
   return {
     chainId: "test",
     mode,
@@ -36,7 +36,7 @@ function report(
   endLevel = 60,
 ) {
   return {
-    chains: [summary("balanced", packEnds, endLevel), summary("speedrun", packEnds, endLevel)],
+    chains: [summary("balanced", packEnds, endLevel)],
     belowReqAccepts,
   };
 }
@@ -57,7 +57,7 @@ describe("evaluateXpIntegrity", () => {
   it("fails when any chain/mode last pack ends below 59.5", () => {
     const r = evaluateXpIntegrity(report({ ...okEnds, "end-40-60": 59.49 }, [], 59.49), guides, [chain]);
     const ends = r.findings.filter((f) => f.category === "xp-end-level");
-    expect(ends).toHaveLength(2);
+    expect(ends).toHaveLength(1);
     expect(ends[0]?.severity).toBe("error");
     expect(ends[0]?.message).toMatch(/last pack end-40-60 ends at 59\.49/);
   });
@@ -73,7 +73,7 @@ describe("evaluateXpIntegrity", () => {
   it("fails accepts 3+ levels before reqLevel and warns on 1–2 levels early", () => {
     const below: BelowReqAccept[] = [
       { questId: 10, pack: "start-1-12", mode: "balanced", playerLevel: 5, reqLevel: 8 },
-      { questId: 11, pack: "mid-12-20", mode: "speedrun", playerLevel: 14, reqLevel: 16 },
+      { questId: 11, pack: "mid-12-20", mode: "balanced", playerLevel: 14, reqLevel: 16 },
       { questId: 12, pack: "end-40-60", mode: "balanced", playerLevel: 41, reqLevel: 42 },
     ];
     const r = evaluateXpIntegrity(report(okEnds, below), guides, [chain]);
@@ -133,7 +133,7 @@ function grindStep(id: string, text: string, extra: Partial<Step> = {}): Step {
     conditions: [],
     sources: [{ url: "https://example.com/t", label: "t" }],
     verified: true,
-    routes: ["balanced", "speedrun"],
+    routes: ["balanced"],
     ...extra,
   };
 }

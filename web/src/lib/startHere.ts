@@ -3,7 +3,7 @@
  * that matches their level, and the earlier steps to mark done.
  */
 import type { Guide, GuideIndex, RouteStyle, Step } from "../data/schema";
-import { ROUTE_CHAINS } from "./routeChains";
+import { ROUTE_CHAINS, resolvePrevGuide } from "./routeChains";
 
 /** Guide slugs in play order for a race start on a route (the start alone when it is on no chain). */
 export function chainFor(firstGuide: string, route: RouteStyle): readonly string[] {
@@ -21,7 +21,13 @@ export function guideForLevel(chain: readonly string[], entries: readonly Entry[
   const bySlug = new Map(entries.map((e) => [e.slug, e]));
   if (chain.every((slug) => bySlug.get(slug)?.startLevel?.[route] !== undefined)) {
     let pick = chain[0];
-    for (const slug of chain) if (Math.floor(bySlug.get(slug)!.startLevel![route]!) <= level) pick = slug;
+    chain.forEach((slug, i) => {
+      if (Math.floor(bySlug.get(slug)!.startLevel![route]!) > level) return;
+      // Where starts join, the sim's start level is the earliest one's. Finish your own guide first.
+      const before = i > 0 && !resolvePrevGuide(slug, route) ? bySlug.get(chain[i - 1]!)?.maxLevel : undefined;
+      if (before !== undefined && level < before) return;
+      pick = slug;
+    });
     return pick;
   }
   for (const slug of chain) {

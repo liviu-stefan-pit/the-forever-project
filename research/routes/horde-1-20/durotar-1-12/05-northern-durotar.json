@@ -10,21 +10,28 @@
     {
      "segments": [
       {
-       "t": "Town stop 4, Razor Hill (level ~9.8):"
+       "t": "Town stop 4, Razor Hill (level ~9.2, 9.4 after the hand-ins):"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Cook Torka: turn in Break a Few Eggs."
+       "t": "Cook Torka (51.1, 42.5): turn in Break a Few Eggs."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "You're just short of 10: Conscript of the Horde and the level-10 class letters wait for the next stop here. You ding 10 in the Razormane camp right outside, so you can come back to train now or at the next stop."
+       "t": "Rawrk (54.2, 41.9): turn in Camping 101: First Aid."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train anything you skipped. Conscript of the Horde and the level-10 class quests need 10: they wait for the next stop here."
       }
      ]
     }
@@ -44,17 +51,32 @@
      "type": "turnin",
      "questId": 815,
      "label": "Break a Few Eggs"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 54.17,
+      "y": 41.93,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97903,
+     "label": "Camping 101: First Aid"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97903",
+     "label": "Wowhead quest 97903 (Camping 101: First Aid)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=815",
@@ -76,7 +98,7 @@
     {
      "segments": [
       {
-       "t": "Razormane Grounds, west of town on the way north (level ~10):"
+       "t": "Razormane Grounds, west of town on the way north (level ~9.4, mobs 6-10):"
       }
      ]
     },
@@ -164,10 +186,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -190,7 +208,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Captain Flat Tusk (level 11) and Geolord Mottle walk these camps. Neither is needed.",
+     "text": "Captain Flat Tusk (level 11 elite, 42.6, 39.0 or 44.9, 50.5) and Geolord Mottle (level 9 rare) walk these camps. Neither is needed: walk around Flat Tusk.",
      "sources": [
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
@@ -351,10 +369,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -378,7 +392,7 @@
     {
      "segments": [
       {
-       "t": "Drygulch Ravine (level ~10.1):"
+       "t": "Drygulch Ravine (level ~9.6, harpies 7-11):"
       }
      ]
     },
@@ -415,10 +429,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -497,10 +507,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -530,35 +536,35 @@
     {
      "segments": [
       {
-       "t": "Back into Drygulch Ravine (51-54, 19-26), then the naga camp just east of it (55-61, 19-32):"
+       "t": "Back into Drygulch Ravine (51-54, 19-26), then the naga camp just east of it (55-61, 19-32), level ~9.7:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Securing the Lines: kill 12 Dustwind Savages and 8 Dustwind Storm Witches."
+       "t": "Securing the Lines: kill 12 Dustwind Savages (9-10) and 8 Dustwind Storm Witches (10-11). Savages first: they put you at 10 before most of the Witches."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "A Simmering Storm: a Storm Witch or Dustwind Eggtender drops the Dull Stormy Orb. Accept it from the item."
+       "t": "A Simmering Storm: a Storm Witch drops the Dull Storm Orb. Accept it from the item. Leave the Dustwind Eggtenders (level 12 rares) alone."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Threat from Below: 9 Naga Spinefins from the Spitelash Scouts and Attendants east of the ravine."
+       "t": "Threat from Below: 9 Naga Spinefins from the Spitelash Scouts (9-10) and Attendants (10-11) east of the ravine. If the fins don't drop after about 20 naga, carry the quest: the same naga stand around Margoz."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Stay away from 56.4, 20 to 59, 18 for now: that's Margoz and Aggor, for the second northern trip."
+       "t": "Stay away from 59, 18: Aggor the Young, a level 11 elite, stands there."
       }
      ]
     }
@@ -618,10 +624,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -740,10 +742,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -777,33 +775,41 @@
     {
      "segments": [
       {
-       "t": "Thunder Ridge, just west of Rezlak (39-44, 23-31), level ~10.8:"
+       "t": "Thunder Ridge, just west of Rezlak (39-44, 23-31), level ~10.3:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Stormy Potential: 5 Charged Thunder Lizard Organs from the Thunder Lizards and Lightning Hides."
+       "t": "Misha Tor'kren (farmstead on the south edge, 43.1, 30.2): accept Lost But Not Forgotten."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Dark Storms: Fizzle Darkstorm (level 12, 42.1, 26.7) for Fizzle's Claw."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Halikor (level 12 elite thunder lizard, 43.4, 23.8 or 40.7, 30.1) drops Halikor's Hoof: accept it from the item. It goes to Kamari in Orgrimmar."
+       "t": "Stormy Potential: 5 Charged Thunder Lizard Organs from the Thunder Lizards (9-10, 39-40, 26-31) and Lightning Hides (10-11, 39-44, 23-25)."
       }
      ]
     }
    ],
    "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 43.1,
+      "y": 30.24,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 816,
+     "label": "Lost But Not Forgotten"
+    },
     {
      "type": "goto",
      "at": {
@@ -818,59 +824,21 @@
      "type": "complete",
      "questId": 97282,
      "label": "Stormy Potential"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 42.12,
-      "y": 26.66,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 806,
-     "label": "Dark Storms"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 43.36,
-      "y": 23.83,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 96877,
-     "label": "Halikor's Hoof"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
+     "url": "https://www.wowhead.com/classic/quest=816",
+     "label": "Wowhead quest 816 (Lost But Not Forgotten)"
+    },
+    {
      "url": "https://www.wowhead.com/classic/quest=97282",
      "label": "Wowhead quest 97282 (Stormy Potential)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=806",
-     "label": "Wowhead quest 806 (Dark Storms)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=96877",
-     "label": "Wowhead quest 96877 (Halikor's Hoof)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
@@ -878,30 +846,6 @@
     }
    ],
    "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Fizzle is a caster: interrupt or close in fast. If you're under 11, do the lizards first.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
-       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "Halikor is elite. Skip him if your class can't solo a level-12 elite at 11; the hoof is 1,150 XP, so Balanced players can bring a friend.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
-       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -956,6 +900,169 @@
    ]
   },
   {
+   "id": "durotar-1-12:complete-816",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "The river just west of the ridge (35-37, 22-31), level ~10.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lost But Not Forgotten: kill Dreadmaw Crocolisks (9-11) until Kron's Amulet drops. Stop after 15 if it hasn't (the kills count either way). In that case don't hand anything in below."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Back east over the ridge, Fizzle's camp: Dark Storms: Fizzle Darkstorm (level 12, 42.1, 26.7) for Fizzle's Claw. The Burning Blade around him are 9-11: clear them first."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Misha (43.1, 30.2): turn in Lost But Not Forgotten. Then up to Rezlak."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 35.2,
+      "y": 28.3,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 816,
+     "label": "Lost But Not Forgotten"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 42.12,
+      "y": 26.66,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 806,
+     "label": "Dark Storms"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 43.1,
+      "y": 30.24,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 816,
+     "label": "Lost But Not Forgotten"
+    }
+   ],
+   "conditions": [],
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Fizzle is a caster up to two levels above you: interrupt him or close in fast, and start at full health and mana.",
+     "sources": [
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+       "label": "Durotar route plan (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=816",
+     "label": "Wowhead quest 816 (Lost But Not Forgotten)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=806",
+     "label": "Wowhead quest 806 (Dark Storms)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "durotar-1-12:accept-96877",
+   "tags": {
+    "label": "New in Forever",
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional elite (1,150 XP): Halikor (level 12 elite thunder lizard, 43.4, 23.8 or 40.7, 30.1) drops Halikor's Hoof: accept it from the item. It goes to Kamari in Orgrimmar. Skip him unless your class solos an elite above its level, or others are fighting him."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 43.36,
+      "y": 23.83,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96877,
+     "label": "Halikor's Hoof"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=96877",
+     "label": "Wowhead quest 96877 (Halikor's Hoof)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
    "id": "durotar-1-12:122",
    "tags": {
     "label": "New in Forever"
@@ -987,10 +1094,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1016,7 +1119,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 5, Razor Hill (level ~11, 11.3 after the hand-ins):"
+       "t": "Town stop 5, Razor Hill (level ~10.7, 11 after the hand-ins):"
       }
      ]
     },
@@ -1133,10 +1236,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1171,20 +1270,7 @@
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Hunters: the level-10 taming quests (Thotar, right here) are not in the route. Doing them means three round trips back to Thotar.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
-       "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": false
   },
   {
    "id": "durotar-1-12:class10-1505",
@@ -1216,10 +1302,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1269,10 +1351,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1322,10 +1400,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1384,10 +1458,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1417,15 +1487,224 @@
    ]
   },
   {
+   "id": "durotar-1-12:taming-6062",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hunter (Orc or Troll), about 10 minutes for 2,520 XP and your pet. Thotar (51.8, 43.5), three trips:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Taming the Beast 1: tame a Dire Mottled Boar (6-7) right outside town (51.7, 46.0 or 53.4, 46.2)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Taming the Beast 2: tame a Surf Crawler (7-8) on the north-east beach (58.9, 28.3 or 59.9, 27.2)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Taming the Beast 3: tame an Armored Scorpid (7-8) just north of town (51.0, 37.7 or 48.3, 38.6)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then accept Training the Beast: Ormak Grimshot in Orgrimmar, next visit."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 51.85,
+      "y": 43.49,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6062,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 51.71,
+      "y": 46.04,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6062,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 51.85,
+      "y": 43.49,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6062,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "accept",
+     "questId": 6083,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 58.85,
+      "y": 28.34,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6083,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 51.85,
+      "y": 43.49,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6083,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "accept",
+     "questId": 6082,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 50.99,
+      "y": 37.7,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6082,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 51.85,
+      "y": 43.49,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6082,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "accept",
+     "questId": 6081,
+     "label": "Training the Beast"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Hunter"
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ],
+     [
+      {
+       "race": "Troll"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6062",
+     "label": "Wowhead quest 6062 (Taming the Beast)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6083",
+     "label": "Wowhead quest 6083 (Taming the Beast)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6082",
+     "label": "Wowhead quest 6082 (Taming the Beast)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6081",
+     "label": "Wowhead quest 6081 (Training the Beast)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
    "id": "durotar-1-12:w2-99052-1",
    "tags": {
-    "label": "New in Forever"
+    "label": "New in Forever",
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Balanced: Orgnil Soulscar: accept the last Threat from Below. Aggor the Young (level 11 elite sea giant) stands on the north coast at 59.2, 17.6, right next to Margoz."
+       "t": "Optional elite (1,100 XP and a hearth back here at the end): Orgnil Soulscar (52.2, 43.2): accept the last Threat from Below. Aggor the Young (level 11 elite sea giant) stands at 59.2, 17.6, right next to Margoz. Only if you out-level him or have help."
       }
      ]
     }
@@ -1448,9 +1727,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",

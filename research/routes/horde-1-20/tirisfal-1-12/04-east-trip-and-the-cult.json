@@ -1,0 +1,1449 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "tirisfal-1-12",
+ "title": "East trip: Balnir and the Cult",
+ "steps": [
+  {
+   "id": "tirisfal-1-12:113",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Deathguard Linnea's camp, east of Brill (65.5, 60.2), level ~9.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deathguard Linnea (65.5, 60.3): turn in Forsaken Duties, accept Return to the Magistrate and Rear Guard Patrol."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shelene Rhobart (65.4, 60.1): turn in Hides for the Forsaken."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 65.49,
+      "y": 60.25,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 359,
+     "label": "Forsaken Duties"
+    },
+    {
+     "type": "accept",
+     "questId": 360,
+     "label": "Return to the Magistrate"
+    },
+    {
+     "type": "accept",
+     "questId": 356,
+     "label": "Rear Guard Patrol"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 65.43,
+      "y": 60.12,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97558,
+     "label": "Hides for the Forsaken"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=359",
+     "label": "Wowhead quest 359 (Forsaken Duties)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=360",
+     "label": "Wowhead quest 360 (Return to the Magistrate)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=356",
+     "label": "Wowhead quest 356 (Rear Guard Patrol)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97558",
+     "label": "Wowhead quest 97558 (Hides for the Forsaken)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "tirisfal-1-12:122",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Balnir Farmstead, east (74-79, 58-63), level ~9.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 8 Bleeding Horrors (9-10) and 8 Wandering Spirits (10-11)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pick 5 Tomb Weed in the same fields."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 76.2,
+      "y": 60.5,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 356,
+     "label": "Rear Guard Patrol",
+     "objective": 1
+    },
+    {
+     "type": "complete",
+     "questId": 356,
+     "label": "Rear Guard Patrol",
+     "objective": 2
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 76.0,
+      "y": 61.0,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 99142,
+     "label": "Tomb Weed",
+     "objective": 1
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=356",
+     "label": "Wowhead quest 356 (Rear Guard Patrol)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99142",
+     "label": "Wowhead quest 99142 (Tomb Weed)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "tirisfal-1-12:124",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Scarlet Watch Post, just north of Balnir (78-82, 53-57), level ~9.9:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 5 Scarlet Friars (9-10) and the Zealots (8-9) around them. Stay until you have all 10 Scarlet Insignia Rings: it's the last Scarlet camp on the way."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captain Vachon (level 11, 78.8, 56.1) last, alone, at 9.5 or better."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "xp",
+     "level": 9,
+     "extra": 3250,
+     "label": "Kill Bleeding Horrors and Friars until you're 9.5, then take Captain Vachon",
+     "mobId": 1529,
+     "mobName": "Bleeding Horror",
+     "mobLevel": 10
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 78.82,
+      "y": 56.13,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 371,
+     "label": "At War With The Scarlet Crusade",
+     "objective": 2
+    },
+    {
+     "type": "complete",
+     "questId": 371,
+     "label": "At War With The Scarlet Crusade",
+     "objective": 1
+    },
+    {
+     "type": "complete",
+     "questId": 374,
+     "label": "Proof of Demise",
+     "objective": 1
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=371",
+     "label": "Wowhead quest 371 (At War With The Scarlet Crusade)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=374",
+     "label": "Wowhead quest 374 (Proof of Demise)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "tirisfal-1-12:w2-369-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Venomweb Vale, further east (83-90, 49-56), level ~10: kill Vicious Night Web Spiders (9-10) for 4 Vicious Night Web Spider Venoms."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Riptear (level 13 elite) walks the north half of the vale (75-87, 38-53). Stay south and look around before you pull."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 86.0,
+      "y": 52.5,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 369,
+     "label": "A New Plague",
+     "objective": 1
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=369",
+     "label": "Wowhead quest 369 (A New Plague)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "tirisfal-1-12:rear-guard-356",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Back to Linnea's camp (65.5, 60.3), level ~10. Deathguard Linnea: turn in Rear Guard Patrol."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 65.49,
+      "y": 60.25,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 356,
+     "label": "Rear Guard Patrol"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=356",
+     "label": "Wowhead quest 356 (Rear Guard Patrol)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "tirisfal-1-12:w2-99156-3",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orc and Undead, optional: Deathguard Linnea (65.5, 60.3): accept the second Rear Guard Patrol. Riptear (level 13 elite) roams Venomweb Vale (75-87, 38-53): bring his heart back to Linnea."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "910 XP for about 8 minutes of walking and an elite three levels above you: only with a friend."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 65.49,
+      "y": 60.25,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 99156,
+     "label": "Rear Guard Patrol"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.1,
+      "y": 46.4,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 99156,
+     "label": "Rear Guard Patrol",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 65.49,
+      "y": 60.25,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 99156,
+     "label": "Rear Guard Patrol"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99156",
+     "label": "Wowhead quest 99156 (Rear Guard Patrol)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Orc"
+      }
+     ],
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tirisfal-1-12:w2-492-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, Brill (level ~10.1, 10.6 after the hand-ins):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deathguard Burgess (60.9, 52.0): turn in Proof of Demise."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magistrate Sevren (town hall, 61.3, 50.8): turn in Return to the Magistrate."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Executor Zygand (60.6, 51.8): turn in At War With The Scarlet Crusade, accept the last one (Captain Melrache)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Johaan (59.5, 52.4): turn in A New Plague, accept the last one. Accept Delivery to Silverpine Forest: carry it, it's handed in at the Sepulcher."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Carolai Anise (next to him, 59.4, 52.2): accept That Shadowvale Green Elixir."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Junior Apothecary Holland (graveyard, 57.4, 48.9): turn in Tomb Weed."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captured Mountaineer (inn cellar, 61.9, 51.4): turn in A New Plague (Johaan's Special Drink)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 10 spells."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deathguard Terrence (south side, 61.5, 53.5), last: accept The Argent Emissary (needs level 10)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 60.93,
+      "y": 52.01,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 374,
+     "label": "Proof of Demise"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.26,
+      "y": 50.84,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 360,
+     "label": "Return to the Magistrate"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 60.59,
+      "y": 51.76,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 371,
+     "label": "At War With The Scarlet Crusade"
+    },
+    {
+     "type": "accept",
+     "questId": 372,
+     "label": "At War With The Scarlet Crusade"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 59.45,
+      "y": 52.4,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 369,
+     "label": "A New Plague"
+    },
+    {
+     "type": "accept",
+     "questId": 492,
+     "label": "A New Plague"
+    },
+    {
+     "type": "accept",
+     "questId": 445,
+     "label": "Delivery to Silverpine Forest"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 59.43,
+      "y": 52.19,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95314,
+     "label": "That Shadowvale Green Elixir"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 57.44,
+      "y": 48.85,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 99142,
+     "label": "Tomb Weed"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.94,
+      "y": 51.4,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 492,
+     "label": "A New Plague"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.5,
+      "y": 53.5,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96895,
+     "label": "The Argent Emissary"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=374",
+     "label": "Wowhead quest 374 (Proof of Demise)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=360",
+     "label": "Wowhead quest 360 (Return to the Magistrate)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=371",
+     "label": "Wowhead quest 371 (At War With The Scarlet Crusade)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=372",
+     "label": "Wowhead quest 372 (At War With The Scarlet Crusade)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=369",
+     "label": "Wowhead quest 369 (A New Plague)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=492",
+     "label": "Wowhead quest 492 (A New Plague)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=445",
+     "label": "Wowhead quest 445 (Delivery to Silverpine Forest)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95314",
+     "label": "Wowhead quest 95314 (That Shadowvale Green Elixir)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99142",
+     "label": "Wowhead quest 99142 (Tomb Weed)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96895",
+     "label": "Wowhead quest 96895 (The Argent Emissary)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "tirisfal-1-12:class10-warrior-1818",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warrior (Defensive Stance chain): Austil de Mon (inn, 61.9, 52.5): accept Speak with Dillinger. Deathguard Dillinger (58.2, 51.5): turn it in, accept Ulag the Cleaver."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ulag the Cleaver (level 11) is in the graveyard crypt at 59.5, 48.3: kill him, turn in to Dillinger and accept Speak with Coleman."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Coleman Farthing (inn, 61.7, 52.3): turn it in, accept Agamand Heirlooms. The four weapons are in the Family Crypt, on your next loop. This replaces Path of Defense in the Barrens."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.85,
+      "y": 52.54,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1818,
+     "label": "Speak with Dillinger"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 58.2,
+      "y": 51.45,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1818,
+     "label": "Speak with Dillinger"
+    },
+    {
+     "type": "accept",
+     "questId": 1819,
+     "label": "Ulag the Cleaver"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 59.47,
+      "y": 48.28,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1819,
+     "label": "Ulag the Cleaver",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 58.2,
+      "y": 51.45,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1819,
+     "label": "Ulag the Cleaver"
+    },
+    {
+     "type": "accept",
+     "questId": 1820,
+     "label": "Speak with Coleman"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.72,
+      "y": 52.29,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1820,
+     "label": "Speak with Coleman"
+    },
+    {
+     "type": "accept",
+     "questId": 1821,
+     "label": "Agamand Heirlooms"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1818",
+     "label": "Wowhead quest 1818 (Speak with Dillinger)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1819",
+     "label": "Wowhead quest 1819 (Ulag the Cleaver)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1820",
+     "label": "Wowhead quest 1820 (Speak with Coleman)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1821",
+     "label": "Wowhead quest 1821 (Agamand Heirlooms)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "classes": [
+    "Warrior"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:class10-warlock-1478",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead Warlock (voidwalker): Ageron Kargal (inn, 61.6, 52.7): accept Halgar's Summons. You hand it in when you're at Linnea's camp, next to the Undercity."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.62,
+      "y": 52.68,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1478,
+     "label": "Halgar's Summons"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1478",
+     "label": "Wowhead quest 1478 (Halgar's Summons)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:103",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Back to Linnea's camp, level ~10.6. Hadric Harlson (65.9, 61.1): turn in The Argent Emissary, accept The Cult of the Damned and Remnants of War."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 65.93,
+      "y": 61.13,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96895,
+     "label": "The Argent Emissary"
+    },
+    {
+     "type": "accept",
+     "questId": 96897,
+     "label": "The Cult of the Damned"
+    },
+    {
+     "type": "accept",
+     "questId": 96898,
+     "label": "Remnants of War"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96895",
+     "label": "Wowhead quest 96895 (The Argent Emissary)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96897",
+     "label": "Wowhead quest 96897 (The Cult of the Damned)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96898",
+     "label": "Wowhead quest 96898 (Remnants of War)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "tirisfal-1-12:class10-warlock-1473",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead Warlock: the Undercity (way in at 61.9, 58.9, next to Linnea's camp), Magic Quarter. Carendin Halgar (85.1, 26.0): turn in Halgar's Summons, accept Creature of the Void."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Perrine's Chest, where you killed Captain Perrine (51.1, 67.6): loot Egalin's Grimoire. Back to Carendin: turn it in, accept The Binding, summon and kill the Voidwalker (level 10), turn it in. About 12 minutes for the voidwalker and 1,470 XP."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.9,
+      "y": 58.9,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 85.06,
+      "y": 25.99,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1478,
+     "label": "Halgar's Summons"
+    },
+    {
+     "type": "accept",
+     "questId": 1473,
+     "label": "Creature of the Void"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 51.06,
+      "y": 67.57,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1473,
+     "label": "Creature of the Void",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 85.06,
+      "y": 25.99,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1473,
+     "label": "Creature of the Void"
+    },
+    {
+     "type": "accept",
+     "questId": 1471,
+     "label": "The Binding"
+    },
+    {
+     "type": "complete",
+     "questId": 1471,
+     "label": "The Binding",
+     "objective": 1
+    },
+    {
+     "type": "turnin",
+     "questId": 1471,
+     "label": "The Binding"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1478",
+     "label": "Wowhead quest 1478 (Halgar's Summons)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1473",
+     "label": "Wowhead quest 1473 (Creature of the Void)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1471",
+     "label": "Wowhead quest 1471 (The Binding)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Warlock"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:106",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Cult camp right next to it (62-72, 59-67), level ~10.6. Train your level 10 spells before the first pull: everything here is 10-12."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 8 Dark Enforcers (10-12) and 8 Dark Neophytes (11-12). Start with the Enforcers on the north-west edge (62-65, 59-61), one at a time."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Collect 12 Necrotic Crystal Fragments: they drop from both and lie on the ground in the middle of the camp (67-69, 63-67)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 68.3,
+      "y": 64.1,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96897,
+     "label": "The Cult of the Damned",
+     "objective": 1
+    },
+    {
+     "type": "complete",
+     "questId": 96897,
+     "label": "The Cult of the Damned",
+     "objective": 2
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 67.8,
+      "y": 64.6,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96898,
+     "label": "Remnants of War",
+     "objective": 1
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96897",
+     "label": "Wowhead quest 96897 (The Cult of the Damned)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96898",
+     "label": "Wowhead quest 96898 (Remnants of War)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      267006
+     ],
+     "name": "Dark Neophyte",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 68.3,
+      "y": 64.1
+     },
+     "radius": 4.3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=267006",
+       "label": "Wowhead Classic NPC 267006"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      275437
+     ],
+     "name": "Dark Enforcer",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 68,
+      "y": 63.7
+     },
+     "radius": 6.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=275437",
+       "label": "Wowhead Classic NPC 275437"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      267006
+     ],
+     "name": "Dark Neophyte (Necrotic Crystal Fragment)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 68.3,
+      "y": 64.1
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=267006",
+       "label": "Wowhead Classic NPC 267006"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/items.json",
+       "label": "github.com"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      275437
+     ],
+     "name": "Dark Enforcer (Necrotic Crystal Fragment)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 68,
+      "y": 63.7
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=275437",
+       "label": "Wowhead Classic NPC 275437"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/items.json",
+       "label": "github.com"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "object",
+     "objectId": 656366,
+     "name": "Naxxramas Crystal Fragment",
+     "at": {
+      "mapId": 1420,
+      "zone": "Tirisfal Glades",
+      "x": 67.9,
+      "y": 64.5
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=656366",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:108",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hadric Harlson (65.9, 61.1), level ~11: turn in The Cult of the Damned and Remnants of War, accept Bandarion Keep (the far west end of the next loop)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at 11.4 or better. Short of it, kill cultists until you are: they're the best-paying mobs around, and the next loop has a 12 and a 13 in it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 65.93,
+      "y": 61.13,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96897,
+     "label": "The Cult of the Damned"
+    },
+    {
+     "type": "turnin",
+     "questId": 96898,
+     "label": "Remnants of War"
+    },
+    {
+     "type": "accept",
+     "questId": 96899,
+     "label": "Bandarion Keep"
+    },
+    {
+     "type": "xp",
+     "level": 11,
+     "extra": 3520,
+     "label": "Kill cultists until you're 11.4",
+     "mobId": 275437,
+     "mobName": "Dark Enforcer",
+     "mobLevel": 11
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96897",
+     "label": "Wowhead quest 96897 (The Cult of the Damned)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96898",
+     "label": "Wowhead quest 96898 (Remnants of War)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96899",
+     "label": "Wowhead quest 96899 (Bandarion Keep)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

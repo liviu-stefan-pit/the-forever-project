@@ -5,9 +5,7 @@ import { ErrorState, GuideSkeleton } from "../components/ui/States";
 import { dataOf, useGuide, useGuideIndex, useInsights, useQuests, useQuestsGeo, useZones } from "../data/hooks";
 import { overlayQuestGeo } from "../data/loader";
 import { nextIgnoreDeepStep, stepQueryIsStaleForProfile, stepQueryShouldClearOnProfileChange } from "../lib/guideList";
-import { pickRaceStart, useActiveProfileSummary, useProfileApi } from "../state/profile";
-import { RacePreviewVisibility } from "../state/profiles";
-import { otherRaceStartOf } from "../lib/startHere";
+import { useProfileApi } from "../state/profile";
 import { SITE_NAME, SITE_TITLE } from "../config";
 
 export function GuidePage() {
@@ -46,10 +44,6 @@ export function GuidePage() {
   const quests = useMemo(() => (questsMin ? overlayQuestGeo(questsMin, geo) : undefined), [questsMin, geo]);
   const zones = dataOf(useZones());
   const insights = dataOf(useInsights());
-  const profile = useActiveProfileSummary();
-  // Another race's start zone: every step is race-filtered for this character, so read it as that race.
-  const previewRace =
-    index && slug && profile?.race ? otherRaceStartOf(index, slug, pickRaceStart(index, profile.race))?.race[0] : undefined;
 
   useEffect(() => {
     if (guide.status === "ready") document.title = `${guide.data.displayName} · ${SITE_NAME}`;
@@ -73,7 +67,6 @@ export function GuidePage() {
     );
   }
   return (
-    <RacePreviewVisibility race={previewRace}>
       <GuideReader
         key={`${profileId}:${slug}`}
         guide={guide.data}
@@ -83,6 +76,5 @@ export function GuidePage() {
         insights={insights}
         ignoreDeepStep={ignore.ignore}
       />
-    </RacePreviewVisibility>
   );
 }

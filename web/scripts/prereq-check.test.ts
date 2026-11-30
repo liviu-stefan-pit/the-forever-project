@@ -68,16 +68,15 @@ describe("findPrereqViolations", () => {
     const packs = [pk("p", [1, 60], [step("a", [acc(2)])])];
     const vs = findPrereqViolations(packs, quests);
     expect(vs).toHaveLength(1);
-    expect(vs[0]!.routes).toEqual(["balanced", "speedrun"]);
+    expect(vs[0]!.routes).toEqual(["balanced"]);
     expect(vs[0]!.dungeons).toEqual(["on", "off"]);
     expect(vs[0]!.combos).toHaveLength(36);
-    expect(formatPrereqViolations(vs)).toMatch(/\[balanced\+speedrun\] p step a: accept quest 2 before any of \[1\] is turned in — all races\/classes$/);
+    expect(formatPrereqViolations(vs)).toMatch(/\[balanced\] p step a: accept quest 2 before any of \[1\] is turned in — all races\/classes$/);
   });
 
   it("filters steps by route, class, race filter and dungeon toggle like the UI", () => {
     const packs = [
       pk("p", [1, 60], [
-        step("speed", [acc(2)], { routes: ["speedrun"] }),
         step("mage", [acc(2)], { classes: ["Mage"] }),
         step("tauren", [acc(2)], { filter: { any: [[{ race: "Tauren" }]] } }),
         step("dng", [acc(2)], { dungeon: { name: "RFC" } }),
@@ -85,7 +84,6 @@ describe("findPrereqViolations", () => {
     ];
     const vs = findPrereqViolations(packs, quests);
     const by = Object.fromEntries(vs.map((v) => [v.stepId, v]));
-    expect(by.speed!.routes).toEqual(["speedrun"]);
     expect(by.mage!.combos.every((c) => c.endsWith("/Mage"))).toBe(true);
     expect(by.tauren!.combos.every((c) => c.startsWith("Tauren/"))).toBe(true);
     expect(by.dng!.dungeons).toEqual(["on"]);

@@ -1,7 +1,7 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "zephras-isle",
- "title": "Valanaar stop 2 (Speedrun leaves) and the northern hollows",
+ "title": "Valanaar stop 2 and the northern hollows",
  "steps": [
   {
    "id": "zephras-isle:141",
@@ -73,10 +73,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -107,158 +103,6 @@
       }
      ],
      "verified": true
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle:leave-zephras-speedrun",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Speedrun: leave Zephras Isle here, at about level 10.5 (the playtest was 10.8 at this point). The rest of the island pays less per minute than the mainland."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Take the skycutter from the dock in Valanaar to Mulgore. No quest is needed to board it."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "In Mulgore, grind to 12 (next step), then run east to the Crossroads and continue with The Barrens 12-20 (Horde). Skip its first step: Conscript of the Horde starts in Razor Hill, which you never visited."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 62.0,
-      "y": 75.0,
-      "zone": "Zephras Isle",
-      "exact": false
-     }
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/zephras-isle-plan.md",
-     "label": "Playtest 2026-11-27 (Shaman 9-14, AdventureLog)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Island blocks after this point paid 105-234 XP/min in the playtest, kills included. Our model puts the Barrens at about 230-290 XP/min once corrected by the real island times.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/zephras-isle-plan.md",
-       "label": "Playtest 2026-11-27 (Shaman 9-14, AdventureLog)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle:sr-mulgore-grind-12",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Speedrun, in Mulgore: Kill Windfury Matriarchs on Windfury Ridge until you reach 12, about 50 from 10.5. Dense camp, 46 spawns, near where the skycutter lands. Then run east out of Mulgore to the Crossroads."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1412,
-      "x": 39.1,
-      "y": 26.6,
-      "zone": "Mulgore",
-      "exact": true
-     }
-    },
-    {
-     "type": "xp",
-     "level": 12,
-     "extra": 0,
-     "label": "Kill Windfury Matriarchs on Windfury Ridge until you reach 12, about 50 from 10.5. Dense camp, 46 spawns, near where the skycutter lands.",
-     "mobId": 2965,
-     "mobName": "Windfury Matriarch",
-     "mobLevel": 11
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/npc=2965",
-     "label": "Wowhead Classic NPC 2965"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0)"
-    }
-   ],
-   "verified": false,
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2965
-     ],
-     "name": "Windfury Matriarch",
-     "mapId": 1412,
-     "zone": "Mulgore",
-     "center": {
-      "x": 39.1,
-      "y": 26.6
-     },
-     "radius": 3,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=2965",
-       "label": "Wowhead Classic NPC 2965"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Not part of the playtest. Every other start zone's Speedrun closes the gap to 12 with a short grind like this before the Barrens.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/zephras-isle-plan.md",
-       "label": "Playtest 2026-11-27 (Shaman 9-14, AdventureLog)"
-      }
-     ],
-     "verified": false
     }
    ]
   },
@@ -303,9 +147,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -323,7 +164,16 @@
    "verified": true,
    "classes": [
     "Shaman"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:163",
@@ -355,9 +205,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -371,7 +218,16 @@
    "verified": false,
    "classes": [
     "Warrior"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:118",
@@ -403,9 +259,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -419,7 +272,16 @@
    "verified": false,
    "classes": [
     "Druid"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:119",
@@ -451,9 +313,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -467,7 +326,16 @@
    "verified": false,
    "classes": [
     "Druid"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:160",
@@ -499,9 +367,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -515,7 +380,16 @@
    "verified": false,
    "classes": [
     "Druid"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:161",
@@ -524,7 +398,7 @@
     {
      "segments": [
       {
-       "t": "Work through Strength and Mercy at Ur'endra."
+       "t": "Druid: kill Ur'endra (54.2, 64.6)."
       }
      ]
     }
@@ -548,9 +422,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -564,7 +435,16 @@
    "verified": false,
    "classes": [
     "Druid"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:162",
@@ -596,9 +476,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -612,7 +489,16 @@
    "verified": false,
    "classes": [
     "Druid"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:cof-2",
@@ -649,9 +535,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -673,7 +556,16 @@
    "verified": true,
    "classes": [
     "Shaman"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:cof-3",
@@ -713,9 +605,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -746,7 +635,16 @@
    ],
    "classes": [
     "Shaman"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:164",
@@ -755,7 +653,7 @@
     {
      "segments": [
       {
-       "t": "Work through The Skybreaker Bulwark at Zaal Stormshield."
+       "t": "Warrior: kill Zaal Stormshield (level 10) at the Shrine of Akir (56.6, 50.4) and take the Skybreaker Bulwark."
       }
      ]
     }
@@ -779,9 +677,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -795,7 +690,16 @@
    "verified": false,
    "classes": [
     "Warrior"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Skyborne"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "zephras-isle:w2-94484-2",
@@ -842,9 +746,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -916,9 +817,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1002,9 +900,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1059,9 +954,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1077,6 +969,111 @@
     }
    ],
    "verified": true
+  },
+  {
+   "id": "zephras-isle:hermit-accept",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Strange Hermit (54.0, 38.9), west of Elegael, when you are about level 11: accept The Strange Hermit, talk to him, turn it in, accept The Forest's Bounty and Free the Hollows."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "On the way there, pick up Zephyrseed Cones from the ground for The Forest's Bounty (8, all over 55.6-62, 37-41)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The 10 Wind Hollows for Free the Hollows are the ones you kill for Unwelcome Spirits in the next step. Hand both in later, on the way to the lake."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 54.0,
+      "y": 38.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93159,
+     "label": "The Strange Hermit"
+    },
+    {
+     "type": "complete",
+     "questId": 93159,
+     "label": "The Strange Hermit"
+    },
+    {
+     "type": "turnin",
+     "questId": 93159,
+     "label": "The Strange Hermit"
+    },
+    {
+     "type": "accept",
+     "questId": 93160,
+     "label": "The Forest's Bounty"
+    },
+    {
+     "type": "accept",
+     "questId": 93172,
+     "label": "Free the Hollows"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB quests.json id 93159"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=93159",
+     "label": "Wowhead quest 93159"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=93160",
+     "label": "Wowhead quest 93160"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=93172",
+     "label": "Wowhead quest 93172"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/zephras-isle-plan.md",
+     "label": "Playtest 2026-11-27 (Shaman 9-14, AdventureLog)"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Not play-tested: the playtest character walked past him. It is in the route because the three quests give 1,590 XP for about 3 extra minutes when the kills overlap. If he is not there, skip it.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB quests.json ids 93159, 93160, 93172"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/zephras-isle-plan.md",
+       "label": "Playtest 2026-11-27 (Shaman 9-14, AdventureLog)"
+      }
+     ],
+     "verified": false
+    }
+   ]
   },
   {
    "id": "zephras-isle:w2-93736-2",
@@ -1148,9 +1145,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1206,9 +1200,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1275,9 +1266,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1391,9 +1379,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1463,9 +1448,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1509,55 +1491,24 @@
   },
   {
    "id": "zephras-isle:w2-93159-1",
-   "tags": {
-    "optional": true,
-    "label": "Not play-tested"
-   },
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Not play-tested: the Strange Hermit (54.0, 38.9), between the ruins and the lake, offers The Strange Hermit, then The Forest's Bounty and Free the Hollows. The playtest character walked past without taking them, so their order and timing are not checked."
+       "t": "Zephyrseed Cones: finish the 8 on the way from Elegael to the Strange Hermit (they lie around 55.6-62, 37-41)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Strange Hermit (54.0, 38.9), on the way to the lake: turn in The Forest's Bounty and Free the Hollows. Still short of 10 Wind Hollows? The nearest are at 57, 34."
       }
      ]
     }
    ],
    "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 54.0,
-      "y": 38.9,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 93159,
-     "label": "The Strange Hermit"
-    },
-    {
-     "type": "complete",
-     "questId": 93159,
-     "label": "The Strange Hermit"
-    },
-    {
-     "type": "turnin",
-     "questId": 93159,
-     "label": "The Strange Hermit"
-    },
-    {
-     "type": "accept",
-     "questId": 93160,
-     "label": "The Forest's Bounty"
-    },
-    {
-     "type": "accept",
-     "questId": 93172,
-     "label": "Free the Hollows"
-    },
     {
      "type": "goto",
      "at": {
@@ -1572,16 +1523,6 @@
      "type": "complete",
      "questId": 93160,
      "label": "The Forest's Bounty"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 56.8,
-      "y": 35.1,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
     },
     {
      "type": "complete",
@@ -1610,9 +1551,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1691,9 +1629,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",

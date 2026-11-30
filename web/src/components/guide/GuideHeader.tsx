@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { dataOf, guideTitleOf, useGuide } from "../../data/hooks";
-import type { Guide, GuideIndex, Insights } from "../../data/schema";
+import type { Guide, GuideIndex } from "../../data/schema";
 import { bracketOf } from "../../lib/levels";
 import { START_AT_TOP_STATE } from "../../lib/guideList";
 import {
@@ -10,8 +10,8 @@ import {
   successorSlug,
 } from "../../lib/nextGuide";
 import { fmtPlayTime, guideMinutes } from "../../lib/timeEstimate";
-import { useCurrentGuideSlug, useGuideCompletion, useRouteStyle } from "../../state/progress";
-import { pickRaceStart, useActiveProfileSummary } from "../../state/profile";
+import { useProgressActions, useCurrentGuideSlug, useGuideCompletion, useRouteStyle } from "../../state/progress";
+import { pickRaceStart, useActiveProfileSummary, useProfileApi } from "../../state/profile";
 import { chainFor, levelStartGuide, otherRaceStartOf } from "../../lib/startHere";
 import { StatusBadge } from "../ui/ExperimentalBadge";
 import { Icon } from "../ui/Icon";
@@ -20,22 +20,21 @@ import { ProgressRing } from "../ui/ProgressRing";
 export function GuideHeader({
   guide,
   index,
-  insights,
   done: doneProp,
   total: totalProp,
-  bonusHidden,
   onJumpCurrent,
   onMarkUpToHere,
   expectedLevel,
   hideDone,
   onHideDone,
+  hideGrey,
+  onHideGrey,
+  hasLevel = true,
 }: {
   guide: Guide;
   index: GuideIndex | undefined;
-  insights: Insights | undefined;
   done?: number;
   total?: number;
-  bonusHidden: number;
   onJumpCurrent: () => void;
   onMarkUpToHere?: () => void;
   /** Fractional expected level at the reader's current step (`step.sim[route].level`). */
@@ -43,6 +42,11 @@ export function GuideHeader({
   /** The character's "Hide completed steps" option, with its switch. Omit to leave the switch out. */
   hideDone?: boolean;
   onHideDone?: (hide: boolean) => void;
+  /** The "Hide grey quests" option, with its switch. Omit to leave the switch out. */
+  hideGrey?: boolean;
+  onHideGrey?: (hide: boolean) => void;
+  /** Grey depends on the character's level: without one the switch is disabled. */
+  hasLevel?: boolean;
 }) {
   const routeStyle = useRouteStyle();
   const completion = useGuideCompletion(guide.slug, { defer: true });
@@ -54,16 +58,13 @@ export function GuideHeader({
   const nextLabel = nextSlug ? guideName(nextSlug, nextLoaded?.displayName) : undefined;
   const nextInIndex = !!nextSlug && !!index?.brackets.some((b) => b.guides.includes(nextSlug));
   const nextComplete = total > 0 && done >= total;
-  const added = insights?.added[guide.slug] ?? [];
-  const bonusXp = added.reduce((n, a) => n + a.xp, 0);
   const frac = total ? done / total : 0;
-  const bonusCount = guide.steps.filter((s) => s.bonus).length;
   const minutes = guideMinutes(index, guide.slug, routeStyle);
   // The guide JSON carries its pack status; the index entry is the fallback for guides cached before it did.
   const entry = index?.entries?.find((e) => e.slug === guide.slug);
   const status = guide.status ?? entry?.status;
   const playtested = guide.playtested ?? entry?.playtested;
-  const otherRace = useOtherRaceStart(guide.slug, index);
+  const otherStart = useOtherStart(guide.slug, index);
 
   return (
     <header className="panel-animate space-y-4">
@@ -102,8 +103,7 @@ export function GuideHeader({
             )}
           </p>
         </div>
-        {/* Reading another race's route for reference: your progress is not counted there. */}
-        <div className={`wow-frame w-full items-center gap-3 px-3 py-2 sm:w-auto ${otherRace ? "hidden" : "flex"}`}>
+        <div className="wow-frame flex w-full items-center gap-3 px-3 py-2 sm:w-auto">
           <ProgressRing value={frac} size={40} stroke={4} label={`${Math.round(frac * 100)}%`} />
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 text-xs leading-tight sm:block">
             <div className="w-full font-semibold text-ink">
@@ -121,9 +121,9 @@ export function GuideHeader({
         </div>
       </div>
 
-      {otherRace && <OtherRaceNotice guideName={guide.displayName} {...otherRace} />}
+      {otherStart && <OtherStartNotice slug={guide.slug} firstStep={guide.steps[0]?.id} name={guide.displayName} {...otherStart} />}
 
-      {(bonusCount > 0 || nextSlug || onHideDone) && (
+      {(nextSlug || onHideDone || onHideGrey) && (
         <div className="flex flex-wrap gap-2 text-xs">
           {onHideDone && (
             <button
@@ -134,20 +134,21 @@ export function GuideHeader({
               className="inline-flex min-h-touch items-center gap-1.5 rounded-sm border border-bronze-500/60 px-2.5 py-1 text-ink transition hover:border-bronze-400 hover:text-bronze-300 aria-pressed:border-bronze-400 aria-pressed:bg-bronze-500/25 aria-pressed:text-bronze-200"
             >
               <Icon name={hideDone ? "eyeOff" : "eye"} className="h-3.5 w-3.5" />
-              Hide completed steps: {hideDone ? "on" : "off"}
+              Hide completed: {hideDone ? "on" : "off"}
             </button>
           )}
-          {bonusCount > 0 && (
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 ${
-                routeStyle === "balanced" ? "border-bronze-500/35 bg-bronze-900/30 text-bronze-300" : "border-stroke text-bronze-500/80"
-              }`}
+          {onHideGrey && (
+            <button
+              type="button"
+              aria-pressed={!!hideGrey}
+              disabled={!hasLevel}
+              onClick={() => onHideGrey(!hideGrey)}
+              title={hasLevel ? "Hides quests that are grey at your level. Quests in your log, class quests and quests that open a chain stay. Applies to every guide." : "Set your character's level on the Profile page to use this."}
+              className="inline-flex min-h-touch items-center gap-1.5 rounded-sm border border-bronze-500/60 px-2.5 py-1 text-ink transition hover:border-bronze-400 hover:text-bronze-300 disabled:cursor-not-allowed disabled:opacity-50 aria-pressed:border-bronze-400 aria-pressed:bg-bronze-500/25 aria-pressed:text-bronze-200"
             >
-              <Icon name="sparkle" className="h-3.5 w-3.5" />
-              {routeStyle === "balanced"
-                ? `${bonusCount} bonus step${bonusCount === 1 ? "" : "s"}${bonusXp ? ` · +${bonusXp.toLocaleString()} XP` : ""}`
-                : `Speedrun: ${bonusHidden} Balanced extra${bonusHidden === 1 ? "" : "s"} hidden`}
-            </span>
+              <Icon name={hideGrey ? "eyeOff" : "eye"} className="h-3.5 w-3.5" />
+              Hide grey quests: {hideGrey ? "on" : "off"}
+            </button>
           )}
           {nextSlug &&
             (nextInIndex ? (
@@ -187,34 +188,44 @@ export function ZoneList({ zones }: { zones: readonly string[] }) {
   );
 }
 
-/**
- * This guide is another race's level 1 start zone, not the active character's: its
- * steps are race-filtered away, so the reader would otherwise look empty for no stated reason.
- */
-function useOtherRaceStart(slug: string, index: GuideIndex | undefined) {
+/** This guide is a starting zone the character is not leveling in. Any race can choose it. */
+function useOtherStart(slug: string, index: GuideIndex | undefined) {
   const profile = useActiveProfileSummary();
   const cursorGuide = useCurrentGuideSlug();
   const routeStyle = useRouteStyle();
   if (!index || !profile?.race) return undefined;
-  const mine = pickRaceStart(index, profile.race);
+  const mine = pickRaceStart(index, profile.race, profile.start);
   const owner = otherRaceStartOf(index, slug, mine);
   if (!mine || !owner) return undefined;
-  const myChain = [...chainFor(mine.firstGuide, "balanced"), ...chainFor(mine.firstGuide, "speedrun")];
+  const myChain = chainFor(mine.firstGuide, "balanced");
   const mySlug =
     cursorGuide && myChain.includes(cursorGuide) ? cursorGuide : levelStartGuide(index, mine.firstGuide, profile.level, routeStyle);
-  return { ownerRaces: owner.race.join(" / "), myRace: profile.race, mySlug, myGuide: guideTitleOf(index, mySlug) };
+  // Still in a starting zone: choosing this one moves you here. Further along, only the line changes.
+  const atStart = !cursorGuide || index.starts.some((s) => s.firstGuide === cursorGuide);
+  return { race: profile.race, native: owner.race.includes(profile.race), atStart, mySlug, myGuide: guideTitleOf(index, mySlug) };
 }
 
-function OtherRaceNotice({ guideName: name, ownerRaces, myRace, mySlug, myGuide }: { guideName: string; ownerRaces: string; myRace: string; mySlug: string; myGuide: string }) {
+function OtherStartNotice({ slug, firstStep, name, race, native, atStart, mySlug, myGuide }: { slug: string; firstStep: string | undefined; atStart: boolean; name: string; race: string; native: boolean; mySlug: string; myGuide: string }) {
+  const api = useProfileApi();
+  const progress = useProgressActions();
   return (
-    <div role="note" data-testid="other-race-notice" className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-sm border border-bronze-500/40 bg-bronze-900/30 px-3 py-2.5 text-sm text-bronze-200">
-      <Icon name="flag" className="h-4 w-4 shrink-0 text-bronze-400" />
+    <div role="note" data-testid="other-start-notice" className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-sm border border-stroke bg-canvas/40 px-3 py-2.5 text-sm text-muted">
       <span className="min-w-0 flex-1">
-        {name} is the {ownerRaces} starting route. Your {myRace} does not run it, so it is shown as {ownerRaces} would play it,
-        for reference.
+        You are leveling in another zone. You can level in {name} instead
+        {native ? "." : `: a new ${race} starts elsewhere, so travel here first.`}
       </span>
-      <Link to={`/guide/${mySlug}`} className="inline-flex items-center gap-1.5 rounded-sm border border-bronze-500/60 px-2.5 py-1 text-xs text-ink hover:border-bronze-400 hover:text-bronze-300">
-        Go to your guide: {myGuide} <Icon name="arrowRight" className="h-3.5 w-3.5" />
+      <button
+        type="button"
+        onClick={() => {
+          api.setOptions({ start: slug });
+          if (atStart && firstStep) progress.setCurrent({ guide: slug, step: firstStep });
+        }}
+        className="min-h-touch rounded-sm border border-bronze-500/60 px-3 text-xs text-ink hover:border-bronze-400 hover:text-bronze-300"
+      >
+        Level here
+      </button>
+      <Link to={`/guide/${mySlug}`} className="inline-flex min-h-touch items-center gap-1.5 px-1 text-xs text-bronze-300 hover:text-ink">
+        Back to {myGuide}
       </Link>
     </div>
   );

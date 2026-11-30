@@ -4,9 +4,9 @@ import { chainFor, guideForLevel, levelStartCursor, levelStartGuide, otherRaceSt
 import { fmtPlayTime, minutesToSixty } from "./timeEstimate";
 
 const entries = [
-  { slug: "durotar-1-12", stepIds: ["d1", "d2"], stepCount: 2, minLevel: 1, maxLevel: 12, minutes: { balanced: 300, speedrun: 200 } },
-  { slug: "barrens-12-20", stepIds: ["b1", "b2", "b3"], stepCount: 3, minLevel: 12, maxLevel: 20, minutes: { balanced: 240, speedrun: 200 } },
-  { slug: "horde-20-40-01-barrens-a", stepIds: ["x"], stepCount: 1, minLevel: 20, maxLevel: 22, minutes: { balanced: 60, speedrun: 60 } },
+  { slug: "durotar-1-12", stepIds: ["d1", "d2"], stepCount: 2, minLevel: 1, maxLevel: 12, minutes: { balanced: 300 } },
+  { slug: "barrens-12-20", stepIds: ["b1", "b2", "b3"], stepCount: 3, minLevel: 12, maxLevel: 20, minutes: { balanced: 240 } },
+  { slug: "horde-20-40-01-barrens-a", stepIds: ["x"], stepCount: 1, minLevel: 20, maxLevel: 22, minutes: { balanced: 60 } },
 ];
 
 const step = (id: string, level?: number): Step =>
@@ -63,7 +63,7 @@ describe("start at my level", () => {
 
   it("falls back to the last step past the sim, the first without one", () => {
     expect(stepForLevel(barrens, 19, "balanced", () => true)!.id).toBe("b3");
-    expect(stepForLevel(barrens, 19, "speedrun", () => true)!.id).toBe("b1");
+    expect(stepForLevel({ ...barrens, steps: barrens.steps.map(({ sim: _, ...s }) => s) }, 19, "balanced", () => true)!.id).toBe("b1");
     expect(stepForLevel(barrens, 14, "balanced", (x) => x.id !== "b1" && x.id !== "b2")!.id).toBe("b3");
   });
 });

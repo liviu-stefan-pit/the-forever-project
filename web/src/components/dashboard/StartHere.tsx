@@ -25,7 +25,7 @@ export function StartHere({ defaultOpen = false }: { defaultOpen?: boolean }) {
 
   if (!index?.entries) return null;
   const route = progress.routeStyle;
-  const start = pickRaceStart(index, active?.race);
+  const start = pickRaceStart(index, active?.race, active?.options.start);
   const lv = Number(level);
   const valid = Number.isInteger(lv) && lv >= 1 && lv <= 60;
 
@@ -95,7 +95,7 @@ export function StartHere({ defaultOpen = false }: { defaultOpen?: boolean }) {
             {busy ? "Finding…" : "Find my step"}
           </button>
         </form>
-        {start && <p className="text-xs">Route: {start.label} start, {route === "speedrun" ? "Speedrun" : "Balanced"}.</p>}
+        {start && <p className="text-xs">Route: {start.label} start.</p>}
         {error && <p className="text-xs text-rt-warn">{error}</p>}
         {plan && (
           <div className="space-y-2 rounded-sm border border-bronze-900 bg-canvas/50 p-2.5 text-ink">

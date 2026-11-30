@@ -33,10 +33,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -135,10 +131,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -217,7 +209,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 1, Bloodhoof Village (level ~5.8). Take everything here before going out:"
+       "t": "Town stop 1, Bloodhoof Village (level ~5.5). Take everything here before going out:"
       }
      ]
     },
@@ -239,13 +231,6 @@
      "segments": [
       {
        "t": "Zarlman Two-Moons: turn in Rite of Vision, accept the next Rite of Vision."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Mull Thunderhorn: accept Poison Water."
       }
      ]
     },
@@ -375,21 +360,6 @@
      "type": "goto",
      "at": {
       "mapId": 1412,
-      "x": 47.52,
-      "y": 63.58,
-      "zone": "Mulgore",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 748,
-     "label": "Poison Water"
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1412,
       "x": 46.54,
       "y": 64.94,
       "zone": "Mulgore",
@@ -511,10 +481,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -539,10 +505,6 @@
     {
      "url": "https://www.wowhead.com/classic/quest=771",
      "label": "Wowhead quest 771 (Rite of Vision)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=748",
-     "label": "Wowhead quest 748 (Poison Water)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=743",
@@ -574,75 +536,82 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "tips": [
     {
-     "kind": "speed",
-     "text": "Speedrun: take every Bloodhoof quest at once; most objectives overlap on the plains around the village.",
-     "routes": [
-      "speedrun"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=6747",
-       "label": "Wowhead Classic NPC 6747"
-      }
-     ],
-     "verified": true
-    },
-    {
      "kind": "general",
-     "text": "Forever quest from Yaw Sharpmane in Bloodhoof (needs Rite of Strength done).",
+     "text": "Dwarven Digging (Baine) needs level 6 and you arrive below it, so you take it at town stop 2. It is done on the west trip anyway.",
      "sources": [
       {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
       },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/mulgore-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/mulgore/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "Forever quest (returns from The Burning Crusade): feed Kyle the puppy for Ahab Wheathoof in Bloodhoof Village.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/mulgore-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/mulgore/",
-       "label": "WoW Forever DB zone page"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "Dwarven Digging (Baine) needs level 6 and you arrive at about 5.8, so you take it at town stop 2. It is done on the west trip anyway.",
-     "sources": [
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
     }
    ]
+  },
+  {
+   "id": "mulgore-1-12:accept-748",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren: Mull Thunderhorn (47.5, 63.6): accept Poison Water. It starts the water-well chain (5,300 XP), and its first part is on the next trip."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 47.52,
+      "y": 63.58,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 748,
+     "label": "Poison Water"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=748",
+     "label": "Wowhead quest 748 (Poison Water)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
   },
   {
    "id": "mulgore-1-12:042",
@@ -707,10 +676,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -729,30 +694,15 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Sparring Match is about a minute for 270 XP and the Novice Warriors stand right next to Krang, so it stays on Speedrun.",
+     "text": "About a minute for 270 XP, and the Novice Warriors stand right next to Krang. Forever quest: 3 wins against players or Novice Warriors.",
      "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "Forever quest from Krang Stonehoof: win 3 duels against players or Novice Warriors.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/main/content/questie-db/quests.json",
-       "label": "github.com"
-      },
-      {
-       "url": "https://www.hardcorehelper.com/forever/guides/mulgore-leveling-guide",
-       "label": "Hardcore Helper WoW Forever zone guide"
-      },
-      {
-       "url": "https://wowfdb.com/zones/mulgore/",
-       "label": "WoW Forever DB zone page"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -760,41 +710,13 @@
    ]
   },
   {
-   "id": "mulgore-1-12:047",
+   "id": "mulgore-1-12:complete-748",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "South of the village (around Kaga's camp): kill Prairie Wolves for 6 Prairie Wolf Paws and Plainstriders for 4 Plainstrider Talons."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Keep the Prairie Wolf Heart and the Plainstrider Scale for Mazzranache, and the Tender Strider Meat (Adult Plainstriders) for Kyle."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Pick up 2 Ambercorn from the ground on the way. The acorns lie all over the plains around the village."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Palemane camp south-east of Kaga: kill 10 Palemane Tanners, 8 Palemane Skinners and 5 Palemane Poachers."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Winterhoof Water Well (east of the camp): loot 2 Well Stones around the well."
+       "t": "Tauren, south of the village: 6 Prairie Wolf Paws from Prairie Wolves (5-6) and 4 Plainstrider Talons from Adult Plainstriders (6-8), in the same field as the next step."
       }
      ]
     }
@@ -821,6 +743,84 @@
      "questId": 748,
      "objective": 2,
      "label": "Poison Water"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=748",
+     "label": "Wowhead quest 748 (Poison Water)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:047",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "South trip (level 5.5-6.5). Around Kaga's camp: Prairie Wolves (5-6) for the Prairie Wolf Heart, Adult Plainstriders (6-8) for the Plainstrider Scale (Mazzranache) and Tender Strider Meat (Kyle). Take what drops and don't hunt for the rest, the same beasts are on the next trips."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pick up 2 Ambercorn from the ground (42.7, 71.8 or anywhere on the plains)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Palemane camp south-east of Kaga: kill 10 Palemane Tanners (5-6) and 8 Palemane Skinners (6-7) first, then 5 Palemane Poachers (7-8). Pull the Poachers last: you are 6 by then."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Winterhoof Water Well (east of the camp): loot 2 Well Stones around the well. The Venture Co. Hirelings there are 5-6."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Level check: be at 6.5 (1,800 XP into 6) before you go to Malah. Tauren are there already; everyone else needs about 15 more Palemane or Hirelings."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 49.3,
+      "y": 69.5,
+      "zone": "Mulgore",
+      "exact": true
+     }
     },
     {
      "type": "complete",
@@ -893,21 +893,22 @@
      "questId": 771,
      "objective": 1,
      "label": "Rite of Vision"
+    },
+    {
+     "type": "xp",
+     "level": 6,
+     "extra": 1800,
+     "label": "Kill Palemane gnolls until 1,800 XP into 6",
+     "mobId": 2950,
+     "mobName": "Palemane Skinner",
+     "mobLevel": 6
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=748",
-     "label": "Wowhead quest 748 (Poison Water)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=766",
@@ -923,14 +924,14 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "The old route sent you to Palemane Rock in the far west for Sharing the Land. Our spawn data has a second Palemane camp right here (12 Tanners, 11 Skinners, 7 Poachers at 46-53, 72-74), next to Poison Water and the well, so the west trip only needs Palemane Rock for Perith.",
+     "text": "There are two Palemane camps. This one (12 Tanners, 11 Skinners, 7 Poachers at 46-53, 72-74) is next to the well, so Palemane Rock in the west is only for Perith.",
      "sources": [
       {
        "url": "https://github.com/Questie/QuestieDB",
@@ -938,22 +939,7 @@
       },
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "Rite of Vision used to point at the Thunderhorn well in the north. The Winterhoof well has the same Well Stones and is next to this field.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB",
-       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-      },
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -967,7 +953,7 @@
     {
      "segments": [
       {
-       "t": "Malah Longwind (east, near the zone edge): turn in Longwalker Malah, accept Grim Tidings."
+       "t": "Malah Longwind (east, 57.6, 63.2): turn in Longwalker Malah, accept Grim Tidings."
       }
      ]
     },
@@ -1076,10 +1062,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1118,11 +1100,15 @@
    "tips": [
     {
      "kind": "general",
-     "text": "The crate is about a minute north of Morin. Doing both halves of The Ravaged Caravan now (1,060 XP) means the Venture Co. trip later starts straight from the village.",
+     "text": "The crate is about a minute north of Morin, with Venture Co. Laborers and Taskmasters (6-8) around it. Doing both halves now (1,060 XP) means the mine trip starts straight from the village.",
      "sources": [
       {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -1136,74 +1122,47 @@
     {
      "segments": [
       {
-       "t": "Town stop 2 (level ~7.5). Hand in, then take the west quests:"
+       "t": "Town stop 2, Bloodhoof Village (level ~7). Hand in, then take the west quests:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Mull Thunderhorn: turn in Poison Water, accept Winterhoof Cleansing."
+       "t": "Baine Bloodhoof (46.7, 63.4): turn in Sharing the Land, accept Dwarven Digging."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Baine Bloodhoof: turn in Sharing the Land, accept Dwarven Digging."
+       "t": "Brave Wildrunner (46.7, 63.8): turn in Grim Tidings."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Zarlman Two-Moons: turn in Rite of Vision, accept the next Rite of Vision."
+       "t": "Zarlman Two-Moons (46.9, 61.2): turn in Rite of Vision, accept the next Rite of Vision."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Feed Kyle the Frenzied (the puppy running around the village) a Tender Strider Meat, then turn in Kyle's Gone Missing! to Ahab Wheathoof."
+       "t": "Feed Kyle the Frenzied (the puppy running around the village; you don't fight it) a Tender Strider Meat, then turn in Kyle's Gone Missing! to Ahab Wheathoof (47.3, 57.6)."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Brave Wildrunner: turn in Grim Tidings, accept Our Ancient Enemy. Baine: turn it in, accept Drive Them Out."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Train your level 6 spells, and 7 if you have it (Bloodhoof has every Tauren class trainer)."
+       "t": "Train your level 6 spells."
       }
      ]
     }
    ],
    "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1412,
-      "x": 47.52,
-      "y": 63.58,
-      "zone": "Mulgore",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 748,
-     "label": "Poison Water"
-    },
-    {
-     "type": "accept",
-     "questId": 754,
-     "label": "Winterhoof Cleansing"
-    },
     {
      "type": "goto",
      "at": {
@@ -1223,6 +1182,21 @@
      "type": "accept",
      "questId": 746,
      "label": "Dwarven Digging"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 46.68,
+      "y": 63.83,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 99081,
+     "label": "Grim Tidings"
     },
     {
      "type": "goto",
@@ -1276,6 +1250,87 @@
      "label": "Kyle's Gone Missing!"
     },
     {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=745",
+     "label": "Wowhead quest 745 (Sharing the Land)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=746",
+     "label": "Wowhead quest 746 (Dwarven Digging)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=99081",
+     "label": "Wowhead quest 99081 (Grim Tidings)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=771",
+     "label": "Wowhead quest 771 (Rite of Vision)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=772",
+     "label": "Wowhead quest 772 (Rite of Vision)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=99411",
+     "label": "Wowhead quest 99411 (Kyle's Gone Missing!)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "profession",
+     "text": "First Aid: Camping 101: First Aid finishes at skill 20. Bandage between pulls with the Linen Cloth from the gnolls and hand it in to Vira Younghoof at any later stop.",
+     "sources": [
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "profession",
+     "text": "First Aid: Camping 101: First Aid finishes at skill 20. Bandage between pulls with the Linen Cloth from the gnolls and hand it in to Vira Younghoof at any later stop.",
+     "sources": [
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "mulgore-1-12:turnin-99101",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren and Undead: Brave Wildrunner: accept Our Ancient Enemy. Baine, next to him: turn it in, accept Drive Them Out (needs no more than 4, done on the east trip)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
      "type": "goto",
      "at": {
       "mapId": 1412,
@@ -1284,11 +1339,6 @@
       "zone": "Mulgore",
       "exact": true
      }
-    },
-    {
-     "type": "turnin",
-     "questId": 99081,
-     "label": "Grim Tidings"
     },
     {
      "type": "accept",
@@ -1314,53 +1364,27 @@
      "type": "accept",
      "questId": 99080,
      "label": "Drive Them Out"
-    },
-    {
-     "type": "trainer",
-     "label": "Visit your class trainer"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ],
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=748",
-     "label": "Wowhead quest 748 (Poison Water)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=754",
-     "label": "Wowhead quest 754 (Winterhoof Cleansing)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=745",
-     "label": "Wowhead quest 745 (Sharing the Land)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=746",
-     "label": "Wowhead quest 746 (Dwarven Digging)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=771",
-     "label": "Wowhead quest 771 (Rite of Vision)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=772",
-     "label": "Wowhead quest 772 (Rite of Vision)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=99411",
-     "label": "Wowhead quest 99411 (Kyle's Gone Missing!)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=99081",
-     "label": "Wowhead quest 99081 (Grim Tidings)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=99101",
@@ -1372,28 +1396,22 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "profession",
-     "text": "First Aid: Camping 101: First Aid finishes at skill 20. Bandage between pulls with the Linen Cloth from the gnolls and hand it in to Vira Younghoof at any later stop.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": false
   },
   {
    "id": "mulgore-1-12:065",
    "tags": {},
    "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren: Mull Thunderhorn: turn in Poison Water, accept Winterhoof Cleansing."
+      }
+     ]
+    },
     {
      "segments": [
       {
@@ -1410,6 +1428,26 @@
     }
    ],
    "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 47.52,
+      "y": 63.58,
+      "zone": "Mulgore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 748,
+     "label": "Poison Water"
+    },
+    {
+     "type": "accept",
+     "questId": 754,
+     "label": "Winterhoof Cleansing"
+    },
     {
      "type": "goto",
      "at": {
@@ -1447,14 +1485,23 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   },
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=748",
+     "label": "Wowhead quest 748 (Poison Water)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=754",
@@ -1466,18 +1513,22 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "This is the only hop out of town in Mulgore. It is about 1.5 minutes for 540 XP and it opens Thunderhorn Totem, which you do on the west trip you start next.",
+     "text": "This is the only hop out of town in Mulgore: about 2 minutes for 540 XP. It opens Thunderhorn Totem, which is done on the west trip that starts next.",
      "sources": [
       {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false

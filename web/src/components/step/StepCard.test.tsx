@@ -83,17 +83,10 @@ describe("StepCard", () => {
     expect(html).not.toContain('data-testid="step-tip"');
   });
 
-  it("shows route-filtered speed tips only on Speedrun", () => {
-    const step: Step = { ...base, tips: [{ kind: "speed", text: "Skip the cave", routes: ["speedrun"], ...src }] };
-    expect(render(step, { route: "balanced", dungeons: false })).not.toContain("Skip the cave");
-    expect(render(step, { route: "speedrun", dungeons: false })).toContain("Skip the cave");
-  });
-
-  it("shows the dungeon badge with the instance name and the Balanced extra chip", () => {
+  it("shows the dungeon badge with the instance name", () => {
     const step: Step = { ...base, dungeon: { name: "RFC" }, routes: ["balanced"] };
-    const html = render(step, { route: "balanced", dungeons: false, guideHasSpeedrun: true });
+    const html = render(step, { route: "balanced", dungeons: false });
     expect(html).toContain("Dungeon · RFC");
-    expect(html).toContain("Balanced extra");
     expect(render(step, { route: "balanced", dungeons: false })).not.toContain("Balanced extra");
   });
 
@@ -154,7 +147,6 @@ describe("StepCard", () => {
       ...base,
       sim: {
         balanced: { level: 5.2, gained: 1240, questXp: [{ questId: 1, xp: 800, fullXp: 1000 }] },
-        speedrun: { level: 5.1, gained: 0 },
       },
     };
     const html = render(step, { route: "balanced", dungeons: false });
@@ -164,7 +156,6 @@ describe("StepCard", () => {
     expect(html).toContain("Turn-ins +800 XP");
     expect(html).toContain("Kills/grind +440 XP");
     expect(html.indexOf("step-xp")).toBeLessThan(html.indexOf(">Kill boars"));
-    expect(render(step, { route: "speedrun", dungeons: false })).not.toContain("+1,240 XP");
     expect(render({ ...base, sim: { balanced: { level: 5, gained: 0 } } }, { route: "balanced", dungeons: false })).not.toContain("+0 XP");
   });
 
@@ -178,13 +169,11 @@ describe("StepCard", () => {
           levelUp: 14,
           next: { level: 15, quests: 2, xpGap: 0, mobs: [0, 0], mobLevel: 14 },
         },
-        speedrun: { level: 13.2, gained: 0 },
       },
     };
     const balanced = render(step, { route: "balanced", dungeons: false });
     expect(balanced).toContain("Level 14!");
     expect(balanced).toContain("Next: 2 quests to reach 15.");
-    expect(render(step, { route: "speedrun", dungeons: false })).not.toContain("Level 14!");
     expect(render(base, { route: "balanced", dungeons: false })).not.toContain("step-level-up");
   });
 

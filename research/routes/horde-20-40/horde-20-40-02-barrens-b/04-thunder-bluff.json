@@ -1,0 +1,137 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-02-barrens-b",
+ "title": "Thunder Bluff",
+ "steps": [
+  {
+   "id": "horde-20-40:turnin-1067",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 14, Thunder Bluff (level ~25.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zangen Stonehoof (55.0, 51.4): turn in The Sacred Flame. Accept The Sacred Flame. Carry it to Freewind Post."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Zamah (Pools of Vision, 22.8, 20.9): turn in Return to Thunder Bluff. Skip The Flying Machine Airport."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Melor Stonehoof (Hunter Rise, 61.5, 80.9): accept Steelsnap. Steelsnap is level 30, in Thousand Needles: carry it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Druids train here. Fly to Sun Rock Retreat."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 54.97,
+      "y": 51.41,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1195,
+     "label": "The Sacred Flame"
+    },
+    {
+     "type": "accept",
+     "questId": 1196,
+     "label": "The Sacred Flame"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 22.81,
+      "y": 20.89,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1067,
+     "label": "Return to Thunder Bluff"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 61.54,
+      "y": 80.92,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1131,
+     "label": "Steelsnap"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Sun Rock Retreat"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1195",
+     "label": "Wowhead quest 1195 (The Sacred Flame)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1196",
+     "label": "Wowhead quest 1196 (The Sacred Flame)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1067",
+     "label": "Wowhead quest 1067 (Return to Thunder Bluff)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1131",
+     "label": "Wowhead quest 1131 (Steelsnap)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # project-forever — design blueprint
 
+> There is one route since 2026-11-30. Anything below about Balanced, Speedrun or a Route control no longer applies.
+
 For **Nova** (builds in `web/`) and **Godfather** (step schema, QuestieDB import, route engine). Horde 1–60 only. Grounded in `4417089`. Do not commit guide JSON or third-party guide dumps.
 
 The existing app stays: React 19, Vite 6, Tailwind 3, hash routes, Vitest. Redesign tokens, chrome and step/map/sync UI; do not rebuild the stack.

@@ -1,0 +1,415 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-06-stv-arathi",
+ "title": "Zul'Kunda and Booty Bay",
+ "steps": [
+  {
+   "id": "horde-20-40:complete-582",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, the western ruins of Zul'Kunda (20-25, 8-14), level ~35.4. Every troll carries something you need:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tiger Mastery, on the way: Sin'Dall (37, alone) walks at 31.5-32.2, 15.5-17.4."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Headhunting: 20 Shrunken Heads from Bloodscalp Headhunters (36-37) at 21-24, 9-11."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bloody Bone Necklaces: 25 in all, from any Bloodscalp. Berserkers (36-37) at 20-24, 9-12, Scouts and Hunters (34-35) at 23-26, 9-13."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave the two at the north end, Gan'zulah (41) and Nezzliok (40), at 23.5, 8-9.5."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 35.67 (about 40 kills on Bloodscalp Berserkers, Headhunters and Scouts, 34-37). Spawn points: 67. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "complete",
+     "questId": 188,
+     "label": "Tiger Mastery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 22.97,
+      "y": 10.13,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 582,
+     "label": "Headhunting"
+    },
+    {
+     "type": "complete",
+     "questId": 596,
+     "label": "Bloody Bone Necklaces"
+    },
+    {
+     "type": "xp",
+     "level": 35,
+     "label": "Leave at level 35.67. Kill Bloodscalp Berserker until then; skip it if you are already there.",
+     "mobId": 597,
+     "mobName": "Bloodscalp Berserker",
+     "mobLevel": 37,
+     "extra": 44957
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=188",
+     "label": "Wowhead quest 188 (Tiger Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=582",
+     "label": "Wowhead quest 582 (Headhunting)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=596",
+     "label": "Wowhead quest 596 (Bloody Bone Necklaces)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
+     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 70
+  },
+  {
+   "id": "horde-20-40:turnin-188",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, Nesingwary's Expedition (level ~35.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ajeck Rouack (35.6, 10.6): turn in Tiger Mastery."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Run south to Grom'gol."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.62,
+      "y": 10.62,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 188,
+     "label": "Tiger Mastery"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=188",
+     "label": "Wowhead quest 188 (Tiger Mastery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
+     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:turnin-596",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Grom'gol Base Camp (level ~35.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kin'weelay (32.3, 27.7): turn in Bloody Bone Necklaces."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nimboya (32.2, 27.7): turn in Headhunting."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fly to Booty Bay. Keep your hearthstone here: it brings you back from Dustwallow."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.27,
+      "y": 27.71,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 596,
+     "label": "Bloody Bone Necklaces"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.16,
+      "y": 27.72,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 582,
+     "label": "Headhunting"
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Booty Bay"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=596",
+     "label": "Wowhead quest 596 (Bloody Bone Necklaces)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=582",
+     "label": "Wowhead quest 582 (Headhunting)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
+     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:accept-1116",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, only if you did The Rumormonger in Thousand Needles:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krazek (26.9, 77.2): accept Dream Dust in the Swamp."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.95,
+      "y": 77.21,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1116,
+     "label": "Dream Dust in the Swamp"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1116",
+     "label": "Wowhead quest 1116 (Dream Dust in the Swamp)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
+     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 1
+  },
+  {
+   "id": "horde-20-40-06-stv-arathi:booty-bay",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, Booty Bay (level ~35.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Drizzlik (28.3, 77.6): turn in Some Assembly Required. Leave Excelsior (an elite crocolisk)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captain Aransas (27.7, 76.7): turn in Returning to Port."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Take the boat to Ratchet and fly to Camp Taurajo. Run south on the Gold Road to the Dustwallow turn (Barrens 49, 78) and east into the marsh."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 28.29,
+      "y": 77.59,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 577,
+     "label": "Some Assembly Required"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.72,
+      "y": 76.7,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97048,
+     "label": "Returning to Port"
+    },
+    {
+     "type": "fly",
+     "label": "Fly from Ratchet to Camp Taurajo"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=577",
+     "label": "Wowhead quest 577 (Some Assembly Required)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97048",
+     "label": "Wowhead quest 97048 (Returning to Port)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
+     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
+  }
+ ]
+}

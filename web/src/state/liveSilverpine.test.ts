@@ -33,24 +33,23 @@ const dataDir = fileURLToPath(new URL("../../public/data/", import.meta.url));
 const readJson = (rel: string) => JSON.parse(readFileSync(dataDir + rel, "utf8"));
 
 const quests = new Map((readJson("quests-min.json") as QuestInfo[]).map((q) => [q.id, q]));
-const silverpine = readJson("guides/silverpine-11-15.json") as Guide;
-const tirisfal = readJson("guides/tirisfal-1-12.json") as Guide;
+// Frozen copies: these cases pin progress logic, so rewriting the live route must not move them.
+const snapshot = (slug: string) => JSON.parse(readFileSync(fileURLToPath(new URL(`./fixtures/${slug}.snapshot.json`, import.meta.url)), "utf8")) as Guide;
+const silverpine = snapshot("silverpine-11-15");
+const tirisfal = snapshot("tirisfal-1-12");
 
 const none: StepsForQuest = () => [];
 const PROVE = "silverpine-11-15:007";
-const PROVE_SR = "silverpine-11-15:sr06";
 /** Accept Lost Deathstalkers (:004) was compacted into the Prove Your Worth accept. */
 const LOST_ACCEPT = "silverpine-11-15:003";
 const LOST_ACCEPT_ABSORBED = "silverpine-11-15:004";
 /** Turn in Lost Deathstalkers; the following Wild Hearts accept (:010) was compacted into this card. */
 const LOST_TURNIN = "silverpine-11-15:009";
 /** Speedrun accept :sr04 was compacted into the Prove Your Worth accept. */
-const LOST_ACCEPT_SR = "silverpine-11-15:sr03";
-const LOST_TURNIN_SR = "silverpine-11-15:sr07";
 /** Last Deathknell town stop (hand-ins + trainer). Every quest on it is done in the snapshot. */
 const TRAINER = "tirisfal-1-12:040";
 /** First open Tirisfal step: the Agamand Mills field step, which also accepts A Letter Undelivered (361, never taken). */
-const TIRISFAL_NEXT = "tirisfal-1-12:096";
+const TIRISFAL_NEXT = "tirisfal-1-12:120";
 /** Balanced exit to Silverpine: a travel step with no actions. */
 const TIRISFAL_EXIT = "tirisfal-1-12:119";
 const BARRENS_EXIT = "silverpine-11-15:036";
@@ -62,7 +61,7 @@ function stepById(guide: Guide, id: string): Step {
 }
 
 /** Same visible list GuideReader builds: profile filters, route style, dungeons off, nothing revealed. */
-function visibleSteps(guide: Guide, profile: Profile, routeStyle: "balanced" | "speedrun"): Step[] {
+function visibleSteps(guide: Guide, profile: Profile, routeStyle: "balanced"): Step[] {
   const vis = createProfileEvaluator({
     race: profile.race,
     cls: profile.cls,
@@ -135,7 +134,6 @@ function liveExport(): GameExport {
 describe("live Silverpine snapshot", () => {
   const profile = liveSilverpineProfile();
   const balanced = visibleSteps(silverpine, profile, "balanced");
-  const speedrun = visibleSteps(silverpine, profile, "speedrun");
 
   it("loads the catalog facts the assertions rely on", () => {
     expect(liveSilverpine.completed).toHaveLength(108);
@@ -146,7 +144,6 @@ describe("live Silverpine snapshot", () => {
     expect(profile.quests[364]).toBe("done");
     expect(profile.quests[421]).toBeUndefined();
     expect(stepById(silverpine, PROVE).actions.some((a) => a.type === "complete" && a.questId === 421)).toBe(true);
-    expect(stepById(silverpine, PROVE_SR).actions.some((a) => a.type === "complete" && a.questId === 421)).toBe(true);
     expect(stepById(silverpine, LOST_ACCEPT).actions.some((a) => a.type === "accept" && a.questId === 428)).toBe(true);
     expect(stepById(silverpine, LOST_ACCEPT).id).toBe(LOST_ACCEPT);
     expect(stepById(silverpine, LOST_ACCEPT_ABSORBED).id).toBe(LOST_ACCEPT);
@@ -160,17 +157,14 @@ describe("live Silverpine snapshot", () => {
 
   it("picks Prove Your Worth on the visible Silverpine route when nothing is pinned", () => {
     expect(pick(balanced, profile)).toBe(PROVE);
-    expect(pick(speedrun, profile)).toBe(PROVE_SR);
   });
 
   it("advances a stored cursor that sits on the excluded Lost Deathstalkers accept", () => {
     expect(pick(balanced, profile, { cursorStep: LOST_ACCEPT })).toBe(PROVE);
-    expect(pick(speedrun, profile, { cursorStep: LOST_ACCEPT_SR })).toBe(PROVE_SR);
   });
 
   it("advances a stale ?step= deep link off the excluded Lost Deathstalkers accept", () => {
     expect.soft(pick(balanced, profile, { deepStep: LOST_ACCEPT, cursorStep: LOST_ACCEPT })).toBe(PROVE);
-    expect.soft(pick(speedrun, profile, { deepStep: LOST_ACCEPT_SR })).toBe(PROVE_SR);
   });
 
   it("moves the saved cursor forward when sync applies this snapshot over step :004", () => {
@@ -227,7 +221,7 @@ describe("live Silverpine snapshot", () => {
 
   it("does not pick the trainer or a goto that sits before a later done quest step", () => {
     // A cursor or deep link on a passed town stop (:040, all quests done) moves on to the first open step,
-    // the Agamand Mills field step (:096), which is open because 361 was never accepted.
+    // A Rogue's Deal (:120). It accepts and turns in on one card, so it is not blocked by its own quest.
     const steps = visibleSteps(tirisfal, profile, "balanced");
     expect.soft(pick(steps, profile)).toBe(TIRISFAL_NEXT);
     expect.soft(pick(steps, profile, { cursorStep: TRAINER, deepStep: TRAINER })).toBe(TIRISFAL_NEXT);
@@ -278,7 +272,7 @@ describe("live Silverpine snapshot", () => {
 
   it("hides not-applicable Lost Deathstalkers steps when hide-done is on", () => {
     const isDone = (id: string) => isStepDone(profile, id, none, stepById(silverpine, id), quests);
-    const visFor = (routeStyle: "balanced" | "speedrun") =>
+    const visFor = (routeStyle: "balanced") =>
       createProfileEvaluator({
         race: profile.race,
         cls: profile.cls,
@@ -290,14 +284,8 @@ describe("live Silverpine snapshot", () => {
         stepStatus: (step) => stepStatus(profile, step, none, quests),
       });
     const balancedVis = visFor("balanced");
-    const speedrunVis = visFor("speedrun");
     for (const id of [LOST_ACCEPT, LOST_TURNIN] as const) {
       const v = balancedVis.step(stepById(silverpine, id));
-      expect.soft(v.visible, id).toBe(false);
-      expect.soft(v.reason === "done" || v.reason === ("not_applicable" as typeof v.reason), id).toBe(true);
-    }
-    for (const id of [LOST_ACCEPT_SR, LOST_TURNIN_SR] as const) {
-      const v = speedrunVis.step(stepById(silverpine, id));
       expect.soft(v.visible, id).toBe(false);
       expect.soft(v.reason === "done" || v.reason === ("not_applicable" as typeof v.reason), id).toBe(true);
     }

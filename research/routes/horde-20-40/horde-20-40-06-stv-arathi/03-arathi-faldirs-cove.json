@@ -1,7 +1,7 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-20-40-06-stv-arathi",
- "title": "Arathi: Faldir's Cove",
+ "title": "Western Arathi and Faldir's Cove",
  "steps": [
   {
    "id": "horde-20-40:complete-651",
@@ -10,7 +10,42 @@
     {
      "segments": [
       {
-       "t": "Finish the work for Stones of Binding — Burning Key, Cresting Key, Thundering Key."
+       "t": "Field trip 12, the binding stones and Boulderfist Hall, east to west (67-25, 29-81), level ~37.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stones of Binding: click the Stone of East Binding (66.7, 29.7). Exiles (38-39) stand around every stone: kill the one or two in the way. Keep clear of Fozruk (elite 42)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Call to Arms: 10 Boulderfist Brutes (35-36) and 4 Magi (36-37) at Boulderfist Hall, 51-55, 72-81."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 37.39 (about 33 kills on Brutes and Magi, 35-37). Spawn points: 30. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then the Stone of Outer Binding (52.0, 50.7) and the Stone of West Binding (25.5, 30.1)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stone of Inner Binding (36.2, 57.4): turn in Stones of Binding. Leave the next part (Fozruk)."
       }
      ]
     }
@@ -20,59 +55,48 @@
      "type": "goto",
      "at": {
       "mapId": 1417,
+      "x": 52.87,
+      "y": 75.9,
       "zone": "Arathi Highlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 678,
+     "label": "Call to Arms"
+    },
+    {
+     "type": "xp",
+     "level": 37,
+     "label": "Leave at level 37.39. Kill Boulderfist Brute until then; skip it if you are already there.",
+     "mobId": 2566,
+     "mobName": "Boulderfist Brute",
+     "mobLevel": 36,
+     "extra": 29679
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1417,
       "x": 25.46,
       "y": 30.11,
+      "zone": "Arathi Highlands",
       "exact": true
      }
     },
     {
      "type": "complete",
      "questId": 651,
-     "objective": 1,
      "label": "Stones of Binding"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
     },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:turnin-651",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Stones of Binding to Stone of Inner Binding in Arathi Highlands.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1417,
-      "zone": "Arathi Highlands",
       "x": 36.23,
       "y": 57.38,
+      "zone": "Arathi Highlands",
       "exact": true
      }
     },
@@ -83,23 +107,26 @@
     }
    ],
    "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
+     "url": "https://www.wowhead.com/classic/quest=678",
+     "label": "Wowhead quest 678 (Call to Arms)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=651",
+     "label": "Wowhead quest 651 (Stones of Binding)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
+     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 65
   },
   {
    "id": "horde-20-40:accept-663",
@@ -108,7 +135,35 @@
     {
      "segments": [
       {
-       "t": "Pick up Land Ho! from Lolo the Lookout in Arathi Highlands."
+       "t": "Town stop 15, Faldir's Cove, in the south-west corner below Stromgarde (level ~37.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lolo the Lookout (31.8, 82.7): accept Land Ho!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shakes O'Breen (32.3, 81.4): turn in Land Ho!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First Mate Nilzlix (32.8, 81.5): accept Deep Sea Salvage."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captain Steelgut (34.0, 80.8): accept Drowned Sorrows."
       }
      ]
     }
@@ -118,9 +173,9 @@
      "type": "goto",
      "at": {
       "mapId": 1417,
-      "zone": "Arathi Highlands",
       "x": 31.78,
       "y": 82.68,
+      "zone": "Arathi Highlands",
       "exact": true
      }
     },
@@ -128,48 +183,14 @@
      "type": "accept",
      "questId": 663,
      "label": "Land Ho!"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
     },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:turnin-663",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Land Ho! to Shakes O'Breen in Arathi Highlands.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1417,
-      "zone": "Arathi Highlands",
       "x": 32.28,
       "y": 81.38,
+      "zone": "Arathi Highlands",
       "exact": true
      }
     },
@@ -177,47 +198,29 @@
      "type": "turnin",
      "questId": 663,
      "label": "Land Ho!"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
     },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:accept-664",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Pick up Drowned Sorrows from Captain Steelgut in Arathi Highlands."
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1417,
+      "x": 32.8,
+      "y": 81.48,
       "zone": "Arathi Highlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 662,
+     "label": "Deep Sea Salvage"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1417,
       "x": 34,
       "y": 80.8,
+      "zone": "Arathi Highlands",
       "exact": true
      }
     },
@@ -228,119 +231,30 @@
     }
    ],
    "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:accept-665",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Pick up Sunken Treasure from Professor Phizzlethorpe in Arathi Highlands."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 33.87,
-      "y": 80.55,
-      "exact": true
-     }
+     "url": "https://www.wowhead.com/classic/quest=663",
+     "label": "Wowhead quest 663 (Land Ho!)"
     },
     {
-     "type": "accept",
-     "questId": 665,
-     "label": "Sunken Treasure"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
+     "url": "https://www.wowhead.com/classic/quest=662",
+     "label": "Wowhead quest 662 (Deep Sea Salvage)"
     },
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:accept-662",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Pick up Deep Sea Salvage from First Mate Nilzlix in Arathi Highlands."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 32.8,
-      "y": 81.48,
-      "exact": true
-     }
+     "url": "https://www.wowhead.com/classic/quest=664",
+     "label": "Wowhead quest 664 (Drowned Sorrows)"
     },
     {
-     "type": "accept",
-     "questId": 662,
-     "label": "Deep Sea Salvage"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
+     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
+   "verified": false,
+   "minutes": 10
   },
   {
    "id": "horde-20-40:complete-664",
@@ -349,7 +263,42 @@
     {
      "segments": [
       {
-       "t": "Finish the work for Drowned Sorrows — Daggerspine Raider, Daggerspine Sorceress."
+       "t": "Field trip 13, the wrecks (19-25, 84-90), level ~37.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deep Sea Salvage, under water: Maiden's Folly Charts (23.1, 84.5) and Log (23.4, 85.1); Spirit of Silverpine Charts (20.5, 85.6) and Log (20.6, 85.1)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Drowned Sorrows: 10 Daggerspine Raiders (38-39) and 3 Sorceresses (39-40; take the 39s)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 37.59 (about 34 kills on Daggerspine Raiders, 38-39). Spawn points: 42. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captain Steelgut (34.0, 80.8): turn in Drowned Sorrows."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First Mate Nilzlix (32.8, 81.5): turn in Deep Sea Salvage."
       }
      ]
     }
@@ -359,47 +308,139 @@
      "type": "goto",
      "at": {
       "mapId": 1417,
+      "x": 23.05,
+      "y": 84.51,
       "zone": "Arathi Highlands",
-      "x": 22.11,
-      "y": 87.09,
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 662,
+     "label": "Deep Sea Salvage"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1417,
+      "x": 22.1,
+      "y": 87.1,
+      "zone": "Arathi Highlands",
       "exact": true
      }
     },
     {
      "type": "complete",
      "questId": 664,
-     "objective": 1,
      "label": "Drowned Sorrows"
+    },
+    {
+     "type": "xp",
+     "level": 37,
+     "label": "Leave at level 37.59. Kill Daggerspine Raider until then; skip it if you are already there.",
+     "mobId": 2595,
+     "mobName": "Daggerspine Raider",
+     "mobLevel": 39,
+     "extra": 44899
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1417,
+      "x": 34,
+      "y": 80.8,
+      "zone": "Arathi Highlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 664,
+     "label": "Drowned Sorrows"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1417,
+      "x": 32.8,
+      "y": 81.48,
+      "zone": "Arathi Highlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 662,
+     "label": "Deep Sea Salvage"
     }
    ],
    "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 4,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
+     "url": "https://www.wowhead.com/classic/quest=662",
+     "label": "Wowhead quest 662 (Deep Sea Salvage)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=664",
+     "label": "Wowhead quest 664 (Drowned Sorrows)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
+     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 50
   },
   {
    "id": "horde-20-40:turnin-665",
-   "tags": {},
+   "tags": {
+    "optional": true
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Sunken Treasure to Doctor Draxlegauge in Arathi Highlands.",
-       "kind": "friendly"
+       "t": "Optional: an escort into the cave and about 30 minutes, for 8,600 XP here. Alone, have your cooldowns ready."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Professor Phizzlethorpe (33.9, 80.5): accept Sunken Treasure."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Doctor Draxlegauge (33.9, 80.5): turn in Sunken Treasure. Accept Sunken Treasure."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sunken Treasure: 10 Elven Gems on the sea floor, 20-25, 85-91. Use the goggles to find them."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Doctor Draxlegauge (33.9, 80.5): turn in Sunken Treasure. Accept Sunken Treasure."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shakes O'Breen (32.3, 81.4): turn in Sunken Treasure. Leave the delivery to Booty Bay."
       }
      ]
     }
@@ -409,9 +450,24 @@
      "type": "goto",
      "at": {
       "mapId": 1417,
+      "x": 33.87,
+      "y": 80.55,
       "zone": "Arathi Highlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 665,
+     "label": "Sunken Treasure"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1417,
       "x": 33.86,
       "y": 80.45,
+      "zone": "Arathi Highlands",
       "exact": true
      }
     },
@@ -419,195 +475,34 @@
      "type": "turnin",
      "questId": 665,
      "label": "Sunken Treasure"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:accept-666",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Pick up Sunken Treasure from Doctor Draxlegauge in Arathi Highlands."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 33.86,
-      "y": 80.45,
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 666,
      "label": "Sunken Treasure"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
     },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:complete-666",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Finish the work for Sunken Treasure — Elven Gem.",
-       "kind": "loot"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1417,
+      "x": 22.8,
+      "y": 88.2,
       "zone": "Arathi Highlands",
-      "x": 22.78,
-      "y": 88.17,
       "exact": true
      }
     },
     {
      "type": "complete",
      "questId": 666,
-     "objective": 1,
      "label": "Sunken Treasure"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
     },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:complete-662",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Finish the work for Deep Sea Salvage — Maiden's Folly Charts, Maiden's Folly Log, Spirit of Silverpine Charts, Spirit of Silverpine Log."
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 23.05,
-      "y": 84.51,
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 662,
-     "objective": 1,
-     "label": "Deep Sea Salvage"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:turnin-666",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Sunken Treasure to Doctor Draxlegauge in Arathi Highlands.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
       "x": 33.86,
       "y": 80.45,
+      "zone": "Arathi Highlands",
       "exact": true
      }
     },
@@ -615,146 +510,19 @@
      "type": "turnin",
      "questId": 666,
      "label": "Sunken Treasure"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:accept-668",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Pick up Sunken Treasure from Doctor Draxlegauge in Arathi Highlands."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 33.86,
-      "y": 80.45,
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 668,
      "label": "Sunken Treasure"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
     },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:complete-668",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Finish the work for Sunken Treasure — Elven Gems.",
-       "kind": "loot"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 33.86,
-      "y": 80.45,
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 668,
-     "objective": 1,
-     "label": "Sunken Treasure"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:turnin-668",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Sunken Treasure to Shakes O'Breen in Arathi Highlands.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
       "x": 32.28,
       "y": 81.38,
+      "zone": "Arathi Highlands",
       "exact": true
      }
     },
@@ -765,32 +533,53 @@
     }
    ],
    "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
+     "url": "https://www.wowhead.com/classic/quest=665",
+     "label": "Wowhead quest 665 (Sunken Treasure)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=666",
+     "label": "Wowhead quest 666 (Sunken Treasure)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=668",
+     "label": "Wowhead quest 668 (Sunken Treasure)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
+     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 30
   },
   {
-   "id": "horde-20-40:accept-669",
+   "id": "horde-20-40:turnin-678",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Pick up Sunken Treasure from Shakes O'Breen in Arathi Highlands."
+       "t": "Run back. Town stop 16, Hammerfall (level ~37.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Drum Fel (74.2, 33.9): turn in Call to Arms. Leave the next one and The Real Threat (elites)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fly to Tarren Mill."
       }
      ]
     }
@@ -800,1017 +589,39 @@
      "type": "goto",
      "at": {
       "mapId": 1417,
+      "x": 74.24,
+      "y": 33.92,
       "zone": "Arathi Highlands",
-      "x": 32.28,
-      "y": 81.38,
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 669,
-     "label": "Sunken Treasure"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:complete-701",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Finish the work for Guile of the Raptor — Raptor Heart."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 50,
-      "y": 71.31,
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 701,
-     "objective": 1,
-     "label": "Guile of the Raptor"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:turnin-701",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Guile of the Raptor to Tor'gan in Arathi Highlands.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 74.72,
-      "y": 36.29,
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 701,
-     "label": "Guile of the Raptor"
+     "questId": 678,
+     "label": "Call to Arms"
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Tarren Mill"
     }
    ],
    "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:accept-702",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Pick up Guile of the Raptor from Tor'gan in Arathi Highlands."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 74.72,
-      "y": 36.29,
-      "exact": true
-     }
+     "url": "https://www.wowhead.com/classic/quest=678",
+     "label": "Wowhead quest 678 (Call to Arms)"
     },
     {
-     "type": "accept",
-     "questId": 702,
-     "label": "Guile of the Raptor"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
+     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:complete-702",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Finish the work for Guile of the Raptor — Tor'gan's Orb.",
-       "kind": "loot"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 74.72,
-      "y": 36.29,
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 702,
-     "objective": 1,
-     "label": "Guile of the Raptor"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:turnin-702",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Guile of the Raptor to Gor'mul in Arathi Highlands.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 72.64,
-      "y": 33.93,
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 702,
-     "label": "Guile of the Raptor"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:accept-847",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Pick up Guile of the Raptor from Gor'mul in Arathi Highlands."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 72.64,
-      "y": 33.93,
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 847,
-     "label": "Guile of the Raptor"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:turnin-664",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Drowned Sorrows to Captain Steelgut in Arathi Highlands.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 34,
-      "y": 80.8,
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 664,
-     "label": "Drowned Sorrows"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:complete-635",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Finish the work for Crystal in the Mountains — Pendant of Myzrael.",
-       "kind": "loot"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 62.5,
-      "y": 33.73,
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 635,
-     "objective": 1,
-     "label": "Crystal in the Mountains"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced"
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:turnin-635",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Crystal in the Mountains to Shards of Myzrael in Arathi Highlands.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 62.5,
-      "y": 33.73,
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 635,
-     "label": "Crystal in the Mountains"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:forever-extras-arathi",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Forever-new quests in Arathi Highlands (ids 90000 and above, from the quest database). They are listed separately from the Classic route and every step is unverified."
-      }
-     ]
-    }
-   ],
-   "actions": [],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "horde-20-40:accept-92707",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "[Forever-new] Kill a Witherbark Goliath (elite, level 35) in the southern Witherbark camps and loot Goliath's Wristguards. Use them from your bags to start The Giant in the Den.",
-       "kind": "loot"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 68.54,
-      "y": 79.07,
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 92707,
-     "label": "The Giant in the Den"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The quest database lists no starter for The Giant in the Den (92707); Goliath's Wristguards (item 253711) drops from Witherbark Goliath (NPC 218032) in our quest database import, and WarcraftMaps lists the item as the quest starter. Unverified until played.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-       "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-      },
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-       "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-      },
-      {
-       "url": "https://warcraftmaps.com/item/253711",
-       "label": "WarcraftMaps: Goliath's Wristguards (item 253711, quest starter, checked by hand)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "elite",
-     "text": "Witherbark Goliath is an elite (rank 1 in the quest database). Pull it alone; bring a friend if your class struggles with elites at this level.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-       "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "npc",
-     "npcId": 218032,
-     "name": "Witherbark Goliath",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 68.54,
-      "y": 79.07
-     },
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-       "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    },
-    {
-     "url": "https://warcraftmaps.com/item/253711",
-     "label": "WarcraftMaps: Goliath's Wristguards (item 253711, quest starter, checked by hand)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "horde-20-40:complete-92707",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "[Forever-new] The Giant in the Den completes as soon as Goliath's Wristguards is in your bags."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 68.54,
-      "y": 79.07,
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 92707,
-     "objective": 1,
-     "label": "The Giant in the Den"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever-new quest 92707. Coordinates come from the quest database; leave this unverified until it is played.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-       "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-      },
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-       "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "horde-20-40:turnin-97539",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "[Forever-new] Turn in Silky Sutures to Doctor Gregory Victor in Arathi Highlands.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 73.41,
-      "y": 36.89,
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 97539,
-     "label": "Silky Sutures"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "horde-20-40:accept-92519",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "[Forever-new] Pick up Ward Restocking from Doctor Gregory Victor in Arathi Highlands.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 73.41,
-      "y": 36.89,
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 92519,
-     "label": "Ward Restocking"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "This is a WoW Forever-new quest (id 92519, not in Classic Era). Use it if it is on your path, but treat the details as unverified until it is spot-checked in game.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-       "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-      },
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-       "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "horde-20-40:complete-92519",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "[Forever-new] Finish the work for Ward Restocking — Packaged Tonics."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 73.41,
-      "y": 36.89,
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 92519,
-     "objective": 1,
-     "label": "Ward Restocking"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever-new quest 92519. Coordinates come from the quest database; leave this unverified until it is played.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-       "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-      },
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-       "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "horde-20-40:complete-680",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Finish the work for The Real Threat."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 74.04,
-      "y": 33.07,
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 680,
-     "objective": 1,
-     "label": "The Real Threat"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:complete-673",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Finish the work for Foul Magics."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1417,
-      "zone": "Arathi Highlands",
-      "x": 74.72,
-      "y": 36.29,
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 673,
-     "objective": 1,
-     "label": "Foul Magics"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:turnin-95143",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "[Forever-new] Turn in Finding Tan'jani to Tan'jani in Riverglades.",
-       "kind": "friendly"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "zone": "Riverglades",
-      "x": 58.13,
-      "y": 45.32,
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95143,
-     "label": "Finding Tan'jani"
-    }
-   ],
-   "conditions": [],
-   "section": "Arathi Highlands",
-   "routes": [
-    "balanced"
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": false
+   "verified": false,
+   "minutes": 10
   }
  ]
 }

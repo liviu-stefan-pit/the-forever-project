@@ -16,7 +16,7 @@ function step(id: string, extra: Partial<Step> = {}): Step {
     conditions: [],
     sources: SRC,
     verified: true,
-    routes: ["balanced", "speedrun"],
+    routes: ["balanced"],
     ...extra,
   };
 }

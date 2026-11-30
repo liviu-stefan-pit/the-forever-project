@@ -2,7 +2,7 @@
  * Quest-prerequisite check: walking a character's route in order, every accepted quest's QuestieDB
  * prerequisites must already be turned in earlier on that route.
  *
- * Per route (balanced, speedrun) × class (9 Horde classes incl. Paladin) × race start (Orc/Troll → Durotar,
+ * Per class (9 Horde classes incl. Paladin) × race start (Orc/Troll → Durotar,
  * Tauren → Mulgore, Undead → Tirisfal) × dungeons on/off, the sequence is: that race's start pack, then the
  * other leveling packs: 1–20 packs by level range, then the 20–60 sub-packs in play order
  * (the dungeon reference pack is not part of it). Steps are filtered
@@ -73,11 +73,11 @@ export function masked(mask: number | undefined, bit: number | undefined): boole
   return maskExcludes(mask, bit);
 }
 
-export function visible(step: Step, route: RouteStyle, dungeons: "on" | "off", race: string, cls: string): boolean {
+export function visible(step: Step, route: RouteStyle, dungeons: "on" | "off", race: string, cls: string, start?: string): boolean {
   if (!stepRoutes(step).includes(route)) return false;
   const m = dungeonMode(step);
   if (m !== "any" && m !== dungeons) return false;
-  return sees(step, race, cls);
+  return sees(step, race, cls, start);
 }
 
 /**
@@ -122,7 +122,7 @@ export function findPrereqViolations(packs: readonly PrereqPack[], quests: Reado
           const done = new Set<number>();
           for (const p of seq) {
             for (const s of p.steps) {
-              if (!visible(s, route, dungeons, race, cls)) continue;
+              if (!visible(s, route, dungeons, race, cls, seq[0]?.startZone ? seq[0].id : undefined)) continue;
               // Actions in order: a turn-in earlier in the same step counts for a later accept.
               for (const a of s.actions) {
                 if (a.type === "turnin" && typeof a.questId === "number") done.add(a.questId);

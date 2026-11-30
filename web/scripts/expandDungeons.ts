@@ -42,7 +42,6 @@ import {
   questNameMap,
   raceFilterForBlock,
   siblingRaceKeys,
-  speedrunReplaceIds,
   type DungeonDossier,
   type IntegrationPlan,
   type PlanBlock,
@@ -74,7 +73,7 @@ export interface DungeonEntry {
 
 export type DungeonIndex = Map<string, DungeonEntry>;
 
-const ALL_ROUTES: RouteStyle[] = ["balanced", "speedrun"];
+const ALL_ROUTES: RouteStyle[] = ["balanced"];
 
 /**
  * Dungeon id of a dungeons-pack step: `tags.dungeonId` when present, else parsed from the step id
@@ -125,7 +124,7 @@ export function indexDungeonSteps(steps: readonly Step[]): DungeonIndex {
 
 export function routesOf(step: Step): RouteStyle[] {
   if (step.routes?.length) return step.routes as RouteStyle[];
-  return step.bonus ? ["balanced"] : [...ALL_ROUTES];
+  return [...ALL_ROUTES];
 }
 
 export function intersectRoutes(a: Step, b: Step): RouteStyle[] {
@@ -149,9 +148,9 @@ export interface QuestSeen {
 
 export function emptySeen(): QuestSeen {
   return {
-    accepts: { balanced: new Set(), speedrun: new Set() },
-    turnins: { balanced: new Set(), speedrun: new Set() },
-    turninSteps: { balanced: new Map(), speedrun: new Map() },
+    accepts: { balanced: new Set() },
+    turnins: { balanced: new Set() },
+    turninSteps: { balanced: new Map() },
   };
 }
 
@@ -221,8 +220,6 @@ export interface ExpandContext {
   planBlocks?: PlanBlock[];
   /** Planned + dropped dungeon ids: placeholders for these are dropped, never expanded. */
   planControlledIds?: Set<string>;
-  /** speedrun.replaces step ids → set dungeonsOffRoutes to include speedrun. */
-  speedrunReplaces?: Set<string>;
   /** Shared: how many plan blocks contributed at least one inserted step. */
   anchorBlocksApplied?: number;
   /** Inserted anchor steps by id (merge routes only when the same race copy is requested again). */
@@ -285,7 +282,6 @@ export function makeExpandContext(
   for (const s of dungeonSteps) dungeonStepById.set(s.id, s);
   const emptyRaceMaps = (): Record<RouteStyle, Map<string, Set<number>>> => ({
     balanced: new Map(),
-    speedrun: new Map(),
   });
   const ctx: ExpandContext = {
     dungeons: indexDungeonSteps(dungeonSteps),
@@ -295,7 +291,7 @@ export function makeExpandContext(
     expanded: new Map(),
     warnings,
     prereq,
-    prereqDropped: { balanced: new Set(), speedrun: new Set() },
+    prereqDropped: { balanced: new Set() },
     plan,
     dossiers,
     anchorBlocksApplied: 0,
@@ -305,13 +301,12 @@ export function makeExpandContext(
   if (plan) {
     ctx.planBlocks = flattenPlanBlocks(plan, dossiers ?? new Map());
     ctx.planControlledIds = planControlledDungeonIds(plan);
-    ctx.speedrunReplaces = speedrunReplaceIds(plan);
     ctx.insertedById = new Map();
     ctx.deferredPickups = new Map();
     ctx.raceSeen = { accepts: emptyRaceMaps(), turnins: emptyRaceMaps() };
     ctx.acceptsEmittedByRace = emptyRaceMaps();
   }
-  ctx.acceptsEmitted = { balanced: new Set(), speedrun: new Set() };
+  ctx.acceptsEmitted = { balanced: new Set() };
   return ctx;
 }
 
@@ -467,6 +462,8 @@ function unionRoutes(a: RouteStyle[] | undefined, b: RouteStyle[] | undefined): 
 interface Combo {
   route: RouteStyle;
   race: string;
+  /** Starting-zone pack this combo walked from. */
+  start?: string;
   cls: string;
   done: Set<number>;
 }
@@ -475,7 +472,7 @@ const questIdsOf = (s: Step, type?: string) =>
   s.actions.filter((a) => (type ? a.type === type : true) && "questId" in a && typeof a.questId === "number").map((a) => (a as { questId: number }).questId);
 
 function addTurnins(c: Combo, s: Step) {
-  if (!visible(s, c.route, "on", c.race, c.cls)) return;
+  if (!visible(s, c.route, "on", c.race, c.cls, c.start)) return;
   for (const q of questIdsOf(s, "turnin")) c.done.add(q);
 }
 
@@ -488,7 +485,7 @@ function startCombos(g: PrereqGuard, packId: string): Combo[] {
     if (i < 0) continue; // this race never walks the pack (another race's start zone)
     for (const cls of g.classes ?? CLASSES)
       for (const route of ALL_ROUTES) {
-        const c: Combo = { route, race, cls, done: new Set() };
+        const c: Combo = { route, race, cls, start: seq[0]?.startZone ? seq[0].id : undefined, done: new Set() };
         for (const p of seq.slice(0, i)) for (const s of p.steps) addTurnins(c, s);
         out.push(c);
       }
@@ -559,10 +556,10 @@ function makePlaceEmitter(
   emit: (s: Step) => void,
 ): PlaceFn {
   const g = ctx.prereq;
-  const dropped = (ctx.prereqDropped ??= { balanced: new Set(), speedrun: new Set() });
+  const dropped = (ctx.prereqDropped ??= { balanced: new Set() });
   return ({ src, afterStepId, anchor, routes: wantRoutes, dungeonId, part, filter, race, textPrepend, actions, deferKey }) => {
     // Plan is the authority for route membership on anchor copies (Forever steps-v2 is often
-    // balanced-only; speedrun plan blocks must still place). Legacy placeholder expansion keeps
+    // left out; plan blocks must still place). Legacy placeholder expansion keeps
     // source∩placeholder intersection in expandWithPlaceholders / expandOnePlaceholder.
     let routes = [...wantRoutes];
     if (!routes.length) {
@@ -644,7 +641,7 @@ function makePlaceEmitter(
             continue;
           }
           for (const c of combos) {
-            if (c.route !== r || !visible(step, r, "on", c.race, c.cls) || !mayTake(g, q, c)) continue;
+            if (c.route !== r || !visible(step, r, "on", c.race, c.cls, c.start) || !mayTake(g, q, c)) continue;
             const miss = missingPre(g, q, c);
             if (!miss) continue;
             const cascade = miss.some((m) => dropped[r].has(m));
@@ -758,7 +755,7 @@ export function expandDungeonPlaceholders(packId: string, steps: readonly Step[]
 function expandWithPlaceholders(packId: string, steps: readonly Step[], ctx: ExpandContext): { steps: Step[]; stats: ExpandStats } {
   const stats = emptyStats();
   const g = ctx.prereq;
-  const dropped = (ctx.prereqDropped ??= { balanced: new Set(), speedrun: new Set() });
+  const dropped = (ctx.prereqDropped ??= { balanced: new Set() });
   const combos = g ? startCombos(g, packId) : [];
   const out: Step[] = [];
   const emit = (s: Step) => {
@@ -821,7 +818,7 @@ function expandWithPlaceholders(packId: string, steps: readonly Step[], ctx: Exp
               continue;
             }
             for (const c of combos) {
-              if (c.route !== r || !visible(step, r, "on", c.race, c.cls) || !mayTake(g, q, c)) continue;
+              if (c.route !== r || !visible(step, r, "on", c.race, c.cls, c.start) || !mayTake(g, q, c)) continue;
               const miss = missingPre(g, q, c);
               if (!miss) continue;
               const cascade = miss.some((m) => dropped[r].has(m));
@@ -905,7 +902,7 @@ function expandOnePlaceholder(
   ctx.expanded.set(did, ph.id);
   stats.expanded++;
   const g = ctx.prereq;
-  const dropped = (ctx.prereqDropped ??= { balanced: new Set(), speedrun: new Set() });
+  const dropped = (ctx.prereqDropped ??= { balanced: new Set() });
   const offIds = packSteps.filter((x) => x.dungeonsOff && x.alternativeTo?.includes(ph.id)).map((x) => x.id);
   const place = (src: Step) => {
     let routes = intersectRoutes(ph, src);
@@ -937,7 +934,7 @@ function expandOnePlaceholder(
             continue;
           }
           for (const c of combos) {
-            if (c.route !== r || !visible(step, r, "on", c.race, c.cls) || !mayTake(g, q, c)) continue;
+            if (c.route !== r || !visible(step, r, "on", c.race, c.cls, c.start) || !mayTake(g, q, c)) continue;
             const miss = missingPre(g, q, c);
             if (!miss) continue;
             const cascade = miss.some((m) => dropped[r].has(m));
@@ -998,7 +995,6 @@ function expandWithAnchors(packId: string, steps: readonly Step[], ctx: ExpandCo
     noteAccepts(ctx, s, planRace);
   };
   const controlled = ctx.planControlledIds ?? new Set<string>();
-  const replaces = ctx.speedrunReplaces ?? new Set<string>();
   const stepIndex = new Map(steps.map((s, i) => [s.id, i]));
   const byId = new Map(steps.map((s) => [s.id, s]));
 
@@ -1401,7 +1397,7 @@ function expandWithAnchors(packId: string, steps: readonly Step[], ctx: ExpandCo
     }
   };
 
-  // Drop planned placeholders and their dungeonsOff partners; apply speedrun replaces; insert after anchors.
+  // Drop planned placeholders and their dungeonsOff partners; insert after anchors.
   const dropIds = new Set<string>();
   for (const s of steps) {
     const did = placeholderDungeonId(s);
@@ -1420,12 +1416,7 @@ function expandWithAnchors(packId: string, steps: readonly Step[], ctx: ExpandCo
 
   for (const s of steps) {
     if (dropIds.has(s.id)) continue;
-    let step = s;
-    if (replaces.has(s.id)) {
-      const cur = new Set(s.dungeonsOffRoutes ?? []);
-      cur.add("speedrun");
-      step = { ...s, dungeonsOffRoutes: [...cur] as RouteStyle[] };
-    }
+    const step = s;
     // Fallback: unplanned placeholders still use the legacy splice (no plan entry at all).
     const did = placeholderDungeonId(step);
     if (did && !controlled.has(did)) {

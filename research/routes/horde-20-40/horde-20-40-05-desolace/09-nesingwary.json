@@ -1,0 +1,1472 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-05-desolace",
+ "title": "Nesingwary and northern Stranglethorn",
+ "steps": [
+  {
+   "id": "horde-20-40:turnin-583",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Run north. Town stop 22, Nesingwary's Expedition (level ~33.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Barnil Stonepot (35.7, 10.5): accept Welcome to the Jungle."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hemet Nesingwary (35.7, 10.8): turn in Hunting in Stranglethorn, Welcome to the Jungle. Accept Raptor Mastery."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ajeck Rouack (35.6, 10.6): accept Tiger Mastery."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sir S. J. Erlgadin (35.5, 10.6): accept Panther Mastery."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Investigate the Camp is done by being here. The Green Hills pages are for the next guide."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.66,
+      "y": 10.53,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 583,
+     "label": "Welcome to the Jungle"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.66,
+      "y": 10.81,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5763,
+     "label": "Hunting in Stranglethorn"
+    },
+    {
+     "type": "turnin",
+     "questId": 583,
+     "label": "Welcome to the Jungle"
+    },
+    {
+     "type": "accept",
+     "questId": 194,
+     "label": "Raptor Mastery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.62,
+      "y": 10.62,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 185,
+     "label": "Tiger Mastery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.55,
+      "y": 10.55,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 190,
+     "label": "Panther Mastery"
+    },
+    {
+     "type": "complete",
+     "questId": 201,
+     "label": "Investigate the Camp"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=583",
+     "label": "Wowhead quest 583 (Welcome to the Jungle)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5763",
+     "label": "Wowhead quest 5763 (Hunting in Stranglethorn)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=194",
+     "label": "Wowhead quest 194 (Raptor Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=185",
+     "label": "Wowhead quest 185 (Tiger Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=190",
+     "label": "Wowhead quest 190 (Panther Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=201",
+     "label": "Wowhead quest 201 (Investigate the Camp)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "horde-20-40:complete-185",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 13, around the camp (31-43, 6-18), level ~33.6. If one animal is hunted out, do the other side first:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Panther Mastery: 10 Young Panthers (30-31), to the east at 35-43, 7-15."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Supply and Demand: 2 Large River Crocolisk Skins from River Crocolisks (30-31) in the river, 34-41, 8-14."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tiger Mastery: 10 Young Stranglethorn Tigers (30-31), 31-41, 6-18."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 41.3,
+      "y": 12.5,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 190,
+     "label": "Panther Mastery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 36.85,
+      "y": 10.51,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 575,
+     "label": "Supply and Demand"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 34,
+      "y": 10,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 185,
+     "label": "Tiger Mastery"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=190",
+     "label": "Wowhead quest 190 (Panther Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=575",
+     "label": "Wowhead quest 575 (Supply and Demand)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=185",
+     "label": "Wowhead quest 185 (Tiger Mastery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "horde-20-40:turnin-185",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 23, Nesingwary's Expedition (level ~33.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ajeck Rouack (35.6, 10.6): turn in Tiger Mastery. Accept Tiger Mastery."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sir S. J. Erlgadin (35.5, 10.6): turn in Panther Mastery. Accept Panther Mastery."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.62,
+      "y": 10.62,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 185,
+     "label": "Tiger Mastery"
+    },
+    {
+     "type": "accept",
+     "questId": 186,
+     "label": "Tiger Mastery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.55,
+      "y": 10.55,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 190,
+     "label": "Panther Mastery"
+    },
+    {
+     "type": "accept",
+     "questId": 191,
+     "label": "Panther Mastery"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=185",
+     "label": "Wowhead quest 185 (Tiger Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=186",
+     "label": "Wowhead quest 186 (Tiger Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=190",
+     "label": "Wowhead quest 190 (Panther Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=191",
+     "label": "Wowhead quest 191 (Panther Mastery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  },
+  {
+   "id": "horde-20-40:complete-191",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 14, west of the camp and down the coast (24-32, 6-18), level ~33.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Panther Mastery: 10 Panthers (32-33). Tiger Mastery: 10 Stranglethorn Tigers (32-33). Both live at 28-32, 8-14; more tigers at 37, 14."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hostile Takeover: 8 Tumbled Crystals from Venture Co. Geologists (34-36) at 28-29, 7."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Raptor Mastery: 10 Stranglethorn Raptors (33-34) at 24-28, 14-18."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Singing Blue Shards: 10 shards from Crystal Spine Basilisks (34-35) at 23-27, 17-18."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 33.95 (about 29 kills on tigers, panthers and raptors, 32-34). Spawn points: 53. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 29.8,
+      "y": 12.6,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 191,
+     "label": "Panther Mastery"
+    },
+    {
+     "type": "complete",
+     "questId": 186,
+     "label": "Tiger Mastery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 28.86,
+      "y": 6.9,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 213,
+     "label": "Hostile Takeover"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 25.9,
+      "y": 16.1,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 194,
+     "label": "Raptor Mastery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 25,
+      "y": 17.4,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 605,
+     "label": "Singing Blue Shards"
+    },
+    {
+     "type": "xp",
+     "level": 33,
+     "label": "Leave at level 33.95. Kill Panther until then; skip it if you are already there.",
+     "mobId": 736,
+     "mobName": "Panther",
+     "mobLevel": 32,
+     "extra": 55670
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=191",
+     "label": "Wowhead quest 191 (Panther Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=186",
+     "label": "Wowhead quest 186 (Tiger Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=213",
+     "label": "Wowhead quest 213 (Hostile Takeover)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=194",
+     "label": "Wowhead quest 194 (Raptor Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=605",
+     "label": "Wowhead quest 605 (Singing Blue Shards)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 50
+  },
+  {
+   "id": "horde-20-40:complete-581",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 15, the ruins of Zul'Kunda (22-32, 8-14), level ~34:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hunt for Yenniku: 9 tusks, and Bloodscalp Ears: 15 ears, from Scouts and Hunters (34-35) in the eastern ruins, 25-28, 9-13. Keep every necklace. Stay east of 25: Berserkers, Headhunters and Witch Doctors are 36-37."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zimmix Sputterspark (in the ruins, west of the Scouts, 23.5, 12.8): accept Where's the Key?. The key drops from any of these trolls. Go to him once you are 34, along the shore: Berserkers (36-37) are near."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zimmix Sputterspark (23.5, 12.8): turn in Where's the Key?. Leave the escort to a later guide."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thoroughly Scavenged Supplies (east of the ruins, 31.5, 12.9): accept Anything of Value."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Anything of Value: 8 Stolen Shipments lie in the ruins."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 34.15 (about 33 kills on Bloodscalp, 34-35). Spawn points: 28. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.5,
+      "y": 11.5,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 581,
+     "label": "Hunt for Yenniku"
+    },
+    {
+     "type": "complete",
+     "questId": 189,
+     "label": "Bloodscalp Ears"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 23.46,
+      "y": 12.79,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97329,
+     "label": "Where's the Key?"
+    },
+    {
+     "type": "complete",
+     "questId": 97329,
+     "label": "Where's the Key?"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 23.46,
+      "y": 12.79,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97329,
+     "label": "Where's the Key?"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 31.5,
+      "y": 12.86,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97328,
+     "label": "Anything of Value"
+    },
+    {
+     "type": "complete",
+     "questId": 97328,
+     "label": "Anything of Value"
+    },
+    {
+     "type": "xp",
+     "level": 34,
+     "label": "Leave at level 34.15. Kill Bloodscalp Scout until then; skip it if you are already there.",
+     "mobId": 588,
+     "mobName": "Bloodscalp Scout",
+     "mobLevel": 34,
+     "extra": 9420
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=581",
+     "label": "Wowhead quest 581 (Hunt for Yenniku)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=189",
+     "label": "Wowhead quest 189 (Bloodscalp Ears)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97329",
+     "label": "Wowhead quest 97329 (Where's the Key?)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97328",
+     "label": "Wowhead quest 97328 (Anything of Value)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "horde-20-40:turnin-194",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 24, Nesingwary's Expedition (level ~34.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ajeck Rouack (35.6, 10.6): turn in Tiger Mastery. Accept Tiger Mastery."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sir S. J. Erlgadin (35.5, 10.6): turn in Panther Mastery. His next hunt (37-38) is in the next guide."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hemet Nesingwary (35.7, 10.8): turn in Raptor Mastery. Accept Raptor Mastery."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.62,
+      "y": 10.62,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 186,
+     "label": "Tiger Mastery"
+    },
+    {
+     "type": "accept",
+     "questId": 187,
+     "label": "Tiger Mastery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.55,
+      "y": 10.55,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 191,
+     "label": "Panther Mastery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.66,
+      "y": 10.81,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 194,
+     "label": "Raptor Mastery"
+    },
+    {
+     "type": "accept",
+     "questId": 195,
+     "label": "Raptor Mastery"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=186",
+     "label": "Wowhead quest 186 (Tiger Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=187",
+     "label": "Wowhead quest 187 (Tiger Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=191",
+     "label": "Wowhead quest 191 (Panther Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=194",
+     "label": "Wowhead quest 194 (Raptor Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=195",
+     "label": "Wowhead quest 195 (Raptor Mastery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:complete-187",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 16, between the camp and Grom'gol (30-39, 16-28), level ~34.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Raptor Mastery wants 10 Lashtail Raptors and The Defense of Grom'gol 15: the same animals (35-36, 30-39, 19-28), and both quests count them."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tiger Mastery: 10 Elder Stranglethorn Tigers (34-35) at 31-36, 16-20."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 34.45 (about 28 kills on Lashtail Raptors, 35-36, and the tigers beside them). Spawn points: 29. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.6,
+      "y": 23.7,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 195,
+     "label": "Raptor Mastery"
+    },
+    {
+     "type": "complete",
+     "questId": 568,
+     "label": "The Defense of Grom'gol"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 33.2,
+      "y": 18.7,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 187,
+     "label": "Tiger Mastery"
+    },
+    {
+     "type": "xp",
+     "level": 34,
+     "label": "Leave at level 34.45. Kill Lashtail Raptor until then; skip it if you are already there.",
+     "mobId": 686,
+     "mobName": "Lashtail Raptor",
+     "mobLevel": 36,
+     "extra": 28260
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=195",
+     "label": "Wowhead quest 195 (Raptor Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=568",
+     "label": "Wowhead quest 568 (The Defense of Grom'gol)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=187",
+     "label": "Wowhead quest 187 (Tiger Mastery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "horde-20-40:turnin-195",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Back north. Town stop 25, Nesingwary's Expedition (level ~34.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ajeck Rouack (35.6, 10.6): turn in Tiger Mastery."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hemet Nesingwary (35.7, 10.8): turn in Raptor Mastery. The last hunts (36-38) are in the next guide."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.62,
+      "y": 10.62,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 187,
+     "label": "Tiger Mastery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 35.66,
+      "y": 10.81,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 195,
+     "label": "Raptor Mastery"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=187",
+     "label": "Wowhead quest 187 (Tiger Mastery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=195",
+     "label": "Wowhead quest 195 (Raptor Mastery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:turnin-581",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Run south. Town stop 26, Grom'gol Base Camp (level ~34.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nimboya (32.2, 27.7): turn in Hunt for Yenniku. Headhunting (36-37) is in the next guide."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Commander Aggro'gosh (32.2, 28.9): turn in The Defense of Grom'gol. Accept The Defense of Grom'gol."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.16,
+      "y": 27.72,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 581,
+     "label": "Hunt for Yenniku"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.17,
+      "y": 28.9,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 568,
+     "label": "The Defense of Grom'gol"
+    },
+    {
+     "type": "accept",
+     "questId": 569,
+     "label": "The Defense of Grom'gol"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=581",
+     "label": "Wowhead quest 581 (Hunt for Yenniku)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=568",
+     "label": "Wowhead quest 568 (The Defense of Grom'gol)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=569",
+     "label": "Wowhead quest 569 (The Defense of Grom'gol)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:complete-569",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 17, just east of the camp (32-38, 24-33), level ~34.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Defense of Grom'gol: 10 Mosh'Ogg Brutes and 5 Witch Doctors (36-37) at 36-38, 29-32. Take them one by one from the edge."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Weed Whacked: 6 Carnivorous Weeds (36-38) between there and the camp. Take the 36s."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 34.8 (about 34 kills on weeds and ogres, 36-37). Spawn points: 70. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 37.1,
+      "y": 30.9,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 569,
+     "label": "The Defense of Grom'gol"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 34.1,
+      "y": 28.8,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 97453,
+     "label": "Weed Whacked"
+    },
+    {
+     "type": "xp",
+     "level": 34,
+     "label": "Leave at level 34.8. Kill Carnivorous Weed until then; skip it if you are already there.",
+     "mobId": 269175,
+     "mobName": "Carnivorous Weed",
+     "mobLevel": 37,
+     "extra": 50240
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=569",
+     "label": "Wowhead quest 569 (The Defense of Grom'gol)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97453",
+     "label": "Wowhead quest 97453 (Weed Whacked)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "horde-20-40:turnin-569",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 27, Grom'gol Base Camp (level ~34.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Commander Aggro'gosh (32.2, 28.9): turn in The Defense of Grom'gol."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nerrist (32.7, 29.2): turn in Weed Whacked."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fly to Booty Bay."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.17,
+      "y": 28.9,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 569,
+     "label": "The Defense of Grom'gol"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.7,
+      "y": 29.23,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97453,
+     "label": "Weed Whacked"
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Booty Bay"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=569",
+     "label": "Wowhead quest 569 (The Defense of Grom'gol)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97453",
+     "label": "Wowhead quest 97453 (Weed Whacked)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "horde-20-40:turnin-605",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 28, Booty Bay (level ~34.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Crank Fizzlebub (27.1, 77.2): turn in Singing Blue Shards."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kebok (27.0, 77.1): turn in Bloodscalp Ears, Hostile Takeover."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krazek (26.9, 77.2): turn in Investigate the Camp."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Drizzlik (28.3, 77.6): turn in Supply and Demand. Accept Some Assembly Required."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Lozgil (on the docks, 26.4, 73.6): turn in Anything of Value."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fly back to Grom'gol. Be 35 before you go on; the next guide starts there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.12,
+      "y": 77.21,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 605,
+     "label": "Singing Blue Shards"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27,
+      "y": 77.13,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 189,
+     "label": "Bloodscalp Ears"
+    },
+    {
+     "type": "turnin",
+     "questId": 213,
+     "label": "Hostile Takeover"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.95,
+      "y": 77.21,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 201,
+     "label": "Investigate the Camp"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 28.29,
+      "y": 77.59,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 575,
+     "label": "Supply and Demand"
+    },
+    {
+     "type": "accept",
+     "questId": 577,
+     "label": "Some Assembly Required"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.35,
+      "y": 73.56,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97328,
+     "label": "Anything of Value"
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Grom'gol"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=605",
+     "label": "Wowhead quest 605 (Singing Blue Shards)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=189",
+     "label": "Wowhead quest 189 (Bloodscalp Ears)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=213",
+     "label": "Wowhead quest 213 (Hostile Takeover)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=201",
+     "label": "Wowhead quest 201 (Investigate the Camp)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=575",
+     "label": "Wowhead quest 575 (Supply and Demand)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97328",
+     "label": "Wowhead quest 97328 (Anything of Value)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=577",
+     "label": "Wowhead quest 577 (Some Assembly Required)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  }
+ ]
+}

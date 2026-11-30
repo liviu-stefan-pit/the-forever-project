@@ -28,7 +28,7 @@ export interface ZoneMapSlotProps {
   /** From `zones.json` (bounds, image, levels); undefined while loading or unknown. */
   zone?: ZoneInfo;
   variant: "header" | "panel";
-  /** Visible steps in this section (after filters / Speedrun mode). */
+  /** Visible steps in this section (after filters). */
   stepCount: number;
   /** 1-based index of this section in the guide and the guide's section count. */
   position?: { index: number; total: number };

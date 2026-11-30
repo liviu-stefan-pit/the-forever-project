@@ -320,7 +320,7 @@ export interface ActiveRoute {
 }
 
 function stepOnActiveRoute(step: Step, route: ActiveRoute): boolean {
-  const routes: readonly RouteStyle[] = step.routes?.length ? step.routes : step.bonus ? ["balanced"] : ["balanced", "speedrun"];
+  const routes: readonly RouteStyle[] = step.routes?.length ? step.routes : ["balanced"];
   if (!routes.includes(route.route)) return false;
   const dungeons = !!route.dungeons;
   const dungeonOn =
@@ -332,7 +332,7 @@ function stepOnActiveRoute(step: Step, route: ActiveRoute): boolean {
   return true;
 }
 
-const ROUTE_STYLES: readonly RouteStyle[] = ["balanced", "speedrun"];
+const ROUTE_STYLES: readonly RouteStyle[] = ["balanced"];
 
 /** Per-quest accept/turnin positions on one (slug, route, dungeons) combination. */
 export interface GuideRouteIndex {
@@ -632,11 +632,13 @@ export function stepStatus(
     if (info && isItemStarted(info)) continue; // item-starts are not blocked for absence
     // Following the guide already accepts this quest on an earlier step of the viewed route.
     if (
-      (action.type === "complete" || action.type === "turnin") &&
+      (action.type === "complete" || action.type === "collect" || action.type === "turnin") &&
       closestPriorAcceptStepId(qid, step.id, route, indexes)
     ) {
       continue;
     }
+    // One card can accept a quest and finish it.
+    if (step.actions.some((a) => a.type === "accept" && a.questId === qid)) continue;
     if (!missing.includes(qid)) missing.push(qid);
   }
 

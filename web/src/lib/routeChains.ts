@@ -1,7 +1,6 @@
 /**
- * Horde 1–60 play order. One definition for both route styles.
+ * Horde 1–60 play order. One definition.
  * Shared tail packs (Barrens and 20–60) have the same neighbor in every chain.
- * `LevelingChain.packs` in the XP sim uses the speedrun list (Tirisfal → Barrens).
  */
 import type { RouteStyle } from "../data/schema";
 
@@ -45,17 +44,15 @@ export const ROUTE_CHAINS: readonly RouteChain[] = [
     id: "orc",
     title: "Durotar → Barrens → 20-60",
     packs: {
-      speedrun: ["durotar-1-12", ...TAIL],
       balanced: ["durotar-1-12", ...TAIL],
     },
     handoff:
-      "durotar-1-12 last step leaves Orgrimmar west gate into the Barrens (Far Watch). barrens-12-20 ends on grind-to-20 (Stormsnouts south of Camp Taurajo until level 20), which the first 20-40 pack names as its start. 40-60 continues from the end of 20-40.",
+      "durotar-1-12 last step leaves Orgrimmar west gate into the Barrens (Far Watch). barrens-12-20 ends on grind-to-20 (Stormsnouts north of Camp Taurajo until level 20), which the first 20-40 pack names as its start. 40-60 continues from the end of 20-40.",
   },
   {
     id: "tauren",
     title: "Mulgore → Barrens → 20-60",
     packs: {
-      speedrun: ["mulgore-1-12", ...TAIL],
       balanced: ["mulgore-1-12", ...TAIL],
     },
     handoff:
@@ -63,33 +60,29 @@ export const ROUTE_CHAINS: readonly RouteChain[] = [
   },
   {
     id: "undead",
-    title: "Tirisfal → Barrens → 20-60",
+    title: "Tirisfal → Silverpine → Barrens → 20-60",
     packs: {
-      speedrun: ["tirisfal-1-12", ...TAIL],
       balanced: ["tirisfal-1-12", "silverpine-11-15", ...TAIL],
     },
     handoff:
-      "Speedrun tirisfal-1-12 takes the zeppelin and hands off to barrens-12-20 at about 12 (Silverpine is not on this route). Balanced tirisfal-1-12 goes south into silverpine-11-15 (Delivery to Silverpine Forest); silverpine then joins barrens-12-20. XP simulation uses the speedrun pack list (Tirisfal → Barrens). Then 20-60.",
+      "tirisfal-1-12 goes south into silverpine-11-15 (Delivery to Silverpine Forest); silverpine ends at about 16, then the zeppelin joins barrens-12-20. Then 20-60.",
   },
   {
     id: "skyborne",
     title: "Zephras Isle → Barrens → 20-60",
     packs: {
-      speedrun: ["zephras-isle", ...TAIL],
       balanced: ["zephras-isle", ...TAIL],
     },
     handoff:
-      "zephras-isle ends at Alaana Stormwalker in Mulgore (The Earthen Ring). The pack tip says a join into Mulgore 1-12 is unverified; the natural 12+ bracket is Barrens (same as the other 1-12 finishes).",
+      "zephras-isle ends on the road from Thunder Bluff to the Crossroads (skycutter to Skywatcher Plateau, then Camp Taurajo), joining barrens-12-20 at Town stop 5, level 14.",
   },
 ];
 
 const NEXT: Record<RouteStyle, Map<string, string | undefined>> = {
   balanced: neighborIndex("balanced", 1),
-  speedrun: neighborIndex("speedrun", 1),
 };
 const PREV: Record<RouteStyle, Map<string, string | undefined>> = {
   balanced: neighborIndex("balanced", -1),
-  speedrun: neighborIndex("speedrun", -1),
 };
 
 /** Next slug when every chain that contains `slug` agrees. Undefined when the slug is absent or neighbors disagree. */
@@ -104,10 +97,10 @@ export function resolvePrevGuide(slug: string, routeStyle: RouteStyle): string |
 /** True when `slug` is on a chain and neither style has a successor (the wrapup pack). */
 export function isChainTerminal(slug: string): boolean {
   const onChain = ROUTE_CHAINS.some(
-    (c) => c.packs.speedrun.includes(slug) || c.packs.balanced.includes(slug),
+    (c) => c.packs.balanced.includes(slug),
   );
   if (!onChain) return false;
-  return resolveNextGuide(slug, "speedrun") === undefined && resolveNextGuide(slug, "balanced") === undefined;
+  return resolveNextGuide(slug, "balanced") === undefined;
 }
 
 function neighborIndex(style: RouteStyle, delta: 1 | -1): Map<string, string | undefined> {
@@ -130,4 +123,34 @@ function neighborIndex(style: RouteStyle, delta: 1 | -1): Map<string, string | u
     out.set(slug, set.size === 1 ? [...set][0] : undefined);
   }
   return out;
+}
+
+/** Starting zone (`firstGuide` slug) each race begins in unless the player picked another. Matches `GuideIndex.starts`. */
+const RACE_START: Readonly<Record<string, string>> = {
+  Orc: "durotar-1-12",
+  Troll: "durotar-1-12",
+  Tauren: "mulgore-1-12",
+  Undead: "tirisfal-1-12",
+  Scourge: "tirisfal-1-12",
+  Skyborne: "zephras-isle",
+};
+
+/** "Zephras Isle" for `zephras-isle`: the first name in the chain's title. */
+export function startName(slug: string): string {
+  return ROUTE_CHAINS.find((c) => c.packs.balanced[0] === slug)?.title.split(" → ")[0] ?? slug;
+}
+
+/** The starting zone a character came from: the chosen one, else the race's own. Undefined when neither is known. */
+export function startOf(race: string | undefined, chosen: string | undefined): string | undefined {
+  if (chosen && ROUTE_CHAINS.some((c) => c.packs.balanced[0] === chosen)) return chosen;
+  return race ? RACE_START[race] : undefined;
+}
+
+/** `a` comes before `b` on a chain that has both. */
+export function isChainBefore(a: string | undefined, b: string | undefined): boolean {
+  if (!a || !b) return false;
+  return ROUTE_CHAINS.some((c) => {
+    const i = c.packs.balanced.indexOf(a);
+    return i >= 0 && i < c.packs.balanced.indexOf(b);
+  });
 }

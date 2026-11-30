@@ -1,0 +1,2049 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "tirisfal-1-12",
+ "title": "Crypt, Shadowvale and the road south",
+ "steps": [
+  {
+   "id": "tirisfal-1-12:125",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "The big loop: Melrache, Maggot Eye, the crypt, the far west, then hearth. Level ~11.4. Go north from Linnea's camp, not through Brill."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "North-east Scarlet tower (79.5, 25.1): Captain Melrache (level 12) and 2 Scarlet Bodyguards (8). They come together: rest to full, kill the two 8s first, then him."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 79.52,
+      "y": 25.15,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 372,
+     "label": "At War With The Scarlet Crusade",
+     "objective": 1
+    },
+    {
+     "type": "complete",
+     "questId": 372,
+     "label": "At War With The Scarlet Crusade",
+     "objective": 2
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=372",
+     "label": "Wowhead quest 372 (At War With The Scarlet Crusade)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "tirisfal-1-12:maggot-eye-398",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "West to Garren's Haunt, level ~11.4: Maggot Eye (level 11, in the house, 58.7, 30.8): kill him for Maggot Eye's Paw."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 58.7,
+      "y": 30.8,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 398,
+     "label": "WANTED: Maggot Eye",
+     "objective": 1
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=398",
+     "label": "Wowhead quest 398 (WANTED: Maggot Eye)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1753
+     ],
+     "name": "Maggot Eye (Maggot Eye's Paw)",
+     "mapId": 1420,
+     "zone": "Tirisfal Glades",
+     "center": {
+      "x": 58.7,
+      "y": 30.8
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1753",
+       "label": "Wowhead Classic NPC 1753"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=3635",
+       "label": "Wowhead Classic item 3635"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:w2-408-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "The Agamand Family Crypt, north of the mills (49-55, 26-33), level ~11.4: kill 8 Wailing Ancestors (9-10) and 8 Rotting Ancestors (10-11)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captain Dargol (level 13) is at the back (52.8, 26.4). Do him last, alone, after clearing his room. Take his skull."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 52.7,
+      "y": 29.3,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 408,
+     "label": "The Family Crypt",
+     "objective": 1
+    },
+    {
+     "type": "complete",
+     "questId": 408,
+     "label": "The Family Crypt",
+     "objective": 2
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 52.8,
+      "y": 26.4,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 408,
+     "label": "The Family Crypt",
+     "objective": 3
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=408",
+     "label": "Wowhead quest 408 (The Family Crypt)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "tirisfal-1-12:class10-warrior-1821",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warrior: take the four Agamand weapons from the racks around Dargol's room (51.7, 25.7; 51.9, 27.1; 52.7, 27.0; 52.7, 25.9)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 51.68,
+      "y": 25.69,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1821,
+     "label": "Agamand Heirlooms",
+     "objective": 2
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 51.88,
+      "y": 27.14,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1821,
+     "label": "Agamand Heirlooms",
+     "objective": 3
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 52.66,
+      "y": 27.04,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1821,
+     "label": "Agamand Heirlooms",
+     "objective": 4
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 52.66,
+      "y": 25.85,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1821,
+     "label": "Agamand Heirlooms",
+     "objective": 1
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1821",
+     "label": "Wowhead quest 1821 (Agamand Heirlooms)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "classes": [
+    "Warrior"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:bandarion-96899",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "West to Bandarion Keep, level ~11.6: follow the road past the Solliden Farm."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leonid Barthalomew the Revered (22.0, 44.7): turn in Bandarion Keep. Undead: accept A Righteous Cause, watch the conversation, turn it in and accept Leonid's Letter (Undercity)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Undead: Hilda the Breaker (22.0, 47.3): accept As Above, So Below."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Undead: Ephram Barbaro (20.2, 46.5): accept The One That Got Away."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 22.03,
+      "y": 44.73,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96899,
+     "label": "Bandarion Keep"
+    },
+    {
+     "type": "accept",
+     "questId": 96896,
+     "label": "A Righteous Cause"
+    },
+    {
+     "type": "complete",
+     "questId": 96896,
+     "label": "A Righteous Cause"
+    },
+    {
+     "type": "turnin",
+     "questId": 96896,
+     "label": "A Righteous Cause"
+    },
+    {
+     "type": "accept",
+     "questId": 98545,
+     "label": "Leonid's Letter"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 21.96,
+      "y": 47.25,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 99152,
+     "label": "As Above, So Below"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 20.17,
+      "y": 46.49,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 99153,
+     "label": "The One That Got Away"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96899",
+     "label": "Wowhead quest 96899 (Bandarion Keep)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96896",
+     "label": "Wowhead quest 96896 (A Righteous Cause)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98545",
+     "label": "Wowhead quest 98545 (Leonid's Letter)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99152",
+     "label": "Wowhead quest 99152 (As Above, So Below)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99153",
+     "label": "Wowhead quest 99153 (The One That Got Away)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "tirisfal-1-12:paladin-91285",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead Paladin: Breton Samuels (21.9, 45.2): turn in A Second Home, accept Murlocs at the Gates."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The murloc camps south-west of the keep (12-25, 50-59): kill 8 Vile Fin Attackers (9-11) and 8 Vile Fin Seers (9-10). Breton Samuels: turn it in, accept Touring the Grounds."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Talk to Ander Solliden (25.4, 50.4), Hilda the Breaker (22.0, 47.3), Jorin Croge (22.7, 44.7) and Danitha Morr (22.1, 44.7). Danitha: turn it in, accept The Tarnished. Jorin: accept Making Repairs."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 21.85,
+      "y": 45.23,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91282,
+     "label": "A Second Home"
+    },
+    {
+     "type": "accept",
+     "questId": 91285,
+     "label": "Murlocs at the Gates"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 18.8,
+      "y": 54.5,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91285,
+     "label": "Murlocs at the Gates",
+     "objective": 1
+    },
+    {
+     "type": "complete",
+     "questId": 91285,
+     "label": "Murlocs at the Gates",
+     "objective": 2
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 21.85,
+      "y": 45.23,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91285,
+     "label": "Murlocs at the Gates"
+    },
+    {
+     "type": "accept",
+     "questId": 91294,
+     "label": "Touring the Grounds"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 25.41,
+      "y": 50.41,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 21.96,
+      "y": 47.25,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 22.69,
+      "y": 44.7,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 22.09,
+      "y": 44.66,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91294,
+     "label": "Touring the Grounds"
+    },
+    {
+     "type": "accept",
+     "questId": 91317,
+     "label": "The Tarnished"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 22.69,
+      "y": 44.7,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 91316,
+     "label": "Making Repairs"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91282",
+     "label": "Wowhead quest 91282 (A Second Home)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91285",
+     "label": "Wowhead quest 91285 (Murlocs at the Gates)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91294",
+     "label": "Wowhead quest 91294 (Touring the Grounds)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91317",
+     "label": "Wowhead quest 91317 (The Tarnished)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91316",
+     "label": "Wowhead quest 91316 (Making Repairs)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:w2-95314-2",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Shadowvale, south-west of the keep (8-12, 59-70), level ~11.7. Shadowvale Lurchers and Mystics (10-12): pull them one at a time."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "That Shadowvale Green Elixir: 8 Bottles of Whispering Elixir from the ground (9-12, 62-70)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Undead: As Above, So Below: 6 Faintly Glowing Bones from the Lurchers and Mystics. The One That Got Away: the Glowing Crystal Fragment (9.7, 69.4)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Whispering Horror (level 13 elite, 8.7, 60.1) holds the north end: you don't need the bottles next to him."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keep killing Lurchers and Mystics until you're 12: the Brill hand-ins come on top, and you train 12 there. Not Undead? Hearth to Brill from here."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 9.6,
+      "y": 64.0,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95314,
+     "label": "That Shadowvale Green Elixir",
+     "objective": 1
+    },
+    {
+     "type": "complete",
+     "questId": 99152,
+     "label": "As Above, So Below",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 9.74,
+      "y": 69.43,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 99153,
+     "label": "The One That Got Away",
+     "objective": 1
+    },
+    {
+     "type": "xp",
+     "level": 12,
+     "extra": 0,
+     "label": "Kill Lurchers and Mystics until you're 12",
+     "mobId": 260428,
+     "mobName": "Shadowvale Lurcher",
+     "mobLevel": 11
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95314",
+     "label": "Wowhead quest 95314 (That Shadowvale Green Elixir)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99152",
+     "label": "Wowhead quest 99152 (As Above, So Below)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99153",
+     "label": "Wowhead quest 99153 (The One That Got Away)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "tirisfal-1-12:optional-95328",
+   "tags": {
+    "optional": true,
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, with a friend: the Whispering Horror (level 13 elite, 8.7, 60.1) drops Whispering Horror Residue. Accept the quest from it: 910 XP, handed in to Father Lankester in the Undercity (War Quarter, 49.1, 14.6), about 2 minutes off your way there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 8.7,
+      "y": 60.1,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95328,
+     "label": "Whispering Horror Residue"
+    },
+    {
+     "type": "complete",
+     "questId": 95328,
+     "label": "Whispering Horror Residue",
+     "objective": 1
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95328",
+     "label": "Wowhead quest 95328 (Whispering Horror Residue)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "tirisfal-1-12:paladin-91316",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead Paladin, same ground: 12 Sturdy Lumber from the Lumber Piles (8-12, 64-68), 8 Tarnished Drudges and 6 Tarnished Zealots (10-11; 10-18, 57-67), and Rudolph Gelhardt (level 12, 11.5, 64.2) for his head."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 10.0,
+      "y": 66.0,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91316,
+     "label": "Making Repairs",
+     "objective": 1
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 11.51,
+      "y": 64.18,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91317,
+     "label": "The Tarnished"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91316",
+     "label": "Wowhead quest 91316 (Making Repairs)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91317",
+     "label": "Wowhead quest 91317 (The Tarnished)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:keep-99152",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead: back to Bandarion Keep, level ~12. Ephram Barbaro (20.2, 46.5): turn in The One That Got Away. Hilda the Breaker (22.0, 47.3): turn in As Above, So Below. Then hearth to Brill."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 20.17,
+      "y": 46.49,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 99153,
+     "label": "The One That Got Away"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 21.96,
+      "y": 47.25,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 99152,
+     "label": "As Above, So Below"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99153",
+     "label": "Wowhead quest 99153 (The One That Got Away)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99152",
+     "label": "Wowhead quest 99152 (As Above, So Below)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tirisfal-1-12:paladin-95803",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead Paladin, before you hearth: Jorin Croge (22.7, 44.7): turn in Making Repairs. Danitha Morr (22.1, 44.7): turn in The Tarnished, accept A Token of Good Faith (for Lady Sylvanas in the Undercity)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 22.69,
+      "y": 44.7,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91316,
+     "label": "Making Repairs"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 22.09,
+      "y": 44.66,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91317,
+     "label": "The Tarnished"
+    },
+    {
+     "type": "accept",
+     "questId": 95803,
+     "label": "A Token of Good Faith"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91316",
+     "label": "Wowhead quest 91316 (Making Repairs)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91317",
+     "label": "Wowhead quest 91317 (The Tarnished)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95803",
+     "label": "Wowhead quest 95803 (A Token of Good Faith)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:127",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead Paladin, at level 12: Danitha Morr (22.1, 44.7): accept A Lesson in Divinity. You pass Tanis Alderwood in the Undercity anyway."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 22.09,
+      "y": 44.66,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94427,
+     "label": "A Lesson in Divinity"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94427",
+     "label": "Wowhead quest 94427 (A Lesson in Divinity)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:w2-408-3",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, Brill (hearth, level ~12.1, 12.4 after the hand-ins). The last stop here:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magistrate Sevren (town hall, 61.3, 50.8): turn in The Family Crypt."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Executor Zygand (60.6, 51.8): turn in At War With The Scarlet Crusade and Wanted: Maggot Eye."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Carolai Anise (59.4, 52.2): turn in That Shadowvale Green Elixir."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 12 spells."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.26,
+      "y": 50.84,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 408,
+     "label": "The Family Crypt"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 60.59,
+      "y": 51.76,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 372,
+     "label": "At War With The Scarlet Crusade"
+    },
+    {
+     "type": "turnin",
+     "questId": 398,
+     "label": "WANTED: Maggot Eye"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 59.43,
+      "y": 52.19,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95314,
+     "label": "That Shadowvale Green Elixir"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=408",
+     "label": "Wowhead quest 408 (The Family Crypt)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=372",
+     "label": "Wowhead quest 372 (At War With The Scarlet Crusade)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=398",
+     "label": "Wowhead quest 398 (WANTED: Maggot Eye)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95314",
+     "label": "Wowhead quest 95314 (That Shadowvale Green Elixir)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "tirisfal-1-12:class10-warrior-1822",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warrior: Coleman Farthing (inn, 61.7, 52.3): turn in Agamand Heirlooms, accept Heirloom Weapon, turn it in and take your weapon."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.72,
+      "y": 52.29,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1821,
+     "label": "Agamand Heirlooms"
+    },
+    {
+     "type": "accept",
+     "questId": 1822,
+     "label": "Heirloom Weapon"
+    },
+    {
+     "type": "turnin",
+     "questId": 1822,
+     "label": "Heirloom Weapon"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1821",
+     "label": "Wowhead quest 1821 (Agamand Heirlooms)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1822",
+     "label": "Wowhead quest 1822 (Heirloom Weapon)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "classes": [
+    "Warrior"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:115",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "The Undercity, on your way south (way in at 61.9, 58.9), level ~12.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Michael Garrett (bat handler, 63.3, 48.6): get the flight path. You fly back here from the Sepulcher."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Undead: Glix Xizzix (Trade Quarter, 70.0, 47.3): turn in Leonid's Letter."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 61.9,
+      "y": 58.9,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 63.25,
+      "y": 48.56,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the flight path from Michael Garrett"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 70.03,
+      "y": 47.31,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98545,
+     "label": "Leonid's Letter"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98545",
+     "label": "Wowhead quest 98545 (Leonid's Letter)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 4551,
+     "name": "Michael Garrett",
+     "at": {
+      "mapId": 1458,
+      "zone": "Undercity",
+      "x": 63.2,
+      "y": 48.6
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=4551",
+       "label": "Wowhead Classic NPC 4551"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:optional-95328-turnin",
+   "tags": {
+    "optional": true,
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "If you killed the Whispering Horror: Father Lankester (War Quarter, 49.1, 14.6): turn in Whispering Horror Residue."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 49.14,
+      "y": 14.61,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95328,
+     "label": "Whispering Horror Residue"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95328",
+     "label": "Wowhead quest 95328 (Whispering Horror Residue)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "tirisfal-1-12:class10-priest-5658",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead Priest: Aelthalyste (War Quarter, 49.3, 17.1): accept and turn in Touch of Weakness for the spell."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 49.26,
+      "y": 17.12,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5658,
+     "label": "Touch of Weakness"
+    },
+    {
+     "type": "turnin",
+     "questId": 5658,
+     "label": "Touch of Weakness"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5658",
+     "label": "Wowhead quest 5658 (Touch of Weakness)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Priest"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:paladin-95803-turnin",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undead Paladin: Tanis Alderwood (65.5, 37.5): turn in A Lesson in Divinity. Lady Sylvanas Windrunner (Royal Quarter, 58.1, 91.8): turn in A Token of Good Faith."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 65.48,
+      "y": 37.49,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94427,
+     "label": "A Lesson in Divinity"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 58.05,
+      "y": 91.79,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95803,
+     "label": "A Token of Good Faith"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94427",
+     "label": "Wowhead quest 94427 (A Lesson in Divinity)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95803",
+     "label": "Wowhead quest 95803 (A Token of Good Faith)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:128",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional (Undead Paladin): Tanis Alderwood (65.5, 37.5): accept the next A Lesson in Divinity and hand him 10 Linen Cloth. 910 XP on the spot if you carry the cloth: take it. The five parts after it cross the whole zone twice, about 25 minutes for 2,130 XP, and end the resurrection chain: only if you want the spell now."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 65.48,
+      "y": 37.49,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94434,
+     "label": "A Lesson in Divinity"
+    },
+    {
+     "type": "complete",
+     "questId": 94434,
+     "label": "A Lesson in Divinity"
+    },
+    {
+     "type": "turnin",
+     "questId": 94434,
+     "label": "A Lesson in Divinity"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94434",
+     "label": "Wowhead quest 94434 (A Lesson in Divinity)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:129",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional (Undead Paladin): Tanis Alderwood: accept the next A Lesson in Divinity. Danitha Morr (Bandarion Keep, 22.1, 44.7): turn it in."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "accept",
+     "questId": 94435,
+     "label": "A Lesson in Divinity"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 22.09,
+      "y": 44.66,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94435,
+     "label": "A Lesson in Divinity"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94435",
+     "label": "Wowhead quest 94435 (A Lesson in Divinity)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:130",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional (Undead Paladin): Danitha Morr: accept the next part. Deathguard Billmuth (21.9, 44.5): turn it in."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "accept",
+     "questId": 94436,
+     "label": "A Lesson in Divinity"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 21.92,
+      "y": 44.5,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94436,
+     "label": "A Lesson in Divinity"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94436",
+     "label": "Wowhead quest 94436 (A Lesson in Divinity)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:131",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional (Undead Paladin): Billmuth: accept the next part. Use the Symbol of Life on Deathguard Falgan (Venomweb Vale, 86.7, 47.7) and turn it in to him. Riptear (13 elite) walks there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "accept",
+     "questId": 94438,
+     "label": "A Lesson in Divinity"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 86.73,
+      "y": 47.72,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94438,
+     "label": "A Lesson in Divinity"
+    },
+    {
+     "type": "turnin",
+     "questId": 94438,
+     "label": "A Lesson in Divinity"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94438",
+     "label": "Wowhead quest 94438 (A Lesson in Divinity)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:132",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional (Undead Paladin): Falgan: accept the next part. Scarlet Zealots and Friars north of him (86-88, 42-45) drop the Scarlet Crusade Attack Plans: bring them to Billmuth (21.9, 44.5)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "accept",
+     "questId": 94440,
+     "label": "A Lesson in Divinity"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 87.0,
+      "y": 43.0,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94440,
+     "label": "A Lesson in Divinity"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 21.92,
+      "y": 44.5,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94440,
+     "label": "A Lesson in Divinity"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94440",
+     "label": "Wowhead quest 94440 (A Lesson in Divinity)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:133",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional (Undead Paladin): Billmuth: accept the last part. Danitha Morr (22.1, 44.7): turn it in."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "accept",
+     "questId": 94441,
+     "label": "A Lesson in Divinity"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 22.09,
+      "y": 44.66,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94441,
+     "label": "A Lesson in Divinity"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94441",
+     "label": "Wowhead quest 94441 (A Lesson in Divinity)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
+   "classes": [
+    "Paladin"
+   ]
+  },
+  {
+   "id": "tirisfal-1-12:119",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Road south into Silverpine Forest (level ~12.3 or better). Carry Delivery to Silverpine Forest to the Sepulcher (42.8, 40.9 there)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stay on the road: worgs of 10-11 walk the border (53-56, 74-76), and off the road further south it's 10-13."
+      }
+     ]
+    }
+   ],
+   "actions": [],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/tirisfal-plan.md",
+     "label": "Tirisfal Glades route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": true
+  }
+ ]
+}

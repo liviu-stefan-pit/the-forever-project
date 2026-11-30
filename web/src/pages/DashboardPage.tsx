@@ -304,7 +304,7 @@ function TimeLeft({ slug, fraction }: { slug: string; fraction: number }) {
     <div className="flex flex-col gap-1 rounded-sm border border-bronze-900 bg-canvas/50 px-3.5 py-3">
       <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-bronze-400">Time to 60</span>
       <span className="text-ink">
-        About <strong>{fmtPlayTime(left)}</strong> played on {route === "speedrun" ? "Speedrun" : "Balanced"}
+        About <strong>{fmtPlayTime(left)}</strong> played
       </span>
       <span className="text-xs text-muted">
         {fmtDays(left, 2)} at 2 h a day, {fmtDays(left, 4)} at 4 h. Solo questing pace; dungeons, deaths and breaks add more.

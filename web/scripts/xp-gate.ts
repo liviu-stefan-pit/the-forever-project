@@ -1,10 +1,10 @@
 /**
  * XP level gate: fails when a change makes the route fall short of the level a pack expects.
  *
- *   node --experimental-strip-types scripts/xp-gate.ts [--data DIR]
+ *   node --experimental-strip-types scripts/xp-gate.ts [--data DIR] [--to-level N]
  *   npm run xp:gate            (after `npm run data`)
  *
- * Walks every leveling chain (each start, balanced and speedrun) with the same XP simulator and
+ * Walks every leveling chain (each start) with the same XP simulator and
  * tables as `xp-sim.ts`, and checks each pack's simulated end level:
  *
  * - a pack with a next pack must end at ≥ next pack minLevel − HANDOFF_SLACK,
@@ -88,6 +88,11 @@ export function evaluateXpGate(
   return rows;
 }
 
+/** The hand-offs a character has to make on the way to `level`. */
+export function rowsToLevel(rows: readonly XpGateRow[], level: number): XpGateRow[] {
+  return rows.filter((r) => !(r.floor > level));
+}
+
 const lv = (n: number | null) => (n == null || !Number.isFinite(n) ? "—" : n.toFixed(2));
 const signed = (n: number | null) => (n == null ? "—" : `${n >= 0 ? "+" : ""}${n.toFixed(2)}`);
 
@@ -133,6 +138,12 @@ export function formatXpGateMarkdown(rows: readonly XpGateRow[]): string {
 }
 
 function main(argv: string[]): number {
+  const m = argv.indexOf("--to-level");
+  const toLevel = m >= 0 ? Number(argv[m + 1]) : undefined;
+  if (toLevel !== undefined && !(toLevel > 0)) {
+    console.error("xp-gate: --to-level needs a level");
+    return 1;
+  }
   const i = argv.indexOf("--data");
   const dataDir = i >= 0 && argv[i + 1] ? argv[i + 1]! : join(ROOT, "web/public/data");
   let rows: XpGateRow[];
@@ -140,6 +151,7 @@ function main(argv: string[]): number {
     const guides = loadBuiltGuides(dataDir);
     const { report } = simulateGuides(guides, loadSimTables(ROOT), new Date().toISOString());
     rows = evaluateXpGate(report, new Map(guides.map((g) => [g.slug, g])));
+    if (toLevel !== undefined) rows = rowsToLevel(rows, toLevel);
   } catch (e) {
     console.error(`xp-gate: ${(e as Error).message}`);
     return 1;

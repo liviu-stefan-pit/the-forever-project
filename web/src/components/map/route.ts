@@ -3,7 +3,6 @@
  * `section.route` is the polyline (including hidden waypoints that get no pins).
  */
 import type { Filter, Section, Step, Stop } from "../../data/schema";
-import type { RouteStyle } from "../../state/progress";
 
 export type ZonePoint = { x: number; y: number };
 
@@ -47,9 +46,9 @@ export function smoothRoutePath(route: readonly ZonePoint[], tension = 0.18): st
   return d;
 }
 
-/** Numbered markers: section stops, minus placeholders and (in Speedrun) bonus-only givers. */
-export function mapMarkers(section: Pick<Section, "stops">, routeStyle: RouteStyle): Stop[] {
-  return section.stops.filter((s) => !isPlaceholder(s) && !(routeStyle === "speedrun" && isBonusOnly(s)));
+/** Numbered markers: section stops, minus placeholders. */
+export function mapMarkers(section: Pick<Section, "stops">): Stop[] {
+  return section.stops.filter((s) => !isPlaceholder(s));
 }
 
 /** TomTom `/way <zone> x y`. One decimal. Undefined for placeholder 0,0. */

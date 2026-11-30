@@ -62,10 +62,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -93,6 +89,21 @@
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
        "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "general",
+     "text": "Any race can do this guide. Tauren class trainers (Warrior, Hunter, Shaman, Druid) are in both villages, and Mage and Priest trainers are in Thunder Bluff. Our data has no Rogue, Warlock or Paladin trainer here. Tauren-only quests are their own steps, so other races just see fewer steps and a few more kills.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -186,10 +197,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -307,10 +314,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -401,10 +404,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -422,7 +421,16 @@
    "verified": false,
    "classes": [
     "Warrior"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "mulgore-1-12:117",
@@ -473,10 +481,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -494,7 +498,16 @@
    "verified": false,
    "classes": [
     "Hunter"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "mulgore-1-12:118",
@@ -545,10 +558,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -566,7 +575,16 @@
    "verified": false,
    "classes": [
     "Shaman"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "mulgore-1-12:119",
@@ -617,10 +635,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -638,7 +652,16 @@
    "verified": false,
    "classes": [
     "Druid"
-   ]
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ]
+    ]
+   }
   },
   {
    "id": "mulgore-1-12:011",
@@ -647,21 +670,21 @@
     {
      "segments": [
       {
-       "t": "South: kill Mountain Cougars for 10 Mountain Cougar Pelts. They fill the hills between camp, Seer Graytongue and the shrine."
+       "t": "South (level ~2): kill Mountain Cougars for 10 Mountain Cougar Pelts. They fill the hills between camp, Seer Graytongue and the shrine in the east."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Seer Graytongue (south of camp): turn in Rites of the Earthmother, accept Rite of Strength and Grace of An'she and Mu'sha."
+       "t": "Seer Graytongue (south of camp): turn in Rites of the Earthmother, accept Rite of Strength."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Grace of An'she and Mu'sha: carry the Smoldering Incense east to the Ritual Fire at the shrine (10 minutes, plenty) and hand it in there. Finish the pelts on the way."
+       "t": "Walk east from Graytongue and finish the pelts on the way to the ravine."
       }
      ]
     }
@@ -702,6 +725,57 @@
      "type": "accept",
      "questId": 757,
      "label": "Rite of Strength"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=750",
+     "label": "Wowhead quest 750 (The Hunt Continues)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=755",
+     "label": "Wowhead quest 755 (Rites of the Earthmother)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=757",
+     "label": "Wowhead quest 757 (Rite of Strength)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "mulgore-1-12:accept-95805",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Tauren and Undead: Seer Graytongue also gives Grace of An'she and Mu'sha. Carry the Smoldering Incense east to the Ritual Fire at the shrine (it burns for 10 minutes) and hand it in there. The reward is a bag, so take it before you go."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1412,
+      "x": 42.54,
+      "y": 90.13,
+      "zone": "Mulgore",
+      "exact": true
+     }
     },
     {
      "type": "accept",
@@ -730,26 +804,24 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Tauren"
+      }
+     ],
+     [
+      {
+       "race": "Undead"
+      }
+     ]
+    ]
+   },
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=750",
-     "label": "Wowhead quest 750 (The Hunt Continues)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=755",
-     "label": "Wowhead quest 755 (Rites of the Earthmother)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=757",
-     "label": "Wowhead quest 757 (Rite of Strength)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=95805",
@@ -757,29 +829,22 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-     "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+     "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
     }
    ],
    "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Carry the incense straight to the Ritual Fire at 56.61, 88.7 before you hunt battleboars. It burns out in ten minutes.",
+     "text": "The shrine is on the way to Brambleblade Ravine, so the incense costs almost no extra walking.",
      "sources": [
       {
-       "url": "https://www.wowhead.com/classic/quest=95805",
-       "label": "Wowhead Classic quest 95805"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "The shrine is on the way to Brambleblade Ravine, so the incense costs almost no extra walking from here.",
-     "sources": [
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
       {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -846,10 +911,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -995,10 +1056,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1069,10 +1126,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1152,10 +1205,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1192,11 +1241,15 @@
     },
     {
      "kind": "general",
-     "text": "XP check: you should reach camp around level 5. Most classes get nothing new at 5, so there is no reason to grind before Bloodhoof.",
+     "text": "XP check: you should reach camp just under level 5. Nothing in Bloodhoof needs more than 4 when you arrive, so don't stay here to kill.",
      "sources": [
       {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false
@@ -1262,10 +1315,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1427,10 +1476,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -1460,14 +1505,18 @@
    "tips": [
     {
      "kind": "general",
-     "text": "This round trip is about 2 minutes for 625 XP and the Stoneskin totem, so it stays on Speedrun too.",
+     "text": "This round trip is about 2 minutes for 625 XP and the Stoneskin totem.",
      "classes": [
       "Shaman"
      ],
      "sources": [
       {
+       "url": "https://github.com/Questie/QuestieDB",
+       "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+      },
+      {
        "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/mulgore-plan.md",
-       "label": "Mulgore route plan 2026-11-27 (research pass, not play-tested yet)"
+       "label": "Mulgore route plan 2026-11-30 (research pass, not play-tested yet)"
       }
      ],
      "verified": false

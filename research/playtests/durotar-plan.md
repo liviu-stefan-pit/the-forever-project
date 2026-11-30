@@ -1,6 +1,6 @@
-# Durotar route rework: plan (research pass, 2026-11-29)
+# Durotar route: plan
 
-**Status: not play-tested yet.** The Zephras Isle playtest rules (`zephras-isle-plan.md` §3) are applied here using our quest and spawn data (QuestieDB) and the XP sim, the same way as `mulgore-plan.md` and `tirisfal-plan.md`. Outside guides (Hardcore Helper, wowfdb) could not be reached from the build environment, so every location below comes from QuestieDB spawns. The next Durotar playtest checks this, and its findings go in a new section at the end.
+**Status: research pass, not play-tested yet** (first pass 2026-11-29, one-route pass 2026-11-30). Places and levels come from `content/questie-db` (tpf-db has no Durotar quests) and the XP sim. The two outside guides were used for order, level checks and skip lists only; what is adopted was checked against our quest data. The next Durotar playtest checks this, and its findings go in a new section at the end.
 
 ## 1. Why the order looks the way it does
 
@@ -8,50 +8,87 @@ Durotar is not linear. Every hub hands out quests for two or three level bands a
 
 | Hub | Quests you can take at once | Level of the mobs they send you to |
 |---|---|---|
-| Sen'jin (arrive ~6) | Solvent Spirit, Kolkar Crag, Legging It | 5-8 |
+| Sen'jin (arrive ~5.4) | Solvent Spirit, Kolkar Crag, Legging It | 5-8 |
 | | Minshina's Skull, Zalazane, Loa Idols, Matriarch, Practical Prey | 8-10 (Echo Isles, south coast) |
-| Razor Hill (arrive ~7) | Tiragarde, For Honor, Carry Your Weight | 5-8 |
+| Razor Hill (arrive ~6.7) | Tiragarde, For Honor, Carry Your Weight | 5-8 |
 | | Break a Few Eggs | eggs on the Echo Isles coast, 6-8 |
 | | Encroachment, This Fruit Could Bite Back | 6-10 (Battleguards 9-10) |
 | | Dark Storms | Fizzle Darkstorm, 12, Thunder Ridge |
 
 So the route takes everything at each stop, does only the part that fits the level now, and **carries** the rest to a later trip that goes past the same place anyway. Each town-stop step says which quests to carry and why.
 
-## 2. What changed
+## 2. Order
 
-- **177 one-NPC steps became 80 steps** (town stops, field trips, class steps). Merged steps keep one old id each, so saved progress on that id still matches; pins from the merged steps are kept. `durotar-1-12:142` (Neeru, Orgrimmar visit 2) keeps its id because the Ragefire Chasm pickup is anchored after it. New ids: the class letters (`letter-<questId>`), the level-10 class breadcrumbs (`class10-<questId>`, `class10-<questId>-turnin`) and `grind-12`. The last segment is now `07-exit-to-the-barrens.json`.
-- **Valley of Trials: 4 town stops, 3 fields.** Boars + training weapons → (stop 2, 2.2) scorpids, cactus apples, Sarkoth (Hana'zua is at the scorpid field) and the Vile Familiars → (stop 3, 4.3) Lazy Peons are done **around the Den** (five peons sleep there), so Thazz'ril's Pick is taken before the cave instead of needing a second cave trip → cave (Yarrog + the pick + Felstalker hooves) → stop 4.
-- **Class letters for every Orc and Troll class** (the old route only had the Orc Mage and Troll Warlock ones), and the level-10 breadcrumbs that cost nothing: Warrior → Uzzek at Far Watch (the exit), Warlock → Gan'rul, Orc Rogue → Therzok, Troll Priest → Ur'kyo (all handed in during the Orgrimmar visit).
-- **Sen'jin, first visit (6 → 7):** take all ten quests; do the east coast (Solvent Spirit) and the Kolkar Crag (3 plans + Pal'juh's escort). Sen'jin sits between them, so the Solvent hand-in is on the way.
-- **Ridgeshade field on the road north:** Legging It, and Ukor's Lost Pack from the Ukorsbane spiders in the same field. The pack is carried, because Ukor stands on the road you take south to the Echo Isles later.
-- **Razor Hill: 3 stops before the Echo Isles.** Tiragarde (Vanquish, Carry Your Weight, For Honor, Admiral's Orders) → stop 2 (Wreckage needs Vanquish handed in first; A Missing Hand needs 8, reached by the stop-2 hand-ins) → east coast (Heglan + his 3 items + the Gnomish toolboxes, all at 58-65, 41-61) → stop 3, on the way south (Threat from Below → Naga Spinefins, carried north).
-- **Echo Isles trip (8.8 → 9.7):** Ukor's pack → **north-east beach first**: the Bloodtalon Matriarch and the Taillasher Egg nests are at the same spot (68-70, 70-75) → tigers down the coast → Echo Isles (idols, trolls, Zalazane, Minshina) → Sen'jin hand-ins → hearth to Razor Hill. The old route walked to Sen'jin, then did each isle objective as its own step.
-- **North, trip 1 (9.8 → 11):** Razormane Grounds (Fruit + Encroachment, now at level 10 instead of 8.8) on the way to Rezlak → Drygulch (sacks, harpies, orb) + the Spitelash naga next to it (Spinefins) → Thunder Ridge, where **Stormy Potential, Fizzle (Dark Storms) and Halikor are all in one field** → back to Razor Hill (stop 5: Encroachment, Fruit, Dark Storms, Spinefins, Conscript and the level-10 letters).
-- **North, trip 2 (11.3 → 12):** Margoz → Orgrimmar visit 1 (flight path, Halikor's Hoof, Admiral's Orders, **Thrall's Hidden Enemies before Skull Rock**, because the insignia only drops while you have the quest) → Skull Rock (collars + insignia, Gazz'uz optional) → XP top-off → Margoz → Orgrimmar visit 2 (Neeru, Hidden Enemies 2, train 12).
-- **Dropped:** Need for a Cure / Finding the Antidote (812/813: a poison on you and two Orgrimmar trips for 980 XP), Lost But Not Forgotten (816: rare crocolisk drop), This Is Spinal Axe / Beasts of Thunder Ridge (profession quests), and the two Speedrun grind steps (50 Spitelash Attendants + 15 Storm Witches).
+- **Valley of Trials: 4 town stops, 3 fields.** Boars + training weapons → (2.2) scorpids, apples, Sarkoth, Vile Familiars → (4) Lazy Peons around the Den, which unlocks Thazz'ril's Pick before the cave → cave → out at 5.3. Class letters for every Orc and Troll class.
+- **Sen'jin (5.4):** take everything; east coast → **level 6 gate** → Kolkar Crag → Ridgeshade spiders on the road north.
+- **Razor Hill, 3 stops before the Echo Isles:** Tiragarde with a **level 8 gate** → stop 2 (A Missing Hand needs 8) → east coast → stop 3, then south past Brakk (First Aid).
+- **Echo Isles (8.3 → 9.3):** Matriarch and eggs → tigers → isles → Sen'jin → hearth.
+- **North, trip 1 (9.4 → 11.1):** Razormane Grounds → Rezlak → Drygulch + naga → Thunder Ridge (Misha, lizards) → river crocolisks → Fizzle → Misha → Rezlak → Razor Hill stop 5.
+- **North, trip 2 (11.1 → 12.2):** Margoz → Orgrimmar 1 (city quests) → Skull Rock + top-off → Margoz → Orgrimmar 2.
+- **Exit (12.25):** Rhinag → south along the river → bridge → Far Watch.
 
-## 3. Speedrun vs Balanced (grind rate ~150 XP/min at 6–10, ~200 at 11–12)
+## 3. What changed in the one-route pass (2026-11-30)
 
-| Quest | Verdict |
+The combined sim that the site shows adds up **every class's** quests, so it runs about 0.4 of a level high. Walked as one class without optional steps, the old route missed the level 8 requirement of A Missing Hand (7.85), sent the player to level 7-8 Kolkar at 5.5, and needed about 40 Skull Rock kills plus three elites to reach 12.2. Step levels in the text now use the single-class walk.
+
+| Change | Why |
 |---|---|
-| Lazy Peons, Thazz'ril's Pick, Lost in the Shadows, For Honor, This Fruit Could Bite Back, A Missing Hand + Threat from Below (99049, 99051), Ukor's Lost Pack, Forgotten Loa Idols, Bloodtalon Matriarch, A Simmering Storm, Stormy Potential, Halikor's Hoof, Hidden Enemies (both) | **now both routes**: in the field you clear anyway, or handed in at a stop you visit anyway (they were Balanced only) |
-| Threat from Below 3 (99052, Aggor the Young, level 11 elite) | **Balanced only**: an elite, and the hand-in means walking back to Razor Hill instead of leaving from Orgrimmar |
-| A Pain in the Neck | Balanced only, enchanters |
-| Burning Shadows | both, only if Gazz'uz (level 14) drops the eye |
+| **Added** Meal Appeal → Favorite Food → Rocks to Rests (97246, 97249, 97326: 750 XP) and Yelmak's Medley → Whuut's the Rush (97242, 97275: 905 XP) | Orgrimmar city quests, no fights, on the walk the route already does. Neither guide knows them. They need level 5 and 9 |
+| **Added** Need for a Cure / Finding the Antidote (812, 813: 980 XP) | The guide confirms it and our data removes the cost: 813 has no prerequisite, Kor'ghan stands next to Neeru, the scorpids stand outside Skull Rock and Rhinag is on the way to the bridge. 812 is accepted last, with the antidote already in the bags, so a timer can't matter |
+| **Added** Lost But Not Forgotten (816: 880 XP) | Both guides list it. Misha is on Thunder Ridge, the crocolisks one camp west; stop after 15 kills |
+| **Added** Camping 101: First Aid (97903: 270 XP) | Costs learning First Aid at Rawrk; Brakk and Rawrk are both passed anyway |
+| **Added** Hunter taming chain (6062, 6083, 6082, 6081: 2,940 XP, Orc/Troll) | It gives the pet. All three beasts live near Razor Hill (90, 650, 210 yards) |
+| **Added** Orc Warlock Voidwalker (1501, 1504) | The tablet is inside Skull Rock. Gan'rul and Therzok moved to Orgrimmar visit 1 |
+| **Optional now:** Ukor's Lost Pack (Ukorsbane is a level 8 elite), Halikor (12 elite), Aggor (11 elite), Gazz'uz (14), Lost in the Shadows (escort), A Pain in the Neck (enchanters) | Rules 2 and 6. They sat inside required steps; the audit can't see them because they are item objectives. Both guides skip most of them |
+| **Gates** (kill targets, absolute): 600 XP short of 6 on the beach, 2,100 short of 8 at Tiragarde, 1,500 short of 12 at Skull Rock, 2,500 into 12 at the river | Buffer against spikes; 0 kills if you're ahead |
+| Orgrimmar 2 goes Thrall → Neeru → Thrall | One crossing less |
 
-Sim exit levels: **Speedrun 12.1**, **Balanced 12.2**, with one top-off at Skull Rock (about 0.2 of a level) so you ding 12 at the Orgrimmar trainer. The old route left Speedrun at 10.6 and grinded ~1.4 levels. `npm run xp:gate` passes. Note: the sim counts every class's class quests (letters, Call of Earth, warlock familiars, level-10 letters), so a real character is a bit lower than the sim at each stop; the top-off step says how many XP short to stop at instead of a fixed kill count.
+Kept against the guides: Hidden Enemies (both parts finish in Orgrimmar, no dungeon needed), Threat from Below 1-3, Legging It, Wayward Weapons, Lazy Peons, Stormy Potential and Dark Storms: each shares its ground with another quest.
 
-Sim level at each stop: Den 2.2 / 4.3 / 5.4, Sen'jin 6.2 / 6.9, Razor Hill 7.3 / 7.9 / 8.4, Echo Isles 9.1, Sen'jin 9.7, Razor Hill 9.8 / 11.0, Skull Rock 11.5, Orgrimmar 2 → 12.1.
+**Not taken:** This Is Spinal Axe and Beasts of Thunder Ridge (96874 needs Blacksmithing, 96875 Leatherworking; both start in Orgrimmar but the beasts are on Thunder Ridge, two stops before the first Orgrimmar visit); Exploring the Horde (93739, Skyborne lead-in and visits to Thunder Bluff and Undercity); Ju-Ju Heaps (1884, mage, needs 10 on the Echo Isles); Shaman Call of Fire (see hand-over). Well Fed, campsite and skip-the-bag claims in the guides can't be checked here.
 
-## 4. Please check in the playtest
+## 4. Sim levels
 
-- Real level at each stop compared with the sim (above). A Missing Hand needs 8 at Razor Hill stop 2; Conscript needs 10 at stop 5.
-- Do five Lazy Peons really sleep close enough to the Den to do the quest from there?
-- The east-coast Solvent Spirit loop: enough Makrura and Pygmy Surf Crawlers north of y 78?
-- Pal'juh's escort: how long, and where it ends.
-- Echo Isles at ~9: Zalazane (10) and the troll packs.
-- Does the Matriarch stand with the egg nests at 68.8, 71.8?
-- Fizzle Darkstorm at ~10.8 and Halikor (12 elite): solo-able? If Halikor isn't, the hoof (1,150 XP) is an optional line.
-- Is the hearthstone ready again at the end for Balanced (it was used after the Echo Isles)?
-- Where the Orgrimmar west gate really comes out, and whether it's faster than the Razor Hill west road to Far Watch.
-- **Open:** Shaman Call of Fire (the old reviews keep the Water/Fire/Air chains out), and the Hunter taming quests (three round trips to Thotar) are not in the route.
+| Place | One class, no optional steps | Site sim (all classes + optional) |
+|---|---|---|
+| Den, stops 2 / 3 / 4 (after hand-ins) | 2.6 / 4.6 / 5.3 | 2.6 / 5.0 / 5.8 |
+| Sen'jin 1 / 2 | 5.4 / 6.2 | 6.2 / 6.7 |
+| Razor Hill 1 / 2 / 3 | 7.0 / 8.05 / 8.3 | 7.55 / 8.4 / 8.6 |
+| Echo Isles done / Sen'jin 3 | 8.6 / 9.3 | 9.1 / 9.7 |
+| Razor Hill 4 / 5 | 9.4 / 11.1 (Hunter 11.4) | 9.9 / 11.45 |
+| Orgrimmar 1 done | 11.35 (Hunter 11.7) | 12.0 |
+| Skull Rock after the top-off | 11.8 | 12.3 |
+| Orgrimmar 2 done | 12.1 | 12.55 |
+| Rhinag | 12.2 | 12.9 |
+| **Exit to the Barrens** | **12.25** (Orc Warlock 12.4) | **13.0** |
+
+- Single-class walks: Orc Warrior, Shaman, Warlock; Troll Hunter, Mage, Priest; Undead Mage. No quest is accepted below its required level in any of them.
+- The walk counts **one kill per quest item**, so the real level should be higher: about 15 extra cultists and 10-15 crocolisks alone are 2,000 XP.
+- Skull Rock: the gap is about 3,600 XP, **about 40 kills at most, including the ones the collars need**. Durotar has no more solo quests to close it with; 13 would take about 100 kills more, at level 9-11 mobs that pay less every level, so the route stops at 12.25 (Far Watch and the Crossroads conscription add 1,820 XP at once).
+
+## 5. Spikes left
+
+`npm run audit:spikes -- durotar-1-12` prints one line: `142`, **Neeru Fireblade 37**. False hit: he's the NPC you talk to for Hidden Enemies.
+
+Checked by hand with the single-class levels, because the audit skips item objectives: the worst required fights are +2 (Kolkar Outrunner 8 at 6, Zalazane 10 at 8.4, Storm Witch 11 at 9.7, Fizzle 12 at 10.4). Everything at +3 or elite is in an optional step or named as "walk around".
+
+## 6. Hand-over notes
+
+- **Barrens, entry A:** arrives at 12.25, 12.4 with elites, from the Durotar bridge (34.5, 42.5) at Far Watch Post.
+- **Quests carried:** Conscript of the Horde (840), Ak'Zeloth (809). Warriors: Veteran Uzzek (1505) is turned in by this pack's last step. `barrens-12-20:001`/`003` hand in 840 and 809, but behind an Orc/Troll race filter: any race can now start in Durotar, so that filter hides them from others.
+- Nothing else is open. Hearthstone is at Razor Hill; the Orgrimmar flight path is known, the Crossroads one isn't.
+- **Shaman, for the Barrens pack to decide:** Call of Fire 1522 (Searn Firewarder, Orgrimmar 38.0, 37.7) goes to Kranal Fiss (Barrens 56.0, 19.9), but 1525 sends you back to Telf Joolam in Durotar (38.6, 59.0). Not taken here.
+- `142` keeps its id and place (Ragefire Chasm pickup), and `126` is still Orgrimmar visit 1.
+
+## 7. Please check in the playtest
+
+- Real level at each stop against the table above, and how often the gates ask for kills.
+- **812/813:** does Kor'ghan give the antidote before you have Need for a Cure, and does Rhinag then take it straight away? (The exit gate covers the 980 XP if not.)
+- Kron's Amulet and Naga Spinefin drop rates; how many Searing Collars Skull Rock wants.
+- The Orgrimmar city quests: can the cattails, speargrass and boulders all be picked up as listed, and how long is the walk?
+- Skull Rock respawn speed (the guide calls it a hyperspawn).
+- Where the Orgrimmar west gate comes out, and whether Rhinag can be reached from it.
+- Where The Binding's summoning circle is (the data has no place).
+- The surf crawlers at 58.9, 28.3: tameable without fighting through the naga?
+- Five Lazy Peons close enough to the Den? Enough Makrura and Pygmy Surf Crawlers north of y 78? Matriarch at the egg nests (68.8, 71.8)?
+- Fizzle at ~10.4: fine for every class?

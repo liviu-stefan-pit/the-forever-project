@@ -13,41 +13,12 @@ import { guideNearestInput, nearestGotoStep } from "../../lib/profileHints";
 import { stepPickShouldSkip } from "../../state/questProgress";
 import { setStepPickQuestCatalog } from "../../state/profileStore";
 import { useVisibility } from "../../state/visibility";
-import { isSpeedrun, ROUTE_OPTIONS } from "../../lib/routeStyle";
 import { guideXpProgress } from "../../lib/xp/guideXp";
 import { xpModsActive } from "../../lib/xp/recomputeSim";
 import { useRecomputedSim } from "../../lib/xp/useRecomputedSim";
 import { useActiveProfileSummary, useProfileApi } from "../../state/profile";
 import { useUi } from "../../state/ui";
 import { Emblem, Icon } from "../ui/Icon";
-
-export function RouteStyleSwitch({ className = "" }: { className?: string }) {
-  const routeStyle = useRouteStyle();
-  const { setRouteStyle } = useProgressActions();
-  return (
-    <div role="radiogroup" aria-label="Route" className={`flex shrink-0 rounded-sm border border-stroke bg-frame/80 p-0.5 text-sm font-semibold ${className}`}>
-      {ROUTE_OPTIONS.map((o) => {
-        const on = routeStyle === o.v;
-        return (
-          <button
-            key={o.v}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            title={o.title}
-            onClick={() => setRouteStyle(o.v)}
-            className={`press inline-flex min-h-touch items-center gap-1 rounded-sm px-2 sm:px-2.5 ${
-              on ? (isSpeedrun(o.v) ? "bg-horde-600/60 text-ink ring-1 ring-horde-400/60" : "bg-bronze-500/15 text-bronze-300 ring-1 ring-bronze-500/50") : "text-muted hover:text-ink"
-            }`}
-          >
-            <Icon name={isSpeedrun(o.v) ? "zap" : "sparkle"} className="hidden h-3.5 w-3.5 sm:inline" />
-            {o.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
 
 const DUNGEON_LABEL = "Include dungeons (off = fully solo route)";
 /** Visible text stays short so the top bar row does not overflow; the full wording is in aria-label/title. */
@@ -321,7 +292,6 @@ export function TopBar() {
         <div className="flex-1" />
         <OverallProgress />
         <div className="hidden shrink-0 items-center gap-2 3xl:flex">
-          <RouteStyleSwitch />
           <DungeonToggle />
           <XpBonusChip />
         </div>
@@ -369,7 +339,6 @@ export function TopBar() {
         </Link>
       </div>
       <div className={ROUTE_TOOLBAR_CLASS} role="toolbar" aria-label="Route options">
-        <RouteStyleSwitch />
         <DungeonToggle compact />
         <XpBonusChip />
         {/* From md up the guide XP sits with the level in the main row. */}

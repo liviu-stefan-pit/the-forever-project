@@ -1,0 +1,486 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-02-barrens-b",
+ "title": "Splintertree Post",
+ "steps": [
+  {
+   "id": "horde-20-40:turnin-1069",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Ratchet (level ~24.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mebok Mizzyrix (62.4, 37.6): turn in Deepmoss Spider Eggs."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sputtervalve (63.0, 37.2): turn in Further Instructions. Accept Further Instructions. Carry it back to Ziz on the second Stonetalon visit."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fly to the Crossroads, then run north through the Mor'shan Rampart (48.1, 5.4) into Ashenvale and east to Splintertree Post. Skip Kadrak's reports: they end back at the rampart, off this line."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.37,
+      "y": 37.62,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1069,
+     "label": "Deepmoss Spider Eggs"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.98,
+      "y": 37.22,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1094,
+     "label": "Further Instructions"
+    },
+    {
+     "type": "accept",
+     "questId": 1095,
+     "label": "Further Instructions"
+    },
+    {
+     "type": "fly",
+     "label": "Fly to the Crossroads"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1069",
+     "label": "Wowhead quest 1069 (Deepmoss Spider Eggs)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1094",
+     "label": "Wowhead quest 1094 (Further Instructions)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1095",
+     "label": "Wowhead quest 1095 (Further Instructions)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:fp-12616",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 9, Splintertree Post (level ~24.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Vhulgra (flight master, 73.2, 61.6): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senani Thunderheart (73.8, 61.5): turn in The Ashenvale Hunt. Accept The Ashenvale Hunt."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Kaylisk (inn, 74.0, 60.7): set your hearthstone here."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kuray'bin (south outpost, 71.1, 68.1): accept Ashenvale Outrunners."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Skip Satyr Horns (28-30 satyrs), Warsong Supplies (needs an item from Booty Bay) and The Lost Pages (random drops)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1440,
+      "x": 73.18,
+      "y": 61.59,
+      "zone": "Ashenvale",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Splintertree Post flight path",
+     "place": "Splintertree Post"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1440,
+      "x": 73.78,
+      "y": 61.46,
+      "zone": "Ashenvale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 742,
+     "label": "The Ashenvale Hunt"
+    },
+    {
+     "type": "accept",
+     "questId": 6383,
+     "label": "The Ashenvale Hunt"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1440,
+      "x": 73.99,
+      "y": 60.65,
+      "zone": "Ashenvale",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Splintertree Post"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1440,
+      "x": 71.11,
+      "y": 68.12,
+      "zone": "Ashenvale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6503,
+     "label": "Ashenvale Outrunners"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=742",
+     "label": "Wowhead quest 742 (The Ashenvale Hunt)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6383",
+     "label": "Wowhead quest 6383 (The Ashenvale Hunt)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6503",
+     "label": "Wowhead quest 6503 (Ashenvale Outrunners)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:complete-6503",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, the woods south of Splintertree (57-76, 68-78), level ~24.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ashenvale Outrunners: 9 Outrunners (23-24, stealthed) around 71.8, 74.6. A /target Ashenvale Outrunner macro finds them."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 24.65 (about 33 kills; more Outrunners and the Ghostpaw Howlers, 23-24, around 57, 72). The camp has 20 spawn points."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keep clear of the Forsaken and felguards east of 75, 74 (28-30)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1440,
+      "x": 71.8,
+      "y": 74.63,
+      "zone": "Ashenvale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6503,
+     "label": "Ashenvale Outrunners"
+    },
+    {
+     "type": "xp",
+     "level": 24,
+     "label": "Leave at level 24.65. Kill Ashenvale Outrunner until then; skip it if you are already there.",
+     "mobId": 12856,
+     "mobName": "Ashenvale Outrunner",
+     "mobLevel": 24,
+     "extra": 20605
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6503",
+     "label": "Wowhead quest 6503 (Ashenvale Outrunners)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 22
+  },
+  {
+   "id": "horde-20-40:turnin-6503",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 10, Splintertree (level ~24.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kuray'bin (south outpost, 71.1, 68.1): turn in Ashenvale Outrunners."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senani Thunderheart (73.8, 61.5): turn in The Ashenvale Hunt. The hunt's kills open with it. You only take Ursangous (25): Shadumbra (28) and Sharptalon (31) are too high here."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1440,
+      "x": 71.11,
+      "y": 68.12,
+      "zone": "Ashenvale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6503,
+     "label": "Ashenvale Outrunners"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1440,
+      "x": 73.78,
+      "y": 61.46,
+      "zone": "Ashenvale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6383,
+     "label": "The Ashenvale Hunt"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6503",
+     "label": "Wowhead quest 6503 (Ashenvale Outrunners)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6383",
+     "label": "Wowhead quest 6383 (The Ashenvale Hunt)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "horde-20-40-02-barrens-b:escort-6544",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional escort, about 8 minutes: Torek's raid on Silverwing Outpost. The sentinels are 21-23 but come in groups. 2,400 XP."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Torek (68.3, 75.3): accept Torek's Assault."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ertog Ragetusk (Splintertree, 73.0, 62.5): turn in Torek's Assault."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1440,
+      "x": 68.34,
+      "y": 75.3,
+      "zone": "Ashenvale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6544,
+     "label": "Torek's Assault"
+    },
+    {
+     "type": "complete",
+     "questId": 6544,
+     "label": "Torek's Assault"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1440,
+      "x": 73.03,
+      "y": 62.47,
+      "zone": "Ashenvale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6544,
+     "label": "Torek's Assault"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6544",
+     "label": "Wowhead quest 6544 (Torek's Assault)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  }
+ ]
+}

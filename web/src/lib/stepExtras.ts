@@ -5,7 +5,6 @@
  */
 import type { ClassKey, EliteTactic, GuidePlaytest, ProfessionHook, ProfessionKey, Profile, Role, RouteStyle, Step, Tip } from "../data/schema";
 import type { QuestLookup } from "../state/questAvailability";
-import { stepRoutes } from "../state/visibility";
 import { hookApplies, tipApplies } from "./resolveRoute";
 
 export interface TipContext {
@@ -19,8 +18,6 @@ export interface TipContext {
   /** Active profile, for live chip notes. */
   profile?: Profile | null;
   quests?: QuestLookup;
-  /** Current guide contains at least one speedrun (or unrestricted) step. */
-  guideHasSpeedrun?: boolean;
   /** Set when the current guide is play-tested: steps the run did not cover get an "Unconfirmed" label. */
   playtested?: GuidePlaytest;
 }
@@ -44,7 +41,7 @@ export interface CardTips {
 }
 
 function tipCacheKey(step: Step, ctx: TipContext): string {
-  return `${step.id}\0${ctx.route}\0${ctx.dungeons ? "1" : "0"}\0${ctx.cls ?? ""}\0${ctx.role ?? ""}\0${(ctx.professions ?? []).join(",")}\0${ctx.guideHasSpeedrun ? "1" : "0"}`;
+  return `${step.id}\0${ctx.route}\0${ctx.dungeons ? "1" : "0"}\0${ctx.cls ?? ""}\0${ctx.role ?? ""}\0${(ctx.professions ?? []).join(",")}`;
 }
 
 const cardTipsCache = new Map<string, CardTips>();
@@ -57,7 +54,7 @@ export function cardTips(step: Step, ctx: TipContext): CardTips {
   const tips = (step.tips ?? []).filter(applies);
   const main = tips
     .filter((t) => t.kind === "general" || t.kind === "speed")
-    .sort((a, b) => score(b) - score(a) || (a.kind === "speed" && ctx.route === "speedrun" ? -1 : 0))[0];
+    .sort((a, b) => score(b) - score(a))[0];
   const elite: CardTips["elite"] = tips.filter((t) => t.kind === "elite").map((tip) => ({ tip }));
   for (const e of step.elite ?? ([] as EliteTactic[])) {
     const best = e.tips.filter(applies).sort((a, b) => score(b) - score(a))[0];
@@ -110,20 +107,6 @@ export function hookText(h: ProfessionHook, skills?: SkillRanks): string {
   const s = skillRank(h, skills);
   if (s && h.skillTarget != null) bits.push(`you are ${s.cur}/${h.skillTarget}`);
   return bits.filter(Boolean).join(" · ");
-}
-
-export type RouteMembership = "both" | "balanced" | "speedrun";
-
-export function routeMembership(step: Step): RouteMembership {
-  const r = stepRoutes(step);
-  const b = r.includes("balanced");
-  const s = r.includes("speedrun");
-  return b && s ? "both" : b ? "balanced" : "speedrun";
-}
-
-/** True when this guide has any step that appears on the speedrun route (explicit or unrestricted). */
-export function guideOffersSpeedrun(steps: readonly Step[]): boolean {
-  return steps.some((s) => routeMembership(s) !== "balanced");
 }
 
 /** Step needs a check: explicitly unverified, or authored with sources but not verified. */

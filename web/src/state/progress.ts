@@ -12,7 +12,7 @@
  * - `setDone(ids, done)`    — bulk set, e.g. "mark everything up to here".
  * - `countDone(slug)`       — ticked steps that belong to one guide (its step ids, not a shared id prefix).
  * - `current` / `setCurrent`— the reading cursor (resume point). Exactly one per profile.
- * - `routeStyle`            — "balanced" shows P5 bonus steps, "speedrun" hides them (plan D2).
+ * - `routeStyle`            — always "balanced": there is one route.
  * - `revision`              — increments on every mutation; use it as a memo dependency.
  */
 import {
@@ -62,7 +62,6 @@ export interface ProgressStore {
   readonly current: ProgressCursor | undefined;
   setCurrent(cursor: ProgressCursor): void;
   readonly routeStyle: RouteStyle;
-  setRouteStyle(style: RouteStyle): void;
 }
 
 export const ProgressContext = createContext<ProgressStore | null>(null);
@@ -215,8 +214,7 @@ export interface MemoryProgressState {
 export type MemoryProgressAction =
   | { type: "toggle"; id: string }
   | { type: "setDone"; ids: readonly string[]; done: boolean }
-  | { type: "setCurrent"; cursor: ProgressCursor }
-  | { type: "setRouteStyle"; style: RouteStyle };
+  | { type: "setCurrent"; cursor: ProgressCursor };
 
 export function memoryProgressReducer(s: MemoryProgressState, a: MemoryProgressAction): MemoryProgressState {
   switch (a.type) {
@@ -237,8 +235,6 @@ export function memoryProgressReducer(s: MemoryProgressState, a: MemoryProgressA
     case "setCurrent":
       if (s.current?.guide === a.cursor.guide && s.current.step === a.cursor.step) return s;
       return { ...s, current: a.cursor, revision: s.revision + 1 };
-    case "setRouteStyle":
-      return s.routeStyle === a.style ? s : { ...s, routeStyle: a.style, revision: s.revision + 1 };
   }
 }
 
@@ -273,7 +269,6 @@ export function InMemoryProgressProvider({
       current: state.current,
       setCurrent: (cursor) => dispatch({ type: "setCurrent", cursor }),
       routeStyle: state.routeStyle,
-      setRouteStyle: (style) => dispatch({ type: "setRouteStyle", style }),
     }),
     [state],
   );

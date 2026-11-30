@@ -29,6 +29,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { Action, Filter, Guide, GuideIndex, QuestInfo, Step } from "../../contracts/schema.ts";
 import { horde2060Index } from "../src/lib/xp/leveling-chain.ts";
+import { ROUTE_CHAINS } from "../src/lib/routeChains.ts";
 import {
   isHordeFriendlyNpc,
   LEVELING_CHAINS,
@@ -160,18 +161,19 @@ function sameRace(a?: string, b?: string): boolean {
   return (a === "Undead" && b === "Scourge") || (a === "Scourge" && b === "Undead");
 }
 
-function termMatchesRaceClass(term: Filter["any"][number][number], race: string, cls: string): boolean {
+function termMatchesRaceClass(term: Filter["any"][number][number], race: string, cls: string, start?: string): boolean {
   const raceOk = term.race === undefined || sameRace(term.race, race);
   const clsOk = term.cls === undefined || term.cls === cls;
-  const pos = raceOk && clsOk;
+  const startOk = term.start === undefined || start === undefined || term.start === start;
+  const pos = raceOk && clsOk && startOk;
   return term.not ? !pos : pos;
 }
 
 /** True when `filter` is absent or some class could see it on `race`. Class terms never drop a race by themselves. */
-function filterMatchesRace(filter: Filter | undefined, race: string): boolean {
+function filterMatchesRace(filter: Filter | undefined, race: string, start?: string): boolean {
   if (!filter || filter.any.length === 0) return true;
   return RACE_CLASSES.some((cls) =>
-    filter.any.some((group) => group.every((term) => termMatchesRaceClass(term, race, cls))),
+    filter.any.some((group) => group.every((term) => termMatchesRaceClass(term, race, cls, start))),
   );
 }
 
@@ -180,10 +182,10 @@ function chainRaces(chain: Chain): string[] {
 }
 
 /** Guide, step, and action filters must all be able to match the same race on this chain. */
-function actionOnChain(guide: Guide, step: Step, action: Action, races: readonly string[]): boolean {
+function actionOnChain(guide: Guide, step: Step, action: Action, races: readonly string[], start?: string): boolean {
   if (!races.length) return true;
   return races.some(
-    (race) => filterMatchesRace(guide.filter, race) && filterMatchesRace(step.filter, race) && filterMatchesRace(action.filter, race),
+    (race) => filterMatchesRace(guide.filter, race, start) && filterMatchesRace(step.filter, race, start) && filterMatchesRace(action.filter, race, start),
   );
 }
 
@@ -210,9 +212,13 @@ export function chainsFor(index: GuideIndex, guides: ReadonlyMap<string, Guide>)
     .filter((slug) => horde2060Index(slug) !== undefined)
     .sort((a, b) => horde2060Index(a)! - horde2060Index(b)!);
   return index.starts.map((start) => {
+    // A guide only other starts play (Silverpine) is not on this one's line.
+    const chain = ROUTE_CHAINS.find((c) => c.packs.balanced[0] === start.firstGuide);
+    const elsewhere = (slug: string) =>
+      !!chain && !chain.packs.balanced.includes(slug) && ROUTE_CHAINS.some((c) => c.packs.balanced.includes(slug));
     const slugs = [
       start.firstGuide,
-      ...other.filter((slug) => slug !== start.firstGuide),
+      ...other.filter((slug) => slug !== start.firstGuide && !elsewhere(slug)),
       ...listed.filter((slug) => slug !== start.firstGuide),
     ];
     const out: Guide[] = [];
@@ -232,7 +238,7 @@ function referencedOn(chain: Chain): Set<number> {
       // Dungeon-gated steps are optional (dungeons toggle); keep the open-world race chain clean.
       if (step.dungeon) continue;
       for (const action of step.actions) {
-        if (!actionOnChain(guide, step, action, races)) continue;
+        if (!actionOnChain(guide, step, action, races, chain.guides[0]?.slug)) continue;
         const id = questIdOf(action);
         if (id !== undefined) ids.add(id);
       }
@@ -359,7 +365,7 @@ function checkChain(chain: Chain, quests: ReadonlyMap<number, QuestInfo>, findin
     for (const step of guide.steps) {
       if (step.dungeon) continue;
       for (const action of step.actions) {
-        if (!actionOnChain(guide, step, action, races)) continue;
+        if (!actionOnChain(guide, step, action, races, chain.guides[0]?.slug)) continue;
         if (action.type !== "accept" && action.type !== "turnin" && action.type !== "complete") continue;
         const quest = quests.get(action.questId);
         if ((action.type === "turnin" || action.type === "complete") && isItemStart(quest) && !accepted.has(action.questId) && !itemPrereqChecked.has(action.questId)) {

@@ -81,8 +81,8 @@ describe("dungeon conditions", () => {
   it("v2 dungeon / dungeonsOff fields follow options.dungeons", () => {
     const d = step({ id: "g:wc", dungeon: { name: "Wailing Caverns" } });
     const alt = step({ id: "g:wc-alt", dungeonsOff: true });
-    const off = createProfileEvaluator({ routeStyle: "speedrun" });
-    const on = createProfileEvaluator({ routeStyle: "speedrun", dungeons: true });
+    const off = createProfileEvaluator({ routeStyle: "balanced" });
+    const on = createProfileEvaluator({ routeStyle: "balanced", dungeons: true });
     expect(off.step(d).reason).toBe("dungeons");
     expect(off.step(alt).visible).toBe(true);
     expect(on.step(d).visible).toBe(true);
@@ -90,13 +90,11 @@ describe("dungeon conditions", () => {
     expect(on.key).not.toBe(off.key);
   });
 
-  it("hides dungeonsOffRoutes only for the listed style while dungeons are on", () => {
-    const s = step({ id: "g:ow", dungeonsOffRoutes: ["speedrun"], tags: { dungeonPart: "pickup" } });
-    const speedOn = createProfileEvaluator({ routeStyle: "speedrun", dungeons: true });
-    const balOn = createProfileEvaluator({ routeStyle: "balanced", dungeons: true });
-    const speedOff = createProfileEvaluator({ routeStyle: "speedrun", dungeons: false });
+  it("hides dungeonsOffRoutes steps while dungeons are on", () => {
+    const s = step({ id: "g:ow", dungeonsOffRoutes: ["balanced"], tags: { dungeonPart: "pickup" } });
+    const speedOn = createProfileEvaluator({ routeStyle: "balanced", dungeons: true });
+    const speedOff = createProfileEvaluator({ routeStyle: "balanced", dungeons: false });
     expect(speedOn.step(s)).toEqual({ visible: false, reason: "dungeons" });
-    expect(balOn.step(s)).toEqual({ visible: true });
     expect(speedOff.step(s)).toEqual({ visible: true });
   });
 
@@ -120,14 +118,6 @@ describe("createProfileEvaluator", () => {
       showOptional: false,
     });
     expect(vis.step(s)).toEqual({ visible: false, reason: "optional" });
-  });
-
-  it("hides bonus steps in speedrun, not in balanced", () => {
-    const s = step({ id: "g:bonus", bonus: { questIds: [1], xp: 10, why: "x" } });
-    const speedrun = createProfileEvaluator({ race: "Orc", cls: "Warrior", routeStyle: "speedrun" });
-    const bal = createProfileEvaluator({ race: "Orc", cls: "Warrior", routeStyle: "balanced" });
-    expect(speedrun.step(s)).toEqual({ visible: false, reason: "speedrun" });
-    expect(bal.step(s)).toEqual({ visible: true });
   });
 
   it("hides line-level << text that does not match the character", () => {

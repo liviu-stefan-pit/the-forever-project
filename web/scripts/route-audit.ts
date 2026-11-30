@@ -14,7 +14,7 @@ import { discoverPacks as discoverRoutePacks } from "./routeSource.ts";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const OUT_DIR = join(ROOT, "web/tmp/route-audit");
-const ROUTES: readonly RouteStyle[] = ["balanced", "speedrun"];
+const ROUTES: readonly RouteStyle[] = ["balanced"];
 const QUEST_ACTIONS = new Set(["accept", "complete", "turnin", "collect"]);
 const HUB_YARDS = 1.5;
 const DETOUR_YARDS = 8;
@@ -92,8 +92,8 @@ export function discoverPacks(dir: string): { path: string; pack: RoutePack }[] 
 
 /** No `routes`, or an empty list, means both. An explicit list is used as written. */
 export function routesOf(step: Step): RouteStyle[] {
-  if (!step.routes || step.routes.length === 0) return ["balanced", "speedrun"];
-  return step.routes.filter((r): r is RouteStyle => r === "balanced" || r === "speedrun");
+  if (!step.routes || step.routes.length === 0) return ["balanced"];
+  return step.routes.filter((r): r is RouteStyle => r === "balanced");
 }
 
 export function stepPlainText(step: Step): string {

@@ -1,0 +1,1162 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "barrens-12-20",
+ "title": "East to Ratchet and the pirates",
+ "steps": [
+  {
+   "id": "barrens-12-20:027",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 2: the eastern Razormane camp, then on to Ratchet (level 12.6, mobs 12-15)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Zhevra: 4 hooves from Zhevra Runners (13-14) on the plains between the two camps."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Disruption Ends: 8 Geomancers and 8 Defenders (12-13). Kreenig Snarlsnout (15) at 58.5, 27.0 comes last: kill in the camp until you are 13 first, and pull him to the edge, away from Chol'aruk (57.5, 27.1, level 20 elite)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Raptor Thieves: 12 heads from Sunscale Lashtails (11-13) and Screechers (13-15) on the way south-east."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave Ishamuhale (19) and the Savannah Matriarchs (17-18) around 60, 31 alone."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 53.5,
+      "y": 29.5,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 845,
+     "objective": 1,
+     "label": "The Zhevra"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 58.9,
+      "y": 25.8,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 872,
+     "objective": 1,
+     "label": "The Disruption Ends"
+    },
+    {
+     "type": "complete",
+     "questId": 872,
+     "objective": 2,
+     "label": "The Disruption Ends"
+    },
+    {
+     "type": "xp",
+     "level": 13,
+     "extra": 0,
+     "label": "Kill Razormane Defenders and Geomancers until 13 before Kreenig",
+     "mobId": 3266,
+     "mobName": "Razormane Defender",
+     "mobLevel": 13
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 58.49,
+      "y": 27.02,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 872,
+     "objective": 3,
+     "label": "The Disruption Ends"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 60.0,
+      "y": 32.0,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 869,
+     "objective": 1,
+     "label": "Raptor Thieves"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=845",
+     "label": "Wowhead quest 845 (The Zhevra)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=872",
+     "label": "Wowhead quest 872 (The Disruption Ends)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=869",
+     "label": "Wowhead quest 869 (Raptor Thieves)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3269
+     ],
+     "name": "Razormane Geomancer",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 57.5,
+      "y": 24.6
+     },
+     "radius": 1.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3269",
+       "label": "Wowhead Classic NPC 3269"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3266
+     ],
+     "name": "Razormane Defender",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 58.9,
+      "y": 25.3
+     },
+     "radius": 2.3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3266",
+       "label": "Wowhead Classic NPC 3266"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3438
+     ],
+     "name": "Kreenig Snarlsnout (Kreenig Snarlsnout's Tusk)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 58.5,
+      "y": 27
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3438",
+       "label": "Wowhead Classic NPC 3438"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5063",
+       "label": "Wowhead Classic item 5063"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3242
+     ],
+     "name": "Zhevra Runner (Zhevra Hooves)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 52.2,
+      "y": 28.8
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3242",
+       "label": "Wowhead Classic NPC 3242"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5086",
+       "label": "Wowhead Classic item 5086"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3426
+     ],
+     "name": "Zhevra Charger (Zhevra Hooves)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 51,
+      "y": 44
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3426",
+       "label": "Wowhead Classic NPC 3426"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5086",
+       "label": "Wowhead Classic item 5086"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3255
+     ],
+     "name": "Sunscale Screecher (Raptor Head)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 56,
+      "y": 30.5
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3255",
+       "label": "Wowhead Classic NPC 3255"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5062",
+       "label": "Wowhead Classic item 5062"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3256
+     ],
+     "name": "Sunscale Scytheclaw (Raptor Head)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 52.7,
+      "y": 45.7
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3256",
+       "label": "Wowhead Classic NPC 3256"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5062",
+       "label": "Wowhead Classic item 5062"
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "durotar-1-12"
+      }
+     ],
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:033",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, Ratchet (level 13.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bragok (63.1, 37.2): get the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wrenix the Wretched (63.1, 36.3): accept Parts and Pieces."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gazlowe (62.7, 36.2): accept Southsea Freebooters."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED poster (62.6, 37.5): accept WANTED: Baron Longshore. He is level 16, so he waits for the second beach trip."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Dizzywig (63.4, 38.5): turn in Wharfmaster Dizzywig."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave Samophlange, Miner's Fortune and Raptor Horns here: their mobs are 14-18 and everyone takes them later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.08,
+      "y": 37.16,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Ratchet flight path",
+     "place": "Ratchet"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.07,
+      "y": 36.32,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97253,
+     "label": "Parts and Pieces"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.68,
+      "y": 36.23,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 887,
+     "label": "Southsea Freebooters"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.59,
+      "y": 37.47,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 895,
+     "label": "WANTED: Baron Longshore"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.35,
+      "y": 38.45,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1492,
+     "label": "Wharfmaster Dizzywig"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97253",
+     "label": "Wowhead quest 97253 (Parts and Pieces)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=887",
+     "label": "Wowhead quest 887 (Southsea Freebooters)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=895",
+     "label": "Wowhead quest 895 (WANTED: Baron Longshore)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1492",
+     "label": "Wowhead quest 1492 (Wharfmaster Dizzywig)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 16227,
+     "name": "Bragok",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 63.1,
+      "y": 37.2
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=16227",
+       "label": "Wowhead Classic NPC 16227"
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "durotar-1-12"
+      }
+     ],
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:044",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 3: the pirate beach south of Ratchet (level 13.2, mobs 12-14)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Southsea Freebooters: 12 Brigands (12-13) and 6 Cannoneers (13-14)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Parts and Pieces: 5 Piles of Complicated Parts in the upper camp (61.4-62.3, 44.0-48.9)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill pirates until 13.6 (about 25 more): it saves waiting at the Baron later. If Baron Longshore walks up to you before you are 14, back off."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 64.0,
+      "y": 44.5,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 887,
+     "objective": 1,
+     "label": "Southsea Freebooters"
+    },
+    {
+     "type": "complete",
+     "questId": 887,
+     "objective": 2,
+     "label": "Southsea Freebooters"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.0,
+      "y": 45.8,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 97253,
+     "objective": 1,
+     "label": "Parts and Pieces"
+    },
+    {
+     "type": "xp",
+     "level": 13,
+     "extra": 6840,
+     "label": "Kill Southsea Cannoneers until 13.6",
+     "mobId": 3382,
+     "mobName": "Southsea Cannoneer",
+     "mobLevel": 14
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=887",
+     "label": "Wowhead quest 887 (Southsea Freebooters)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97253",
+     "label": "Wowhead quest 97253 (Parts and Pieces)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3381
+     ],
+     "name": "Southsea Brigand",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 63.8,
+      "y": 46.2
+     },
+     "radius": 2.4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3381",
+       "label": "Wowhead Classic NPC 3381"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3382
+     ],
+     "name": "Southsea Cannoneer",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 63.7,
+      "y": 47.3
+     },
+     "radius": 3.4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3382",
+       "label": "Wowhead Classic NPC 3382"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "object",
+     "objectId": 660930,
+     "name": "Pile of Complicated Parts",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 62,
+      "y": 45.9
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=660930",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "durotar-1-12"
+      }
+     ],
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:046",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Ratchet (level 13.6). Dizzywig and Gazlowe send you back and forth once:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wrenix the Wretched (63.1, 36.3): turn in Parts and Pieces."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gazlowe (62.7, 36.2): turn in Southsea Freebooters. Accept The Missing Shipment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Dizzywig (63.4, 38.5): turn in The Missing Shipment. Accept The Missing Shipment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gazlowe (62.7, 36.2): turn in The Missing Shipment. Accept Stolen Booty."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.07,
+      "y": 36.32,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97253,
+     "label": "Parts and Pieces"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.68,
+      "y": 36.23,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 887,
+     "label": "Southsea Freebooters"
+    },
+    {
+     "type": "accept",
+     "questId": 890,
+     "label": "The Missing Shipment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.35,
+      "y": 38.45,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 890,
+     "label": "The Missing Shipment"
+    },
+    {
+     "type": "accept",
+     "questId": 892,
+     "label": "The Missing Shipment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.68,
+      "y": 36.23,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 892,
+     "label": "The Missing Shipment"
+    },
+    {
+     "type": "accept",
+     "questId": 888,
+     "label": "Stolen Booty"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97253",
+     "label": "Wowhead quest 97253 (Parts and Pieces)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=887",
+     "label": "Wowhead quest 887 (Southsea Freebooters)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=890",
+     "label": "Wowhead quest 890 (The Missing Shipment)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=892",
+     "label": "Wowhead quest 892 (The Missing Shipment)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=888",
+     "label": "Wowhead quest 888 (Stolen Booty)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "durotar-1-12"
+      }
+     ],
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:052",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 4: the southern pirate camp (level 13.8, mobs 12-16)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stolen Booty: the Shipment of Boots is in Drizzlik's Emporium (62.6, 49.6), the Telescopic Lens in the crate at 63.6, 49.2."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED: Baron Longshore (16) walks between 64.2, 47.1 and 63.3, 49.0. Kill pirates until you are 14 first (about 10 kills per tenth of a level short)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.6,
+      "y": 49.6,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 888,
+     "objective": 1,
+     "label": "Stolen Booty"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.6,
+      "y": 49.2,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 888,
+     "objective": 2,
+     "label": "Stolen Booty"
+    },
+    {
+     "type": "xp",
+     "level": 14,
+     "extra": 0,
+     "label": "Kill Southsea pirates until 14 before Baron Longshore",
+     "mobId": 3382,
+     "mobName": "Southsea Cannoneer",
+     "mobLevel": 14
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.3,
+      "y": 49.0,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 895,
+     "objective": 1,
+     "label": "WANTED: Baron Longshore"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=888",
+     "label": "Wowhead quest 888 (Stolen Booty)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=895",
+     "label": "Wowhead quest 895 (WANTED: Baron Longshore)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "object",
+     "objectId": 3767,
+     "name": "Drizzlik's Emporium",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 62.6,
+      "y": 49.6
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=3767",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "object",
+     "objectId": 3768,
+     "name": "Fragile - Do Not Drop",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 63.6,
+      "y": 49.2
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=3768",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3467
+     ],
+     "name": "Baron Longshore (Baron Longshore's Head)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 63.6,
+      "y": 49.1
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3467",
+       "label": "Wowhead Classic NPC 3467"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5084",
+       "label": "Wowhead Classic item 5084"
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "durotar-1-12"
+      }
+     ],
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "id": "barrens-12-20:053",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Ratchet again (level 14.0), then back to the Crossroads:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gazlowe (62.7, 36.2): turn in Stolen Booty, WANTED: Baron Longshore."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Walk the road west and finish Raptor Thieves and The Zhevra if they are short, or hearth if both are done."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.68,
+      "y": 36.23,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 888,
+     "label": "Stolen Booty"
+    },
+    {
+     "type": "turnin",
+     "questId": 895,
+     "label": "WANTED: Baron Longshore"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=888",
+     "label": "Wowhead quest 888 (Stolen Booty)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=895",
+     "label": "Wowhead quest 895 (WANTED: Baron Longshore)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "durotar-1-12"
+      }
+     ],
+     [
+      {
+       "start": "mulgore-1-12"
+      }
+     ]
+    ]
+   }
+  }
+ ]
+}

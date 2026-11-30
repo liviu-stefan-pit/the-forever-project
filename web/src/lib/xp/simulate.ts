@@ -8,6 +8,7 @@
  */
 import type { Action, Guide, RouteStyle, Step, StepSim } from "../../data/schema";
 import { HORDE_20_60_PACKS, ROUTE_CHAINS } from "../routeChains.ts";
+import { CLASS_MASK, RACE_MASK, maskExcludes } from "../../state/raceClassMask.ts";
 import { applyXpMods, grindKillXpForGap, initialRestedPool, type XpMods } from "./mods.ts";
 import { mobsForGap, mobXp, questXpForPlayer, xpToNext } from "./rules.ts";
 
@@ -15,7 +16,7 @@ export { applyXpMods, grindKillXpForGap, initialRestedPool, killPercentMultiplie
 export type { ApplyXpModsCtx, ApplyXpModsResult, GrindKillCtx, XpMods } from "./mods.ts";
 
 export const TOTAL_XP_1_TO_60 = 4084700;
-export const ROUTES: readonly RouteStyle[] = ["balanced", "speedrun"];
+export const ROUTES: readonly RouteStyle[] = ["balanced"];
 
 /** Same override ids as `web/scripts/build-data.ts` (`XP_CORRECT_QUESTS`). */
 const XP_CORRECT_QUESTS = new Set([421, 8410]);
@@ -58,7 +59,7 @@ export function dungeonMode(step: Step): "on" | "off" | "any" {
 
 export function stepRoutes(step: Step): RouteStyle[] {
   if (step.routes && step.routes.length) return step.routes;
-  return step.bonus ? ["balanced"] : ["balanced", "speedrun"];
+  return ["balanced"];
 }
 
 export function stepVisibleDungeonsOff(step: Step, mode: RouteStyle): boolean {
@@ -78,6 +79,9 @@ export interface SimQuest {
   name?: string;
   level: number;
   reqLevel: number;
+  /** QuestieDB masks; 0 / missing = not restricted. */
+  races?: number;
+  classes?: number;
   xp?: number;
   objectives?: {
     creatures?: { id: number; count?: number }[];
@@ -694,7 +698,6 @@ export interface LevelingChain {
   title: string;
   /**
    * Canonical play order for XP simulation and integrity.
-   * This is the speedrun list from `routeChains.ts` (Undead is Tirisfal → Barrens, not Silverpine).
    */
   packs: string[];
   /** How this chain was discovered from pack endings. */
@@ -704,7 +707,7 @@ export interface LevelingChain {
 export const LEVELING_CHAINS: readonly LevelingChain[] = ROUTE_CHAINS.map((chain) => ({
   id: chain.id,
   title: chain.title,
-  packs: [...chain.packs.speedrun],
+  packs: [...chain.packs.balanced],
   handoff: chain.handoff,
 }));
 
@@ -769,6 +772,34 @@ export interface SimulateGuidesResult {
   report: SimReport;
   /** Per pack id, sim payloads to write onto matching steps. */
   simByPack: Record<string, Record<string, Partial<Record<RouteStyle, StepSim>>>>;
+}
+
+/**
+ * Who each chain is walked as. One character, so the levels are what a player really has: class notes,
+ * race chains and optional steps of everyone else must not add up. Warrior exists for every race.
+ */
+const WALKER_RACE: Record<string, string> = { orc: "Orc", tauren: "Tauren", undead: "Undead", skyborne: "Skyborne" };
+const WALKER_CLASS = "Warrior";
+
+/** The step as one character plays it: without the actions of quests they can't take. Undefined when they skip it. */
+export function stepForWalker(step: Step, race: string, quests: SimTables["quests"], start?: string): Step | undefined {
+  if (step.tags?.optional) return undefined;
+  if (step.classes?.length && !step.classes.includes(WALKER_CLASS)) return undefined;
+  if (step.filter?.any.length) {
+    const ok = step.filter.any.some((group) =>
+      group.every((t) => {
+        const hit = (t.race === undefined || t.race === race) && (t.cls === undefined || t.cls === WALKER_CLASS) && (t.start === undefined || start === undefined || t.start === start);
+        return t.not ? !hit : hit;
+      }),
+    );
+    if (!ok) return undefined;
+  }
+  const locked = (id: number) => {
+    const q = quests.get(id);
+    return maskExcludes(q?.races, RACE_MASK[race]) || maskExcludes(q?.classes, CLASS_MASK[WALKER_CLASS]);
+  };
+  const actions = step.actions.filter((a) => !("questId" in a && typeof a.questId === "number" && locked(a.questId)));
+  return actions.length === step.actions.length ? step : { ...step, actions };
 }
 
 function chainItems(
@@ -844,7 +875,7 @@ export function simulateGuides(
   live?: { xpMods?: XpMods; xpRested?: number; dungeons?: boolean },
 ): SimulateGuidesResult {
   const guides = new Map(guidesIn.filter((g) => g.subgroup !== "Dungeons").map((g) => [g.slug, g]));
-  const chainWalks: { chain: LevelingChain; mode: RouteStyle; walk: WalkResult }[] = [];
+  const chainWalks: { chain: LevelingChain; mode: RouteStyle; walk: WalkResult; everyone: WalkResult }[] = [];
   const belowReq: BelowReqAccept[] = [];
   const sub70: Sub70TurnIn[] = [];
   const missingXp = new Set<number>();
@@ -858,14 +889,22 @@ export function simulateGuides(
   for (const chain of LEVELING_CHAINS) {
     for (const mode of ROUTES) {
       const items = chainItems(guides, chain.packs, mode, !!live?.dungeons);
-      const walk = simulateWalk(items, {
+      const race = WALKER_RACE[chain.id];
+      const own = race
+        ? items.flatMap((it) => {
+            const step = stepForWalker(it.step, race, tables.quests, chain.packs[0]);
+            return step ? [{ ...it, step }] : [];
+          })
+        : items;
+      const walkOpts: SimulateWalkOpts = {
         mode,
         start: { level: 1, xpInto: 0 },
         tables,
         ...(live?.dungeons ? { dungeons: true } : {}),
         ...(live?.xpMods !== undefined ? { xpMods: live.xpMods, xpRested: live.xpRested } : {}),
-      });
-      chainWalks.push({ chain, mode, walk });
+      };
+      const walk = simulateWalk(own, walkOpts);
+      chainWalks.push({ chain, mode, walk, everyone: own.length === items.length ? walk : simulateWalk(items, walkOpts) });
       belowReq.push(...walk.belowReq);
       sub70.push(...walk.sub70);
       for (const id of walk.missingXp) missingXp.add(id);
@@ -944,10 +983,26 @@ export function simulateGuides(
       arrivalLevels[packId] ??= {};
       arrivalLevels[packId]![mode] = Object.fromEntries(candidates.map((c) => [c.chain.id, c.walk.packArrivals[packId] ?? 0]));
       simByPack[packId] ??= {};
-      for (const w of chosen.walk.steps) {
+      const own = new Map(chosen.walk.steps.filter((w) => w.packId === packId).map((w) => [w.step.id, w.sim]));
+      // Steps the walker skips still show their XP, at the level the walker has there.
+      let level = chosen.walk.packArrivals[packId] ?? 1;
+      // A step for other starts shows the lowest level one of those starts has there.
+      const elsewhere = new Map<string, StepSim>();
+      for (const c of candidates) {
+        for (const w of c.walk.steps) {
+          if (w.packId !== packId || own.has(w.step.id) || !w.step.filter?.any.some((g) => g.some((t) => t.start))) continue;
+          const seen = elsewhere.get(w.step.id);
+          if (!seen || w.sim.level < seen.level) elsewhere.set(w.step.id, w.sim);
+        }
+      }
+      for (const w of chosen.everyone.steps) {
         if (w.packId !== packId) continue;
+        const mine = own.get(w.step.id);
+        if (mine) level = mine.level;
+        const other = elsewhere.get(w.step.id);
+        const sim: StepSim = mine ?? (other ? { level: other.level, gained: other.gained, side: true, ...(other.questXp ? { questXp: other.questXp } : {}) } : undefined) ?? { level, gained: w.sim.gained, side: true, ...(w.sim.questXp ? { questXp: w.sim.questXp } : {}) };
         simByPack[packId]![w.step.id] ??= {};
-        simByPack[packId]![w.step.id]![mode] = w.sim;
+        simByPack[packId]![w.step.id]![mode] = sim;
       }
     }
   }
@@ -1018,8 +1073,8 @@ export function formatReportMarkdown(report: SimReport): string {
   lines.push("");
   lines.push("## Shared-pack worst case (lowest arrival)");
   lines.push("");
-  lines.push("| pack | balanced | speedrun | arrivals |");
-  lines.push("| --- | --- | --- | --- |");
+  lines.push("| pack | lowest | arrivals |");
+  lines.push("| --- | --- | --- |");
   for (const pack of Object.keys(report.worstCaseChain).sort()) {
     const w = report.worstCaseChain[pack]!;
     const arr = report.arrivalLevels[pack];
@@ -1027,7 +1082,7 @@ export function formatReportMarkdown(report: SimReport): string {
       Object.entries(arr?.[mode] ?? {})
         .map(([ch, lv]) => `${ch} ${lv.toFixed(2)}`)
         .join(", ");
-    lines.push(`| ${pack} | ${w.balanced ?? "—"} | ${w.speedrun ?? "—"} | bal: ${fmt("balanced")}; spd: ${fmt("speedrun")} |`);
+    lines.push(`| ${pack} | ${w.balanced ?? "—"} | ${fmt("balanced")} |`);
   }
   lines.push("");
   lines.push("## Pack end vs declared range");

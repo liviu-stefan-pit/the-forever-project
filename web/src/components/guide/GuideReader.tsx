@@ -7,9 +7,10 @@ import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { dataOf, useGuide, useQuestSteps } from "../../data/hooks";
 import type { QuestMap, ZoneMap } from "../../data/loader";
 import type { Guide, GuideIndex, Insights, RouteStyle, Step, StepSim, Stop } from "../../data/schema";
+import { arrivalStep } from "../../lib/arrival";
 import { successorSlug, guideName } from "../../lib/nextGuide";
 import { splitBySection } from "../../lib/grouping";
-import { guideOffersSpeedrun, type TipContext } from "../../lib/stepExtras";
+import { type TipContext } from "../../lib/stepExtras";
 import { sectionStepPoints } from "../../lib/stepPoints";
 import { linePlainText } from "../../lib/richtext";
 import { commandForKey, navReducer, type NavCommand } from "../../state/keyboard";
@@ -140,7 +141,6 @@ export function GuideReader({
   const progressProfile = engine ? engine.progressProfile() : undefined;
   const active = engine?.active() ?? null;
   const profileId = active?.id ?? "guest";
-  const guideHasSpeedrun = useMemo(() => guideOffersSpeedrun(guide.steps), [guide]);
   const tipCtx = useMemo<TipContext>(
     () => ({
       route: routeStyle,
@@ -151,12 +151,11 @@ export function GuideReader({
       skills: active?.skills,
       profile: active,
       quests,
-      guideHasSpeedrun,
       playtested: guide.status === "play-tested" ? guide.playtested : undefined,
     }),
     // profileKey covers character / options identity without step ticks
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [routeStyle, profileKey, quests, guideHasSpeedrun, guide.status, guide.playtested],
+    [routeStyle, profileKey, quests, guide.status, guide.playtested],
   );
 
   const slug = guide.slug;
@@ -178,7 +177,7 @@ export function GuideReader({
     [progress, quests, stepById, guide.steps],
   );
 
-  // Reset reveals when the list rules change (e.g. Balanced ↔ Speedrun), not on every tick.
+  // Reset reveals when the list rules change, not on every tick.
   useEffect(() => setRevealed(new Set()), [rulesKey, slug]);
 
   const storedCurrent = useCurrentStepId(slug);
@@ -218,7 +217,9 @@ export function GuideReader({
     [mappedDeep, mappedCursor, order, isDone, shouldSkip, quests],
   );
   const currentStep = currentId ? stepById.get(currentId) : undefined;
-  const atEnd = guideAtEnd(completion?.done, completion?.total, order, isDone, shouldSkip);
+  // With every remaining step hidden as grey there is nothing left to do here either.
+  const allGrey = order.length === 0 && guide.steps.some((s) => vis.step(s).reason === "grey");
+  const atEnd = allGrey || guideAtEnd(completion?.done, completion?.total, order, isDone, shouldSkip);
   const visibleInBlock = useCallback((block: (typeof blocks)[number]) => block.steps.filter(isShown).length, [isShown]);
   const progressive = useProgressiveSections({
     slug,
@@ -253,6 +254,28 @@ export function GuideReader({
     },
     [progress, slug, params, setParams, profileId],
   );
+
+  // `?step=` keeps its own step open, so a step the option just hid has to leave the URL.
+  const setHide = (partial: { hideDone?: boolean; hideGrey?: boolean }) => {
+    if (!engine) return;
+    engine.setOptions(partial);
+    if (!deepStep || vis.step(stepById.get(deepStep)!).visible) return;
+    const from = guide.steps.findIndex((s) => s.id === deepStep);
+    const next = [...guide.steps.slice(from), ...guide.steps.slice(0, from)].find(
+      (s) => vis.step(s).visible && !isDone(s.id) && !shouldSkip(s.id),
+    );
+    if (next) select(next.id, null);
+    else
+      setParams(
+        (p) => {
+          const rest = new URLSearchParams(p);
+          rest.delete("step");
+          rest.delete("stepFor");
+          return rest;
+        },
+        { replace: true, preventScrollReset: true },
+      );
+  };
 
   // Deep link (?step=) → cursor + centre scroll. Also on first mount with a stored cursor.
   const mounted = useRef<string | null>(null);
@@ -490,7 +513,6 @@ export function GuideReader({
   // Stats. Header ratio includes steps hidden only because Hide done is on.
   const visibleSteps = useMemo(() => guide.steps.filter((s) => vis.step(s).visible), [guide, vis, hiddenSig]); // eslint-disable-line react-hooks/exhaustive-deps
   const countsStep = useCallback((s: Step) => countsInProgress(progress.requirement(s, quests)), [progress, quests]);
-  const bonusHidden = guide.steps.filter((s) => s.bonus && vis.step(s).reason === "speedrun").length;
   const sectionPositions = useMemo(
     () => blocks.map((_, i) => ({ index: i + 1, total: blocks.length })),
     [blocks],
@@ -590,14 +612,15 @@ export function GuideReader({
           <GuideHeader
             guide={guide}
             index={index}
-            insights={insights}
             done={completion?.done}
             total={completion?.total}
-            bonusHidden={bonusHidden}
             expectedLevel={(currentStep && simByStep?.get(currentStep.id)?.level) ?? currentStep?.sim?.[routeStyle]?.level}
             onJumpCurrent={jumpToCurrent}
             hideDone={engine ? (progressProfile?.options.hideDone ?? false) : undefined}
-            onHideDone={engine ? (hide) => engine.setOptions({ hideDone: hide }) : undefined}
+            onHideDone={engine ? (hide) => setHide({ hideDone: hide }) : undefined}
+            hideGrey={engine ? (progressProfile?.options.hideGrey !== false) : undefined}
+            onHideGrey={engine ? (hide) => setHide({ hideGrey: hide }) : undefined}
+            hasLevel={!!progressProfile?.level}
             onMarkUpToHere={
               currentStep
                 ? () => {
@@ -666,6 +689,7 @@ export function GuideReader({
               nextSlug={nextSlug}
               nextName={nextSlug ? guideName(nextSlug, nextLoaded?.displayName) : undefined}
               expectedLevel={exitExpectedLevel(guide.steps, vis, simByStep, routeStyle)}
+              directions={arrivalStep(nextLoaded?.steps, vis)?.text.filter((l) => vis.line(l.filter))}
             />
           )}
         </div>

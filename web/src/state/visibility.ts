@@ -3,13 +3,12 @@
  *
  * Components never evaluate `Filter`s themselves; they ask the `VisibilityEvaluator` in
  * context:
- * - `step(step)`   → is the whole step shown? If not, why (`filter` = race/class `<<`,
- *                    `speedrun` = bonus step in Speedrun mode, `optional` = profile hides `#optional`).
+ * - `step(step)`   → is the whole step shown? If not, why (`filter` = race/class `<<`, `optional` = profile hides `#optional`).
  *                    Hidden steps render as a collapsed "N hidden steps · show" row.
  * - `line(filter)` → is a line-level `<< …` text line / action shown for this character?
  *
  * P6 default (`createDefaultEvaluator`): every filter matches (no character yet), only
- * Speedrun mode hides bonus steps. P7 provides its own evaluator through `VisibilityContext`
+ * P7 provides its own evaluator through `VisibilityContext`
  * (e.g. `<VisibilityContext.Provider value={profileEvaluator}>`) built from the active
  * profile's race/class/options — `matchesFilter(filter, {race, cls})` is the piece to write.
  */
@@ -19,14 +18,15 @@ import { EngineContext, useRouteStyle, type RouteStyle } from "./progress";
 import type { StepStatus } from "./questProgress";
 
 /**
- * `speedrun` = not on the speedrun route (bonus / balanced-only), `route` = speedrun-only step in
- * Balanced, `dungeons` = dungeon toggle, `role` = not for the selected role.
+ * `route` = not on the route, `dungeons` = dungeon toggle, `role` = not for the selected role.
  */
-export type HiddenReason = "filter" | "speedrun" | "route" | "dungeons" | "role" | "optional" | "done" | "not_applicable";
+export type HiddenReason = "filter" | "route" | "dungeons" | "role" | "optional" | "done" | "grey" | "not_applicable";
 
 export interface FilterChar {
   race?: RaceKey;
   cls?: ClassKey;
+  /** `firstGuide` of the starting zone. Unknown = every start's steps show. */
+  start?: string;
 }
 
 export interface StepVisibility {
@@ -40,7 +40,7 @@ export interface VisibilityEvaluator {
   /** Changes whenever the result of `step`/`line` may change (memo dependency). */
   readonly key: string;
   /**
-   * Like `key`, but omits `revision` unless hide-done is on (when ticks change the
+   * Like `key`, but omits `revision` unless hide-done or hide-grey is on (when ticks change the
    * list shape). Use this to re-evaluate which steps are hidden.
    */
   readonly layoutKey: string;
@@ -60,21 +60,22 @@ function sameRace(a?: string, b?: string): boolean {
 function termMatches(term: Filter["any"][number][number], char: FilterChar): boolean {
   const raceOk = term.race === undefined || sameRace(term.race, char.race);
   const clsOk = term.cls === undefined || term.cls === char.cls;
-  const pos = raceOk && clsOk;
+  const startOk = term.start === undefined || char.start === undefined || term.start === char.start;
+  const pos = raceOk && clsOk && startOk;
   return term.not ? !pos : pos;
 }
 
 /** `Filter` is OR of AND-groups. No filter (or empty `any`) matches everyone. */
 export function matchesFilter(filter: Filter | undefined, char?: FilterChar | null): boolean {
   if (!filter || filter.any.length === 0) return true;
-  if (!char?.race && !char?.cls) return true;
+  if (!char?.race && !char?.cls && !char?.start) return true;
   return filter.any.some((group) => group.every((t) => termMatches(t, char)));
 }
 
 /** Routes a step belongs to: explicit `routes`, else bonus → balanced only, else both. */
 export function stepRoutes(step: Step): SchemaRouteStyle[] {
   if (step.routes && step.routes.length) return step.routes;
-  return step.bonus ? ["balanced"] : ["balanced", "speedrun"];
+  return ["balanced"];
 }
 
 /** `on` = dungeon content, `off` = open-world alternative, `any` = always. */
@@ -106,7 +107,7 @@ export function isDungeonsOffRouteHidden(step: Step, route: SchemaRouteStyle, du
 
 function routeReason(step: Step, route: SchemaRouteStyle): StepVisibility | null {
   if (stepRoutes(step).includes(route)) return null;
-  return { visible: false, reason: route === "speedrun" ? "speedrun" : "route" };
+  return { visible: false, reason: "route" };
 }
 
 /** The pure rule used by P6. P7 extends it with `matchesFilter` and `options.showOptional`. */
@@ -121,12 +122,17 @@ export function defaultStepVisibility(step: Step, ctx: { routeStyle: RouteStyle;
 export interface ProfileEvalCtx {
   race?: RaceKey;
   cls?: ClassKey;
+  /** `firstGuide` of the starting zone the character came from. */
+  start?: string;
   routeStyle: RouteStyle;
   role?: Role;
   /** Dungeon toggle; missing = off. */
   dungeons?: boolean;
   showOptional?: boolean;
   hideDone?: boolean;
+  /** Hide open steps that only hold grey quests (`isGrey`). */
+  hideGrey?: boolean;
+  isGrey?: (step: Step) => boolean;
   isDone?: (stepId: string) => boolean;
   /** When hide-done is on, not_applicable steps hide with the done steps. isDone stays false for them. */
   stepStatus?: (step: Step) => { status: StepStatus } | StepStatus;
@@ -140,8 +146,8 @@ export function createProfileEvaluator(ctx: ProfileEvalCtx): VisibilityEvaluator
       const showOptional = ctx.showOptional !== false;
       const hideDone = !!ctx.hideDone;
       const dungeons = !!ctx.dungeons;
-      const char: FilterChar = { race: ctx.race, cls: ctx.cls };
-      const hasChar = !!(ctx.race || ctx.cls);
+      const char: FilterChar = { race: ctx.race, cls: ctx.cls, start: ctx.start };
+      const hasChar = !!(ctx.race || ctx.cls || ctx.start);
       if (isDungeonHidden(step, dungeons) || isDungeonsOffRouteHidden(step, ctx.routeStyle, dungeons)) {
         return { visible: false, reason: "dungeons" };
       }
@@ -161,10 +167,11 @@ export function createProfileEvaluator(ctx: ProfileEvalCtx): VisibilityEvaluator
         const status = typeof reported === "string" ? reported : reported?.status;
         if (status === "not_applicable") return { visible: false, reason: "not_applicable" };
       }
+      if (ctx.hideGrey && !ctx.isDone?.(step.id) && ctx.isGrey?.(step)) return { visible: false, reason: "grey" };
       return { visible: true };
     },
     line(filter) {
-      return matchesFilter(filter, { race: ctx.race, cls: ctx.cls });
+      return matchesFilter(filter, { race: ctx.race, cls: ctx.cls, start: ctx.start });
     },
     get key() {
       const showOptional = ctx.showOptional !== false;
@@ -173,11 +180,13 @@ export function createProfileEvaluator(ctx: ProfileEvalCtx): VisibilityEvaluator
       return [
         ctx.race ?? "",
         ctx.cls ?? "",
+        ctx.start ?? "",
         ctx.routeStyle,
         ctx.role ?? "",
         dungeons ? "dng" : "nodng",
         showOptional ? "opt" : "noopt",
         hideDone ? "hidedone" : "showdone",
+        ...(ctx.hideGrey ? ["hidegrey"] : []),
         String(ctx.revision ?? 0),
       ].join(":");
     },
@@ -188,23 +197,27 @@ export function createProfileEvaluator(ctx: ProfileEvalCtx): VisibilityEvaluator
       return [
         ctx.race ?? "",
         ctx.cls ?? "",
+        ctx.start ?? "",
         ctx.routeStyle,
         ctx.role ?? "",
         dungeons ? "dng" : "nodng",
         showOptional ? "opt" : "noopt",
         hideDone ? "hidedone" : "showdone",
-        ...(hideDone ? [String(ctx.revision ?? 0)] : []),
+        ...(ctx.hideGrey ? ["hidegrey"] : []),
+        ...(hideDone || ctx.hideGrey ? [String(ctx.revision ?? 0)] : []),
       ].join(":");
     },
     get rulesKey() {
       return [
         ctx.race ?? "",
         ctx.cls ?? "",
+        ctx.start ?? "",
         ctx.routeStyle,
         ctx.role ?? "",
         ctx.dungeons ? "dng" : "nodng",
         ctx.showOptional !== false ? "opt" : "noopt",
         ctx.hideDone ? "hidedone" : "showdone",
+        ...(ctx.hideGrey ? ["hidegrey"] : []),
       ].join(":");
     },
   };
@@ -255,11 +268,11 @@ export function VisibilityProvider({ value, children }: { value: VisibilityEvalu
 
 export const HIDDEN_REASON_TEXT: Record<HiddenReason, string> = {
   filter: "not for your character",
-  speedrun: "bonus · hidden in Speedrun mode",
-  route: "speedrun-only step",
+  route: "not on the route",
   dungeons: "dungeon toggle",
   role: "not for your role",
   optional: "optional",
   done: "already done",
+  grey: "grey quests",
   not_applicable: "not applicable",
 };

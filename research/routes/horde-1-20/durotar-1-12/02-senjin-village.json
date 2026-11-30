@@ -33,10 +33,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -60,7 +56,7 @@
     {
      "segments": [
       {
-       "t": "Town stop 1, Sen'jin Village (level ~6). Take everything; half of it is for later:"
+       "t": "Town stop 1, Sen'jin Village (level ~5.4). Take everything; half of it is for later:"
       }
      ]
     },
@@ -102,7 +98,7 @@
     {
      "segments": [
       {
-       "t": "For now you do only A Solvent Spirit (east coast) and the Kolkar Crag (west). Minshina's Skull, Zalazane, the Loa Idols, the Matriarch and Practical Prey are level 9-10 (Echo Isles trolls and the tigers on the south coast): carry them. You come back for them at about level 9 with more quests from Razor Hill for the same coast."
+       "t": "For now you do only A Solvent Spirit (east coast) and the Kolkar Crag (west). Minshina's Skull, Zalazane, the Loa Idols, the Matriarch and Practical Prey are level 9-10 (Echo Isles trolls and the tigers on the south coast): carry them. You come back for them at about level 8 with more quests from Razor Hill for the same coast."
       }
      ]
     }
@@ -210,10 +206,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -269,13 +261,14 @@
   {
    "id": "durotar-1-12:050",
    "tags": {
-    "label": "New in Forever"
+    "label": "New in Forever",
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Enchanters only: Pa'zula (56.7, 73.7): accept A Pain in the Neck. The Hexed Pendants drop from the Echo Isles trolls; you'll be there later."
+       "t": "Enchanters only (optional, 530 XP, no detour): Pa'zula (56.7, 73.7): accept A Pain in the Neck. The Hexed Pendants drop from the Echo Isles trolls; you'll be there later."
       }
      ]
     }
@@ -298,9 +291,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -324,21 +314,21 @@
     {
      "segments": [
       {
-       "t": "East coast trip (about 5 min), level 6:"
+       "t": "East coast trip, level ~5.4, north of y 78 (further south are tigers and the Echo Isles trolls):"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "A Solvent Spirit: 4 Intact Makrura Eyes from Makrura Clackers and Shellhides (level 6-7) and 8 Crawler Mucus from the Pygmy Surf Crawlers on the beach, 60-64, 68-76."
+       "t": "A Solvent Spirit: 8 Crawler Mucus from the Pygmy Surf Crawlers (5-6) on the beach, 60-64, 68-76, and 4 Intact Makrura Eyes from the Makrura Clackers and Shellhides (6-7). Start with the crawlers."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Stay north of about y 78: further south are the tigers (7-8) and the Echo Isles trolls (8-10), and you come back for those later."
+       "t": "⚡ Level 6 gate: before you leave, kill crawlers and Makrura until you're at most 600 XP short of 6 (0-11 extra kills). Vornal's 630 XP dings you, and the Kolkar west of town are 6-8."
       }
      ]
     }
@@ -375,13 +365,18 @@
      "questId": 818,
      "label": "A Solvent Spirit",
      "objective": 2
+    },
+    {
+     "type": "xp",
+     "level": 5,
+     "extra": 2200,
+     "label": "Kill beach mobs until you're 600 XP short of 6",
+     "mobId": 3104,
+     "mobName": "Makrura Shellhide",
+     "mobLevel": 6
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -477,35 +472,26 @@
   },
   {
    "id": "durotar-1-12:053",
-   "tags": {
-    "label": "New in Forever"
-   },
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Through Sen'jin: Master Vornal: turn in A Solvent Spirit."
+       "t": "Through Sen'jin: Master Vornal (55.9, 74.4): turn in A Solvent Spirit (you're 6 now). Then out by the west gate."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Kolkar Crag, west of Sen'jin (46-50, 76-82), level ~6.5:"
+       "t": "Kolkar Crag, west of Sen'jin (46-50, 76-82), level 6:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Thwarting Kolkar Aggression: click the 3 Attack Plans: Valley of Trials (49.8, 81.3), Sen'jin Village (47.7, 77.3) and Orgrimmar (46.2, 78.9). Kill the Kolkar Drudges and Outrunners on the way."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Lost in the Shadows: Pal'juh is held at 46.3, 78.6, next to the Orgrimmar plan. Free him and escort him out of the camp."
+       "t": "Thwarting Kolkar Aggression: click the 3 Attack Plans: Valley of Trials (49.8, 81.3), Sen'jin Village (47.7, 77.3) and Orgrimmar (46.2, 78.9). Pull the Kolkar Drudges (6-7) and Outrunners (7-8) one at a time on the way."
       }
      ]
     }
@@ -573,33 +559,9 @@
      "questId": 786,
      "label": "Thwarting Kolkar Aggression",
      "objective": 3
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 46.3,
-      "y": 78.64,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 99123,
-     "label": "Lost in the Shadows"
-    },
-    {
-     "type": "complete",
-     "questId": 99123,
-     "label": "Lost in the Shadows"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -612,10 +574,6 @@
     {
      "url": "https://www.wowhead.com/classic/quest=786",
      "label": "Wowhead quest 786 (Thwarting Kolkar Aggression)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=99123",
-     "label": "Wowhead quest 99123 (Lost in the Shadows)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
@@ -694,27 +652,74 @@
    ]
   },
   {
+   "id": "durotar-1-12:escort-99123",
+   "tags": {
+    "label": "New in Forever",
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional escort (700 XP, about 4 minutes, Kolkar 6-8 on the way): Lost in the Shadows. Pal'juh is held at 46.3, 78.6, next to the Orgrimmar plan. Clear the huts around the spot before you start it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 46.3,
+      "y": 78.64,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 99123,
+     "label": "Lost in the Shadows"
+    },
+    {
+     "type": "complete",
+     "questId": 99123,
+     "label": "Lost in the Shadows"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=99123",
+     "label": "Wowhead quest 99123 (Lost in the Shadows)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
    "id": "durotar-1-12:058",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Town stop 2, Sen'jin (level ~6.9):"
+       "t": "Town stop 2, Sen'jin (level ~6.2):"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Lar Prowltusk: turn in Thwarting Kolkar Aggression."
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Master Vornal: turn in Lost in the Shadows."
+       "t": "Lar Prowltusk (outside the west gate, 54.4, 74.4): turn in Thwarting Kolkar Aggression. Then take the main road north."
       }
      ]
     }
@@ -734,7 +739,41 @@
      "type": "turnin",
      "questId": 786,
      "label": "Thwarting Kolkar Aggression"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
+    {
+     "url": "https://www.wowhead.com/classic/quest=786",
+     "label": "Wowhead quest 786 (Thwarting Kolkar Aggression)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "durotar-1-12:turnin-99123",
+   "tags": {
+    "label": "New in Forever",
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, only if you did the escort: Master Vornal (55.9, 74.4): turn in Lost in the Shadows."
+      }
+     ]
+    }
+   ],
+   "actions": [
     {
      "type": "goto",
      "at": {
@@ -752,18 +791,10 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=786",
-     "label": "Wowhead quest 786 (Thwarting Kolkar Aggression)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=99123",
@@ -771,7 +802,7 @@
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
-     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+     "label": "Durotar route plan (research pass, not play-tested yet)"
     }
    ],
    "verified": false
@@ -785,21 +816,21 @@
     {
      "segments": [
       {
-       "t": "North along the road to Razor Hill, the Ridgeshade spider field (50-54, 54-60):"
+       "t": "North along the road to Razor Hill, the Ridgeshade spider field (50-54, 49-60), level ~6.2:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Legging It: kill 6 Ridgeshade Creepers and 6 Ridgeshade Lurkers."
+       "t": "Legging It: kill 6 Ridgeshade Creepers and 6 Ridgeshade Lurkers (5-6)."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Ukorsbane spiders (level 8) walk the same field: one of them drops Ukor's Lost Pack. Accept it from the item and keep it: Ukor is on your way back south to the Echo Isles."
+       "t": "Walk around the Ukorsbane spiders: they're level 8 elites. Their quest is an option on the way back south."
       }
      ]
     }
@@ -826,28 +857,9 @@
      "questId": 96821,
      "label": "Legging It",
      "objective": 2
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 52.1,
-      "y": 56.1,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 96876,
-     "label": "Ukor's Lost Pack"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB",
@@ -856,10 +868,6 @@
     {
      "url": "https://www.wowhead.com/classic/quest=96821",
      "label": "Wowhead quest 96821 (Legging It)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=96876",
-     "label": "Wowhead quest 96876 (Ukor's Lost Pack)"
     },
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",

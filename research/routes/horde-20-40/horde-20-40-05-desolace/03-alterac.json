@@ -1,0 +1,525 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-05-desolace",
+ "title": "Alterac Mountains",
+ "steps": [
+  {
+   "id": "horde-20-40:complete-544",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 4, Lordamere Internment Camp in south-west Alterac (14-22, 82-90), level ~31.4. Run west from Tarren Mill along the Alterac foothills:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stone Tokens: 10 Worn Stone Tokens from Dalaran Shield Guards (31-32) all over the camp."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Prison Break In: Ricter (33, 20.2, 84.3), Alina (33, 20.3, 86.4), Dermot (33-34, 19.9, 86.0) and Kegan Darkmar (33-35, 17.8, 83.2) each carry one bloodstone."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Key to the City: the Grimy Key is in the Warden's Footlocker (16.3, 89.3). Warden Belamoore (33-36) is at 17.8, 83.0. Keep out of his way if he is above 34."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 31.55 (about 31 kills on the Shield Guards, 31-32). Spawn points: 42. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1416,
+      "x": 17.5,
+      "y": 86,
+      "zone": "Alterac Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 556,
+     "label": "Stone Tokens"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1416,
+      "x": 20.16,
+      "y": 84.28,
+      "zone": "Alterac Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 544,
+     "label": "Prison Break In"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1416,
+      "x": 16.3,
+      "y": 89.31,
+      "zone": "Alterac Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93680,
+     "label": "Key to the City"
+    },
+    {
+     "type": "xp",
+     "level": 31,
+     "label": "Leave at level 31.55. Kill Dalaran Shield Guard until then; skip it if you are already there.",
+     "mobId": 2271,
+     "mobName": "Dalaran Shield Guard",
+     "mobLevel": 32,
+     "extra": 27940
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=556",
+     "label": "Wowhead quest 556 (Stone Tokens)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=544",
+     "label": "Wowhead quest 544 (Prison Break In)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=93680",
+     "label": "Wowhead quest 93680 (Key to the City)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "horde-20-40:turnin-544",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 7, Tarren Mill (level ~31.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magus Wordeen Voidglare (61.6, 20.9): turn in Prison Break In, Key to the City. Accept Dalaran Patrols."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keeper Bel'varil (61.5, 20.9): turn in Stone Tokens. Accept Bracers of Binding."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 61.6,
+      "y": 20.85,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 544,
+     "label": "Prison Break In"
+    },
+    {
+     "type": "turnin",
+     "questId": 93680,
+     "label": "Key to the City"
+    },
+    {
+     "type": "accept",
+     "questId": 545,
+     "label": "Dalaran Patrols"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 61.5,
+      "y": 20.93,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 556,
+     "label": "Stone Tokens"
+    },
+    {
+     "type": "accept",
+     "questId": 557,
+     "label": "Bracers of Binding"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=544",
+     "label": "Wowhead quest 544 (Prison Break In)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=93680",
+     "label": "Wowhead quest 93680 (Key to the City)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=545",
+     "label": "Wowhead quest 545 (Dalaran Patrols)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=556",
+     "label": "Wowhead quest 556 (Stone Tokens)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=557",
+     "label": "Wowhead quest 557 (Bracers of Binding)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 7
+  },
+  {
+   "id": "horde-20-40:complete-545-1",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 5, the Syndicate camp and the Dalaran barrier, level ~31.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Infiltration, first: one Syndicate Missive from Footpads (32-33) or Thieves (33-34) at 57-59, 67-70, just north of Tarren Mill."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dalaran Patrols: 6 Dalaran Summoners (32-35) and 12 Elemental Slaves (32-34), around the barrier at 22, 57. Take the Summoners you can: some are 35."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bracers of Binding: 4 Bracers of Earth Binding from the same Slaves."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1416,
+      "x": 57.7,
+      "y": 68,
+      "zone": "Alterac Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 533,
+     "label": "Infiltration"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1416,
+      "x": 22.8,
+      "y": 57.2,
+      "zone": "Alterac Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 545,
+     "label": "Dalaran Patrols"
+    },
+    {
+     "type": "complete",
+     "questId": 557,
+     "label": "Bracers of Binding"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=533",
+     "label": "Wowhead quest 533 (Infiltration)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=545",
+     "label": "Wowhead quest 545 (Dalaran Patrols)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=557",
+     "label": "Wowhead quest 557 (Bracers of Binding)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "horde-20-40:turnin-95534",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional: Syndicate Wizards (34-35), beside the Footpads, can drop a Singed Note. It starts Strahnbrad Mystery. 2,800 XP. Do it only if the note drops during Infiltration, and hand it in before you hearth."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shara Blazen (Tarren Mill, 63.7, 21.2): turn in Strahnbrad Mystery."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1416,
+      "x": 58.15,
+      "y": 67.29,
+      "zone": "Alterac Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95534,
+     "label": "Strahnbrad Mystery"
+    },
+    {
+     "type": "complete",
+     "questId": 95534,
+     "label": "Strahnbrad Mystery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 63.66,
+      "y": 21.16,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95534,
+     "label": "Strahnbrad Mystery"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=95534",
+     "label": "Wowhead quest 95534 (Strahnbrad Mystery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  },
+  {
+   "id": "horde-20-40:turnin-545",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Tarren Mill (level ~31.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magus Wordeen Voidglare (61.6, 20.9): turn in Dalaran Patrols. Leave Blood in the Streets: it leads into the dungeon."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keeper Bel'varil (61.5, 20.9): turn in Bracers of Binding."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krusk (63.2, 20.7): turn in Infiltration. Leave Gol'dir: his jailor is 37, and the next guide comes back for him."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hearth to Orgrimmar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 61.6,
+      "y": 20.85,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 545,
+     "label": "Dalaran Patrols"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 61.5,
+      "y": 20.93,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 557,
+     "label": "Bracers of Binding"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 63.24,
+      "y": 20.66,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 533,
+     "label": "Infiltration"
+    },
+    {
+     "type": "hs",
+     "label": "Hearth to Orgrimmar"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=545",
+     "label": "Wowhead quest 545 (Dalaran Patrols)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=557",
+     "label": "Wowhead quest 557 (Bracers of Binding)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=533",
+     "label": "Wowhead quest 533 (Infiltration)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  }
+ ]
+}

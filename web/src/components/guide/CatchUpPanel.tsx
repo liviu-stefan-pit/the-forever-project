@@ -32,7 +32,7 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 
 /**
  * Catch-up for a character above the route: one question (skip the grey quests?) that acts on the
- * character's whole route, Balanced and Speedrun alike, from whichever guide it is asked in. Once
+ * character's whole route, from whichever guide it is asked in. Once
  * answered, a summary of what the game says is done and what was skipped, with one way back.
  */
 export function CatchUpPanel({
@@ -58,11 +58,11 @@ export function CatchUpPanel({
 
   const routeIds = useMemo(() => {
     if (!index?.entries || !questSteps || !active) return undefined;
-    const start = pickRaceStart(index, active.race);
+    const start = pickRaceStart(index, active.race, active.options.start);
     if (!start) return undefined;
-    const chain = [...new Set([...chainFor(start.firstGuide, "balanced"), ...chainFor(start.firstGuide, "speedrun")])];
+    const chain = [...chainFor(start.firstGuide, "balanced")];
     return routeQuestIds(chain, index.entries, questSteps);
-  }, [index, questSteps, active?.race]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [index, questSteps, active?.race, active?.options.start]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const plans = useMemo(() => {
     if (!active?.level) return undefined;
@@ -83,7 +83,9 @@ export function CatchUpPanel({
   const key = dismissKey(active.id);
   void dismissTick;
   const dismissedAt = readDismissed(key);
-  const asking = route.grey.length > 0 && !(dismissedAt !== undefined && dismissedAt >= level);
+  // With grey quests hidden there is nothing to ask: they are already off the page.
+  const greyHidden = active.options.hideGrey !== false;
+  const asking = !greyHidden && route.grey.length > 0 && !(dismissedAt !== undefined && dismissedAt >= level);
 
   const grey = route.grey;
   const skipGrey = () => {
@@ -120,7 +122,7 @@ export function CatchUpPanel({
           {greyHere > 0 ? `, ${greyHere} of them in this guide` : ""}.
         </p>
         <p className="text-sm text-muted">
-          This covers every guide on your route, Balanced and Speedrun. Quests in your log, class quests and quests that open a chain are kept.
+          This covers every guide on your route. Quests in your log, class quests and quests that open a chain are kept.
         </p>
         <div className="flex flex-wrap gap-2">
           <button
@@ -154,7 +156,7 @@ export function CatchUpPanel({
     .filter(([, v]) => v === "skipped")
     .map(([k]) => Number(k));
   // The offer stays reachable after "Bring all back" or "Keep everything".
-  if (!allSkipped.length && !grey.length) return null;
+  if (!allSkipped.length && (greyHidden || !grey.length)) return null;
   return (
     <div data-testid="catch-up-summary" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-sm border border-ash-500/50 bg-ash-900/50 px-3.5 py-2 text-sm text-muted">
       <span>
@@ -174,7 +176,7 @@ export function CatchUpPanel({
         {here.skipped.length > 0 && <span className="text-bronze-500/80"> ({here.skipped.length} skipped in this guide)</span>}
       </span>
       <div className="flex flex-wrap gap-x-4">
-        {grey.length > 0 && (
+        {grey.length > 0 && !greyHidden && (
           <button type="button" onClick={skipGrey} className="min-h-touch font-semibold text-bronze-400 hover:text-bronze-300">
             Skip {plural(grey.length, "grey quest")}
           </button>

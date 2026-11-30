@@ -7,7 +7,7 @@
  * completes with, inside one visual group. If the target is not the next visible
  * step (or is in another guide), the step stays on its own and carries an `until` hint.
  *
- * Hidden steps (filtered out by profile / Speedrun mode) are transparent for grouping and
+ * Hidden steps (filtered out by profile) are transparent for grouping and
  * are emitted as collapsed `hidden` runs so the reader can reveal them on demand.
  */
 import type { Guide, Section, Step } from "../data/schema";

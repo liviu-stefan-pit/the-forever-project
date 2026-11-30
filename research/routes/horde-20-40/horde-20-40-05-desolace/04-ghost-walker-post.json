@@ -1,0 +1,407 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-05-desolace",
+ "title": "Into Desolace",
+ "steps": [
+  {
+   "id": "horde-20-40-05-desolace:orgrimmar-31",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 9, Orgrimmar (level ~31.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Empty your bags. Fly to Sun Rock Retreat from Doras (45.1, 63.9)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Sun Rock Retreat"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "horde-20-40:to-desolace",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Run from Sun Rock Retreat through the Charred Vale and south into Desolace, then south-west to the tower of Ethel Rethor (level ~31.9). Naga (32-33) stand around it: come from the east and fight only what blocks the way."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Azore Aldamort (at the tower, 38.9, 27.2): accept Sceptre of Light."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rackmore's Log (on the shore, 36.1, 30.4): accept Claim Rackmore's Treasure!."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 38.88,
+      "y": 27.16,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5741,
+     "label": "Sceptre of Light"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 36.07,
+      "y": 30.41,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6161,
+     "label": "Claim Rackmore's Treasure!"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5741",
+     "label": "Wowhead quest 5741 (Sceptre of Light)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6161",
+     "label": "Wowhead quest 6161 (Claim Rackmore's Treasure!)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 11
+  },
+  {
+   "id": "horde-20-40:fp-6726",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Run south along the coast. Town stop 10, Shadowprey Village (level ~31.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thalon (flight master, 21.6, 74.1): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Aka'rai (25.3, 67.0): accept Hate the Hatefury."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Roon Wildmane (25.1, 72.3): accept Hunting in Stranglethorn."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mai'Lahii (22.6, 72.0): accept Clam Bait."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wulan (26.2, 69.7) sells the Expert Cookbook, if you cook. Other Fish to Fry needs level 32: take it on your second visit."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 21.6,
+      "y": 74.13,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Shadowprey Village flight path",
+     "place": "Shadowprey Village"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 25.32,
+      "y": 67.05,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97265,
+     "label": "Hate the Hatefury"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 25.05,
+      "y": 72.27,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5763,
+     "label": "Hunting in Stranglethorn"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 22.64,
+      "y": 71.97,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6142,
+     "label": "Clam Bait"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97265",
+     "label": "Wowhead quest 97265 (Hate the Hatefury)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5763",
+     "label": "Wowhead quest 5763 (Hunting in Stranglethorn)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6142",
+     "label": "Wowhead quest 6142 (Clam Bait)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "horde-20-40:turnin-1432",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Run east, north of the Kodo Graveyard (its vultures are 35-37). Town stop 11, Ghost Walker Post (level ~31.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Takata Steelblade (52.6, 54.4): turn in Alliance Relations. Accept Alliance Relations, Befouled by Satyr."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Maurin Bonesplitter (52.2, 53.4): turn in Alliance Relations. Accept The Burning of Spirits."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gurda Wildmane (56.3, 59.7): accept Carved Centaur Totems."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave Khan Dez'hepah (35) at Felgur Twocuts for now. You come back for him at level 33."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 52.57,
+      "y": 54.39,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1432,
+     "label": "Alliance Relations"
+    },
+    {
+     "type": "accept",
+     "questId": 1433,
+     "label": "Alliance Relations"
+    },
+    {
+     "type": "accept",
+     "questId": 1434,
+     "label": "Befouled by Satyr"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 52.25,
+      "y": 53.44,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1433,
+     "label": "Alliance Relations"
+    },
+    {
+     "type": "accept",
+     "questId": 1435,
+     "label": "The Burning of Spirits"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 56.29,
+      "y": 59.68,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93225,
+     "label": "Carved Centaur Totems"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1432",
+     "label": "Wowhead quest 1432 (Alliance Relations)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1433",
+     "label": "Wowhead quest 1433 (Alliance Relations)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1434",
+     "label": "Wowhead quest 1434 (Befouled by Satyr)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1435",
+     "label": "Wowhead quest 1435 (The Burning of Spirits)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=93225",
+     "label": "Wowhead quest 93225 (Carved Centaur Totems)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-30-35-plan.md",
+     "label": "Shared 30-35 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  }
+ ]
+}

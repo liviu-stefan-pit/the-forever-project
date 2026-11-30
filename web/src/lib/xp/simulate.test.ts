@@ -6,6 +6,7 @@ import {
   parseItemCounts,
   parseKillNumbers,
   simulateWalk,
+  stepForWalker,
   type SimItem,
   type SimNpc,
   type SimQuest,
@@ -23,7 +24,7 @@ function step(id: string, extra: Partial<Step> = {}): Step {
     conditions: [],
     sources: SRC,
     verified: true,
-    routes: ["balanced", "speedrun"],
+    routes: ["balanced"],
     ...extra,
   };
 }
@@ -284,5 +285,28 @@ describe("parseKillNumbers / creatureKillCount", () => {
         { id: 3216, name: "Neeru Fireblade", friendly: "H" },
       ),
     ).toBe(0);
+  });
+});
+
+describe("stepForWalker", () => {
+  const quests = new Map([
+    [1, { id: 1, level: 5, reqLevel: 1, races: 32 }],
+    [2, { id: 2, level: 5, reqLevel: 1, races: 8589934770 }],
+    [3, { id: 3, level: 5, reqLevel: 1, classes: 128 }],
+  ]);
+  const base = { id: "p:a", n: 1, tags: {}, text: [], conditions: [] };
+  const turnins = (...ids: number[]) => ids.map((questId) => ({ type: "turnin" as const, questId, label: "" }));
+
+  it("drops quests the walked character cannot take and keeps the rest of the stop", () => {
+    expect(stepForWalker({ ...base, actions: turnins(1, 2, 3) }, "Orc", quests)?.actions).toEqual(turnins(2));
+    expect(stepForWalker({ ...base, actions: turnins(1, 2) }, "Tauren", quests)?.actions).toEqual(turnins(1, 2));
+  });
+
+  it("skips optional steps and other classes' or races' steps", () => {
+    const a = turnins(2);
+    expect(stepForWalker({ ...base, tags: { optional: true }, actions: a }, "Orc", quests)).toBeUndefined();
+    expect(stepForWalker({ ...base, classes: ["Mage"], actions: a }, "Orc", quests)).toBeUndefined();
+    expect(stepForWalker({ ...base, filter: { any: [[{ race: "Troll" }]] }, actions: a }, "Orc", quests)).toBeUndefined();
+    expect(stepForWalker({ ...base, filter: { any: [[{ race: "Troll", not: true }]] }, actions: a }, "Orc", quests)).toBeDefined();
   });
 });

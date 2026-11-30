@@ -26,22 +26,13 @@ describe("findDuplicateTurnIns", () => {
     ];
     const d = findDuplicateTurnIns(packs, "balanced");
     expect(d).toEqual([{ route: "balanced", questId: 193, crossPack: true, packs: [{ pack: "horde-20-40-07-swamp-riverglades", steps: ["a:1"] }, { pack: "horde-40-60-01-riverglades-stv", steps: ["b:1"] }] }]);
-    expect(() => assertNoDuplicateTurnIns(packs)).toThrow(/2 quest\(s\)|1 quest\(s\)/);
-    expect(() => assertNoDuplicateTurnIns(packs)).toThrow(/\[balanced\] quest 193 turned in by horde-20-40-07-swamp-riverglades \(a:1\) and horde-40-60-01-riverglades-stv \(b:1\)[\s\S]*\[speedrun\] quest 193/);
+    expect(() => assertNoDuplicateTurnIns(packs)).toThrow(/1 quest\(s\)/);
+    expect(() => assertNoDuplicateTurnIns(packs)).toThrow(/\[balanced\] quest 193 turned in by horde-20-40-07-swamp-riverglades \(a:1\) and horde-40-60-01-riverglades-stv \(b:1\)/);
   });
 
   it("fails on a within-pack duplicate too", () => {
-    const d = findDuplicateTurnIns([{ id: "p", steps: [step("p:1", 7), step("p:2", 7)] }], "speedrun");
-    expect(d).toEqual([{ route: "speedrun", questId: 7, crossPack: false, packs: [{ pack: "p", steps: ["p:1", "p:2"] }] }]);
-  });
-
-  it("uses schema route membership (routes; bonus → balanced only)", () => {
-    const split = [{ id: "a", steps: [step("a:1", 9, { routes: ["balanced"] })] }, { id: "b", steps: [step("b:1", 9, { routes: ["speedrun"] })] }];
-    expect(findDuplicateTurnIns(split, "balanced")).toEqual([]);
-    expect(findDuplicateTurnIns(split, "speedrun")).toEqual([]);
-    const bonus = [{ id: "a", steps: [step("a:1", 9, { bonus: { questIds: [9], xp: 1, why: "" } })] }, { id: "b", steps: [step("b:1", 9)] }];
-    expect(findDuplicateTurnIns(bonus, "balanced")).toHaveLength(1);
-    expect(findDuplicateTurnIns(bonus, "speedrun")).toEqual([]);
+    const d = findDuplicateTurnIns([{ id: "p", steps: [step("p:1", 7), step("p:2", 7)] }], "balanced");
+    expect(d).toEqual([{ route: "balanced", questId: 7, crossPack: false, packs: [{ pack: "p", steps: ["p:1", "p:2"] }] }]);
   });
 
   it("does not report mutually exclusive alternatives", () => {
@@ -87,7 +78,7 @@ describe("findDuplicateTurnIns", () => {
   it("mirrors stepRoutes / dungeonMode from src/state/visibility.ts", () => {
     const samples = [
       step("a", 1),
-      step("b", 1, { routes: ["speedrun"] }),
+      step("b", 1, { routes: ["balanced"] }),
       step("c", 1, { bonus: { questIds: [1], xp: 1, why: "" } }),
       step("d", 1, { dungeon: { name: "x" } }),
       step("e", 1, { dungeonsOff: true }),

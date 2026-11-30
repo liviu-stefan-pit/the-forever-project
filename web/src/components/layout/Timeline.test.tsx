@@ -9,7 +9,7 @@ import { Timeline } from "./Timeline";
 const index: GuideIndex = {
   generatedAt: "t",
   brackets: [{ label: "1-12", guides: ["tirisfal-1-12", "silverpine-11-15", "barrens-12-20"] }],
-  starts: [{ race: ["Scourge"], label: "Tirisfal", firstGuide: "tirisfal-1-12" }],
+  starts: [{ race: ["Scourge"], label: "Tirisfal", firstGuide: "tirisfal-1-12" }, { race: ["Orc"], label: "Durotar", firstGuide: "durotar-1-12" }],
   entries: [
     { slug: "tirisfal-1-12", stepIds: [], stepCount: 0, status: "play-tested" },
     { slug: "silverpine-11-15", stepIds: [], stepCount: 0 },
@@ -26,7 +26,7 @@ vi.mock("../../data/hooks", async () => {
   };
 });
 
-function render(routeStyle: "speedrun" | "balanced") {
+function render(routeStyle: "balanced") {
   return renderToStaticMarkup(
     createElement(
       MemoryRouter,
@@ -39,19 +39,24 @@ function render(routeStyle: "speedrun" | "balanced") {
   );
 }
 
-describe("Timeline Silverpine row", () => {
-  it("dims Silverpine and labels it Balanced on speedrun, but keeps it clickable", () => {
-    const markup = render("speedrun");
-    expect(markup).toContain('href="/guide/silverpine-11-15"');
-    expect(markup).toMatch(/href="\/guide\/silverpine-11-15"[^>]*>[\s\S]*Balanced/);
-    expect(markup).toContain("opacity-55");
+describe("Timeline line", () => {
+  it("draws the other start as a branch that joins the line", () => {
+    const markup = render("balanced");
+    expect(markup.match(/data-testid="timeline-merge"/g)).toHaveLength(1);
+    const at = (s: string) => markup.indexOf(s);
+    expect(at('href="/guide/durotar-1-12"')).toBeGreaterThan(at('href="/guide/silverpine-11-15"'));
+    expect(at('data-testid="timeline-merge"')).toBeGreaterThan(at('href="/guide/durotar-1-12"'));
+    expect(at('href="/guide/barrens-12-20"')).toBeGreaterThan(at('data-testid="timeline-merge"'));
+    // Level 10 comes after the other 1-12 starts have joined, 20 after the Barrens.
+    expect(at('data-testid="timeline-merge"')).toBeLessThan(at("Level 10<"));
+    expect(at("Level 20<")).toBeGreaterThan(at('href="/guide/barrens-12-20"'));
   });
 
-  it("renders Silverpine like any other guide on balanced", () => {
+  it("has one mark per ten levels and no level sections", () => {
     const markup = render("balanced");
-    expect(markup).toContain('href="/guide/silverpine-11-15"');
-    expect(markup).not.toMatch(/href="\/guide\/silverpine-11-15"[^>]*>[\s\S]*Balanced/);
-    expect(markup).not.toContain("opacity-55");
+    expect(markup.match(/data-testid="timeline-level"/g)).toHaveLength(6);
+    expect(markup).not.toContain("Race start");
+    expect(markup).not.toMatch(/Lv \d/);
   });
 });
 

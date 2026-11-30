@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { dataOf, useQuests } from "../data/hooks";
 import { loadGuideIndex, loadQuestSteps, peekLoadedGuides, subscribe } from "../data/loader";
 import { ProfileApiContext, type ProfileApi } from "./profile";
-import { createMemoryStorage, createProfileEngine, STORAGE_KEY, type ProfileEngine, type StorageLike } from "./profileStore";
-import { EngineContext, ProgressContext, useEngine, type ProgressStore } from "./progress";
-import { VisibilityContext, createProfileEvaluator, useVisibility, type VisibilityEvaluator } from "./visibility";
-import type { RaceKey } from "../data/schema";
+import { createMemoryStorage, createProfileEngine, hidesGrey, STORAGE_KEY, type ProfileEngine, type StorageLike } from "./profileStore";
+import { EngineContext, ProgressContext, type ProgressStore } from "./progress";
+import { VisibilityContext, createProfileEvaluator, type VisibilityEvaluator } from "./visibility";
+import { startOf } from "../lib/routeChains";
+import { isGreyStep } from "../lib/hideQuests";
 import { requestPersistentStorage } from "./persistStorage";
 
 function browserStorage(): StorageLike {
@@ -18,14 +19,18 @@ function browserStorage(): StorageLike {
   }
 }
 
-/** The active profile's live visibility rules. `race` replaces the profile's race (another race's guide, read for reference). */
-function engineEvaluator(engine: ProfileEngine, race?: RaceKey): VisibilityEvaluator {
+/** The active profile's live visibility rules. */
+function engineEvaluator(engine: ProfileEngine): VisibilityEvaluator {
   return createProfileEvaluator({
     get race() {
-      return race ?? engine.progressProfile().race;
+      return engine.progressProfile().race;
     },
     get cls() {
       return engine.progressProfile().cls;
+    },
+    get start() {
+      const p = engine.progressProfile();
+      return startOf(p.race, p.options.start);
     },
     get routeStyle() {
       return engine.routeStyle;
@@ -42,46 +47,16 @@ function engineEvaluator(engine: ProfileEngine, race?: RaceKey): VisibilityEvalu
     get hideDone() {
       return engine.progressProfile().options.hideDone;
     },
+    get hideGrey() {
+      return hidesGrey(engine.progressProfile());
+    },
+    isGrey: (step) => isGreyStep(step, engine.progressProfile(), engine.questCatalog()),
     isDone: (id) => engine.isDone(id),
     stepStatus: (step) => engine.stepStatus(step),
     get revision() {
       return engine.revision();
     },
   });
-}
-
-/**
- * Reading another race's starting guide: steps hidden only by the race filter are shown as if the
- * character were `race`, so the route, map and quests are there. Everything else (class, route style,
- * dungeons, done) still follows the profile. `race` undefined → children get the normal rules.
- */
-export function RacePreviewVisibility({ race, children }: { race: RaceKey | undefined; children: ReactNode }) {
-  const engine = useEngine();
-  const base = useVisibility();
-  const vis = useMemo<VisibilityEvaluator | null>(() => {
-    if (!race || !engine) return null;
-    const alt = engineEvaluator(engine, race);
-    return {
-      step(step) {
-        const r = base.step(step);
-        return r.visible || r.reason !== "filter" ? r : alt.step(step);
-      },
-      line(filter) {
-        return base.line(filter) || alt.line(filter);
-      },
-      get key() {
-        return `${base.key}|as:${race}`;
-      },
-      get layoutKey() {
-        return `${base.layoutKey}|as:${race}`;
-      },
-      get rulesKey() {
-        return `${base.rulesKey}|as:${race}`;
-      },
-    };
-  }, [race, engine, base]);
-  if (!vis) return <>{children}</>;
-  return <VisibilityContext.Provider value={vis}>{children}</VisibilityContext.Provider>;
 }
 
 export function ProfileProgressProvider({ children }: { children: ReactNode }) {
@@ -125,7 +100,7 @@ export function ProfileProgressProvider({ children }: { children: ReactNode }) {
     let alive = true;
     loadQuestSteps().then((map) => {
       if (!alive) return;
-      engine.setStepsForQuest((qid) => map.get(qid) ?? []);
+      engine.setStepsForQuest((qid) => map.get(qid) ?? [], map);
     });
     return () => {
       alive = false;
@@ -189,7 +164,6 @@ export function ProfileProgressProvider({ children }: { children: ReactNode }) {
       get routeStyle() {
         return engine.routeStyle;
       },
-      setRouteStyle: (style) => engine.setRouteStyle(style),
     }),
     [engine],
   );

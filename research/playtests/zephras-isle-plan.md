@@ -8,6 +8,8 @@ Playtest 3 (§9): levels 9 → 14, segments 03–07, from the Valanaar arrival t
 
 **Status (2026-11-27): the pack is play-tested end to end for Shaman, levels 1 → 14.** Every step the Shaman played is `verified`. Other classes' class-quest steps (Warrior, Druid and the other level-2 intros) and the Strange Hermit side chain were not seen in the log and stay unverified.
 
+**One route (2026-11-30):** Speedrun and Balanced are gone. §10 is the current decision record and replaces §3 "Speedrun vs Balanced", the two-route wording in §7 and §9, and all of §9.7. Their measurements still stand.
+
 ---
 
 ## 1. What the log shows
@@ -405,3 +407,74 @@ The first version had both routes finish the story at 14. That was wrong: island
 - The guide has no authored sections (they're split by zone), so "Extended" is a segment file, an intro step and a tag on every step. A real titled section in the reader would need `build-data` to carry segment titles into `sections` and the reader to show them.
 - The XP sim counts optional steps on Balanced, so the guide's Balanced levels after the exit include Extended. Changing that would shift every pack that uses `tags.optional` (hundreds of steps), so it's left as is.
 - pack.json: title "Zephras Isle 1-13 (Horde Skyborne)", levels [1, 13]. The play-test itself covered 1–14 (`playtested.levels`).
+
+---
+
+## 10. One route (2026-11-30)
+
+### 10.1 What changed and why
+
+- **One exit, at 14.** The old exits (10.4 and 13.1) are gone, and so is `leave-zephras-balanced`: its only job was the 13.1 exit. `leave-zephras` is now the only one.
+- **Extended split.** A Firm Response to The Inner Sanctum is on the route. Confront Lorthuna, its hand-ins (188) and The Earthen Ring (194) are optional ("Finale").
+- **Strange Hermit moved onto the route** (was optional, all in one step). It is taken before the Ban'aethal ruins (`hermit-accept`, new) and handed in on the way to the lake (`w2-93159-1`, same place as before). Free the Hollows wants 10 of the Wind Hollows the playtest killed 28 of anyway. Our item data calls the drop Zephyrseed (item 257128, object 613238). The quest text says Shadowgale Acorns. Same quest, 16+ spawns on the path.
+- **Fishing** (`fishing-shendar`) is optional: about 40 XP/min.
+- **Race locks** from quest data: The Gift of Skysight (92598), Falling With Style (92474), Shaman Call of Fire (cof-1 to cof-7, 97243 and on), Warrior 94003 and Druid 94006/94638 are Skyborne only. The first two are filtered per line inside their town stops, so the play-tested steps stay whole. The Grand Skyseer (92700) and Confront Lorthuna (92646) say "Tauren only" (32) in our data, but the Skyborne playtest took both, so the value is wrong and they have **no** filter.
+- The filler lines in 161 and 164 (Druid, Warrior) now say what to kill.
+- **New after the landing:** `skywatcher-plateau` and `to-the-barrens`.
+
+### 10.2 Why The Inner Sanctum is the cut
+
+| Block | XP/min measured | Verdict |
+|---|---|---|
+| A Firm Response | ~100 | route: it opens everything below |
+| East Pylon (6 quests) | 155 | route: opens the cult chain |
+| Turncoat, Assassins, Unfortunate News | 327 | route |
+| Cult's True Plans, Desperate Times, Prepare for Battle | ~180 | route |
+| Making Our Move, The Inner Sanctum | 185–240 (grouped) | route: no elites, gets you to 14 |
+| Confront Lorthuna, Fate of Zephras, What Comes Next, The Earthen Ring | 1,455 + 90 XP, about 12 min with the portal, the fight and the hand-ins: ~130 | **optional**: level 13 elite, done in a group, not needed for 14 |
+
+The line from A Firm Response to The Inner Sanctum pays about 200 XP/min, the same as our *estimate* for on-level grinding on the mainland (200–220, §9.3) and below the Barrens model (230–290 corrected, §9.7). So leaving at 13 may be a few minutes faster. It stays because Barrens entry B starts at 14 and the alternative is grinding 1–1.5 levels.
+
+### 10.3 Sim levels
+
+The level baked into the guide counts every class's steps and the optional ones together (14.33 at exit), which nobody can reach. These are walked per character, without optional steps:
+
+| Hub | Skyborne Shaman | Any other race/class without class quests (Mage shown) |
+|---|---|---|
+| Thendal stop 4 | 5.89 | 5.61 |
+| Shen'dar stop 1 / 4 / 5 | 6.35 / 8.62 / 9.23 | 6.13 / 8.50 / 9.14 |
+| Valanaar stop 1 / 2 | 9.52 / 10.45 | 9.44 / 10.39 |
+| Valanaar stop 3 | 12.86 | 12.49 |
+| Cult (174) | 13.68 | 13.36 |
+| **Exit, after The Inner Sanctum** | **14.02** | **13.70** (non-Skyborne the same within 0.02) |
+| Exit with the Finale | 14.14 | 13.84 |
+
+Skyborne Warrior 13.78 and Druid 13.85 at the exit, without optional steps. Barrens floor (12) is passed by everyone.
+
+**The sim is low here, and the playtest says by how much.** It counts one kill per dropped item. The measured drop rates (§7, §9.5) are 28 Wind Hollows for 10, 19 Galestriders for 7, 19 Stormcallers for 10, 18 bandits, 13 Crawlers for 6, 20 Brawlers for 10. Net of the 10 Wind Hollows the sim counts twice with the hermit, that is about +3,000 XP, or 0.3 of a level. Check: the old route's Shaman sim was 12.61 at stop 3 and the playtest was 13.0. So expect about 14.3 for a Shaman and **about 13.95–14.0 for everyone else**. Step 186 has the "kill until 14" line: none for a Shaman, about 10 kills (55–75 XP each) for others. If the sim were exact it would be about 50 (3,400 XP), over the style limit of 40. In that case the optional Finale covers it.
+
+### 10.4 Spikes left (8, all false hits)
+
+| Step | Line | Why it is fine |
+|---|---|---|
+| 056 (×3) | Illaya Amberwind 20, Coriella Calmbreeze 10 | friendly quest giver and innkeeper you talk to |
+| 110 (×2) | Ayessa Dawnsinger 9999, Riaani Nightwind 12 | friendly quest givers you listen to |
+| 174 (×3) | Valennia Stormfist 20, Ayessa and Elaadrin Evengale 9999 | friendly: Desperate Times is three conversations |
+
+The three on 174 were hidden before only because the step was optional. Every real mob is at most player + 1 in the log. The two deaths were a fall and a double pull, not a level spike.
+
+### 10.5 Not verified
+
+- The Strange Hermit steps. If he isn't there, everyone loses 1,590 XP (0.15 of a level).
+- Hearth to Valanaar, the skycutter ride, the walk from Skywatcher Plateau to Thunder Bluff and on. The landing comes from quest 98517 ("Skywatcher Plateau, northwest of Thunder Bluff") and Alaana's spawn. The dock in Valanaar has no coordinates in our data.
+- Making Our Move and The Inner Sanctum solo: the log is grouped after death 2.
+- Non-Skyborne and non-Shaman play of the whole island.
+- Hunter's Taming the Beast (94007, §5 item 10) is still not in the route.
+
+### 10.6 Hand-over notes
+
+- **Barrens entry B:** the player arrives **on foot from Mulgore through Camp Taurajo**, at 14.0–14.3 (worst case 13.7), and runs north to the Crossroads. They have flight paths for **Thunder Bluff (Tal)** and **Camp Taurajo (Omusa)**, so `barrens-12-20` should treat its Omusa step as already done. They don't have the Crossroads path, and the hearth is in **Valanaar**, so setting it at the Crossroads matters.
+- **Quests carried:** none. The optional Earthen Ring is handed in at the landing.
+- Skyborne can take Welcome to Azeroth (95350, 680 XP, to Thrall) from Alaana at the landing. Not taken: Orgrimmar is off the line. A Barrens trip to Orgrimmar could pick it up only if it were accepted here.
+- **Outside this folder:** `web/src/lib/routeChains.ts` still describes the old hand-in as the end of the pack (comment text only). `web/scripts/level-spikes.ts` could skip friendly NPCs, which would clear all 8 lines.
+- `content/questie-db`: 92700 and 92646 have races 32. They should be 8589934770 (Horde).

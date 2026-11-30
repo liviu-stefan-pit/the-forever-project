@@ -64,6 +64,27 @@ export function followUps(id: number, quests: QuestLookup | undefined): number[]
   return out;
 }
 
+/**
+ * An open quest that is grey for the character. Class quests don't count, and neither does a quest
+ * whose chain (through other grey quests) reaches one that is not grey.
+ */
+export function isGreyQuest(id: number, profile: Profile, quests: QuestLookup | undefined): boolean {
+  const level = profile.level;
+  const info = lookupQuest(quests, id);
+  if (!level || !info || !hasQuestLevel(info.level)) return false;
+  // Class quests teach spells and totems, but a level 1 class letter is only a hello to the trainer.
+  if (isClassQuest(info) && info.level > 1) return false;
+  if (questDifficulty(info.level, level) !== "grey" || questState(profile, id, quests) !== "open") return false;
+  const seen = new Set([id]);
+  let next = info.next !== undefined ? lookupQuest(quests, info.next) : undefined;
+  while (next && !seen.has(next.id)) {
+    if (hasQuestLevel(next.level) && questDifficulty(next.level, level) !== "grey") return false;
+    seen.add(next.id);
+    next = next.next !== undefined ? lookupQuest(quests, next.next) : undefined;
+  }
+  return true;
+}
+
 export interface CatchUpPlan {
   /** Every quest considered. */
   all: number[];
@@ -81,7 +102,6 @@ export interface CatchUpPlan {
  */
 export function catchUpPlanFor(questIds: Iterable<number>, profile: Profile, quests: QuestLookup | undefined): CatchUpPlan {
   const plan: CatchUpPlan = { all: [], done: [], inLog: [], skipped: [], grey: [] };
-  const level = profile.level;
   const seen = new Set<number>();
   for (const id of questIds) {
     if (seen.has(id)) continue;
@@ -93,11 +113,7 @@ export function catchUpPlanFor(questIds: Iterable<number>, profile: Profile, que
     if (st === "done") plan.done.push(id);
     else if (st === "log") plan.inLog.push(id);
     else if (st === "skipped") plan.skipped.push(id);
-    else if (level && info && hasQuestLevel(info.level) && questDifficulty(info.level, level) === "grey" && !isClassQuest(info)) {
-      const next = info.next !== undefined ? lookupQuest(quests, info.next) : undefined;
-      if (next && hasQuestLevel(next.level) && questDifficulty(next.level, level) !== "grey") continue;
-      plan.grey.push(id);
-    }
+    else if (isGreyQuest(id, profile, quests)) plan.grey.push(id);
   }
   return plan;
 }
@@ -112,7 +128,7 @@ export function catchUpPlan(steps: readonly Step[], profile: Profile, quests: Qu
 }
 
 /**
- * Every quest on a character's route: the guides of its chain on both Balanced and Speedrun
+ * Every quest on a character's route: the guides of its chain
  * (`chainSlugs`), found through the index's step ids and `quest-steps.json`, so no guide has to load.
  */
 export function routeQuestIds(

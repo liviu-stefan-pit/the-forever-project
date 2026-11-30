@@ -51,7 +51,7 @@ npm run build
 npm run xp:gate    # after npm run data
 ```
 
-`npm run xp:gate` runs every start (balanced and speedrun) through the XP simulator and fails if any pack
+`npm run xp:gate` walks one character per start (optional steps and other classes and races left out), so it runs every start through the XP simulator and fails if any pack
 now ends below the level the next pack starts at (with 0.5 slack), the 20–40 band ends below 39.5, or the
 route ends below 59.5. Ending higher than needed always passes. If it fails, the route lost too much XP:
 add quests or a grind step back before the hand-off it names.

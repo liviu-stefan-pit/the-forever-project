@@ -1,0 +1,1852 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-02-barrens-b",
+ "title": "Hillsbrad Foothills",
+ "steps": [
+  {
+   "id": "horde-20-40-02-barrens-b:arrive",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: Stonetalon, by the flight from Sun Rock Retreat, level ~22."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: you land in Thunder Bluff, at Tal's tower (47.0, 49.8)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: The Elder Crone and Pigments for Paints, both handed in here; Further Instructions for Ratchet. Betrayal from Within, Mahren Skyseer, Egg Hunt, Dig Rat Stew and The Sacred Flame stay in the log for later. Hearthstone at Sun Rock Retreat."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Town stop 1 in Thunder Bluff (next step)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 47.0,
+      "y": 49.83,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) NPC spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Route plan: hand-over notes"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "horde-20-40:turnin-1063",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Thunder Bluff (level ~22.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magatha Grimtotem (Elder Rise, 69.9, 30.9): turn in The Elder Crone. Accept Forsaken Aid."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Zamah (Pools of Vision, 22.8, 20.9): turn in Forsaken Aid. Accept Journey to Tarren Mill."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tah Winterhoof (54.1, 47.1): turn in Pigments for Paints."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 22 spells. Fly to Orgrimmar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 69.85,
+      "y": 30.91,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1063,
+     "label": "The Elder Crone"
+    },
+    {
+     "type": "accept",
+     "questId": 1064,
+     "label": "Forsaken Aid"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 22.81,
+      "y": 20.89,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1064,
+     "label": "Forsaken Aid"
+    },
+    {
+     "type": "accept",
+     "questId": 1065,
+     "label": "Journey to Tarren Mill"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 54.14,
+      "y": 47.05,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97538,
+     "label": "Pigments for Paints"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Orgrimmar"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1063",
+     "label": "Wowhead quest 1063 (The Elder Crone)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1064",
+     "label": "Wowhead quest 1064 (Forsaken Aid)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1065",
+     "label": "Wowhead quest 1065 (Journey to Tarren Mill)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=97538",
+     "label": "Wowhead quest 97538 (Pigments for Paints)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "horde-20-40:accept-1061",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Orgrimmar (level ~22.2): empty your bags. Rogues and Warlocks train here."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "horde-20-40:to-hillsbrad",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "With dungeons on: take your Ragefire Chasm quests before you leave town."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 1,
+   "dungeon": {
+    "name": "Ragefire Chasm",
+    "instanceId": 389,
+    "levels": [
+     13,
+     18
+    ]
+   }
+  },
+  {
+   "id": "horde-20-40:fp-3310",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Doras (45.1, 63.9): take the flight path if you don't have it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Orgrimmar flight path",
+     "place": "Orgrimmar"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 1,
+   "dungeon": {
+    "name": "Ragefire Chasm",
+    "instanceId": 389,
+    "levels": [
+     13,
+     18
+    ]
+   }
+  },
+  {
+   "id": "horde-20-40:fp-4551",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Take the zeppelin from the tower outside Orgrimmar to Tirisfal and walk into Undercity."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Michael Garrett (63.3, 48.6): take the flight path. You fly back here at the end of this block."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "fly",
+     "label": "Zeppelin to Tirisfal Glades"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 63.25,
+      "y": 48.56,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Undercity flight path",
+     "place": "Undercity"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "horde-20-40:fp-2226",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Leave through the sewers and run south on the Silverpine road. No quest stops here."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Karos Razok (The Sepulcher, beside the road, 45.6, 42.6): take the flight path if you don't have it. Undead can fly here from Undercity."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 45.62,
+      "y": 42.6,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "The Sepulcher flight path",
+     "place": "The Sepulcher"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "horde-20-40:complete-1740-sfk",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Shadowfang Keep: loot the Large Soran'ruk Fragment from a Shadowfang Darksoul."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1421,
+      "x": 44.8,
+      "y": 67.8,
+      "zone": "Silverpine Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1740,
+     "label": "The Orb of Soran'ruk"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1740",
+     "label": "Wowhead quest 1740 (The Orb of Soran'ruk)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25,
+   "classes": [
+    "Warlock"
+   ],
+   "dungeon": {
+    "name": "Shadowfang Keep",
+    "instanceId": 209,
+    "levels": [
+     22,
+     30
+    ]
+   }
+  },
+  {
+   "id": "horde-20-40:turnin-1065",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Follow the road south-east into Hillsbrad and on to the north-east. Town stop 3, Tarren Mill (level ~22.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zarise (flight master, 60.1, 18.6): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Lydon (61.4, 19.1): turn in Journey to Tarren Mill. Accept Blood of Innocents, Elixir of Suffering, Elixir of Pain."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krusk (63.2, 20.7): accept The Rescue."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Darthalia (62.3, 20.5): accept Battle of Hillsbrad."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED (62.6, 20.8): accept WANTED: Syndicate Personnel."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 60.14,
+      "y": 18.62,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Tarren Mill flight path",
+     "place": "Tarren Mill"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 61.44,
+      "y": 19.06,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1065,
+     "label": "Journey to Tarren Mill"
+    },
+    {
+     "type": "accept",
+     "questId": 1066,
+     "label": "Blood of Innocents"
+    },
+    {
+     "type": "accept",
+     "questId": 496,
+     "label": "Elixir of Suffering"
+    },
+    {
+     "type": "accept",
+     "questId": 501,
+     "label": "Elixir of Pain"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 63.24,
+      "y": 20.66,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 498,
+     "label": "The Rescue"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 62.33,
+      "y": 20.45,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 527,
+     "label": "Battle of Hillsbrad"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 62.63,
+      "y": 20.75,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 549,
+     "label": "WANTED: Syndicate Personnel"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1065",
+     "label": "Wowhead quest 1065 (Journey to Tarren Mill)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1066",
+     "label": "Wowhead quest 1066 (Blood of Innocents)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=496",
+     "label": "Wowhead quest 496 (Elixir of Suffering)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=501",
+     "label": "Wowhead quest 501 (Elixir of Pain)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=498",
+     "label": "Wowhead quest 498 (The Rescue)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=527",
+     "label": "Wowhead quest 527 (Battle of Hillsbrad)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=549",
+     "label": "Wowhead quest 549 (WANTED: Syndicate Personnel)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-20-40:complete-498",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 1, Durnholde Keep (66-84, 38-50), level ~22.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED: Syndicate Personnel: 10 Rogues (21-22) and 10 Watchmen (20-21) around 75, 45."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Blood of Innocents: 5 Vials of Innocent Blood from Shadow Mages (21-22)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Rescue: open the balls and chains of Drull and Tog'thar (79.8, 39.7 and 75.3, 41.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave Lord Tomas (24) unless you can pull him alone."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 22.6 (about 41 kills on the Syndicate here). The camp has 94 spawn points."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 75,
+      "y": 45,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 549,
+     "label": "WANTED: Syndicate Personnel"
+    },
+    {
+     "type": "complete",
+     "questId": 1066,
+     "label": "Blood of Innocents"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 79.79,
+      "y": 39.65,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 75.33,
+      "y": 41.5,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 498,
+     "label": "The Rescue"
+    },
+    {
+     "type": "xp",
+     "level": 22,
+     "label": "Leave at level 22.6. Kill Syndicate Rogue until then; skip it if you are already there.",
+     "mobId": 2260,
+     "mobName": "Syndicate Rogue",
+     "mobLevel": 22,
+     "extra": 16380
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=549",
+     "label": "Wowhead quest 549 (WANTED: Syndicate Personnel)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1066",
+     "label": "Wowhead quest 1066 (Blood of Innocents)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=498",
+     "label": "Wowhead quest 498 (The Rescue)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 22
+  },
+  {
+   "id": "horde-20-40:turnin-1066",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Tarren Mill (level ~22.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Lydon (61.4, 19.1): turn in Blood of Innocents. Accept Return to Thunder Bluff."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krusk (63.2, 20.7): turn in The Rescue."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Darthalia (62.3, 20.5): turn in WANTED: Syndicate Personnel."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 61.44,
+      "y": 19.06,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1066,
+     "label": "Blood of Innocents"
+    },
+    {
+     "type": "accept",
+     "questId": 1067,
+     "label": "Return to Thunder Bluff"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 63.24,
+      "y": 20.66,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 498,
+     "label": "The Rescue"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 62.33,
+      "y": 20.45,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 549,
+     "label": "WANTED: Syndicate Personnel"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1066",
+     "label": "Wowhead quest 1066 (Blood of Innocents)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1067",
+     "label": "Wowhead quest 1067 (Return to Thunder Bluff)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=498",
+     "label": "Wowhead quest 498 (The Rescue)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=549",
+     "label": "Wowhead quest 549 (WANTED: Syndicate Personnel)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  },
+  {
+   "id": "horde-20-40:complete-527",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 2, west along the road to the Hillsbrad Fields (33-56, 31-44), level ~22.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "On the way: 10 vials of Mountain Lion Blood from Starving Mountain Lions (23-24, 50, 38), and 10 Gray Bear Tongues (Gray Bears 21-22, 50, 31) and one Creeper Ichor (Forest Moss Creepers 20-21, 54, 30; Giant ones 24-25). If the blood is slow, finish it on trip 3."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Battle of Hillsbrad: 6 Farmhands (22-23), 6 Farmers (23-24), Farmer Ray (23, 33.2, 34.8) and Farmer Getz (24, 35.2, 38.0)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 23.2 (about 39 kills on lions, bears and Giant Moss Creepers). The camp has 192 spawn points."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 50,
+      "y": 38,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 50,
+      "y": 31,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 501,
+     "label": "Elixir of Pain"
+    },
+    {
+     "type": "complete",
+     "questId": 496,
+     "label": "Elixir of Suffering"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 35,
+      "y": 38.6,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 33.22,
+      "y": 34.76,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 527,
+     "label": "Battle of Hillsbrad"
+    },
+    {
+     "type": "xp",
+     "level": 23,
+     "label": "Leave at level 23.2. Kill Starving Mountain Lion until then; skip it if you are already there.",
+     "mobId": 2384,
+     "mobName": "Starving Mountain Lion",
+     "mobLevel": 24,
+     "extra": 5880
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=501",
+     "label": "Wowhead quest 501 (Elixir of Pain)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=496",
+     "label": "Wowhead quest 496 (Elixir of Suffering)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=527",
+     "label": "Wowhead quest 527 (Battle of Hillsbrad)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "horde-20-40:turnin-527",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, Tarren Mill (level ~23.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Darthalia (62.3, 20.5): turn in Battle of Hillsbrad. Accept Battle of Hillsbrad."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deathguard Samsa (62.1, 19.7): accept Souvenirs of Death."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Apothecary Lydon (61.4, 19.1): turn in Elixir of Suffering, Elixir of Pain. Accept Elixir of Suffering, Elixir of Pain."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Umpi (next to Lydon, 61.6, 19.1): turn in Elixir of Suffering."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 62.33,
+      "y": 20.45,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 527,
+     "label": "Battle of Hillsbrad"
+    },
+    {
+     "type": "accept",
+     "questId": 528,
+     "label": "Battle of Hillsbrad"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 62.11,
+      "y": 19.7,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 546,
+     "label": "Souvenirs of Death"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 61.44,
+      "y": 19.06,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 496,
+     "label": "Elixir of Suffering"
+    },
+    {
+     "type": "turnin",
+     "questId": 501,
+     "label": "Elixir of Pain"
+    },
+    {
+     "type": "accept",
+     "questId": 499,
+     "label": "Elixir of Suffering"
+    },
+    {
+     "type": "accept",
+     "questId": 502,
+     "label": "Elixir of Pain"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 61.55,
+      "y": 19.14,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 499,
+     "label": "Elixir of Suffering"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=527",
+     "label": "Wowhead quest 527 (Battle of Hillsbrad)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=528",
+     "label": "Wowhead quest 528 (Battle of Hillsbrad)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=546",
+     "label": "Wowhead quest 546 (Souvenirs of Death)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=496",
+     "label": "Wowhead quest 496 (Elixir of Suffering)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=501",
+     "label": "Wowhead quest 501 (Elixir of Pain)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=499",
+     "label": "Wowhead quest 499 (Elixir of Suffering)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=502",
+     "label": "Wowhead quest 502 (Elixir of Pain)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "horde-20-40:complete-528",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, the fields again (29-37, 34-47), level ~23.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stanley (32.7, 35.3): turn in Elixir of Pain."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Battle of Hillsbrad: 15 Peasants (24-25, 33, 45)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Souvenirs of Death: 30 Hillsbrad Human Skulls from everyone human here."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave at level 23.85 (about 43 kills on Peasants, Farmers and Farmhands). The camp has 61 spawn points."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keep out of the town hall: Magistrate Burnside is 30."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 32.66,
+      "y": 35.32,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 502,
+     "label": "Elixir of Pain"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 33,
+      "y": 45,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 528,
+     "label": "Battle of Hillsbrad"
+    },
+    {
+     "type": "complete",
+     "questId": 546,
+     "label": "Souvenirs of Death"
+    },
+    {
+     "type": "xp",
+     "level": 23,
+     "label": "Leave at level 23.85. Kill Hillsbrad Peasant until then; skip it if you are already there.",
+     "mobId": 2267,
+     "mobName": "Hillsbrad Peasant",
+     "mobLevel": 25,
+     "extra": 24990
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=502",
+     "label": "Wowhead quest 502 (Elixir of Pain)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=528",
+     "label": "Wowhead quest 528 (Battle of Hillsbrad)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=546",
+     "label": "Wowhead quest 546 (Souvenirs of Death)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "horde-20-40:turnin-528",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, Tarren Mill (level ~23.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Darthalia (62.3, 20.5): turn in Battle of Hillsbrad. Accept Battle of Hillsbrad."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deathguard Samsa (62.1, 19.7): turn in Souvenirs of Death."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 62.33,
+      "y": 20.45,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 528,
+     "label": "Battle of Hillsbrad"
+    },
+    {
+     "type": "accept",
+     "questId": 529,
+     "label": "Battle of Hillsbrad"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 62.11,
+      "y": 19.7,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 546,
+     "label": "Souvenirs of Death"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=528",
+     "label": "Wowhead quest 528 (Battle of Hillsbrad)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=529",
+     "label": "Wowhead quest 529 (Battle of Hillsbrad)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=546",
+     "label": "Wowhead quest 546 (Souvenirs of Death)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  },
+  {
+   "id": "horde-20-40:complete-529",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 4, the smithy (29-35, 42-48), level ~24:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Be 24.25 before Verringtan (about 43 kills on Peasants 24-25 and Footmen 25-26 outside). The camp has 32 spawn points."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Battle of Hillsbrad: Blacksmith Verringtan (26, 32.1, 44.4), 4 Apprentice Blacksmiths (24-25) and the Shipment of Iron (32.0, 45.5)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "xp",
+     "level": 24,
+     "label": "Leave at level 24.25. Kill Hillsbrad Footman until then; skip it if you are already there.",
+     "mobId": 2268,
+     "mobName": "Hillsbrad Footman",
+     "mobLevel": 26,
+     "extra": 7925
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 32.11,
+      "y": 44.42,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 32.01,
+      "y": 45.45,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 529,
+     "label": "Battle of Hillsbrad"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=529",
+     "label": "Wowhead quest 529 (Battle of Hillsbrad)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 18
+  },
+  {
+   "id": "horde-20-40:accept-98094",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional: 3,000 XP for about 15 minutes of running. Stay away from Dun Garok, its dwarves are elite."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Darthalia (Tarren Mill, 62.3, 20.5): accept Scout Support."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deathstalker Masoj (south-east road, 64.0, 53.8): turn in Scout Support. Accept Valuable Vantages."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Place the three vials on the peaks (71.5, 30.4, 74.2, 73.4 and one on the ridge west of the fields)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deathstalker Masoj (same place, 64.0, 53.8): turn in Valuable Vantages."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 62.33,
+      "y": 20.45,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 98094,
+     "label": "Scout Support"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 64,
+      "y": 53.82,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98094,
+     "label": "Scout Support"
+    },
+    {
+     "type": "accept",
+     "questId": 98095,
+     "label": "Valuable Vantages"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 71.52,
+      "y": 30.38,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 74.24,
+      "y": 73.36,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98095,
+     "label": "Valuable Vantages"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 64,
+      "y": 53.82,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98095,
+     "label": "Valuable Vantages"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98094",
+     "label": "Wowhead quest 98094 (Scout Support)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=98095",
+     "label": "Wowhead quest 98095 (Valuable Vantages)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
+  },
+  {
+   "id": "horde-20-40:turnin-529",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 7, Tarren Mill (level ~24.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Darthalia (62.3, 20.5): turn in Battle of Hillsbrad. Stop the chain here: the next targets are level 30. Skip Dangerous! too (Miner Hackett is 29)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Skip Elixir of Agony: the Mudsnout shamans are 27-28."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fly to Undercity."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1424,
+      "x": 62.33,
+      "y": 20.45,
+      "zone": "Hillsbrad Foothills",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 529,
+     "label": "Battle of Hillsbrad"
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Undercity"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=529",
+     "label": "Wowhead quest 529 (Battle of Hillsbrad)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "horde-20-40:turnin-513",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "With dungeons on, Undercity, the Apothecarium (48.8, 69.3): finish your pickups here."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 48.82,
+      "y": 69.28,
+      "zone": "Undercity",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2,
+   "dungeon": {
+    "name": "Scarlet Monastery",
+    "instanceId": 189,
+    "levels": [
+     26,
+     45
+    ]
+   }
+  },
+  {
+   "id": "horde-20-40:forever-extras-hillsbrad",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Undercity: run what you want from here, turn it in, then take the zeppelin."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 63.25,
+      "y": 48.56,
+      "zone": "Undercity",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2,
+   "dungeon": {
+    "name": "Scarlet Monastery",
+    "instanceId": 189,
+    "levels": [
+     26,
+     45
+    ]
+   }
+  },
+  {
+   "id": "horde-20-40-02-barrens-b:back-to-kalimdor",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "From Undercity walk to the zeppelin tower and sail back to Orgrimmar. Train your level 24 spells, then fly to Ratchet."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Ratchet"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  }
+ ]
+}

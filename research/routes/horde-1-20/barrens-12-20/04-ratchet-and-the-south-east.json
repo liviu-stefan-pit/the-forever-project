@@ -1,0 +1,999 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "barrens-12-20",
+ "title": "Ratchet again and the south-east",
+ "steps": [
+  {
+   "id": "barrens-12-20:037",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Ratchet (level 16.2). Fly there."
+      }
+     ],
+     "filter": {
+      "any": [
+       [
+        {
+         "start": "durotar-1-12"
+        }
+       ],
+       [
+        {
+         "start": "mulgore-1-12"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Ratchet (level 16.2). Walk the road east: you don't know its flight path yet."
+      }
+     ],
+     "filter": {
+      "any": [
+       [
+        {
+         "start": "zephras-isle"
+        }
+       ],
+       [
+        {
+         "start": "tirisfal-1-12"
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "segments": [
+      {
+       "t": "Bragok (63.1, 37.2): get the flight path if you don't have it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sputtervalve (63.0, 37.2): accept Samophlange."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mebok Mizzyrix (62.4, 37.6): accept Raptor Horns."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Dizzywig (63.4, 38.5): accept Miner's Fortune."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brewmaster Drohn (62.3, 38.4): turn in Chen's Empty Keg. Accept Chen's Empty Keg. Tusks and kidneys come from any lion or plainstrider you pass, the horn from a Stormsnout in the south."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave the pirate quests here: they pay less than the trips ahead."
+      }
+     ],
+     "filter": {
+      "any": [
+       [
+        {
+         "start": "zephras-isle"
+        }
+       ],
+       [
+        {
+         "start": "tirisfal-1-12"
+        }
+       ]
+      ]
+     }
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.08,
+      "y": 37.16,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.98,
+      "y": 37.22,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 894,
+     "label": "Samophlange"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.37,
+      "y": 37.62,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 865,
+     "label": "Raptor Horns"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.35,
+      "y": 38.45,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 896,
+     "label": "Miner's Fortune"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.26,
+      "y": 38.39,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 819,
+     "label": "Chen's Empty Keg"
+    },
+    {
+     "type": "accept",
+     "questId": 821,
+     "label": "Chen's Empty Keg"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=894",
+     "label": "Wowhead quest 894 (Samophlange)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=865",
+     "label": "Wowhead quest 865 (Raptor Horns)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=896",
+     "label": "Wowhead quest 896 (Miner's Fortune)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=819",
+     "label": "Wowhead quest 819 (Chen's Empty Keg)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=821",
+     "label": "Wowhead quest 821 (Chen's Empty Keg)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:w2-866-1",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Herbalists: also take Root Samples from Mebok Mizzyrix (62.4, 37.6). 8 samples from Peacebloom, Silverleaf and Earthroot you pass; hand it in with Raptor Horns."
+      }
+     ]
+    }
+   ],
+   "actions": [],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:088",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 7: the silver, the raptor nests and the Stagnant Oasis (level 16.3, mobs 14-18). From Ratchet go south-west, then work back to the Crossroads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stolen Silver: the chest at 58.0, 53.9, among Sunscale Scytheclaws (16-18)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Raptor Horns: 5 Intact Raptor Horns from the Scytheclaws, from here to the nests."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Angry Scytheclaws: loot feathers from raptors and use one on each nest (52.6, 46.1; 52.0, 46.5; 52.5, 46.6)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lost in Battle: the Beaten Corpse in front of the hut at 49.3, 50.3. Pull the Razormane Raiders (16-19) one at a time."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Stagnant Oasis: use the Dried Seeds at the Bubbling Fissure, under water in the oasis."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Top-off before the Kolkar: Scytheclaws and whatever else walks here until 16.5 (about 25)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Verog the Dervish (18): the Kolkar camp at 53.1, 41.7, next to the oasis. Clear the Marauders (15-16) first; he shows up after a few."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 58.04,
+      "y": 53.87,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3281,
+     "objective": 1,
+     "label": "Stolen Silver"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 56.0,
+      "y": 53.0,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 865,
+     "objective": 1,
+     "label": "Raptor Horns"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.6,
+      "y": 46.11,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 905,
+     "objective": 1,
+     "label": "The Angry Scytheclaws"
+    },
+    {
+     "type": "complete",
+     "questId": 905,
+     "objective": 2,
+     "label": "The Angry Scytheclaws"
+    },
+    {
+     "type": "complete",
+     "questId": 905,
+     "objective": 3,
+     "label": "The Angry Scytheclaws"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 49.33,
+      "y": 50.32,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4921,
+     "objective": 1,
+     "label": "Lost in Battle"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 55.61,
+      "y": 42.75,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 877,
+     "objective": 1,
+     "label": "The Stagnant Oasis"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 54.0,
+      "y": 45.0,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 16,
+     "extra": 8000,
+     "label": "Kill Sunscale Scytheclaws until 16.5",
+     "mobId": 3256,
+     "mobName": "Sunscale Scytheclaw",
+     "mobLevel": 18
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 53.06,
+      "y": 41.74,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 851,
+     "objective": 1,
+     "label": "Verog the Dervish"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3281",
+     "label": "Wowhead quest 3281 (Stolen Silver)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=865",
+     "label": "Wowhead quest 865 (Raptor Horns)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=905",
+     "label": "Wowhead quest 905 (The Angry Scytheclaws)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=877",
+     "label": "Wowhead quest 877 (The Stagnant Oasis)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "object",
+     "objectId": 3737,
+     "name": "Bubbling Fissure",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 55.6,
+      "y": 42.8
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=3737",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "object",
+     "objectId": 6907,
+     "name": "Blue Raptor Nest",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 52.6,
+      "y": 46.1
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=6907",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "object",
+     "objectId": 6908,
+     "name": "Yellow Raptor Nest",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 52,
+      "y": 46.5
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=6908",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "object",
+     "objectId": 6906,
+     "name": "Red Raptor Nest",
+     "at": {
+      "mapId": 1413,
+      "zone": "The Barrens",
+      "x": 52.5,
+      "y": 46.6
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/object=6906",
+       "label": "www.wowhead.com"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3256
+     ],
+     "name": "Sunscale Scytheclaw (Intact Raptor Horn)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 52.7,
+      "y": 45.7
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3256",
+       "label": "Wowhead Classic NPC 3256"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5055",
+       "label": "Wowhead Classic item 5055"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      5842
+     ],
+     "name": "Takk the Leaper (Intact Raptor Horn)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 59.6,
+      "y": 8.3
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=5842",
+       "label": "Wowhead Classic NPC 5842"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5055",
+       "label": "Wowhead Classic item 5055"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "barrens-12-20:3281-turnin",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 9, the Crossroads (level 16.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gazrog (51.9, 30.3): turn in Stolen Silver."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sergra Darkthorn (52.2, 31.0): turn in The Angry Scytheclaws. Accept Jorn Skyseer."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tonga Runetotem (52.3, 31.9): turn in The Stagnant Oasis. Accept Altered Beings."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mankrik (52.0, 31.6): turn in Lost in Battle. Accept Her Name Is Olgra, Consumed by Hatred."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.93,
+      "y": 30.32,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3281,
+     "label": "Stolen Silver"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.23,
+      "y": 31.01,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 905,
+     "label": "The Angry Scytheclaws"
+    },
+    {
+     "type": "accept",
+     "questId": 3261,
+     "label": "Jorn Skyseer"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.26,
+      "y": 31.93,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 877,
+     "label": "The Stagnant Oasis"
+    },
+    {
+     "type": "accept",
+     "questId": 880,
+     "label": "Altered Beings"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 51.95,
+      "y": 31.58,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4921,
+     "label": "Lost in Battle"
+    },
+    {
+     "type": "accept",
+     "questId": 95774,
+     "label": "Her Name Is Olgra"
+    },
+    {
+     "type": "accept",
+     "questId": 899,
+     "label": "Consumed by Hatred"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3281",
+     "label": "Wowhead quest 3281 (Stolen Silver)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=905",
+     "label": "Wowhead quest 905 (The Angry Scytheclaws)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3261",
+     "label": "Wowhead quest 3261 (Jorn Skyseer)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=877",
+     "label": "Wowhead quest 877 (The Stagnant Oasis)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=880",
+     "label": "Wowhead quest 880 (Altered Beings)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:101",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trip 8: the Lushwater Oasis (level 16.8, mobs 12-18)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Regthar Deathgate (45.3, 28.4): turn in Verog the Dervish. Accept Hezrul Bloodmark."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Altered Beings: 8 shells from Oasis Snapjaws (15-16) in the water at 46-47, 38-42. The gorge to the north (45-48, 31-36) is Wailing Caverns, with elites: stay south of it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 45.34,
+      "y": 28.41,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 851,
+     "label": "Verog the Dervish"
+    },
+    {
+     "type": "accept",
+     "questId": 852,
+     "label": "Hezrul Bloodmark"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 46.5,
+      "y": 39.9,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 880,
+     "objective": 1,
+     "label": "Altered Beings"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=880",
+     "label": "Wowhead quest 880 (Altered Beings)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      3461
+     ],
+     "name": "Oasis Snapjaw (Altered Snapjaw Shell)",
+     "mapId": 1413,
+     "zone": "The Barrens",
+     "center": {
+      "x": 47.6,
+      "y": 40.2
+     },
+     "radius": 4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3461",
+       "label": "Wowhead Classic NPC 3461"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=5098",
+       "label": "Wowhead Classic item 5098"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "horde-20-40:complete-852",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Same oasis, the Kolkar camp (level 16.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hezrul Bloodmark (19) patrols it (46.0, 41.1). Clear it from the south, and kill Kolkar and snapjaws until 17.15 before you pull him (about 30)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Regthar Deathgate (45.3, 28.4): turn in Hezrul Bloodmark. Leave Counterattack!: it ends on Warlord Krom'zar, a level 20 elite."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 45.98,
+      "y": 41.14,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 17,
+     "extra": 2655,
+     "label": "Kill Kolkar Marauders until 17.15",
+     "mobId": 3275,
+     "mobName": "Kolkar Marauder",
+     "mobLevel": 16
+    },
+    {
+     "type": "complete",
+     "questId": 852,
+     "objective": 1,
+     "label": "Hezrul Bloodmark"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 45.34,
+      "y": 28.41,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 852,
+     "label": "Hezrul Bloodmark"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=852",
+     "label": "Wowhead quest 852 (Hezrul Bloodmark)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "barrens-12-20:102",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Back at the Crossroads (level 17.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tonga Runetotem (52.3, 31.9): turn in Altered Beings."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fly to Camp Taurajo, or walk south if you have no flight path there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 52.26,
+      "y": 31.93,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 880,
+     "label": "Altered Beings"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=880",
+     "label": "Wowhead quest 880 (Altered Beings)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/barrens-plan.md",
+     "label": "Barrens route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

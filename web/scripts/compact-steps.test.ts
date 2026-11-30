@@ -104,22 +104,6 @@ describe("mergeKind", () => {
     expect(mergeKind(a, b, catalog)).toBeNull();
   });
 
-  it("does not merge a balanced-only step with a speedrun-only step", () => {
-    const a = step(
-      "s:1",
-      "Accept Prove Your Worth from Dalar Dawnweaver",
-      [goto(sepulcherA.x, sepulcherA.y), { type: "accept", questId: 421, label: "Prove Your Worth" }],
-      { routes: ["balanced"] },
-    );
-    const b = step(
-      "s:2",
-      "Accept Lost Deathstalkers from High Executor Hadrec",
-      [goto(sepulcherB.x, sepulcherB.y), { type: "accept", questId: 428, label: "Lost Deathstalkers" }],
-      { routes: ["speedrun"] },
-    );
-    expect(mergeKind(a, b, catalog)).toBeNull();
-  });
-
   it("merges a both-routes step with a balanced-only neighbour", () => {
     const a = step("s:1", "Accept Prove Your Worth from Dalar Dawnweaver", [
       goto(sepulcherA.x, sepulcherA.y),
@@ -227,21 +211,6 @@ describe("compactSteps", () => {
     expect(stepPlain(steps[0]!)).toMatch(/Accept Prove Your Worth from Dalar Dawnweaver, Lost Deathstalkers from High Executor Hadrec/);
     expect(steps[0]!.actions.filter((x) => x.type === "goto")).toHaveLength(1);
     expect(steps[0]!.actions.filter((x) => x.type === "accept")).toHaveLength(2);
-  });
-
-  it("intersects routes so a speedrun reader does not see a balanced-only quest", () => {
-    const both = step("s:1", "Accept Prove Your Worth from Dalar Dawnweaver", [
-      goto(sepulcherA.x, sepulcherA.y),
-      { type: "accept", questId: 421, label: "Prove Your Worth" },
-    ]);
-    const balanced = step(
-      "s:2",
-      "Accept Lost Deathstalkers from High Executor Hadrec",
-      [goto(sepulcherB.x, sepulcherB.y), { type: "accept", questId: 428, label: "Lost Deathstalkers" }],
-      { routes: ["balanced"] },
-    );
-    const { steps } = compactSteps([both, balanced], quests);
-    expect(steps[0]!.routes).toEqual(["balanced"]);
   });
 
   it("keeps how-to lines on a merged complete card", () => {

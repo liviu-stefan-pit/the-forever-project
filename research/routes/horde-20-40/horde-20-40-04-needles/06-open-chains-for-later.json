@@ -1,0 +1,493 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-20-40-04-needles",
+ "title": "Open chains for later guides",
+ "steps": [
+  {
+   "id": "horde-20-40:turnin-1112",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Not now. Later guides build on two quests that lie outside this line; do each one when its guide takes you there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Next time in the Shimmering Flats (level 30+, needs one Ratchet round trip). It opens Dream Dust in the Swamp:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kravel Koalbeard (Mirage Raceway, 77.8, 77.3): accept Wharfmaster Dizzywig."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Dizzywig (Ratchet pier, 63.4, 38.5): turn in Wharfmaster Dizzywig. Accept Parts for Kravel."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kravel Koalbeard (Mirage Raceway, 77.8, 77.3): turn in Parts for Kravel. Accept Delivery to the Gnomes."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fizzle Brassbolts (Mirage Raceway, 78.1, 77.1): turn in Delivery to the Gnomes."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kravel Koalbeard (Mirage Raceway, 77.8, 77.3): accept The Rumormonger."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 77.79,
+      "y": 77.27,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1111,
+     "label": "Wharfmaster Dizzywig"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.35,
+      "y": 38.45,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1111,
+     "label": "Wharfmaster Dizzywig"
+    },
+    {
+     "type": "accept",
+     "questId": 1112,
+     "label": "Parts for Kravel"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 77.79,
+      "y": 77.27,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1112,
+     "label": "Parts for Kravel"
+    },
+    {
+     "type": "accept",
+     "questId": 1114,
+     "label": "Delivery to the Gnomes"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 78.06,
+      "y": 77.13,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1114,
+     "label": "Delivery to the Gnomes"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1441,
+      "x": 77.79,
+      "y": 77.27,
+      "zone": "Thousand Needles",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1115,
+     "label": "The Rumormonger"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1111",
+     "label": "Wowhead quest 1111 (Wharfmaster Dizzywig)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1112",
+     "label": "Wowhead quest 1112 (Parts for Kravel)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1114",
+     "label": "Wowhead quest 1114 (Delivery to the Gnomes)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1115",
+     "label": "Wowhead quest 1115 (The Rumormonger)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 1
+  },
+  {
+   "id": "horde-20-40:turnin-629",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Not now. In the Stranglethorn guide (level 35+):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krazek (Booty Bay, 27.0, 77.2): turn in The Rumormonger. Opens Dream Dust in the Swamp."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kin'weelay (Grom'gol, 32.3, 27.7): accept The Vile Reef."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Vile Reef: one Tablet Shard (24.8, 23.0). Opens Split Bone Necklace."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kin'weelay (Grom'gol, 32.3, 27.7): turn in The Vile Reef."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.95,
+      "y": 77.21,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1115,
+     "label": "The Rumormonger"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.27,
+      "y": 27.71,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 629,
+     "label": "The Vile Reef"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 24.82,
+      "y": 23.03,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 629,
+     "label": "The Vile Reef"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.27,
+      "y": 27.71,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 629,
+     "label": "The Vile Reef"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1115",
+     "label": "Wowhead quest 1115 (The Rumormonger)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=629",
+     "label": "Wowhead quest 629 (The Vile Reef)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 1
+  },
+  {
+   "id": "horde-20-40:turnin-95773",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Not now. In the Stranglethorn guide, with dungeons on: these open the Drowned City quests."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kin'weelay (Grom'gol, 32.3, 27.7): accept The Gurubashi Legends of Old."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Gurubashi Legends of Old and the follow-ups below are level 35-40."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kin'weelay (same place, 32.3, 27.7): turn in The Gurubashi Legends of Old. Accept Locating the Lost City."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Commander Aggro'gosh (Grom'gol, 32.2, 28.9): accept Enemies in the Water."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Locating the Lost City: the cavern entrance in the Vile Reef. Enemies in the Water: 10 Brinescale Tridents."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kin'weelay (same place, 32.3, 27.7): turn in Locating the Lost City."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Commander Aggro'gosh (same place, 32.2, 28.9): turn in Enemies in the Water."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.27,
+      "y": 27.71,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95748,
+     "label": "The Gurubashi Legends of Old"
+    },
+    {
+     "type": "complete",
+     "questId": 95748,
+     "label": "The Gurubashi Legends of Old"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.27,
+      "y": 27.71,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95748,
+     "label": "The Gurubashi Legends of Old"
+    },
+    {
+     "type": "accept",
+     "questId": 95770,
+     "label": "Locating the Lost City"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.17,
+      "y": 28.9,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95773,
+     "label": "Enemies in the Water"
+    },
+    {
+     "type": "complete",
+     "questId": 95770,
+     "label": "Locating the Lost City"
+    },
+    {
+     "type": "complete",
+     "questId": 95773,
+     "label": "Enemies in the Water"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.27,
+      "y": 27.71,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95770,
+     "label": "Locating the Lost City"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.17,
+      "y": 28.9,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95773,
+     "label": "Enemies in the Water"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=95748",
+     "label": "Wowhead quest 95748 (The Gurubashi Legends of Old)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=95770",
+     "label": "Wowhead quest 95770 (Locating the Lost City)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=95773",
+     "label": "Wowhead quest 95773 (Enemies in the Water)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-20-30-plan.md",
+     "label": "Shared 20-30 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 1,
+   "dungeon": {
+    "name": "The Drowned City"
+   }
+  }
+ ]
+}
