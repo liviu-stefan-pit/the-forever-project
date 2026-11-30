@@ -124,13 +124,16 @@ return function(ROOT, tocFiles, check, widget, mode)
                     return { title = "Two", steps = {}, tasks = { last }, quests = quests() }
                 end,
             }
-            local commands = dofile(ROOT .. "/tests/modules.lua")(ROOT, { order = {} }).commands
+            local commands = dofile(ROOT .. "/tests/modules.lua")(ROOT, { order = {} }).part
             if mode == "all" then
                 NS.packs = builders
-                commands()
+                commands("Suggest")
+                commands("Commands")
             end
             W.load = function(name)
-                if name == "ForeverGuide_Commands" then return commands() end
+                if name == "ForeverGuide_Commands" then return commands("Commands") end
+                if name == "ForeverGuide_Perf" then return commands("Perf") end
+                if name == "ForeverGuide_Suggest" then return commands("Suggest") end
                 local id = name:match("^ForeverGuide_(.+)$")
                 NS.packs[id] = builders[id]
                 return true

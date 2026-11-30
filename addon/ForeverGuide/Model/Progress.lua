@@ -16,7 +16,8 @@
 -- plays both side by side.
 
 local _, NS = ...
-local safe, isSecret = NS.safe, NS.isSecret
+local safe = NS.safe
+local read, ask = NS.State.read, NS.State.ask
 local Route, Loader = NS.Route, NS.Loader
 local T = Route.T
 local STEP, IDX, ACTIONS, SIM = T.STEP, T.IDX, T.ACTIONS, T.SIM
@@ -63,13 +64,6 @@ local function bindClient()
     entryCount, entryQuest = questApi("GetNumQuestLogEntries"), questApi("GetQuestIDForLogIndex")
     clock = type(GetTime) == "function" and GetTime or nil
     secret = type(issecretvalue) == "function" and issecretvalue or nil
-end
-
--- For the rare reads (level, hearthstone, XP, flight map).
-local function read(fn, ...)
-    local v = safe(fn, ...)
-    if isSecret(v) then return nil end
-    return v
 end
 
 local function finished(o)
@@ -727,86 +721,11 @@ end
 -- Only the active guide stays opened; one more stays built.
 local function keepOnly(other)
     local keep = { [G.id] = true }
-    if other then keep[other] = true end
+    if other then keep[other] = other == previous and "left" or true end
     for id in pairs(guides) do
         if id ~= G.id then guides[id] = nil end
     end
     Loader.settle(chain, G.id, keep)
-end
-
--- Finished and open quest actions of a task (a stop with one missed quest is mostly done).
-local function tally(t)
-    local done, open = 0, 0
-    for _, a in ipairs(t[ACTIONS]) do
-        local k, q, n = questOf(a)
-        if k and not excluded(q) then
-            if satisfied(k, q, n) then done = done + 1 else open = open + 1 end
-        end
-    end
-    return done, open
-end
-
--- First position for a character that already played: the split of the route with
--- the fewest open quest actions before it and finished ones after it.
-local function frontier()
-    local after, before = 0, 0
-    for _, t in ipairs(G.tasks) do after = after + tally(t) end
-    local best, bestCost = 1, after
-    for i, t in ipairs(G.tasks) do
-        local done, open = tally(t)
-        after, before = after - done, before + open
-        if before + after < bestCost then best, bestCost = i + 1, before + after end
-    end
-    return best
-end
-
--- First position on the chain. A guide whose levels are behind the character is not opened.
-local function place()
-    local id = char.start
-    while id do
-        local nextId = Route.next(id)
-        if not (nextId and (passedOver[id] or level() > NS.data.packs[id][3])) then
-            local g, why = need(id, "need")
-            if not g then return false, why, id end
-            activate(g)
-            local i = frontier()
-            if not nextId or i <= #G.tasks then
-                saveCursor(i)
-                return true
-            end
-            passedOver[id] = true
-        end
-        id = nextId
-    end
-    return false
-end
-
--- /fg level: the cursor goes to the first task the route reaches at this level. The index
--- knows the highest level in a guide, so guides below it stay closed.
-local function seek()
-    local wanted, id = NS.char.startLevel, char.start
-    while id do
-        local nextId, top = Route.next(id), NS.data.packs[id][7]
-        if not nextId or not top or top >= wanted then
-            local g, why = need(id, "asked")
-            if not g then return false, why, id end
-            local found = not nextId and #g.tasks + 1 or nil
-            for i, t in ipairs(g.tasks) do
-                if t[SIM] and t[SIM] >= wanted then
-                    found = i
-                    break
-                end
-            end
-            if found then
-                if G ~= g then activate(g) end
-                saveCursor(found)
-                shown = nil
-                return true
-            end
-        end
-        id = nextId
-    end
-    return false
 end
 
 -- First finished-run end from c, and the first task after it that can be done now.
@@ -911,17 +830,30 @@ local function openCursor()
         activate(g)
         if cursorIndex() then return true end
     end
-    local ok, why, id = place()
+    local ok, why, id = ask("position")
+    if ok == nil and char.start then -- no decision code: at least say why there is no guide either
+        local g
+        g, why = need(char.start, "need")
+        ok, id = g ~= nil, char.start
+        if g then
+            activate(g)
+            saveCursor(1)
+        end
+    end
     if ok then return true end
     if why == "reload" then tellReload(id) end
     G = nil
     return false
 end
 
--- Where /fg level wants to go. True when it arrived.
+-- NS.char.place = { guide, how, when }: where a suggestion goes; NS.char.startLevel: where /fg level does.
+local function seeking() return NS.char.startLevel ~= nil or NS.char.place ~= nil end
+
+-- Where /fg level or a suggestion wants to go. True when it arrived.
 local function trySeek()
-    local ok, why, id = seek()
-    if ok or (why ~= "wait" and why ~= "reload") then NS.char.startLevel = nil end
+    local ok, why, id = ask("seek")
+    if ok then shown = nil end
+    if ok or (why ~= "wait" and why ~= "reload") then NS.char.startLevel, NS.char.place = nil, nil end
     if why == "reload" then tellReload(id) end
     return ok
 end
@@ -930,9 +862,9 @@ end
 function P.recompute(force)
     if not P.ready then return false end
     local before = G
-    local full = NS.char.startLevel ~= nil and trySeek()
+    local full = seeking() and trySeek()
     if not G then
-        if NS.char.startLevel and Loader.pending() then return false end
+        if seeking() and Loader.pending() then return false end
         if not openCursor() then return false end
         full = true
     elseif not full then
@@ -952,8 +884,8 @@ function P.recompute(force)
     local opened = G
     advance()
     if G ~= opened then dropStaleOverrides() end
-    local seeking = NS.char.startLevel ~= nil -- its guides are still coming in
-    if G ~= before and not seeking then keepOnly(previous) end
+    local coming = seeking() -- its guides are still coming in
+    if G ~= before and not coming then keepOnly(previous) end
     local t = shown and G.tasks[shown]
     G.shownXP = false
     if t then
@@ -964,7 +896,7 @@ function P.recompute(force)
     G.sawLevel, G.sawBind, G.sawFlights = G.level, G.bind, G.flights
     G.sawXP = G.shownXP and read(UnitXP, "player") or nil
     G.pendingSum = pendingNow()
-    if not seeking then preload() end
+    if not coming then preload() end
     P.count = P.count + 1
     for _, fn in ipairs(listeners) do safe(fn) end
     return true
@@ -977,6 +909,11 @@ end
 function P.arrived(how)
     if how ~= "early" or waiting then P.recompute(true) end
 end
+
+-- For the decision code (ForeverGuide_Suggest): the first position, /fg level and suggestions are decided there.
+P.inner = { need = need, activate = activate, saveCursor = saveCursor, scan = scan, questOf = questOf, excluded = excluded,
+    satisfied = satisfied, isTaken = isTaken, level = level, open = open, isPassed = isPassed }
+function P.inner.at() return G, char, passedOver end
 
 function P.onChange(fn) listeners[#listeners + 1] = fn end
 
@@ -1024,7 +961,7 @@ end
 -- Id of the guide the player is waiting for, or nil; the second value says it waits for the
 -- end of a fight.
 function P.loading()
-    if not P.ready or (G and not waiting and not NS.char.startLevel) then return nil end
+    if not P.ready or (G and not waiting and not seeking()) then return nil end
     return Loader.pending()
 end
 function P.isWaiting() return waiting end
@@ -1065,21 +1002,6 @@ end
 function P.forgetPrevious()
     previous = nil
     if G then keepOnly(nil) end
-end
-
--- For tests: the steps without quests of a guide that count as passed. Opens that guide.
-function P.passedSteps(packId)
-    local out, notPassed = {}, {}
-    local pack = Loader.now(packId)
-    if not pack then return out end
-    activate(open(packId, pack))
-    for i, t in ipairs(G.tasks) do
-        if not isPassed(i) then notPassed[t[STEP]] = true end
-    end
-    for i, t in ipairs(G.tasks) do
-        if t[IDX] == 1 and isPassed(i) and not notPassed[t[STEP]] and not G.questStep[t[STEP]] then out[#out + 1] = t[STEP] end
-    end
-    return out
 end
 
 -- Open tasks behind the cursor (not the one shown), newest first: { task, abandoned = quest id or nil }.
@@ -1184,7 +1106,16 @@ end
 function P.start(wanted)
     if not P.ready or not char.start then return false end
     NS.char.reaccept = nil
-    NS.char.startLevel = wanted
+    NS.char.startLevel, NS.char.place = wanted, nil
+    P.recompute(true)
+    return true
+end
+
+-- Cursor into that guide. how: see spot(). when: "need" waits for the end of a fight, "asked" does not.
+function P.place(id, how, when)
+    if not P.ready then return false end
+    NS.char.reaccept, NS.char.startLevel = nil, nil
+    NS.char.place = { id, how or "level", when }
     P.recompute(true)
     return true
 end
@@ -1247,19 +1178,4 @@ function P.questAccepted(q)
     P.markQuest(q)
 end
 
--- Flight paths are only readable while the flight map is open: remember them.
-function P.readFlights()
-    if type(C_TaxiMap) ~= "table" then return end
-    local map = read(GetTaxiMapID)
-    local nodes = map and read(C_TaxiMap.GetAllTaxiNodes, map)
-    if type(nodes) ~= "table" then return end
-    local unreachable = Enum and Enum.FlightPathState and Enum.FlightPathState.Unreachable or 2
-    for _, node in ipairs(nodes) do
-        local name, st = node.name, node.state
-        if not isSecret(name) and not isSecret(st) and type(name) == "string"
-            and type(st) == "number" and st ~= unreachable then
-            NS.char.flights[name] = true
-            flightsDirty = true
-        end
-    end
-end
+function P.markFlights() flightsDirty = true end

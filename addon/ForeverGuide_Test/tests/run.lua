@@ -175,7 +175,7 @@ local function client(char)
     }
 end
 
-local withPhase4 = false
+local withPhase4, withPhase5 = false, false
 
 -- Loads the addons as the client does and logs in. `extra(T)` runs after the checks are registered.
 local function login(extra, withoutGuide)
@@ -188,10 +188,9 @@ local function login(extra, withoutGuide)
     local T = {}
     for _, file in ipairs(tocFiles(ROOT, "ForeverGuide_Test")) do assert(loadfile(ROOT .. "/" .. file))("ForeverGuide_Test", T) end
     -- The walk through the window is written for the phase 3 checks; phase 4 has its own part below.
-    if not withPhase4 then
-        for i = #T.checks, 1, -1 do
-            if T.checks[i].phase == "4" and not T.checks[i].auto then table.remove(T.checks, i) end
-        end
+    for i = #T.checks, 1, -1 do
+        local c = T.checks[i]
+        if not c.auto and ((c.phase == "4" and not withPhase4) or (c.phase == "5" and not withPhase5)) then table.remove(T.checks, i) end
     end
     if extra then extra(T) end
     fire("ADDON_LOADED", "ForeverGuide_Test")
@@ -526,13 +525,13 @@ do
     check(res("p4.api").s == "pass" and res("p4.api").data.found == 1, "phase 4: fast paths read")
     check(res("p4.memory.core").s == "info", "phase 4: memory at login")
     local me, NS = T.guide().Progress.route(), T.guide()
-    check(me and me.id == "durotar-1-12" and NS.Loader.mode() == "demand", "phase 4: the guide is loaded")
+    check(me and me.id == "barrens-12-20" and NS.Loader.mode() == "demand", "phase 4: the guide is loaded")
     check(at("p4.load.login"), "phase 4: login stages next")
     seconds(0.5)
     check(res("p4.load.login").s == "pass" and #res("p4.load.login").data.stages == 4, "phase 4: four stages timed at login")
     check(at("p4.memory"), "phase 4: memory next")
     seconds(0.5)
-    check(res("p4.memory").s == "pass" and res("p4.memory").data.built == "durotar-1-12", "phase 4: memory with the guide")
+    check(res("p4.memory").s == "pass" and res("p4.memory").data.built == "barrens-12-20", "phase 4: memory with the guide")
     check(at("p4.update"), "phase 4: update next")
     seconds(3)
     check(res("p4.update").s == "pass" and res("p4.update").data.n == 200, "phase 4: unchanged update timed")
@@ -599,6 +598,68 @@ do
     check(res("p4.api").s == "fail" and res("p4.api").data["C_AddOns.LoadAddOn"] == "nil", "phase 4: missing calls are named")
     withPhase4 = false
     function debugprofilestop() return 0 end
+end
+
+-- Phase 5: detection on a character that has done quests. ----------------------------------------------
+
+do
+    withPhase5 = true
+    local function res(id) return T.db.results[id] end
+    local function only(id)
+        for _ = 1, 30 do
+            if not T.current or T.current.id == id then break end
+            click("skip")
+        end
+        return T.current ~= nil and T.current.id == id
+    end
+    ForeverGuideTestAccount = nil
+    client(ORC)
+    local done = { [788] = true, [818] = true, [823] = true }
+    C_QuestLog = { GetLogIndexForQuestID = function() end, IsQuestFlaggedCompleted = function(q) return done[q] == true end }
+    function UnitExists(unit) return unit == "npc" and M.npc == true end
+    T = login()
+    fire("QUEST_LOG_UPDATE")
+    settle()
+    local NS = T.guide()
+    check(#T.db.errors == 0, "phase 5: no errors" .. (T.db.errors[1] and ": " .. T.db.errors[1].msg or ""))
+    check(res("p5.api").data.compiles == true, "phase 5: the client compiles text")
+    local cursor = NS.char.cursor.step
+    check(only("p5.detect"), "phase 5: detection first")
+    seconds(0.5)
+    check(ForeverGuideTestFrame.yes.shown, "phase 5: asks whether it is right")
+    click("yes")
+    local d = res("p5.detect").data
+    check(d.start == "durotar-1-12" and d.how == "quests" and d.guide == "durotar-1-12" and d.found == 3, "phase 5: start, reason and guide recorded")
+    check(only("p5.cost"), "phase 5: cost next")
+    seconds(1)
+    settle()
+    seconds(1)
+    settle()
+    seconds(6)
+    check(res("p5.cost").s == "pass" and res("p5.cost").data.gone, "phase 5: the code comes and goes")
+    check(res("p5.place").s == "pass" and res("p5.place").data.zone == "durotar-1-12", "phase 5: the zone is known")
+    settle()
+    NS.State.pending, NS.State.seen = nil, nil
+    check(only("p5.wait"), "phase 5: waiting next")
+    seconds(1)
+    check(res("p5.wait") == nil, "phase 5: waits for a conversation")
+    M.npc = true
+    seconds(0.5)
+    settle()
+    seconds(3)
+    check(res("p5.wait") == nil and NS.State.seen ~= true, "phase 5: nothing is shown while talking")
+    M.npc = false
+    fire("GOSSIP_CLOSED")
+    settle()
+    seconds(0.5)
+    check(res("p5.wait").s == "pass" and NS.State.pending == nil and NS.State.listener == nil, "phase 5: shown after it, and taken away again")
+    settle()
+    local waiting = false
+    for _, f in ipairs(M.frames) do if f.events.GOSSIP_CLOSED then waiting = true end end
+    check(not waiting, "phase 5: no event is left behind")
+    check(NS.char.cursor.step == cursor and next(NS.char.declined) == nil, "phase 5: the checks change no progress")
+    withPhase5 = false
+    UnitExists = nil
 end
 
 -- Login in a fight: everything waits.

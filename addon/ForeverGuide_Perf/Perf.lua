@@ -68,7 +68,7 @@ function Perf.start()
     clock = type(GetTime) == "function" and GetTime or nil
     reset()
     put(NS.Progress, "recompute", "update")
-    for _, name in ipairs({ "questAccepted", "questRemoved", "questTurnedIn", "readFlights", "tick", "undo", "skip", "start" }) do
+    for _, name in ipairs({ "questAccepted", "questRemoved", "questTurnedIn", "tick", "undo", "skip", "start", "place" }) do
         put(NS.Progress, name, name)
     end
     put(NS.Loader, "step", function() return STAGES[NS.Loader.stage()] or "loader" end)
@@ -107,8 +107,7 @@ function Perf.report()
     return out
 end
 
-NS.addCommand("perf", function(rest)
-    local word = rest:lower()
+function Perf.command(word)
     if word == "on" then
         if not Perf.start() then return NS.msg("this game has no profiling timer.") end
         return NS.msg("performance readings on. Play, then /fg perf. /fg perf off ends it.")
@@ -126,4 +125,4 @@ NS.addCommand("perf", function(rest)
         local s = r.sections[name]
         NS.msg(string.format("  %s: %d times, %.3f ms on average, %.3f ms at most", name, s.n, s.avg, s.max))
     end
-end, "memory and loaded guides; on or off: also times")
+end

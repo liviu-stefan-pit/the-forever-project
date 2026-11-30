@@ -8,12 +8,13 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { Guide, Step } from "../../contracts/schema.ts";
+import type { Guide, GuideIndex, Step } from "../../contracts/schema.ts";
 import { isPassedStep } from "../src/lib/passedSteps.ts";
 import { ROUTE_CHAINS, startOf } from "../src/lib/routeChains.ts";
+import { guideForLevel } from "../src/lib/startHere.ts";
 import { isStepDone, NO_QUEST_STEPS, skipFlagsForGuide } from "../src/state/questProgress.ts";
 import { createProfileEvaluator, type VisibilityEvaluator } from "../src/state/visibility.ts";
-import { ADDON_DIR, ADDON_PACKS, ADDON_ROOT, buildAddonData, encodeAction, loadBuilt, modules, renderFiles, type AddonData } from "./build-addon-data.ts";
+import { ADDON_DIR, ADDON_PACKS, ADDON_ROOT, buildAddonData, encodeAction, HANDOFF, loadBuilt, modules, renderFiles, type AddonData } from "./build-addon-data.ts";
 import { loadBuildQuestDb } from "./build-data.ts";
 
 const LUA = ["lua5.1", "lua"].find((bin) => /Lua 5\.1/.test(`${spawnSync(bin, ["-v"]).stderr ?? ""}${spawnSync(bin, ["-v"]).stdout ?? ""}`));
@@ -141,6 +142,49 @@ run("addon conformance", () => {
 
   it("every race starts where the site starts it", () => {
     for (const race of RACES) expect(data.starts[race]).toBe(startOf(race, undefined));
+  });
+
+  it("suggests the same guide for a level as the site (guideForLevel)", () => {
+    const r = spawnSync(LUA!, [join(ADDON_DIR, "tests/levels.lua"), ADDON_DIR, dir], { encoding: "utf8" });
+    expect(r.stderr).toBe("");
+    const got = r.stdout.split(/\r?\n/).filter(Boolean);
+    const index = JSON.parse(readFileSync(join(import.meta.dirname, "../public/data/guide_index.json"), "utf8")) as GuideIndex;
+    const plain = index.entries!.map((e) => ({ ...e, startLevel: undefined }));
+    const want: string[] = [];
+    for (const { packs } of ROUTE_CHAINS) {
+      const start = packs.balanced[0]!;
+      const mine = packs.balanced.filter((id) => ADDON_PACKS.includes(id));
+      for (let level = 1; level <= 60; level++) {
+        // Beyond its guides the addon knows only the first one it does not have.
+        const site = guideForLevel(packs.balanced, index.entries!, level)!;
+        want.push(`sim|${start}|${level}|${ADDON_PACKS.includes(site) ? site : HANDOFF}`);
+        want.push(`plain|${start}|${level}|${guideForLevel(mine, plain, level)}`);
+      }
+    }
+    expect(got.sort()).toEqual(want.sort());
+    expect(got).toHaveLength(4 * 60 * 2);
+  });
+
+  it("has the site's start level of every guide", () => {
+    const index = JSON.parse(readFileSync(join(import.meta.dirname, "../public/data/guide_index.json"), "utf8")) as GuideIndex;
+    for (const p of data.packs) expect([p.id, p.start]).toEqual([p.id, index.entries!.find((e) => e.slug === p.id)!.startLevel!.balanced]);
+  });
+
+  it("every marker quest is open to every race and class, seen by every character and in no other guide", () => {
+    const db = loadBuildQuestDb();
+    const problems: string[] = [];
+    for (const [id, quests] of Object.entries(data.markers)) {
+      const pack = data.packs.find((p) => p.id === id)!;
+      for (const q of quests) {
+        const row = db.quests[String(q)]!;
+        if (row.classes) problems.push(`${q} class`);
+        if (row.races && (row.races & 178) !== 178) problems.push(`${q} race`);
+        const turnins = pack.tasks.flatMap((t) => t.actions.map((a, i) => ({ a, f: t.filter ?? t.actionFilters?.[i] }))).filter(({ a }) => a[0] === "T" && a[1] === q);
+        if (!turnins.length || turnins.some(({ f }) => f)) problems.push(`${q} filter`);
+        for (const other of data.packs) if (other !== pack && other.tasks.some((t) => t.actions.some((a) => (a[0] === "T" || a[0] === "A") && a[1] === q))) problems.push(`${q} also in ${other.id}`);
+      }
+    }
+    expect(problems).toEqual([]);
   });
 
   it("agrees with the site on passed steps for an imported character", () => {

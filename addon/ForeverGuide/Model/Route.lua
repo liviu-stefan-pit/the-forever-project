@@ -5,6 +5,7 @@
 
 local _, NS = ...
 local safe = NS.safe
+local floor = math.floor
 
 local Route = {}
 NS.Route = Route
@@ -19,12 +20,14 @@ Route.T = T
 -- Client race token -> site race name, where they differ.
 local RACES = { Scourge = "Undead" }
 
--- The starting zone: the player's choice, else the race's own. Race alone does not say
--- where someone levels, and evidence (done quests, place) is not looked at yet.
+-- The starting zone: the player's choice, what the evidence says (ForeverGuide_Suggest), else the
+-- race's own.
 function Route.start(char)
     local D = NS.data or {}
-    local chosen = NS.char and NS.char.start
-    if chosen and D.chains and D.chains[chosen] then return chosen end
+    for _, key in ipairs({ "start", "detected" }) do
+        local id = NS.char and NS.char[key]
+        if id and D.chains and D.chains[id] then return id end
+    end
     return D.starts and char.race and D.starts[char.race] or nil
 end
 
@@ -147,8 +150,8 @@ local function rowFor(t, char, dropped, before)
 end
 
 -- pack: the guide's tables (Loader), by default built here. Returns
--- { id, title, steps, quests, tasks = visible rows in order, rawAt = their position in the
---   whole pack, first / count = step id -> its first position there and its number of tasks,
+-- { id, title, steps, quests, tasks = visible rows in order,
+--   first = step id -> 256 * its first position in the whole pack + its number of tasks,
 --   dropped = step id -> its actions this character does not see (a step's done-ness still
 --   counts them) }
 function Route.build(packId, char, dungeons, pack)
@@ -159,28 +162,25 @@ function Route.build(packId, char, dungeons, pack)
     end
     local route = {
         id = packId, title = pack.title, steps = pack.steps, quests = pack.quests or {},
-        tasks = {}, rawAt = {}, first = {}, count = {}, dropped = {},
+        tasks = {}, first = {}, dropped = {},
     }
-    local tasks, rawAt, first, count = route.tasks, route.rawAt, route.first, route.count
+    local tasks, first = route.tasks, route.first
     local step, visible = nil, false
     for i, t in ipairs(pack.tasks) do
         local id = t[T.STEP]
         if id ~= step then
             step = id
-            first[id] = i
+            first[id] = i * 256
             visible = matches(t[T.FILTER], char) and headVisible(pack.steps[id], dungeons)
         end
-        count[id] = t[T.IDX]
+        first[id] = first[id] - first[id] % 256 + t[T.IDX]
         local row = visible and rowFor(t, char, route.dropped, tasks[#tasks])
-        if row then
-            tasks[#tasks + 1] = row
-            rawAt[#tasks] = i
-        end
+        if row then tasks[#tasks + 1] = row end
     end
     -- A cursor saved on a step that is now part of another one.
     for id, head in pairs(pack.steps) do
         for _, old in ipairs(head.merged or {}) do
-            if not first[old] then first[old], count[old] = first[id], 1 end
+            if not first[old] then first[old] = first[id] - first[id] % 256 + 1 end
         end
     end
     return route
@@ -191,9 +191,11 @@ end
 function Route.locate(route, stepId, idx)
     local want = stepId and route.first[stepId]
     if not want then return nil end
-    if type(idx) == "number" and idx >= 1 and idx <= route.count[stepId] then want = want + idx - 1 end
-    for i, raw in ipairs(route.rawAt) do
-        if raw >= want then return i end
+    local count = want % 256
+    want = (want - count) / 256
+    if type(idx) == "number" and idx >= 1 and idx <= count then want = want + idx - 1 end
+    for i, t in ipairs(route.tasks) do
+        if floor(route.first[t[T.STEP]] / 256) + t[T.IDX] > want then return i end
     end
     return #route.tasks + 1
 end

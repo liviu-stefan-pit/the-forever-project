@@ -168,6 +168,10 @@ jobs:
       - name: ForeverGuide side-by-side comparison
         run: lua5.1 addon/ForeverGuide/tests/compare.lua 60
 
+      # Who is playing, where they start and what is suggested (plan §7.0).
+      - name: ForeverGuide detection suite
+        run: lua5.1 addon/ForeverGuide/tests/detection.lua
+
       # The in-game test recorder (development only) on a mocked client.
       - name: ForeverGuide_Test mock-client tests
         run: lua5.1 addon/ForeverGuide_Test/tests/run.lua

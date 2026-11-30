@@ -27,15 +27,20 @@ return function(ROOT, data)
     -- What C_AddOns.LoadAddOn does with one of them.
     function M.load(addon)
         local name = addon:match("^ForeverGuide_(.+)$")
-        if name == "Commands" then return M.commands() end
+        if name == "Commands" or name == "Suggest" or name == "Perf" then return M.part(name) end
         if not name or not seen[name] then return nil, "MISSING" end
         for _, path in ipairs(M.files(name)) do assert(loadfile(path))(addon, {}) end
         return true
     end
 
-    function M.commands()
-        for _, path in ipairs(M.files("Commands")) do assert(loadfile(path))("ForeverGuide_Commands", {}) end
+    function M.part(name)
+        for _, path in ipairs(M.files(name)) do assert(loadfile(path))("ForeverGuide_" .. name, {}) end
         return true
+    end
+    function M.commands()
+        M.part("Suggest")
+        M.part("Perf")
+        return M.part("Commands")
     end
 
     -- What ForeverGuide_All does at login.

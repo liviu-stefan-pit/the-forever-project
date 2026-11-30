@@ -8,13 +8,8 @@ local P = NS.Progress
 local SETTLE = 0.2 -- seconds; several changes in a row are one update
 local LOG_WAIT = 5 -- start anyway when the client never reports its quest log
 
-local function after(seconds, fn)
-    if C_Timer and type(C_Timer.After) == "function" then
-        C_Timer.After(seconds, fn)
-    else
-        fn()
-    end
-end
+local State = NS.State
+local after = State.after
 
 local dirty = false
 local poll = false -- the client lacks one of the events below: look at what it would tell each time
@@ -35,11 +30,13 @@ end
 -- Progress starts once the quest log is loaded: before that every quest looks untaken.
 local inWorld = false
 local function begin()
-    if P.ready or not inWorld or not NS.char then return end
+    if P.ready or not inWorld or not NS.char or not State.decide() then return end
     P.configure()
     P.ready = true
     schedule()
 end
+NS.beginRoute = begin
+P.onChange(State.changed)
 
 NS.on("PLAYER_ENTERING_WORLD", function()
     if not inWorld then
@@ -55,6 +52,7 @@ NS.on("QUEST_LOG_UPDATE", function()
 end)
 NS.on("QUEST_ACCEPTED", function(q)
     P.questAccepted(q)
+    State.accepted(q)
     schedule()
 end)
 NS.on("QUEST_REMOVED", function(q)
@@ -85,7 +83,7 @@ NS.on("HEARTHSTONE_BOUND", function()
 end)
 for _, event in ipairs({ "TAXIMAP_OPENED", "TAXIMAP_CLOSED" }) do
     NS.on(event, function()
-        P.readFlights()
+        if State.ask("flights") then P.markFlights() end
         schedule()
     end)
 end

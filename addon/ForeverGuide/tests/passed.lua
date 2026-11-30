@@ -24,6 +24,22 @@ C_QuestLog = {
     GetQuestObjectives = function() return {} end,
 }
 
+-- The steps without quests of a guide that count as passed. Opens that guide.
+local function passedSteps(NS, packId)
+    local I, out, notPassed = NS.Progress.inner, {}, {}
+    local pack = NS.Loader.now(packId)
+    if not pack then return out end
+    I.activate(I.open(packId, pack))
+    local G = I.at()
+    for i, t in ipairs(G.tasks) do
+        if not I.isPassed(i) then notPassed[t[1]] = true end
+    end
+    for i, t in ipairs(G.tasks) do
+        if t[2] == 1 and I.isPassed(i) and not notPassed[t[1]] and not G.questStep[t[1]] then out[#out + 1] = t[1] end
+    end
+    return out
+end
+
 for case in io.lines(CASES) do
     local start, level = case:gsub("\r$", ""):match("^([^|]+)|(%d+)$")
     LEVEL = tonumber(level)
@@ -34,6 +50,7 @@ for case in io.lines(CASES) do
     load(ADDON .. "/Core.lua")
     load(DATA .. "/Index.lua")
     for _, id in ipairs(NS.data.order) do load(DATA .. "/" .. id .. ".lua") end
+    load(ADDON .. "/Game/State.lua")
     load(ADDON .. "/Loader.lua")
     load(ADDON .. "/Model/Route.lua")
     load(ADDON .. "/Model/Places.lua")
@@ -48,7 +65,7 @@ for case in io.lines(CASES) do
         P.ready = true
         NS.msg = function() end
         -- The cursor may move on to the next guide when everything in this one is passed.
-        local passed = P.passedSteps(id)
+        local passed = passedSteps(NS, id)
         print(first[1] .. "|" .. first[2] .. "|" .. id .. "=" .. table.concat(passed, " "))
     end
 end

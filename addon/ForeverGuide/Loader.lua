@@ -30,13 +30,8 @@ Loader.loads = {} -- module names loaded by this file, in order
 
 -- Progress.opened(id, pack) and Progress.arrived(how) are called in a frame of their own.
 
-local function after(seconds, fn)
-    if C_Timer and type(C_Timer.After) == "function" then
-        C_Timer.After(seconds, fn)
-    else
-        fn()
-    end
-end
+local State = NS.State
+local after = State.after
 
 local function api(name)
     local fn = C_AddOns and C_AddOns[name]
@@ -118,13 +113,11 @@ local function build(id)
     return pack
 end
 
-local function inCombat()
-    return type(InCombatLockdown) == "function" and safe(InCombatLockdown) == true
-end
+local inCombat = State.combat
 
 -- May a guide nobody is waiting for load now?
 local function calm()
-    return not held and not inCombat() and not (type(UnitOnTaxi) == "function" and safe(UnitOnTaxi, "player") == true)
+    return not held and not inCombat() and not State.taxi()
 end
 
 local function mayRun()
@@ -228,6 +221,8 @@ function Loader.settle(chain, at, keep)
         if not keep[id] and not (job and job.id == id) then
             built[id] = nil
             NS.notes[id] = nil
+        elseif keep[id] == "left" then
+            NS.notes[id] = nil
         end
     end
     if not chain then return end
@@ -276,6 +271,9 @@ function Loader.list()
     return inUse, waiting
 end
 
-NS.on("PLAYER_REGEN_ENABLED", function() Loader.resume() end)
+NS.on("PLAYER_REGEN_ENABLED", function()
+    Loader.resume()
+    State.resume()
+end)
 NS.on("PLAYER_CONTROL_GAINED", function() Loader.hold() end)
 NS.on("PLAYER_ENTERING_WORLD", function() Loader.hold() end)

@@ -131,6 +131,8 @@ export interface AddonPack {
   id: string;
   title: string;
   levels: [number, number];
+  /** Simulated level at the first step, as the site's guide index has it. */
+  start?: number;
   next?: string;
   steps: Record<string, StepHead>;
   notes: Record<string, StepNotes>;
@@ -154,6 +156,10 @@ export interface AddonData {
   /** Dungeon id → its name and level range. */
   dungeons: Record<string, DungeonMeta>;
   quests: QuestMeta[];
+  /** Guide id → quests that prove this character played it (§7.0). */
+  markers: Record<string, number[]>;
+  /** Starting zone → the map most of its tasks are on. */
+  maps: Record<string, number>;
   warnings: string[];
 }
 
@@ -666,7 +672,8 @@ export function packFromGuide(guide: Guide, quests: QuestLookup, warnings: strin
     tasks.push(...r.tasks);
   }
   const next = guide.nextByRoute?.balanced ?? guide.next;
-  return { id: guide.slug, title: guide.displayName, levels: [guide.minLevel, guide.maxLevel], ...(next ? { next } : {}), steps, notes, tasks };
+  const start = guide.steps.find((s) => s.sim?.balanced?.level !== undefined)?.sim?.balanced?.level;
+  return { id: guide.slug, title: guide.displayName, levels: [guide.minLevel, guide.maxLevel], ...(start !== undefined ? { start: Math.round(start * 100) / 100 } : {}), ...(next ? { next } : {}), steps, notes, tasks };
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -723,6 +730,51 @@ function taskQuestIds(packs: readonly AddonPack[]): number[] {
   return [...ids].sort((a, b) => a - b);
 }
 
+const HORDE_RACES = 2 | 16 | 32 | 128;
+const MARKERS = { start: 12, shared: 8 };
+
+/** Every Horde character who levels here can do this quest, whatever its race and class. */
+export function openToAll(q: DbQuest | undefined): boolean {
+  if (!q || q.repeatable) return false;
+  return !q.classes && (!q.races || (q.races & HORDE_RACES) === HORDE_RACES);
+}
+
+/**
+ * Marker quests (§7.0): turn-ins only this guide has, that everyone does (no race, class or start filter, not for a
+ * dungeon, not one of a pair, not a breadcrumb), spread over the guide.
+ */
+export function markersOf(packs: readonly AddonPack[], rows: Record<string, DbQuest | undefined>): Record<string, number[]> {
+  const usedIn = new Map<number, number>();
+  for (const p of packs) for (const id of taskQuestIds([p])) usedIn.set(id, (usedIn.get(id) ?? 0) + 1);
+  const out: Record<string, number[]> = {};
+  for (const p of packs) {
+    const found = new Set<number>();
+    const filtered = new Set<number>();
+    for (const t of p.tasks) {
+      const part = t.filter || /[DBOP]/.test(p.steps[t.stepId]?.flags ?? "");
+      t.actions.forEach((a, i) => {
+        if (a[0] !== "T" && a[0] !== "A") return;
+        const id = a[1] as number;
+        if (part || t.actionFilters?.[i]) filtered.add(id);
+        else if (a[0] === "T") found.add(id);
+      });
+    }
+    const all = [...found].filter((id) => {
+      const q = rows[String(id)];
+      return !filtered.has(id) && usedIn.get(id) === 1 && openToAll(q) && !q!.exclusiveTo?.length && !q!.breadcrumbFor;
+    });
+    const n = Math.min(all.length, ADDON_CHAINS.every((c) => c.packs.includes(p.id)) ? MARKERS.shared : MARKERS.start);
+    out[p.id] = Array.from({ length: n }, (_, i) => all[Math.floor(((i + 0.5) * all.length) / n)]!);
+  }
+  return out;
+}
+
+function homeMap(pack: AddonPack): number | undefined {
+  const n = new Map<number, number>();
+  for (const t of pack.tasks) if (t.map != null) n.set(t.map, (n.get(t.map) ?? 0) + 1);
+  return [...n].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0];
+}
+
 /** Race → first pack, from the guide index "starts" (fallback: the plan's chains). */
 export function raceStarts(starts: readonly { race: string[]; firstGuide: string }[] | undefined): Record<string, string> {
   const out: Record<string, string> = {};
@@ -748,7 +800,12 @@ export function buildAddonData(guides: readonly Guide[], db: QuestDb, starts: Re
       if (d && s.dungeon && !dungeons[d]) dungeons[d] = { name: s.dungeon.name, ...(s.dungeon.levels ? { levels: s.dungeon.levels } : {}) };
     }
   }
-  return { packs, starts, dungeons, quests, warnings };
+  const maps: Record<string, number> = {};
+  for (const c of ADDON_CHAINS) {
+    const map = homeMap(packs.find((p) => p.id === c.start)!);
+    if (map !== undefined) maps[c.start] = map;
+  }
+  return { packs, starts, dungeons, quests, markers: markersOf(packs, db.quests), maps, warnings };
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -976,10 +1033,10 @@ export function indexLua(data: AddonData): string {
   L.push("NS.data = NS.data or {}");
   L.push("local D = NS.data");
   L.push("");
-  L.push("-- Packs in load order: id -> {title, minLevel, maxLevel, next, tasks, module, highest level of a task}");
+  L.push("-- Packs in load order: id -> {title, minLevel, maxLevel, next, tasks, module, highest level of a task, start level}");
   L.push(`D.order = ${luaArray(data.packs.map((p) => p.id))}`);
   L.push("D.packs = {");
-  for (const p of data.packs) L.push(`  [${luaString(p.id)}] = ${luaArray([p.title, p.levels[0], p.levels[1], p.next, p.tasks.length, moduleOf(p), Math.max(0, ...p.tasks.map((t) => t.sim ?? 0))])},`);
+  for (const p of data.packs) L.push(`  [${luaString(p.id)}] = ${luaArray([p.title, p.levels[0], p.levels[1], p.next, p.tasks.length, moduleOf(p), Math.max(0, ...p.tasks.map((t) => t.sim ?? 0)), p.start])},`);
   L.push("}");
   L.push("");
   L.push("-- Starting zone (its first pack) -> packs in play order");
@@ -991,6 +1048,13 @@ export function indexLua(data: AddonData): string {
   for (const race of Object.keys(data.starts).sort()) L.push(`  [${luaString(race)}] = ${luaString(data.starts[race]!)},`);
   L.push("}");
   if (HANDOFF) L.push(`D.handoff = ${luaString(HANDOFF)}`);
+  L.push("-- The addon's guides end at this level");
+  L.push(`D.top = ${luaNumber(Math.max(...data.packs.map((p) => p.levels[1])))}`);
+  L.push("-- Guide -> quests that prove it was played (text: smaller than a list); starting zone -> its map");
+  L.push("D.markers = {");
+  for (const p of data.packs) if (data.markers[p.id]?.length) L.push(`  [${luaString(p.id)}] = ${luaString(` ${data.markers[p.id]!.join(" ")} `)},`);
+  L.push("}");
+  L.push(`D.maps = {${Object.entries(data.maps).map(([id, map]) => `[${luaString(id)}] = ${map}`).join(", ")}}`);
   L.push("");
   L.push("-- Dungeon id -> {name, minLevel, maxLevel}");
   L.push("D.dungeons = {");
@@ -1041,10 +1105,19 @@ export function moduleToc(name: string, packs: readonly AddonPack[], mainToc: st
   ].join("\n");
 }
 
+/** The decision code as text (Game/State.lua compiles it when it is needed): without comments and indentation. */
+export function suggestText(source: string): string {
+  const lines = source.replace(/\r\n/g, "\n").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("--"));
+  const code = lines.join("\n");
+  if (code.includes("]==]")) throw new Error("Suggest.lua must not contain ]==]");
+  return `-- Generated from Suggest.lua by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.\nForeverGuideNS.suggestText = [==[\n${code}\n]==]\n`;
+}
+
 /** Every generated file, by its path under addon/. */
 export function outputFiles(data: AddonData, mainToc: string): Map<string, string> {
   const content = renderFiles(data);
   const out = new Map([["ForeverGuide/Data/Index.lua", content.get("Index.lua")!]]);
+  out.set("ForeverGuide_Suggest/Text.lua", suggestText(readFileSync(join(ADDON_ROOT, "ForeverGuide_Suggest/Suggest.lua"), "utf8")));
   for (const [name, packs] of modules(data)) {
     const dir = MODULE_PREFIX + name;
     out.set(`${dir}/${dir}.toc`, moduleToc(name, packs, mainToc));

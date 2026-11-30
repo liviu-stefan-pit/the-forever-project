@@ -135,7 +135,7 @@ T.add({
     start = function(env)
         local NS = T.guide()
         if not NS or not NS.Loader then return end
-        if not NS.Perf and NS.Loader.part then NS.Loader.part("Commands") end
+        if not NS.Perf and NS.Loader.part then NS.Loader.part("Perf") end
         if not NS.Perf then return end
         env.mem.mine = not NS.Perf.on
         env.mem.ok = NS.Perf.start()

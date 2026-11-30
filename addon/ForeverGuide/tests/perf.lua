@@ -126,7 +126,7 @@ local function core(opts)
     for _, file in ipairs(FILES) do assert(loadfile(ROOT .. "/" .. file))("ForeverGuide", addon) end
     W.modules = dofile(here .. "/modules.lua")(ROOT, addon.data)
     W.load = function(name)
-        if name ~= "ForeverGuide_Commands" then W.loaded[#W.loaded + 1] = name:sub(14) end
+        if not name:find("^ForeverGuide_[CPS]%l") then W.loaded[#W.loaded + 1] = name:sub(14) end
         return W.modules.load(name)
     end
     if W.mode == "all" then W.modules.loadAll() end
@@ -323,6 +323,31 @@ for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
     local growth = (played - now) / n
     info("%s: %.1f KB a finished guide", race, growth)
     check(#addon.Loader.list() == builtPlayed and growth < 20 and growth > -20, race .. ": memory growth per finished guide within 20 KB")
+end
+
+-- The decision code -----------------------------------------------------------------------
+-- It is text between decisions. While one is made it is there for two seconds, and that is weighed too.
+
+do
+    clear()
+    login({ race = "Orc", level = 12, saved = { sure = true, cursor = { pack = "barrens-12-20", step = "barrens-12-20:117", idx = 1 } } })
+    wait(60)
+    local before = kb()
+    local check_ = addon.Suggest.check
+    local during = kb()
+    check(check_ ~= nil and timers > 0, "a decision brings its code")
+    check_ = nil
+    wait(60)
+    local afterwards = kb()
+    info("decision code: %.0f KB while a decision is made, %.1f KB of it left after", during - before, afterwards - before)
+    check(afterwards - before < 1, "and it goes again")
+    check(rawget(addon.Suggest, "check") == nil, "nothing of it is in the API table")
+    local text = addon.suggestText
+    addon.suggestText = nil
+    local without = kb()
+    text = nil
+    info("decision code as text: %.1f KB", without - kb())
+    check(without - kb() < 40, "its text stays small")
 end
 
 -- Updates ----------------------------------------------------------------------------------

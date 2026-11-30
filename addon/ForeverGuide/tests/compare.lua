@@ -73,7 +73,7 @@ local function toc()
 end
 local FILES = toc()
 local REPLACED = { ["Model/Progress.lua"] = true, ["Model/Route.lua"] = true, ["Events.lua"] = true }
-local LEFT_OUT = { ["Loader.lua"] = true }
+local LEFT_OUT = { ["Loader.lua"] = true, ["Game/State.lua"] = true }
 
 local function fireOn(a, event, ...)
     for _, f in ipairs(a.frames) do
@@ -86,12 +86,24 @@ local function load(reference, saved)
     local a = { NS = {}, frames = {}, reference = reference }
     frames = a.frames
     ForeverGuideDB, ForeverGuideCharDB = {}, saved
+    if reference then
+        -- The commands were in Core and Events then.
+        local commands = {}
+        function a.NS.addCommand(name, fn) commands[name] = fn end
+        a.run = function(input)
+            local name, rest = input:match("^(%S+)%s*(.-)$")
+            commands[name](rest)
+        end
+    end
     for _, file in ipairs(FILES) do
         if not (reference and LEFT_OUT[file]) then
             local path = reference and REPLACED[file] and (ROOT .. "/tests/reference/" .. file:match("[^/]+$")) or (ROOT .. "/" .. file)
             assert(loadfile(path))("ForeverGuide", a.NS)
         end
     end
+    -- Phase 5 decides start and first position from evidence, on purpose; the reference knows race and level only.
+    -- Without markers it stays out of it, so this still compares Progress, rule by rule.
+    a.NS.data.markers = nil
     local Modules = dofile(ROOT .. "/tests/modules.lua")(ROOT, a.NS.data)
     if reference then
         a.NS.Loader = { part = function() end } -- its commands are in its own Events.lua
@@ -153,7 +165,7 @@ end
 relog = function() login(copy(ref.NS.char), copy(new.NS.char)) end
 
 local function cmd(s)
-    ref.NS.runCommand(s)
+    ref.run(s)
     new.NS.runCommand(s)
 end
 

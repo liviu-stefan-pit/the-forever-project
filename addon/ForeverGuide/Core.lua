@@ -83,11 +83,13 @@ local CHAR_DEFAULTS = {
     abandoned = {}, -- quest id -> true
     flights = {}, -- known taxi node name -> true
     dungeons = false,
+    declined = {}, -- key of a declined suggestion -> true
     tracker = {},
 }
 
 -- Fills missing keys of dst from src (recursively); never overwrites a value.
-local function mergeDefaults(dst, src)
+local mergeDefaults
+function mergeDefaults(dst, src)
     for k, v in pairs(src) do
         if type(v) == "table" then
             if type(dst[k]) ~= "table" then dst[k] = {} end
@@ -98,7 +100,6 @@ local function mergeDefaults(dst, src)
     end
     return dst
 end
-NS.mergeDefaults = mergeDefaults
 
 -- Version 1 -> 2: there is one route (no routeStyle), dungeons are per character.
 -- Ticks and cursor stay: they are keyed by step ids, which never change.
@@ -112,6 +113,7 @@ local function migrate(db, char)
         if type(char.cursor) == "table" and char.joinedLevel == nil then char.joinedLevel = 1 end
         char.version = 2
     end
+    if type(char.place) ~= "table" then char.place = nil end
     -- The account's old switch, until every character has its own.
     if type(db.dungeons) == "boolean" and char.dungeons == nil then char.dungeons = db.dungeons end
 end
@@ -126,42 +128,15 @@ end
 
 -- Slash commands ------------------------------------------------------------
 
-local commands, order = {}, {}
-local complete = false -- ForeverGuide_Commands was asked for
-
--- name: first word after /fg; fn(rest); help: one line for /fg help.
-function NS.addCommand(name, fn, help)
-    if not commands[name] then order[#order + 1] = name end
-    commands[name] = { fn = fn, help = help }
-end
-
-local function loadCommands()
-    if complete then return end
-    complete = true
-    NS.Loader.part("Commands")
-end
-
-local function showHelp()
-    NS.msg("version " .. NS.addonVersion() .. ". Commands:")
-    for _, name in ipairs(order) do
-        local c = commands[name]
-        if c.help then NS.msg("  /fg " .. name .. " - " .. c.help) end
-    end
-end
-NS.addCommand("help", showHelp, "this list")
-
+-- The commands are in ForeverGuide_Commands, loaded by the first /fg: it replaces this function.
 function NS.runCommand(input)
-    loadCommands()
-    local text = type(input) == "string" and input or ""
-    local name, rest = text:match("^%s*(%S*)%s*(.-)%s*$")
-    name = (name or ""):lower()
-    local c = commands[name]
-    if name == "" or not c then
-        if name ~= "" then NS.msg("unknown command '" .. name .. "'.") end
-        showHelp()
-        return
+    local this = NS.runCommand
+    NS.Loader.part("Commands")
+    if NS.runCommand == this then
+        NS.msg("version " .. NS.addonVersion() .. ". ForeverGuide_Commands is not installed or switched off in the AddOns list.")
+    else
+        NS.runCommand(input)
     end
-    c.fn(rest or "")
 end
 
 SLASH_FOREVERGUIDE1 = "/fg"
@@ -183,6 +158,7 @@ if NS.eventAllowed("ADDON_LOADED") then frame:RegisterEvent("ADDON_LOADED") end
 
 -- Event bus: several handlers per event; events the client lacks are not registered.
 local handlers = {}
+local NONE = {}
 function NS.on(event, fn)
     if not NS.eventAllowed(event) then return false end
     if not handlers[event] then
@@ -193,10 +169,22 @@ function NS.on(event, fn)
     return true
 end
 
+-- Takes a handler back; an event nobody needs any more is not registered.
+function NS.off(event, fn)
+    local old, kept = handlers[event], {}
+    if not old then return end
+    for _, h in ipairs(old) do
+        if h ~= fn then kept[#kept + 1] = h end
+    end
+    handlers[event] = kept[1] and kept or nil
+    if not kept[1] then frame:UnregisterEvent(event) end
+end
+
 frame:SetScript("OnEvent", function(self, event, arg1, ...)
-    for _, fn in ipairs(handlers[event] or {}) do NS.safe(fn, arg1, ...) end
+    for _, fn in ipairs(handlers[event] or NONE) do NS.safe(fn, arg1, ...) end
     if event == "ADDON_LOADED" and arg1 == ADDON_NAME then
         initDB()
+        initDB, migrate, mergeDefaults = nil, nil, nil -- done for this session
         self:UnregisterEvent("ADDON_LOADED")
         if type(NS.onLoaded) == "function" then NS.safe(NS.onLoaded) end
     end

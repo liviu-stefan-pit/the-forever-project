@@ -133,10 +133,10 @@ addon/ForeverGuide/
   Data/Index.lua           generated, small: chains, guide titles / levels / next, module of each guide, start
                            evidence (§7.0). No quest meta, no steps.
   Loader.lua               loads a guide's module on demand, builds it, drops what is not needed (§5.4)
-  Game/State.lua           the one place that reads the client: character, quests, bags, flight paths (§7.6)
-  Game/Events.lua          events -> what changed -> one update after the burst settles
+  Game/State.lua           reads the client for everyone but Progress (its own quests: the hot path); the watch that
+                           notices when a decision may be due; what outlives one (§7.6)
+  Events.lua          events -> what changed -> one update after the burst settles
   Model/Places.lua         does a bind location / taxi node match the place generated with the action
-  Model/Suggest.lua        start, guide and step for this character, with the reason (§7.0)
   Model/Route.lua          the task list for the character (filters, chain)
   Model/Progress.lua       done / skipped / postponed, cursor, catch-up queue
   Model/Planner.lua        next-task choice: nearest stop inside a batch, level gating (§7)
@@ -148,6 +148,9 @@ addon/ForeverGuide/
   UI/Handoff.lua           level-40 hand-off card with copyable URL
   media/arrow.tga, icon.tga, minimap.tga   own art
   tests/                   Lua tests (mock client), not shipped
+addon/ForeverGuide_Suggest/    start, guide, step and reason (§7.0), first positions, /fg suggest and guide. Kept as text
+                           (Text.lua, generated from Suggest.lua), compiled when a decision is due, let go 2 s later
+addon/ForeverGuide_Commands/, _Perf/   the other commands; /fg perf. Loaded by the first use
 addon/ForeverGuide_<Module>/   generated load-on-demand data addons, shipped in the same zip (§5.4)
 ```
 
@@ -344,6 +347,19 @@ Later the card comes back only when something really changed:
 A suggestion never moves the cursor by itself, is never shown in combat or while an NPC window is open, and a
 declined one stays away until the reason changes. "Best" is only among our authored guides: the addon does not
 invent routes. Class matters through `classes` / filters and class quests, race through race-locked quests.
+
+**As built (phase 5).** Markers are text in the index: 12 a start-side guide, 8 a shared one, so that "quests of a later
+guide are done" (2 markers) and "the guide before is mostly open" (under half) need no module. The card counts markers
+("4 of 12 key Durotar quests done"), not all quests. A character without a saved position is put at the suggested one and
+asked; who has a position keeps it until a yes. A finished guide still goes on by itself (the authored route, phases 2-4); its card only
+says what the arrival step says. Evidence is looked at again 3, 13 and 43 s after a login without any. "Place" is read at
+login only, so no zone event is registered; quests accepted in another start zone count from the second one on. A
+declined suggestion is remembered by key (kind, guide, target); `/fg suggest` forgets all of them. Dungeon offers have a key for
+the level and one for the party.
+API for the card: `NS.State.listen(fn)` (then nothing goes to chat), `NS.State.suggestion()` -> suggestion, seen;
+`NS.Suggest.accept() / decline() / options() / choose(guide) / check(true)`. Keep no function of `NS.Suggest`: its code goes
+away. A suggestion is plain data: `kind` (first, guess, next, ahead, below, zone, dungeon, end, none), `text`, `lines`, `guide`,
+`start`, `task`, `act` (Yes does something), `choose`, `url`.
 
 #### Filters in the addon
 `race`, `cls`, `start`, `not`, AND inside a group, OR between groups, exactly `matchesFilter`. Undead is also
@@ -593,6 +609,30 @@ To know:
 
 Same rules, other speed: `tests/compare.lua` plays the new Progress next to the frozen old one (`tests/reference/`).
 
+**After phase 5** (`tests/perf.lua --times`, 64-bit Lua 5.1.5, mock client; before = after phase 4, measured again):
+
+| What | Before | After | Budget |
+|---|---|---|---|
+| Loaded at login, no guide | 165 KB (index 7.1) | **169 KB** (index 8.5), **over** | 150 (index 20) |
+| In play, worst moment, no decision running | 681 KB | **677 KB** (22 of them the decision text) | 700 |
+| The same by start: Durotar / Mulgore / Tirisfal / Zephras | 681 / 617 / 615 / 674 | 665 / 621 / 609 / 677 | 700 |
+| While a decision is made | – | **+61 KB for 2 s**, 0.2 KB left after | 700 |
+| Fallback (`ForeverGuide_All`), worst moment | 1119 KB | 1126 KB, **over** | 700 |
+| Unchanged update | 0 bytes, 61 calls with 20 quests | the same | 0 |
+| Unchanged update, time, 20 quests | 0.010–0.013 ms | 0.013–0.014 ms (noise) | 0.02 ms |
+| Compiling the decision code, desktop | – | 0.75 ms, a frame of its own | 4 ms |
+
+- Written as an ordinary load-on-demand addon the decision code took 61 KB for the rest of the session (core 183, worst 707): it broke the gates.
+  So it is text (22 KB) that `loadstring` compiles and that is let go; a client without `loadstring` keeps the code.
+- Paid for by: first positions and `/fg level`, flight paths, the slash command table and saved-data setup out of the core; `/fg perf` in an
+  addon of its own; tips and elites of the guide just left (so after `/fg undo` back into it they are missing until a
+  `/reload`); the two index lists of `Route`.
+- **Not met:** core at login 169 of 150 (gate 170: 1 KB left). A decision that falls on the worst moment reaches **738 KB for two seconds** (677 + 61, added up).
+  Without `loadstring` the core and the decision code together would be 61 KB more for the session. Fallback as in phase 4.
+- Tests changed on purpose: `compare.lua` runs the addon without markers (the frozen reference knows no evidence) and gives the
+  reference its own command table; the recorder's level 12 without history now opens the Barrens, as on the site.
+- Room for the UI at the worst moment: 23 KB, about 38 when no `/fg` command was typed (the gate types one).
+
 **Where phase 2 stood** (old routes, mock client, Lua 5.1 on a desktop; the game is slower and its API calls cost more):
 
 | Case | Time | Garbage | Client calls |
@@ -650,7 +690,8 @@ grow `collectgarbage("count")`. Real milliseconds are checked in the game with `
 
 - `ForeverGuideDB` (account): minimap angle/hide, arrow on/off, scale, lock.
 - `ForeverGuideCharDB` (per character): `ticks[stepId]`, `skipped`, `postponed`, cursor (step id + task
-  index), catch-up queue, tracker point/size, chosen start, `joinedLevel`, dungeons on/off, declined suggestions, schema `version` for migrations.
+  index), catch-up queue, tracker point/size, chosen start, `detected` start and `sure` (there was evidence), `place` (a guide that still has to
+  load), `joinedLevel`, dungeons on/off, declined suggestions, schema `version` for migrations.
 - Initialise in `ADDON_LOADED`, merge defaults, tolerate a missing or partial table (Forever restore bug).
 - Schema **version 2**: drops `routeStyle`, moves dungeons to the character; `/fg` data of version 1 keeps ticks and
   cursor (its `joinedLevel` is 1: nobody knows at what level it joined). A cursor whose step id is
@@ -711,7 +752,7 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | **3. Data to 40** ✅ | Everything in the §3.1 repair table: chains from `ROUTE_CHAINS`, whole filters, line and action filters, arrival and dungeon fields, generated places, no speedrun (save version 2), passed steps, the 17 text fixes, probe extended to 20–40 maps, Skyborne and `LoadAddOn` | Done 2026-11-30: 13 guides, 570 characters conform, 1–40 mock runs for all starts with dungeons on and off. Client answers open: game test (§6.3) | |
 | **3b. Test recorder** ✅ | `addon/ForeverGuide_Test/`, a development-only addon (never in the release zip, no cost to the main addon): a small window that walks the tester through the checks one by one, measures what it can by itself, asks Yes / No / note for what only eyes can judge, and logs errors, perf numbers, client build, race, class, level, zone and time. Writes its own per-character SavedVariables, resumes after `/reload`, relog and crash (answers since the last save are asked again), caps its size, stores no player names. Each check has an id and the phase it belongs to; other phases register theirs (`addon/ForeverGuide_Test/README.md`). `npm run addon:results` finds the WTF files, prints a short pass / fail / not run summary by check id, full detail of one id on request. Replaced `/fg probe` copy-paste (`Probe.lua` is gone from the main addon) and absorbed `ForeverGuide_LoadTest` (now `ForeverGuide_TestLoadA` / `B`). `npm run addon:install` copies the addon folders to the game | Built 2026-11-30, game test open: mock-client tests of recorder, reader and installer pass; every open probe of §2 is a check; `FOREVER_GUIDE_INGAME_TESTS.md` started. Never run in a client: the window's look, `ReloadUI` from its Save button and the error hook included | |
 | **4. Performance core** ✅ | §5.4 loader and load-on-demand modules, slim index, §9 incremental progress, `/fg perf`, perf gate in CI | Built 2026-11-30, game test open (`p4.*`). Met: every §9 budget the mock client can measure, except core at login (165 of 150 KB on 64-bit) and, on the fallback path only, memory in play (§9). Existing tests unchanged (setup only) and run on both paths; new and old Progress agree on 1–40 for all starts, dungeons on and off, both paths, and on random sequences | **Opus 5.5, high** |
-| **5. Detection and suggestion** | `Game/State.lua`, `Model/Suggest.lua`, markers in the index, commands (§7.0, §7.6) | Detection suite green; chat-only suggestion right for a fresh and an existing character in the game | Opus 5.5 |
+| **5. Detection and suggestion** ✅ | `Game/State.lua`, `ForeverGuide_Suggest`, markers in the index, commands (§7.0, §7.6) | Built 2026-11-30, game test open (`p5.*`): chat-only suggestion right for a fresh and an existing character. Detection suite green on four client kinds (modules on demand or not, text compiled or not): every race x start by evidence, log, place, race and choice; `guideForLevel` equals the site's for 4 starts x 60 levels. Not met: core 169 of 150 KB, 738 KB for 2 s when a decision falls on the worst moment (§9) | Opus 5.5 |
 | **6. Navigation** | Geo, Arrow, states, arrival | Geo tests and in-game direction check pass, 2548 and 2521 included | Opus 5.5 |
 | **7. Planner** | Nearest stop, hysteresis, level gating, postpone / return, NPC highlight | Planner tests; Brill and Crossroads town stops play in distance order in the game | Opus 5.5 |
 | **8. UI** | Tracker, suggestion and arrival cards, Behind you, catch-up, ☰ list with row pool, minimap button, hand-off | Matches the Tracker v2 mockup; reload keeps layout; budgets hold with the UI open | Opus 5.5 |

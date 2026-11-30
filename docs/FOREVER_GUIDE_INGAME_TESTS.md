@@ -88,6 +88,19 @@ guide are collected the whole time. For the minimap reading the zoom jumps for a
 By itself: the calls the fast ways need (`p4.api`; the slower ways are used when one is missing) and memory at login
 (`p4.memory.core`). Best on characters of about level 5, 15, 25 and 35: memory and update cost are asked on each.
 
+### Phase 5: who is playing and what to play next
+
+| # | Check | Who | You do | Should happen |
+|---|---|---|---|---|
+| 1 | `p5.detect` Which guide fits this character | Horde, every character you log in with | Read the chat line of the test | It names the starting zone this character really played and a guide that fits; click Yes or No |
+| 2 | `p5.cost` Cost of a decision | Horde | Stand still for five seconds | Done by itself: under 4 ms, and the memory comes back |
+| 3 | `p5.place` Standing in a starting zone | Anyone in Durotar, Mulgore, Tirisfal Glades or on Zephras Isle | Stand there, a cave is fine | Done by itself |
+| 4 | `p5.wait` Suggestions wait while you talk | Horde | Talk to somebody, keep the window open three seconds, close it | Nothing is said before you close it |
+
+By itself: the calls and events the detection needs (`p5.api`). Use the characters you have: the more different ones
+(another race, another starting zone, level 40 or more) log in, the better. None has to be leveled or moved. While you play you may see
+real suggestions in chat ("/fg suggest yes or /fg suggest no"): answer them or leave them, nothing moves without a yes.
+
 ## For Claude
 
 After "tests done": `npm run addon:results` in `web/` (`-- --id <check>`, `-- --errors`, `-- --perf` for more). It only reads.
