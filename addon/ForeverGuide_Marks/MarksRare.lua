@@ -1,4 +1,4 @@
--- ForeverGuide markers, what is needed once a task or less often: kept as text (RareText.lua, generated from this file: npm
+-- ForeverGuide markers, what is needed once a task or less often: kept as text (MarksText.lua, generated from this file: npm
 -- run addon:data), compiled when used and let go in the next frame. So nothing here may keep state.
 
 local NS = ForeverGuideNS

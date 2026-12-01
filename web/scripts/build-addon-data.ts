@@ -1359,7 +1359,7 @@ export const CODE_TEXTS = [
   ["ForeverGuide_UI/View.lua", "ForeverGuide_UI/ViewText.lua", "viewText"],
   ["ForeverGuide_Train/Train.lua", "ForeverGuide_Train/TrainText.lua", "trainText"],
   ["ForeverGuide_UI/Goals.lua", "ForeverGuide_UI/GoalsText.lua", "goalsText"],
-  ["ForeverGuide_Marks/Rare.lua", "ForeverGuide_Marks/RareText.lua", "marksText"],
+  ["ForeverGuide_Marks/MarksRare.lua", "ForeverGuide_Marks/MarksText.lua", "marksText"],
   ["ForeverGuide_UI/Panel.lua", "ForeverGuide_UI/PanelText.lua", "panelText"],
 ] as const;
 

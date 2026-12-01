@@ -1,4 +1,4 @@
--- Generated from Rare.lua by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.
+-- Generated from MarksRare.lua by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.
 ForeverGuideNS.marksText = [==[
 Marks.
 then return 

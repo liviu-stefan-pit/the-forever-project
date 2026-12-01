@@ -1,6 +1,6 @@
 -- ForeverGuide markers (plan §8.8): an arrow of our own on the nameplates of the step's people and monsters. Nothing of the
 -- client's plate is changed and nothing protected is called, so it works in a fight and goes by itself.
--- What runs when a plate comes or goes is here; the rest is text (Rare.lua).
+-- What runs when a plate comes or goes is here; the rest is text (MarksRare.lua).
 
 local NS = ForeverGuideNS
 if NS.Marks or not C_NamePlate then return end
