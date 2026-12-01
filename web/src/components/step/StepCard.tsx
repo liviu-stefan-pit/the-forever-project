@@ -59,6 +59,8 @@ export interface StepCardProps {
   unavailableTag?: "Breadcrumb" | "Unavailable";
   /** Read-only: a step for another class or race that the player opened with Show. */
   preview?: boolean;
+  /** Why this step is off the route. Set when the player opened the hidden steps. */
+  hiddenTag?: string;
   requirementKind?: "required" | "done" | "blocked" | "not_applicable";
   /** Used to build the blocked banner inside the card so the section does not re-render. */
   stepsForQuest?: StepsForQuest;
@@ -100,6 +102,7 @@ function StepCardImpl({
   blocked: blockedProp,
   unavailableTag: unavailableTagProp,
   preview = false,
+  hiddenTag,
   requirementKind,
   stepsForQuest,
   resolveStep,
@@ -210,10 +213,11 @@ function StepCardImpl({
       ) : (
         unavailableTag && <Tag tone="slate">{unavailableTag}</Tag>
       )}
+      {hiddenTag && <Tag title="Shown because you pressed Show. It is not on your route.">{hiddenTag}</Tag>}
       {unconfirmed && tipCtx.playtested && <UnconfirmedChip text={unconfirmedText(unconfirmed, tipCtx.playtested)} />}
       {unverified && <UnverifiedChip />}
       {dungeon && (
-        <Tag tone="dungeon" title="Dungeon step: shown because dungeons are on">
+        <Tag tone="dungeon" title={hiddenTag ? "Dungeon step" : "Dungeon step: shown because dungeons are on"}>
           <Icon name="skull" className="h-3 w-3" /> Dungeon{dungeon.name ? ` · ${dungeon.name}` : ""}
         </Tag>
       )}

@@ -1,0 +1,666 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-07-hyjal-winterspring",
+ "title": "Payments, Timbermaw Hold and western Winterspring",
+ "steps": [
+  {
+   "id": "h4060:azshara:t4987",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 15, Thunder Bluff (level ~53.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nara Wildmane (75.7, 31.6): turn in Glyphed Oaken Branch."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tal (47.0, 49.8): fly to Valormok."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 75.65,
+      "y": 31.61,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4987,
+     "label": "Glyphed Oaken Branch"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1456,
+      "x": 47.0,
+      "y": 49.83,
+      "zone": "Thunder Bluff",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Valormok",
+     "place": "Valormok"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4987",
+     "label": "Wowhead quest 4987 (Glyphed Oaken Branch)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
+  },
+  {
+   "id": "h4060:azshara:t3562",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 16, Valormok (level ~53.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jediga (22.6, 51.4): turn in Magatha's Payment to Jediga, Jes'rimon's Payment to Jediga, Andron's Payment to Jediga."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kroum (22.0, 49.6): fly to Bloodvenom Post."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 22.56,
+      "y": 51.42,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3562,
+     "label": "Magatha's Payment to Jediga"
+    },
+    {
+     "type": "turnin",
+     "questId": 3563,
+     "label": "Jes'rimon's Payment to Jediga"
+    },
+    {
+     "type": "turnin",
+     "questId": 3564,
+     "label": "Andron's Payment to Jediga"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 21.96,
+      "y": 49.62,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Bloodvenom Post",
+     "place": "Bloodvenom Post"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3562",
+     "label": "Wowhead quest 3562 (Magatha's Payment to Jediga)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3563",
+     "label": "Wowhead quest 3563 (Jes'rimon's Payment to Jediga)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3564",
+     "label": "Wowhead quest 3564 (Andron's Payment to Jediga)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "h4060:felwood:a4521",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Trull Failbane (34.7, 52.8) at Bloodvenom Post: accept Wild Guardians. Keep it: the owlbeasts are in Winterspring, and the next guide brings it back."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.73,
+      "y": 52.79,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4521,
+     "label": "Wild Guardians"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4521",
+     "label": "Wowhead quest 4521 (Wild Guardians)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  },
+  {
+   "id": "horde-40-60-07-hyjal-winterspring:timbermaw",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Ride north to the tunnel of Timbermaw Hold (65, 8). Check your reputation: at Unfriendly they let you pass. If they are still Hostile, kill Deadwood furbolgs (60-64, 6-12) until they are not."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 64.8,
+      "y": 8.1,
+      "zone": "Felwood",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "h4060:winterspring:a5082",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 17, the hot springs of Winterspring (level ~53.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "In the tunnel take the right-hand, southern way to Winterspring. The left one goes to Moonglade."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Donova Snowden (31.3, 45.2): accept Threat of the Winterfall."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 27.7,
+      "y": 34.5,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 31.27,
+      "y": 45.16,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5082,
+     "label": "Threat of the Winterfall"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5082",
+     "label": "Wowhead quest 5082 (Threat of the Winterfall)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:winterspring:t980",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, if you carry The New Springs: Donova Snowden."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Donova Snowden (31.3, 45.2): turn in The New Springs. Leave Strange Sources, it leads to the elites of the south."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 31.27,
+      "y": 45.16,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 980,
+     "label": "The New Springs"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=980",
+     "label": "Wowhead quest 980 (The New Springs)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "h4060:winterspring:c5082",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 15, the Winterfall camps of the west (30-42, 35-44), level ~53.9:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Threat of the Winterfall: 8 Pathfinders (53-54), 8 Totemics (54-55), 8 Den Watchers (55-56). Leave at level 54.06 (about 40 kills on Winterfall Pathfinders, 53-54). Spawn points: 19. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Winterfall Firewater: use the Empty Firewater Flask when one drops from them to accept it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Donova Snowden (31.3, 45.2): turn in Threat of the Winterfall, Winterfall Firewater."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 36,
+      "y": 39,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5082,
+     "label": "Threat of the Winterfall"
+    },
+    {
+     "type": "xp",
+     "level": 54,
+     "label": "Leave at level 54.06. Kill Winterfall Pathfinder until then; skip it if you are already there.",
+     "mobId": 7442,
+     "mobName": "Winterfall Pathfinder",
+     "mobLevel": 54,
+     "extra": 10634
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 36,
+      "y": 39,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5083,
+     "label": "Winterfall Firewater"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 31.27,
+      "y": 45.16,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5082,
+     "label": "Threat of the Winterfall"
+    },
+    {
+     "type": "turnin",
+     "questId": 5083,
+     "label": "Winterfall Firewater"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5082",
+     "label": "Wowhead quest 5082 (Threat of the Winterfall)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5083",
+     "label": "Wowhead quest 5083 (Winterfall Firewater)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 55
+  },
+  {
+   "id": "h4060:winterspring:a5084",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Donova Snowden (31.3, 45.2): accept Falling to Corruption. Keep it for the next guide."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 31.27,
+      "y": 45.16,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5084,
+     "label": "Falling to Corruption"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5084",
+     "label": "Wowhead quest 5084 (Falling to Corruption)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  },
+  {
+   "id": "h4060:winterspring:c4842",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 16, the road to Everlook (33-52, 35-46), level ~54.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shardtooth Bears (53-54), Ragged Owlbeasts (53-55) and Rogue Ice Thistle yetis (53-55) on both sides of the road. Leave at level 54.18 (about 40 kills on Shardtooth Bears and Ragged Owlbeasts, 53-54). Spawn points: 34. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 43,
+      "y": 40,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 54,
+     "label": "Leave at level 54.18. Kill Shardtooth Bear until then; skip it if you are already there.",
+     "mobId": 7444,
+     "mobName": "Shardtooth Bear",
+     "mobLevel": 54,
+     "extra": 31934
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:winterspring:fp-everlook",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 18, Everlook (level ~54.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Yugrek (60.5, 36.3): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Vizzie (61.4, 38.8): set your hearthstone here."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 60.47,
+      "y": 36.3,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Everlook flight path from Yugrek",
+     "place": "Everlook"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 61.36,
+      "y": 38.83,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Innkeeper Vizzie",
+     "place": "Everlook"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  }
+ ]
+}

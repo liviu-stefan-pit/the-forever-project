@@ -319,7 +319,7 @@ describe("live Silverpine snapshot", () => {
         onSelect: () => {},
         onJump: () => {},
         onStopSelect: () => {},
-        onReveal: () => {},
+        header: "full",
         quests,
         progressProfile: profile,
         stepStatus: (step, lookup) => stepStatus(profile, step, none, lookup),

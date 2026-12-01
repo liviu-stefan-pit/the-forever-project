@@ -1,50 +1,51 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-40-60-03-tanaris-feralas",
- "title": "Tanaris: WoW Forever quests",
+ "title": "Back through the port",
  "steps": [
   {
-   "id": "h4060:tanaris:travel-87bc59",
+   "id": "h4060:tanaris:t8366",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "WoW Forever adds new Tanaris quests; pick them up now."
+       "t": "Town stop 4, Steamwheedle Port (level ~45.7):"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "zone",
-     "label": "WoW Forever adds new Tanaris quests; pick them up now."
-    }
-   ],
-   "conditions": [],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:a97534",
-   "tags": {
-    "forever": true
-   },
-   "text": [
     {
      "segments": [
       {
-       "t": "Accept: Gritty Business"
+       "t": "Security Chief Bilgewhizzle (67.1, 23.9): turn in Southsea Shakedown, WANTED: Andre Firebeard. Accept Dunemaul Dues."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Haughty Modiste (66.6, 22.3): turn in Pirate Hats Ahoy!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stoley (67.1, 24.0): turn in Stoley's Shipment. Accept Deliver to MacKinley. It goes to Booty Bay, two guides on: keep it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tazzik's Dues: talk to Tazzik (67.3, 24.0) and beat him (40)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tazzik (67.3, 24.0): turn in Tazzik's Dues. Leave Consolation Prize, it goes back to Riverglades."
       }
      ]
     }
@@ -54,571 +55,62 @@
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 51.1,
-      "y": 27.9,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 97534,
-     "label": "Gritty Business"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:c97534",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Gritty Business"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "collect",
-     "itemId": 278191,
-     "count": 1,
-     "questId": 97534,
-     "objective": 1,
-     "label": "Desert Debris"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:t97534",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Gritty Business"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 51.1,
-      "y": 27.9,
+      "x": 67.06,
+      "y": 23.89,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 97534,
-     "label": "Gritty Business"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "questId": 8366,
+     "label": "Southsea Shakedown"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:a95383",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Shipping and Handling"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 67.6,
-      "y": 23.1,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95383,
-     "label": "Shipping and Handling"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:a97530",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Dunemaul Dues"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 67.1,
-      "y": 23.9,
-      "zone": "Tanaris",
-      "exact": true
-     }
+     "type": "turnin",
+     "questId": 2875,
+     "label": "WANTED: Andre Firebeard"
     },
     {
      "type": "accept",
      "questId": 97530,
      "label": "Dunemaul Dues"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:c97530",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Dunemaul Dues"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 41.5,
-      "y": 70.5,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 278186,
-     "count": 1,
-     "questId": 97530,
-     "objective": 1,
-     "label": "Brilliantly Polished Bangle"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Dunemaul Ogre (level 45-46) spawns are densest around 41.5, 70.5. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5471
-     ],
-     "name": "Dunemaul Ogre",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 41.5,
-      "y": 70.5
-     },
-     "radius": 7.4,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5472
-     ],
-     "name": "Dunemaul Enforcer",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 39.9,
-      "y": 58
-     },
-     "radius": 9,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5473
-     ],
-     "name": "Dunemaul Ogre Mage",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 46.4,
-      "y": 63.2
-     },
-     "radius": 10.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:t95383",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Shipping and Handling"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 67.3,
-      "y": 24,
+      "x": 66.56,
+      "y": 22.27,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 95383,
-     "label": "Shipping and Handling"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "questId": 8365,
+     "label": "Pirate Hats Ahoy!"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:a95312",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Coming to Collect"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 67.3,
-      "y": 24,
+      "x": 67.11,
+      "y": 23.98,
       "zone": "Tanaris",
       "exact": true
      }
+    },
+    {
+     "type": "turnin",
+     "questId": 2873,
+     "label": "Stoley's Shipment"
     },
     {
      "type": "accept",
-     "questId": 95312,
-     "label": "Coming to Collect"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "questId": 2874,
+     "label": "Deliver to MacKinley"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:t97530",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Dunemaul Dues"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 67.1,
-      "y": 23.9,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 97530,
-     "label": "Dunemaul Dues"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:t95312",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Coming to Collect"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 51.7,
-      "y": 27.8,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95312,
-     "label": "Coming to Collect"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:a95321",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Tazzik's Dues"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 51.7,
-      "y": 27.8,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95321,
-     "label": "Tazzik's Dues"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:c95321",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Tazzik's Dues"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -632,88 +124,14 @@
     {
      "type": "complete",
      "questId": 95321,
-     "objective": 1,
-     "label": "Tazzik"
+     "label": "Tazzik's Dues"
     },
-    {
-     "type": "mob",
-     "name": "Tazzik",
-     "npcIds": [
-      260857
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Tazzik (level 40) spawns are densest around 67.3, 24.0 (1 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      260857
-     ],
-     "name": "Tazzik",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 67.3,
-      "y": 24
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:tanaris:t95321",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Tazzik's Dues"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 67.3,
-      "y": 24,
+      "x": 67.35,
+      "y": 23.98,
       "zone": "Tanaris",
       "exact": true
      }
@@ -725,18 +143,109 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=8366",
+     "label": "Wowhead quest 8366 (Southsea Shakedown)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2875",
+     "label": "Wowhead quest 2875 (WANTED: Andre Firebeard)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97530",
+     "label": "Wowhead quest 97530 (Dunemaul Dues)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=8365",
+     "label": "Wowhead quest 8365 (Pirate Hats Ahoy!)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2873",
+     "label": "Wowhead quest 2873 (Stoley's Shipment)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2874",
+     "label": "Wowhead quest 2874 (Deliver to MacKinley)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95321",
+     "label": "Wowhead quest 95321 (Tazzik's Dues)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:tanaris:t1691",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, Gadgetzan (level ~45.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chief Engineer Bilgewhizzle (52.5, 28.5): turn in More Wastewander Justice, WANTED: Caliph Scorpidsting."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 52.46,
+      "y": 28.51,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1691,
+     "label": "More Wastewander Justice"
+    },
+    {
+     "type": "turnin",
+     "questId": 2781,
+     "label": "WANTED: Caliph Scorpidsting"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1691",
+     "label": "Wowhead quest 1691 (More Wastewander Justice)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2781",
+     "label": "Wowhead quest 2781 (WANTED: Caliph Scorpidsting)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
   },
   {
    "id": "horde-20-40:turnin-1117",
@@ -788,11 +297,20 @@
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
-     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
+     "url": "https://www.wowhead.com/classic/quest=1117",
+     "label": "Wowhead quest 1117 (Rumors for Kravel)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1118",
+     "label": "Wowhead quest 1118 (Back to Booty Bay)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 12
   },
   {
    "id": "h4060:tanaris:fly-f0a185",
@@ -801,7 +319,7 @@
     {
      "segments": [
       {
-       "t": "Fly Gadgetzan -> Camp Mojache (Feralas)."
+       "t": "Bulkrek Ragefist (51.6, 25.4): fly to Brackenwall Village."
       }
      ]
     }
@@ -819,18 +337,19 @@
     },
     {
      "type": "fly",
-     "label": "Fly Gadgetzan -> Camp Mojache (Feralas)."
+     "label": "Fly to Brackenwall Village",
+     "place": "Brackenwall Village"
     }
    ],
    "conditions": [],
-   "minutes": 4,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 5
   }
  ]
 }

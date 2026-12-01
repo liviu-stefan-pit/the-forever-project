@@ -5,6 +5,7 @@
  * - One map per zone **section** (plan D7), never per step.
  * - `variant: "header"` = the banner at the top of each zone section in the step list.
  *   `variant: "panel"`  = the sticky right panel / mobile sheet, showing the current section.
+ *   `variant: "slim"`   = a one-line banner for zones with a step or two; the map opens full screen.
  * - `activeStop` = stop of the current step (pulse it). `doneStops` = every visible step at
  *   that stop is ticked (dim it).
  * - `onStopSelect(stop)` = user clicked a stop; the reader scrolls to and selects that
@@ -27,7 +28,7 @@ export interface ZoneMapSlotProps {
   section: Section;
   /** From `zones.json` (bounds, image, levels); undefined while loading or unknown. */
   zone?: ZoneInfo;
-  variant: "header" | "panel";
+  variant: "header" | "slim" | "panel";
   /** Visible steps in this section (after filters). */
   stepCount: number;
   /** 1-based index of this section in the guide and the guide's section count. */

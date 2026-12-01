@@ -18,6 +18,8 @@ NS.packs["horde-20-40-04-needles"] = function()
     id = "horde-20-40-04-needles", title = "Thousand Needles & Shimmering Flats", levels = {27, 30},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n12576t5881 n10079a4542 n10537t4542a4841t4841a5064t5064t5147 o176115a5147 n10539a4821t4821a4865 n10377a4767t4767 n4722t1196a1197t1197a79360t79360 n4877a98069a98070t98069t98070 n2986a1149t1149a1150t1150 n10428t4865a5062 n10638t4881a4966t4966 n10941a5151t5151 n10646a4904 n10645t4904 n4453a1105t1105 n4454a1104t1104t1114 n4452a1110t1110a1111t1112a1114a1115 n4630a1176t1176 n4629a1175t1175 n3433t1153 n3428a1145 n6247t1740 n5906a1532 n4046t5062 n3441t1131 n3978a1049 n9087t6561 n4485t1145 n5892a1531 n5905t1531t1532a79360 n6176t79360 n3041a1718 n3354a1718 n4595a1718 n5113a1718 n5479a1718 n6236t1718a1719t1719 n3453t1111a1112 n773t1115 n2519a629t629a95748t95748a95770t95770 n2464a95773t95773 ",
+    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
+    mobs = " 3qh:35p,1,2 3ty:89s 3z3:8hc vf:3ic w1:369,3,7yf 3yz:8eo 23o6:35w,1,3 vy:3gq up:372,1,1 wo:37e,4 uo:36z,1,1dx wn:377,3,1 1p8g:3et 1br:4ta 21wd:5mgt ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-20-40-04-needles:arrive"] = {flags = "A"},
@@ -127,7 +129,8 @@ NS.packs["horde-20-40-04-needles"] = function()
       {"horde-20-40:turnin-1740", 1, 1, 1413, 49.31, 57.21, {{"T", 1740}}, "Doan Karhan (east of Camp Taurajo, 49.3, 57.2): turn in The Orb of Soran'ruk.", nil, F[1]},
       {"horde-20-40:accept-1532", 1, 1, 1456, 25.16, 20.51, {{"A", 1532}}, "Tauren Shaman, Xanis Flameweaver (25.2, 20.5): accept Call of Air.", nil, F[2], 30.43},
       {"horde-20-40:forever-extras-needles", 1, 1, 1456, 69.85, 30.91, {{"T", 5062}}, "Magatha Grimtotem (Elder Rise, 69.9, 30.9): turn in Sacred Fire. Skip her follow-up, Arikara: an elite back in Thousand Needles.", nil, nil, 30.53},
-      {"horde-20-40:forever-extras-needles", 2, 1, 1456, 61.54, 80.92, {{"T", 1131}, {"R"}}, "Melor Stonehoof (Hunter Rise, 61.5, 80.9): turn in Steelsnap. Skip Frostmaw: he is level 37, in Alterac.", nil, nil, 30.53},
+      {"horde-20-40:forever-extras-needles", 2, 1, 1456, 61.54, 80.92, {{"T", 1131}}, "Melor Stonehoof (Hunter Rise, 61.5, 80.9): turn in Steelsnap. Skip Frostmaw: he is level 37, in Alterac.", nil, nil, 30.53},
+      {"horde-20-40:forever-extras-needles", 3, 1, 1456, 61.54, 80.92, {{"L", "Druid:3036:Kym Wildmane:1456:77.15:29.82;Hunter:3040:Urek Thunderhorn:1456:59.13:86.87;Mage:3049:Thurston Xane:1456:25.18:20.96;Paladin:246344:Alodan the Hopeful:1456:25.36:14.64;Priest:3045:Malakai Cross:1456:24.56:22.57;Shaman:3030:Siln Skychaser:1456:22.82:21.11;Warrior:3043:Ker Ragetotem:1456:57.58:85.5", 1}}, "", nil, nil, 30.53},
       {"horde-20-40:forever-extras-needles+dungeons:scarlet-monastery:accept:1049", 1, 1, 1456, 34.4, 46.9, {{"A", 1049}}, "Accept Compendium of the Fallen only on an orc, tauren, or troll. Undead skip it.", nil, F[3]},
       {"horde-20-40:forever-extras-needles+dungeons:blackfathom-deeps:turnin:6561", 1, 1, 1456, 71.1, 34.2, {{"T", 6561}}, "Turn in Blackfathom Villainy to Bashana Runetotem (Thunder Bluff). Reward choices include Gravestone Scepter, Arctic Buckler"},
       {"horde-20-40:turnin-1145", 1, 1, 1454, 75.23, 34.24, {{"T", 1145}}, "Town stop 11, Orgrimmar (level ~30.5):\nBelgrom Rockmaul (75.2, 34.2): turn in The Swarm Grows. Leave his follow-up: it leads back to level 33-35 silithids in the Flats.\nThe next guide starts here.", nil, nil, 30.56},

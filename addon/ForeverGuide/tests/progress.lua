@@ -707,7 +707,12 @@ return function(ROOT, tocFiles, check, widget, mode)
                         if not W.done[a[2]] then W.log[a[2]] = { objectives = {} } end
                     elseif a[1] == "C" or (a[1] == "I" and a[4]) then
                         local q = a[1] == "C" and a[2] or a[4]
-                        if not W.done[q] then W.log[q] = { ready = true, objectives = {} } end
+                        -- As in game: never a quest whose alternative is taken.
+                        local other = false
+                        for _, x in ipairs((route.quests[q] or {})[6] or {}) do
+                            if W.log[x] or W.done[x] then other = true end
+                        end
+                        if not W.done[q] and not other then W.log[q] = { ready = true, objectives = {} } end
                     elseif a[1] == "T" then
                         W.log[a[2]], W.done[a[2]] = nil, true
                     elseif a[1] == "X" then
@@ -729,7 +734,7 @@ return function(ROOT, tocFiles, check, widget, mode)
         check(table.concat(seen, " ") == table.concat(chain, " "), "progress: " .. name .. " plays every guide of the chain, in order")
         check(not missing, "progress: " .. name .. " opens every guide on its arrival step" .. (missing and (" (not " .. missing .. ")") or ""))
         check(not wrong, "progress: " .. name .. " is never shown someone else's task" .. (wrong and (" (" .. wrong .. ")") or ""))
-        check(NS.Route.next(NS.Progress.route().id) == nil and NS.Progress.handoffURL():find(NS.data.handoff, 1, true) ~= nil,
+        check(NS.Route.next(NS.Progress.route().id) == nil and NS.Progress.handoffURL():find(NS.data.handoff or "theforeverproject.app", 1, true) ~= nil,
             "progress: " .. name .. " ends at the website")
         io.write(string.format("INFO %s: %d rounds, %d by hand, %d arrivals, %d behind\n", name, steps, hand, arrivals, #NS.Progress.behind()))
     end

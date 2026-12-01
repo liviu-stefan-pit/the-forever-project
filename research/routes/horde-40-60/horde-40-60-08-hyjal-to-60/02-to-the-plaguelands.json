@@ -1,0 +1,401 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-08-hyjal-to-60",
+ "title": "To the Plaguelands",
+ "steps": [
+  {
+   "id": "horde-40-60-08-hyjal-to-60:train-54",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Orgrimmar (level ~54.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 54 spells. Take the zeppelin to Tirisfal and walk into Undercity."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Train your level 54 spells"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "h4060:mount-hyjal:a5961",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 9, Undercity (level ~54.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lady Sylvanas Windrunner (58.0, 91.8): accept The Champion of the Banshee Queen. In the Royal Quarter. Your hearthstone stays at Everlook. Ride east out of Tirisfal to the Bulwark."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 58.05,
+      "y": 91.79,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5961,
+     "label": "The Champion of the Banshee Queen"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5961",
+     "label": "Wowhead quest 5961 (The Champion of the Banshee Queen)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "horde-40-60-08-hyjal-to-60:bulwark",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 10, the Bulwark (level ~54.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Argent Officer Garush (83.2, 68.5): turn in The Everlook Report."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shadow Priestess Vandis (83.0, 71.9): accept Target: Writhing Haunt."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mickey Levine (83.3, 72.3): accept A Plague Upon Thee."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.19,
+      "y": 68.45,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6029,
+     "label": "The Everlook Report"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.04,
+      "y": 71.91,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5233,
+     "label": "Target: Writhing Haunt"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.29,
+      "y": 72.34,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5901,
+     "label": "A Plague Upon Thee"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6029",
+     "label": "Wowhead quest 6029 (The Everlook Report)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5233",
+     "label": "Wowhead quest 5233 (Target: Writhing Haunt)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5901",
+     "label": "Wowhead quest 5901 (A Plague Upon Thee)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:western-plaguelands:a5142",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 11, Sorrow Hill (level ~54.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marlene Redpath (49.2, 78.6): accept Little Pamela. South of Andorhal, by the shore. Ride on to the east."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 49.17,
+      "y": 78.57,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5142,
+     "label": "Little Pamela"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5142",
+     "label": "Wowhead quest 5142 (Little Pamela)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "horde-40-60-08-hyjal-to-60:lurkers",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 5, the fields east of the Writhing Haunt (53-67, 46-61), level ~54.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "On both sides of the road: Plague Lurkers (54-55) and Diseased Grizzlies (55-56), 53-67, 46-61. Leave at level 54.79 (about 40 kills on Plague Lurkers, 54-55). Spawn points: 75. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 59,
+      "y": 54,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 54,
+     "label": "Leave at level 54.79. Kill Plague Lurker until then; skip it if you are already there.",
+     "mobId": 1824,
+     "mobName": "Plague Lurker",
+     "mobLevel": 55,
+     "extra": 137196
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "horde-40-60-08-hyjal-to-60:razarch",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 6, the Writhing Haunt (52-55, 64-68), level ~54.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Target: Writhing Haunt: Cauldron Lord Razarch (56) next to the cauldron has the key. Clear the Rotting and Freezing Ghouls (54-56) around him first."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Scourge Cauldron (53.0, 65.6): turn in Target: Writhing Haunt. Accept Return to the Bulwark. The bottle goes to the Bulwark on the way back. Ride east over the bridge into the Eastern Plaguelands."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 52.9,
+      "y": 66.1,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5233,
+     "label": "Target: Writhing Haunt"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 53.02,
+      "y": 65.61,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5233,
+     "label": "Target: Writhing Haunt"
+    },
+    {
+     "type": "accept",
+     "questId": 5234,
+     "label": "Return to the Bulwark"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5233",
+     "label": "Wowhead quest 5233 (Target: Writhing Haunt)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5234",
+     "label": "Wowhead quest 5234 (Return to the Bulwark)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  }
+ ]
+}

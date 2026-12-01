@@ -82,9 +82,7 @@ part is either handed in there or in a step with the same filter.
 6. Run the checks in [ROUTE_STYLE.md](ROUTE_STYLE.md#done-means), then open the end of the guide before it in the app,
    press Continue, and follow the first steps as a character of each start.
 
-Known gaps in the guides not rebuilt yet, to fix when you get there:
+Known gaps, to fix when you get there:
 
 - `horde-20-40-04-needles` ends on "Not now" notes for later guides after its last town stop. Its class quests also
   come after it and end in Freewind Post or Ratchet, while `horde-20-40-05-desolace` starts in Orgrimmar.
-- `horde-40-60-01` has its arrival step (Orgrimmar, 40), but its steps are still the old ones. It flies from Kargath, so the walk there comes first.
-- The other 40-60 guides start on an accept with no place or path.

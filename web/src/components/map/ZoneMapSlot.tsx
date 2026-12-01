@@ -640,6 +640,24 @@ function ZoneMapSlotImpl(props: ZoneMapSlotProps) {
     );
   }
 
+  if (variant === "slim") {
+    return (
+      <header ref={hostRef as Ref<HTMLElement>} data-testid="zone-slim" className="wow-frame flex items-center gap-3 px-3 py-1.5 sm:px-4">
+        <div className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-3">
+          {position && (
+            <p className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.2em] text-bronze-400">
+              Zone {position.index} of {position.total}
+            </p>
+          )}
+          <h2 className="truncate font-display text-base font-bold leading-tight text-bronze-400">{section.zone}</h2>
+          {levels && <p className="hidden shrink-0 text-xs text-bronze-500/80 sm:block">{levels}</p>}
+        </div>
+        {tools}
+        {dialog}
+      </header>
+    );
+  }
+
   return (
     <header ref={hostRef as Ref<HTMLElement>} className="wow-frame relative overflow-hidden shadow-card">
       {/* Phones: a thumbnail beside the zone name, so the first steps stay on screen (full map: the Map button). */}

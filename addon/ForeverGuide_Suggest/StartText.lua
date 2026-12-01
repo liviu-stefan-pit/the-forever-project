@@ -412,7 +412,7 @@ S.offer({kind="none",key="none",rank=0,text="there is no `4 f`2the Alliance yet.
 else`0`->=`,top `+`A`@d `%
 `&off="`'"
 S.offer({kind="`'",key="`'",rank=0,url=P.h`BoffURL(),
-text="`-s`O`,top .." `+up are on the website f`2now:`OP.h`BoffURL()})
+text="you are `-`O`,top ..", the `4 `'s here. The website:`OP.h`BoffURL()})
 `"`3
 `'
 `!ev,n`N

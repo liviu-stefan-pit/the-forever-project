@@ -48,7 +48,7 @@ local body = [==[
         "C_QuestLog.IsQuestFlaggedCompleted", "C_QuestLog.GetLogIndexForQuestID", "C_QuestLog.ReadyForTurnIn", "C_QuestLog.GetQuestObjectives",
         "C_QuestLog.GetNumQuestLogEntries", "C_QuestLog.GetQuestIDForLogIndex", "C_Map.GetMapWorldSize", "C_Map.GetWorldPosFromMapPos", "C_Map.GetMapInfo",
         "C_Map.GetBestMapForUnit", "C_GossipInfo.GetAvailableQuests", "CreateVector2D", "C_TaxiMap.GetAllTaxiNodes", "GetTaxiMapID",
-        "C_PlayerInfo.GetContentDifficultyQuestForPlayer" }
+        "C_PlayerInfo.GetContentDifficultyQuestForPlayer", "C_NamePlate.GetNamePlateForUnit", "C_NamePlate.GetNamePlates", "UnitIsDead", "UnitCanAttack", "C_CVar.GetCVar", "C_CVar.SetCVar" }
     local HOW = {
         error = function() error("the client says no") end,
         ["nil"] = function() end,
@@ -84,6 +84,10 @@ local body = [==[
         return out
     end
     local DO = {
+        function() fire("NAME_PLATE_UNIT_ADDED", "nameplate" .. rand(1, 60)) end,
+        function() fire("NAME_PLATE_UNIT_REMOVED", "nameplate" .. rand(1, 60)) end,
+        function() fire(pick({ "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED" }), pick({ SECRET, 5, "x" })) end,
+        function() if NS and NS.UI and NS.UI.frame then NS.UI.act(pick({ "mark", "marks", "plates" }), rand(2) == 1) end end,
         function() local q = pick(quests()) if not W.done[q] then W.log[q] = { objectives = objectives(rand(0, 4)) } fire("QUEST_ACCEPTED", q) end end,
         function() local q = pick(quests()) if W.log[q] then W.log[q].objectives = objectives(rand(0, 4)) fire("UNIT_QUEST_LOG_CHANGED", "player") end end,
         function() local q = pick(quests()) if W.log[q] then W.log[q].ready = true end end,
@@ -169,6 +173,37 @@ local body = [==[
         return good
     end
     issecretvalue = function(v) return rawequal(v, SECRET) end
+    -- Nameplates: mostly of those the step is about.
+    local realWorld, plates, vars = world, {}, nil
+    world = function(opts)
+        realWorld(opts)
+        plates, vars = {}, { nameplateShowFriends = "0" }
+        local talk = UnitGUID
+        UnitGUID = function(unit)
+            if type(unit) ~= "string" or not unit:find("^nameplate") then return talk(unit) end
+            local id = NS and NS.Marks and next(NS.Marks.ids)
+            return ("%s-0-1-2-3-%d-00A"):format(pick({ "Creature", "Creature", "Creature", "Vehicle", "Pet" }), rand(4) > 1 and id or rand(1, 20000))
+        end
+        UnitIsDead = function() return rand(8) == 1 end
+        UnitCanAttack = function() return rand(2) == 1 end
+        C_NamePlate = {
+            GetNamePlateForUnit = function(u)
+                plates[u] = plates[u] or CreateFrame("Frame")
+                plates[u].GetObjectType = function() return "Frame" end
+                plates[u].namePlateUnitToken = u
+                return plates[u]
+            end,
+            GetNamePlates = function()
+                local out = {}
+                for _, p in pairs(plates) do out[#out + 1] = p end
+                return out
+            end,
+        }
+        C_CVar = { GetCVar = function(n) return vars[n] end, SetCVar = function(n, v)
+            if W.combat then error("blocked in a fight") end
+            vars[n] = v
+        end }
+    end
 
     -- 1. Saved data of every wrong kind.
     local JUNK = { 0, -1, 0 / 0, 1e308, "", "x", true, false, {}, { {} }, { x = { y = { z = 1 } } }, { "a", 2, false }, { [1] = { [2] = {} } } }
@@ -190,7 +225,7 @@ local body = [==[
             fine(name)
         end
     end
-    for _, k in ipairs({ "version", "minimap", "arrow", "scale", "lock", "opacity", "fade", "dungeons", "loader", "hide" }) do
+    for _, k in ipairs({ "version", "minimap", "arrow", "scale", "lock", "opacity", "fade", "marks", "platesAsked", "plateWas", "dungeons", "loader", "hide" }) do
         for j, junk in ipairs(JUNK) do
             local d = copy(baseDB)
             d[k] = copy(junk)

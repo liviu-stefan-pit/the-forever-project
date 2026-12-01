@@ -1,0 +1,534 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-03-tanaris-feralas",
+ "title": "Dustwallow Marsh",
+ "steps": [
+  {
+   "id": "h4060:dustwallow-marsh:a1168",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, Brackenwall Village (level ~45.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tharg (37.4, 31.4): accept Army of the Black Dragon."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Draz'Zilb (37.1, 33.1): accept Identifying the Brood."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Overlord Mok'Morokk (36.3, 31.4): accept Overlord Mok'Morokk's Concern. Ride south on the road, then through the burnt swamp."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 37.37,
+      "y": 31.39,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1168,
+     "label": "Army of the Black Dragon"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 37.15,
+      "y": 33.09,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1169,
+     "label": "Identifying the Brood"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 36.29,
+      "y": 31.41,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1166,
+     "label": "Overlord Mok'Morokk's Concern"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1168",
+     "label": "Wowhead quest 1168 (Army of the Black Dragon)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1169",
+     "label": "Wowhead quest 1169 (Identifying the Brood)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1166",
+     "label": "Wowhead quest 1166 (Overlord Mok'Morokk's Concern)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:dustwallow-marsh:c1168",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 7, the Dragonmurk (37-57, 64-83), level ~45.9:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Drazzit Dripvalve (41.0, 75.7): accept Whelps are the Worst!, Dragon Scales, Post Burnt Tails."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gizzix Grimegurgle (41.0, 75.7): accept Active Ingredient."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Whelps are the Worst!: 8 Searing Hatchlings (41-42), 8 Whelps (42-43). Identifying the Brood: 15 tongues and 15 hearts from the same whelps. Elder Daggermaws (48-49) swim at 48-51, 56-63: stay away."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Army of the Black Dragon: 10 Firemane Scouts (41-42), 10 Ash Tails (42-43), 5 Scalebanes (43-44)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Overlord Mok'Morokk's Concern: the grog (38.7, 65.6), the snuff (44.5, 66.0) and the strongbox (36.6, 69.6)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dragon Scales, Post Burnt Tails: 20 scales, on the ground at 42-49, 70-81 and from the dragonkin. Active Ingredient: 10 Wyrmtail, 43-50, 71-82."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Drazzit Dripvalve (41.0, 75.7): turn in Whelps are the Worst!, Dragon Scales, Post Burnt Tails."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gizzix Grimegurgle (41.0, 75.7): turn in Active Ingredient."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 41.01,
+      "y": 75.73,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 98205,
+     "label": "Whelps are the Worst!"
+    },
+    {
+     "type": "accept",
+     "questId": 98215,
+     "label": "Dragon Scales, Post Burnt Tails"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 40.97,
+      "y": 75.68,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 98231,
+     "label": "Active Ingredient"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 46,
+      "y": 72,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98205,
+     "label": "Whelps are the Worst!"
+    },
+    {
+     "type": "complete",
+     "questId": 1169,
+     "label": "Identifying the Brood"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 42,
+      "y": 70,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1168,
+     "label": "Army of the Black Dragon"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 38.7,
+      "y": 65.6,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1166,
+     "label": "Overlord Mok'Morokk's Concern"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 45.5,
+      "y": 76,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98215,
+     "label": "Dragon Scales, Post Burnt Tails"
+    },
+    {
+     "type": "complete",
+     "questId": 98231,
+     "label": "Active Ingredient"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 41.01,
+      "y": 75.73,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98205,
+     "label": "Whelps are the Worst!"
+    },
+    {
+     "type": "turnin",
+     "questId": 98215,
+     "label": "Dragon Scales, Post Burnt Tails"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 40.97,
+      "y": 75.68,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98231,
+     "label": "Active Ingredient"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98205",
+     "label": "Wowhead quest 98205 (Whelps are the Worst!)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98215",
+     "label": "Wowhead quest 98215 (Dragon Scales, Post Burnt Tails)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98231",
+     "label": "Wowhead quest 98231 (Active Ingredient)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1169",
+     "label": "Wowhead quest 1169 (Identifying the Brood)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1168",
+     "label": "Wowhead quest 1168 (Army of the Black Dragon)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1166",
+     "label": "Wowhead quest 1166 (Overlord Mok'Morokk's Concern)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 80
+  },
+  {
+   "id": "h4060:dustwallow-marsh:t1168",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 7, Brackenwall Village (level ~46.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tharg (37.4, 31.4): turn in Army of the Black Dragon."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Draz'Zilb (37.1, 33.1): turn in Identifying the Brood. Accept The Brood of Onyxia."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Overlord Mok'Morokk (36.3, 31.4): turn in Overlord Mok'Morokk's Concern, The Brood of Onyxia. Accept The Brood of Onyxia."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Draz'Zilb (37.1, 33.1): turn in The Brood of Onyxia. Leave the egg hunt that follows, it ends in a fight with an elite."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shardi (35.6, 31.9): fly to Freewind Post in Thousand Needles. Ride west along the canyon floor and up into Feralas. Camp Mojache is on the road (75, 44)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 37.37,
+      "y": 31.39,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1168,
+     "label": "Army of the Black Dragon"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 37.15,
+      "y": 33.09,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1169,
+     "label": "Identifying the Brood"
+    },
+    {
+     "type": "accept",
+     "questId": 1170,
+     "label": "The Brood of Onyxia"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 36.29,
+      "y": 31.41,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1166,
+     "label": "Overlord Mok'Morokk's Concern"
+    },
+    {
+     "type": "turnin",
+     "questId": 1170,
+     "label": "The Brood of Onyxia"
+    },
+    {
+     "type": "accept",
+     "questId": 1171,
+     "label": "The Brood of Onyxia"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 37.15,
+      "y": 33.09,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1171,
+     "label": "The Brood of Onyxia"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1445,
+      "x": 35.56,
+      "y": 31.88,
+      "zone": "Dustwallow Marsh",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Freewind Post",
+     "place": "Freewind Post"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1168",
+     "label": "Wowhead quest 1168 (Army of the Black Dragon)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1169",
+     "label": "Wowhead quest 1169 (Identifying the Brood)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1170",
+     "label": "Wowhead quest 1170 (The Brood of Onyxia)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1166",
+     "label": "Wowhead quest 1166 (Overlord Mok'Morokk's Concern)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1171",
+     "label": "Wowhead quest 1171 (The Brood of Onyxia)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 20
+  }
+ ]
+}

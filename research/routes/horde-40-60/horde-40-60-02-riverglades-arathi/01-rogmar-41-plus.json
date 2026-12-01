@@ -1,52 +1,39 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-40-60-02-riverglades-arathi",
- "title": "Rog'mar, level 41 and up",
+ "title": "Rog'mar and Sunnyglade",
  "steps": [
   {
-   "id": "h4060:riverglades:travel-6f4795",
+   "id": "horde-40-60-02-riverglades-arathi:arrive",
    "tags": {
-    "forever": true
+    "arrival": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Back at Rog'mar: the Riverglades quests of level 41 and up are open now."
+       "t": "You come from: Grom'gol in Stranglethorn, level ~43."
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "zone",
-     "label": "Back at Rog'mar: the Riverglades quests of level 41 and up are open now."
-    }
-   ],
-   "conditions": [],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95033",
-   "tags": {
-    "forever": true
-   },
-   "text": [
     {
      "segments": [
       {
-       "t": "Accept: On the Other Side"
+       "t": "Get there: fly from Grom'gol to Rog'mar, by way of Stonard. Tan'jani is in the west of the village (58.1, 45.3)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: The Atal'ai Exile (Hinterlands), A Threat in Feralas (Camp Mojache), Stoley's Debt (Steamwheedle Port) and Whiskey Slim's Lost Grog (Hinterlands, then Booty Bay): all for later guides. Hearthstone at Grom'gol, not used here."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Town stop 1 in Rog'mar (next step)."
       }
      ]
     }
@@ -56,8 +43,57 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 58.1,
-      "y": 45.3,
+      "x": 58.06,
+      "y": 45.25,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [],
+   "verified": false
+  },
+  {
+   "id": "h4060:riverglades:a94727",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Rog'mar (level ~43.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tan'jani (58.1, 45.3): accept On the Other Side. You carry it to Camp Mojache."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tran'gul (59.5, 44.0): accept Digging for Answers."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Neza Bloodsnout (60.5, 47.9): accept King of the Wild Plains."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 58.13,
+      "y": 45.32,
       "zone": "Riverglades",
       "exact": true
      }
@@ -66,43 +102,13 @@
      "type": "accept",
      "questId": 95033,
      "label": "On the Other Side"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94727",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Digging for Answers"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 59.5,
-      "y": 44,
+      "x": 59.51,
+      "y": 43.96,
       "zone": "Riverglades",
       "exact": true
      }
@@ -111,141 +117,13 @@
      "type": "accept",
      "questId": 94727,
      "label": "Digging for Answers"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95882",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: WANTED: Scoutmaster Vargas"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 59.6,
-      "y": 47,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95882,
-     "label": "WANTED: Scoutmaster Vargas"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95992",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: WANTED: Ghostmaw"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 59.5,
-      "y": 47,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95992,
-     "label": "WANTED: Ghostmaw"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a96105",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: King of the Wild Plains"
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Needs earlier quest(s) 96104, 96104 from the levels below 40 (covered by the 20-40 research).",
-       "kind": "warn"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 60.5,
-      "y": 47.9,
+      "x": 60.46,
+      "y": 47.86,
       "zone": "Riverglades",
       "exact": true
      }
@@ -257,67 +135,6 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c96105",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: King of the Wild Plains"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 59.9,
-      "y": 52.2,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 281052,
-     "count": 1,
-     "questId": 96105,
-     "objective": 1,
-     "label": "Ombassa's Hide"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Ombassa (level 41) spawns are densest around 59.9, 52.2. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "elite": [
     {
      "name": "King of the Wild Plains",
@@ -336,52 +153,46 @@
      "verified": false
     }
    ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      263315
-     ],
-     "name": "Ombassa",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 59.9,
-      "y": 52.2
-     },
-     "radius": 4.2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=95033",
+     "label": "Wowhead quest 95033 (On the Other Side)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94727",
+     "label": "Wowhead quest 94727 (Digging for Answers)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96105",
+     "label": "Wowhead quest 96105 (King of the Wild Plains)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 5
   },
   {
-   "id": "h4060:riverglades:c95992",
-   "tags": {
-    "forever": true
-   },
+   "id": "h4060:riverglades:c96105",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete: WANTED: Ghostmaw"
+       "t": "Field trip 1, the lion plains south of Rog'mar (58-62, 48-57), level ~43.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "King of the Wild Plains: use the Tallstrider Call and kill Ombassa (elite, 41). Full health first, and clear the lions around you."
       }
      ]
     }
@@ -391,291 +202,93 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 51.2,
-      "y": 56.9,
+      "x": 60,
+      "y": 53,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 271828,
-     "count": 1,
-     "questId": 95992,
-     "objective": 1,
-     "label": "Ghostmaw's Fang"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Ghostmaw (level 42) spawns are densest around 51.2, 56.9. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "elite": [
-    {
-     "name": "WANTED: Ghostmaw",
-     "groupSize": 3,
-     "tips": [],
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-       "label": "github.com"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      263380
-     ],
-     "name": "Ghostmaw",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 51.2,
-      "y": 56.9
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c95882",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: WANTED: Scoutmaster Vargas"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 75.4,
-      "y": 34.3,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 268581,
-     "count": 1,
-     "questId": 95882,
-     "objective": 1,
-     "label": "Scoutmaster's Eye"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Scoutmaster Vargas (level 42) spawns are densest around 75.4, 34.3. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "elite": [
-    {
-     "name": "WANTED: Scoutmaster Vargas",
-     "groupSize": 3,
-     "tips": [],
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-       "label": "github.com"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      260211
-     ],
-     "name": "Scoutmaster Vargas",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 75.4,
-      "y": 34.3
-     },
-     "radius": 2.4,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95882",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: WANTED: Scoutmaster Vargas"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 60.5,
-      "y": 47.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95882,
-     "label": "WANTED: Scoutmaster Vargas"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t96105",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: King of the Wild Plains"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 60.5,
-      "y": 47.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
+     "type": "complete",
      "questId": 96105,
      "label": "King of the Wild Plains"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=96105",
+     "label": "Wowhead quest 96105 (King of the Wild Plains)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 10
   },
   {
-   "id": "h4060:riverglades:t95992",
-   "tags": {
-    "forever": true
-   },
+   "id": "h4060:riverglades:t94727",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: WANTED: Ghostmaw"
+       "t": "Field trip 2, Sunnyglade and its caves (46-51, 44-52), level ~43.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Digging for Answers: talk to a Twilight miner in Sunnyglade until one gives up where the ogres are."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Clubtoe (50.0, 47.0): turn in Digging for Answers. Accept The Purple Ones, Sickening Lights."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Twilight Brute (49.2, 46.7): turn in The Purple Ones. Accept The Purple Ones."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Purple Ones: 5 Empowered Brutes (38-39) and 10 Ritualists (39-41). Sickening Lights: destroy 5 Ritual Circles. All in the caves."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Clubtoe (50.0, 47.0): turn in The Purple Ones, Sickening Lights. Accept Twilight No More!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Twilight No More!: Chogg'Zac (elite, 41), 45-48, 48-51. You are two levels above him: clear the cave around him first, save your cooldowns, run out if it goes wrong."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Clubtoe (50.0, 47.0): turn in Twilight No More!. Accept Spread the Word."
       }
      ]
     }
@@ -685,53 +298,18 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 58.1,
-      "y": 45.3,
+      "x": 49,
+      "y": 48,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
-     "type": "turnin",
-     "questId": 95992,
-     "label": "WANTED: Ghostmaw"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t94727",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Digging for Answers"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 50,
-      "y": 47,
+      "x": 49.95,
+      "y": 46.99,
       "zone": "Riverglades",
       "exact": true
      }
@@ -740,182 +318,23 @@
      "type": "turnin",
      "questId": 94727,
      "label": "Digging for Answers"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95417",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Purple Ones"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 50,
-      "y": 47,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 95417,
      "label": "The Purple Ones"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95602",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Sickening Lights"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 50,
-      "y": 47,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 95602,
      "label": "Sickening Lights"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95602",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Destroy 5 Twilight Ritual Circles in the Sunnyglade caves before turning Sickening Lights in to Clubtoe."
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 50,
-      "y": 47,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95602,
-     "label": "Sickening Lights"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB quest 95602 pre 94727, objectivesText: 5 Twilight Ritual Circles; 95427 pre group 95601 and 95602"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95417",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Purple Ones"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 49.2,
-      "y": 46.7,
+      "x": 49.18,
+      "y": 46.74,
       "zone": "Riverglades",
       "exact": true
      }
@@ -924,88 +343,18 @@
      "type": "turnin",
      "questId": 95417,
      "label": "The Purple Ones"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95601",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Purple Ones"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 49.2,
-      "y": 46.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 95601,
      "label": "The Purple Ones"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c95601",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: The Purple Ones"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 48.5,
-      "y": 49,
+      "x": 48,
+      "y": 48.5,
       "zone": "Riverglades",
       "exact": true
      }
@@ -1013,133 +362,14 @@
     {
      "type": "complete",
      "questId": 95601,
-     "objective": 1,
-     "label": "Empowered Brute"
+     "label": "The Purple Ones"
     },
-    {
-     "type": "complete",
-     "questId": 95601,
-     "objective": 2,
-     "label": "Twilight Ritualist"
-    },
-    {
-     "type": "mob",
-     "name": "Empowered Brute",
-     "npcIds": [
-      261711
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Twilight Ritualist",
-     "npcIds": [
-      262169
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Empowered Brute (level 38-39) spawns are densest around 48.5, 49.0 (40 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "speed",
-     "text": "Twilight Ritualist (level 39-41) spawns are densest around 48.6, 48.7 (46 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      261711
-     ],
-     "name": "Empowered Brute",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 48.5,
-      "y": 49
-     },
-     "radius": 3.4,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      262169
-     ],
-     "name": "Twilight Ritualist",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 48.6,
-      "y": 48.7
-     },
-     "radius": 3.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95601",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Purple Ones"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 50,
-      "y": 47,
+      "x": 49.95,
+      "y": 46.99,
       "zone": "Riverglades",
       "exact": true
      }
@@ -1148,136 +378,54 @@
      "type": "turnin",
      "questId": 95601,
      "label": "The Purple Ones"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95427",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Twilight No More!"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 50,
-      "y": 47,
-      "zone": "Riverglades",
-      "exact": true
-     }
+     "type": "turnin",
+     "questId": 95602,
+     "label": "Sickening Lights"
     },
     {
      "type": "accept",
      "questId": 95427,
      "label": "Twilight No More!"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c95427",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Twilight No More!"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 47.3,
-      "y": 50.5,
+      "x": 46.5,
+      "y": 49.5,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 265750,
-     "count": 1,
+     "type": "complete",
      "questId": 95427,
-     "objective": 1,
-     "label": "Chogg's Head"
+     "label": "Twilight No More!"
     },
     {
-     "type": "collect",
-     "itemId": 265751,
-     "count": 1,
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 49.95,
+      "y": 46.99,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
      "questId": 95427,
-     "objective": 2,
-     "label": "Zac's Head"
+     "label": "Twilight No More!"
+    },
+    {
+     "type": "accept",
+     "questId": 95418,
+     "label": "Spread the Word"
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Chogg'Zac (level 41) spawns are densest around 47.3, 50.5. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "speed",
-     "text": "Chogg'Zac (level 41) spawns are densest around 47.3, 50.5. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "elite": [
     {
      "name": "Twilight No More!",
@@ -1308,209 +456,184 @@
      "verified": false
     }
    ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      256899
-     ],
-     "name": "Chogg'Zac",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 47.3,
-      "y": 50.5
-     },
-     "radius": 2.3,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      256899
-     ],
-     "name": "Chogg'Zac",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 47.3,
-      "y": 50.5
-     },
-     "radius": 2.3,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=94727",
+     "label": "Wowhead quest 94727 (Digging for Answers)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95417",
+     "label": "Wowhead quest 95417 (The Purple Ones)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95602",
+     "label": "Wowhead quest 95602 (Sickening Lights)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95601",
+     "label": "Wowhead quest 95601 (The Purple Ones)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95427",
+     "label": "Wowhead quest 95427 (Twilight No More!)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95418",
+     "label": "Wowhead quest 95418 (Spread the Word)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 50
   },
   {
-   "id": "h4060:riverglades:t95427",
+   "id": "h4060:riverglades:t95418",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Rog'mar (level ~43.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Neza Bloodsnout (60.5, 47.9): turn in King of the Wild Plains."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tran'gul (59.5, 44.0): turn in Spread the Word. Accept Land of Giants. Ride north to Bolder'ok."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 60.46,
+      "y": 47.86,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96105,
+     "label": "King of the Wild Plains"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 59.51,
+      "y": 43.96,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95418,
+     "label": "Spread the Word"
+    },
+    {
+     "type": "accept",
+     "questId": 95420,
+     "label": "Land of Giants"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96105",
+     "label": "Wowhead quest 96105 (King of the Wild Plains)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95418",
+     "label": "Wowhead quest 95418 (Spread the Word)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95420",
+     "label": "Wowhead quest 95420 (Land of Giants)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:riverglades:t95992",
    "tags": {
-    "forever": true,
     "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Twilight No More!"
+       "t": "Optional, elites, better with someone else: the two WANTED posters in Rog'mar."
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 50,
-      "y": 47,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
-    {
-     "type": "turnin",
-     "questId": 95427,
-     "label": "Twilight No More!"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95418",
-   "tags": {
-    "forever": true
-   },
-   "text": [
     {
      "segments": [
       {
-       "t": "Accept: Spread the Word"
+       "t": "WANTED! (59.5, 47.0): accept WANTED: Ghostmaw."
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 50,
-      "y": 47,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
-    {
-     "type": "accept",
-     "questId": 95418,
-     "label": "Spread the Word"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95418",
-   "tags": {
-    "forever": true
-   },
-   "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Spread the Word"
+       "t": "Wanted (59.6, 47.0): accept WANTED: Scoutmaster Vargas."
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 59.5,
-      "y": 44,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
-    {
-     "type": "turnin",
-     "questId": 95418,
-     "label": "Spread the Word"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95420",
-   "tags": {
-    "forever": true
-   },
-   "text": [
     {
      "segments": [
       {
-       "t": "Accept: Land of Giants"
+       "t": "WANTED: Ghostmaw (42) swims in the river, 44-61, 40-73."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED: Scoutmaster Vargas (42) stands among Alliance scouts, 74-77, 32-36."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tan'jani (58.1, 45.3): turn in WANTED: Ghostmaw."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Neza Bloodsnout (60.5, 47.9): turn in WANTED: Scoutmaster Vargas."
       }
      ]
     }
@@ -1520,309 +643,104 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 59.5,
-      "y": 44,
+      "x": 59.46,
+      "y": 47.03,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 95420,
-     "label": "Land of Giants"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "questId": 95992,
+     "label": "WANTED: Ghostmaw"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95420",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Land of Giants"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 64.2,
-      "y": 15.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95420,
-     "label": "Land of Giants"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95424",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Might Makes Right"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 64.2,
-      "y": 15.7,
+      "x": 59.6,
+      "y": 47.01,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 95424,
-     "label": "Might Makes Right"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "questId": 95882,
+     "label": "WANTED: Scoutmaster Vargas"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95425",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Unworthy Champion"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 64.2,
-      "y": 15.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95425,
-     "label": "Unworthy Champion"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c95425",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Unworthy Champion"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 74.7,
-      "y": 26.2,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 269257,
-     "count": 1,
-     "questId": 95425,
-     "objective": 1,
-     "label": "Skullbasher"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Klunk (level 42) spawns are densest around 74.7, 26.2. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      260973
-     ],
-     "name": "Klunk",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 74.7,
-      "y": 26.2
-     },
-     "radius": 2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c95424",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Might Makes Right"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 75.2,
-      "y": 29.3,
+      "x": 52,
+      "y": 55,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
      "type": "complete",
-     "questId": 95424,
-     "objective": 1,
-     "label": "Twilight Mauler"
+     "questId": 95992,
+     "label": "WANTED: Ghostmaw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 75.5,
+      "y": 34,
+      "zone": "Riverglades",
+      "exact": true
+     }
     },
     {
      "type": "complete",
-     "questId": 95424,
-     "objective": 2,
-     "label": "Twilight Firecaller"
+     "questId": 95882,
+     "label": "WANTED: Scoutmaster Vargas"
     },
     {
-     "type": "mob",
-     "name": "Twilight Mauler",
-     "npcIds": [
-      260968
-     ]
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 58.13,
+      "y": 45.32,
+      "zone": "Riverglades",
+      "exact": true
+     }
     },
     {
-     "type": "mob",
-     "name": "Twilight Firecaller",
-     "npcIds": [
-      261497
-     ]
+     "type": "turnin",
+     "questId": 95992,
+     "label": "WANTED: Ghostmaw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 60.46,
+      "y": 47.86,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95882,
+     "label": "WANTED: Scoutmaster Vargas"
     }
    ],
    "conditions": [],
-   "tips": [
+   "elite": [
     {
-     "kind": "speed",
-     "text": "Twilight Mauler (level 41-42) spawns are densest around 75.2, 29.3 (105 spawn points). Start there and loop outward.",
+     "name": "WANTED: Ghostmaw",
+     "groupSize": 3,
+     "tips": [],
      "sources": [
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+       "label": "github.com"
+      },
       {
        "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
        "label": "QuestieDB data/Forever (GPL-3.0)"
@@ -1831,9 +749,14 @@
      "verified": false
     },
     {
-     "kind": "speed",
-     "text": "Twilight Firecaller (level 40-41) spawns are densest around 76.2, 28.3 (43 spawn points). Start there and loop outward.",
+     "name": "WANTED: Scoutmaster Vargas",
+     "groupSize": 3,
+     "tips": [],
      "sources": [
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+       "label": "github.com"
+      },
       {
        "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
        "label": "QuestieDB data/Forever (GPL-3.0)"
@@ -1842,62 +765,26 @@
      "verified": false
     }
    ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      260968
-     ],
-     "name": "Twilight Mauler",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 75.2,
-      "y": 29.3
-     },
-     "radius": 5.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      261497
-     ],
-     "name": "Twilight Firecaller",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 76.2,
-      "y": 28.3
-     },
-     "radius": 3,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=95992",
+     "label": "Wowhead quest 95992 (WANTED: Ghostmaw)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95882",
+     "label": "Wowhead quest 95882 (WANTED: Scoutmaster Vargas)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 30
   }
  ]
 }

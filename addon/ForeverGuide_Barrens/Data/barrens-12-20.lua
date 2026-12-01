@@ -27,6 +27,8 @@ NS.packs["barrens-12-20"] = function()
     id = "barrens-12-20", title = "The Barrens", levels = {12, 20},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n3337t840a842 n3521t809 n3338a844t842t844a845t845a903t903a881t881a905t905a3261 n3429a871a5041t871t5041a872t872 n3464a869t869a3281t3281 n3390a1492t1358a848t848a853 n7161a97253t97253 n3391a887t887a890t892a888t888t895 o3972a895 n3453t1492t890a892a896t896 n3448a870t870a877t877a880t880 n3449a867t867a875t875a876t876 n3389a855a850t855t850a851t851a852t852 n3682a95494a95507t95494t95507 n3432a4921t4921a95774a899t899t95774 n4949a5726t5726a5727t5727a5728t5728a5729t5730 n3216a5761t5761t5729a5730 n266484a92421t92421 n2425a5725t5725 n11834t5722a5724 n2055t97288a97289t97290a97291t97291a97292t97292 n271613t97289a97290 n7825t95204 n3419t853 n3483a6361t6364 n3615t6361a6362t6365a6384 n8359t6362a6363 n2995t6363a6364 n3489a6365t6386 n6929t6384a6385 n3310t6385a6386 n3442a894t902 n3446a865t865a1491t1491 n3292t819a821t821 n3387t3261a882t882a907t907a913t913 n3430a878t878a5052t5052 o4141t894a900t900a901t901a902 n3439a858t858 n5767a1486t1486 n5768a1487 n3665a959 ",
+    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
+    mobs = " ng:2i4,1,1 o7:2ip,2,1 nh:2i2,54,14 o8:2iq,3,4p o5:2ie,1,1,1,1zt on:2lx,1 ov:2ob nr:2iw,1,1,1,3b,1,1,1 nm:2ma p3:2n5 o3:2j0,1,1,1,1,4s ob:2j2 21om:2i1,4v oh:2oj 4ez:8qe,1 o1:2ig,1,1zt 3sp:88c nn:2mb og:2o5,4ezm no:2mc mt:2hy,1,1,1,2,1,1,1,4p,1,9,1c,1tf,11 21we:5r9s oe:2ik,1,2 oz:2ii,1,1,1,1,1 oc:2nw p1:2of nu:2np ow:2j7,3,4o2 oi:2ih 15b:2t0,13g,jf,6 p7:2hy,1,1 pd:2i7,2,4v ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["barrens-12-20:117"] = {flags = "A"},
@@ -225,8 +227,9 @@ NS.packs["barrens-12-20"] = function()
       {"barrens-12-20:098", 6, 2, 1413, 55.86, 17.19, {{"C", 881, 1}}, "Echeyakee (16): use the horn at 55.9, 17.2, kill him, take the hide.", nil, nil, 16.01},
       {"barrens-12-20:072", 1, 3, nil, nil, nil, A[1], "Optional, before you go east for Echeyakee (about 8 minutes for 2,485 XP): The Hermit Tanner, Trouble in the Valley and Unwelcome Guests. Only at 17 or higher: Corporal Adamore is 18, and Terry Longdrink (19) arrives with marines, so it is easier with a friend. Start from Vrang, then Walton (42.0, 11.4), then the wrecked caravan (41.8, 15.8).", nil, nil, 16.01},
       {"barrens-12-20:100", 1, 1, 1413, 51.62, 30.9, {{"T", 875}}, "Darsok Swiftdagger (51.6, 30.9): turn in Harpy Lieutenants. Accept Serena Bloodfeather: level 20, carried until 18.", nil, nil, 16.17},
-      {"barrens-12-20:100", 2, 1, 1413, 52.23, 31.01, {{"T", 881}, {"A", 905}, {"R"}, {"A", 876}}, "Sergra Darkthorn (52.2, 31.0): turn in Echeyakee. Accept The Angry Scytheclaws.", D[5], nil, 16.17},
-      {"barrens-12-20:100", 3, 1, 1413, 51.95, 31.58, {{"A", 4921}}, "Mankrik (52.0, 31.6): accept Lost in Battle.", nil, nil, 16.17},
+      {"barrens-12-20:100", 2, 1, 1413, 52.23, 31.01, {{"T", 881}, {"A", 905}, {"A", 876}}, "Sergra Darkthorn (52.2, 31.0): turn in Echeyakee. Accept The Angry Scytheclaws.", D[5], nil, 16.17},
+      {"barrens-12-20:100", 3, 1, 1413, 52.23, 31.01, {{"L", 0, 1}}, "", nil, nil, 16.17},
+      {"barrens-12-20:100", 4, 1, 1413, 51.95, 31.58, {{"A", 4921}}, "Mankrik (52.0, 31.6): accept Lost in Battle.", nil, nil, 16.17},
       {"barrens-12-20:100+dungeons:ragefire-chasm:accept:5726+Undead", 1, 1, 1454, 31.7, 37.8, A[8], "Accept Hidden Enemies from Thrall in Orgrimmar (level 9+, quest level 12)", nil, F[9]},
       {"barrens-12-20:100+dungeons:ragefire-chasm:accept:5761+Undead", 1, 1, 1454, 49.5, 50.6, A[9], "Accept Slaying the Beast from Neeru Fireblade in Orgrimmar (level 9+, quest level 16)", nil, F[9]},
       {"barrens-12-20:100+dungeons:ragefire-chasm:accept:5726+Skyborne", 1, 1, 1454, 31.7, 37.8, A[8], "Accept Hidden Enemies from Thrall in Orgrimmar (level 9+, quest level 12)", nil, F[10]},

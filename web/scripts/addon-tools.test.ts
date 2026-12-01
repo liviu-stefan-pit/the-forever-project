@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { install, sourceFolders } from "./addon-install.ts";
+import { fallbackFiles, install, sourceFolders } from "./addon-install.ts";
 import { findFolders, printErrors, printId, printPerf, readCharacter, run, summarize } from "./addon-results.ts";
 
 const ADDON = fileURLToPath(new URL("../../addon", import.meta.url));
@@ -180,6 +180,10 @@ describe("installer", () => {
     expect(toc).toEqual(expect.arrayContaining(["## Interface: 1", "## Version: 2", "## DefaultState: disabled", "Data\\x.lua"]));
     expect(toc.join("\n")).not.toContain("LoadOnDemand");
     expect(install(source, game, false).join("\n")).toContain("replace ForeverGuide_All");
+  });
+
+  it("can pack the addon of this repo: no two parts have a file of the same name", () => {
+    expect([...fallbackFiles(ADDON).keys()]).toEqual(expect.arrayContaining(["ForeverGuide_All.toc", "Marks.lua", "MarksRare.lua"]));
   });
 
   it("refuses a missing game folder, and a file in the way before changing anything", () => {

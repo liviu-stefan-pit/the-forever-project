@@ -11,6 +11,8 @@ import {
   ADDON_PACKS,
   alignText,
   buildAddonData,
+  classTrainers,
+  trainersAt,
   dungeonId,
   ADDON_ROOT,
   CODE_TEXTS,
@@ -18,6 +20,7 @@ import {
   packText,
   unpackText,
   encodeFilter,
+  mobsOf,
   npcsOf,
   questMeta,
   generatedText,
@@ -54,9 +57,9 @@ describe("unbatching a town stop (tirisfal-1-12:044, Brill)", () => {
   const { head, tasks } = unbatchStep(step("tirisfal-1-12:044"), lookup, warnings);
 
   it("cuts one task per goto, keeping the site step id and a 1-based index", () => {
-    expect(tasks).toHaveLength(10);
-    expect(tasks.map((t) => t.stepId)).toEqual(Array(10).fill("tirisfal-1-12:044"));
-    expect(tasks.map((t) => t.idx)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(tasks).toHaveLength(11);
+    expect(tasks.map((t) => t.stepId)).toEqual(Array(11).fill("tirisfal-1-12:044"));
+    expect(tasks.map((t) => t.idx)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     expect(tasks.map((t) => [t.map, t.x, t.y])).toEqual([
       [1420, 61.72, 52.05],
       [1420, 60.59, 51.76],
@@ -68,6 +71,7 @@ describe("unbatching a town stop (tirisfal-1-12:044, Brill)", () => {
       [1420, 57.44, 48.85],
       [1420, 61.75, 51.44],
       [1420, 61.82, 52.83],
+      [1420, 61.82, 52.83],
     ]);
   });
 
@@ -75,7 +79,8 @@ describe("unbatching a town stop (tirisfal-1-12:044, Brill)", () => {
     expect(tasks[0]!.actions).toEqual([["H", "Brill"], ["T", 8]]);
     expect(tasks[1]!.actions).toEqual([["T", 383], ["A", 427], ["A", 99134], ["A", 99141]]);
     expect(tasks[2]!.actions).toEqual([["C", 99134, 1]]);
-    expect(tasks[9]!.actions).toEqual([["R"], ["R"]]);
+    expect(tasks[9]!.actions).toEqual([["R"]]); // First Aid
+    expect(tasks[10]!.actions).toEqual([["L", 0, 1]]); // the class trainer, a task of its own
   });
 
   it("gives each NPC its own text line and keeps the heading", () => {
@@ -96,7 +101,7 @@ describe("unbatching a town stop (tirisfal-1-12:044, Brill)", () => {
   });
 
   it("sorts stops and field objectives into kinds", () => {
-    expect(tasks.map((t) => t.kind)).toEqual(["stop", "stop", "field", "stop", "stop", "stop", "stop", "stop", "stop", "stop"]);
+    expect(tasks.map((t) => t.kind)).toEqual(["stop", "stop", "field", "stop", "stop", "stop", "stop", "stop", "stop", "stop", "stop"]);
   });
 
   it("keeps filter and simulated level on every task", () => {
@@ -131,7 +136,7 @@ describe("dependency edges inside a step", () => {
   it("objective and turn-in depend on the accept of the same quest", () => {
     const { tasks } = unbatchStep(step("tirisfal-1-12:044"), lookup, []);
     // 044.3 completes Discipline and 044.4 does Patience's objective: both accepted at 044.2 (Executor Zygand).
-    expect(tasks.map((t) => t.deps)).toEqual([[], [], [2], [2], [], [], [], [], [], []]);
+    expect(tasks.map((t) => t.deps)).toEqual([[], [], [2], [2], [], [], [], [], [], [], []]);
   });
 
   it("an accept depends on the task that turns in its QuestieDB prerequisite (pre.single and pre.group)", () => {
@@ -202,11 +207,13 @@ describe("packs and hand-off", () => {
     expect(new Set(ADDON_PACKS)).toEqual(rebuilt);
     for (const c of ROUTE_CHAINS) {
       const mine = ADDON_CHAINS.find((x) => x.start === c.packs.balanced[0])!;
-      expect([...mine.packs, HANDOFF]).toEqual(c.packs.balanced.slice(0, mine.packs.length + 1));
+      expect(HANDOFF ? [...mine.packs, HANDOFF] : mine.packs).toEqual(c.packs.balanced.slice(0, mine.packs.length + 1));
       expect(mine.packs.every((id) => ADDON_PACKS.includes(id) && !NOT_REBUILT.has(id))).toBe(true);
       expect([...mine.packs].sort((a, b) => ADDON_PACKS.indexOf(a) - ADDON_PACKS.indexOf(b))).toEqual(mine.packs);
     }
-    expect(NOT_REBUILT.has(HANDOFF!)).toBe(true);
+    // Once every guide is rebuilt there is nothing to hand off to.
+    if (HANDOFF) expect(NOT_REBUILT.has(HANDOFF)).toBe(true);
+    else expect(NOT_REBUILT.size).toBe(0);
   });
 });
 
@@ -368,6 +375,46 @@ describe("text and action mismatch warnings", () => {
   });
 });
 
+describe("class training", () => {
+  const spots = [
+    { id: 1, cls: "Mage", name: "Far", map: 1420, x: 90, y: 90 },
+    { id: 2, cls: "Mage", name: "Near", map: 1420, x: 22, y: 20 },
+    { id: 3, cls: "Warrior", name: "Frang", map: 1420, x: 25, y: 20 },
+    { id: 4, cls: "Warrior", name: "Other map", map: 1411, x: 20, y: 20 },
+    { id: 5, cls: "Rogue", name: "City", map: 1454, x: 90, y: 90 },
+  ];
+  const trainer = (label: string) => ({ type: "trainer", label }) as Step["actions"][number];
+  const accept = (questId: number) => ({ type: "accept", questId, label: `Q${questId}` }) as Step["actions"][number];
+  const turnin = (questId: number) => ({ type: "turnin", questId, label: `Q${questId}` }) as Step["actions"][number];
+  const run = (actions: Step["actions"]) => unbatchStep(synthetic("s", ["Do it."], actions), () => undefined, [], spots).tasks;
+
+  it("comes right after its stop, with the nearest trainer of each class, and the rest moves on", () => {
+    const tasks = run([goto(20, 20), accept(1), trainer("Visit your class trainer"), goto(30, 30), turnin(1)]);
+    expect(tasks.map((t) => [t.idx, t.actions, t.deps])).toEqual([
+      [1, [["A", 1]], []],
+      [2, [["L", "Mage:2:Near:1420:22:20;Warrior:3:Frang:1420:25:20", 1]], []],
+      [3, [["T", 1]], [1]],
+    ]);
+  });
+
+  it("is before the flight of the same stop", () => {
+    expect(run([goto(20, 20), trainer("Visit your class trainer"), { type: "fly", label: "Fly to Ratchet" } as Step["actions"][number]]).map((t) => t.actions[0]![0])).toEqual(["L", "Y"]);
+  });
+
+  it("stays where the step names the trainer, and professions stay what they were", () => {
+    expect(run([goto(20, 20), trainer("Train at Frang")])[0]).toMatchObject({ idx: 1, x: 20, y: 20, actions: [["L"]], text: "Do it." });
+    expect(run([goto(20, 20), accept(1), trainer("Train First Aid at Rawrk")]).map((t) => t.actions)).toEqual([[["A", 1], ["R"]]]);
+  });
+
+  it("knows Horde class trainers only", () => {
+    const npc = (sub: string, friendly: string) => ({ name: "N", sub, friendly, services: ["trainer"], spawns: { "14": [[1, 2]] } });
+    const db = { npcs: { 7: npc("Mage Trainer", "H"), 8: npc("Mage Trainer", "A"), 9: npc("Cook", "H") }, zones: { "14": { uiMapId: 1411 } } } as never;
+    expect(classTrainers(db)).toEqual([{ id: 7, cls: "Mage", name: "N", map: 1411, x: 1, y: 2 }]);
+    expect(trainersAt({ mapId: 1454, x: 1, y: 1 }, spots)).toBe("Rogue:5:City:1454:90:90");
+    expect(trainersAt({ mapId: 1458, x: 1, y: 1 }, spots)).toBeUndefined();
+  });
+});
+
 describe("Lua output", () => {
   const guide = (steps: Step[]): Guide => ({
     slug: "tirisfal-1-12",
@@ -399,7 +446,7 @@ describe("Lua output", () => {
       '      {"tirisfal-1-12:044", 1, 1, 1420, 61.72, 52.05, {{"H", "Brill"}, {"T", 8}}, "Innkeeper Renee: set your hearthstone, turn in A Rogue\'s Deal.", nil, F[1], 6.21},\n',
     );
     expect(lua).toContain('{"tirisfal-1-12:044", 3, 2, 1420, 60.6, 52.3, {{"C", 99134, 1}}, ');
-    expect(lua.match(/^ {6}\{"tirisfal-1-12:/gm)).toHaveLength(13);
+    expect(lua.match(/^ {6}\{"tirisfal-1-12:/gm)).toHaveLength(14);
   });
 
   it("escapes strings for Lua 5.1 (no \\u escapes)", () => {
@@ -429,6 +476,21 @@ describe("Lua output", () => {
     const meta = [questMeta(1, { start: { npc: [7], object: [9] }, end: { npc: [8] } } as never), questMeta(2, { end: { npc: [7] } } as never)];
     expect(npcsOf(pack, meta)).toBe(" n7a1t2 o9a1 ");
     expect(npcsOf(pack, [])).toBeUndefined();
+  });
+
+  it("names the monsters of the quests a guide completes, killed or looted", () => {
+    const step = { ...fixture.steps[0], id: "x:1", actions: [{ type: "complete", questId: 1 }, { type: "accept", questId: 2 }, { type: "complete", questId: 3 }] } as unknown as Step;
+    const pack = packFromGuide(guide([step]), () => undefined, []);
+    const items = { 50: { id: 50, npcDrops: [8, 7, 9, 10, 11, 12, 13, 14, 15] } };
+    const meta = [
+      questMeta(1, { objectives: { creatures: [{ id: 7 }], items: [{ id: 50 }, { id: 51 }] } } as never, items),
+      questMeta(2, { objectives: { creatures: [{ id: 99 }] } } as never, items),
+      questMeta(3, { objectives: { objects: [{ id: 5 }] } } as never, items),
+    ];
+    expect(mobsOf(pack, [questMeta(1, { objectives: { creatures: [{ id: 3281 }, { id: 3124 }] } } as never)])).toBe(" 1:2es,4d ");
+    // Eight a looted item, each once; a quest only taken here and one without monsters have none.
+    expect(mobsOf(pack, meta)).toBe(" 1:7,1,1,1,1,1,1,1 ");
+    expect(mobsOf(pack, [])).toBeUndefined();
   });
 
   it("marks elites and a strict order, and shares action lists that come up again", () => {
@@ -484,12 +546,13 @@ describe("Lua output", () => {
   describe("load-on-demand modules", () => {
     const toc = "## Interface: 16001\n## Author: A\n## X-License: GPL-3.0-or-later\n## Version: 1.2.3\n";
     const db = { quests: {}, npcs: {}, objects: {}, items: {}, zones: {} } as unknown as QuestDb;
-    const LEVELS = [1, 1, 1, 11, 1, 12, 20, 22, 25, 27, 30, 35, 38, 40];
+    const LEVELS = [1, 1, 1, 11, 1, 12, 20, 22, 25, 27, 30, 35, 38, 40, 43, 45, 47, 49, 50, 52, 54, 57, 60];
     const data = buildAddonData(ADDON_PACKS.map((slug, i) => ({ ...guide([]), slug, minLevel: LEVELS[i]!, maxLevel: LEVELS[i + 1]! })), db, { Undead: "tirisfal-1-12" });
 
     it("puts every guide in one module, a start with its own guides, the shared ones alone", () => {
       expect([...modules(data)].map(([name, packs]) => [name, packs.length])).toEqual([
         ["Durotar", 1], ["Mulgore", 1], ["Tirisfal", 2], ["Zephras", 1], ["Barrens", 1], ["20_22", 1], ["22_25", 1], ["25_27", 1], ["27_30", 1], ["30_35", 1], ["35_38", 1], ["38_40", 1],
+        ["40_43", 1], ["43_45", 1], ["45_47", 1], ["47_49", 1], ["49_50", 1], ["50_52", 1], ["52_54", 1], ["54_57", 1], ["57_60", 1],
       ]);
     });
     it("writes a load-on-demand TOC that depends on the addon and has its version", () => {

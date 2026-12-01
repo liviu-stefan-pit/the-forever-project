@@ -1,0 +1,784 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-06-plaguelands",
+ "title": "Valormok and the Ruins of Eldarath",
+ "steps": [
+  {
+   "id": "h4060:azshara:fp-valormok",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Valormok (level ~50.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kroum (22.0, 49.6): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kurll (21.8, 52.1): accept Home on the Range."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ag'tor Bloodfist (22.3, 51.5): turn in Betrayed. Accept Betrayed."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jediga (22.6, 51.4): turn in Remote Contact. Accept Stealing Knowledge."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Izvi Gildfizz (22.5, 51.8): accept Long Walks on the Beach, Blue Gold."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 21.96,
+      "y": 49.62,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Valormok flight path from Kroum",
+     "place": "Valormok"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 21.82,
+      "y": 52.1,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 91488,
+     "label": "Home on the Range"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 22.26,
+      "y": 51.48,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3504,
+     "label": "Betrayed"
+    },
+    {
+     "type": "accept",
+     "questId": 3505,
+     "label": "Betrayed"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 22.56,
+      "y": 51.42,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91735,
+     "label": "Remote Contact"
+    },
+    {
+     "type": "accept",
+     "questId": 3517,
+     "label": "Stealing Knowledge"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 22.53,
+      "y": 51.84,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 91568,
+     "label": "Long Walks on the Beach"
+    },
+    {
+     "type": "accept",
+     "questId": 91569,
+     "label": "Blue Gold"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91488",
+     "label": "Wowhead quest 91488 (Home on the Range)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3504",
+     "label": "Wowhead quest 3504 (Betrayed)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3505",
+     "label": "Wowhead quest 3505 (Betrayed)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91735",
+     "label": "Wowhead quest 91735 (Remote Contact)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3517",
+     "label": "Wowhead quest 3517 (Stealing Knowledge)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91568",
+     "label": "Wowhead quest 91568 (Long Walks on the Beach)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91569",
+     "label": "Wowhead quest 91569 (Blue Gold)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "h4060:azshara:c91488",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 2, the plain south of Valormok (18-23, 51-69), level ~50.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Home on the Range: 5 Mosshoof Hides from Mosshoof Runners (45-47)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kurll (21.8, 52.1): turn in Home on the Range. Accept Gettin' Buzzed. Leave Winter Frontier Fishery unless you fish."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 20.5,
+      "y": 58,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91488,
+     "label": "Home on the Range"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 21.82,
+      "y": 52.1,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91488,
+     "label": "Home on the Range"
+    },
+    {
+     "type": "accept",
+     "questId": 91608,
+     "label": "Gettin' Buzzed"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91488",
+     "label": "Wowhead quest 91488 (Home on the Range)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91608",
+     "label": "Wowhead quest 91608 (Gettin' Buzzed)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 14
+  },
+  {
+   "id": "h4060:azshara:c91608",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, the wasp nests around Valormok (17-22, 50-59), level ~50.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gettin' Buzzed: shoot the Wasp Nests with Kurll's Pellet Gun, kill the Honey Wasps (47-49), 5 Wild Honey. Leave at level 50.82 (about 20 kills on Honey Wasps, 47-49). Spawn points: 76. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 20,
+      "y": 55,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91608,
+     "label": "Gettin' Buzzed"
+    },
+    {
+     "type": "xp",
+     "level": 50,
+     "label": "Leave at level 50.82. Kill Honey Wasp until then; skip it if you are already there.",
+     "mobId": 236028,
+     "mobName": "Honey Wasp",
+     "mobLevel": 48,
+     "extra": 121155
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91608",
+     "label": "Wowhead quest 91608 (Gettin' Buzzed)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 18
+  },
+  {
+   "id": "h4060:azshara:c3517",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 4, the Ruins of Eldarath, west (34-41, 46-64), level ~50.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stealing Knowledge: four tablets on the ground: Beth'Amara 34-40, 50-60; Jin'yael 36-41, 52-64; Markri 35-40, 46-59; Sael'hai 36-39, 48-61. Serpent Guards 48-49. The rares Lady Sesspira and Lord Sarthiss (52) walk here. Leave at level 50.88 (about 30 kills on Spitelash Serpent Guards, 48-49). Spawn points: 41. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 38,
+      "y": 56,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3517,
+     "label": "Stealing Knowledge"
+    },
+    {
+     "type": "xp",
+     "level": 50,
+     "label": "Leave at level 50.88. Kill Spitelash Serpent Guard until then; skip it if you are already there.",
+     "mobId": 6194,
+     "mobName": "Spitelash Serpent Guard",
+     "mobLevel": 49,
+     "extra": 129285
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3517",
+     "label": "Wowhead quest 3517 (Stealing Knowledge)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 35
+  },
+  {
+   "id": "h4060:azshara:c91568",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 5, the beach of Eldarath (45-49, 45-62), level ~50.9:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Long Walks on the Beach: dig with the Treasure Trowel, 10 Highborne Treasure Fragments. Makrinni Burrowers (50-51) come up. Leave at level 50.96 (about 40 kills on Spitelash Myrmidons, 50-51). Spawn points: 64. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 47,
+      "y": 55,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91568,
+     "label": "Long Walks on the Beach"
+    },
+    {
+     "type": "xp",
+     "level": 50,
+     "label": "Leave at level 50.96. Kill Spitelash Myrmidon until then; skip it if you are already there.",
+     "mobId": 6196,
+     "mobName": "Spitelash Myrmidon",
+     "mobLevel": 51,
+     "extra": 141995
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91568",
+     "label": "Wowhead quest 91568 (Long Walks on the Beach)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:azshara:t3517",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, Valormok (level ~51.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kurll (21.8, 52.1): turn in Gettin' Buzzed."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jediga (22.6, 51.4): turn in Stealing Knowledge. Accept Delivery to Magatha, Delivery to Jes'rimon, Delivery to Andron Gant, Delivery to Archmage Xylem."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Izvi Gildfizz (22.5, 51.8): turn in Long Walks on the Beach."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 21.82,
+      "y": 52.1,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91608,
+     "label": "Gettin' Buzzed"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 22.56,
+      "y": 51.42,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3517,
+     "label": "Stealing Knowledge"
+    },
+    {
+     "type": "accept",
+     "questId": 3518,
+     "label": "Delivery to Magatha"
+    },
+    {
+     "type": "accept",
+     "questId": 3541,
+     "label": "Delivery to Jes'rimon"
+    },
+    {
+     "type": "accept",
+     "questId": 3542,
+     "label": "Delivery to Andron Gant"
+    },
+    {
+     "type": "accept",
+     "questId": 3561,
+     "label": "Delivery to Archmage Xylem"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 22.53,
+      "y": 51.84,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91568,
+     "label": "Long Walks on the Beach"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91608",
+     "label": "Wowhead quest 91608 (Gettin' Buzzed)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3517",
+     "label": "Wowhead quest 3517 (Stealing Knowledge)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3518",
+     "label": "Wowhead quest 3518 (Delivery to Magatha)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3541",
+     "label": "Wowhead quest 3541 (Delivery to Jes'rimon)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3542",
+     "label": "Wowhead quest 3542 (Delivery to Andron Gant)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3561",
+     "label": "Wowhead quest 3561 (Delivery to Archmage Xylem)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91568",
+     "label": "Wowhead quest 91568 (Long Walks on the Beach)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:azshara:a3561",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, Archmage Xylem, on the cliff above Valormok (level ~51.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sanath Lim-yo (28.1, 50.1): ask to be sent up to the tower."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Archmage Xylem (29.2, 40.2): turn in Delivery to Archmage Xylem. Accept Xylem's Payment to Jediga. Nyrill there sends you back down."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 28.1,
+      "y": 50.1,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 29.25,
+      "y": 40.21,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3561,
+     "label": "Delivery to Archmage Xylem"
+    },
+    {
+     "type": "accept",
+     "questId": 3565,
+     "label": "Xylem's Payment to Jediga"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3561",
+     "label": "Wowhead quest 3561 (Delivery to Archmage Xylem)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3565",
+     "label": "Wowhead quest 3565 (Xylem's Payment to Jediga)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:azshara:c91610",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, for fishers: Winter Frontier Fishery."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kurll (21.8, 52.1): accept Winter Frontier Fishery."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Winter Frontier Fishery: 10 Winter Squid from the coast of Eldarath."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kurll (21.8, 52.1): turn in Winter Frontier Fishery."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 21.82,
+      "y": 52.1,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 91610,
+     "label": "Winter Frontier Fishery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 47,
+      "y": 52,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91610,
+     "label": "Winter Frontier Fishery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 21.82,
+      "y": 52.1,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91610,
+     "label": "Winter Frontier Fishery"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91610",
+     "label": "Wowhead quest 91610 (Winter Frontier Fishery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  }
+ ]
+}

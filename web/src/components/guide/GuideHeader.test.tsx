@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
@@ -50,7 +50,7 @@ function guide(over: Partial<Guide> = {}): Guide {
   };
 }
 
-function render(opts: { routeStyle: "balanced"; done?: number; total?: number; g?: Guide }) {
+function render(opts: { routeStyle: "balanced"; done?: number; total?: number; g?: Guide; hidden?: ComponentProps<typeof GuideHeader>["hidden"]; showHidden?: boolean }) {
   return renderToStaticMarkup(
     createElement(
       MemoryRouter,
@@ -65,6 +65,9 @@ function render(opts: { routeStyle: "balanced"; done?: number; total?: number; g
             done: opts.done,
             total: opts.total,
             onJumpCurrent: () => {},
+            hidden: opts.hidden,
+            showHidden: opts.showHidden,
+            onShowHidden: () => {},
           }),
         },
       ),
@@ -97,6 +100,21 @@ describe("GuideHeader next guide", () => {
     const markup = render({ routeStyle: "balanced", done: 0, total: 0 });
     expect(markup).toContain("154 steps");
     expect(markup).not.toContain("0 steps");
+  });
+});
+
+describe("GuideHeader hidden steps switch", () => {
+  const hidden = { count: 42, reasons: [{ reason: "dungeons" as const, count: 38 }, { reason: "filter" as const, count: 4 }] };
+
+  it("counts the hidden steps and says why, even without a next guide", () => {
+    const html = render({ routeStyle: "balanced", hidden, g: guide({ next: undefined, nextByRoute: {} }) });
+    expect(html).toContain("42 steps hidden: Show");
+    expect(html).toContain("hidden because dungeons are off: 38, not for your character: 4");
+  });
+
+  it("turns into Hide while open and is absent with nothing hidden", () => {
+    expect(render({ routeStyle: "balanced", hidden, showHidden: true })).toContain("42 steps off your route: Hide");
+    expect(render({ routeStyle: "balanced", hidden: { count: 0, reasons: [] } })).not.toContain("show-hidden");
   });
 });
 

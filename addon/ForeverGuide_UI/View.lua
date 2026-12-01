@@ -10,13 +10,13 @@ local call, floor, max = UI.call, math.floor, math.max
 local M = {}
 NS.UIView.UI = M
 
-local GOLD, GREEN, BLUE, MUTED, BRONZE = "|cffffd24a", "|cff5dff6a", "|cff7eb3e0", "|cffc4b496", "|cffe0b85a"
+local MUTED = "|cffc4b496"
 
 -- The text's red, green, blue, and the back's when the row stands out.
 local STYLES = {
     title = { 1, 0.91, 0.64 }, text = { 0.95, 0.92, 0.84 }, small = { 0.77, 0.71, 0.59 }, head = { 0.88, 0.72, 0.35 },
     here = { 0.36, 1, 0.42, 0.08, 0.2, 0.1 }, card = { 1, 0.91, 0.64, 0.3, 0.07, 0.07 }, link = { 0.49, 0.7, 0.88 },
-    button = { 0.95, 0.92, 0.84, 0.24, 0.16, 0.06 }, row = { 0.95, 0.92, 0.84, 0.15, 0.11, 0.08 },
+    goal = { 0.95, 0.92, 0.84 }, button = { 0.95, 0.92, 0.84, 0.24, 0.16, 0.06 }, row = { 0.95, 0.92, 0.84, 0.15, 0.11, 0.08 },
 }
 
 local function colour(t, r, g, b, a) (t.SetColorTexture or t.SetTexture)(t, r, g, b, a) end
@@ -70,32 +70,6 @@ local function plain(s)
 end
 M.plain = plain
 
--- A task's text with the colours of quests, people and coordinates.
-local function coloured(t, quests, arrival)
-    local s, names = plain(t[T.TEXT]), {}
-    local first = t[T.ACTIONS][1]
-    if arrival then
-        s = ("\n" .. s):gsub("\n(%u[%a ]+:)", "\n" .. BRONZE .. "%1|r"):sub(2)
-    elseif first and (first[1] == "A" or first[1] == "T") then
-        s = s:gsub("^([^%(:\n]+)", GREEN .. "%1|r", 1)
-    end
-    for _, a in ipairs(t[T.ACTIONS]) do
-        local m = quests[a[1] == "I" and a[4] or a[1]:find("[ATC]") and a[2] or 0]
-        if m and m[3] then names[#names + 1] = m[3] end
-    end
-    table.sort(names, function(a, b) return #a > #b end)
-    local used = "|"
-    for _, name in ipairs(names) do
-        if not used:find(name, 1, true) then
-            used = used .. name .. "|"
-            -- Not in the name of the NPC, which has its colour.
-            local head, rest = s:match("^(|c.-|r)(.*)$")
-            s = (head or "") .. (rest or s):gsub(name:gsub("%p", "%%%0"), GOLD .. "%0|r")
-        end
-    end
-    return (s:gsub("%(%d+%.?%d*, ?%d+%.?%d*%)", BLUE .. "%0|r"))
-end
-
 -- A row of what was left behind.
 function M.left(row)
     return plain(row.name) .. (row.abandoned and " (abandoned)" or row.back and " (fits you now)" or "") .. MUTED .. "  " .. row.steps
@@ -106,18 +80,20 @@ end
 local HERE = { "turnin", "Hand in here: ", "here", "accept", "Take here: ", "here", "later", "Later in the guide (now is fine too): ", "small",
     "other", "Not on the route: ", "small" }
 
--- The window's rows (see fill). title, step: the two lines of the header. place: { row, words, map, x, y }, where the
--- yards go. from: another task starts at the top again.
+-- The window's rows (see fill). title, step: the two lines of the header. places: { row, words, map, x, y } each, where
+-- the yards go. from: another card starts at the top again.
 local function view()
     local L = NS.Planner
-    local items = { title = "ForeverGuide", step = "Horde 1-40" }
-    local function add(text, style, word, arg, n, tip) items[#items + 1] = { text, style or "text", word, arg, n, tip } end
+    local items = { title = "ForeverGuide", step = "Horde 1-" .. (NS.data and NS.data.top or 50) }
+    local function add(text, style, word, arg, n, tip, g) items[#items + 1] = { text, style or "text", word, arg, n, tip, g } end
     local route, s = P.route(), State.suggestion()
     local t, held, why
     if L then t, held, why = L.current() end
     local coming, fight = P.loading()
     if fight then t = nil end -- what is shown belongs to the guide before
     local meta = NS.data.packs
+    local trip = t and not State.off and L.trip() or nil
+    local mark = NS.Marks and NS.Marks.set(not State.off and not held and t, route, add, trip)
 
     if UI.told then
         add(UI.told[1], "card")
@@ -131,8 +107,8 @@ local function view()
     end
 
     local function handoff()
-        add("Levels 40 and up", "title")
-        add("The route from level 40 on is on the website for now. Click the line below, press Ctrl+C and paste it into your browser:")
+        add("Level " .. NS.data.top, "title")
+        add("The route ends here. The website: click the line below, press Ctrl+C and paste it into your browser:")
         add("", "link")
         add("On the website, Sync (with the addon AdventureLog) ticks off what you have already done.", "small")
         add("Choose a guide to play here", "button", "page", "guides")
@@ -175,6 +151,8 @@ local function view()
         add("Got it", "button", "known")
     end
 
+    if NS.learned or (NS.char.trained and NS.char.trained.next) then NS.Trainer.card(add, t) end
+
     local stops = 0
     if route then
         local G, shown, _, _, _, n = L.at()
@@ -215,15 +193,6 @@ local function view()
             add("Choose", "button", "page", "zones")
         end
     else
-        local head = route and route.steps[t[T.STEP]]
-        local arrival = NS.Route.flag(head, "A")
-        items.from = t[T.STEP] .. t[T.IDX]
-        -- Kept while the task is shown: both are in code that would have to be compiled.
-        local card = UI.card
-        if not card or card[1] ~= t then
-            card = { t, L.name(t), t[T.MAP] and t[T.X] and NS.Arrow.place({ t[T.MAP], t[T.X], t[T.Y] }) }
-            UI.card = card
-        end
         local talk = L.talk()
         local any = not talk
         local said = {}
@@ -239,22 +208,7 @@ local function view()
             end
         end
         if not any then add("The guide wants nothing here.", "small") end
-        add((held and "Done: " or "") .. (arrival and "Go to " .. route.title or plain(card[2])), "title")
-        if held then add("Close the window or walk on, and the next task comes.", "here") end
-        local function headText(v)
-            if type(v) == "table" then v = NS.Route.text(v, NS.Route.character()) end
-            if v and not arrival then add(plain(v), "small") end
-        end
-        headText(head and head.heading)
-        add(coloured(t, route and route.quests or {}, arrival))
-        if t[T.MAP] and t[T.X] then
-            local words = BLUE .. card[3] .. "|r"
-            -- Measured with the yards that come after it.
-            add(words .. "  00000 yd", "small")
-            items.place = { #items, words, t[T.MAP], t[T.X], t[T.Y] }
-        end
-        headText(head and head.notes)
-        if stops > 1 and not held then add(stops .. " places can be done now, this is the nearest.", "small", "page", "steps") end
+        UI.body(items, add, t, held, trip, route, mark, stops)
     end
 
     local cu = L.catchup()
@@ -308,7 +262,8 @@ end
 -- Under each other; those with the same n share a line of n. Returns the height. A row: text, style, word, argument, n, tooltip.
 local function fill(items, width)
     local pool, child = UI.pool, UI.frame.child
-    local y, column, tall = 0, 0, 0
+    local y, column, tall, meters = 0, 0, 0, 0
+    if UI.meters[1] then UI.ungauge() end
     for i = 1, #items do
         local it = items[i]
         local r, n, word = pool[i] or UI.row(), it[5] or 1, it[3]
@@ -316,9 +271,13 @@ local function fill(items, width)
         local inner = w - (word and 16 or 4)
         r.word, r.arg, r.tip = word, it[4], it[6]
         style(r, it[2], word)
+        if it[7] then
+            meters = meters + 1
+            inner = UI.gauge(r, it[7], meters, w)
+        end
         r.text:SetWidth(inner)
         say(r.text, it[1])
-        local h = it[2] == "link" and 26 or height(r.text, inner) + (word and 10 or 4)
+        local h = it[2] == "link" and 26 or height(r.text, inner) + (it[7] and 16 or word and 10 or 4)
         tall = column == 0 and h or max(tall, h)
         r:ClearAllPoints()
         r:SetPoint("TOPLEFT", child, "TOPLEFT", x, -y)
@@ -356,6 +315,7 @@ function M.render()
         b:SetSize(wide, 24)
     end
     local content, room = fill(items, w - 20), h - top - 44
+    if items.goals or UI.goals then UI.watch(items.goals) end
     local much = content > room
     if much then room = room - 20 end
     f.child:SetSize(w - 20, max(1, content))
@@ -365,42 +325,13 @@ function M.render()
     if items.from ~= UI.from then UI.scroll, UI.from = 0, items.from end
     UI.far = max(0, content - room)
     UI.scrollBy(0)
-    local spot = items.place
-    UI.spot = spot
-    if spot then
+    local spots = items.places
+    for _, spot in ipairs(spots or {}) do
         spot[1] = pool[spot[1]]
         say(spot[1].text, spot[2])
-        -- (A client that cannot format shows no yards here; the arrow has them.)
-        if spot[1].text.SetFormattedText then UI.moved(State.position()) else UI.spot = nil end
     end
+    -- (A client that cannot format shows no yards here; the arrow has them.)
+    UI.spots = spots and spots[1] and spots[1][1].text.SetFormattedText and spots or nil
+    if UI.spots then UI.moved(State.position()) end
     if UI.open then UI.page() end
-end
-
--- A line at the top for a moment.
-function M.toast(text, undo)
-    local toast = { text, undo }
-    UI.told = toast
-    UI.refresh()
-    State.after(undo and 5 or 8, function()
-        if UI.told ~= toast then return end
-        UI.told = nil
-        UI.refresh()
-    end)
-end
-
-local WORDS = { skip = "Skipped. It waits under Behind you.", go = "Moved there.", catchup = "Catching up.", skipquest = "Left for later." }
--- What the planner told, when it is worth a line.
-function M.news(what, name)
-    local change = NS.Planner.change
-    if change ~= UI.seen then
-        UI.seen = change
-        if change then M.toast(change.travel and "Skipped." or WORDS[change.kind] or "Done.", true) end
-    end
-    if what == "later" then
-        M.toast(name .. " is too hard for you now. It comes back later.")
-    elseif what == "back" then
-        M.toast(name .. " fits your level now. It waits under Behind you.")
-    elseif what == "caughtup" then
-        M.toast("All caught up. Back on the route.")
-    end
 end

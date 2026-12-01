@@ -1,130 +1,30 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-40-60-01-riverglades-stv",
- "title": "Stranglethorn finish",
+ "title": "Stranglethorn: naga, Zanzil and the southern ruins",
  "steps": [
   {
-   "id": "h4060:stranglethorn-vale:c591",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: The Mind's Eye"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 52.9,
-      "y": 27.6,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 3616,
-     "count": 1,
-     "questId": 591,
-     "objective": 1,
-     "label": "Mind's Eye"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Mai'Zoth (level 47) spawns are densest around 52.9, 27.6. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "elite": [
-    {
-     "name": "The Mind's Eye",
-     "groupSize": 3,
-     "tips": [
-      {
-       "kind": "elite",
-       "text": "Mai'Zoth keeps the Mind's Eye in a crowded hut. Clear the nearby trolls first, then kill him with two partners before he heals.",
-       "sources": [
-        {
-         "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-         "label": "QuestieDB data/Forever (GPL-3.0)"
-        }
-       ],
-       "verified": false
-      }
-     ],
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=591",
-       "label": "Wowhead Classic quest 591 (reference link)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      818
-     ],
-     "name": "Mai'Zoth",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 52.9,
-      "y": 27.6
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=591",
-     "label": "Wowhead Classic quest 591 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t604",
+   "id": "h4060:stranglethorn-vale:c573",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: The Bloodsail Buccaneers"
+       "t": "Field trip 14, the naga coast, south along the shore from Grom'gol (24-29, 60-64), level ~42.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mok'thardin's Enchantment: 10 Naga Explorers (43-44), and fill the vial at the Holy Spring (29.0, 61.9)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Akiris by the Bundle: 10 reeds from the same naga. They heal and root: one at a time, out of the water. Leave at level 42.80 (about 40 kills on Naga Explorers, 43-44). Spawn points: 27. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -134,520 +34,63 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 27.2,
-      "y": 77,
+      "x": 26.5,
+      "y": 62,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
-     "type": "turnin",
-     "questId": 604,
-     "label": "The Bloodsail Buccaneers"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "type": "complete",
+     "questId": 573,
+     "label": "Mok'thardin's Enchantment"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=604",
-     "label": "Wowhead Classic quest 604 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t587",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Up to Snuff"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 26.9,
-      "y": 77.3,
+      "x": 26,
+      "y": 61,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
-     "type": "turnin",
-     "questId": 587,
-     "label": "Up to Snuff"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=587",
-     "label": "Wowhead Classic quest 587 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t600",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Venture Company Mining"
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Needs the earlier quest(s) 605 from the 30-40 route.",
-       "kind": "warn"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.1,
-      "y": 77.2,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 600,
-     "label": "Venture Company Mining"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=600",
-     "label": "Wowhead Classic quest 600 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a608",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Bloodsail Buccaneers"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.2,
-      "y": 77,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 608,
-     "label": "The Bloodsail Buccaneers"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=608",
-     "label": "Wowhead Classic quest 608 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t617",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Akiris by the Bundle"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 26.8,
-      "y": 76.4,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
+     "type": "complete",
      "questId": 617,
      "label": "Akiris by the Bundle"
+    },
+    {
+     "type": "xp",
+     "level": 42,
+     "label": "Leave at level 42.80. Kill Naga Explorer until then; skip it if you are already there.",
+     "mobId": 1907,
+     "mobName": "Naga Explorer",
+     "mobLevel": 44,
+     "extra": 80510
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=573",
+     "label": "Wowhead quest 573 (Mok'thardin's Enchantment)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=617",
-     "label": "Wowhead Classic quest 617 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t209",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Skullsplitter Tusks"
-      }
-     ]
+     "label": "Wowhead quest 617 (Akiris by the Bundle)"
     },
     {
-     "segments": [
-      {
-       "t": "Needs the earlier quest(s) 189 from the 30-40 route.",
-       "kind": "warn"
-      }
-     ]
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27,
-      "y": 77.1,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 209,
-     "label": "Skullsplitter Tusks"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=209",
-     "label": "Wowhead Classic quest 209 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t621",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Zanzil's Secret"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.1,
-      "y": 77.2,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 621,
-     "label": "Zanzil's Secret"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=621",
-     "label": "Wowhead Classic quest 621 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t576",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Keep An Eye Out"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 28.6,
-      "y": 75.9,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 576,
-     "label": "Keep An Eye Out"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=576",
-     "label": "Wowhead Classic quest 576 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t606",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Scaring Shaky"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 26.9,
-      "y": 73.6,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 606,
-     "label": "Scaring Shaky"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=606",
-     "label": "Wowhead Classic quest 606 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a607",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Return to MacKinley"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 26.9,
-      "y": 73.6,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 607,
-     "label": "Return to MacKinley"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=607",
-     "label": "Wowhead Classic quest 607 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t607",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Return to MacKinley"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.8,
-      "y": 77.1,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 607,
-     "label": "Return to MacKinley"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=607",
-     "label": "Wowhead Classic quest 607 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a609",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Voodoo Dues"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.8,
-      "y": 77.1,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 609,
-     "label": "Voodoo Dues"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=609",
-     "label": "Wowhead Classic quest 609 (reference link)"
-    }
-   ],
-   "verified": true
+   "verified": false,
+   "minutes": 30
   },
   {
    "id": "h4060:stranglethorn-vale:c609",
@@ -656,158 +99,21 @@
     {
      "segments": [
       {
-       "t": "Complete: Voodoo Dues"
+       "t": "Field trip 15, the Ruins of Aboraz and Jubuwal (34-41, 51-59), level ~42.8:"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 35.3,
-      "y": 51.3,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
     },
-    {
-     "type": "collect",
-     "itemId": 3924,
-     "count": 1,
-     "questId": 609,
-     "objective": 1,
-     "label": "Maury's Clubbed Foot"
-    },
-    {
-     "type": "collect",
-     "itemId": 3925,
-     "count": 1,
-     "questId": 609,
-     "objective": 2,
-     "label": "Jon-Jon's Golden Spyglass"
-    },
-    {
-     "type": "collect",
-     "itemId": 3926,
-     "count": 1,
-     "questId": 609,
-     "objective": 3,
-     "label": "Chucky's Huge Ring"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Maury \"Club Foot\" Wilkins (level 43-44) spawns are densest around 35.3, 51.3. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Jon-Jon the Crow (level 43-44) spawns are densest around 34.9, 51.8. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2535
-     ],
-     "name": "Maury \"Club Foot\" Wilkins",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 35.3,
-      "y": 51.3
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2536
-     ],
-     "name": "Jon-Jon the Crow",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 34.9,
-      "y": 51.8
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2537
-     ],
-     "name": "Chucky \"Ten Thumbs\"",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 40,
-      "y": 58.2
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=609",
-     "label": "Wowhead Classic quest 609 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c608",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Complete: The Bloodsail Buccaneers"
+       "t": "Voodoo Dues: Maury (35.3, 51.3), Jon-Jon (34.9, 51.8) and Chucky (40.0, 58.2), all 43-44 and one at a time."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zanzil's Secret: 12 Mixtures from the zombies and witch doctors (43-44) in both ruins. Leave Zanzil (46). Leave at level 42.94 (about 40 kills on Thrashtail Basilisks between the ruins, and Zanzil's zombies, 41-42). Spawn points: 13. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -817,154 +123,63 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 32.9,
-      "y": 88.2,
+      "x": 35.1,
+      "y": 51.5,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
      "type": "complete",
-     "questId": 608,
-     "objective": 1,
-     "label": "Captain Stillwater"
+     "questId": 609,
+     "label": "Voodoo Dues"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 38,
+      "y": 55,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
     },
     {
      "type": "complete",
-     "questId": 608,
-     "objective": 2,
-     "label": "Captain Keelhaul"
+     "questId": 621,
+     "label": "Zanzil's Secret"
     },
     {
-     "type": "complete",
-     "questId": 608,
-     "objective": 3,
-     "label": "Fleet Master Firallon"
-    },
-    {
-     "type": "mob",
-     "name": "Captain Stillwater",
-     "npcIds": [
-      2550
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Captain Keelhaul",
-     "npcIds": [
-      2548
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Fleet Master Firallon",
-     "npcIds": [
-      2546
-     ]
+     "type": "xp",
+     "level": 42,
+     "label": "Leave at level 42.94. Kill Thrashtail Basilisk until then; skip it if you are already there.",
+     "mobId": 1550,
+     "mobName": "Thrashtail Basilisk",
+     "mobLevel": 42,
+     "extra": 94925
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Captain Stillwater (level 45-46) spawns are densest around 32.9, 88.2 (1 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Captain Keelhaul (level 46-47) spawns are densest around 29.3, 88.3 (1 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2550
-     ],
-     "name": "Captain Stillwater",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 32.9,
-      "y": 88.2
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2548
-     ],
-     "name": "Captain Keelhaul",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 29.3,
-      "y": 88.3
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2546
-     ],
-     "name": "Fleet Master Firallon",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 30.6,
-      "y": 90.6
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=608",
-     "label": "Wowhead Classic quest 608 (reference link)"
+     "url": "https://www.wowhead.com/classic/quest=609",
+     "label": "Wowhead quest 609 (Voodoo Dues)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=621",
+     "label": "Wowhead quest 621 (Zanzil's Secret)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 35
   },
   {
    "id": "h4060:stranglethorn-vale:t609",
@@ -973,7 +188,49 @@
     {
      "segments": [
       {
-       "t": "Turn in: Voodoo Dues"
+       "t": "Town stop 15, Booty Bay (level ~42.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Crank Fizzlebub (27.1, 77.2): turn in Venture Company Mining, Zanzil's Secret."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kebok (27.0, 77.1): turn in Skullsplitter Tusks."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Privateer Bloads (26.8, 76.4): turn in Akiris by the Bundle."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "\"Sea Wolf\" MacKinley (27.8, 77.1): turn in Voodoo Dues. Leave Cracking Maury's Foot, its ogres are elites."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gringer's dock has vendors all around: sell, repair and empty your bags."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gringer (26.9, 77.1): fly to Grom'gol."
       }
      ]
     }
@@ -983,8 +240,58 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 27.8,
-      "y": 77.1,
+      "x": 27.12,
+      "y": 77.21,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 600,
+     "label": "Venture Company Mining"
+    },
+    {
+     "type": "turnin",
+     "questId": 621,
+     "label": "Zanzil's Secret"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27,
+      "y": 77.13,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 209,
+     "label": "Skullsplitter Tusks"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.76,
+      "y": 76.38,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 617,
+     "label": "Akiris by the Bundle"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.78,
+      "y": 77.07,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
@@ -993,233 +300,88 @@
      "type": "turnin",
      "questId": 609,
      "label": "Voodoo Dues"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.9,
+      "y": 77.2,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.87,
+      "y": 77.1,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Grom'gol"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=600",
+     "label": "Wowhead quest 600 (Venture Company Mining)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=621",
+     "label": "Wowhead quest 621 (Zanzil's Secret)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=209",
+     "label": "Wowhead quest 209 (Skullsplitter Tusks)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=617",
+     "label": "Wowhead quest 617 (Akiris by the Bundle)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=609",
-     "label": "Wowhead Classic quest 609 (reference link)"
+     "label": "Wowhead quest 609 (Voodoo Dues)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 8
   },
   {
-   "id": "h4060:stranglethorn-vale:t608",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Bloodsail Buccaneers"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.2,
-      "y": 77,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 608,
-     "label": "The Bloodsail Buccaneers"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=608",
-     "label": "Wowhead Classic quest 608 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t571",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Mok'thardin's Enchantment"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.1,
-      "y": 29.2,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 571,
-     "label": "Mok'thardin's Enchantment"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=571",
-     "label": "Wowhead Classic quest 571 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a573",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Mok'thardin's Enchantment"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.1,
-      "y": 29.2,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 573,
-     "label": "Mok'thardin's Enchantment"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=573",
-     "label": "Wowhead Classic quest 573 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "tags": {},
-   "conditions": [],
-   "minutes": 10,
-   "id": "h4060:stranglethorn-vale:c573",
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Mok'thardin's Enchantment — kill 10 Naga Explorers and loot Holy Spring Water from The Holy Spring."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 28.96,
-      "y": 61.93,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 737,
-     "count": 1,
-     "questId": 573,
-     "objective": 2,
-     "label": "Holy Spring Water"
-    },
-    {
-     "type": "complete",
-     "questId": 573,
-     "objective": 1,
-     "label": "Naga Explorer"
-    },
-    {
-     "type": "mob",
-     "name": "Naga Explorer",
-     "npcIds": [
-      1907
-     ]
-    }
-   ],
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Naga Explorers and The Holy Spring are clustered on the southeast shore around 28.0–29.0, 61.0–64.0.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "sources": [
-    {
-     "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026",
-     "label": "Blizzard Forever hotfixes through 20 Nov 2026"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "tags": {},
-   "conditions": [],
-   "minutes": 1,
    "id": "h4060:stranglethorn-vale:t573",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Mok'thardin's Enchantment"
+       "t": "Town stop 16, Grom'gol (level ~43.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Far Seer Mok'thardin (32.1, 29.2): turn in Mok'thardin's Enchantment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bubbling Cauldron (32.2, 27.6): accept Speaking with Gan'zulah."
       }
      ]
     }
@@ -1239,120 +401,60 @@
      "type": "turnin",
      "questId": 573,
      "label": "Mok'thardin's Enchantment"
-    }
-   ],
-   "sources": [
-    {
-     "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026",
-     "label": "Blizzard Forever hotfixes through 20 Nov 2026"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t591",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Mind's Eye"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 32.3,
-      "y": 27.7,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 591,
-     "label": "The Mind's Eye"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=591",
-     "label": "Wowhead Classic quest 591 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a592",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Saving Yenniku"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.3,
-      "y": 27.7,
+      "x": 32.22,
+      "y": 27.6,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 592,
-     "label": "Saving Yenniku"
+     "questId": 586,
+     "label": "Speaking with Gan'zulah"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=592",
-     "label": "Wowhead Classic quest 592 (reference link)"
+     "url": "https://www.wowhead.com/classic/quest=573",
+     "label": "Wowhead quest 573 (Mok'thardin's Enchantment)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=586",
+     "label": "Wowhead quest 586 (Speaking with Gan'zulah)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 4
   },
   {
-   "id": "h4060:stranglethorn-vale:c592",
-   "tags": {
-    "optional": true
-   },
+   "id": "h4060:stranglethorn-vale:c586",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete: Saving Yenniku"
+       "t": "Field trip 16, the southern Skullsplitter ruins (44-48, 39-46), level ~43.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Speaking with Gan'zulah: 8 Hunters (41-42), 6 Headhunters and 4 Berserkers (43-44). Ana'thek the Cruel (45) at 44.3, 45.0 has the armor: clear around him and fight him alone. Leave at level 43.30 (about 40 kills on Skullsplitters, 43-44). Spawn points: 10. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -1362,49 +464,67 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 39.02,
-      "y": 58.35,
+      "x": 45.5,
+      "y": 44,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 3913,
-     "count": 1,
-     "questId": 592,
-     "objective": 1,
-     "label": "Filled Soul Gem"
+     "type": "complete",
+     "questId": 586,
+     "label": "Speaking with Gan'zulah"
+    },
+    {
+     "type": "xp",
+     "level": 43,
+     "label": "Leave at level 43.30. Kill Skullsplitter Berserker until then; skip it if you are already there.",
+     "mobId": 783,
+     "mobName": "Skullsplitter Berserker",
+     "mobLevel": 44,
+     "extra": 32241
     }
    ],
    "conditions": [],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=592",
-     "label": "Wowhead Classic quest 592 (reference link)"
+     "url": "https://www.wowhead.com/classic/quest=586",
+     "label": "Wowhead quest 586 (Speaking with Gan'zulah)"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever (content/questie-db)"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 40
   },
   {
-   "id": "h4060:stranglethorn-vale:t592",
-   "tags": {
-    "optional": true
-   },
+   "id": "h4060:stranglethorn-vale:t586",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Saving Yenniku"
+       "t": "Town stop 17, Grom'gol (level ~43.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bubbling Cauldron (32.2, 27.6): turn in Speaking with Gan'zulah. Accept The Fate of Yenniku."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kin'weelay (32.3, 27.7): turn in The Fate of Yenniku. Accept The Singing Crystals."
       }
      ]
     }
@@ -1414,76 +534,84 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 32.2,
-      "y": 27.7,
+      "x": 32.22,
+      "y": 27.6,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 592,
-     "label": "Saving Yenniku"
+     "questId": 586,
+     "label": "Speaking with Gan'zulah"
+    },
+    {
+     "type": "accept",
+     "questId": 588,
+     "label": "The Fate of Yenniku"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.27,
+      "y": 27.71,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 588,
+     "label": "The Fate of Yenniku"
+    },
+    {
+     "type": "accept",
+     "questId": 589,
+     "label": "The Singing Crystals"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=592",
-     "label": "Wowhead Classic quest 592 (reference link)"
+     "url": "https://www.wowhead.com/classic/quest=586",
+     "label": "Wowhead quest 586 (Speaking with Gan'zulah)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=588",
+     "label": "Wowhead quest 588 (The Fate of Yenniku)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=589",
+     "label": "Wowhead quest 589 (The Singing Crystals)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 5
   },
   {
-   "id": "h4060:stranglethorn-vale:c593",
+   "id": "h4060:stranglethorn-vale:c589",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete: Filling the Soul Gem"
+       "t": "Field trip 17, the Crystalvein Mine (42-44, 46-49), level ~43.3:"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "collect",
-     "itemId": 3912,
-     "count": 1,
-     "questId": 593,
-     "objective": 1,
-     "label": "Soul Gem"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=593",
-     "label": "Wowhead Classic quest 593 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t593",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Filling the Soul Gem"
+       "t": "The Singing Crystals: 3 Pulsing Blue Shards from Ironjaw Basilisks (43-44). Their gaze stuns: one at a time. Leave at level 43.46 (about 40 kills on Ironjaw Basilisks, 43-44). Spawn points: 21. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -1493,31 +621,44 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 39,
-      "y": 58.4,
+      "x": 43,
+      "y": 47.5,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
-     "type": "turnin",
-     "questId": 593,
-     "label": "Filling the Soul Gem"
+     "type": "complete",
+     "questId": 589,
+     "label": "The Singing Crystals"
+    },
+    {
+     "type": "xp",
+     "level": 43,
+     "label": "Leave at level 43.46. Kill Ironjaw Basilisk until then; skip it if you are already there.",
+     "mobId": 1551,
+     "mobName": "Ironjaw Basilisk",
+     "mobLevel": 44,
+     "extra": 48420
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=593",
-     "label": "Wowhead Classic quest 593 (reference link)"
+     "url": "https://www.wowhead.com/classic/quest=589",
+     "label": "Wowhead quest 589 (The Singing Crystals)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 30
   },
   {
    "id": "h4060:stranglethorn-vale:travel-e6bbca",
@@ -1526,7 +667,21 @@
     {
      "segments": [
       {
-       "t": "Fly from Booty Bay to Stonard, then from Stonard to Rog'mar in Riverglades."
+       "t": "Town stop 18, Grom'gol (level ~43.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kin'weelay (32.3, 27.7): turn in The Singing Crystals. Leave The Mind's Eye, it is inside an elite ogre camp."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thysta (32.5, 29.4): fly to Rog'mar, by way of Stonard. The next guide starts there."
       }
      ]
     }
@@ -1536,26 +691,49 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 26.87,
-      "y": 77.1,
+      "x": 32.27,
+      "y": 27.71,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 589,
+     "label": "The Singing Crystals"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.54,
+      "y": 29.35,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
      "type": "fly",
-     "label": "Fly from Booty Bay to Stonard, then from Stonard to Rog'mar in Riverglades."
+     "label": "Fly to Rog'mar"
     }
    ],
    "conditions": [],
-   "minutes": 4,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=589",
+     "label": "Wowhead quest 589 (The Singing Crystals)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 8
   }
  ]
 }

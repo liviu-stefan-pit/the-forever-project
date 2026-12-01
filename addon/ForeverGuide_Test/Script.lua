@@ -19,8 +19,8 @@ end
 
 T.sessions = {
     {
-        title = "A Horde character you already have, level 12 to 39", short = "a Horde character of level 12 to 39 that you already have", minutes = 40,
-        fit = function() return horde() and level() >= 12 and level() < 40 end,
+        title = "A Horde character you already have, level 12 to 59", short = "a Horde character of level 12 to 59 that you already have", minutes = 40,
+        fit = function() return horde() and level() >= 12 and level() < 60 end,
         need = "Use an existing one, best one that knows two flight paths. Do not create one for this. Stand outdoors, near a town, with easy monsters and quest givers around.",
         steps = {
             { { "p3b.window" }, Do = "Read this window. You can drag it. The X closes it, and `/fgtest` opens it again.", See = "Can you read everything in this window?" },
@@ -56,11 +56,13 @@ T.sessions = {
             { { "p4.frame" }, Do = "Play for about five minutes: take a quest, kill what it asks for, hand one in if you can.", See = "Was the game smooth all the time?" },
             { { "p6.taxi" }, with = { "p3.taxi" }, Do = "Go to a flight master and fly anywhere. The arrow points at a made-up spot, do not follow it. Leave this window open until you have landed.",
                 See = "Was the arrow gone in the air, and is it back now?" },
+            { { "p11.rank" }, optional = true, Do = "Only if your class trainer has a higher rank of something on your bar: learn it and close the list. Otherwise click **Skip for now**.",
+                See = "Did the new rank take the old one's place on the bar?" },
             { { "p6.dungeon" }, optional = true, Do = "Only if a dungeon is near: walk just past its portal, wait two seconds, walk out again. Otherwise click **Skip for now**.", See = "It goes on by itself." },
         },
     },
     {
-        title = "Create a new Orc Warrior", short = "a new Orc Warrior (create one)", minutes = 25, new = true,
+        title = "Create a new Orc Warrior", short = "a new Orc Warrior (create one)", minutes = 28, new = true,
         fit = function() return horde() and orc() and level() <= 5 end,
         need = "Create a new character: Orc, Warrior, any name. Log in and skip the intro. You can delete it afterwards.",
         steps = {
@@ -72,12 +74,26 @@ T.sessions = {
             { { "p8.window" }, Do = "Read the guide's window again.", See = "Is it clear what to do next, without knowing the addon?" },
             { { "p7.window" }, Do = "Follow the arrow to Kaltunk, right in front of you. Talk to him, read, and close his window. Do not accept anything.",
                 See = "Did the guide stay on the same task?" },
+            { { "p12.on" }, Do = "In the guide's window click **Menu**. If it says Friendly nameplates: off, click that line. Then look at the people around you.",
+                See = "Are there names or bars over the people around you?" },
+            { { "p12.npc" }, Do = "Go near Kaltunk and look above him. In the guide's window click the paragraph that tells you what to do, then click it again.",
+                See = "Was a small gold arrow floating over him, gone with the first click and back with the second?" },
             { { "p9.accept" }, Do = "Talk to Kaltunk again and accept his quest, Your Place In The World. Close his window.", See = "Did the guide go on to the next task by itself?" },
             { { "p9.abandon" }, Do = "Open your quest log with L, select Your Place In The World and abandon it. Wait until this window goes on (up to a minute and a half).",
                 See = "Does the guide tell you again to take that quest?" },
             { { "p9.again" }, Do = "Talk to Kaltunk and accept the quest again.", See = "Is the guide on the task after it again?" },
             { { "p7.calm" }, Do = "Follow the arrow to Gornek in the Den and hand the quest in. Do everything the guide names there. Keep his window open for a second after the last one.",
                 See = "Did the arrow stay until you closed the window, and then move on?" },
+            { { "p11.count" }, Do = "Follow the guide to the first task where you kill something. Look at the guide's window while you kill two of them.",
+                See = "Is there a row with a number and a bar, and did both go up with each kill?" },
+            { { "p12.mob" }, Do = "Stay at that task. Look above the monsters it is about, and attack one. When the task is done look again.",
+                See = "Did they have a small red arrow, also in the fight, and was it gone when the task was done?" },
+            { { "p13.card" }, Do = "Go on in the Valley until the guide shows one card with two or more things to kill or collect. Do a little of each.",
+                See = "Are they all on one card, each with its own number, and does a finished one stay with a check mark?" },
+            { { "p11.train" }, Do = "At level 2 or 3 go back to the Den, to the step Train your abilities. Open your trainer's list, learn a new ability, close the list.",
+                See = "Did the step stay until you closed the list, and tick then?" },
+            { { "p11.bars" }, Do = "In the guide's window click **Put on bar**. If it offers nothing, click **No**.", See = "Is the new ability on your action bar?" },
+            { { "p12.off" }, Do = "In the guide's window click **Menu**, then click the line Friendly nameplates: on.", See = "Are the names over people as they were before?" },
             { { "p9.level" }, Do = "Follow the guide until you are level 3. It takes about ten minutes.", See = "Did every step tick by itself, at the right moment?" },
         },
     },
@@ -115,8 +131,8 @@ T.sessions = {
         },
     },
     {
-        title = "A Horde character of level 40 or more", short = "a Horde character of level 40 or more", minutes = 2, optional = true,
-        fit = function() return horde() and level() >= 40 end,
+        title = "A Horde character of level 60", short = "a Horde character of level 60", minutes = 2, optional = true,
+        fit = function() return horde() and level() >= 60 end,
         need = "Use an existing one. If you have none, skip this session.",
         steps = {
             { { "p8.link" }, Do = "The guide's window shows a web address. Click it, press Ctrl+C, and paste it into your browser.", See = "Did a page of theforeverproject.app open?" },

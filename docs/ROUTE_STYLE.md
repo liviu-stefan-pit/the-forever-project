@@ -1,4 +1,4 @@
-# Route style and merge points (levels 1–40)
+# Route style and merge points (levels 1–60)
 
 One solo leveling route, written the same way everywhere. Goal: fastest safe leveling. Gold and gear planning come
 later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_SCHEMA.md) and, for how one guide leads into the next,
@@ -19,6 +19,15 @@ later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_
 | `horde-20-40-05-desolace` | 30, Orgrimmar | 35, Grom'gol | `horde-20-40-06-stv-arathi` |
 | `horde-20-40-06-stv-arathi` | 35, Grom'gol | 38, Grom'gol | `horde-20-40-07-swamp-riverglades` |
 | `horde-20-40-07-swamp-riverglades` | 38, Grom'gol | 40, Orgrimmar | `horde-40-60-01-riverglades-stv` |
+| `horde-40-60-01-riverglades-stv` | 40, Orgrimmar | 43.5, Grom'gol | `horde-40-60-02-riverglades-arathi` |
+| `horde-40-60-02-riverglades-arathi` | 43.5, Rog'mar | 45, Powderfuse Port | `horde-40-60-03-tanaris-feralas` |
+| `horde-40-60-03-tanaris-feralas` | 45, Steamwheedle Port | 47, Camp Mojache | `horde-40-60-04-hinterlands-azshara` |
+| `horde-40-60-04-hinterlands-azshara` | 47, Gadgetzan | 48.8, Revantusk Village | `horde-40-60-05-ungoro-felwood` |
+| `horde-40-60-05-ungoro-felwood` | 48.8, Kargath | 50.6, Orgrimmar | `horde-40-60-06-plaguelands` |
+| `horde-40-60-06-plaguelands` (Azshara) | 50.6, Orgrimmar | 52.1, Splintertree Post | `horde-40-60-07-hyjal-winterspring` |
+| `horde-40-60-07-hyjal-winterspring` (Felwood, Western Plaguelands) | 52.1, Splintertree Post | 54.2, Everlook | `horde-40-60-08-hyjal-to-60` |
+| `horde-40-60-08-hyjal-to-60` (Winterspring, Plaguelands, Hyjal foothills) | 54.2, Everlook | 57.2, Curious Crow | `horde-40-60-09-wrapup` |
+| `horde-40-60-09-wrapup` (Mount Hyjal, Silithus) | 57.2, Curious Crow | 60, Cenarion Hold | the end |
 
 Any race may play any starting zone. From 20 on there is one line for everyone.
 
@@ -44,7 +53,12 @@ Never send the player somewhere too early. Arriving in the Barrens at 10, for ex
    `Name (where, x, y): turn in A, B. Accept C.` with one `goto` per NPC in `actions`, in the same order. Say what to
    carry for later and what must be done now. Train on the stop where new spells appear.
 2. **Field trip:** one step per area. First line says where and the level. Then one line per objective: counts, mob
-   names with levels, place. Merge quests that share mobs or ground.
+   names with levels, place. Merge quests that share mobs or ground. The addon shows them as one card when they lie
+   together; *then*, *first*, *last*, *after*, *before*, *once* and *until* in a line keep it apart, so write them only
+   where the order matters. An objective number is the game's order (`GetQuestObjectives`), not QuestieDB's: leave it out
+   when it is not known (`npm run audit:objectives`). The 211 numbers of 1-20 and the dungeons that were written before
+   this rule stay until a play log confirms them, because each waypoint of such a step ticks on its number; the audit
+   and CI fail when there are more of them than that.
 3. **Travel** is a line inside the next step unless it needs its own (flight path, zeppelin, hearth).
 4. No filler (`Work through X`, `Complete X`). No one-NPC-at-a-time steps. No text copied from a guide: write it fresh.
 5. Class, race and profession lines stay separate short steps with `classes` / `filter`, so others don't see them.

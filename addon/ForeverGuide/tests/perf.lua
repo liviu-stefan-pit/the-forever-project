@@ -15,6 +15,18 @@ local function check(cond, name)
 end
 local function info(...) io.write("INFO ", string.format(...), "\n") end
 
+-- The memory limits below are for a 64-bit Lua, which is what the game and CI have. A 32-bit Lua (Lua for Windows) weighs
+-- the same tables about a fifth lighter and passes them whatever happens: there this run proves nothing about memory.
+local WIDE
+do
+    local before = collectgarbage("count")
+    local list = {}
+    for i = 1, 1000 do list[i] = {} end
+    WIDE = (collectgarbage("count") - before) * 1024 / 1000 > 60 -- an empty table: 64 bytes, 32 on a 32-bit Lua
+    list = nil
+end
+if not WIDE then info("32-bit Lua: the memory limits are not tested by this run. Use a 64-bit Lua 5.1, as CI does.") end
+
 -- Registers of this file that are not in use still hold what was in them last (a loaded chunk): not the addon's.
 local function scrub() end
 local function kb()
@@ -115,6 +127,7 @@ C_Map = {
     end,
 }
 local NONE = {}
+C_NamePlate = { GetNamePlates = function() return NONE end, GetNamePlateForUnit = function() end }
 local entries = {}
 local function relist()
     entries = {}
@@ -182,7 +195,7 @@ local function core(opts)
     W.modules = dofile(here .. "/modules.lua")(ROOT, addon.data)
     W.modules.ui = W.ui
     W.load = function(name)
-        if name ~= "ForeverGuide_UI" and not name:find("^ForeverGuide_[CNPS]%l") then W.loaded[#W.loaded + 1] = name:sub(14) end
+        if name ~= "ForeverGuide_UI" and name ~= "ForeverGuide_Marks" and not name:find("^ForeverGuide_[CNPS]%l") then W.loaded[#W.loaded + 1] = name:sub(14) end
         return W.modules.load(name)
     end
     if W.mode == "all" then W.modules.loadAll() end
@@ -223,15 +236,18 @@ do
     check(indexKB < 20, "index under 20 KB")
     -- Over its 150 KB on a 64-bit Lua, which is what the game and CI have (plan §9): the ceiling only
     -- guards against it getting worse.
-    check(coreKB < 162, "core and index under 162 KB (budget 150)")
-    check(#index.data.order == 13 and index.data.quests == nil, "the index has no quest meta")
+    -- 165 with the five guides of 40-50 (index 8.5 -> 12.2 KB); 169 with training (phase 11); 171 with the guides of
+    -- 50-60 (index 13.5 KB).
+    check(coreKB < 175, "core and index under 175 KB (budget 150)")
+    check(#index.data.order == 22 and index.data.quests == nil, "the index has no quest meta")
 end
 check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded with the core")
 
 -- Modules per character ------------------------------------------------------------------
 
 for _, case in ipairs({ { "Orc", 1, "Durotar" }, { "Tauren", 1, "Mulgore" }, { "Undead", 1, "Tirisfal" }, { "Skyborne", 1, "Zephras" },
-    { "Orc", 13, "Barrens" }, { "Orc", 21, "20_22" }, { "Orc", 26, "25_27" }, { "Orc", 31, "30_35" }, { "Orc", 39, "38_40" } }) do
+    { "Orc", 13, "Barrens" }, { "Orc", 21, "20_22" }, { "Orc", 26, "25_27" }, { "Orc", 31, "30_35" }, { "Orc", 39, "38_40" }, { "Orc", 41, "40_43" },
+    { "Orc", 46, "45_47" }, { "Orc", 49, "49_50" }, { "Orc", 51, "50_52" }, { "Orc", 53, "52_54" }, { "Orc", 55, "54_57" }, { "Orc", 58, "57_60" } }) do
     login({ race = case[1], level = case[2] })
     check(table.concat(W.loaded, " ") == case[3] and addon.Progress.route() ~= nil,
         case[1] .. " " .. case[2] .. " loads " .. case[3] .. " and no other module (" .. table.concat(W.loaded, " ") .. ")")
@@ -255,8 +271,13 @@ end
 
 -- Memory of every guide, alone and with the next one ----------------------------------------
 
-local LIMIT = 700
-local PLAY = 620 -- arrow and planner included, without the window (with it: the whole 700)
+-- The budget is 700 KB with the window (plan §9). The guides of 54-60 are over it: 138 and 234 tasks, where those up to
+-- 40 have about 100. Measured on a 64-bit Lua with them: 691 without the window, 798 with it, 828 during a decision, all
+-- at the end of 54-57 with 57-60 waiting as its builder. These ceilings only guard against it getting worse, until those
+-- guides are split (web/scripts/build-addon-data.ts names every guide of more than 210 tasks).
+local LIMIT = 810
+local DECIDE = 840 -- for the two seconds of a decision
+local PLAY = 700 -- arrow and planner included, without the window
 local active = {}
 local function play(onGuide, opts)
     login(opts)
@@ -296,8 +317,14 @@ local function play(onGuide, opts)
         else
             for _, a in ipairs(t[7]) do
                 local q = (a[1] == "A" or a[1] == "T" or a[1] == "C") and a[2] or (a[1] == "I" and a[4]) or nil
+                if a[1] == "L" then
+                    fire("TRAINER_SHOW")
+                    fire("TRAINER_CLOSED")
+                end
                 if a[1] == "A" and not W.done[q] and not W.log[q] then
-                    W.log[q] = { objectives = {} }
+                    -- With something to count, so that the counters are there.
+                    W.log[q] = { objectives = { { text = "Boars slain: 1/8", numFulfilled = 1, numRequired = 8, finished = false },
+                        { text = "Tusks: 0/6", numFulfilled = 0, numRequired = 6, finished = false } } }
                 elseif a[1] == "T" then
                     W.log[q], W.done[q] = nil, true
                     fire("QUEST_TURNED_IN", q)
@@ -393,12 +420,13 @@ for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
             end
             local built, ahead = addon.Loader.list()
             local label = race .. (dungeons and " with dungeons" or "") .. ", " .. mode
-            check(addon.Progress.finished(), label .. " plays 1-40")
+            check(addon.Progress.finished(), label .. " plays 1-60")
             -- A client that cannot load on demand has to keep the builders of every guide ahead: over the
             -- budget until they are used up (plan §9). These ceilings only guard against it getting worse.
-            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1080 or 1010), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
+            -- (Measured on a 64-bit Lua: 1629 at the start of Zephras Isle, 1710 with the window.)
+            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1725 or 1645), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
             if not all then
-                check(decided > peak - 20 and decided < LIMIT, string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
+                check(decided > peak - 20 and decided < DECIDE, string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
             end
             check(W.most <= 2, label .. ": never more than two guides built (" .. tostring(W.most) .. ")")
             check(#ahead == 0 and #built <= 2, label .. ": no guide left behind at the end")
@@ -862,7 +890,7 @@ do
     wait(60)
     local U, L, P = addon.UI, addon.Planner, addon.Progress
     check(U and U.shown and L.current() ~= nil, "the window is open")
-    for _, word in ipairs({ "frameText", "viewText", "panelText" }) do
+    for _, word in ipairs({ "frameText", "viewText", "panelText", "cardText", "goalsText" }) do
         check(#addon[word] < 9500, word .. " stays small (" .. #addon[word] .. ")")
     end
     local compiled, compile = 0, loadstring
@@ -1188,5 +1216,6 @@ do
     check(P.count == count + 1, "but without another event when the second is over")
 end
 
+if not WIDE then info("32-bit Lua: the memory limits were not tested.") end
 io.write(failures == 0 and "OK\n" or ("FAILED " .. failures .. "\n"))
 os.exit(failures == 0 and 0 or 1)

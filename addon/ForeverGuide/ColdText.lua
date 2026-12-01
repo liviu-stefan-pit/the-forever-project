@@ -2,52 +2,57 @@
 ForeverGuideNS.coldText = [==[
 local 
 then return 
-function 
  in ipairs(
+function 
 end
-then
 and 
+then
 if not 
 return 
 char
-quests
- in pairs(
 for 
+quests
 pack
+ in pairs(
 tasks
 if 
 false
+true
+ACTIONS
 .start
 NS.
-true
+class
 [id]
+t[T.
 =questOf(a)
-ACTIONS
 ={},
+matches
+)do
+not 
+=nil
 addonVersion()
 dungeons
 route
-class
 dropped
-matches
 Loader
 filter
-others
-)do
-=nil
-meta(id)
-not 
-row[T.
 STEP]
+meta(id)
+race
+row[T.
 notes
 left
 W.stash
 actions
 g.info[
++1]=
 isPassed
+othersDone
+steps
 table
-race
+=="
 M.tellReload(
+or 
 abandoned
 before[T.
 blockedBy
@@ -55,492 +60,545 @@ db.loader
 localRace
 questStep
 safe(
-+1]=
+tonumber(
 P.recompute(
+kept
 waiting
 .last[i]
 .slot[q]
 first
 floor
-steps
-t[T.
-track(g,
-or 
-=="
-C.untold()
-I.at()
-api("EnableAddOn")
-meta
-reason
-stepId
+never[f]
 nil
-last
-start
 ={}
+start
  and
 `
 `!NS=ForeverGuideNS
-`0`3coldText `'loadstring `'`E`3compiling `"`%
-`!safe,State,Route,`?,P=`3safe,`3State,`3Route,`3`?,`3Progress
-`!`^=math.`^
+`0`5coldText `&loadstring `&`=`5compiling `"`%
+`!safe,State,Route,`C,P=`5safe,`5State,`5Route,`5`C,`5Progress
+`!`e=math.`e
 `!T=Route.T
-`!R`n
-`3Cold.Route=R
+`!R`h
+`5Cold.Route=R
 `!RACES={Scourge="Undead"}
-`#R`2(`*)
-`!D=`3data or{}
-`-_,key`${"`m","detected"}`B
-`!id=`3`* `'`3`*[key]
-`0id `'D.chains `'D.chains`5`"id `%
+`$R`4(`*)
+`!D=`5data or{}
+`+_,key`#{"`i","detected"}`<
+`!id=`5`* `&`5`*[key]
+`0id `&D.chains `&D.chains`7`"id `%
 `%
-`)D`2s `'`*.`O `'D`2s[`*.`O]`c`k
+`)D`4s `&`*.`G `&D`4s[`*.`G]`U`g
 `%
-`#R.`*acter()
-`!`U,`OFile=`WUnitRace,"player")
-`!_,`<File=`WUnitClass,"player")
-`!`ms=`3data `'`3data`2s or{}
-`!`O=RACES[`OFile or""]`c`OFile
-`0`O `'`E`ms[`O]`'`U `'`ms[`U]`& `O=`U `%
-`!`<=type(`<File)`dstring"and(`<File:sub(1,1):upper().. `<File:sub(2):lower())`c`k
-`!`*={`O=`O,`<=`<}
-`*`2=R`2(`*)
+`$R.`*acter()
+`!`Z,`GFile=`\UnitRace,"player")
+`!_,`6File=`\UnitClass,"player")
+`!`is=`5data `&`5data`4s or{}
+`!`G=RACES[`GFile or""]`U`GFile
+`0`G `&`=`is[`G]`&`Z `&`is[`Z]`' `G=`Z `%
+`!`6=type(`6File)`Sstring"and(`6File:sub(1,1):upper().. `6File:sub(2):lower())`U`g
+`!`*={`G=`G,`6=`6}
+`*`4=R`4(`*)
 `)`*
 `%
-`!`#termMatches(term,`*)
-`!negate=term:sub(1,1)`d!"
-`0negate `& term=term:sub(2)`%
-`!ok=`4
-`-kind,value in term:gmatch("(%a):([^+]+)"`B
-`0kind`dr"`&
-`0`*.`O~=value `& ok=`1 `%
-else`0kind`dc"`&
-`0`*.`<~=value `& ok=`1 `%
-else`0`*`2~`C `'`*`2~=value `&
+`!`$termMatches(term,`*)
+`!negate=term:sub(1,1)`S!"
+`0negate `' term=term:sub(2)`%
+`!ok=`2
+`+kind,value in term:gmatch("(%a):([^+]+)"`<
+`0kind`Sr"`'
+`0`*.`G~=value `' ok=`1 `%
+else`0kind`Sc"`'
+`0`*.`6~=value `' ok=`1 `%
+else`0`*`4~`> `&`*`4~=value `'
 ok=`1
 `%
 `%
-`0negate `"`Eok `%
+`0negate `"`=ok `%
 `)ok
 `%
-`#R.`>(`@,`*)
-`(`@ `"`4 `%
-`0`@.`<es `'`*.`< `&
+`$R.`;(`D,`*)
+`(`D `"`2 `%
+`0`D.`6es `&`*.`6 `'
 `!ok=`1
-`-_,c`$`@.`<es`B
-`0c==`*.`< `& ok=`4 `%
+`+_,c`#`D.`6es`<
+`0c==`*.`6 `' ok=`2 `%
 `%
 `(ok `"`1 `%
 `%
-if#`@==0 `cnot(`*.`O `c`*.`< `c`*`2)`"`4 `%
-`-_,group`$`@`B
-`!all=`4
-`-_,term`$group`B
-`(termMatches(term,`*)`& all=`1 `%
+if#`D==0 `Unot(`*.`G `U`*.`6 `U`*`4)`"`2 `%
+`+_,group`#`D`<
+`!all=`2
+`+_,term`#group`<
+`(termMatches(term,`*)`' all=`1 `%
 `%
-`0all `"`4 `%
+`0all `"`2 `%
 `%
 `)`1
 `%
-`!`>=R.`>
-`!`#headVisible(head,`:)
-`!flags=head `'head.flags
-`(flags `"`4 `%
-`(`: `'flags:find("D",1,`4)`"`1 `%
-`)not(`: `'flags:find("[OB]"))
+`!`;=R.`;
+`!`$headVisible(head,`@)
+`!flags=head `&head.flags
+`(flags `"`2 `%
+`(`@ `&flags:find("D",1,`2)`"`1 `%
+`)not(`@ `&flags:find("[OB]"))
 `%
-`#R.text(text,`*)
-`0type(text)~="`N"`"text `%
-`!lines`n
-`-_,l`$text`B
-lines[#lines`X`>(l[2],`*)`'l[1]`cl[3]
+`$R.text(text,`*)
+`0type(text)~="`R"`"text `%
+`!lines`h
+`+_,l`#text`<
+lines[#lines`N`;(l[2],`*)`&l[1]`Ul[3]
 `%
-return#lines>0 `'`N.concat(lines,"\n")`c`k
+return#lines>0 `&`R.concat(lines,"\n")`U`g
 `%
-`!`#rowFor(t,`*,`=,before)
-`!`K,`@ed=`a`7],`1
-`-_,a`$`K`B
-`0a.f `'`E`>(a.f,`*)`& `@ed=`4 `%
+`!`$rowFor(t,`*,`B,before)
+`!`L,`Ded=`8`3],`1
+`+_,a`#`L`<
+`0a.f `&`=`;(a.f,`*)`' `Ded=`2 `%
 `%
-`!placed=`>(`aGOTO_FILTER],`*)
-`(`@ed `'placed `'type(`aTEXT])~="`N"`"t `%
-`!row,kept`8{}
-`-k,v`,t`B row[k]=v `%
-`-_,a`$`K`B
-`0`>(a.f,`*)`&
-kept[#kept`Xa
+`!placed=`;(`8GOTO_FILTER],`*)
+`(`Ded `&placed `&type(`8TEXT])~="`R"`"t `%
+`!row,`_`:{}
+`+k,v`.t`< row[k]=v `%
+`+_,a`#`L`<
+`0`;(a.f,`*)`'
+`_[#`_`Na
 else
-`!list=`=[`a`G]
-`(list `&
-list`n
-`=[`a`G]=list
+`!list=`B[`8`E]
+`(list `'
+list`h
+`B[`8`E]=list
 `%
-list[#list`Xa
-`%
-`%
-if#kept==0`o(#`K>0 `c`Eplaced)`"`k `%
-`(placed `&
-`FMAP],`FX],`FY]`C,`k,`k
-`0before `'`R`G==`a`G`&
-`FMAP],`FX],`FY]=`RMAP],`RX],`RY]
+list[#list`Na
 `%
 `%
-`F`7]=kept
-`FTEXT]=R.text(`aTEXT],`*)or""
+if#`_==0`j(#`L>0 `U`=placed)`"`g `%
+`(placed `'
+`HMAP],`HX],`HY]`>,`g,`g
+`0before `&`W`E==`8`E`'
+`HMAP],`HX],`HY]=`WMAP],`WX],`WY]
+`%
+`%
+`H`3]=`_
+`HTEXT]=R.text(`8TEXT],`*)or""
 `)row
 `%
-`#R.build(`.Id,`*,`:,`.)
-`(`. `&
-`!builder=`3`.s[`.Id]
-`(builder `"`k `%
-`.=builder()
+`!`$training(t,`*)
+`!a=`8`3][1]
+`(a `Ua[1]~="L"`Unot(a[2]`Ua[3])`"t `%
+`!id,name,map,x,y
+`0type(a[2])`Sstring"`&`*.`6 `'
+id,name,map,x,y=(";".. a[2]):match(";".. `*.`6 ..":(%d+):([^:]+):(%d+):([%d%.]+):([%d%.]+)")
+`(id `&a[3]`"`g `%
+`8`3]={{"L",`]id),a[3]}}
 `%
-`!`;={
-id=`.Id,title=`..title,`_=`..`_,`+=`..`+ or{},npcs=`..npcs,
-`/`8`]`8`=`8
+`0id `'
+`8MAP],`8X],`8Y]=`]map),`]x),`]y)
+else`0a[3]`&`8TEXT]`S"`'
+`8MAP],`8X],`8Y]`>,`g,`g
+`%
+`0a[3]`&`8TEXT]`S"`'
+`8TEXT]=(name `&name .." (".. x ..", ".. y ..")"or"Your `6 trainer")..": train your abilities."
+`%
+`)t
+`%
+`!`$slim(`-,`*)
+`0not(`*.`G `&`*.`6)`"`%
+`!who,`_,never={`G=`*.`G,`6=`*.`6},{},{}
+`!`$mine(f)
+`0`f=`> `'
+`f=`1
+`+_,group`#f`<
+`+_,term`#group`<
+`0term:find("s:",1,`2)`"`2 `%
+`%
+`%
+`f=`=`;(f,who)
+`%
+`)`=`f
+`%
+`+_,t`#`-.`/`<
+`(`8FILTER]`Umine(`8FILTER])`' `_[#`_`Nt `%
+`%
+`!seen`h
+`+_,t`#`_`< seen[`8`E]=`2 `%
+`+id,head`.`-.`Q`<
+`(seen`7`&`=head.merged `' `-.`Q`7`> `%
+`%
+`!used,M`:`-.`, or{}
+`!`$need(q)
+`0q `&M[q]`&`=used[q]`'
+used[q]=M[q]
+`+field=4,6 do
+`+_,other`#M[q][field]or{}`< need(other)`%
+`%
+need(M[q][7])
+`%
+`%
+`+_,t`#`_`<
+`+_,a`#`8`3]`< need(a[1]`SI"`&a[4]`Ua[1]:find("[ATC]")`&a[2])`%
+`%
+`-.`/,`-.`,=`_,used
+`%
+`$R.build(`-Id,`*,`@,`-)
+`(`- `'
+`!builder=`5`-s[`-Id]
+`(builder `"`g `%
+`-=builder()
+`%
+slim(`-,`*)
+`!`A={
+id=`-Id,title=`-.title,`Q=`-.`Q,`,=`-.`, or{},npcs=`-.npcs,mobs=`-.mobs,
+`/`:`d`:`B`:
 }
-`!`/,`]=`;.`/,`;.`]
-`!step,visible`C,`1
-`-i,t`$`..`/`B
-`!id=`a`G
-`0id~=step `&
+`!`/,`d=`A.`/,`A.`d
+`!step,visible`>,`1
+`+i,t`#`-.`/`<
+`!id=`8`E
+`0id~=step `'
 step=id
-`]`5=i*256
-visible=`>(`aFILTER],`*)`'headVisible(`..`_`5,`:)
+`d`7=i*256
+visible=`;(`8FILTER],`*)`&headVisible(`-.`Q`7,`@)
 `%
-`]`5=`]`5-`]`5%256+`aIDX]
-`!row=visible `'rowFor(t,`*,`;.`=,`/[#`/])
-`0row `& `/[#`/`Xrow `%
+`d`7=`d`7-`d`7%256+`8IDX]
+`!row=visible `&rowFor(t,`*,`A.`B,`/[#`/])
+row=row `&training(row,`*)
+`0row `' `/[#`/`Nrow `%
 `%
-`)`;
+`)`A
 `%
 `(P `"`%
-`!C`n
-`3Cold.`?=C
-`!W=`?.inner
-`!api,`h,built,used,failed=W.api,W.`h,W.built,W.used,W.failed
+`!C`h
+`5Cold.`C=C
+`!W=`C.inner
+`!api,meta,built,used,failed=W.api,W.meta,W.built,W.used,W.failed
 `!ALL="ForeverGuide_All"
-`!`#fallBack(id)
-`0`J `&
-`-k,fn`,`J.`.s`B `3`.s[k]=fn `%
-`-k,fn`,`J.`H`B `3`H[k]=fn `%
-`J`C
-`0`3`.s`5`&
-`3`T=`3`9
-`)`4
+`!`$fallBack(id)
+`0`K `'
+`+k,fn`.`K.`-s`< `5`-s[k]=fn `%
+`+k,fn`.`K.`I`< `5`I[k]=fn `%
+`K`>
+`0`5`-s`7`'
+`5`Y=`5`?
+`)`2
 `%
 `%
-failed`5=`4
-`!enable=`g
-`!_,title,_,_,`i=`Wapi("GetAddOnInfo"),ALL)
-`0enable `'`3`T~=`3`9`'not(title=`C `'`i=`C)`'`i~="MISSING"`&
-`3`T=`3`9
-`Wenable,ALL)
-`?.reloadFor=id
-`3msg("this game can`Eload guides one by one. Type /reload once, `& everything is loaded at login.")
+failed`7=`2
+`!enable=api("EnableAddOn")
+`!_,title,_,_,reason=`\api("GetAddOnInfo"),ALL)
+`0enable `&`5`Y~=`5`?`&not(title=`> `&reason=`>)`&reason~="MISSING"`'
+`5`Y=`5`?
+`\enable,ALL)
+`C.reloadFor=id
+`5msg("this game can`=load guides one by one. Type /reload once, `' everything is loaded at login.")
 else
-`3msg("the data of "..(`D`'`D[1]`cid).." could `Ebe loaded. Is ForeverGuide_"
-..(`D`'`D[6]or"?").." installed `'switched on in the AddOns list?")
+`5msg("the data of "..(`F`&`F[1]`Uid).." could `=be loaded. Is ForeverGuide_"
+..(`F`&`F[6]or"?").." installed `&switched on in the AddOns list?")
 `%
 `)`1
 `%
-`#`e
-`(`3wantNotes `& `3`H`n`%
+`$C.untold()
+`(`5wantNotes `' `5`I`h`%
 `%
-`#C.loadModule(id)
-`!name=`D`'`D[6]
+`$C.loadModule(id)
+`!name=`F`&`F[6]
 `!load=api("LoadAddOn")
-`0name `'load `&
+`0name `&load `'
 `!addon="ForeverGuide_".. name
-`!_,`i=`Wload,addon)
-`(`3`.s`5`'`i`dDISABLED"`&
-`W`g,addon)
-`Wload,addon)
+`!_,reason=`\load,addon)
+`(`5`-s`7`&reason`SDISABLED"`'
+`\api("EnableAddOn"),addon)
+`\load,addon)
 `%
-`0`3`.s`5`&
-`?.loads[#`?.loads`Xname
-`J`C
-`e
-`)`4
+`0`5`-s`7`'
+`C.loads[#`C.loads`Nname
+`K`>
+C.untold()
+`)`2
 `%
 `%
 `)fallBack(id)
 `%
-`#C.begin()
-`0next(`3`.s)`'api("LoadAddOn")`'`3`T~=`3`9
-`'`Wapi("IsAddOnLoaded"),ALL)`&
-`J={`.s=`3`.s,`H=`3`H}
-`3`.s,`3`H`8{}
+`$C.begin()
+`0next(`5`-s)`&api("LoadAddOn")`&`5`Y~=`5`?
+`&`\api("IsAddOnLoaded"),ALL)`'
+`K={`-s=`5`-s,`I=`5`I}
+`5`-s,`5`I`:{}
 `%
-`e
+C.untold()
 `%
-`#C.settle(chain,at,keep)
-`-id`,built`B
-`(keep`5`'`?.p`%ing()~=id `&
-built`5`C
-`3`H`5`C
-else`0keep`5`d`I"`&
-`3`H`5`C
+`$C.settle(chain,at,keep)
+`+id`.built`<
+`(keep`7`&`C.p`%ing()~=id `'
+built`7`>
+`5`I`7`>
+else`0keep`7`S`J"`'
+`5`I`7`>
 `%
 `%
 `(chain `"`%
-`!ahead,found`8`1
-`-_,id`$chain`B
-`0found `& ahead`5=`4 `%
-`0id==at `& found=`4 `%
+`!ahead,found`:`1
+`+_,id`#chain`<
+`0found `' ahead`7=`2 `%
+`0id==at `' found=`2 `%
 `%
 `(found `"`%
-`-id`,`3`.s`B
-`(ahead`5`'`Ekeep`5`&
-`3`.s`5`C
-used`5=`4
+`+id`.`5`-s`<
+`(ahead`7`&`=keep`7`'
+`5`-s`7`>
+used`7=`2
 `%
 `%
-`-id`,`3`H`B
-`(ahead`5`'`Ekeep`5`& `3`H`5`C `%
+`+id`.`5`I`<
+`(ahead`7`&`=keep`7`' `5`I`7`> `%
 `%
 `%
-`#C.list()
-`!inUse,`Z`8{}
-`-id`,built`B inUse[#inUse`Xid `%
-`-id`,`3`.s`B `Z[#`Z`Xid `%
-`N.sort(inUse)
-`N.sort(`Z)
-`)inUse,`Z
+`$C.list()
+`!inUse,`a`:{}
+`+id`.built`< inUse[#inUse`Nid `%
+`+id`.`5`-s`< `a[#`a`Nid `%
+`R.sort(inUse)
+`R.sort(`a)
+`)inUse,`a
 `%
-`!M`n
-`3Cold.Progress=M
+`!M`h
+`5Cold.Progress=M
 `!I=P.inner
-`!STEP,`7=T.STEP,T.`7
-`!questOf,satisfied,`hOf,status,code=I.questOf,I.satisfied,I.`h,I.status,I.code
-`!`M,`S=I.`M,I.`S
+`!STEP,`3=T.STEP,T.`3
+`!questOf,satisfied,metaOf,status,code=I.questOf,I.satisfied,I.meta,I.status,I.code
+`!`O,`X=I.`O,I.`X
 `!PRELOAD=5
 `!LEFT_MAX=40
-`!`#`bq)
-`!k=g`\
-`(k `&
-k=#g.`++1
-g`\,g.`+[k],`Lk]=k,q,0
+`!`$track(g,q)
+`!k=g`c
+`(k `'
+k=#g.`,+1
+g`c,g.`,[k],`Mk]=k,q,0
 `%
 `)k
 `%
-`!`#link(g,q,i)
-`!k=`bq)
-`!x=`Lk]
-`!e=`^(x/1048576)
-`0e>0 `'g.link[e]%1024==i `"`%
+`!`$link(g,q,i)
+`!k=track(g,q)
+`!x=`Mk]
+`!e=`e(x/1048576)
+`0e>0 `&g.link[e]%1024==i `"`%
 `!n=#g.link+1
-g.link[n],`Lk]=e*1024+i,n*1048576+x%1048576
+g.link[n],`Mk]=e*1024+i,n*1048576+x%1048576
 `%
-`#M.open(id,`.,`*,`:)
-`!`;=R.build(id,`*,`:,`.)
-`!`/=`;.`/
+`$M.open(id,`-,`*,`@)
+`!`A=R.build(id,`*,`@,`-)
+`!`/=`A.`/
 `!g={
-id=id,`;=`;,`/=`/,
-`+`8slot`8
-code`8
-log`8logN=0,at`8
-seen`8read`8
-info`8link`8
-`l`8
-st`8old`8
-`lDone=0,
+id=id,`A=`A,`/=`/,
+`,`:slot`:
+code`:
+log`:logN=0,at`:
+seen`:read`:
+info`:link`:
+last`:
+train`:
+st`:old`:
+lastDone=0,
 stamp=0,hidden=0,p`%ingSum=0,preloadAt=1,hasXP=`1,
 }
-`!`V`n
-`-`j,`K`,`;.`=`B
-`-_,a`$`K`B
-`!k,q`6
-`0k `&
-`V[`j]=`4
-`bq)
+`!`[`h
+`+stepId,`L`.`A.`B`<
+`+_,a`#`L`<
+`!k,q`9
+`0k `'
+`[[stepId]=`2
+track(g,q)
 `%
 `%
 `%
-`-i,t`$`/`B
+`+i,t`#`/`<
 `!backed=`1
-`-_,a`$t[`7]`B
-`!k,q`6
-`0k `&
-backed=`4
-`V[t[`G]=`4
+`+_,a`#t[`3]`<
+`!k,q`9
+`0k `'
+backed=`2
+`[[t[`E]=`2
 link(g,q,i)
-`!s=g`\
-`!x=`Ls]
-`0k`dA"`'`^(x/1024)%1024==0 `& `Ls]=x+i*1024 `%
-`0k`dT"`'x%1024==0 `& `Ls]=x+i `%
-`!m=`;.`+[q]
-`0m `&
-`-field=4,6 do
-`0m[field]`&
-`-_,other`$m[field]`B
-`bother)
-`0field==6 `& link(g,other,i)`%
+`!s=g`c
+`!x=`Ms]
+`0k`SA"`&`e(x/1024)%1024==0 `' `Ms]=x+i*1024 `%
+`0k`ST"`&x%1024==0 `' `Ms]=x+i `%
+`!m=`A.`,[q]
+`0m `'
+`+field=4,6 do
+`0m[field]`'
+`+_,other`#m[field]`<
+track(g,other)
+`0field==6 `' link(g,other,i)`%
 `%
 `%
 `%
-`0m[7]`& link(g,m[7],i)`%
+`0m[7]`' link(g,m[7],i)`%
 `%
-else`0a[1]`dX"`&
-g.hasXP=`4
+else`0a[1]`SX"`'
+g.hasXP=`2
 `%
 `%
-g`[,g.st[i]=`Ebacked,"open"
+g`b,g.st[i]=`=backed,"open"
 `%
-`!`_,`l=0,0
-`-i=#`/,1,-1 do
-`!same=`/[i+1]`'`/[i+1][`G==`/[i][`G
-`(same `& `_,`l=`_+1,i `%
-`0g`[`& g`[=`V[`/[i][`G]and-`l `c`l `%
-`0`_==PRELOAD+1 `& g.preloadAt=i `%
+`!`Q,last,train=0,0,9999
+`+i=#`/,1,-1 do
+`!same=`/[i+1]`&`/[i+1][`E==`/[i][`E
+`(same `' `Q,last=`Q+1,i `%
+`0g`b`' g`b=`[[`/[i][`E]and-last `Ulast `%
+`!a=`/[i][`3][1]
+`0a `&a[1]`SL"`' g.train[i],train=train,i `%
+`0`Q==PRELOAD+1 `' g.preloadAt=i `%
 `%
 `)g
 `%
-`#M.keepLeft(G,`I)
-`-i,t`$G.`/`B
-`0G.st[i]`dopen"`'`E`M(i)`&
-`!`hs`n
-`-_,a`$t[`7]`B
-`!k,q`6
-`0k `& `hs[q]=`hOf(q)or{}`%
+`$M.keepLeft(G,`J)
+`+i,t`#G.`/`<
+`0G.st[i]`Sopen"`&`=`O(i)`'
+`!metas`h
+`+_,a`#t[`3]`<
+`!k,q`9
+`0k `' metas[q]=metaOf(q)or{}`%
 `%
-`I[#`I`X{`.=G.id,title=G.`;.title,task=t,`+=`hs,blocked=`S(i)`'`4 `c`k,
-travel=I.isTravel(G,i)`c`k}
-if#`I>LEFT_MAX `& `N.remove(`I,1)`%
+`J[#`J`N{`-=G.id,title=G.`A.title,task=t,`,=metas,blocked=`X(i)`&`2 `U`g,
+travel=I.isTravel(G,i)`U`g}
+if#`J>LEFT_MAX `' `R.remove(`J,1)`%
 `%
 `%
 `%
-`#M.stepDone(`j)
-`!G=`f
+`$M.stepDone(stepId)
+`!G=I.at()
 `(G `"`1 `%
 I.readEnv()
-`-_,a`$G.`;.`=[`j]or{}`B
-`!k,q,n`6
-`0k `'`Esatisfied(k,q,n)`"`1 `%
+`+_,a`#G.`A.`B[stepId]or{}`<
+`!k,q,n`9
+`0k `&`=satisfied(k,q,n)`"`1 `%
 `%
-`!`+,`+Done,`A,`ADone=0,0,0,0
-`-i,t`$G.`/`B
-`0t[`G==`j `&
+`!`,,`,Done,others,`P=0,0,0,0
+`+i,t`#G.`/`<
+`0t[`E==stepId `'
 `!s=status(t)
-`0G`[`&
-`A,`ADone=`A+1,`ADone+((s`ddone"`c`M(i))`'1 `c0)
-else`0s~="na"`&
-`+,`+Done=`++1,`+Done+(s`ddone"`'1 `c0)
+`0G`b`'
+others,`P=others+1,`P+((s`Sdone"`U`O(i))`&1 `U0)
+else`0s~="na"`'
+`,,`,Done=`,+1,`,Done+(s`Sdone"`&1 `U0)
 `%
 `%
 `%
-`0`+>0 `"`+==`+Done `%
-`)`A>0 `'`A==`ADone
+`0`,>0 `"`,==`,Done `%
+`)others>0 `&others==`P
 `%
-`#M.behind()
-`!out`n
-`!G,_,_,shown=`f
+`$M.behind()
+`!out`h
+`!G,_,_,shown=I.at()
 `(G `"out `%
 I.readEnv()
-`-i=math.min(I.cursorIndex()-1,#G.`/),1,-1 do
+`+i=math.min(I.cursorIndex()-1,#G.`/),1,-1 do
 `!t=G.`/[i]
-`0i~=shown `'status(t)`dopen"`'`E`M(i)`'`E`S(i)`&
+`0i~=shown `&status(t)`Sopen"`&`=`O(i)`&`=`X(i)`'
 `!gone
-`-_,a`$t[`7]`B
-`0a[1]`dA"`'`3`*.`Q[a[2]]`& gone=a[2]`%
+`+_,a`#t[`3]`<
+`0a[1]`SA"`&`5`*.`V[a[2]]`' gone=a[2]`%
 `%
-out[#out`X{task=t,`Q=gone}
-`%
-`%
-`)out
-`%
-`#M.`I()
-`!out,`I`8I.`I
-`-n=#`I,1,-1 do
-`!`+,undone=0,0
-`-q`,`I[n].`+`B
-`+=`++1
-`0I.fresh(q)%2==0 `& undone=undone+1 `%
-`%
-`0`+>0 `'undone==0 `&
-`N.remove(`I,n)
-else`(`I[n].blocked `&
-out[#out`X`I[n]
+out[#out`N{task=t,`V=gone}
 `%
 `%
 `)out
 `%
-`#M.abandon(q)
-`!G=`f
-`!m=`hOf(q)
+`$M.`J()
+`!out,`J`:I.`J
+`+n=#`J,1,-1 do
+`!`,,undone=0,0
+`+q`.`J[n].`,`<
+`,=`,+1
+`0I.fresh(q)%2==0 `' undone=undone+1 `%
+`%
+`0`,>0 `&undone==0 `'
+`R.remove(`J,n)
+else`(`J[n].blocked `'
+out[#out`N`J[n]
+`%
+`%
+`)out
+`%
+`$M.abandon(q)
+`!G=I.at()
+`!m=metaOf(q)
 `!wasCurrent=`1
 `!t=P.current()
-`-_,a`$t `'t[`7]or{}`B
-`!k,id`6
-`0k `'k~="A"`'id==q `& wasCurrent=`4 `%
+`+_,a`#t `&t[`3]or{}`<
+`!k,id`9
+`0k `&k~="A"`&id==q `' wasCurrent=`2 `%
 `%
-`3`*.`Q[q]=`4
-`0wasCurrent `'G`\`'I.acceptAt(q)`& `3`*.reaccept=q `%
-`3msg("`Q "..(m `'m[3]or("quest ".. q))..", its step is open again.")
-`Y`4)
+`5`*.`V[q]=`2
+`0wasCurrent `&G`c`&I.acceptAt(q)`' `5`*.reaccept=q `%
+`5msg("`V "..(m `&m[3]or("quest ".. q))..", its step is open again.")
+`^`2)
 `%
-`!`#codeText(q)
+`!`$codeText(q)
 `!c=code(q)
-`!s=q ..(c%2==1`o"D"or"")..(c%8>=4`o"R"or(c%4>=2`o"L"or""))
-`!bits=`^(c/256)
-`-_=1,`^(c/8)%32 do
-s=s ..(bits%2==1`o"1"or"0")
-bits=`^(bits/2)
+`!s=q ..(c%2==1`j"D"or"")..(c%8>=4`j"R"or(c%4>=2`j"L"or""))
+`!bits=`e(c/256)
+`+_=1,`e(c/8)%32 do
+s=s ..(bits%2==1`j"1"or"0")
+bits=`e(bits/2)
 `%
 `)s
 `%
-`#M.signature(t)
-`!parts`n
-`-_,a`$t[`7]`B
-`!k,q`6
-`0k `& parts[#parts`XcodeText(q)`%
+`$M.signature(t)
+`!parts`h
+`+_,a`#t[`3]`<
+`!k,q`9
+`0k `' parts[#parts`NcodeText(q)`%
+`0a[1]`SL"`' parts[#parts`N"L".. I.visits()`%
 `%
-`)`N.concat(parts,",")
+`)`R.concat(parts,",")
 `%
-`#`Pid)
-`?.reloadFor=id
+`$`Tid)
+`C.reloadFor=id
 `0P.told==id `"`%
 P.told=id
-`!m=`3data.`.s`5
-`3msg("type /reload to go to "..(m `'m[1]`cid)..": it was `= to save memory.")
+`!m=`5data.`-s`7
+`5msg("type /reload to go to "..(m `&m[1]`Uid)..": it was `B to save memory.")
 `%
-`#M.openCursor()
-`!c=`3`*.cursor
-`!_,CHAR=`f
-`0type(c)`d`N"`'c.`. `'`3data.`.s[c.`.]`&
-`!g,why=I.need(c.`.,"need")
-`(g `&
-`0why`dreload"`& `Pc.`.)`%
+`$M.openCursor()
+`!c=`5`*.cursor
+`!_,CHAR=I.at()
+`0type(c)`S`R"`&c.`- `&`5data.`-s[c.`-]`'
+`!g,why=I.need(c.`-,"need")
+`(g `'
+`0why`Sreload"`' `Tc.`-)`%
 `)`1
 `%
 I.activate(g)
-`0I.cursorIndex()`"`4 `%
+`0I.cursorIndex()`"`2 `%
 `%
 `!ok,why,id=I.ask("position")
-`0ok=`C `'CHAR`2 `&
+`0ok=`> `&CHAR`4 `'
 `!g
-g,why=I.need(CHAR`2,"need")
-ok,id=g~`C,CHAR`2
-`0g `&
+g,why=I.need(CHAR`4,"need")
+ok,id=g~`>,CHAR`4
+`0g `'
 I.activate(g)
 I.saveCursor(1)
 `%
 `%
-`0ok `"`4 `%
-`0why`dreload"`& `Pid)`%
+`0ok `"`2 `%
+`0why`Sreload"`' `Tid)`%
 `)`1
 `%
-`#M`2(wanted)
-`(P.ready `c`Eselect(2,`f)`2 `"`1 `%
-`3`*.reaccept`C
-`3`*`2Level,`3`*.place=wanted,`k
-`Y`4)
-`)`4
+`$M`4(wanted)
+`(P.ready `U`=select(2,I.at())`4 `"`1 `%
+`5`*.reaccept`>
+`5`*`4Level,`5`*.place=wanted,`g
+`^`2)
+`)`2
 `%
-`#M.place(id,how,when)
+`$M.place(id,how,when)
 `(P.ready `"`1 `%
-`3`*.reaccept,`3`*`2Level`C,`k
-`3`*.place={id,how or"level",when}
-`Y`4)
-`)`4
+`5`*.reaccept,`5`*`4Level`>,`g
+`5`*.place={id,how or"level",when}
+`^`2)
+`)`2
 `%
 ]==]

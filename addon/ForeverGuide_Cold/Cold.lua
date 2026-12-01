@@ -135,6 +135,69 @@ local function rowFor(t, char, dropped, before)
     return row
 end
 
+-- A training task (L) as this character has it: the trainer of its class there, and its own words when it was split off
+-- another stop. nil: the town has none of that class. Written into the row: what the other classes need is let go.
+local function training(t, char)
+    local a = t[T.ACTIONS][1]
+    if not a or a[1] ~= "L" or not (a[2] or a[3]) then return t end
+    local id, name, map, x, y
+    if type(a[2]) == "string" and char.class then
+        id, name, map, x, y = (";" .. a[2]):match(";" .. char.class .. ":(%d+):([^:]+):(%d+):([%d%.]+):([%d%.]+)")
+        if not id and a[3] then return nil end
+        t[T.ACTIONS] = { { "L", tonumber(id), a[3] } }
+    end
+    if id then
+        t[T.MAP], t[T.X], t[T.Y] = tonumber(map), tonumber(x), tonumber(y)
+    elseif a[3] and t[T.TEXT] == "" then
+        t[T.MAP], t[T.X], t[T.Y] = nil, nil, nil
+    end
+    if a[3] and t[T.TEXT] == "" then
+        t[T.TEXT] = (name and name .. " (" .. x .. ", " .. y .. ")" or "Your class trainer") .. ": train your abilities."
+    end
+    return t
+end
+
+-- What another race or class sees goes for good: a character has one of each. Not what depends on the start, which can be chosen.
+local function slim(pack, char)
+    if not (char.race and char.class) then return end
+    local who, kept, never = { race = char.race, class = char.class }, {}, {}
+    local function mine(f)
+        if never[f] == nil then
+            never[f] = false
+            for _, group in ipairs(f) do
+                for _, term in ipairs(group) do
+                    if term:find("s:", 1, true) then return true end
+                end
+            end
+            never[f] = not matches(f, who)
+        end
+        return not never[f]
+    end
+    for _, t in ipairs(pack.tasks) do
+        if not t[T.FILTER] or mine(t[T.FILTER]) then kept[#kept + 1] = t end
+    end
+    local seen = {}
+    for _, t in ipairs(kept) do seen[t[T.STEP]] = true end
+    for id, head in pairs(pack.steps) do
+        if not seen[id] and not head.merged then pack.steps[id] = nil end
+    end
+    -- The meta of quests that are only theirs.
+    local used, M = {}, pack.quests or {}
+    local function need(q)
+        if q and M[q] and not used[q] then
+            used[q] = M[q]
+            for field = 4, 6 do
+                for _, other in ipairs(M[q][field] or {}) do need(other) end
+            end
+            need(M[q][7])
+        end
+    end
+    for _, t in ipairs(kept) do
+        for _, a in ipairs(t[T.ACTIONS]) do need(a[1] == "I" and a[4] or a[1]:find("[ATC]") and a[2]) end
+    end
+    pack.tasks, pack.quests = kept, used
+end
+
 -- pack: the guide's tables (Loader), by default built here. Returns
 -- { id, title, steps, quests, tasks = visible rows in order,
 --   first = step id -> 256 * its first position in the whole pack + its number of tasks,
@@ -146,8 +209,9 @@ function R.build(packId, char, dungeons, pack)
         if not builder then return nil end
         pack = builder()
     end
+    slim(pack, char)
     local route = {
-        id = packId, title = pack.title, steps = pack.steps, quests = pack.quests or {}, npcs = pack.npcs,
+        id = packId, title = pack.title, steps = pack.steps, quests = pack.quests or {}, npcs = pack.npcs, mobs = pack.mobs,
         tasks = {}, first = {}, dropped = {},
     }
     local tasks, first = route.tasks, route.first
@@ -161,6 +225,7 @@ function R.build(packId, char, dungeons, pack)
         end
         first[id] = first[id] - first[id] % 256 + t[T.IDX]
         local row = visible and rowFor(t, char, route.dropped, tasks[#tasks])
+        row = row and training(row, char)
         if row then tasks[#tasks + 1] = row end
     end
     return route
@@ -321,6 +386,7 @@ function M.open(id, pack, char, dungeons)
         -- task index -> false: it has a quest; else the last task of its step, negative when the step has quest
         -- actions, seen by this character or not
         last = {},
+        train = {},                   -- index of a training task -> that of the next one (or a big number)
         st = {}, old = {},            -- task index -> status; NEVER / ALWAYS / LATER
         lastDone = 0,                 -- last quest task that is done
         stamp = 0, hidden = 0, pendingSum = 0, preloadAt = 1, hasXP = false,
@@ -365,11 +431,13 @@ function M.open(id, pack, char, dungeons)
         end
         g.last[i], g.st[i] = not backed, "open" -- (in order, so that Lua makes it a list)
     end
-    local steps, last = 0, 0
+    local steps, last, train = 0, 0, 9999
     for i = #tasks, 1, -1 do
         local same = tasks[i + 1] and tasks[i + 1][STEP] == tasks[i][STEP]
         if not same then steps, last = steps + 1, i end
         if g.last[i] then g.last[i] = questStep[tasks[i][STEP]] and -last or last end
+        local a = tasks[i][ACTIONS][1]
+        if a and a[1] == "L" then g.train[i], train = train, i end
         if steps == PRELOAD + 1 then g.preloadAt = i end
     end
     return g
@@ -490,6 +558,8 @@ function M.signature(t)
     for _, a in ipairs(t[ACTIONS]) do
         local k, q = questOf(a)
         if k then parts[#parts + 1] = codeText(q) end
+        -- A training stop: until the next visit.
+        if a[1] == "L" then parts[#parts + 1] = "L" .. I.visits() end
     end
     return table.concat(parts, ",")
 end

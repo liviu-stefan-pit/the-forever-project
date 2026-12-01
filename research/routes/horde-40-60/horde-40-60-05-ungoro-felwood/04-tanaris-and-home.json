@@ -1,0 +1,204 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-05-ungoro-felwood",
+ "title": "Gadgetzan, Ratchet and Orgrimmar",
+ "steps": [
+  {
+   "id": "h4060:un-goro-crater:t4504",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 10, Gadgetzan (level ~50.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tran'rek (51.6, 26.8): turn in Super Sticky."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bulkrek Ragefist (51.6, 25.4): fly to Ratchet, by way of the Crossroads."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.57,
+      "y": 26.76,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4504,
+     "label": "Super Sticky"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.6,
+      "y": 25.44,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Ratchet",
+     "place": "Ratchet"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4504",
+     "label": "Wowhead quest 4504 (Super Sticky)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "h4060:the-barrens:t4147",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 11, Ratchet (level ~50.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Liv Rizzlefix (62.5, 38.7): turn in Marvon's Workshop. Leave Zapper Fuel, it is a dungeon quest."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bragok (63.1, 37.2): fly to Orgrimmar, by way of the Crossroads."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 62.45,
+      "y": 38.73,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4147,
+     "label": "Marvon's Workshop"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1413,
+      "x": 63.08,
+      "y": 37.16,
+      "zone": "The Barrens",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Orgrimmar",
+     "place": "Orgrimmar"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4147",
+     "label": "Wowhead quest 4147 (Marvon's Workshop)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:tanaris:fly-a91e44",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 12, Orgrimmar (level ~50.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 50 spells. The next guide starts here."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Train your level 50 spells"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  }
+ ]
+}

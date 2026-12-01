@@ -1,0 +1,923 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-09-wrapup",
+ "title": "Mount Hyjal: the Summit of Eternity",
+ "steps": [
+  {
+   "id": "h4060:mount-hyjal:t95248",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 47, the Summit of Eternity (level ~59.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fayran Elthas (68.7, 46.8): take the flight path. It connects to the Tainted Foothills."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marn Euhorn (68.3, 46.7): turn in Trail Assist. Accept Cleansing Winds, Power Wash."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Toron Rockhoof (68.9, 48.4): accept Twisted Tools."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thisalee Crow (69.0, 50.0): turn in To the Summit of Eternity. Accept Cult Closure."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tiala Whitemane (68.8, 50.6): accept A Thorn in the Paw."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sebelia (70.9, 51.5): accept Mending Communications. Her letters go to Everlook. Keep your hearthstone at Elderwild."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.71,
+      "y": 46.8,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Summit of Eternity flight path from Fayran Elthas",
+     "place": "Summit of Eternity"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.3,
+      "y": 46.71,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96991,
+     "label": "Trail Assist"
+    },
+    {
+     "type": "accept",
+     "questId": 92017,
+     "label": "Cleansing Winds"
+    },
+    {
+     "type": "accept",
+     "questId": 96301,
+     "label": "Power Wash"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.88,
+      "y": 48.35,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92533,
+     "label": "Twisted Tools"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.99,
+      "y": 49.99,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95248,
+     "label": "To the Summit of Eternity"
+    },
+    {
+     "type": "accept",
+     "questId": 93584,
+     "label": "Cult Closure"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.85,
+      "y": 50.6,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93407,
+     "label": "A Thorn in the Paw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 70.87,
+      "y": 51.55,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93197,
+     "label": "Mending Communications"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96991",
+     "label": "Wowhead quest 96991 (Trail Assist)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92017",
+     "label": "Wowhead quest 92017 (Cleansing Winds)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96301",
+     "label": "Wowhead quest 96301 (Power Wash)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92533",
+     "label": "Wowhead quest 92533 (Twisted Tools)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95248",
+     "label": "Wowhead quest 95248 (To the Summit of Eternity)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93584",
+     "label": "Wowhead quest 93584 (Cult Closure)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93407",
+     "label": "Wowhead quest 93407 (A Thorn in the Paw)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93197",
+     "label": "Wowhead quest 93197 (Mending Communications)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:mount-hyjal:c92017",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 15, the slopes around the Summit (60-81, 28-61), level ~59.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Cleansing Winds: 5 feathers from Mountain Squallclimbers (58-59) and 3 hairs from Wildbreath Chimaeroks (58-59), all around the Summit."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Power Wash: go down into the Well of Eternity and watch the heart."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The slopes once more: Wildbreath Chimaeroks and Mountain Squallclimbers (58-59). Leave at level 59.14 (about 40 kills on Wildbreath Chimaeroks and Mountain Squallclimbers, 58-59). Spawn points: 576. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 66,
+      "y": 40,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92017,
+     "label": "Cleansing Winds"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 69,
+      "y": 47,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96301,
+     "label": "Power Wash"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 66,
+      "y": 40,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 59,
+     "label": "Leave at level 59.14. Kill Wildbreath Chimaerok until then; skip it if you are already there.",
+     "mobId": 249490,
+     "mobName": "Wildbreath Chimaerok",
+     "mobLevel": 59,
+     "extra": 29451
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92017",
+     "label": "Wowhead quest 92017 (Cleansing Winds)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96301",
+     "label": "Wowhead quest 96301 (Power Wash)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 50
+  },
+  {
+   "id": "h4060:mount-hyjal:t92017",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 48, Marn Euhorn (level ~59.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marn Euhorn (68.3, 46.7): turn in Cleansing Winds, Power Wash. Accept Rootwork, Arch Absolution."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rootwork: look at the roots of Nordrassil in the Well of Eternity."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Arch Absolution: carry the incense to the remains of Archimonde, marked on your map."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marn Euhorn (68.3, 46.7): turn in Rootwork, Arch Absolution."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.3,
+      "y": 46.71,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92017,
+     "label": "Cleansing Winds"
+    },
+    {
+     "type": "turnin",
+     "questId": 96301,
+     "label": "Power Wash"
+    },
+    {
+     "type": "accept",
+     "questId": 92016,
+     "label": "Rootwork"
+    },
+    {
+     "type": "accept",
+     "questId": 96302,
+     "label": "Arch Absolution"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 69,
+      "y": 47,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92016,
+     "label": "Rootwork"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 69.5,
+      "y": 46,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96302,
+     "label": "Arch Absolution"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.3,
+      "y": 46.71,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92016,
+     "label": "Rootwork"
+    },
+    {
+     "type": "turnin",
+     "questId": 96302,
+     "label": "Arch Absolution"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92017",
+     "label": "Wowhead quest 92017 (Cleansing Winds)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96301",
+     "label": "Wowhead quest 96301 (Power Wash)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92016",
+     "label": "Wowhead quest 92016 (Rootwork)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96302",
+     "label": "Wowhead quest 96302 (Arch Absolution)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
+  },
+  {
+   "id": "h4060:mount-hyjal:c93584",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 16, the Blackthorne camps (71-81, 27-44), level ~59.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Cult Closure: 10 Blackthorne Adepts and 10 Wild-branded Cultists (60), one at a time from the edge. Couriers, Outrunners and Priests (60) are elite."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Twisted Tools: the kris from a cultist and the staff from an adept."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Thorn in the Paw: Thorn Seeds from the ground, 72-77, 36-44."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The edges of the camps: Nightsaber Guardians (57-59), 71-77, 26-43."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 73,
+      "y": 41,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93584,
+     "label": "Cult Closure"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 74.6,
+      "y": 38,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92533,
+     "label": "Twisted Tools"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 74,
+      "y": 40,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93407,
+     "label": "A Thorn in the Paw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 74,
+      "y": 42,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93584",
+     "label": "Wowhead quest 93584 (Cult Closure)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92533",
+     "label": "Wowhead quest 92533 (Twisted Tools)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93407",
+     "label": "Wowhead quest 93407 (A Thorn in the Paw)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 70
+  },
+  {
+   "id": "h4060:mount-hyjal:t93584",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 49, the Summit of Eternity (level ~59.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Toron Rockhoof (68.9, 48.4): turn in Twisted Tools."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thisalee Crow (69.0, 50.0): turn in Cult Closure. Accept Memory Mist."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tiala Whitemane (68.8, 50.6): turn in A Thorn in the Paw. Accept Summit Sentries, A Thorny Solution."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.88,
+      "y": 48.35,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92533,
+     "label": "Twisted Tools"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.99,
+      "y": 49.99,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93584,
+     "label": "Cult Closure"
+    },
+    {
+     "type": "accept",
+     "questId": 96303,
+     "label": "Memory Mist"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.85,
+      "y": 50.6,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93407,
+     "label": "A Thorn in the Paw"
+    },
+    {
+     "type": "accept",
+     "questId": 93127,
+     "label": "Summit Sentries"
+    },
+    {
+     "type": "accept",
+     "questId": 93547,
+     "label": "A Thorny Solution"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92533",
+     "label": "Wowhead quest 92533 (Twisted Tools)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93584",
+     "label": "Wowhead quest 93584 (Cult Closure)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96303",
+     "label": "Wowhead quest 96303 (Memory Mist)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93407",
+     "label": "Wowhead quest 93407 (A Thorn in the Paw)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93127",
+     "label": "Wowhead quest 93127 (Summit Sentries)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93547",
+     "label": "Wowhead quest 93547 (A Thorny Solution)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-40-60-09-wrapup:c93127",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 17, the Summit, around Nordrassil (66-76, 38-52), level ~59.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Thorny Solution: plant the seeds by the inn, the storage tower and the group of trees in the camp."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Memory Mist: use the branch on 5 wisps around Nordrassil."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Summit Sentries: the sentinel stones north, west and south of the Blackthorne camps, marked on your map. Ride along the outer edge."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 69.5,
+      "y": 50,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93547,
+     "label": "A Thorny Solution"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 69,
+      "y": 47,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96303,
+     "label": "Memory Mist"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 72,
+      "y": 42,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93127,
+     "label": "Summit Sentries"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93547",
+     "label": "Wowhead quest 93547 (A Thorny Solution)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96303",
+     "label": "Wowhead quest 96303 (Memory Mist)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93127",
+     "label": "Wowhead quest 93127 (Summit Sentries)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "h4060:mount-hyjal:t93127",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 50, the Summit of Eternity (level ~59.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thisalee Crow (69.0, 50.0): turn in Memory Mist."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tiala Whitemane (68.8, 50.6): turn in A Thorny Solution, Summit Sentries. Hearth to Elderwild."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.99,
+      "y": 49.99,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96303,
+     "label": "Memory Mist"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.85,
+      "y": 50.6,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93547,
+     "label": "A Thorny Solution"
+    },
+    {
+     "type": "turnin",
+     "questId": 93127,
+     "label": "Summit Sentries"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96303",
+     "label": "Wowhead quest 96303 (Memory Mist)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93547",
+     "label": "Wowhead quest 93547 (A Thorny Solution)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93127",
+     "label": "Wowhead quest 93127 (Summit Sentries)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  }
+ ]
+}

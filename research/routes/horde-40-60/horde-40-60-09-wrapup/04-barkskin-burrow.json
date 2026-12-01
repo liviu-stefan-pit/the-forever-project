@@ -1,0 +1,541 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-09-wrapup",
+ "title": "Mount Hyjal: Barkskin Burrow",
+ "steps": [
+  {
+   "id": "h4060:mount-hyjal:a93952",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 15, Brerufa, at the entrance to Barkskin Burrow (level ~57.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brerufa (20.6, 71.7): accept Balance Through Strength. You are Hostile with Barkskin Burrow on paper. Do not attack its furbolgs: this quest opens the burrow."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 20.56,
+      "y": 71.73,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93952,
+     "label": "Balance Through Strength"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93952",
+     "label": "Wowhead quest 93952 (Balance Through Strength)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:mount-hyjal:c93952",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 4, the Deadwood camps (24-37, 60-78), level ~57.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Balance Through Strength: 9 Deadwood Den Guardians (56-57), 24-37, 60-78. Keep the Deadwood Tribal Beads. Leave at level 57.64 (about 40 kills on Deadwood Den Guardians, Totemics and Fel-Tenders, 56-57). Spawn points: 233. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 27,
+      "y": 70,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93952,
+     "label": "Balance Through Strength"
+    },
+    {
+     "type": "xp",
+     "level": 57,
+     "label": "Leave at level 57.64. Kill Deadwood Den Guardian until then; skip it if you are already there.",
+     "mobId": 252063,
+     "mobName": "Deadwood Den Guardian",
+     "mobLevel": 57,
+     "extra": 125151
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93952",
+     "label": "Wowhead quest 93952 (Balance Through Strength)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:mount-hyjal:t93952",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 16, Brerufa (level ~57.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brerufa (20.6, 71.7): turn in Balance Through Strength. Accept Of Friend and Fur. Go down into the burrow."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 20.56,
+      "y": 71.73,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93952,
+     "label": "Balance Through Strength"
+    },
+    {
+     "type": "accept",
+     "questId": 92111,
+     "label": "Of Friend and Fur"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93952",
+     "label": "Wowhead quest 93952 (Balance Through Strength)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92111",
+     "label": "Wowhead quest 92111 (Of Friend and Fur)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:mount-hyjal:t92111",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 17, Barkskin Burrow (level ~57.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Osi Mistpaw (21.1, 80.2): turn in Of Friend and Fur. Accept Sweetpaw Jam."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elder Mistpaw (21.8, 79.0): accept Shatter the Stonewatchers, Deeproar Down."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elder Pinespeaker (21.8, 79.2): accept Wicked Wisdom, Mystic Mix."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fennar Mossmane (20.2, 78.0): accept Herbs of the Hollow, Water of Hyjal. Leave the second Water of Hyjal (59): it ends at the bottom of the den and is for a group."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dala Fairmaw (21.1, 78.5): accept Burrow Beetles."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 21.08,
+      "y": 80.19,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92111,
+     "label": "Of Friend and Fur"
+    },
+    {
+     "type": "accept",
+     "questId": 93831,
+     "label": "Sweetpaw Jam"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 21.77,
+      "y": 78.98,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93832,
+     "label": "Shatter the Stonewatchers"
+    },
+    {
+     "type": "accept",
+     "questId": 95107,
+     "label": "Deeproar Down"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 21.77,
+      "y": 79.18,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93833,
+     "label": "Wicked Wisdom"
+    },
+    {
+     "type": "accept",
+     "questId": 95108,
+     "label": "Mystic Mix"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 20.16,
+      "y": 77.99,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93828,
+     "label": "Herbs of the Hollow"
+    },
+    {
+     "type": "accept",
+     "questId": 93830,
+     "label": "Water of Hyjal"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 21.08,
+      "y": 78.51,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93834,
+     "label": "Burrow Beetles"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92111",
+     "label": "Wowhead quest 92111 (Of Friend and Fur)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93831",
+     "label": "Wowhead quest 93831 (Sweetpaw Jam)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93832",
+     "label": "Wowhead quest 93832 (Shatter the Stonewatchers)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95107",
+     "label": "Wowhead quest 95107 (Deeproar Down)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93833",
+     "label": "Wowhead quest 93833 (Wicked Wisdom)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95108",
+     "label": "Wowhead quest 95108 (Mystic Mix)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93828",
+     "label": "Wowhead quest 93828 (Herbs of the Hollow)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93830",
+     "label": "Wowhead quest 93830 (Water of Hyjal)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93834",
+     "label": "Wowhead quest 93834 (Burrow Beetles)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "h4060:mount-hyjal:c93834",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 5, the inside of the burrow (18-24, 76-81), level ~57.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Burrow Beetles: 10 bits from Burrow Beetles (56-57), 21-23, 77-80."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Herbs of the Hollow: 10 Dried Hanging Herbs from around the burrow."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 22,
+      "y": 78.5,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93834,
+     "label": "Burrow Beetles"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 21,
+      "y": 79,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93828,
+     "label": "Herbs of the Hollow"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93834",
+     "label": "Wowhead quest 93834 (Burrow Beetles)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93828",
+     "label": "Wowhead quest 93828 (Herbs of the Hollow)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
+  },
+  {
+   "id": "h4060:mount-hyjal:t93834",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 18, Barkskin Burrow (level ~57.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dala Fairmaw (21.1, 78.5): turn in Burrow Beetles."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fennar Mossmane (20.2, 78.0): turn in Herbs of the Hollow. Ride north to Elderwild."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 21.08,
+      "y": 78.51,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93834,
+     "label": "Burrow Beetles"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 20.16,
+      "y": 77.99,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93828,
+     "label": "Herbs of the Hollow"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93834",
+     "label": "Wowhead quest 93834 (Burrow Beetles)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93828",
+     "label": "Wowhead quest 93828 (Herbs of the Hollow)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  }
+ ]
+}

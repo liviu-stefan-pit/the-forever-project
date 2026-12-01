@@ -13,6 +13,8 @@ import { fmtPlayTime, guideMinutes } from "../../lib/timeEstimate";
 import { useProgressActions, useCurrentGuideSlug, useGuideCompletion, useRouteStyle } from "../../state/progress";
 import { pickRaceStart, useActiveProfileSummary, useProfileApi } from "../../state/profile";
 import { chainFor, levelStartGuide, otherRaceStartOf } from "../../lib/startHere";
+import type { HiddenReason } from "../../state/visibility";
+import { hiddenReasonText } from "./ZoneSection";
 import { StatusBadge } from "../ui/ExperimentalBadge";
 import { Icon } from "../ui/Icon";
 import { ProgressRing } from "../ui/ProgressRing";
@@ -30,6 +32,10 @@ export function GuideHeader({
   hideGrey,
   onHideGrey,
   hasLevel = true,
+  hidden,
+  dungeonsOn = false,
+  showHidden = false,
+  onShowHidden,
 }: {
   guide: Guide;
   index: GuideIndex | undefined;
@@ -47,6 +53,11 @@ export function GuideHeader({
   onHideGrey?: (hide: boolean) => void;
   /** Grey depends on the character's level: without one the switch is disabled. */
   hasLevel?: boolean;
+  /** Steps off this character's route, with the reasons, and the switch that shows them for this visit. */
+  hidden?: { count: number; reasons: readonly { reason: HiddenReason; count: number }[] };
+  dungeonsOn?: boolean;
+  showHidden?: boolean;
+  onShowHidden?: (show: boolean) => void;
 }) {
   const routeStyle = useRouteStyle();
   const completion = useGuideCompletion(guide.slug, { defer: true });
@@ -64,6 +75,7 @@ export function GuideHeader({
   const entry = index?.entries?.find((e) => e.slug === guide.slug);
   const status = guide.status ?? entry?.status;
   const playtested = guide.playtested ?? entry?.playtested;
+  const canShowHidden = !!hidden?.count && !!onShowHidden;
   const otherStart = useOtherStart(guide.slug, index);
 
   return (
@@ -123,7 +135,7 @@ export function GuideHeader({
 
       {otherStart && <OtherStartNotice slug={guide.slug} firstStep={guide.steps[0]?.id} name={guide.displayName} {...otherStart} />}
 
-      {(nextSlug || onHideDone || onHideGrey) && (
+      {(nextSlug || onHideDone || onHideGrey || canShowHidden) && (
         <div className="flex flex-wrap gap-2 text-xs">
           {onHideDone && (
             <button
@@ -148,6 +160,19 @@ export function GuideHeader({
             >
               <Icon name={hideGrey ? "eyeOff" : "eye"} className="h-3.5 w-3.5" />
               Hide grey quests: {hideGrey ? "on" : "off"}
+            </button>
+          )}
+          {canShowHidden && (
+            <button
+              type="button"
+              data-testid="show-hidden"
+              aria-pressed={showHidden}
+              onClick={() => onShowHidden!(!showHidden)}
+              title={hidden!.reasons.map((r) => `${hiddenReasonText(r.reason, dungeonsOn)}: ${r.count}`).join(", ")}
+              className="inline-flex min-h-touch items-center gap-1.5 rounded-sm border border-bronze-500/60 px-2.5 py-1 text-ink transition hover:border-bronze-400 hover:text-bronze-300 aria-pressed:border-bronze-400 aria-pressed:bg-bronze-500/25 aria-pressed:text-bronze-200"
+            >
+              <Icon name={showHidden ? "eye" : "eyeOff"} className="h-3.5 w-3.5" />
+              {hidden!.count} step{hidden!.count === 1 ? "" : "s"} {showHidden ? "off your route: Hide" : "hidden: Show"}
             </button>
           )}
           {nextSlug &&

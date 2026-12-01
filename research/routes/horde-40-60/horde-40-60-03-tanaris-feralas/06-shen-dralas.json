@@ -1,0 +1,542 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-03-tanaris-feralas",
+ "title": "Optional: Shen'dralas",
+ "steps": [
+  {
+   "id": "h4060:shen-dralas:travel-9a2877",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, about an hour for 16,000 XP, mobs 41-43 with elites (45) on patrol: Shen'dralas. Take it for the new zone, not for speed. Fly to Shadowprey Village instead of Freewind Post and ride east along the south of Desolace, past Gelkis Village, into the Valley of Bones."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shen'dralar Pylon (43.6, 34.3): accept Strange Pylons."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Strange Pylons: follow the valley south and look at the other pylons on the way."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mordent Evenshade (35.2, 46.6): turn in Strange Pylons. Accept Fragments of the Pylons."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 43.64,
+      "y": 34.32,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92914,
+     "label": "Strange Pylons"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 40,
+      "y": 40,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 35.17,
+      "y": 46.61,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92914,
+     "label": "Strange Pylons"
+    },
+    {
+     "type": "accept",
+     "questId": 96010,
+     "label": "Fragments of the Pylons"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92914",
+     "label": "Wowhead quest 92914 (Strange Pylons)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96010",
+     "label": "Wowhead quest 96010 (Fragments of the Pylons)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 20
+  },
+  {
+   "id": "h4060:shen-dralas:c96010",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional: Fragments of the Pylons, back in Desolace."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Pylon Fragment lies in the Magram Village (68.0, 78.9)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fragments of the Pylons: the Pylon Shard lies in the Gelkis Village (36.2, 85.6). Centaur guard both."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 68,
+      "y": 78.9,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1443,
+      "x": 36.2,
+      "y": 85.6,
+      "zone": "Desolace",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96010,
+     "label": "Fragments of the Pylons"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96010",
+     "label": "Wowhead quest 96010 (Fragments of the Pylons)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
+  },
+  {
+   "id": "h4060:shen-dralas:t96018",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional: the temple of Shen'dralas. Leave its guards and the elves in the Forlorn Gardens alone, they are neutral."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mordent Evenshade (35.2, 46.6): turn in Fragments of the Pylons. Accept Powering the Pylons."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Powering the Pylons: the Mana Sieve is in the temple (46.2, 78.0). Catch 8 rift clouds around it, then repair the pylons at 43.6, 34.8 and 73.5, 23.1."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mordent Evenshade (35.2, 46.6): turn in Powering the Pylons. Accept A Brief History Lesson."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mordent Evenshade (35.2, 46.6): turn in A Brief History Lesson. Accept Meeting the Magister."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magister Kirandis (47.4, 76.5): turn in Meeting the Magister."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mithera (53.3, 76.0): accept Forlorn Gardens."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Forlorn Gardens: walk through them, 60-71, 60-80."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mithera (53.3, 76.0): turn in Forlorn Gardens. Accept What They've Done to My Peonies, Word of the Woods."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "What They've Done to My Peonies: Rowdy Roses, Terrible Tulips and Malevolent Marigolds (41-42)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Woodwyrd (69.7, 71.8): turn in Word of the Woods."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mithera (53.3, 76.0): turn in What They've Done to My Peonies."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 35.17,
+      "y": 46.61,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96010,
+     "label": "Fragments of the Pylons"
+    },
+    {
+     "type": "accept",
+     "questId": 96018,
+     "label": "Powering the Pylons"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 46.2,
+      "y": 78,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 35.17,
+      "y": 46.61,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96018,
+     "label": "Powering the Pylons"
+    },
+    {
+     "type": "accept",
+     "questId": 93016,
+     "label": "A Brief History Lesson"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 35.17,
+      "y": 46.61,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93016,
+     "label": "A Brief History Lesson"
+    },
+    {
+     "type": "accept",
+     "questId": 93394,
+     "label": "Meeting the Magister"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 47.37,
+      "y": 76.46,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93394,
+     "label": "Meeting the Magister"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 53.32,
+      "y": 76.02,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93341,
+     "label": "Forlorn Gardens"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 64,
+      "y": 72,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 53.32,
+      "y": 76.02,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93341,
+     "label": "Forlorn Gardens"
+    },
+    {
+     "type": "accept",
+     "questId": 93362,
+     "label": "What They've Done to My Peonies"
+    },
+    {
+     "type": "accept",
+     "questId": 93594,
+     "label": "Word of the Woods"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 65,
+      "y": 72,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93362,
+     "label": "What They've Done to My Peonies"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 69.66,
+      "y": 71.78,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93594,
+     "label": "Word of the Woods"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 53.32,
+      "y": 76.02,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93362,
+     "label": "What They've Done to My Peonies"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96010",
+     "label": "Wowhead quest 96010 (Fragments of the Pylons)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96018",
+     "label": "Wowhead quest 96018 (Powering the Pylons)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93016",
+     "label": "Wowhead quest 93016 (A Brief History Lesson)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93394",
+     "label": "Wowhead quest 93394 (Meeting the Magister)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93341",
+     "label": "Wowhead quest 93341 (Forlorn Gardens)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93362",
+     "label": "Wowhead quest 93362 (What They've Done to My Peonies)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93594",
+     "label": "Wowhead quest 93594 (Word of the Woods)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:shen-dralas:travel-eac5ae",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional: out of Shen'dralas, back through the Valley of Bones, and south from Desolace into Feralas. The road there runs past mobs of 46-49: stay on it to Camp Mojache."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The entrance of the valley is at 35.7, 12.7."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2652,
+      "x": 35.7,
+      "y": 12.7,
+      "zone": "Shen'dralas",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
+  }
+ ]
+}

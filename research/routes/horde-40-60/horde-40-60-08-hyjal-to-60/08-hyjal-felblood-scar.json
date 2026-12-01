@@ -1,0 +1,721 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-08-hyjal-to-60",
+ "title": "Mount Hyjal: Felblood Scar and the Curious Crow",
+ "steps": [
+  {
+   "id": "h4060:mount-hyjal:a95317",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 34, the Curious Crow (level ~56.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Curious Crow (48.3, 85.7): turn in Fine Feathered Friend. Accept Notation, Notation, Notation, A Curious Question. Ride north into Felblood Scar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.26,
+      "y": 85.72,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95766,
+     "label": "Fine Feathered Friend"
+    },
+    {
+     "type": "accept",
+     "questId": 95317,
+     "label": "Notation, Notation, Notation"
+    },
+    {
+     "type": "accept",
+     "questId": 95320,
+     "label": "A Curious Question"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95766",
+     "label": "Wowhead quest 95766 (Fine Feathered Friend)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95317",
+     "label": "Wowhead quest 95317 (Notation, Notation, Notation)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95320",
+     "label": "Wowhead quest 95320 (A Curious Question)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:mount-hyjal:c95317",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 21, Felblood Scar (42-51, 68-79), level ~56.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Felflick (48.6, 73.5): turn in A Curious Question. Accept Taste of Ash."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Notation, Notation, Notation: 12 notes from Ashen Acolytes (56-57), 42-51, 68-79."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Taste of Ash: 12 Ashen Acolytes, the same ones. Leave at level 56.92 (about 40 kills on Ashen Acolytes, 56-57). Spawn points: 165. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Felflick (48.6, 73.5): turn in Taste of Ash. Accept Crystalline Collection."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.58,
+      "y": 73.54,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95320,
+     "label": "A Curious Question"
+    },
+    {
+     "type": "accept",
+     "questId": 95318,
+     "label": "Taste of Ash"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 45.6,
+      "y": 74.8,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95317,
+     "label": "Notation, Notation, Notation"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 45.6,
+      "y": 74.8,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95318,
+     "label": "Taste of Ash"
+    },
+    {
+     "type": "xp",
+     "level": 56,
+     "label": "Leave at level 56.92. Kill Ashen Acolyte until then; skip it if you are already there.",
+     "mobId": 260422,
+     "mobName": "Ashen Acolyte",
+     "mobLevel": 57,
+     "extra": 172020
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.58,
+      "y": 73.54,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95318,
+     "label": "Taste of Ash"
+    },
+    {
+     "type": "accept",
+     "questId": 95319,
+     "label": "Crystalline Collection"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95320",
+     "label": "Wowhead quest 95320 (A Curious Question)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95318",
+     "label": "Wowhead quest 95318 (Taste of Ash)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95317",
+     "label": "Wowhead quest 95317 (Notation, Notation, Notation)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95319",
+     "label": "Wowhead quest 95319 (Crystalline Collection)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:mount-hyjal:t95317",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 35, the Curious Crow (level ~56.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Curious Crow (48.3, 85.7): turn in Notation, Notation, Notation. Accept A Prolific Source, Prickly Pinecones."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.26,
+      "y": 85.72,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95317,
+     "label": "Notation, Notation, Notation"
+    },
+    {
+     "type": "accept",
+     "questId": 95380,
+     "label": "A Prolific Source"
+    },
+    {
+     "type": "accept",
+     "questId": 96262,
+     "label": "Prickly Pinecones"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95317",
+     "label": "Wowhead quest 95317 (Notation, Notation, Notation)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95380",
+     "label": "Wowhead quest 95380 (A Prolific Source)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96262",
+     "label": "Wowhead quest 96262 (Prickly Pinecones)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:mount-hyjal:c95380",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 22, the slime pools and the healthy trees (40-51, 74-89), level ~57.0:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Prickly Pinecones: 10 pinecones under the healthy trees, 40-51, 83-89."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Prolific Source: 8 Fel-Slime Oozes from Noxious Slimes (56-57), 43-72, 74-84. Leave at level 57.06 (about 40 kills on Noxious Slimes, 56-57). Spawn points: 257. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Crystalline Collection: 8 crystals at the pools, 43-48, 74-84, and the pristine one at 48.1, 82.6. Awakened Fel Ash Slimes (58) are elite: go around them."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 46,
+      "y": 86,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96262,
+     "label": "Prickly Pinecones"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 46,
+      "y": 80,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95380,
+     "label": "A Prolific Source"
+    },
+    {
+     "type": "xp",
+     "level": 57,
+     "label": "Leave at level 57.06. Kill Noxious Slime until then; skip it if you are already there.",
+     "mobId": 243509,
+     "mobName": "Noxious Slime",
+     "mobLevel": 57,
+     "extra": 12488
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 45,
+      "y": 79,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95319,
+     "label": "Crystalline Collection"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96262",
+     "label": "Wowhead quest 96262 (Prickly Pinecones)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95380",
+     "label": "Wowhead quest 95380 (A Prolific Source)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95319",
+     "label": "Wowhead quest 95319 (Crystalline Collection)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:mount-hyjal:t95380",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 36, the Curious Crow (level ~57.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Curious Crow (48.3, 85.7): turn in A Prolific Source, Prickly Pinecones. Accept The Experimental Method. Ride north once more."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.26,
+      "y": 85.72,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95380,
+     "label": "A Prolific Source"
+    },
+    {
+     "type": "turnin",
+     "questId": 96262,
+     "label": "Prickly Pinecones"
+    },
+    {
+     "type": "accept",
+     "questId": 95316,
+     "label": "The Experimental Method"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95380",
+     "label": "Wowhead quest 95380 (A Prolific Source)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96262",
+     "label": "Wowhead quest 96262 (Prickly Pinecones)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95316",
+     "label": "Wowhead quest 95316 (The Experimental Method)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:mount-hyjal:c95316",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 23, the Ashen Reign camp (42-51, 68-79), level ~57.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Experimental Method: throw the pinecones at the Ashen Reign workstations, marked on your map."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Felflick (48.6, 73.5): turn in Crystalline Collection. Accept The Hydra's Head, A Revenge So Sweet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Hydra's Head: Tyaeha Darkoath, Dazka Shadowsleep and Frezzlie Popwhiz (all 58) walk the west of the camp, 41-48, 68-74."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Revenge So Sweet: Brashann Grimdark (58) in the north-east, 48-51, 69-73."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Felflick (48.6, 73.5): turn in The Hydra's Head, A Revenge So Sweet. Leave A Fitting End: it ends on an elite slime (58)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 46,
+      "y": 73,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95316,
+     "label": "The Experimental Method"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.58,
+      "y": 73.54,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95319,
+     "label": "Crystalline Collection"
+    },
+    {
+     "type": "accept",
+     "questId": 95378,
+     "label": "The Hydra's Head"
+    },
+    {
+     "type": "accept",
+     "questId": 95379,
+     "label": "A Revenge So Sweet"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 45,
+      "y": 71,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95378,
+     "label": "The Hydra's Head"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 49.5,
+      "y": 70.7,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95379,
+     "label": "A Revenge So Sweet"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.58,
+      "y": 73.54,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95378,
+     "label": "The Hydra's Head"
+    },
+    {
+     "type": "turnin",
+     "questId": 95379,
+     "label": "A Revenge So Sweet"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95316",
+     "label": "Wowhead quest 95316 (The Experimental Method)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95319",
+     "label": "Wowhead quest 95319 (Crystalline Collection)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95378",
+     "label": "Wowhead quest 95378 (The Hydra's Head)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95379",
+     "label": "Wowhead quest 95379 (A Revenge So Sweet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "h4060:mount-hyjal:t95316",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 37, the Curious Crow (level ~57.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Curious Crow (48.3, 85.7): turn in The Experimental Method. Accept The Western Post. The post is in the far west, where the next guide begins."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.26,
+      "y": 85.72,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95316,
+     "label": "The Experimental Method"
+    },
+    {
+     "type": "accept",
+     "questId": 94782,
+     "label": "The Western Post"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95316",
+     "label": "Wowhead quest 95316 (The Experimental Method)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94782",
+     "label": "Wowhead quest 94782 (The Western Post)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  }
+ ]
+}

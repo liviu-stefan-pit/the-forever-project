@@ -11,6 +11,7 @@ import { stopIsComplete, type ActiveRoute, type StepsForQuest } from "../../stat
 import { countsInProgress, stepRequirement } from "../../state/stepRequirement";
 import { HIDDEN_REASON_TEXT, type HiddenReason, type VisibilityEvaluator } from "../../state/visibility";
 import type { StepLeg } from "../map/route";
+import { isRevealable, type SectionHeader } from "../../lib/sectionLayout";
 import { ZoneMapSlot } from "../map/ZoneMapSlot";
 import { visibleRoutePolyline } from "../map/route";
 import { stepMarkers } from "../../lib/mapMarkers";
@@ -37,16 +38,8 @@ export interface ZoneSectionProps {
   onSelect: (s: Step) => void;
   onJump: (id: string) => void;
   onStopSelect: (s: Stop) => void;
-  onReveal: (ids: string[]) => void;
-  /** Folds a run that Show opened. Omit to keep the one-way Show row. */
-  onHide?: (ids: string[]) => void;
-  /** Session reveals. A hidden run stays one group until every id in it is here. */
-  revealed?: ReadonlySet<string>;
-  /**
-   * Which steps render as their own cards. Defaults to `isShown`.
-   * Pass engine visibility (ignoring session reveal) so a revealed run can be hidden again.
-   */
-  groupVisible?: (s: Step) => boolean;
+  /** `none` = this block continues the zone above it. */
+  header: SectionHeader;
   quests?: QuestMap;
   nearMisses?: readonly NearMiss[];
   addedQuests?: readonly number[];
@@ -71,7 +64,9 @@ const REASON_UI: Partial<Record<HiddenReason, string>> = {
   dungeons: "hidden because dungeons are off",
 };
 
-export function hiddenReasonText(r: HiddenReason): string {
+export function hiddenReasonText(r: HiddenReason, dungeonsOn = false): string {
+  // With dungeons on, the steps hidden by the toggle are the open-world alternatives.
+  if (r === "dungeons" && dungeonsOn) return "hidden because dungeons are on";
   return REASON_UI[r] ?? HIDDEN_REASON_TEXT[r];
 }
 
@@ -84,22 +79,6 @@ export function questIdsInGuide(steps: readonly Step[]): Set<number> {
     questIdsBySteps.set(steps, ids);
   }
   return ids;
-}
-
-const EMPTY_REVEALED: ReadonlySet<string> = new Set();
-
-/** A hidden run is open only after Show has revealed every step in it. */
-export function hiddenRunRevealed(ids: readonly string[], revealed: ReadonlySet<string>): boolean {
-  return ids.length > 0 && ids.every((id) => revealed.has(id));
-}
-
-function hiddenSummary(steps: Step[], vis: VisibilityEvaluator): string {
-  const reasons = new Set<HiddenReason>();
-  for (const s of steps) {
-    const r = vis.step(s).reason;
-    if (r) reasons.add(r);
-  }
-  return [...reasons].map(hiddenReasonText).join(", ") || "hidden";
 }
 
 type SettledKind = "done" | "skip" | "mixed";
@@ -132,8 +111,7 @@ function ZoneSectionImpl(p: ZoneSectionProps) {
     if (st.every((x) => x === "done" || x === "log")) return level && level > guide.maxLevel ? "done" : null;
     return "mixed";
   };
-  const groupVisible = p.groupVisible ?? isShown;
-  const items = useMemo(() => buildSectionItems(block.steps, groupVisible), [block.steps, groupVisible]);
+  const items = useMemo(() => buildSectionItems(block.steps, isShown), [block.steps, isShown]);
   const visibleSteps = useMemo(() => block.steps.filter(isShown), [block.steps, isShown]);
 
   const currentStep = currentId ? block.steps.find((s) => s.id === currentId) : undefined;
@@ -216,6 +194,7 @@ function ZoneSectionImpl(p: ZoneSectionProps) {
     extraRows.get(id)?.map((m) => <NearMissStepRow key={`nm-${m.questId}`} miss={m} quests={p.quests} />);
 
   const renderCard = (s: Step, companion: boolean) => {
+    const reason = vis.step(s).reason;
     return (
       <div key={s.id} className="space-y-2">
         <StepCard
@@ -223,7 +202,8 @@ function ZoneSectionImpl(p: ZoneSectionProps) {
           companion={companion}
           isCurrent={s.id === currentId}
           isDone={isDone(s.id)}
-          preview={vis.step(s).reason === "filter"}
+          preview={reason === "filter"}
+          hiddenTag={isRevealable(reason) && reason !== "filter" ? hiddenReasonText(reason!, p.tipCtx?.dungeons) : undefined}
           until={!companion && s.tags.completeWith ? resolveCompleteWith(s, guide.steps) : undefined}
           questName={p.questName}
           lineVisible={p.lineVisible}
@@ -265,11 +245,11 @@ function ZoneSectionImpl(p: ZoneSectionProps) {
 
   return (
     <section id={`section-${block.id}`} aria-label={block.section?.zone ?? "Steps"} className="scroll-mt-[calc(var(--topbar-h)+1.5rem)] space-y-3">
-      {block.section ? (
+      {p.header === "none" ? null : block.section ? (
         <ZoneMapSlot
           section={block.section}
           zone={p.zones?.get(block.section.mapId)}
-          variant="header"
+          variant={p.header === "slim" ? "slim" : "header"}
           stepCount={visibleSteps.length}
           position={p.position}
           activeStop={activeStop}
@@ -325,25 +305,8 @@ function ZoneSectionImpl(p: ZoneSectionProps) {
             );
           }
           if (it.kind === "group") return renderGroup(it.group);
-          const ids = it.steps.map((s) => s.id);
-          const open = !!p.onHide && hiddenRunRevealed(ids, p.revealed ?? EMPTY_REVEALED);
-          return (
-            <li key={it.key} className={open ? "space-y-2.5" : undefined}>
-              <button
-                type="button"
-                aria-expanded={open}
-                onClick={() => (open ? p.onHide!(ids) : p.onReveal(ids))}
-                className="flex w-full items-center gap-2 rounded-sm border border-dashed border-stroke px-3.5 py-2 text-left text-xs text-bronze-500/80 transition hover:border-bronze-500/50 hover:text-ink"
-              >
-                <Icon name={open ? "eye" : "eyeOff"} className="h-3.5 w-3.5 shrink-0" />
-                <span className="min-w-0 flex-1">
-                  {it.steps.length} step{it.steps.length === 1 ? "" : "s"} hidden <span className="text-bronze-500/60">·</span> {hiddenSummary(it.steps, vis)}
-                </span>
-                <span className="font-semibold text-bronze-400">{open ? "Hide" : "Show"}</span>
-              </button>
-              {open ? it.steps.map((s) => renderCard(s, false)) : it.steps.flatMap((s) => extrasAfter(s.id) ?? [])}
-            </li>
-          );
+          const extras = it.steps.flatMap((s) => extrasAfter(s.id) ?? []);
+          return extras.length ? <li key={it.key} className="space-y-2">{extras}</li> : null;
         })}
       </ol>
       {p.onToggleNearMiss && (

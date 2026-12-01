@@ -1,0 +1,719 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-07-hyjal-winterspring",
+ "title": "Felwood, north and the way back",
+ "steps": [
+  {
+   "id": "horde-40-60-07-hyjal-winterspring:irontree",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 5, Irontree Woods (47-53, 19-29), level ~52.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Irontree Woods: Irontree Stompers (52-53), 47-53, 19-29. Leave at level 52.49 (about 40 kills on Irontree Stompers, 52-53). Spawn points: 26. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 50,
+      "y": 23,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 52,
+     "label": "Leave at level 52.49. Kill Irontree Stomper until then; skip it if you are already there.",
+     "mobId": 7139,
+     "mobName": "Irontree Stomper",
+     "mobLevel": 53,
+     "extra": 79109
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:felwood:c4102",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 6, the Warpwood trees (55-60, 17-22), level ~52.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Cleansing Felwood: 15 Blood Amber from Warpwood Moss Flayers (52-53) and Shredders (53-54), 55-60, 17-22. Keep away from Dessecus (56, elite) at 57.8, 22.3. Leave at level 52.60 (about 40 kills on Warpwood Moss Flayers, 52-53). Spawn points: 18. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 57,
+      "y": 19.5,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4102,
+     "label": "Cleansing Felwood"
+    },
+    {
+     "type": "xp",
+     "level": 52,
+     "label": "Leave at level 52.60. Kill Warpwood Moss Flayer until then; skip it if you are already there.",
+     "mobId": 7100,
+     "mobName": "Warpwood Moss Flayer",
+     "mobLevel": 53,
+     "extra": 96949
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4102",
+     "label": "Wowhead quest 4102 (Cleansing Felwood)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 90
+  },
+  {
+   "id": "h4060:felwood:a8461",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Nafien (level ~52.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nafien (64.8, 8.1): turn in Speak to Nafien. Accept Deadwood of the North. He stands outside the tunnel of Timbermaw Hold."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 64.77,
+      "y": 8.13,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 8462,
+     "label": "Speak to Nafien"
+    },
+    {
+     "type": "accept",
+     "questId": 8461,
+     "label": "Deadwood of the North"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=8462",
+     "label": "Wowhead quest 8462 (Speak to Nafien)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=8461",
+     "label": "Wowhead quest 8461 (Deadwood of the North)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "h4060:felwood:c8461",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 7, Felpaw Village (60-64, 6-12), level ~52.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deadwood of the North: 6 Den Watchers (53-54), 6 Shamans (53-54) first, then 6 Avengers (54-55), one at a time. Leave at level 52.73 (about 40 kills on Deadwood Den Watchers and Shamans, 53-54). Spawn points: 12. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nafien (64.8, 8.1): turn in Deadwood of the North. Do not attack the Timbermaw at the tunnel: you need them at Unfriendly or better later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 61.5,
+      "y": 9,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 8461,
+     "label": "Deadwood of the North"
+    },
+    {
+     "type": "xp",
+     "level": 52,
+     "label": "Leave at level 52.73. Kill Deadwood Den Watcher until then; skip it if you are already there.",
+     "mobId": 7156,
+     "mobName": "Deadwood Den Watcher",
+     "mobLevel": 54,
+     "extra": 117087
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 64.77,
+      "y": 8.13,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 8461,
+     "label": "Deadwood of the North"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=8461",
+     "label": "Wowhead quest 8461 (Deadwood of the North)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 55
+  },
+  {
+   "id": "h4060:felwood:c87346",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, once the Timbermaw no longer attack you: Chieftain Bloodmaw (56) in Felpaw Village."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gorn One Eye (65.2, 2.7): accept Chieftain Bloodmaw."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chieftain Bloodmaw: he stands at 62.8, 7.7. Take his mace."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gorn One Eye (65.2, 2.7): turn in Chieftain Bloodmaw."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 65.18,
+      "y": 2.68,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 87346,
+     "label": "Chieftain Bloodmaw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 62.8,
+      "y": 7.7,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 87346,
+     "label": "Chieftain Bloodmaw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 65.18,
+      "y": 2.68,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 87346,
+     "label": "Chieftain Bloodmaw"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=87346",
+     "label": "Wowhead quest 87346 (Chieftain Bloodmaw)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
+  },
+  {
+   "id": "h4060:felwood:t86612",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, Bloodvenom Post (level ~52.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Winna Hazzard (34.2, 52.3): turn in Stag Lord's Bauble. Ride south past the moonwell."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.21,
+      "y": 52.34,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 86612,
+     "label": "Stag Lord's Bauble"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86612",
+     "label": "Wowhead quest 86612 (Stag Lord's Bauble)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:felwood:c4505",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 8, Jadefire Run and the far south (32-50, 66-94), level ~52.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Well of Corruption: fill the flasket at the moonwell, 32.3, 66.6. Jadefire satyrs 50-52. Leave at level 52.84 (about 30 kills on Jadefire Felsworn, 50-51). Spawn points: 31. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Husband's Last Battle: Overlord Ror (51) at 48.2, 94.3, in the Deadwood village. Take his claw."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 32.3,
+      "y": 66.6,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4505,
+     "label": "Well of Corruption"
+    },
+    {
+     "type": "xp",
+     "level": 52,
+     "label": "Leave at level 52.84. Kill Jadefire Felsworn until then; skip it if you are already there.",
+     "mobId": 7109,
+     "mobName": "Jadefire Felsworn",
+     "mobLevel": 51,
+     "extra": 133937
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 48.2,
+      "y": 94.3,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6162,
+     "label": "A Husband's Last Battle"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4505",
+     "label": "Wowhead quest 4505 (Well of Corruption)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6162",
+     "label": "Wowhead quest 6162 (A Husband's Last Battle)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:felwood:t5155",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, the Emerald Sanctuary (level ~52.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Maybess Riverbreeze (46.8, 83.1): turn in Cleansing Felwood."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Greta Mosshoof (51.2, 82.1): turn in Forces of Jaedenar. Leave Collection of the Corrupt Water: it goes on in Ratchet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Taronn Redfeather (50.9, 81.6): turn in Verifying the Corruption."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 46.75,
+      "y": 83.13,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4102,
+     "label": "Cleansing Felwood"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 51.21,
+      "y": 82.11,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5155,
+     "label": "Forces of Jaedenar"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 50.89,
+      "y": 81.62,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5156,
+     "label": "Verifying the Corruption"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4102",
+     "label": "Wowhead quest 4102 (Cleansing Felwood)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5155",
+     "label": "Wowhead quest 5155 (Forces of Jaedenar)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5156",
+     "label": "Wowhead quest 5156 (Verifying the Corruption)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:felwood:t6162",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 7, Bloodvenom Post (level ~52.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dreka'Sur (34.8, 52.7): turn in A Husband's Last Battle."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Winna Hazzard (34.2, 52.3): turn in Well of Corruption. Leave Corrupted Sabers."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brakkar (34.4, 54.0): fly to Orgrimmar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.8,
+      "y": 52.73,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6162,
+     "label": "A Husband's Last Battle"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.21,
+      "y": 52.34,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4505,
+     "label": "Well of Corruption"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.44,
+      "y": 53.96,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Orgrimmar",
+     "place": "Orgrimmar"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6162",
+     "label": "Wowhead quest 6162 (A Husband's Last Battle)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4505",
+     "label": "Wowhead quest 4505 (Well of Corruption)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  }
+ ]
+}

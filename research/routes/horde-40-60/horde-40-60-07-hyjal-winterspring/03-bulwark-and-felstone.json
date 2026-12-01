@@ -1,0 +1,908 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-07-hyjal-winterspring",
+ "title": "The Bulwark and Felstone Field",
+ "steps": [
+  {
+   "id": "h4060:western-plaguelands:a5093",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Orgrimmar (level ~53.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Warcaller Gorlach (37.7, 75.2): accept A Call to Arms: The Plaguelands!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 52 spells. Take the zeppelin to Tirisfal and walk into Undercity."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 37.68,
+      "y": 75.16,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5093,
+     "label": "A Call to Arms: The Plaguelands!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Train your level 52 spells"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5093",
+     "label": "Wowhead quest 5093 (A Call to Arms: The Plaguelands!)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "horde-40-60-07-hyjal-winterspring:undercity",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 9, Undercity (level ~53.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Norman (67.7, 37.9): set your hearthstone here."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Andron Gant (54.8, 76.3): turn in Delivery to Andron Gant. Accept Andron's Payment to Jediga. In the Apothecarium. Ride east out of Tirisfal to the Bulwark."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 67.73,
+      "y": 37.89,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Innkeeper Norman",
+     "place": "Undercity"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 54.81,
+      "y": 76.33,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3542,
+     "label": "Delivery to Andron Gant"
+    },
+    {
+     "type": "accept",
+     "questId": 3564,
+     "label": "Andron's Payment to Jediga"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3542",
+     "label": "Wowhead quest 3542 (Delivery to Andron Gant)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3564",
+     "label": "Wowhead quest 3564 (Andron's Payment to Jediga)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "h4060:western-plaguelands:a5096",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 10, the Bulwark (level ~53.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Derrington (83.1, 68.9): turn in A Call to Arms: The Plaguelands!. Accept Scarlet Diversions."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Argent Officer Garush (83.2, 68.5): accept Argent Dawn Commission."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Argent Officer Garush (83.2, 68.5): turn in Argent Dawn Commission. Wear the Commission in the Plaguelands."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.13,
+      "y": 68.94,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5093,
+     "label": "A Call to Arms: The Plaguelands!"
+    },
+    {
+     "type": "accept",
+     "questId": 5096,
+     "label": "Scarlet Diversions"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.19,
+      "y": 68.45,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5405,
+     "label": "Argent Dawn Commission"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.19,
+      "y": 68.45,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5405,
+     "label": "Argent Dawn Commission"
+    }
+   ],
+   "conditions": [],
+   "professionHooks": [
+    {
+     "profession": "Tailoring",
+     "itemId": 14047,
+     "itemName": "Runecloth",
+     "note": "Humanoids in Western and Eastern Plaguelands drop Runecloth. Keep it for tailoring, Heavy Runecloth Bandages and the Horde capital runecloth reputation turn-ins.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=14047",
+       "label": "Wowhead Classic item 14047 (reference link)"
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5093",
+     "label": "Wowhead quest 5093 (A Call to Arms: The Plaguelands!)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5096",
+     "label": "Wowhead quest 5096 (Scarlet Diversions)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5405",
+     "label": "Wowhead quest 5405 (Argent Dawn Commission)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "horde-40-60-07-hyjal-winterspring:venom-mist",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 9, the west of the Plaguelands (30-38, 54-66), level ~53.0:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "On the way: Venom Mist Lurkers (50-51) and Diseased Black Bears (51-52), 30-38, 54-66. Leave at level 53.10 (about 40 kills on Diseased Black Bears, 51-52). Spawn points: 27. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 33,
+      "y": 60,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 53,
+     "label": "Leave at level 53.10. Kill Diseased Black Bear until then; skip it if you are already there.",
+     "mobId": 1815,
+     "mobName": "Diseased Black Bear",
+     "mobLevel": 52,
+     "extra": 16497
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "h4060:western-plaguelands:t5021",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 10, Felstone Field and the Scarlet camp (36-45, 49-66), level ~53.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Janice Felstone (38.4, 54.0): accept Better Late Than Never."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Janice's Parcel (38.7, 55.2): turn in Better Late Than Never. Accept Better Late Than Never. In the barn."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Felstone Field: Skeletal Flayers (50-51), Slavering Ghouls (50-52) and Sorcerers (51-52), from 37, 55 south. Leave at level 53.18 (about 40 kills on Skeletal Sorcerers, 51-52). Spawn points: 29. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Scarlet Diversions: the Scarlet camp between Felstone Field and Dalson's Tears, about 40-41, 52. Hunters, Medics and Invokers (52-54) stand close and run for help: pull from the edge, burn the command tent, plant the banner."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 38.4,
+      "y": 54.05,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5021,
+     "label": "Better Late Than Never"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 38.73,
+      "y": 55.24,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5021,
+     "label": "Better Late Than Never"
+    },
+    {
+     "type": "accept",
+     "questId": 5023,
+     "label": "Better Late Than Never"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 38,
+      "y": 58,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 53,
+     "label": "Leave at level 53.18. Kill Skeletal Sorcerer until then; skip it if you are already there.",
+     "mobId": 1784,
+     "mobName": "Skeletal Sorcerer",
+     "mobLevel": 52,
+     "extra": 30447
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 40.5,
+      "y": 52,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5096,
+     "label": "Scarlet Diversions"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5021",
+     "label": "Wowhead quest 5021 (Better Late Than Never)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5023",
+     "label": "Wowhead quest 5023 (Better Late Than Never)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5096",
+     "label": "Wowhead quest 5096 (Scarlet Diversions)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 80
+  },
+  {
+   "id": "h4060:western-plaguelands:t5096",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 11, the Bulwark (level ~53.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Derrington (83.1, 68.9): turn in Scarlet Diversions. Accept The Scourge Cauldrons."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shadow Priestess Vandis (83.0, 71.9): turn in The Scourge Cauldrons. Accept Target: Felstone Field. Ride or hearth to Undercity."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.13,
+      "y": 68.94,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5096,
+     "label": "Scarlet Diversions"
+    },
+    {
+     "type": "accept",
+     "questId": 5228,
+     "label": "The Scourge Cauldrons"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.04,
+      "y": 71.91,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5228,
+     "label": "The Scourge Cauldrons"
+    },
+    {
+     "type": "accept",
+     "questId": 5229,
+     "label": "Target: Felstone Field"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5096",
+     "label": "Wowhead quest 5096 (Scarlet Diversions)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5228",
+     "label": "Wowhead quest 5228 (The Scourge Cauldrons)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5229",
+     "label": "Wowhead quest 5229 (Target: Felstone Field)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:western-plaguelands:a5049",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 12, Undercity (level ~53.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Royal Overseer Bauhaus (69.8, 43.2): turn in Better Late Than Never. Accept The Jeremiah Blues."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jeremiah Payson (67.6, 44.2): turn in The Jeremiah Blues. Accept Good Luck Charm. Ride back to the Bulwark and on to Felstone Field."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 69.79,
+      "y": 43.16,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5023,
+     "label": "Better Late Than Never"
+    },
+    {
+     "type": "accept",
+     "questId": 5049,
+     "label": "The Jeremiah Blues"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 67.6,
+      "y": 44.16,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5049,
+     "label": "The Jeremiah Blues"
+    },
+    {
+     "type": "accept",
+     "questId": 5050,
+     "label": "Good Luck Charm"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5023",
+     "label": "Wowhead quest 5023 (Better Late Than Never)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5049",
+     "label": "Wowhead quest 5049 (The Jeremiah Blues)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5050",
+     "label": "Wowhead quest 5050 (Good Luck Charm)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "h4060:western-plaguelands:c5229",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 11, Felstone Field (36-40, 53-59), level ~53.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Target: Felstone Field: Cauldron Lord Bilemaw (53) next to the cauldron has the key."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Scourge Cauldron (37.2, 56.8): turn in Target: Felstone Field. Accept Return to the Bulwark."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Janice Felstone (38.4, 54.0): turn in Good Luck Charm. Accept Two Halves Become One."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Two Halves Become One: the other half drops from Jabbering Ghouls (54), 37-39, 55-58. Join the halves. Leave at level 53.37 (about 30 kills on Jabbering Ghouls, 54). Spawn points: 11. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Janice Felstone (38.4, 54.0): turn in Two Halves Become One."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 36.9,
+      "y": 57.4,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5229,
+     "label": "Target: Felstone Field"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 37.25,
+      "y": 56.78,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5229,
+     "label": "Target: Felstone Field"
+    },
+    {
+     "type": "accept",
+     "questId": 5230,
+     "label": "Return to the Bulwark"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 38.4,
+      "y": 54.05,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5050,
+     "label": "Good Luck Charm"
+    },
+    {
+     "type": "accept",
+     "questId": 5051,
+     "label": "Two Halves Become One"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 38,
+      "y": 56.5,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5051,
+     "label": "Two Halves Become One"
+    },
+    {
+     "type": "xp",
+     "level": 53,
+     "label": "Leave at level 53.37. Kill Jabbering Ghoul until then; skip it if you are already there.",
+     "mobId": 10801,
+     "mobName": "Jabbering Ghoul",
+     "mobLevel": 54,
+     "extra": 61767
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 38.4,
+      "y": 54.05,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5051,
+     "label": "Two Halves Become One"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5229",
+     "label": "Wowhead quest 5229 (Target: Felstone Field)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5230",
+     "label": "Wowhead quest 5230 (Return to the Bulwark)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5050",
+     "label": "Wowhead quest 5050 (Good Luck Charm)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5051",
+     "label": "Wowhead quest 5051 (Two Halves Become One)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:western-plaguelands:t5230",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 13, the Bulwark (level ~53.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shadow Priestess Vandis (83.0, 71.9): turn in Return to the Bulwark. Accept Target: Dalson's Tears."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.04,
+      "y": 71.91,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5230,
+     "label": "Return to the Bulwark"
+    },
+    {
+     "type": "accept",
+     "questId": 5231,
+     "label": "Target: Dalson's Tears"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5230",
+     "label": "Wowhead quest 5230 (Return to the Bulwark)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5231",
+     "label": "Wowhead quest 5231 (Target: Dalson's Tears)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  }
+ ]
+}

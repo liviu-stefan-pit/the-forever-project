@@ -107,7 +107,7 @@ check(must <= 90, "under 90 minutes without the optional sessions (" .. must .. 
 
 -- Every button and command in the script exists.
 local code, commands = "", read(ROOT .. "/Window.lua") .. read(ROOT .. "/../ForeverGuide/Core.lua")
-for _, f in ipairs({ "/Window.lua", "/../ForeverGuide_UI/Frame.lua", "/../ForeverGuide_UI/Panel.lua", "/../ForeverGuide_UI/View.lua" }) do code = code .. read(ROOT .. f) end
+for _, f in ipairs({ "/Window.lua", "/../ForeverGuide_UI/Frame.lua", "/../ForeverGuide_UI/Panel.lua", "/../ForeverGuide_UI/View.lua", "/../ForeverGuide_Train/Train.lua" }) do code = code .. read(ROOT .. f) end
 for n, s in ipairs(T.sessions) do
     for k, step in ipairs(s.steps) do
         local both = step.Do .. step.See
@@ -176,7 +176,7 @@ check(last:find("session 2, a new Orc Warrior", 1, true) and last:find("session 
 play({ level = 1, race = "Orc", map = 1411 }, { 2 }, account)
 play({ level = 1, race = "Skyborne", map = 2521 }, { 3, 4 }, account)
 play({ level = 37, race = "Troll", map = 2548 }, { 5 }, account)
-local _, final = play({ level = 45, race = "Undead", map = 1420 }, { 6 }, account)
+local _, final = play({ level = 60, race = "Undead", map = 1420 }, { 6 }, account)
 check(final:find("tests done", 1, true) and not final:find("Next: ", 1, true), "nothing is left at the end: " .. final)
 
 -- The document -------------------------------------------------------------------------------

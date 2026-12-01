@@ -55,12 +55,15 @@ for case in io.lines(CASES) do
                     end
                 end
             end
-            for _, a in ipairs(t[T.ACTIONS]) do
+            -- Class training is a task of its own here (build-addon-data.ts): left out on both sides.
+            local l = t[T.ACTIONS][1]
+            local split = l and l[1] == "L" and l[3]
+            for _, a in ipairs(l and l[1] == "L" and {} or t[T.ACTIONS]) do
                 local parts = {}
                 for i, v in ipairs(a) do parts[i] = tostring(v) end
                 out[#out + 1] = "A " .. table.concat(parts, " ")
             end
-            if FULL then
+            if FULL and not split then
                 for l in t[T.TEXT]:gmatch("[^\n]+") do out[#out + 1] = "L " .. l end
             end
         end

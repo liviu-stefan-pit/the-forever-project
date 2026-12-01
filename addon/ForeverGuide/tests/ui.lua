@@ -187,6 +187,7 @@ return function(ROOT, tocFiles, check)
         ForeverGuideTracker, ForeverGuideList, ForeverGuideMinimapButton = nil, nil, nil
     end
 
+    local guide -- the Durotar guide of a case of its own (train.lua)
     local function boot(char, db)
         NS = {}
         ForeverGuideDB, ForeverGuideCharDB = db, char
@@ -212,6 +213,14 @@ return function(ROOT, tocFiles, check)
             W.loaded[name:sub(14)] = true
             if W.without == name:sub(14) then return nil, "MISSING" end
             return parts.load(name)
+        end
+        if guide then
+            local load = C_AddOns.LoadAddOn
+            C_AddOns.LoadAddOn = function(name)
+                local a, b = load(name)
+                if name == "ForeverGuide_Durotar" then NS.packs["durotar-1-12"] = guide end
+                return a, b
+            end
         end
         if W.all_ then
             C_AddOns.LoadAddOn = nil
@@ -363,8 +372,8 @@ return function(ROOT, tocFiles, check)
         ok(has("Horde only"), "Alliance: says so")
         clean("Alliance")
         is(layout(), nil, "Alliance: layout")
-        login({ level = 44 })
-        ok(has("Levels 40 and up") and UI.edit and UI.edit.shown, "level 40 and up: the hand-off")
+        login({ level = 60 })
+        ok(has("The route ends here") and UI.edit and UI.edit.shown, "level 60: the end")
         is(UI.edit:GetText(), P.handoffURL(), "with the link of the next guide")
         UI.edit:SetText("x")
         is(UI.edit:GetText(), P.handoffURL(), "which cannot be changed")
@@ -378,7 +387,7 @@ return function(ROOT, tocFiles, check)
         line("The Barrens")
         wait(3)
         ok(P.route() and P.route().id == "barrens-12-20" and L.current() and not UI.list.shown, "and is opened")
-        ok(button("OK") and has("From 40 on the route is on the website"), "which says again where the route goes on")
+        ok(button("OK") and has("The route ends at 60"), "which says again where the route goes on")
         press("OK")
         ok(not (UI.edit.shown and UI.edit.parent.shown), "OK: the link goes")
         clean("hand-off")
@@ -763,7 +772,7 @@ return function(ROOT, tocFiles, check)
         clean("minimap")
         login({ menuUtil = true })
         UI.mini.scripts.OnClick(UI.mini, "RightButton")
-        ok(W.menu and #W.menu == 23 and UI.open == nil, "right click: the client's own menu where there is one")
+        ok(W.menu and #W.menu == 26 and UI.open == nil, "right click: the client's own menu where there is one")
         for _, it in ipairs(W.menu) do
             if it[1]:find("^Lock") then it[2]() end
         end
@@ -833,7 +842,7 @@ return function(ROOT, tocFiles, check)
         login({ level = 1, all_ = true })
         ok(UI and UI.shown and L.current(), "everything loaded at login: the window works")
         clean("everything at login")
-        login({ level = 44, noFonts = true })
+        login({ level = 60, noFonts = true })
         ok(UI.edit and UI.edit.shown, "no fonts: the link is there")
         clean("link without fonts")
     end
@@ -964,12 +973,12 @@ return function(ROOT, tocFiles, check)
         ok(not has("was put away"), "Not now: the card goes")
         clean("waiting")
         -- The end of the route.
-        login({ level = 39 }, { sure = true, joinedLevel = 1, tracker = { known = true },
-            cursor = { pack = "horde-20-40-07-swamp-riverglades", step = "horde-20-40-07-swamp-riverglades:x", idx = 1 } })
+        login({ level = 58 }, { sure = true, joinedLevel = 1, tracker = { known = true },
+            cursor = { pack = "horde-40-60-09-wrapup", step = "horde-40-60-09-wrapup:arrive", idx = 1 } })
         wait(4)
         P.jump(#P.route().tasks + 1)
         wait(2)
-        ok(P.finished() and has("Levels 40 and up") and UI.edit.shown, "the end of the route: the hand-off")
+        ok(P.finished() and has("The route ends here") and UI.edit.shown, "the end of the route: the hand-off")
         is(layout(), nil, "the end: layout")
         bar("Done")
         ok(toast("no task"), "Done says there is nothing")
@@ -1068,10 +1077,10 @@ return function(ROOT, tocFiles, check)
             if now and rounds % 10 == 0 then bad = bad or layout() end
             most = math.max(most, #W.all)
         end
-        ok(P.finished() and has("Levels 40 and up"), race .. ": 1-40 with the window, " .. rounds .. " rounds")
+        ok(P.finished() and has("The route ends here"), race .. ": 1-60 with the window, " .. rounds .. " rounds")
         is(bad, nil, race .. ": layout all the way")
         ok(most < 400, race .. ": no frame is made along the way (" .. most .. ")")
-        clean(race .. " 1-40")
+        clean(race .. " 1-60")
     end
 
     firstRun()
@@ -1084,6 +1093,13 @@ return function(ROOT, tocFiles, check)
     hidden()
     talking()
     waiting()
+    dofile(ROOT .. "/tests/train.lua")({ login = login, fire = fire, wait = wait, ok = ok, is = is, has = has, press = press, screen = screen, copy = copy, reload = reload,
+        toast = toast, layout = layout, clean = clean, guide = function(fn) guide = fn end, W = function() return W end, NS = function() return NS end,
+        L = function() return L end, P = function() return P end, UI = function() return UI end, listens = function()
+            return UI.hears and (UI.hears[1] or UI.hears[2] or UI.hears[3] or UI.hears[4])
+        end })
+    dofile(ROOT .. "/tests/marks.lua")({ login = login, fire = fire, wait = wait, ok = ok, is = is, has = has, press = press, copy = copy, layout = layout, clean = clean,
+        guide = function(fn) guide = fn end, heard = listens, W = function() return W end, NS = function() return NS end, L = function() return L end, UI = function() return UI end })
     for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
         everything(race)
         play(race)

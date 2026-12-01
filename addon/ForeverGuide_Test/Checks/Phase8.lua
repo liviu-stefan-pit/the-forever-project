@@ -221,11 +221,11 @@ add("p8.cost", "Cost of the window", "Stand still for a moment. Nothing else to 
     return (first.ms or 9) < 4 and (list.ms or 9) < 4, { first = first, more = more, list = list, unchanged = none, rows = #UI.pool }
 end, { each = true, here = function() return not T.inCombat() and safe(UnitOnTaxi, "player") ~= true end, go = "Finish the fight or the flight first." })
 
-add("p8.link", "The website's address", "The guide's window shows the address of the next guide. Click the line, press Ctrl+C, and paste it into your browser.",
+add("p8.link", "The website's address", "The guide's window shows the address of the website. Click the line, press Ctrl+C, and paste it into your browser.",
     "Did the right page of theforeverproject.app open?", function(_, UI)
         if not UI.edit or not safe(UI.edit.IsShown, UI.edit) then return nil, nil, "There is no such line now: the guide goes on. Click Skip for now." end
         return true, { url = safe(UI.edit.GetText, UI.edit) }
     end, { fit = function()
         local level = safe(UnitLevel, "player")
-        return horde() and T.num(level) and level >= 40
-    end, who = "a Horde character of level 40 or more" })
+        return horde() and T.num(level) and level >= 60
+    end, who = "a Horde character of level 60" })

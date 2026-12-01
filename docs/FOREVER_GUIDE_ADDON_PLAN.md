@@ -15,7 +15,7 @@ step in route order, then returns to the route). A full **Guidebook** window com
 **Goals**
 1. One screen: the route is followed in-game, no alt-tab to the site.
 2. **One thing at a time.** The site batches a town visit into one card; the addon breaks it into single NPC
-   stops and orders them by distance from the player.
+   stops and orders them by distance from the player. In the field it is one *trip* at a time: what lies together is one card (§7.2).
 3. **Level-aware suggestions.** Out in the field, suggest the quest that fits the player's level; postpone
    quests that are too hard and bring them back later.
 4. **An arrow that is right.** Correct direction and distance on every 1–40 zone, or a clear text fallback
@@ -100,7 +100,10 @@ in the Valley of Trials; rects for 1411/1412/1413/1420/1421/1454/1456/1458 are u
 | `horde-20-40-04-needles` | 27–30 | 40 | 102 | 03 |
 | `horde-20-40-05-desolace` (30-35: Orgrimmar to Grom'gol) | 30–35 | 64 | 141 | 04 |
 | `horde-20-40-06-stv-arathi` | 35–38 | 74 | 116 | 05 |
-| `horde-20-40-07-swamp-riverglades` | 38–40 | 30 | 67 | 06; hands off to `horde-40-60-01-riverglades-stv` |
+| `horde-20-40-07-swamp-riverglades` | 38–40 | 30 | 67 | 06 |
+
+Added 2026-12-01: the five guides 40–50 (`horde-40-60-01` … `05`, modules `_40_43`, `_43_45`, `_45_47`, `_47_49`, `_49_50`). Later the same
+day the two guides 50–54 (`06`, `07`, modules `_50_52`, `_52_54`). Then the guide 54–57 (`08`, module `_54_57`). Last the guide 57–60 (`09`, module `_57_60`): there is no hand-off any more, the route ends at 60. The counts below are from before that.
 
 13 guides, 835 steps, 1699 tasks. Slugs are kept for old links; show the title, not the slug. A step's id prefix does
 not name its guide (`horde-20-40:*` is in all seven), so always look the guide up.
@@ -427,6 +430,17 @@ Rules:
 - A postponed task comes back on its own when the player reaches the level (on `PLAYER_LEVEL_UP`), shown as a
   one-line suggestion: "Arnak Grimtotem is now level-appropriate · Go". It joins the catch-up queue.
 - The route's authored order still wins between groups; the planner never pulls tasks from a later group.
+
+**One card for what is done in one go** (`ForeverGuide_Planner/Trip.lua`, text; built 2026-12-01). The exporter makes a task per `goto`; the card
+puts those of one step together again. Display only: rows, `idx`, saved progress, the cursor and the arrow do not know of it.
+- **Members:** field tasks with only objectives (and experience, as the last one), their quests taken, same map, each within 200 yd of another and
+  350 yd across at most, five at most. What is done stays, ticked; skipped, blocked and too hard is not on it. It never depends on where the player stands.
+- **Separates:** a stop, a way, an order word, the text of the task before, escort, cave next to open ground, flags A S E D P, no map rect.
+- **Also here:** at most two objectives of later steps: taken, 250 yd, one level, no stop or experience-only task before them, no elites. Only a hint.
+- **Done and Skip** mean all that is open on the card, one Back takes it back (`L.change.tasks` + `old`, `marks`). A row of the list, and the chat while the
+  window is hidden, mean one task. A proof still ticks one task, and Back takes back that one.
+- **Markers:** the union of what is open and what is also here. Drawn again when `key` changes; a click's mute holds while `id` does.
+- In the 22 guides: 59 cards, 76 screens fewer (every group was read). **Game test open:** `p13.card`.
   This keeps the authored line intact.
 
 ### 7.3 Behind you and catch-up (agreed in the mockups)
@@ -463,7 +477,8 @@ proves it happened**. Opening, reading or closing a window never changes progres
 | Travel / arrive | Within the radius for 2 position samples in a row | Passing through at speed on a mount (needs 2 samples ~0.5 s apart) |
 | Hearthstone set | Bind location now equals the step's inn (`GetBindLocation()`), checked after the innkeeper interaction | Talking to the innkeeper |
 | Flight path | The taxi node is now known (checked when the flight map opens or closes) | Talking to the flight master |
-| Trainer, vendor, other "soft" actions | **Never automatic.** When the trainer/vendor window closes at the right NPC, the card shows "Trained? ✓" as a one-click suggestion | — |
+| Class training (phase 11) | A class trainer's **training list was opened and closed** (`TRAINER_SHOW`, then `TRAINER_CLOSED` or the player left). What was bought is the player's choice. The one exception to "closing a window changes nothing" | Talking, a quest hand-in at the trainer, profession / pet / weapon trainers, levels, the stop's quests |
+| Profession trainer, vendor, other "soft" actions | **Never automatic** | — |
 
 **Undo by the game.** Proof is re-checked, so a tick also goes away when the game says so:
 - Accept Q, then abandon it (or it fails / times out) → the accept step is **unticked**, and so are the
@@ -561,7 +576,8 @@ use. A signal without a use in the route is not collected.
 | Flight paths, hearthstone | `TAXIMAP_OPENED`, `HEARTHSTONE_BOUND` | once each | `fp`, `home`, "fly to X" only if known |
 | NPC window | `GOSSIP_SHOW`, `QUEST_GREETING`, `QUEST_DETAIL`, `*_CLOSED` | NPC id | Highlight what to do here; **never progress** (§7.5) |
 | Bags | `BAG_UPDATE_DELAYED`, registered only while the shown step collects an item with no quest | item ids of that step | `collect`, profession "keep N" hooks |
-| Skills, spells | `SKILL_LINES_CHANGED` / `SPELLS_CHANGED`, after `TRAINER_CLOSED` | watched ids | "Trained?" suggestion, profession hooks |
+| Class trainer | `TRAINER_SHOW`; `TRAINER_CLOSED` while the list is open | list, spellbook, action slots | Training stops, new ranks on the bars |
+| Counters | `UNIT_QUEST_LOG_CHANGED`, `QUEST_LOG_UPDATE` (`BAG_UPDATE_DELAYED`, XP events), only while the card counts | the card's objectives, once a second at most | Numbers and bars on the card |
 | Group, instance | `GROUP_ROSTER_UPDATE`, `PLAYER_ENTERING_WORLD` | size, instance type | Dungeon and elite suggestions |
 | Death | `PLAYER_DEAD`, `PLAYER_UNGHOST` | flag | Corpse run: hold arrival and suggestions |
 | Combat | `PLAYER_REGEN_DISABLED` / `_ENABLED` | flag | Defer loads, builds, layout and cards |
@@ -631,6 +647,29 @@ ticks off what they've done. Below 40 nothing is ever handed off.
 - **Wish for the route data:** the two notes "Catalog has no role tips" and "catalog verified:false" in `the-drowned-city` steps are cut out by the window.
 
 ---
+
+### 8.7 As built (phase 11): counters, training, action bars
+- **Counters** (`ForeverGuide_UI/Goals.lua`, text). Title, one row an objective (box, name, count in a column of its own, thin bar), then the paragraph as smaller text. Done is a check
+  mark and a colour. A number that goes up lights its bar for 0.6 s. The numbers are the game's own and never saved, so abandon, re-accept, relog and lost items need no rule.
+- **Training.** The exporter makes class training a task of its own (action `L`), right after its stop (before its flight): `splitTraining`. It carries the nearest trainer of each class
+  (QuestieDB, same map, 15 % around; a city: anywhere), resolved to one when the guide is opened; a town without the class has no such task. Not carried away by later quests, only by the
+  stop for the next training; passed for a character that joined above it. `trained` = `level`, `stop` (the level of the stop it was for, so a level early counts), `next` (the next level
+  that brings something), `n` visits (a tick's signature, so Undo holds until the next visit). Professions stay `R`.
+- **Action bars** (`ForeverGuide_Train`, text, loaded by the first trainer). Out of combat, empty cursor, only spells learned in the visit, only slots with the highest rank known before; looked
+  at afterwards. New spells are offered (*Put on bar*, first free slot of a visible bar), never placed unasked; a stance's bar is left alone. Option *Put new ranks on my action bars*.
+- **Memory.** A guide drops what another race or class would see when it is opened (`slim` in `Cold.lua`): 10–30 KB, which pays for most of this. 64-bit: in play with the window, counters and
+  trainer 692 of 700 KB. **Not met:** core 169 KB (165 before, with 40–50), a decision on the worst moment 721 KB for 2 s (702 before); gates 171 and 730, fallback 1260 / 1335 (1315 / 1400 with the guide 54–57, 1445 / 1510 with 57–60, 1450 / 1520 with the card of §7.2: only the mode that loads every guide at once).
+- **Game test open:** `p11.*`. Nothing here has run in the client yet.
+
+### 8.8 As built (phase 12): markers over people and monsters
+- **Nameplates only.** Own art on a frame of our own, parented to the plate (`ForeverGuide_Marks`). No raid icon: on Forever only a click on a secure button may set one, nothing may clear it
+  by itself, and the window would become protected.
+- **Who.** Givers and takers from `npcs`, the trainer from the `L` action, monsters from `mobs` (exporter `mobsOf`, packed in base 36: creatures to kill, and 8 at most that drop each item). All monsters of a
+  quest: our objective numbers and the game's need not agree. Objects have no nameplate.
+- **When.** `Marks.set` is told the task at every look of the window and works only when it changed. The two nameplate events are registered only while somebody is to be marked.
+  By unit, not GUID: who it was may be unreadable when the plate goes. Not in dungeons, not the dead, 40 markers at most. Motion is the client's animations: no OnUpdate.
+- **Friendly nameplates** are the game's setting: never touched unasked, not in a fight, put back by the same line of the menu. Its name on this client is not known: three are tried (`p12.api`).
+- **Game test open:** `p12.*`. Nothing here has run in the client yet.
 
 ## 9. Performance plan
 
@@ -803,7 +842,7 @@ fourth time with the whole window open: tracker, list, every page, options, arro
 | **In play, worst moment, whole window open** | – | **666 KB** | 700 |
 | The same by start: Durotar / Mulgore / Tirisfal / Zephras | – | 658 / 632 / 626 / 666 | 700 |
 | A decision at that moment, whole window open | 673 (no window) | **695 KB for 2 s** (decision code 34 → 29 KB) | 700 |
-| Fallback (`ForeverGuide_All`), worst moment | 1103 KB | 998 KB, with the window 1056 KB, **over** (gates 1010, 1080) | 700 |
+| Fallback (`ForeverGuide_All`), worst moment | 1103 KB | 998 KB, with the window 1056 KB, **over** (gates 1010, 1080; with 1–50 since 2026-12-01: 1115, window 1165, gates 1130, 1180) | 700 |
 | The window | – | 59 KB: 11 code in use, 24 text, the rest frames and rows | – |
 | Unchanged update, window and list open | – | 0 bytes, nothing written, one OnUpdate (the arrow's), no timer | 0 |
 | 10 000 ticks while walking, yards in the window | – | 0 bytes | 0 |
@@ -829,6 +868,27 @@ To know:
 
 **After phase 9.** No budget moved: core 158 of 150 KB at login, window open 658 (Durotar) of 700, a decision on top 688, 64-bit. What is
 left of the core is needed as soon as there is a route; the saved-data check added here is dropped after login.
+
+**With the guides to 60 (2026-12-01, `tests/perf.lua --times`, 64-bit Lua 5.1.5, mock client).** The gate had been tuned on the 32-bit Lua
+of the development PC again and failed 41 checks in CI. Measured on 64-bit, all four starts, dungeons on and off:
+
+| What | Reading | Budget | Gate ceiling |
+|---|---|---|---|
+| Core at login | 171 KB (index 13.5) | 150 | 175 |
+| In play, arrow and planner, no window | **691 KB** | – | 700 |
+| In play with the window | **798 KB**, **over** | 700 | 810 |
+| The same during a decision | **828 KB**, **over** | 700 | 840 |
+| Fallback (`ForeverGuide_All`) | 1629 KB, 1710 with the window, **over** | 700 | 1645 / 1725 |
+| Growth a finished guide | 7.4–7.7 KB | 20 | 20 |
+| The window written again | 1.66 ms (1.88 before) | 4 ms a frame | – |
+| The list scrolled | 1.32 ms | 4 ms a frame | – |
+
+Every peak is the end of 54–57 (138 tasks, 127 KB built) with 57–60 waiting as its builder (234 tasks, 116 KB; 200 KB built). Nothing
+leaks and no row is held twice: a session that played 1–60 holds 94 KB more than a fresh login, which is the parts loaded on the way
+(commands, training) and the per-guide rows above. Up to 50 the worst moment is 597 KB without the window. The budget is met again
+only by splitting the two guides into ones of about 100 tasks; until then the ceilings above only stop it from getting worse, and
+`perf.lua` says so when it runs on a 32-bit Lua, where its memory limits prove nothing. The build names every guide of more than
+210 tasks.
 
 `tests/chaos.lua` (in CI) attacks the addon: every saved field with every wrong kind of value, every client function failing, returning nothing,
 nonsense or a secret value, and random storms of quests, fights, flights, deaths, clicks, commands and reloads for all races and classes, with and without
@@ -899,7 +959,7 @@ grow `collectgarbage("count")`. Real milliseconds are checked in the game with `
 - `ForeverGuideDB` (account): minimap angle/hide, arrow on/off, scale, lock, `opacity`, `fade`.
 - `ForeverGuideCharDB` (per character): `ticks[stepId]`, `skipped["step#idx"]`, `postponed[quest]` (level, 0 = wanted), cursor (step id + task
   index), `catchup` (`on`, `pick`, `skip`, `back`), `tracker` (`at` = point, relative point, x, y; `w`, `h`, `hide`, `known`, `arrow` = place; checked when read), chosen start, `detected` start and `sure` (there was evidence), `place` (a guide that still has to
-  load), `joinedLevel`, dungeons on/off, declined suggestions, schema `version` for migrations.
+  load), `trained` (§8.7), `joinedLevel`, dungeons on/off, declined suggestions, schema `version` for migrations.
 - Initialise in `ADDON_LOADED`, merge defaults, tolerate a missing or partial table (Forever restore bug).
 - Schema **version 2**: drops `routeStyle`, moves dungeons to the character; `/fg` data of version 1 keeps ticks and
   cursor (its `joinedLevel` is 1: nobody knows at what level it joined). A cursor whose step id is
@@ -968,6 +1028,7 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | **9b. Game test script** ✅ | `ForeverGuide_Test/Script.lua` drives the window and makes `FOREVER_GUIDE_INGAME_TESTS.md` (`tests/script.lua --write`) | Built 2026-11-30: 6 sessions, about 70 minutes, 2 new characters; rules, buttons, commands, dry run of every session and the document are checked in CI (in Lua, not Vitest) | Opus 5.5 |
 | **9c. Live link** ✅ | `npm run addon:link` / `addon:unlink` (`web/scripts/addon-link.ts`) | Built 2026-11-30, tested on a temporary folder. With the link there is no `ForeverGuide_All`: if `LoadAddOn` fails in the game, unlink and use `addon:install` | Opus 5.5 |
 | **10. Release** ✅ | `release-addons.yml`: ForeverGuide as a group of folders with `ForeverGuide_All`, never the test addons, refused while the version is 0.0.x, and an error when the data changed since the last release and the version did not. README row | Prepared 2026-11-30. 0.1.0 is the first public test build (decided 2026-12-01, before the game tests were finished): session 1 was played on a Troll Hunter 30 without Lua errors; new characters, Skyborne, Riverglades (36+) and the level-40 hand-off were not tried in the game. Later releases: raise `## Version:` in every `ForeverGuide*.toc` (the exporter copies it into the modules) | Opus 5.5 |
+| **11. Counters, training, bars** ✅ | Live counters, training proven by a visit, new ranks on the action bars (§8.7) | Built 2026-12-01, game test open (`p11.*`). Mock tests green on both client kinds | Opus 5.5 |
 | Later | Guidebook window, site sync of ticks, 40–60 guides as they are rebuilt, Alliance | — | |
 
 ### 13.1 The game test script (phase 9b, its own session, after phase 9 and before phase 10)

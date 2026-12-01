@@ -1,7 +1,7 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-40-60-01-riverglades-stv",
- "title": "Badlands",
+ "title": "Undercity and the Badlands",
  "steps": [
   {
    "id": "horde-40-60-01-riverglades-stv:arrive",
@@ -19,21 +19,21 @@
     {
      "segments": [
       {
-       "t": "Get there: take the zeppelin to Tirisfal and walk into Undercity. Then fly to Hammerfall and go by road: west to Thandol Span, south through the Wetlands and Dun Algaz into Loch Modan, past Thelsamar (Alliance guards) and south into the Badlands, west to Kargath."
+       "t": "Get there: Belgrom Rockmaul stands in the Valley of Honor in Orgrimmar. From him go out of the main gate and take the zeppelin to Tirisfal, then walk into Undercity."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "With you: Armory of Sunnyglade for Mirelle Tremayne in Undercity; Neeka Bloodscar for Neeka in Kargath. Hearthstone at Grom'gol. Flight paths: Stonard, Rog'mar, Hammerfall, Grom'gol and Booty Bay; not Kargath."
+       "t": "With you: Armory of Sunnyglade for Mirelle Tremayne in Undercity, Neeka Bloodscar for Neeka in Kargath, and Dream Dust in the Swamp if you took it. Hearthstone at Grom'gol: leave it there. No flight path at Kargath yet."
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "First: Mirelle Tremayne in Undercity (61.6, 28.9)."
+       "t": "First: Belgrom Rockmaul (75.2, 34.2), then the zeppelin."
       }
      ]
     }
@@ -42,10 +42,10 @@
     {
      "type": "goto",
      "at": {
-      "mapId": 1458,
-      "x": 61.64,
-      "y": 28.95,
-      "zone": "Undercity",
+      "mapId": 1454,
+      "x": 75.23,
+      "y": 34.24,
+      "zone": "Orgrimmar",
       "exact": true
      }
     }
@@ -55,13 +55,67 @@
    "verified": false
   },
   {
+   "id": "horde-40-60-01-riverglades-stv:orgrimmar",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Orgrimmar (level ~40.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Belgrom Rockmaul (75.2, 34.2): accept A Threat in Feralas. You carry it to Camp Mojache, two guides on. Take the zeppelin to Tirisfal and walk into Undercity."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 75.23,
+      "y": 34.24,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 2981,
+     "label": "A Threat in Feralas"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2981",
+     "label": "Wowhead quest 2981 (A Threat in Feralas)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
    "id": "horde-40-60-01-riverglades-stv:undercity",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Undercity:"
+       "t": "Town stop 2, Undercity (level ~40.1):"
       }
      ]
     },
@@ -75,7 +129,7 @@
     {
      "segments": [
       {
-       "t": "Fly to Hammerfall and take the road to Kargath."
+       "t": "Michael Garrett (63.3, 48.6): fly to Hammerfall."
       }
      ]
     }
@@ -97,6 +151,16 @@
      "label": "Armory of Sunnyglade"
     },
     {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 63.25,
+      "y": 48.56,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
      "type": "fly",
      "label": "Fly to Hammerfall"
     }
@@ -108,11 +172,16 @@
      "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
-     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
+     "url": "https://www.wowhead.com/forever/quest=97884",
+     "label": "Wowhead quest 97884 (Armory of Sunnyglade)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 10
   },
   {
    "id": "horde-20-40:fp-2861",
@@ -121,7 +190,14 @@
     {
      "segments": [
       {
-       "t": "Kargath, after the road through the Wetlands and Loch Modan:"
+       "t": "Town stop 3, Kargath (level ~40.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The road from Hammerfall: west to Thandol Span, south through the Wetlands and Dun Algaz into Loch Modan, around Thelsamar (Alliance guards), then south into the Badlands and west to Kargath. Nothing on it is above your level except the guards."
       }
      ]
     },
@@ -135,12 +211,43 @@
     {
      "segments": [
       {
-       "t": "Neeka Bloodscar (6.5, 47.2): turn in Neeka Bloodscar."
+       "t": "Neeka Bloodscar (6.5, 47.2): turn in Neeka Bloodscar. Accept Coyote Thieves, Report to Helgrum."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jarkal Mossmeld (2.4, 46.1): accept Badlands Reagent Run."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lotwil Veriatus (25.9, 44.9): accept Study of the Elements: Rock. He stands at the camp east of Kargath."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rigglefuzz (42.4, 52.9): accept Barbecued Buzzard Wings."
       }
      ]
     }
    ],
    "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 53,
+      "y": 1,
+      "zone": "Badlands",
+      "exact": true
+     }
+    },
     {
      "type": "goto",
      "at": {
@@ -169,147 +276,23 @@
      "type": "turnin",
      "questId": 1418,
      "label": "Neeka Bloodscar"
-    }
-   ],
-   "conditions": [],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
-     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:badlands:a1419",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Coyote Thieves"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1418,
-      "x": 6.5,
-      "y": 47.2,
-      "zone": "Badlands",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 1419,
      "label": "Coyote Thieves"
-    }
-   ],
-   "conditions": [],
-   "pins": [
-    {
-     "kind": "npc",
-     "npcId": 2861,
-     "name": "Gorrik",
-     "at": {
-      "mapId": 1418,
-      "zone": "Badlands",
-      "x": 4,
-      "y": 44.8
-     },
-     "service": "flightPath",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1419",
-     "label": "Wowhead Classic quest 1419 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:a1420",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Report to Helgrum"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1418,
-      "x": 6.5,
-      "y": 47.2,
-      "zone": "Badlands",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 1420,
      "label": "Report to Helgrum"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1420",
-     "label": "Wowhead Classic quest 1420 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:a2258",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Badlands Reagent Run"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1418,
-      "x": 2.4,
-      "y": 46.1,
+      "x": 2.42,
+      "y": 46.06,
       "zone": "Badlands",
       "exact": true
      }
@@ -318,86 +301,28 @@
      "type": "accept",
      "questId": 2258,
      "label": "Badlands Reagent Run"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2258",
-     "label": "Wowhead Classic quest 2258 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:a782",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Broken Alliances"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1418,
-      "x": 2.9,
-      "y": 45.6,
+      "x": 25.95,
+      "y": 44.87,
       "zone": "Badlands",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 782,
-     "label": "Broken Alliances"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "questId": 710,
+     "label": "Study of the Elements: Rock"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=782",
-     "label": "Wowhead Classic quest 782 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:a703",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Barbecued Buzzard Wings"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1418,
-      "x": 42.4,
-      "y": 52.9,
+      "x": 42.39,
+      "y": 52.93,
       "zone": "Badlands",
       "exact": true
      }
@@ -433,586 +358,42 @@
      "verified": true
     }
    ],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=703",
-     "label": "Wowhead Classic quest 703 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:a710",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Study of the Elements: Rock"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1418,
-      "x": 25.9,
-      "y": 44.9,
-      "zone": "Badlands",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 710,
-     "label": "Study of the Elements: Rock"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=710",
-     "label": "Wowhead Classic quest 710 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:c703",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Barbecued Buzzard Wings"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1418,
-      "x": 57.5,
-      "y": 28.6,
-      "zone": "Badlands",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 3404,
-     "count": 1,
-     "questId": 703,
-     "objective": 1,
-     "label": "Buzzard Wing"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Starving Buzzard (level 35-37) spawns are densest around 57.5, 28.6. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2829
-     ],
-     "name": "Starving Buzzard",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 57.5,
-      "y": 28.6
-     },
-     "radius": 11.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2830
-     ],
-     "name": "Buzzard",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 49.5,
-      "y": 63.8
-     },
-     "radius": 14.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2831
-     ],
-     "name": "Giant Buzzard",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 17.2,
-      "y": 61.3
-     },
-     "radius": 14.9,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=703",
-     "label": "Wowhead Classic quest 703 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:c2258",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Badlands Reagent Run"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1418,
-      "x": 57.5,
-      "y": 28.6,
-      "zone": "Badlands",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 7847,
-     "count": 1,
-     "questId": 2258,
-     "objective": 1,
-     "label": "Buzzard Gizzard"
-    },
-    {
-     "type": "collect",
-     "itemId": 7846,
-     "count": 1,
-     "questId": 2258,
-     "objective": 2,
-     "label": "Crag Coyote Fang"
-    },
-    {
-     "type": "collect",
-     "itemId": 7848,
-     "count": 1,
-     "questId": 2258,
-     "objective": 3,
-     "label": "Rock Elemental Shard"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Starving Buzzard (level 35-37) spawns are densest around 57.5, 28.6. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Crag Coyote (level 35-36) spawns are densest around 51.0, 38.1. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2829
-     ],
-     "name": "Starving Buzzard",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 57.5,
-      "y": 28.6
-     },
-     "radius": 11.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2830
-     ],
-     "name": "Buzzard",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 49.5,
-      "y": 63.8
-     },
-     "radius": 14.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2831
-     ],
-     "name": "Giant Buzzard",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 17.2,
-      "y": 61.3
-     },
-     "radius": 14.9,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2727
-     ],
-     "name": "Crag Coyote",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 51,
-      "y": 38.1
-     },
-     "radius": 13.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2728
-     ],
-     "name": "Feral Crag Coyote",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 56.7,
-      "y": 61
-     },
-     "radius": 10.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2729
-     ],
-     "name": "Elder Crag Coyote",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 27.4,
-      "y": 62.2
-     },
-     "radius": 13.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      92
-     ],
-     "name": "Rock Elemental",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 36.6,
-      "y": 74.1
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2735
-     ],
-     "name": "Lesser Rock Elemental",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 18.8,
-      "y": 43
-     },
-     "radius": 5.9,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2736
-     ],
-     "name": "Greater Rock Elemental",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 5.5,
-      "y": 82.3
-     },
-     "radius": 11.1,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2258",
-     "label": "Wowhead Classic quest 2258 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:c1419",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Coyote Thieves"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1418,
-      "x": 51,
-      "y": 38.1,
-      "zone": "Badlands",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 6166,
-     "count": 1,
-     "questId": 1419,
-     "objective": 1,
-     "label": "Coyote Jawbone"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Crag Coyote (level 35-36) spawns are densest around 51.0, 38.1. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2727
-     ],
-     "name": "Crag Coyote",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 51,
-      "y": 38.1
-     },
-     "radius": 13.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2728
-     ],
-     "name": "Feral Crag Coyote",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 56.7,
-      "y": 61
-     },
-     "radius": 10.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2729
-     ],
-     "name": "Elder Crag Coyote",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 27.4,
-      "y": 62.2
-     },
-     "radius": 13.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=1418",
+     "label": "Wowhead quest 1418 (Neeka Bloodscar)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=1419",
-     "label": "Wowhead Classic quest 1419 (reference link)"
+     "label": "Wowhead quest 1419 (Coyote Thieves)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1420",
+     "label": "Wowhead quest 1420 (Report to Helgrum)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2258",
+     "label": "Wowhead quest 2258 (Badlands Reagent Run)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=710",
+     "label": "Wowhead quest 710 (Study of the Elements: Rock)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=703",
+     "label": "Wowhead quest 703 (Barbecued Buzzard Wings)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 25
   },
   {
    "id": "h4060:badlands:c710",
@@ -1021,7 +402,21 @@
     {
      "segments": [
       {
-       "t": "Complete: Study of the Elements: Rock"
+       "t": "Field trip 1, the rocks around Lotwil (13-23, 38-48), level ~40.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Study of the Elements: Rock, 10 Small Stone Shards from Lesser Rock Elementals (37-39). They also drop the Rock Elemental Shards for the Reagent Run. Leave at level 40.26 (about 40 kills on Lesser Rock Elementals, 37-39). Spawn points: 18. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lotwil Veriatus (25.9, 44.9): turn in Study of the Elements: Rock. Accept Study of the Elements: Rock."
       }
      ]
     }
@@ -1038,77 +433,225 @@
      }
     },
     {
-     "type": "collect",
-     "itemId": 4626,
-     "count": 1,
+     "type": "complete",
      "questId": 710,
-     "objective": 1,
-     "label": "Small Stone Shard"
+     "label": "Study of the Elements: Rock"
+    },
+    {
+     "type": "xp",
+     "level": 40,
+     "label": "Leave at level 40.26. Kill Lesser Rock Elemental until then; skip it if you are already there.",
+     "mobId": 2735,
+     "mobName": "Lesser Rock Elemental",
+     "mobLevel": 38,
+     "extra": 23543
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 25.95,
+      "y": 44.87,
+      "zone": "Badlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 710,
+     "label": "Study of the Elements: Rock"
+    },
+    {
+     "type": "accept",
+     "questId": 711,
+     "label": "Study of the Elements: Rock"
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Lesser Rock Elemental (level 37-39) spawns are densest around 18.8, 43.0. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "general",
-     "text": "On 13 November 2026 the Lesser Rock Elemental spawns here were increased.",
-     "sources": [
-      {
-       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026",
-       "label": "Blizzard Forever hotfixes through 20 Nov 2026"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2735
-     ],
-     "name": "Lesser Rock Elemental",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 18.8,
-      "y": 43
-     },
-     "radius": 5.9,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=710",
-     "label": "Wowhead Classic quest 710 (reference link)"
+     "label": "Wowhead quest 710 (Study of the Elements: Rock)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=711",
+     "label": "Wowhead quest 711 (Study of the Elements: Rock)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 25
   },
   {
-   "id": "h4060:badlands:c782",
+   "id": "h4060:badlands:c1419",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 2, the western canyons (12-38, 54-72), level ~40.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Coyote Thieves: 30 jawbones, and the 10 fangs for the Reagent Run, from Elder Crag Coyotes (38-40)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Badlands Reagent Run: 5 gizzards from Giant Buzzards (39-41), 5 shards from Rock Elementals (39-40). Barbecued Buzzard Wings: 4 wings from the same buzzards. Leave at level 40.51 (about 40 kills on Patriarchs, buzzards and coyotes, 40-41). Spawn points: 22. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 25,
+      "y": 62,
+      "zone": "Badlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1419,
+     "label": "Coyote Thieves"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 20,
+      "y": 67,
+      "zone": "Badlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2258,
+     "label": "Badlands Reagent Run"
+    },
+    {
+     "type": "complete",
+     "questId": 703,
+     "label": "Barbecued Buzzard Wings"
+    },
+    {
+     "type": "xp",
+     "level": 40,
+     "label": "Leave at level 40.51. Kill Ridge Stalker Patriarch until then; skip it if you are already there.",
+     "mobId": 2734,
+     "mobName": "Ridge Stalker Patriarch",
+     "mobLevel": 41,
+     "extra": 45912
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1419",
+     "label": "Wowhead quest 1419 (Coyote Thieves)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2258",
+     "label": "Wowhead quest 2258 (Badlands Reagent Run)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=703",
+     "label": "Wowhead quest 703 (Barbecued Buzzard Wings)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:badlands:c711",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, the rock fields (15-44, 34-84), level ~40.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Study of the Elements: Rock, 3 Large Stone Slabs from Rock Elementals (39-40), 15-44, 34-84. Leave Boss Tho'grun's patrol (12.6, 75.5) unless it is alone. Leave at level 40.62 (about 40 kills on Rock Elementals, 39-40). Spawn points: 30. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 30,
+      "y": 75,
+      "zone": "Badlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 711,
+     "label": "Study of the Elements: Rock"
+    },
+    {
+     "type": "xp",
+     "level": 40,
+     "label": "Leave at level 40.62. Kill Rock Elemental until then; skip it if you are already there.",
+     "mobId": 92,
+     "mobName": "Rock Elemental",
+     "mobLevel": 40,
+     "extra": 56447
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=711",
+     "label": "Wowhead quest 711 (Study of the Elements: Rock)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 55
+  },
+  {
+   "id": "h4060:badlands:t782",
    "tags": {
     "optional": true
    },
@@ -1116,12 +659,48 @@
     {
      "segments": [
       {
-       "t": "Complete: Broken Alliances"
+       "t": "Optional: Broken Alliances, only if the patrol around 12.6, 75.5 is small enough. Boss Tho'grun (41-42) walks with guards up to 45."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gorn (2.9, 45.6): accept Broken Alliances."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Broken Alliances: kill Boss Tho'grun and take the Sign of the Earth."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gorn (2.9, 45.6): turn in Broken Alliances. Leave the second Broken Alliances, it is a group quest."
       }
      ]
     }
    ],
    "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 2.91,
+      "y": 45.6,
+      "zone": "Badlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 782,
+     "label": "Broken Alliances"
+    },
     {
      "type": "goto",
      "at": {
@@ -1133,256 +712,15 @@
      }
     },
     {
-     "type": "collect",
-     "itemId": 4640,
-     "count": 1,
+     "type": "complete",
      "questId": 782,
-     "objective": 1,
-     "label": "Sign of the Earth"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Boss Tho'grun (level 41-42) spawns are densest around 12.6, 75.5. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2944
-     ],
-     "name": "Boss Tho'grun",
-     "mapId": 1418,
-     "zone": "Badlands",
-     "center": {
-      "x": 12.6,
-      "y": 75.5
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "label": "Broken Alliances"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=782",
-     "label": "Wowhead Classic quest 782 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:t703",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Barbecued Buzzard Wings"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1418,
-      "x": 42.4,
-      "y": 52.9,
-      "zone": "Badlands",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 703,
-     "label": "Barbecued Buzzard Wings"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=703",
-     "label": "Wowhead Classic quest 703 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:t710",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Study of the Elements: Rock"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1418,
-      "x": 25.9,
-      "y": 44.9,
-      "zone": "Badlands",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 710,
-     "label": "Study of the Elements: Rock"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=710",
-     "label": "Wowhead Classic quest 710 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:t1419",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Coyote Thieves"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1418,
-      "x": 6.5,
-      "y": 47.2,
-      "zone": "Badlands",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 1419,
-     "label": "Coyote Thieves"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1419",
-     "label": "Wowhead Classic quest 1419 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:t2258",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Badlands Reagent Run"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1418,
-      "x": 2.4,
-      "y": 46.1,
-      "zone": "Badlands",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 2258,
-     "label": "Badlands Reagent Run"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2258",
-     "label": "Wowhead Classic quest 2258 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:badlands:t782",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Broken Alliances"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1418,
-      "x": 2.9,
+      "x": 2.91,
       "y": 45.6,
       "zone": "Badlands",
       "exact": true
@@ -1395,35 +733,154 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=782",
-     "label": "Wowhead Classic quest 782 (reference link)"
+     "label": "Wowhead quest 782 (Broken Alliances)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true,
-   "tips": [
+   "verified": false,
+   "minutes": 20
+  },
+  {
+   "id": "h4060:badlands:t710",
+   "tags": {},
+   "text": [
     {
-     "kind": "general",
-     "text": "Turn in Broken Alliances and take Report to Helgrum for the flight to Stonard. Do not accept the second Broken Alliances, the rest of Study of the Elements: Rock, or Uldaman Reagent Run.",
-     "sources": [
+     "segments": [
       {
-       "url": "https://github.com/Questie/QuestieDB",
-       "label": "QuestieDB 782 next 793; 710 next 711; 2258 next 2202"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=793",
-       "label": "Wowhead Classic quest 793"
+       "t": "Town stop 4, Lotwil, Rigglefuzz and Kargath (level ~40.6):"
       }
-     ],
-     "verified": false
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lotwil Veriatus (25.9, 44.9): turn in Study of the Elements: Rock. Leave the third part: Greater Rock Elementals are 42-44. Leave Coolant Heads Prevail, it needs crafted items."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rigglefuzz (42.4, 52.9): turn in Barbecued Buzzard Wings."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Neeka Bloodscar (6.5, 47.2): turn in Coyote Thieves."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jarkal Mossmeld (2.4, 46.1): turn in Badlands Reagent Run. Uldaman Reagent Run is a dungeon quest."
+      }
+     ]
     }
-   ]
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 25.95,
+      "y": 44.87,
+      "zone": "Badlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 711,
+     "label": "Study of the Elements: Rock"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 42.39,
+      "y": 52.93,
+      "zone": "Badlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 703,
+     "label": "Barbecued Buzzard Wings"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 6.49,
+      "y": 47.2,
+      "zone": "Badlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1419,
+     "label": "Coyote Thieves"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 2.42,
+      "y": 46.06,
+      "zone": "Badlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2258,
+     "label": "Badlands Reagent Run"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=711",
+     "label": "Wowhead quest 711 (Study of the Elements: Rock)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=703",
+     "label": "Wowhead quest 703 (Barbecued Buzzard Wings)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1419",
+     "label": "Wowhead quest 1419 (Coyote Thieves)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2258",
+     "label": "Wowhead quest 2258 (Badlands Reagent Run)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
   },
   {
    "id": "h4060:badlands:fly-e9d5f0",
@@ -1432,7 +889,7 @@
     {
      "segments": [
       {
-       "t": "Fly Kargath -> Stonard."
+       "t": "Gorrik (4.0, 44.8): fly to Grom'gol."
       }
      ]
     }
@@ -1450,18 +907,18 @@
     },
     {
      "type": "fly",
-     "label": "Fly Kargath -> Stonard."
+     "label": "Fly to Grom'gol"
     }
    ],
    "conditions": [],
-   "minutes": 4,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 6
   }
  ]
 }

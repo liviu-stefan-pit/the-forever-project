@@ -1,0 +1,333 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-05-ungoro-felwood",
+ "title": "Booty Bay, Stonard and Kargath",
+ "steps": [
+  {
+   "id": "horde-40-60-05-ungoro-felwood:arrive",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: Revantusk Village in the Hinterlands, level ~49."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: fly from Revantusk Village to Kargath, by way of Hammerfall."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: Whiskey Slim's Lost Grog and Deliver to MacKinley for Booty Bay (Back to Booty Bay too, if you took it), Return to Fel'Zerul for Stonard, Sprinkle's Secret Ingredient for Gadgetzan. Hearthstone at Gadgetzan: you use it after the Searing Gorge. No flight path at Thorium Point yet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Gorrik (4.0, 44.8), the flight master in Kargath: first a round by air to Booty Bay and Stonard."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 3.99,
+      "y": 44.78,
+      "zone": "Badlands",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [],
+   "verified": false
+  },
+  {
+   "id": "horde-40-60-05-ungoro-felwood:kargath",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Kargath (level ~48.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gorrik (4.0, 44.8): fly to Booty Bay."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1418,
+      "x": 3.99,
+      "y": 44.78,
+      "zone": "Badlands",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Booty Bay",
+     "place": "Booty Bay"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:stranglethorn-vale:t580",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Booty Bay (level ~48.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Whiskey Slim (27.1, 77.5): turn in Whiskey Slim's Lost Grog."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "\"Sea Wolf\" MacKinley (27.8, 77.1): turn in Deliver to MacKinley."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gringer (26.9, 77.1): fly to Stonard."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.14,
+      "y": 77.45,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 580,
+     "label": "Whiskey Slim's Lost Grog"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.78,
+      "y": 77.07,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2874,
+     "label": "Deliver to MacKinley"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.87,
+      "y": 77.1,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Stonard",
+     "place": "Stonard"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=580",
+     "label": "Wowhead quest 580 (Whiskey Slim's Lost Grog)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2874",
+     "label": "Wowhead quest 2874 (Deliver to MacKinley)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "horde-20-40:turnin-1118",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, with Back to Booty Bay, before you fly on:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Crank Fizzlebub (27.1, 77.2): turn in Back to Booty Bay."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.12,
+      "y": 77.21,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1118,
+     "label": "Back to Booty Bay"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
+     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:swamp-of-sorrows:t1444",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, Stonard (level ~48.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fel'zerul (47.9, 54.8): turn in Return to Fel'Zerul. Leave The Temple of Atal'Hakkar, it is a dungeon quest."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Breyk (46.1, 54.8): fly to Kargath. Ride south-west out of the Badlands through the pass at 1, 62."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1435,
+      "x": 47.93,
+      "y": 54.78,
+      "zone": "Swamp of Sorrows",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1444,
+     "label": "Return to Fel'Zerul"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1435,
+      "x": 46.07,
+      "y": 54.83,
+      "zone": "Swamp of Sorrows",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Kargath",
+     "place": "Kargath"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1444",
+     "label": "Wowhead quest 1444 (Return to Fel'Zerul)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  }
+ ]
+}

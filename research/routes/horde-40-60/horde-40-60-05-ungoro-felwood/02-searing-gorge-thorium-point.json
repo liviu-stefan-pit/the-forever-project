@@ -1,0 +1,1299 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-05-ungoro-felwood",
+ "title": "Searing Gorge",
+ "steps": [
+  {
+   "id": "h4060:searing-gorge:a4449",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Wooden Outhouse (65.6, 62.2): accept Caught!. Knock on the outhouse. It stands in the east of the gorge."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 65.59,
+      "y": 62.17,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4449,
+     "label": "Caught!"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4449",
+     "label": "Wowhead quest 4449 (Caught!)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "h4060:searing-gorge:t4449",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 1, the east (61-71, 18-70), level ~48.9:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Caught!: 8 Dark Iron Geologists (43-44), 63-69, 33-62, and 15 Silk Cloth from any dwarf."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wooden Outhouse (65.6, 62.2): turn in Caught!. Leave Ledger from Tanaris: its pieces lie in three other zones."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 66,
+      "y": 48,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4449,
+     "label": "Caught!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 65.59,
+      "y": 62.17,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4449,
+     "label": "Caught!"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4449",
+     "label": "Wowhead quest 4449 (Caught!)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:searing-gorge:a7723",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Thorium Point (level ~48.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Grisha (34.8, 30.9): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wanted/Missing/Lost & Found (37.6, 26.5): accept STOLEN: Smithing Tuyere and Lookout's Spyglass, JOB OPPORTUNITY: Culling the Competition."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hansel Heavyhands (38.6, 27.8): accept Curse These Fat Fingers, Fiery Menace!, Incendosaurs? Whateverosaur is More Like It."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kalaran Windblade (39.1, 39.0): accept Divine Retribution. He stands south of the point. Listen to his story."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kalaran Windblade (39.1, 39.0): turn in Divine Retribution. Accept The Flawless Flame."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 34.84,
+      "y": 30.87,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Thorium Point flight path from Grisha",
+     "place": "Thorium Point"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 37.65,
+      "y": 26.47,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 7728,
+     "label": "STOLEN: Smithing Tuyere and Lookout's Spyglass"
+    },
+    {
+     "type": "accept",
+     "questId": 7729,
+     "label": "JOB OPPORTUNITY: Culling the Competition"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 38.58,
+      "y": 27.81,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 7723,
+     "label": "Curse These Fat Fingers"
+    },
+    {
+     "type": "accept",
+     "questId": 7724,
+     "label": "Fiery Menace!"
+    },
+    {
+     "type": "accept",
+     "questId": 7727,
+     "label": "Incendosaurs? Whateverosaur is More Like It"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 39.06,
+      "y": 38.99,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3441,
+     "label": "Divine Retribution"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 39.06,
+      "y": 38.99,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3441,
+     "label": "Divine Retribution"
+    },
+    {
+     "type": "accept",
+     "questId": 3442,
+     "label": "The Flawless Flame"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7728",
+     "label": "Wowhead quest 7728 (STOLEN: Smithing Tuyere and Lookout's Spyglass)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7729",
+     "label": "Wowhead quest 7729 (JOB OPPORTUNITY: Culling the Competition)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7723",
+     "label": "Wowhead quest 7723 (Curse These Fat Fingers)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7724",
+     "label": "Wowhead quest 7724 (Fiery Menace!)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7727",
+     "label": "Wowhead quest 7727 (Incendosaurs? Whateverosaur is More Like It)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3441",
+     "label": "Wowhead quest 3441 (Divine Retribution)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3442",
+     "label": "Wowhead quest 3442 (The Flawless Flame)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "h4060:searing-gorge:c7724",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 2, the plateau west of the Cauldron (25-38, 40-77), level ~48.9:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fiery Menace!: 20 Greater Lava Spiders (47-49). Leave at level 49.04 (about 40 kills on Greater Lava Spiders, 47-49). Spawn points: 26. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 31,
+      "y": 58,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 7724,
+     "label": "Fiery Menace!"
+    },
+    {
+     "type": "xp",
+     "level": 49,
+     "label": "Leave at level 49.04. Kill Greater Lava Spider until then; skip it if you are already there.",
+     "mobId": 5858,
+     "mobName": "Greater Lava Spider",
+     "mobLevel": 48,
+     "extra": 5454
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7724",
+     "label": "Wowhead quest 7724 (Fiery Menace!)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:searing-gorge:c7723",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, the rim of the Cauldron (25-56, 39-77), level ~49.0:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Curse These Fat Fingers: 20 Heavy War Golems (47-49), 34-48, 39-62."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "STOLEN: the Spyglass from Dark Iron Lookouts (47-48) by the towers, 33-53, 54-63. Leave at level 49.15 (about 40 kills on Heavy War Golems, 47-49). Spawn points: 23. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 36,
+      "y": 55,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 7723,
+     "label": "Curse These Fat Fingers"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 42,
+      "y": 59,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 49,
+     "label": "Leave at level 49.15. Kill Heavy War Golem until then; skip it if you are already there.",
+     "mobId": 5854,
+     "mobName": "Heavy War Golem",
+     "mobLevel": 48,
+     "extra": 21354
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7723",
+     "label": "Wowhead quest 7723 (Curse These Fat Fingers)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 55
+  },
+  {
+   "id": "h4060:searing-gorge:c3442",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 4, the lava fields south and east of the rim (31-56, 40-75), level ~49.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Flawless Flame: 4 Hearts of Flame from Magma, Blazing and Inferno Elementals (45-49), 4 Golem Oil from the golems. Leave at level 49.23 (about 40 kills on Magma Elementals, 46-48). Spawn points: 24. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kalaran Windblade (39.1, 39.0): turn in The Flawless Flame. Accept Forging the Shaft."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 45,
+      "y": 58,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3442,
+     "label": "The Flawless Flame"
+    },
+    {
+     "type": "xp",
+     "level": 49,
+     "label": "Leave at level 49.23. Kill Magma Elemental until then; skip it if you are already there.",
+     "mobId": 5855,
+     "mobName": "Magma Elemental",
+     "mobLevel": 47,
+     "extra": 32154
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 39.06,
+      "y": 38.99,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3442,
+     "label": "The Flawless Flame"
+    },
+    {
+     "type": "accept",
+     "questId": 3443,
+     "label": "Forging the Shaft"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3442",
+     "label": "Wowhead quest 3442 (The Flawless Flame)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3443",
+     "label": "Wowhead quest 3443 (Forging the Shaft)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:searing-gorge:c7729",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 5, the Cauldron (37-47, 29-56), level ~49.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "JOB OPPORTUNITY: Culling the Competition, 15 Taskmasters (47-48), 15 Slavers (45-46). Forging the Shaft: 8 Thorium Plated Daggers from them."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "STOLEN: Smithing Tuyere and Lookout's Spyglass, the Tuyere from Steamsmiths (46-47), 38-43, 48-52. Leave at level 49.40 (about 40 kills on Taskmasters and Slavers, 47-48). Spawn points: 31. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 42,
+      "y": 42,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 7729,
+     "label": "JOB OPPORTUNITY: Culling the Competition"
+    },
+    {
+     "type": "complete",
+     "questId": 3443,
+     "label": "Forging the Shaft"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 40.5,
+      "y": 50,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 7728,
+     "label": "STOLEN: Smithing Tuyere and Lookout's Spyglass"
+    },
+    {
+     "type": "xp",
+     "level": 49,
+     "label": "Leave at level 49.40. Kill Dark Iron Taskmaster until then; skip it if you are already there.",
+     "mobId": 5846,
+     "mobName": "Dark Iron Taskmaster",
+     "mobLevel": 48,
+     "extra": 56794
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7729",
+     "label": "Wowhead quest 7729 (JOB OPPORTUNITY: Culling the Competition)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3443",
+     "label": "Wowhead quest 3443 (Forging the Shaft)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7728",
+     "label": "Wowhead quest 7728 (STOLEN: Smithing Tuyere and Lookout's Spyglass)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 60
+  },
+  {
+   "id": "h4060:searing-gorge:c7727",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 6, inside the Slag Pit (45-51, 21-37), level ~49.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Incendosaurs? Whateverosaur is More Like It: 20 (47-49), around the lava pools. Leave at level 49.51 (about 40 kills on Incendosaurs, 47-49). Spawn points: 13. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 48,
+      "y": 30,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 7727,
+     "label": "Incendosaurs? Whateverosaur is More Like It"
+    },
+    {
+     "type": "xp",
+     "level": 49,
+     "label": "Leave at level 49.51. Kill Incendosaur until then; skip it if you are already there.",
+     "mobId": 9318,
+     "mobName": "Incendosaur",
+     "mobLevel": 48,
+     "extra": 72694
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7727",
+     "label": "Wowhead quest 7727 (Incendosaurs? Whateverosaur is More Like It)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:searing-gorge:t7723",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, Thorium Point (level ~49.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kalaran Windblade (39.1, 39.0): turn in Forging the Shaft."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hansel Heavyhands (38.6, 27.8): turn in Curse These Fat Fingers, Fiery Menace!, Incendosaurs? Whateverosaur is More Like It."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Taskmaster Scrange (39.0, 27.5): turn in STOLEN: Smithing Tuyere and Lookout's Spyglass, JOB OPPORTUNITY: Culling the Competition."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 39.06,
+      "y": 38.99,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3443,
+     "label": "Forging the Shaft"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 38.58,
+      "y": 27.81,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 7723,
+     "label": "Curse These Fat Fingers"
+    },
+    {
+     "type": "turnin",
+     "questId": 7724,
+     "label": "Fiery Menace!"
+    },
+    {
+     "type": "turnin",
+     "questId": 7727,
+     "label": "Incendosaurs? Whateverosaur is More Like It"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 38.97,
+      "y": 27.51,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 7728,
+     "label": "STOLEN: Smithing Tuyere and Lookout's Spyglass"
+    },
+    {
+     "type": "turnin",
+     "questId": 7729,
+     "label": "JOB OPPORTUNITY: Culling the Competition"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3443",
+     "label": "Wowhead quest 3443 (Forging the Shaft)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7723",
+     "label": "Wowhead quest 7723 (Curse These Fat Fingers)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7724",
+     "label": "Wowhead quest 7724 (Fiery Menace!)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7727",
+     "label": "Wowhead quest 7727 (Incendosaurs? Whateverosaur is More Like It)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7728",
+     "label": "Wowhead quest 7728 (STOLEN: Smithing Tuyere and Lookout's Spyglass)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7729",
+     "label": "Wowhead quest 7729 (JOB OPPORTUNITY: Culling the Competition)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:searing-gorge:t3463",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, with help: the Torch of Retribution. Twilight elites (47-51) guard the first step, the rest is easy and pays over 13,000 XP."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kalaran Windblade (39.1, 39.0): accept The Flame's Casing."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Flame's Casing: the Symbol of Ragnaros from Twilight elites, 13-29, 25-42."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kalaran Windblade (39.1, 39.0): turn in The Flame's Casing. Accept The Torch of Retribution."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kalaran Windblade (39.1, 39.0): turn in The Torch of Retribution. Accept The Torch of Retribution."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Torch of Retribution (39.1, 39.1): turn in The Torch of Retribution. Take the torch."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kalaran Windblade (39.1, 39.0): accept Squire Maltrake."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Squire Maltrake (39.2, 39.0): turn in Squire Maltrake. Accept Set Them Ablaze!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Set Them Ablaze!: light the braziers of the four towers: 33.3, 54.5, 35.7, 60.7, 44.0, 60.9 and 50.1, 54.7."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Squire Maltrake (39.2, 39.0): turn in Set Them Ablaze!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hoard of the Black Dragonflight (38.9, 39.0): accept Trinkets...."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hoard of the Black Dragonflight (38.9, 39.0): turn in Trinkets...."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 39.06,
+      "y": 38.99,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3452,
+     "label": "The Flame's Casing"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 22,
+      "y": 35,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3452,
+     "label": "The Flame's Casing"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 39.06,
+      "y": 38.99,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3452,
+     "label": "The Flame's Casing"
+    },
+    {
+     "type": "accept",
+     "questId": 3453,
+     "label": "The Torch of Retribution"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 39.06,
+      "y": 38.99,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3453,
+     "label": "The Torch of Retribution"
+    },
+    {
+     "type": "accept",
+     "questId": 3454,
+     "label": "The Torch of Retribution"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 39.06,
+      "y": 39.07,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3454,
+     "label": "The Torch of Retribution"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 39.06,
+      "y": 38.99,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3462,
+     "label": "Squire Maltrake"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 39.17,
+      "y": 39,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3462,
+     "label": "Squire Maltrake"
+    },
+    {
+     "type": "accept",
+     "questId": 3463,
+     "label": "Set Them Ablaze!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 35.7,
+      "y": 60.7,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3463,
+     "label": "Set Them Ablaze!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 39.17,
+      "y": 39,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3463,
+     "label": "Set Them Ablaze!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 38.85,
+      "y": 38.99,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3481,
+     "label": "Trinkets..."
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 38.85,
+      "y": 38.99,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3481,
+     "label": "Trinkets..."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3452",
+     "label": "Wowhead quest 3452 (The Flame's Casing)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3453",
+     "label": "Wowhead quest 3453 (The Torch of Retribution)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3454",
+     "label": "Wowhead quest 3454 (The Torch of Retribution)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3462",
+     "label": "Wowhead quest 3462 (Squire Maltrake)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3463",
+     "label": "Wowhead quest 3463 (Set Them Ablaze!)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3481",
+     "label": "Wowhead quest 3481 (Trinkets...)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 50
+  },
+  {
+   "id": "h4060:searing-gorge:t7722",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, with help: What the Flux?"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Master Smith Burninate (38.8, 28.5): accept What the Flux?."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "What the Flux?: the plans lie next to Overseer Maltorius (elite, 50), 40.5, 35.7."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Master Smith Burninate (38.8, 28.5): turn in What the Flux?."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 38.8,
+      "y": 28.51,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 7722,
+     "label": "What the Flux?"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 40.5,
+      "y": 35.7,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 7722,
+     "label": "What the Flux?"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 38.8,
+      "y": 28.51,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 7722,
+     "label": "What the Flux?"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7722",
+     "label": "Wowhead quest 7722 (What the Flux?)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 20
+  },
+  {
+   "id": "h4060:searing-gorge:travel-b7d203",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hearth to Gadgetzan."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "If the hearthstone is not ready, fly from Grisha (34.8, 30.9) to Kargath and on to Grom'gol, take the zeppelin to Orgrimmar and fly to Gadgetzan."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1427,
+      "x": 34.84,
+      "y": 30.87,
+      "zone": "Searing Gorge",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  }
+ ]
+}

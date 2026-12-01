@@ -1,0 +1,332 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-01-riverglades-stv",
+ "title": "Stranglethorn: Skullsplitters and the mine",
+ "steps": [
+  {
+   "id": "h4060:stranglethorn-vale:t571",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 10, Grom'gol (level ~41.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Far Seer Mok'thardin (32.1, 29.2): turn in Mok'thardin's Enchantment. Accept Mok'thardin's Enchantment."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.12,
+      "y": 29.24,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 571,
+     "label": "Mok'thardin's Enchantment"
+    },
+    {
+     "type": "accept",
+     "questId": 573,
+     "label": "Mok'thardin's Enchantment"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=571",
+     "label": "Wowhead quest 571 (Mok'thardin's Enchantment)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=573",
+     "label": "Wowhead quest 573 (Mok'thardin's Enchantment)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "h4060:stranglethorn-vale:c209",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 9, the Skullsplitter ruins in the east (42-48, 32-44), level ~41.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Speaking with Nezzliok: the trophy skulls at Balia'mah (46.1, 32.3), Ziata'jai (42.2, 36.1) and Zul'Mamwe (47.6, 39.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Skullsplitter Tusks: 18. Split Bone Necklace: 25. From Warriors, Axe Throwers and Mystics (39-40), Hunters and Witch Doctors (41-42). Stay north of 44: the trolls beyond are 43-45. Leave at level 41.72 (about 40 kills on Skullsplitters, 39-40). Spawn points: 67. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 46.1,
+      "y": 32.3,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 585,
+     "label": "Speaking with Nezzliok"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 45,
+      "y": 36,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 209,
+     "label": "Skullsplitter Tusks"
+    },
+    {
+     "type": "complete",
+     "questId": 598,
+     "label": "Split Bone Necklace"
+    },
+    {
+     "type": "xp",
+     "level": 41,
+     "label": "Leave at level 41.72. Kill Skullsplitter Axe Thrower until then; skip it if you are already there.",
+     "mobId": 696,
+     "mobName": "Skullsplitter Axe Thrower",
+     "mobLevel": 40,
+     "extra": 68960
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=585",
+     "label": "Wowhead quest 585 (Speaking with Nezzliok)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=209",
+     "label": "Wowhead quest 209 (Skullsplitter Tusks)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=598",
+     "label": "Wowhead quest 598 (Split Bone Necklace)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 50
+  },
+  {
+   "id": "h4060:stranglethorn-vale:c600",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 10, the Venture Co. mine (40-42, 42-46), level ~41.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Venture Company Mining: 10 Singing Blue Crystals from Strip Miners (40-41), Surveyors (41-42) and the Foreman (42). Leave at level 41.85 (about 40 kills on the mine's goblins, 40-41). Spawn points: 25. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 41.3,
+      "y": 44,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 600,
+     "label": "Venture Company Mining"
+    },
+    {
+     "type": "xp",
+     "level": 41,
+     "label": "Leave at level 41.85. Kill Venture Co. Strip Miner until then; skip it if you are already there.",
+     "mobId": 674,
+     "mobName": "Venture Co. Strip Miner",
+     "mobLevel": 41,
+     "extra": 81590
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=600",
+     "label": "Wowhead quest 600 (Venture Company Mining)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "h4060:stranglethorn-vale:t585",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 11, Grom'gol (level ~41.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bubbling Cauldron (32.2, 27.6): turn in Speaking with Nezzliok."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kin'weelay (32.3, 27.7): turn in Split Bone Necklace."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thysta (32.5, 29.4): fly to Stonard."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.22,
+      "y": 27.6,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 585,
+     "label": "Speaking with Nezzliok"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.27,
+      "y": 27.71,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 598,
+     "label": "Split Bone Necklace"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.54,
+      "y": 29.35,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Stonard"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=585",
+     "label": "Wowhead quest 585 (Speaking with Nezzliok)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=598",
+     "label": "Wowhead quest 598 (Split Bone Necklace)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  }
+ ]
+}

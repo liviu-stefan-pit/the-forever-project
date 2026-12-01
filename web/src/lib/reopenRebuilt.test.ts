@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GAINED_QUESTS, OLD_QUEST_STEPS, REBUILT_AT } from "../data/routeRebuild";
+import { GAINED_QUESTS_40_50, REBUILT_40_50_AT } from "../data/routeRebuild4050";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Guide, GuideIndex, Profile, QuestMin } from "../data/schema";
@@ -63,5 +64,20 @@ describe("reopenRebuiltSteps", () => {
     } finally {
       setStepPickQuestCatalog(undefined);
     }
+  });
+});
+
+describe("the 40-50 rebuild", () => {
+  const second = read<Guide>("guides/horde-40-60-01-riverglades-stv.json");
+  const id = "h4060:stranglethorn-vale:travel-0a4efd";
+  const at = (t: number, over: Partial<Profile> = {}) =>
+    !reopenRebuiltSteps(profile({ level: 40, steps: { [id]: { done: true, at: t } }, ...over }), second, quests).steps[id];
+  it("reopens ticks from before it, also those newer than the 1-40 rebuild", () => {
+    expect(REBUILT_40_50_AT).toBeGreaterThan(REBUILT_AT);
+    expect(at(REBUILT_40_50_AT - 1)).toBe(true);
+  });
+  it("keeps newer ticks and met quests", () => {
+    expect(at(REBUILT_40_50_AT + 1)).toBe(false);
+    expect(at(REBUILT_40_50_AT - 1, { quests: done(GAINED_QUESTS_40_50[id]!) })).toBe(false);
   });
 });

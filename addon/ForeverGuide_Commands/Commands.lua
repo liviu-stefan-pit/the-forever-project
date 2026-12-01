@@ -67,7 +67,7 @@ local function showCurrent(always)
         return
     elseif NS.State.off then
         NS.msg(NS.State.off == "none" and "there is no route for the Alliance yet."
-            or "the route goes on at " .. P.handoffURL() .. ". /fg guide to choose one of the guides here.")
+            or "the route ends at level " .. NS.data.top .. ". The website: " .. P.handoffURL() .. ". /fg guide to choose one of the guides here.")
         return
     elseif not P.ready then
         NS.msg("waiting for the quest log.")
@@ -83,7 +83,7 @@ local function showCurrent(always)
         NS.msg(route.title .. ": " .. t[T.TEXT])
     elseif P.finished() then
         local last = NS.data.packs[route.id]
-        NS.msg("the route to level " .. (last and last[3] or "?") .. " is finished. It goes on at " .. P.handoffURL())
+        NS.msg("the route to level " .. (last and last[3] or "?") .. " is finished. The website: " .. P.handoffURL())
     else
         NS.msg("everything left in " .. route.title .. " needs a quest you skipped.")
     end

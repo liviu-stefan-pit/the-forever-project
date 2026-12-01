@@ -1,0 +1,577 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-07-hyjal-winterspring",
+ "title": "Dalson's Tears and the Writhing Haunt",
+ "steps": [
+  {
+   "id": "h4060:western-plaguelands:c5231",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 12, Dalson's Tears (45-48, 49-55), level ~53.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dalson's Tears: Blighted Zombies (52-53) and Skeletal Terrors (52-54), 45-48, 49-55. Leave at level 53.49 (about 40 kills on Blighted Zombies, 52-53). Spawn points: 23. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Target: Dalson's Tears: Cauldron Lord Malvinious (55) at 46.1, 52.6, alone."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Scourge Cauldron (46.2, 51.9): turn in Target: Dalson's Tears. Accept Return to the Bulwark."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 46.5,
+      "y": 51.5,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 53,
+     "label": "Leave at level 53.49. Kill Blighted Zombie until then; skip it if you are already there.",
+     "mobId": 4475,
+     "mobName": "Blighted Zombie",
+     "mobLevel": 53,
+     "extra": 82267
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 46.1,
+      "y": 52.6,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5231,
+     "label": "Target: Dalson's Tears"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 46.18,
+      "y": 51.9,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5231,
+     "label": "Target: Dalson's Tears"
+    },
+    {
+     "type": "accept",
+     "questId": 5232,
+     "label": "Return to the Bulwark"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5231",
+     "label": "Wowhead quest 5231 (Target: Dalson's Tears)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5232",
+     "label": "Wowhead quest 5232 (Return to the Bulwark)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:western-plaguelands:c4984",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 13, the wolves south of the road (44-54, 31-66), level ~53.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mulgris Deepriver (53.7, 64.7): accept The Wildlife Suffers Too. In the house of the Writhing Haunt, south-east."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Wildlife Suffers Too: 8 Diseased Wolves (53-54), 44-51, 31-60. Leave at level 53.62 (about 40 kills on Diseased Wolves and Carrion Lurkers, 53-54). Spawn points: 63. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mulgris Deepriver (53.7, 64.7): turn in The Wildlife Suffers Too. Accept The Wildlife Suffers Too."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 53.73,
+      "y": 64.66,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4984,
+     "label": "The Wildlife Suffers Too"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 49,
+      "y": 55,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4984,
+     "label": "The Wildlife Suffers Too"
+    },
+    {
+     "type": "xp",
+     "level": 53,
+     "label": "Leave at level 53.62. Kill Diseased Wolf until then; skip it if you are already there.",
+     "mobId": 1817,
+     "mobName": "Diseased Wolf",
+     "mobLevel": 54,
+     "extra": 103906
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 53.73,
+      "y": 64.66,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4984,
+     "label": "The Wildlife Suffers Too"
+    },
+    {
+     "type": "accept",
+     "questId": 4985,
+     "label": "The Wildlife Suffers Too"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4984",
+     "label": "Wowhead quest 4984 (The Wildlife Suffers Too)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4985",
+     "label": "Wowhead quest 4985 (The Wildlife Suffers Too)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 90
+  },
+  {
+   "id": "h4060:western-plaguelands:c4985",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 14, the fields east of the Writhing Haunt (53-67, 46-61), level ~53.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Wildlife Suffers Too: 8 Diseased Grizzlies (55-56), one at a time, from the west edge. Leave at level 53.75 (about 40 kills on Plague Lurkers, 54-55). Spawn points: 75. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mulgris Deepriver (53.7, 64.7): turn in The Wildlife Suffers Too. Accept Glyphed Oaken Branch. Nara Wildmane in Thunder Bluff takes the branch."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 57,
+      "y": 56,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4985,
+     "label": "The Wildlife Suffers Too"
+    },
+    {
+     "type": "xp",
+     "level": 53,
+     "label": "Leave at level 53.75. Kill Plague Lurker until then; skip it if you are already there.",
+     "mobId": 1824,
+     "mobName": "Plague Lurker",
+     "mobLevel": 55,
+     "extra": 124502
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 53.73,
+      "y": 64.66,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4985,
+     "label": "The Wildlife Suffers Too"
+    },
+    {
+     "type": "accept",
+     "questId": 4987,
+     "label": "Glyphed Oaken Branch"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4985",
+     "label": "Wowhead quest 4985 (The Wildlife Suffers Too)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4987",
+     "label": "Wowhead quest 4987 (Glyphed Oaken Branch)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 55
+  },
+  {
+   "id": "h4060:western-plaguelands:t5060",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional: Locked Away. Farmer Dalson (56) and the Wandering Skeleton (55) at Dalson's Tears carry the keys."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill the Wandering Skeleton (55) at 47.7, 49.9, open the outhouse with its key and kill Farmer Dalson (56)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Locked Cabinet (47.4, 49.6): accept Locked Away."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Locked Cabinet (47.4, 49.6): turn in Locked Away."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 48.1,
+      "y": 49.6,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 47.35,
+      "y": 49.63,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5060,
+     "label": "Locked Away"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 47.35,
+      "y": 49.63,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5060,
+     "label": "Locked Away"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5060",
+     "label": "Wowhead quest 5060 (Locked Away)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 20
+  },
+  {
+   "id": "h4060:western-plaguelands:t5098",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, with help: the Andorhal watchtowers. Executioners, ghouls and acolytes 53-56, elite Skeletal Warlords (56-57) on patrol."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Derrington (83.1, 68.9): accept All Along the Watchtowers."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "All Along the Watchtowers: stand in the doorway of the four towers and use the torch: 40.0, 71.6, 42.3, 66.2, 44.3, 63.2 and 46.6, 71.0."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Derrington (83.1, 68.9): turn in All Along the Watchtowers."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.13,
+      "y": 68.94,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5098,
+     "label": "All Along the Watchtowers"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 44.3,
+      "y": 63.2,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5098,
+     "label": "All Along the Watchtowers"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.13,
+      "y": 68.94,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5098,
+     "label": "All Along the Watchtowers"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5098",
+     "label": "Wowhead quest 5098 (All Along the Watchtowers)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:western-plaguelands:t6029",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 14, the Bulwark (level ~53.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shadow Priestess Vandis (83.0, 71.9): turn in Return to the Bulwark. Leave the next cauldron (56). Hearth to Undercity and take the zeppelin to Orgrimmar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.04,
+      "y": 71.91,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5232,
+     "label": "Return to the Bulwark"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5232",
+     "label": "Wowhead quest 5232 (Return to the Bulwark)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  }
+ ]
+}

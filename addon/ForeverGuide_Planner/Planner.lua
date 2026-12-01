@@ -22,8 +22,9 @@ local STAY = 15 -- yards another task must be nearer before the arrow turns to i
 -- What is used once a group or a task (Plan.lua), and now and then (Rare.lua), is kept as text.
 NS.PlannerPlan = NS.lazy("planText", "Planner", 0)
 NS.PlannerRare = NS.lazy("plannerText", "Planner", 0)
-local names = {}
-for name in ("name prepare hard returns nextBehind key isBehind leftOpen"):gmatch("%a+") do names[name] = "PlannerPlan" end
+NS.PlannerTrip = NS.lazy("tripText", "Planner", 0)
+local names = { trip = "PlannerTrip" }
+for name in ("name ordered prepare hard returns nextBehind key isBehind leftOpen"):gmatch("%a+") do names[name] = "PlannerPlan" end
 for name in ("count row rows behind catchup postponed talk go skip stop tick undo command"):gmatch("%a+") do names[name] = "PlannerRare" end
 local L = NS.cold("Planner", names)
 NS.Planner = L
@@ -154,6 +155,7 @@ end
 
 -- Show --------------------------------------------------------------------------------------
 
+local shownName -- the arrow's words for the task on show
 local function show(t)
     local old = now
     now, held = t, nil
@@ -162,7 +164,10 @@ local function show(t)
         for _, a in ipairs(t[ACTIONS]) do
             if a[1] == "X" then G.shownXP, G.sawXP = true, read(UnitXP, "player") end
         end
-        Arrow.point(t[MAP], t[X], t[Y], L.name(t), t)
+        -- The same task again, which is what most updates end in: its name is known, and asking for it would compile
+        -- the rare code (Plan.lua) for nothing.
+        if t ~= old or not shownName then shownName = L.name(t) end
+        Arrow.point(t[MAP], t[X], t[Y], shownName, t)
     elseif old then
         Arrow.clear()
     end
@@ -322,7 +327,7 @@ function update()
     put(row)
     tell("list")
 end
-L.update, L.tell = update, tell
+L.update, L.tell, L.pending, L.able = update, tell, pendingTask, able
 
 -- The player moved 8 yards: is another task of the group nearer now?
 local function moved(north, west, instance)
@@ -341,7 +346,7 @@ function L.current()
     return now, held == true, NS.char.catchup.on and not at and "catchup" or now == P.current() and "route" or "group"
 end
 
--- For Rare.lua and the tests.
+-- For Rare.lua, Trip.lua and the tests.
 function L.at() return G, shown, first, last, cand, n, at, order, held end
 
 -- The window is hidden: nothing is planned, nothing is listened to, until start().

@@ -18,6 +18,8 @@ NS.packs["horde-20-40-01-barrens-a"] = function()
     id = "horde-20-40-01-barrens-a", title = "Stonetalon Mountains (first visit)", levels = {20, 22},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n3430a879 n3665t959 n5768t1487 n8418t6981a3369 n5769t3369 n3387a874 n6247a1740 n3024a97538 n4721a1195 n10881a742 n3033a98340 n11802t98340a98405 n11957t98405a98342t98342 n3428a868 n3449a1060 n3443a862 n3339a891t898t891 n3446a1069 n3442a1483 n5901a1530 n3465a898 n5899t1530a1535t1535a1536t1536a1534 n4049a1062t1062a1068a1063 n11857a6548t6548a6629t6523a6401t6629 n11856a6523 n3995t1060a1058 n12816a6461t6461 n4201t1483a1093t1093a1094 n11861a6421t6421 n11864a6301t6401t6301 n11862a6562 o177904a6284 ",
+    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
+    mobs = " or:2m1,1,7,1p,1 51w:96u,1 545:95e,1i 4zh:339,2 ti:32t ud:32s 4uk:975 ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-20-40-01-barrens-a:arrive"] = {flags = "A"},
@@ -72,7 +74,8 @@ NS.packs["horde-20-40-01-barrens-a"] = function()
       {"horde-20-40:accept-1195", 1, 3, nil, nil, nil, {{"Y", "Thunder Bluff"}}, "Fly to Thunder Bluff.", nil, nil, 20.25},
       {"horde-20-40:accept-1195", 2, 1, 1456, 54.14, 47.05, {{"A", 97538}}, "Tah Winterhoof (54.1, 47.1): accept Pigments for Paints. 30 Mirkweed Pods, gathered at Mirkfallon Lake.", nil, nil, 20.25},
       {"horde-20-40:accept-1195", 3, 1, 1456, 54.97, 51.41, {{"A", 1195}}, "Zangen Stonehoof (55.0, 51.4): accept The Sacred Flame. The moonwell is beside your Ashenvale route.", nil, nil, 20.25},
-      {"horde-20-40:accept-1195", 4, 1, 1456, 44.33, 58.76, {{"A", 742}, {"R"}}, "Bluff Runner Windstrider (44.3, 58.8): accept The Ashenvale Hunt. Skip the other two copies of it (Orgrimmar, Jorn): they cancel each other.", nil, nil, 20.25},
+      {"horde-20-40:accept-1195", 4, 1, 1456, 44.33, 58.76, {{"A", 742}}, "Bluff Runner Windstrider (44.3, 58.8): accept The Ashenvale Hunt. Skip the other two copies of it (Orgrimmar, Jorn): they cancel each other.", nil, nil, 20.25},
+      {"horde-20-40:accept-1195", 5, 1, 1456, 44.33, 58.76, {{"L", "Druid:3036:Kym Wildmane:1456:77.15:29.82;Hunter:3040:Urek Thunderhorn:1456:59.13:86.87;Mage:3049:Thurston Xane:1456:25.18:20.96;Paladin:246344:Alodan the Hopeful:1456:25.36:14.64;Priest:3045:Malakai Cross:1456:24.56:22.57;Shaman:3030:Siln Skychaser:1456:22.82:21.11;Warrior:3043:Ker Ragetotem:1456:57.58:85.5", 1}}, "", nil, nil, 20.25},
       {"horde-20-40:accept-98340", 1, 1, 1456, 76.48, 27.22, {{"A", 98340}}, "Turak Runetotem (Elder Rise, 76.5, 27.2): accept The Great Cat Spirit. Only Tauren druids get this version. It ends in Moonglade, which your class teleport reaches.", nil, F[5], 20.25},
       {"horde-20-40:turnin-98342", 1, 1, 1450, 56.21, 30.64, {{"T", 98340}, {"A", 98405}}, "Dendrite Starblaze (Nighthaven, 56.2, 30.6): turn in The Great Cat Spirit. Accept The Great Cat Spirit.", nil, F[5], 20.25},
       {"horde-20-40:turnin-98342", 2, 1, 1450, 58.39, 73.52, {{"T", 98405}, {"A", 98342}}, "Great Cat Spirit (southern Moonglade, 58.4, 73.5): turn in The Great Cat Spirit. Accept The Great Cat Spirit.", D[1], F[5], 20.25},

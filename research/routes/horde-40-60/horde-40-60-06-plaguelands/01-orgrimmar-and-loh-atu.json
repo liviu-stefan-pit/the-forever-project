@@ -1,0 +1,388 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-06-plaguelands",
+ "title": "Orgrimmar and the border of Azshara",
+ "steps": [
+  {
+   "id": "horde-40-60-06-plaguelands:arrive",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: Orgrimmar, after Un'Goro and Ratchet, level ~50.6."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: you stand in Orgrimmar already. Innkeeper Gryshka (54.1, 68.4) is in the Valley of Strength."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: nothing to hand in here, The New Springs (Winterspring) if you took it. Hearthstone at Gadgetzan: you move it now. No flight path at Valormok or Bloodvenom Post yet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Town stop 1 in Orgrimmar (next step): the hearthstone and two quests for Azshara."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 54.1,
+      "y": 68.4,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [],
+   "verified": false
+  },
+  {
+   "id": "h4060:azshara:a3504",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Orgrimmar (level ~50.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Gryshka (54.1, 68.4): set your hearthstone here. You come back twice."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Belgrom Rockmaul (75.2, 34.2): accept Betrayed. Valley of Honor."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jes'rimon (55.5, 34.1): accept Remote Contact."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Doras (45.1, 63.9): fly to Splintertree Post. Ride east on the road into Azshara."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 54.1,
+      "y": 68.4,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Innkeeper Gryshka",
+     "place": "Orgrimmar"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 75.23,
+      "y": 34.24,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3504,
+     "label": "Betrayed"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 55.52,
+      "y": 34.08,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 91735,
+     "label": "Remote Contact"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Splintertree Post",
+     "place": "Splintertree Post"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3504",
+     "label": "Wowhead quest 3504 (Betrayed)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91735",
+     "label": "Wowhead quest 91735 (Remote Contact)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "h4060:azshara:a5535",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Loh'atu at the border (level ~50.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Loh'atu (11.4, 78.2): accept Spiritual Unrest, A Land Filled with Hatred."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 11.37,
+      "y": 78.17,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5535,
+     "label": "Spiritual Unrest"
+    },
+    {
+     "type": "accept",
+     "questId": 5536,
+     "label": "A Land Filled with Hatred"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5535",
+     "label": "Wowhead quest 5535 (Spiritual Unrest)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5536",
+     "label": "Wowhead quest 5536 (A Land Filled with Hatred)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 2
+  },
+  {
+   "id": "h4060:azshara:c5535",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 1, the ruins and the satyr camp north of Loh'atu (15-21, 60-73), level ~50.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Spiritual Unrest: 6 Highborne Apparitions (45-46), 6 Highborne Lichlings (46-47), 15-18, 67-73."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Land Filled with Hatred: 6 Haldarr Satyr (45-46), 2 Tricksters (45-47), 2 Felsworn (46-47), 19-21, 60-64."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 16.5,
+      "y": 70.5,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5535,
+     "label": "Spiritual Unrest"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 20,
+      "y": 62,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5536,
+     "label": "A Land Filled with Hatred"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5535",
+     "label": "Wowhead quest 5535 (Spiritual Unrest)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5536",
+     "label": "Wowhead quest 5536 (A Land Filled with Hatred)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 20
+  },
+  {
+   "id": "h4060:azshara:t5535",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, Loh'atu (level ~50.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Loh'atu (11.4, 78.2): turn in Spiritual Unrest, A Land Filled with Hatred. Ride north to Valormok."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 11.37,
+      "y": 78.17,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5535,
+     "label": "Spiritual Unrest"
+    },
+    {
+     "type": "turnin",
+     "questId": 5536,
+     "label": "A Land Filled with Hatred"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5535",
+     "label": "Wowhead quest 5535 (Spiritual Unrest)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5536",
+     "label": "Wowhead quest 5536 (A Land Filled with Hatred)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  }
+ ]
+}

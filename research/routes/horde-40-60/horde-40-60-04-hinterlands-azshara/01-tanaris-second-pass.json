@@ -1,8 +1,59 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-40-60-04-hinterlands-azshara",
- "title": "Tanaris second pass",
+ "title": "Tanaris, second visit",
  "steps": [
+  {
+   "id": "horde-40-60-04-hinterlands-azshara:arrive",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: Camp Mojache in Feralas, level ~47."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: fly from Camp Mojache to Gadgetzan."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: A Grim Discovery, The Gordunni Orb and Zukk'ash Report for Orgrimmar, Dunemaul Dues for Steamwheedle Port, Deliver to MacKinley for Booty Bay (Back to Booty Bay too, if you took it), The Atal'ai Exile and Whiskey Slim's Lost Grog for the Hinterlands, a Hippogryph Egg in your bags. Hearthstone at Gadgetzan."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Senior Surveyor Fizzledowser (50.2, 27.5) in Gadgetzan."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 50.21,
+      "y": 27.48,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [],
+   "verified": false
+  },
   {
    "id": "h4060:feralas:travel-c4e8a1",
    "tags": {},
@@ -10,221 +61,49 @@
     {
      "segments": [
       {
-       "t": "Ride to Camp Mojache and fly to Gadgetzan."
+       "t": "Town stop 1, Gadgetzan (level ~47.2):"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 52.5,
-      "y": 28.5,
-      "zone": "Tanaris",
-      "exact": true
-     }
     },
-    {
-     "type": "fly",
-     "label": "Ride to Camp Mojache and fly to Gadgetzan."
-    }
-   ],
-   "conditions": [],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:c5863",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Complete: The Dunemaul Compound"
+       "t": "Senior Surveyor Fizzledowser (50.2, 27.5): accept Noxious Lair Investigation."
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 40.6,
-      "y": 57.4,
-      "zone": "Tanaris",
-      "exact": true
-     }
     },
-    {
-     "type": "complete",
-     "questId": 5863,
-     "objective": 1,
-     "label": "Dunemaul Brute"
-    },
-    {
-     "type": "complete",
-     "questId": 5863,
-     "objective": 2,
-     "label": "Dunemaul Enforcer"
-    },
-    {
-     "type": "complete",
-     "questId": 5863,
-     "objective": 3,
-     "label": "Gor'marok the Ravager"
-    },
-    {
-     "type": "mob",
-     "name": "Dunemaul Brute",
-     "npcIds": [
-      5474
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Dunemaul Enforcer",
-     "npcIds": [
-      5472
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Gor'marok the Ravager",
-     "npcIds": [
-      12046
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Dunemaul Brute (level 46-48) spawns are densest around 40.6, 57.4 (30 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Dunemaul Enforcer (level 46-47) spawns are densest around 39.9, 58.0 (25 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "general",
-     "text": "Gor'marok the Ravager's respawn was sped up on 20 November 2026.",
-     "sources": [
-      {
-       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026",
-       "label": "Blizzard Forever hotfixes through 20 Nov 2026"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5474
-     ],
-     "name": "Dunemaul Brute",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 40.6,
-      "y": 57.4
-     },
-     "radius": 6.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5472
-     ],
-     "name": "Dunemaul Enforcer",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 39.9,
-      "y": 58
-     },
-     "radius": 9,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      12046
-     ],
-     "name": "Gor'marok the Ravager",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 41.5,
-      "y": 57.8
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=5863",
-     "label": "Wowhead Classic quest 5863 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:c3362",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Complete: Thistleshrub Valley"
+       "t": "Tran'rek (51.6, 26.8): accept Thistleshrub Valley."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Andi Lynn (52.8, 27.4): accept The Dunemaul Compound."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marin Noggenfogger (51.8, 28.7): accept The Thirsty Goblin."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Egg-O-Matic (52.4, 27.0): accept The Super Egg-O-Matic."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Egg-O-Matic (52.4, 27.0): turn in The Super Egg-O-Matic. Put the egg in."
       }
      ]
     }
@@ -234,220 +113,62 @@
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 29.6,
-      "y": 66.4,
+      "x": 50.21,
+      "y": 27.48,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
-     "type": "complete",
+     "type": "accept",
+     "questId": 82,
+     "label": "Noxious Lair Investigation"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.57,
+      "y": 26.76,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
      "questId": 3362,
-     "objective": 1,
-     "label": "Gnarled Thistleshrub"
+     "label": "Thistleshrub Valley"
     },
-    {
-     "type": "complete",
-     "questId": 3362,
-     "objective": 2,
-     "label": "Thistleshrub Rootshaper"
-    },
-    {
-     "type": "mob",
-     "name": "Gnarled Thistleshrub",
-     "npcIds": [
-      5490
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Thistleshrub Rootshaper",
-     "npcIds": [
-      5485
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Gnarled Thistleshrub (level 48-49) spawns are densest around 29.6, 66.4 (8 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Thistleshrub Rootshaper (level 49-50) spawns are densest around 29.7, 66.3 (11 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5490
-     ],
-     "name": "Gnarled Thistleshrub",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 29.6,
-      "y": 66.4
-     },
-     "radius": 4,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5485
-     ],
-     "name": "Thistleshrub Rootshaper",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 29.7,
-      "y": 66.3
-     },
-     "radius": 2.4,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=3362",
-     "label": "Wowhead Classic quest 3362 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:t5863",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Dunemaul Compound"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 52.8,
+      "x": 52.82,
       "y": 27.4,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
-     "type": "turnin",
+     "type": "accept",
      "questId": 5863,
      "label": "The Dunemaul Compound"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=5863",
-     "label": "Wowhead Classic quest 5863 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:t3362",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Thistleshrub Valley"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 51.6,
-      "y": 26.8,
+      "x": 51.81,
+      "y": 28.66,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
-     "type": "turnin",
-     "questId": 3362,
-     "label": "Thistleshrub Valley"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "type": "accept",
+     "questId": 2605,
+     "label": "The Thirsty Goblin"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=3362",
-     "label": "Wowhead Classic quest 3362 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:a2741",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Super Egg-O-Matic"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -462,35 +183,7 @@
      "type": "accept",
      "questId": 2741,
      "label": "The Super Egg-O-Matic"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2741",
-     "label": "Wowhead Classic quest 2741 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:t2741",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Super Egg-O-Matic"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -508,27 +201,334 @@
     }
    ],
    "conditions": [],
-   "minutes": 2,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=82",
+     "label": "Wowhead quest 82 (Noxious Lair Investigation)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3362",
+     "label": "Wowhead quest 3362 (Thistleshrub Valley)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5863",
+     "label": "Wowhead quest 5863 (The Dunemaul Compound)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2605",
+     "label": "Wowhead quest 2605 (The Thirsty Goblin)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=2741",
-     "label": "Wowhead Classic quest 2741 (reference link)"
+     "label": "Wowhead quest 2741 (The Super Egg-O-Matic)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 6
   },
   {
-   "id": "h4060:tanaris:a1560",
+   "id": "h4060:tanaris:a3161",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Accept: Tooga's Quest"
+       "t": "Marvon Rivetseeker (52.7, 45.9): accept Gahz'ridian. Wear his goggles: they show where to dig. The 30 ornaments lie in ruins all over 40-55, 33-74; take them along here and on the next stops."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 52.71,
+      "y": 45.92,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3161,
+     "label": "Gahz'ridian"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3161",
+     "label": "Wowhead quest 3161 (Gahz'ridian)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:tanaris:c82",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 1, the Noxious Lair (31-36, 40-49), level ~47.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Noxious Lair Investigation: 5 insect parts from Wasps and Tunnelers (47-48), Workers and Stingers (48-49). Leave the Swarmers (49-50) at the bottom. Leave at level 47.34 (about 40 kills on Wasps and Tunnelers, 47-48). Spawn points: 26. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 33.5,
+      "y": 45,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 82,
+     "label": "Noxious Lair Investigation"
+    },
+    {
+     "type": "xp",
+     "level": 47,
+     "label": "Leave at level 47.34. Kill Centipaar Wasp until then; skip it if you are already there.",
+     "mobId": 5455,
+     "mobName": "Centipaar Wasp",
+     "mobLevel": 48,
+     "extra": 43594
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=82",
+     "label": "Wowhead quest 82 (Noxious Lair Investigation)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "h4060:tanaris:c5863",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 2, the Dunemaul Compound (38-46, 51-73), level ~47.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Dunemaul Compound: 10 Brutes (46-48), 10 Enforcers (46-47) and Gor'marok (49) at 41.5, 57.8. Dunemaul Dues: the Bangle from any Dunemaul ogre. Dig up ornaments in the ruins next to it. Leave at level 47.47 (about 40 kills on Brutes and Enforcers, 46-48). Spawn points: 30. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 41.5,
+      "y": 58,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5863,
+     "label": "The Dunemaul Compound"
+    },
+    {
+     "type": "complete",
+     "questId": 97530,
+     "label": "Dunemaul Dues"
+    },
+    {
+     "type": "xp",
+     "level": 47,
+     "label": "Leave at level 47.47. Kill Dunemaul Brute until then; skip it if you are already there.",
+     "mobId": 5474,
+     "mobName": "Dunemaul Brute",
+     "mobLevel": 47,
+     "extra": 60674
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5863",
+     "label": "Wowhead quest 5863 (The Dunemaul Compound)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97530",
+     "label": "Wowhead quest 97530 (Dunemaul Dues)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 55
+  },
+  {
+   "id": "h4060:tanaris:c3362",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, Thistleshrub Valley (28-31, 62-70), level ~47.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Thirsty Goblin: a Laden Dew Gland from Dew Collectors (47-48)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thistleshrub Valley: 8 Gnarled Thistleshrubs (48-49), 8 Rootshapers (49-50). Rootshapers one at a time. Leave at level 47.60 (about 40 kills on Rabid Blisterpaws and Dew Collectors, 47-48). Spawn points: 99. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 29.5,
+      "y": 66,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2605,
+     "label": "The Thirsty Goblin"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 29.5,
+      "y": 65,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3362,
+     "label": "Thistleshrub Valley"
+    },
+    {
+     "type": "xp",
+     "level": 47,
+     "label": "Leave at level 47.60. Kill Rabid Blisterpaw until then; skip it if you are already there.",
+     "mobId": 5427,
+     "mobName": "Rabid Blisterpaw",
+     "mobLevel": 48,
+     "extra": 77768
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2605",
+     "label": "Wowhead quest 2605 (The Thirsty Goblin)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3362",
+     "label": "Wowhead quest 3362 (Thistleshrub Valley)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:tanaris:t1560",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional escort, if Tooga walks by (29-32, 61-74):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tooga (29.5, 60.5): accept Tooga's Quest."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Torta (66.6, 25.7): turn in Tooga's Quest."
       }
      ]
     }
@@ -548,35 +548,7 @@
      "type": "accept",
      "questId": 1560,
      "label": "Tooga's Quest"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1560",
-     "label": "Wowhead Classic quest 1560 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:t1560",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Tooga's Quest"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -594,27 +566,73 @@
     }
    ],
    "conditions": [],
-   "minutes": 2,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=1560",
-     "label": "Wowhead Classic quest 1560 (reference link)"
+     "label": "Wowhead quest 1560 (Tooga's Quest)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 15
   },
   {
-   "id": "h4060:tanaris:a2781",
+   "id": "h4060:tanaris:t82",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Accept: WANTED: Caliph Scorpidsting"
+       "t": "Town stop 2, Gadgetzan (level ~47.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Alchemist Pestlezugg (50.9, 27.0): turn in Noxious Lair Investigation."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senior Surveyor Fizzledowser (50.2, 27.5): accept The Scrimshank Redemption."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tran'rek (51.6, 26.8): turn in Thistleshrub Valley."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Andi Lynn (52.8, 27.4): turn in The Dunemaul Compound."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marin Noggenfogger (51.8, 28.7): turn in The Thirsty Goblin. Accept In Good Taste."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sprinkle (51.1, 26.9): turn in In Good Taste. Accept Sprinkle's Secret Ingredient. You find it in the Hinterlands."
       }
      ]
     }
@@ -624,117 +642,144 @@
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 66.82,
-      "y": 22.29,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 2781,
-     "label": "WANTED: Caliph Scorpidsting"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2781",
-     "label": "Wowhead Classic quest 2781 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:t2781",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: WANTED: Caliph Scorpidsting"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 52.46,
-      "y": 28.51,
+      "x": 50.89,
+      "y": 26.96,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 2781,
-     "label": "WANTED: Caliph Scorpidsting"
-    }
-   ],
-   "conditions": [],
-   "minutes": 2,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "questId": 82,
+     "label": "Noxious Lair Investigation"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2781",
-     "label": "Wowhead Classic quest 2781 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:a3161",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Gahz'ridian"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 52.71,
-      "y": 45.92,
+      "x": 50.21,
+      "y": 27.48,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 3161,
-     "label": "Gahz'ridian"
+     "questId": 10,
+     "label": "The Scrimshank Redemption"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.57,
+      "y": 26.76,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3362,
+     "label": "Thistleshrub Valley"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 52.82,
+      "y": 27.4,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5863,
+     "label": "The Dunemaul Compound"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.81,
+      "y": 28.66,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2605,
+     "label": "The Thirsty Goblin"
+    },
+    {
+     "type": "accept",
+     "questId": 2606,
+     "label": "In Good Taste"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.06,
+      "y": 26.87,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2606,
+     "label": "In Good Taste"
+    },
+    {
+     "type": "accept",
+     "questId": 2641,
+     "label": "Sprinkle's Secret Ingredient"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=3161",
-     "label": "Wowhead Classic quest 3161 (reference link)"
+     "url": "https://www.wowhead.com/classic/quest=82",
+     "label": "Wowhead quest 82 (Noxious Lair Investigation)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=10",
+     "label": "Wowhead quest 10 (The Scrimshank Redemption)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3362",
+     "label": "Wowhead quest 3362 (Thistleshrub Valley)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5863",
+     "label": "Wowhead quest 5863 (The Dunemaul Compound)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2605",
+     "label": "Wowhead quest 2605 (The Thirsty Goblin)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2606",
+     "label": "Wowhead quest 2606 (In Good Taste)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2641",
+     "label": "Wowhead quest 2641 (Sprinkle's Secret Ingredient)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 6
   },
   {
    "id": "h4060:tanaris:t3161",
@@ -743,12 +788,41 @@
     {
      "segments": [
       {
-       "t": "Turn in: Gahz'ridian"
+       "t": "On the way south-east, the Broken Pillar:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gahz'ridian: the last ornaments lie at 52-55, 40-50, on your way."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marvon Rivetseeker (52.7, 45.9): turn in Gahz'ridian."
       }
      ]
     }
    ],
    "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 53,
+      "y": 44,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3161,
+     "label": "Gahz'ridian"
+    },
     {
      "type": "goto",
      "at": {
@@ -766,27 +840,38 @@
     }
    ],
    "conditions": [],
-   "minutes": 2,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=3161",
-     "label": "Wowhead Classic quest 3161 (reference link)"
+     "label": "Wowhead quest 3161 (Gahz'ridian)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 15
   },
   {
-   "id": "h4060:tanaris:a2875",
+   "id": "h4060:tanaris:c10",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Accept: WANTED: Andre Firebeard"
+       "t": "Field trip 4, south-east: the Hazzali hive (51-58, 64-76), level ~47.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Scrimshank Redemption: the gear lies at 56.0, 71.2 in the hive. Workers and Wasps 47-48, Tunnelers 48-49. Leave at level 47.86 (about 40 kills on Hazzali Wasps and Workers, 47-48). Spawn points: 42. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -796,31 +881,44 @@
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 66.82,
-      "y": 22.29,
+      "x": 55.96,
+      "y": 71.17,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
-     "type": "accept",
-     "questId": 2875,
-     "label": "WANTED: Andre Firebeard"
+     "type": "complete",
+     "questId": 10,
+     "label": "The Scrimshank Redemption"
+    },
+    {
+     "type": "xp",
+     "level": 47,
+     "label": "Leave at level 47.86. Kill Hazzali Wasp until then; skip it if you are already there.",
+     "mobId": 5441,
+     "mobName": "Hazzali Wasp",
+     "mobLevel": 48,
+     "extra": 111333
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=2875",
-     "label": "Wowhead Classic quest 2875 (reference link)"
+     "url": "https://www.wowhead.com/classic/quest=10",
+     "label": "Wowhead quest 10 (The Scrimshank Redemption)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 45
   },
   {
    "id": "h4060:tanaris:a3520",
@@ -829,58 +927,14 @@
     {
      "segments": [
       {
-       "t": "Yeh'kinya in Steamwheedle Port. Screecher Spirits only leads into the Zul'Farrak tablets quest: with dungeons off, skip it."
+       "t": "Town stop 3, Steamwheedle Port (level ~47.9):"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 66.99,
-      "y": 22.36,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=3520",
-     "label": "Wowhead Classic quest 3520 (reference link)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "A 16 November 2026 hotfix moved the screechers for Screecher Spirits. The old interior Feralas camps may be empty; follow the quest's map marker in game.",
-     "sources": [
-      {
-       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026",
-       "label": "Blizzard Forever hotfixes through 20 Nov 2026"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "h4060:tanaris:t2875",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Turn in: WANTED: Andre Firebeard"
+       "t": "Security Chief Bilgewhizzle (67.1, 23.9): turn in Dunemaul Dues. You ride by here on the way from the hive to Gadgetzan."
       }
      ]
     }
@@ -898,32 +952,64 @@
     },
     {
      "type": "turnin",
-     "questId": 2875,
-     "label": "WANTED: Andre Firebeard"
+     "questId": 97530,
+     "label": "Dunemaul Dues"
     }
    ],
    "conditions": [],
-   "minutes": 2,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=2875",
-     "label": "Wowhead Classic quest 2875 (reference link)"
+     "url": "https://www.wowhead.com/forever/quest=97530",
+     "label": "Wowhead quest 97530 (Dunemaul Dues)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 8
   },
   {
-   "id": "h4060:tanaris:a95472",
+   "id": "h4060:tanaris:t10",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Accept: Consolation Prize"
+       "t": "Town stop 4, Gadgetzan (level ~47.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senior Surveyor Fizzledowser (50.2, 27.5): turn in The Scrimshank Redemption. Accept Insect Part Analysis."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Alchemist Pestlezugg (50.9, 27.0): turn in Insect Part Analysis. Accept Insect Part Analysis."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senior Surveyor Fizzledowser (50.2, 27.5): turn in Insect Part Analysis. Accept Rise of the Silithid."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bulkrek Ragefist (51.6, 25.4): fly to Orgrimmar, by way of the Crossroads."
       }
      ]
     }
@@ -933,74 +1019,107 @@
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 67.35,
-      "y": 23.98,
+      "x": 50.21,
+      "y": 27.48,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
-     "type": "accept",
-     "questId": 95472,
-     "label": "Consolation Prize"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "type": "turnin",
+     "questId": 10,
+     "label": "The Scrimshank Redemption"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=95472",
-     "label": "Wowhead Classic quest 95472 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:riverglades:t95472",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Consolation Prize"
-      }
-     ]
-    }
-   ],
-   "actions": [
+     "type": "accept",
+     "questId": 110,
+     "label": "Insect Part Analysis"
+    },
     {
      "type": "goto",
      "at": {
-      "mapId": 2548,
-      "x": 77.1,
-      "y": 52.9,
-      "zone": "Riverglades",
+      "mapId": 1446,
+      "x": 50.89,
+      "y": 26.96,
+      "zone": "Tanaris",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 95472,
-     "label": "Consolation Prize"
+     "questId": 110,
+     "label": "Insect Part Analysis"
+    },
+    {
+     "type": "accept",
+     "questId": 113,
+     "label": "Insect Part Analysis"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 50.21,
+      "y": 27.48,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 113,
+     "label": "Insect Part Analysis"
+    },
+    {
+     "type": "accept",
+     "questId": 32,
+     "label": "Rise of the Silithid"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.6,
+      "y": 25.44,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Orgrimmar",
+     "place": "Orgrimmar"
     }
    ],
    "conditions": [],
-   "minutes": 2,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=95472",
-     "label": "Wowhead Classic quest 95472 (reference link)"
+     "url": "https://www.wowhead.com/classic/quest=10",
+     "label": "Wowhead quest 10 (The Scrimshank Redemption)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=110",
+     "label": "Wowhead quest 110 (Insect Part Analysis)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=113",
+     "label": "Wowhead quest 113 (Insect Part Analysis)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=32",
+     "label": "Wowhead quest 32 (Rise of the Silithid)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 15
   }
  ]
 }

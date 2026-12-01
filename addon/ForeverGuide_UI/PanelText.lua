@@ -7,48 +7,53 @@ function
 end
 return 
 then 
+NS.db.
 UI.offset
 planner()
-NS.db.
+ the 
+: ".. onOff(
 ForeverGuide
 arrow
-","page","
 UI.
+","page","
  in ipairs(
 :SetPoint("TOPLEFT",
+NS.
 call(
-NS.Arrow
 ready(L)and L.
- the 
 State.ask("
-,"command","
- ".. 
+,nil,
 level
+,"command","
+if 
 guide
 minimap
-NS.
-,nil
-if 
 f:SetScript("
 ,"EnableMouse
-toast("There is no
+toast(
 or 
- pages.
-steps
 and
+ pages.
+dungeons
+steps
 true
+not 
+".. 
+Arrow
 out
 UISpecialFrames
-not 
-Planner
-opacity
-MenuUtil.CreateContextMenu
-dungeons
-open
-shown
 word
 "},
+Planner
+opacity
+"There is 
+Marks.plates()
+MenuUtil.CreateContextMenu
+open
+shown
+ markers over people need
 "Talk to somebody first
+(arg)
 :SetSize(
 close
 scale
@@ -62,387 +67,404 @@ colour
 skipped
 window
 r.text:SetText(short(
+ nameplates
 "Put off until later
-(arg)
 )or{})do
 ="table"
+false
 list
 math.floor(
 type(
-toast(
 page
-"or"
 "Choose a 
-ROWS
-behind
-done
-menu
-name
-onOff(
  then
+State
+"or"
+nil
+Marks
 later
-"..
+db.
  is 
 :SetPoint("
-State
-db.
 ready
+return
+does
 .frame
 .show(
-r.text
 `
-`"NS=`+NS
-`=`;panelText`$loadstring`$`H`;compiling `'`&`%
-`"UI,P,`v,T=`;UI,`;Progress,`;`v,`;R`Fe.T
-`"call,num=`.call,`.num
+`"NS=`-NS
+`:`3panelText`$loadstring`$`F`3compiling `'`&`%
+`"UI,P,`p,T=`3UI,`3Progress,`3`p,`3R`Ie.T
+`"call,num=`/call,`/num
 `"M={}
-`;UIPanel.UI=M
-`"`k,WIDTH,TALL=14,350,32
-`"TITLES={`C="The `9",`n="Menu",`9s=`j`9",zones="Your starting zone",`8s="Start at a `8",
-`l="Behind you",`r=`_",help="Chat comm`Ds"}
-`"`# `)
-`=`H`;`I `'`;Loader.part("`I")`%
-`&`;`I
+`3UIPanel.UI=M
+`"ROWS,WIDTH,TALL=14,350,32
+`"TITLES={`D="The `;",menu="Menu",`;s=`n`;",zones="Your starting zone",`8s="Start at a `8",
+behind="Behind you",`t=`f",help="Chat comm`As"}
+`"`# `*
+`:`F`3`M `'`3Loader.part("`M")`%
+`&`3`M
 `%
 `"`# short(s,n)
-s=`.plain(s):gsub("\n`U ")
-`"`N=s:gsub("|c%x%x%x%x%x%x%x%x`U"):gsub("|r`U")
-if#`N<=n `'`&s `%
-s=`N:sub(1,n-3)
-s=s:match("^(.+)%s%S*$")`As
-`&s:gsub("[\128-\255]+$`U")..`s."
+s=`/plain(s):gsub("\n`Z ")
+`"`S=s:gsub("|c%x%x%x%x%x%x%x%x`Z"):gsub("|r`Z")
+if#`S<=n `'`&s `%
+s=`S:sub(1,n-3)
+s=s:match("^(.+)%s%S*$")`@s
+`&s:gsub("[\128-\255]+$`Z").."..."
 `%
-`"`# `pv)`&v `D"on`ioff"`%
-`"`# percent(v,default)`&`enum(v,0,2,default)*100+0.5).."%"`%
-`"`hs={}
-`#`B`n()
-`"db=`;db
-return{
-{"What should I play now?`Usuggest`P
-{`j`9`-`9s`P
-{`jstarting zone`-zones`P
-{"Start at a `8`-`8s`P
-{"Dungeon `C:`7`p`;char.`L),"`L"`<,"Dungeon quests in`4`9.`P
-{"Behind you`-`l`UWhat you `\.`P
-{`_`-`r`UWhat was too hard,`$when it comes back.`P
-{"What to do at this person?`Uhere"`<,`Q.`P
-{"Show`4nearest task`Unext`P
-{"Arrow:`7`p`w`,),"`,`P
-{`.`,Free `D"Drag`4`,, `'click here`iMove`4`,`Umove`,`P
-{"Lock`4`]: `s(`wlock `D"yes`ino"),"lock"`<,"Locked, it can`Hbe moved `Aresized.`P
-{"Window size:`7percent(`w`T,1),"`T`P
-{"Background:`7percent(`w`J,0.9),"`J`P
-{"Fade in a fight:`7`p`wfade==`E),"fade`P
-{"Minimap `Y: `s(`w`:.hide==`E `D"hidden`i`N"),"`:"`<,"/fg shows`$hides`4`] too.`P
-{"Put everything back in its place`Ureset"`<,"Place`$size of`4`],`4`,`$the `: `Y.`P
-{"Undo`4last change`Uundo`P
-{"Say`4current task in chat"`6status`P
-{"Say memory`$speed in chat"`6perf`P
-{"Measure speed:`7`p`;Perf`$`;Perf.on),"measure`P
-{"Chat comm`Ds`-help`P
-{"Hide`4`9`Uhide`P
+`"`# onOff(v)`&v `A"on`qoff"`%
+`"`# percent(v,default)`&`knum(v,0,2,default)*100+0.5).."%"`%
+`"`ms={}
+`#`Bmenu()
+`"db=`3db
+`y{
+{"What should I play now?`Zsuggest`L
+{`n`;`0`;s`L
+{`nstarting zone`0zones`L
+{"Start at a `8`0`8s`L
+{"Dungeon `D`,`3char.`C),"`C"`7"Dungeon quests in`+`;.`L
+{"Behind you`0behind`ZWhat you `b.`L
+{`f`0`t`ZWhat was too hard,`$when it comes back.`L
+{"What to do at this person?`Zhere"`7`U.`L
+{"Show`+nearest task`Znext`L
+{"`H`,`u`.),"`.`L
+{"Mark NPCs`,`umarks~=`i),"marks"`7"A small marker over`+people`$monsters of`+step. Where`+game draws a nameplate, `Fin `C.`L
+`3`s`$`3`P~=`r `A{"Fri`%ly`e`,`3`P),"plates",`F`3`P,"The game's setting. The`T it."}
+or{"Fri`%ly`e: see`+game's options"`7`r,"The`T them.`L
+{`/`.Free `A"Drag`+`., `'click here`qMove`+`.`Zmove`.`L
+{"Lock`+`c: "..(`ulock `A"yes`qno"),"lock"`7"Locked, it can`Fbe moved `@resized.`L
+{"Window size: `Gpercent(`u`Y,1),"`Y`L
+{"Background: `Gpercent(`u`N,0.9),"`N`L
+{"Fade in a fight`,`ufade==`E),"fade`L
+{"Put new ranks on my action bars`,`uranks~=`i),"ranks"`7"At a trainer, a higher rank takes`+place of`+old one.`L
+{"Minimap `^: "..(`u`<.hide==`E `A"hidden`q`S"),"`<"`7"/fg shows`$hides`+`c too.`L
+{"Put everything back in its place`Zreset"`7"Place`$size of`+`c,`+`.`$the `< `^.`L
+{"Undo`+last change`Zundo`L
+{"Say`+current task in chat"`9status`L
+{"Say memory`$speed in chat"`9perf`L
+{"Measure speed`,`3Perf`$`3Perf.on),"measure`L
+{"Chat comm`As`0help`L
+{"Hide`+`;`Zhide`L
 }
 `%
-`#`B`9s()
-`"`F={}
-f`Ak,o`/`5options"`b
-`F[k]={o`W .." `7o.`8s[1].."-`s o.`8s[2]..(o.current `D"  (you are here)"`Ao.best `D"  (fits you)`i"),
-"`9",o.`9}
+`#`B`;s()
+`"`I={}
+f`@k,o`1`6options"`g
+`I[k]={o`\ .."  `Go.`8s[1].."-`Go.`8s[2]..(o.current `A"  (you are here)"`@o.best `A"  (fits you)`q"),
+"`;",o.`;}
 `%
-`&`F
+`&`I
 `%
 `#`Bzones()
-`"`F={{"Let `+ find `F"`6start auto"}}
-f`A_,id`/`;data.order)do
-`=`;data.chains[id]`'`F[#`F+1]={`;data.packs[id][1]`6start`7id:match("^%a+")}`%
+`"`I={{"Let `- find `I"`9start auto"}}
+f`@_,id`1`3data.order)do
+`:`3data.chains[id]`'`I[#`I+1]={`3data.packs[id][1]`9start `Gid:match("^%a+")}`%
 `%
-`&`F
+`&`I
 `%
 `#`B`8s()
-`"`F={}
-f`A`8=1,(`;data.top `A40)-1 do `F[`8]={"Level`7`8`6`8`7`8}`%
-`&`F
+`"`I={}
+f`@`8=1,(`3data.top `@40)-1 do `I[`8]={"Level `G`8`9`8 `G`8}`%
+`&`I
 `%
-`#`B`l()
-`"L,`F=`),{}
-f`Ak,row`/L`$L.`l(40`b
-`F[k]={`.left(row),"go",row,"Go back f`Ait, `'for`4rest you `\."}
+`#`Bbehind()
+`"L,`I=`*,{}
+f`@k,row`1L`$L.behind(40`g
+`I[k]={`/left(row),"go",row,"Go back f`@it, `'for`+rest you `b."}
 `%
-`F[1]=`F[1]or{"Nothing`t`l you."}
-`&`F
+`I[1]=`I[1]or{"Nothing`vbehind you."}
+`&`I
 `%
-`#`B`r()
-`"L,`F=`),{}
-f`Ak,p`/L`$L.postponed(`b
-`F[k]={"Level`7p.`8 ..":`7p.`o,"go",p.quest,"It comes back by itself. Click to do it now anyway."}
+`#`B`t()
+`"L,`I=`*,{}
+f`@k,p`1L`$L.postponed(`g
+`I[k]={"Level `Gp.`8 ..": `Gp.name,"go",p.quest,"It comes back by itself. Click to do it now anyway."}
 `%
-`F[1]=`F[1]or{"Nothing`tput off."}
-`&`F
+`I[1]=`I[1]or{"Nothing`vput off."}
+`&`I
 `%
 `#`Bhelp()
-`"`F={}
-f`Ak,c`/`;Comm`Ds.`d`$`;Comm`Ds.`d(`b
-`F[k]={c[1].."  |cffc4b496`s c[2].."|r"`<`<,c[1].."\n`s c[2]}
+`"`I={}
+f`@k,c`1`3Comm`As.`j`$`3Comm`As.`j(`g
+`I[k]={c[1].."  |cffc4b496`Gc[2].."|r"`7`r,c[1].."\n`Gc[2]}
 `%
-`&`F
+`&`I
 `%
-`"STATES={now="now",can="can be `m now",`m="`m",na="`Hneeded",passed="no longer needed",`\="`\",
-blocked="needs a quest first",`M=""}
-`"COLOURS={now={1,0.91,0.64},can={0.95,0.92,0.84},`m={0.36,0.75,0.45},`\={0.88,0.58,0.23},
-`r={0.49,0.7,0.88}}
+`"STATES={now="now",can="can be done now",done="done",na="`Fneeded",passed="no longer needed",`b="`b",
+blocked="needs a quest first",`R=""}
+`"COLOURS={now={1,0.91,0.64},can={0.95,0.92,0.84},done={0.36,0.75,0.45},`b={0.88,0.58,0.23},
+`t={0.49,0.7,0.88}}
 `"`# make()
-`"f=`.`]("`+List")
-`1f,"SetFrameStrata`UHIGH")
-`1f`?",`E)
-`1f`?Wheel",`E)
-f`RWIDTH,`k*TALL+74)
-f:SetScale(`*`T)
-`>OnMouseWheel",`#(_,delta)`;safe(`.act,"scroll",-3*delta)`%)
-`>OnHide",`#()`.`M=nil `%)
-f`W=`.`Os(f)
-f`W`010,-10)
-f`W:SetWidth(WIDTH-20)
+`"f=`/`c("`-List")
+`4f,"SetFrameStrata`ZHIGH")
+`4f`>",`E)
+`4f`>Wheel",`E)
+f`WWIDTH,ROWS*TALL+74)
+f:SetScale(`(`Y)
+`=OnMouseWheel",`#(_,delta)`3safe(`/act,"scroll",-3*delta)`%)
+`=OnHide",`#()`/`R=`r `%)
+f`\=`/`Ks(f)
+f`\`210,-10)
+f`\:SetWidth(WIDTH-20)
 f.rows={}
-f`Ak=1,`k do
+f`@k=1,ROWS do
 `"y= -38-(k-1)*TALL
-`"r=`.`Y(f,"")
-r`036,y)
-r`RWIDTH-46,TALL-2)
-`{:SetWidth(WIDTH-56)
-`1`{,"SetJustifyH`ULEFT")
-`"c,mark=`.`Y(f`<,"tick")
-c`010,y-4)
-c`R22,22)
+`"r=`/`^(f,"")
+r`236,y)
+r`WWIDTH-46,TALL-2)
+r.text:SetWidth(WIDTH-56)
+`4r.text,"SetJustifyH`ZLEFT")
+`"c,mark=`/`^(f`7"tick")
+c`210,y-4)
+c`W22,22)
 r.check,r.mark,f.rows[k]=c,mark,r
 `%
 `"x=10
-f`A_,b`/{{"Up`Uscroll",-`k,48},{"Down`Uscroll",`k,52},{"Where I am`-`C",94},{"Menu`-`n",56},
-{"Close`U`S"`<,60}})do
-`"e=`.`Y(f,b[1],b[2]`<,b[3])
-e`Rb[4],24)
-e`uBOTTOMLEFT",x,8)
+f`@_,b`1{{"Up`Zscroll",-ROWS,48},{"Down`Zscroll",ROWS,52},{"Where I am`0`D",94},{"Menu`0menu",56},
+{"Close`Z`X"`760}})do
+`"e=`/`^(f,b[1],b[2]`7b[3])
+e`Wb[4],24)
+e`wBOTTOMLEFT",x,8)
 x=x+b[4]+5
 `%
-`=`f`G)=`c`'`G[#`G+1]="`+List"`%
-`.`d=f
+`:`l`J)=`h`'`J[#`J+1]="`-List"`%
+`/`j=f
 `&f
 `%
 `"`# anchor(f)
 f:ClearAllPoints()
-`"right,wide=`1`.frame,"GetRight"),`1UIParent,"GetWidth")
-`=`fright)=="number"`D `fwide)=="number"`D wide/`*`T-right<WIDTH+10`q
-f`uTOPRIGHT",`.frame,"TOPLEFT",-6,0)
+`"right,wide=`4`/frame,"GetRight"),`4UIParent,"GetWidth")
+`:`lright)=="number"`A `lwide)=="number"`A wide/`(`Y-right<WIDTH+10`o
+f`wTOPRIGHT",`/frame,"TOPLEFT",-6,0)
 else
-f`0`.frame,"TOPRIGHT",6,0)
+f`2`/frame,"TOPRIGHT",6,0)
 `%
 `%
-`# M.`h(`o)
-`"f,L=`.`d `Amake(),`)
-`"`C=(`o `A`.`M)=="`C"
-`=`o`q
-`.`M,`(=`o,0
-`=`C`$L`q
-`"_,`N=L.at()
-`(=(`N `A1)-4
+`# M.`m(name)
+`"f,L=`/`j `@make(),`*
+`"`D=(name `@`/`R)=="`D"
+`:name`o
+`/`R,`)=name,0
+`:`D`$L`o
+`"_,`S=L.at()
+`)=(`S `@1)-4
 `%
 anchor(f)
 f:Show()
-`1f,"Raise")
+`4f,"Raise")
 `%
-`o=`.`M
-`"`d=`H`C`$`hs[`o]()`Anil
-`"n=`d `D#`d `AL`$L.count()`A0
-`(=math.max(0,math.min(`(,n-`k))
-`"to=math.min(`k,n-`()
-`"got=`C`$to>0`$L.rows(`(+1,`(+to,{})
-`=got`$`Hgot[to*3-2]`'to=0 `%
-f`W:SetText((`C`$P.r`Fe()`D P.r`Fe()`W `ATITLES[`o])
-..(n>`k `D("  %d-%d of %d"):format(`(+1,`(+to,n)or""))
-f`Ak=1,`k do
-`"r,`[=f.rows[k],COLOURS.can
+name=`/`R
+`"`j=`F`D`$`ms[name]()`@`r
+`"n=`j `A#`j `@L`$L.count()`@0
+`)=math.max(0,math.min(`),n-ROWS))
+`"to=math.min(ROWS,n-`))
+`"got=`D`$to>0`$L.rows(`)+1,`)+to,{})
+`:got`$`Fgot[to*3-2]`'to=0 `%
+f`\:SetText((`D`$P.r`Ie()`A P.r`Ie()`\ `@TITLES[name])
+..(n>ROWS `A("  %d-%d of %d"):format(`)+1,`)+to,n)or""))
+f`@k=1,ROWS do
+`"r,`a=f.rows[k],COLOURS.can
 `"c=r.check
-r.`O`V,c.arg=nil`<`<`<;
-(k<=to`$r.Show `Ar.Hide)(r);
-(k<=to`$`C`$c.Show `Ac.Hide)(c)
-`=k<=to`$`C`q
+r.`K`[,c.arg=`r`7`r,`r;
+(k<=to`$r.Show `@r.Hide)(r);
+(k<=to`$`D`$c.Show `@c.Hide)(c)
+`:k<=to`$`D`o
 `"t,st,x=got[k*3-2],got[k*3-1],got[k*3]
-`"`O=st=="`r"`D"`8`7x `ASTATES[st]
-`"m=st=="blocked"`D P.inner.meta(x)
-`=m`$m[3]`'`O="needs`7m[3]`%
-`^t[T.TEXT],72-#`O).."  |cffc4b496`s `O .."|r")
-r.`O`V="go",t,t
+`"`K=st=="`t"`A"`8 `Gx `@STATES[st]
+`"m=st=="blocked"`A P.inner.meta(x)
+`:m`$m[3]`'`K="needs `Gm[3]`%
+`dt[T.TEXT],72-#`K).."  |cffc4b496`G`K .."|r")
+r.`K`[="go",t,t
 c.arg=t
-r.mark:SetTexture("Interface\\AddOns\\`+\\media\\`s(st=="`m"`D"here`ibox"))
-`[=COLOURS[st]`A`[
-else`=k<=to`q
-`"it=`d[`(+k]
-`^it[1],76))
-r.`O`V=it[2],it[3],it[4]
+r.mark:SetTexture("Interface\\AddOns\\`-\\media\\"..(st=="done"`A"here`qbox"))
+`a=COLOURS[st]`@`a
+else`:k<=to`o
+`"it=`j[`)+k]
+`dit[1],76))
+r.`K`[=it[2],it[3],it[4]
 `%
-`1`{,"SetTextColor",`[[1],`[[2],`[[3])
+`4r.text,"SetTextColor",`a[1],`a[2],`a[3])
 `%
 `%
-`# M.`n(owner)
-`=`fMenuUtil)~`c`A`f`K)~="`#"`'`&`.act("`h`U`n")`%
-`"lines,act=`hs.`n(),`.clicked
-`K(owner `AUIParent,`#(_,root)
-`1root,"CreateTitle`U`+")
-f`A_,it`/lines)do
-`"what={`O=it[2],arg=it[3]}
-`1root,"CreateButton",it[1],`#()act(what)`%)
+`# M.menu(owner)
+`:`lMenuUtil)~`h`@`l`Q)~="`#"`'`&`/act("`m`Zmenu")`%
+`"lines,act=`ms.menu(),`/clicked
+`Q(owner `@UIParent,`#(_,root)
+`4root,"CreateTitle`Z`-")
+f`@_,it`1lines)do
+`"what={`K=it[2],arg=it[3]}
+`4root,"CreateButton",it[1],`#()act(what)`%)
 `%
 `%)
 `%
 `# M.hint(t)
-`=`ft)=`c`'`&`.plain(t[T.TEXT]).."\nClick: go there. The box: tick `Auntick it by h`D."`%
-`"L=`;`I
-`"t=L`$`.`N`$L.current()
-return"`+`s(t `D"\n`s `.plain(L.`o(t))or"").."\nLeft click: show `Ahide`4`9\nRight click: `n\nDrag: move this `Y"
+`:`lt)=`h`'`&`/plain(t[T.TEXT]).."\nClick: go there. The box: tick `@untick it by h`A."`%
+`"L=`3`M
+`"t=L`$`/`S`$L.current()
+`y"`-"..(t `A"\n`G`/plain(L.name(t))or"").."\nLeft click: show `@hide`+`;\nRight click: menu\nDrag: move this `^"
 `%
-`"does={}
-`"`# `x(L)`&L`$P.`x`$P.r`Fe()`%
-`"`# `M()
-`=`H`.`N `'`.show(`E)`%
+`"`z={}
+`"`# `x(L)`&L`$P.`x`$P.r`Ie()`%
+`"`# `R()
+`:`F`/`S `'`/show(`E)`%
 `%
-`"`# `S()
-`=`.`d `'`.`d:Hide()`%
+`"`# `X()
+`:`/`j `'`/`j:Hide()`%
 `%
-`!toggle()`.show(`H`.`N)`%
-`!hide()`.show(false)`%
-`!`h`a
-`M()
-M.`h`a
+`!toggle()`/show(`F`/`S)`%
+`!hide()`/show(`i)`%
+`!`m`V
+`R()
+M.`m`V
 `%
-does.`S=`S
-`!scroll(by)`(=`(+by `%
-`!`n()M.`n(`.mini)`%
-`!`m()
-`"L=`)
-`=not(`3tick())`'`.`@ task to tick.")`%
+`z.`X=`X
+`!scroll(by)`)=`)+by `%
+`!menu()M.menu(`/mini)`%
+`!done()
+`"L=`*
+`:not(`5tick())`'`/`?`Ono task to tick.")`%
 `%
 `!skip()
-`"L=`)
-`=`3skip()`'`&`%
+`"L=`*
+`:`5skip()`'`&`%
 `"held=L`$select(2,L.current())
-`.`gheld `D"This one`t`m. Close`4`] `Awalk on.`iThere`tnothing to skip.")
+`/`?held `A"This one`vdone. Close`+`c `@walk on."or`Onothing to skip.")
 `%
 `!undo()
-`"L=`)
-`.told=nil
-`=not(`3undo())`'`.`@thing to take back.")`%
+`"L=`*
+`/told=`r
+`:not(`5undo())`'`/`?`Onothing to take back.")`%
 `%
 `!stop()
-`"L=`)
-`=L `'L.stop()`%
+`"L=`*
+`:L `'L.stop()`%
 `%
-`!go`a
-`"L=`)
-`=not(`3go`a)`'`.`g"That one`t`m al`x.")`%
+`!go`V
+`"L=`*
+`:not(`5go`V)`'`/`?"That one`vdone al`x.")`%
 `%
-`!tick`a
-`"L=`)
-`=arg`$`x(L)`'L.tick(arg,P.status`a~="`m")`%
+`!tick`V
+`"L=`*
+`:arg`$`x(L)`'L.tick(arg,P.status`V~="done")`%
 `%
 `!next()
-`M()
-`*`,=`E
-`=`;`I `'`;`I.start()`%
-`=`2 `'`2`z)`%
-`S()
+`R()
+`(`.=`E
+`:`3`M `'`3`M.start()`%
+`:`3`H `'`3`H`|)`%
+`X()
 `%
 `!here()
-`"L=`)
-`M()
-`.`g`3talk()`D"It`twritten in`4`]."or`Q.")
+`"L=`*
+`R()
+`/`?`5talk()`A"It`vwritten in`+`c."or`U.")
 `%
-`!yes()`5accept")`%
-`!no()`5decline")`%
+`!yes()`6accept")`%
+`!no()`6decline")`%
 `!suggest()
-`M()
-`=`v.off `'`&`%
-`"s=`5check",`E)
-`=`Hs `'`&`.`g"You are where you should be.")`%
-`v.seen=`E
-`5fill",s)
-`S()
+`R()
+`:`p.off `'`&`%
+`"s=`6check",`E)
+`:`Fs `'`&`/`?"You are where you should be.")`%
+`p.seen=`E
+`6fill",s)
+`X()
 `%
-`!`9(id)
-`=`5choose",id)`'`S()else `.`g"This character can`Hfollow that `9.")`%
+`!`;(id)
+`:`6choose",id)`'`X()else `/`?"This character can`Ffollow that `;.")`%
 `%
-`!comm`D(line)
-`;runComm`D(line)
-`S()
+`!comm`A(line)
+`3runComm`A(line)
+`X()
 `%
-`!`L()`;runComm`D("`L `s(`;char.`L `D"off`ion"))`%
-`!measure()`;runComm`D("perf `s(`;Perf`$`;Perf.on `D"off`ion"))`%
-`!known()`;`Z.known=`E `%
+`!`C()`3runComm`A("`C "..(`3char.`C `A"off`qon"))`%
+`!measure()`3runComm`A("perf "..(`3Perf`$`3Perf.on `A"off`qon"))`%
+`!known()`3`_.known=`E `%
 `!reload()
-`=ReloadUI `'ReloadUI()`%
+`:ReloadUI `'ReloadUI()`%
 `%
-`!noreload()`;Loader.reloadFor=nil `%
-`!`,()
-`*`,=`H`*`,
-`=`2 `'`2`z)`%
+`!noreload()`3Loader.reloadFor=`r `%
+`!ranks()`(ranks=`(ranks==`i `%
+`!notrain()`3char.trained.hid=`p.`8()`%
+`!`.()
+`(`.=`F`(`.
+`:`3`H `'`3`H`|)`%
 `%
-`!move`,()
-`M()
-`"A=`2
-`=A `'A`z)`%
-`"f=A`$`*`,`$A`y
-`=`Hf `'`&`.`@ `, on`4screen now.")`%
-`.`,Free=`H`.`,Free
-`1f,"SetMovable",`E)
-`1f,"SetClampedToScreen",`E)
-`1f,"SetDontSavePosition",`E)
-`1f`?",`.`,Free)
-`1f,"RegisterForDrag`ULeftButton")
-`>OnDragStart",`#(self)`1self,"StartMoving")`%)
-`>OnDragStop",`#(self)
-`1self,"StopMovingOrSizing")
-`.save(self,"`,")
+`!move`.()
+`R()
+`"A=`3`H
+`:A `'A`|)`%
+`"f=A`$`(`.`$A`{
+`:`Ff `'`&`/`?`Ono `. on`+screen now.")`%
+`/`.Free=`F`/`.Free
+`4f,"SetMovable",`E)
+`4f,"SetClampedToScreen",`E)
+`4f,"SetDontSavePosition",`E)
+`4f`>",`/`.Free)
+`4f,"RegisterForDrag`ZLeftButton")
+`=OnDragStart",`#(self)`4self,"StartMoving")`%)
+`=OnDragStop",`#(self)
+`4self,"StopMovingOrSizing")
+`/save(self,"`.")
 `%)
 `%
 `!lock()
-`*lock=`*lock~=`E
-`.`X
+`(lock=`(lock~=`E
+`/`]
 `%
-`!`T()
-`"was,at=num(`*`T,0.8,1.4,1),`;`Z.at
-`"to=`ewas*10+1.5)/10
-`=to>1.4 `'to=0.8 `%
-`*`T=to
-`=`fat)=`c`D num(at[3],0,0)`D num(at[4],0,0)`'at[3],at[4]=at[3]*was/to,at[4]*was/to `%
-`.`X
+`!`Y()
+`"was,at=num(`(`Y,0.8,1.4,1),`3`_.at
+`"to=`kwas*10+1.5)/10
+`:to>1.4 `'to=0.8 `%
+`(`Y=to
+`:`lat)=`h`A num(at[3],0,0)`A num(at[4],0,0)`'at[3],at[4]=at[3]*was/to,at[4]*was/to `%
+`/`]
 `%
-`!`J()
-`"to=`enum(`*`J,0,1,0.9)*10+0.5)-2
-`*`J=to<0`$1 `Ato/10
-`.`X
+`!`N()
+`"to=`knum(`(`N,0,1,0.9)*10+0.5)-2
+`(`N=to<0`$1 `@to/10
+`/`]
 `%
 `!fade()
-`*fade=`*fade~=`E
-`.`X
+`(fade=`(fade~=`E
+`/`]
 `%
-`!`:()
-`*`:.hide=`*`:.hide~=`E
-`.place()
+`!marks()`(marks=`(marks==`i `%
+`!mark()
+`:`3`s `'`3`s.mute()`%
+`%
+`!plates(on)
+`(platesAsked=`E
+`:`F`3`s `'`&`%
+`3`s.turn(on)
+`:on`$`p.combat()`'`/`?"The`e come when`+fight`vover.")`%
+`%
+`!`<()
+`(`<.hide=`(`<.hide~=`E
+`/place()
 `%
 `!reset()
-`"s,db=`;`Z,`;db
-s.at,s.w,s.h,s.`,=nil`<`<`<
-`w`T,`w`J,`w`:.angle,`w`:.hide,`.`,Free=1`<,200,false`<
-`M()
-`.`X
-`.place()
-`=`2`$`2`y`q
-`2.anchor("TOP",0,-120)
-`1`2`y`?",false)
+`"s,db=`3`_,`3db
+s.at,s.w,s.h,s.`.=`r`7`r,`r
+`u`Y,`u`N,`u`<.angle,`u`<.hide,`/`.Free=1`7200,`i,`r
+`R()
+`/`]
+`/place()
+`:`3`H`$`3`H`{`o
+`3`H.anchor("TOP",0,-120)
+`4`3`H`{`>",`i)
 `%
 `%
-`# M.act(`O,arg)
-`=`Hdoes[`O]`'`&`%
-does[`O]`a
-`.refresh()
-`=`.`M`$`O~="`h"`'M.`h()`%
+`# M.act(`K,arg)
+`:`K=="bars"then
+`3Trainer.`z`V
+else`:`z[`K]then
+`z[`K]`V
+else
+`y
+`%
+`/refresh()
+`:`/`R`$`K~="`m"`'M.`m()`%
 `%
 ]==]

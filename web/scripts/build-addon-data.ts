@@ -151,6 +151,8 @@ export interface QuestMeta {
   /** Who gives it and who takes it: "n" + NPC id or "o" + object id. Not in the quest's row: see `npcsOf`. */
   givers?: string[];
   enders?: string[];
+  /** Who is killed or drops something for it. Not in the quest's row: see `mobsOf`. */
+  mobs?: number[];
 }
 
 export interface AddonData {
@@ -249,6 +251,57 @@ export function placeOf(a: Extract<Action, { type: "fp" | "vendor" | "trainer" |
   return undefined;
 }
 
+/** Class abilities, not a profession: the game can prove the visit, so it becomes a task of its own. */
+export function isClassTraining(a: Action): boolean {
+  return a.type === "trainer" || (a.type === "train" && a.spellId == null)
+    ? !/\b(First Aid|Cooking|Fishing|Herbalism|Skinning|Mining|Alchemy|Blacksmithing|Enchanting|Engineering|Leatherworking|Tailoring|Riding|weapon)/i.test("label" in a ? (a.label ?? "") : "")
+    : false;
+}
+
+/** A Horde class trainer. */
+export interface TrainerSpot {
+  id: number;
+  cls: string;
+  name: string;
+  map: number;
+  x: number;
+  y: number;
+}
+
+const CLASS_TRAINER = /^(Warrior|Hunter|Rogue|Priest|Shaman|Mage|Warlock|Druid|Paladin) Trainer$/;
+/** How far from the stop, in percent of the map, a trainer still belongs to the same town. */
+const TOWN = 15;
+
+/** The Horde's class trainers, from the quest DB. */
+export function classTrainers(db: Pick<QuestDb, "npcs" | "zones">): TrainerSpot[] {
+  const out: TrainerSpot[] = [];
+  for (const [id, n] of Object.entries(db.npcs ?? {})) {
+    const npc = n as { name?: string; sub?: string; friendly?: string; services?: string[]; spawns?: Record<string, [number, number][]> };
+    const cls = CLASS_TRAINER.exec(npc.sub ?? "")?.[1];
+    if (!cls || !npc.name || !npc.friendly?.includes("H") || !npc.services?.includes("trainer")) continue;
+    for (const [zone, at] of Object.entries(npc.spawns ?? {})) {
+      const map = db.zones[zone]?.uiMapId;
+      if (map && at[0]) out.push({ id: Number(id), cls, name: npc.name, map, x: round2(at[0][0]), y: round2(at[0][1]) });
+    }
+  }
+  return out.sort((a, b) => a.id - b.id || a.map - b.map);
+}
+
+/** The nearest trainer of each class around a place, as one text: "Warrior:3153:Frang:1411:42.89:69.44;…". In a city, anywhere in it. */
+export function trainersAt(at: { mapId: number; x: number; y: number } | undefined, trainers: readonly TrainerSpot[]): string | undefined {
+  if (!at) return undefined;
+  const best = new Map<string, { t: TrainerSpot; d: number }>();
+  for (const t of trainers) {
+    if (t.map !== at.mapId) continue;
+    const d = Math.hypot(t.x - at.x, t.y - at.y);
+    if (d > TOWN && !CITY_MAPS.has(t.map)) continue;
+    const b = best.get(t.cls);
+    if (!b || d < b.d) best.set(t.cls, { t, d });
+  }
+  if (!best.size) return undefined;
+  return [...best.values()].map(({ t }) => t).sort((a, b) => (a.cls < b.cls ? -1 : 1)).map((t) => [t.cls, t.id, t.name, t.map, t.x, t.y].join(":")).join(";");
+}
+
 /** Lua action code and arguments; `undefined` for actions with no meaning in game (links, raw commands). */
 export function encodeAction(a: Action, step?: Pick<Step, "actions" | "text">): AddonAction | undefined {
   switch (a.type) {
@@ -268,9 +321,9 @@ export function encodeAction(a: Action, step?: Pick<Step, "actions" | "text">): 
       return place ? [TRAVEL_CODE[a.type], place] : [TRAVEL_CODE[a.type]];
     }
     case "trainer":
-      return ["R"];
+      return isClassTraining(a) ? ["L"] : ["R"];
     case "train":
-      return ["R", a.spellId];
+      return isClassTraining(a) ? ["L"] : ["R", a.spellId];
     case "vendor":
       return ["V"];
     case "xp":
@@ -627,7 +680,7 @@ function stepText(step: Step, segs: readonly Segment[], quests: QuestLookup, war
 }
 
 /** One site step → its tasks (+ the step's heading / notes / flags). */
-export function unbatchStep(step: Step, quests: QuestLookup, warnings: string[]): { head?: StepHead; tasks: AddonTask[] } {
+export function unbatchStep(step: Step, quests: QuestLookup, warnings: string[], trainers: readonly TrainerSpot[] = []): { head?: StepHead; tasks: AddonTask[] } {
   const segs = segmentsOf(step);
   const text = stepText(step, segs, quests, warnings);
   const plain = text.texts.map((t) => (typeof t === "string" ? t : t.map((l) => l.t).join("\n")));
@@ -660,17 +713,58 @@ export function unbatchStep(step: Step, quests: QuestLookup, warnings: string[])
     if (typeof sim === "number") t.sim = round2(sim);
     return t;
   });
-  return { head: stepHead(step, text.heading, text.notes), tasks };
+  return { head: stepHead(step, text.heading, text.notes), tasks: splitTraining(tasks, segs, trainers) };
 }
 
-export function packFromGuide(guide: Guide, quests: QuestLookup, warnings: string[]): AddonPack {
+/**
+ * Training is a task of its own, right after the stop it was written on (before it when the player flies off from there): a
+ * stop is done with its quests, and the training went with it. It knows the trainers of the place, unless the step names one.
+ */
+function splitTraining(tasks: readonly AddonTask[], segs: readonly Segment[], trainers: readonly TrainerSpot[]): AddonTask[] {
+  const out: AddonTask[] = [];
+  const now = new Map<AddonTask, number>();
+  let place: { mapId: number; x: number; y: number } | undefined;
+  tasks.forEach((t, i) => {
+    if (t.map != null) place = { mapId: t.map, x: t.x!, y: t.y! };
+    const k = t.actions.findIndex((a) => a[0] === "L");
+    if (k < 0) {
+      out.push(t);
+      return;
+    }
+    const filter = t.actionFilters?.[k];
+    const source = segs[i]!.actions.find(isClassTraining);
+    const label = source && "label" in source ? (source.label ?? "") : "";
+    const named = /^Train at /.test(label) && t.map != null;
+    const spots = named ? undefined : trainersAt(place, trainers);
+    const action: AddonAction = spots ? ["L", spots] : ["L"];
+    if (t.actions.every((a) => a[0] === "L")) {
+      out.push({ ...t, actions: [action], actionFilters: filter ? [filter] : undefined });
+      return;
+    }
+    const keep = t.actions.map((_, n) => n).filter((n) => t.actions[n]![0] !== "L");
+    const rest: AddonTask = { ...t, actions: keep.map((n) => t.actions[n]!), actionFilters: t.actionFilters && keep.some((n) => t.actionFilters![n]) ? keep.map((n) => t.actionFilters![n]) : undefined };
+    const train: AddonTask = { ...t, kind: "stop", actions: [spots ? ["L", spots, 1] : ["L", 0, 1]], text: "", deps: [], actionFilters: filter ? [filter] : undefined };
+    now.set(train, -1);
+    if (rest.actions.some((a) => a[0] === "Y" || a[0] === "S")) out.push(train, rest);
+    else out.push(rest, train);
+  });
+  if (out.length === tasks.length) return out;
+  // Their places in the step have moved.
+  const at = new Map<number, number>();
+  out.forEach((t, i) => {
+    if (!now.has(t)) at.set(t.idx, i + 1);
+  });
+  return out.map((t, i) => ({ ...t, idx: i + 1, deps: t.deps.map((d) => at.get(d)!) }));
+}
+
+export function packFromGuide(guide: Guide, quests: QuestLookup, warnings: string[], trainers: readonly TrainerSpot[] = []): AddonPack {
   if (guide.filter?.any.length) throw new Error(`${guide.slug}: a filter on the whole guide has no encoding in the addon`);
   const steps: Record<string, StepHead> = {};
   const notes: Record<string, StepNotes> = {};
   const tasks: AddonTask[] = [];
   for (const step of guide.steps) {
     if (!routesOf(step).includes("balanced")) continue;
-    const r = unbatchStep(step, quests, warnings);
+    const r = unbatchStep(step, quests, warnings, trainers);
     if (r.head) steps[step.id] = r.head;
     const n = stepNotes(step);
     if (n) notes[step.id] = n;
@@ -686,7 +780,7 @@ export function packFromGuide(guide: Guide, quests: QuestLookup, warnings: strin
 
 type DbQuest = QuestDb["quests"][string];
 
-export function questMeta(id: number, q: DbQuest | undefined): QuestMeta {
+export function questMeta(id: number, q: DbQuest | undefined, items: QuestDb["items"] = {}): QuestMeta {
   const m: QuestMeta = { id };
   if (!q) return m;
   if (typeof q.level === "number") m.level = q.level;
@@ -701,6 +795,9 @@ export function questMeta(id: number, q: DbQuest | undefined): QuestMeta {
   const enders = who(q.end);
   if (givers.length) m.givers = givers;
   if (enders.length) m.enders = enders;
+  const mobs = new Set((q.objectives?.creatures ?? []).map((c) => c.id));
+  for (const it of q.objectives?.items ?? []) for (const id of (items[String(it.id)]?.npcDrops ?? []).slice(0, 8)) mobs.add(id);
+  if (mobs.size) m.mobs = [...mobs].sort((a, b) => a - b);
   return m;
 }
 
@@ -719,6 +816,23 @@ export function npcsOf(pack: AddonPack, quests: readonly QuestMeta[]): string | 
     }
   }
   return out.size ? ` ${[...out].map(([who, what]) => who + [...what].join("")).join(" ")} ` : undefined;
+}
+
+/**
+ * Which monsters the quests of this guide are about, as one text: " ow:2f2 ox:2es,4d " is quest and ids in base 36, ids
+ * ascending and each as what it is more than the one before. For the markers over them. All of a quest together: our
+ * objective numbers and the game's need not agree.
+ */
+export function mobsOf(pack: AddonPack, quests: readonly QuestMeta[]): string | undefined {
+  const byId = new Map(quests.map((q) => [q.id, q]));
+  const out = new Map<number, string>();
+  for (const t of pack.tasks) {
+    for (const a of t.actions) {
+      const mobs = a[0] === "C" ? byId.get(a[1] as number)?.mobs : undefined;
+      if (mobs) out.set(a[1] as number, mobs.map((id, i) => (id - (mobs[i - 1] ?? 0)).toString(36)).join(","));
+    }
+  }
+  return out.size ? ` ${[...out].map(([q, ids]) => `${q.toString(36)}:${ids}`).join(" ")} ` : undefined;
 }
 
 /** Quest facts for the unbatcher from the DB rows and the site's QuestInfo (giver and objective names). */
@@ -817,8 +931,9 @@ export function buildAddonData(guides: readonly Guide[], db: QuestDb, starts: Re
   const questIds = new Set<number>();
   for (const id of ADDON_PACKS) for (const s of bySlug.get(id)!.steps) for (const a of s.actions) if (questIdOf(a) != null) questIds.add(questIdOf(a)!);
   const lookup = questLookup(db, buildQuests(db, questIds));
-  const packs = ADDON_PACKS.map((id) => packFromGuide(bySlug.get(id)!, lookup, warnings));
-  const quests = taskQuestIds(packs).map((id) => questMeta(id, db.quests[String(id)]));
+  const trainers = classTrainers(db);
+  const packs = ADDON_PACKS.map((id) => packFromGuide(bySlug.get(id)!, lookup, warnings, trainers));
+  const quests = taskQuestIds(packs).map((id) => questMeta(id, db.quests[String(id)], db.items));
   for (const q of quests) if (!q.name) warnings.push(`quest: ${q.id} is not in the quest DB`);
   const dungeons: Record<string, DungeonMeta> = {};
   for (const id of ADDON_PACKS) {
@@ -1038,6 +1153,11 @@ export function packLua(pack: AddonPack, quests: readonly QuestMeta[] = []): str
     L.push("    -- Who gives (a) and takes (t) which quest; n NPC, o object.");
     L.push(`    npcs = ${luaString(npcs)},`);
   }
+  const mobs = mobsOf(pack, quests);
+  if (mobs) {
+    L.push("    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.");
+    L.push(`    mobs = ${luaString(mobs)},`);
+  }
   L.push("    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.");
   L.push("    steps = {");
   L.push(...heads);
@@ -1235,8 +1355,13 @@ export const CODE_TEXTS = [
   ["ForeverGuide_Nav/ArrowRare.lua", "ForeverGuide_Nav/ArrowText.lua", "arrowText"],
   ["ForeverGuide_Planner/Plan.lua", "ForeverGuide_Planner/PlanText.lua", "planText"],
   ["ForeverGuide_Planner/Rare.lua", "ForeverGuide_Planner/RareText.lua", "plannerText"],
+  ["ForeverGuide_Planner/Trip.lua", "ForeverGuide_Planner/TripText.lua", "tripText"],
+  ["ForeverGuide_UI/Card.lua", "ForeverGuide_UI/CardText.lua", "cardText"],
   ["ForeverGuide_UI/Frame.lua", "ForeverGuide_UI/FrameText.lua", "frameText"],
   ["ForeverGuide_UI/View.lua", "ForeverGuide_UI/ViewText.lua", "viewText"],
+  ["ForeverGuide_Train/Train.lua", "ForeverGuide_Train/TrainText.lua", "trainText"],
+  ["ForeverGuide_UI/Goals.lua", "ForeverGuide_UI/GoalsText.lua", "goalsText"],
+  ["ForeverGuide_Marks/MarksRare.lua", "ForeverGuide_Marks/MarksText.lua", "marksText"],
   ["ForeverGuide_UI/Panel.lua", "ForeverGuide_UI/PanelText.lua", "panelText"],
 ] as const;
 
@@ -1320,6 +1445,9 @@ function checkToc(toc: string): string[] {
   return JSON.stringify(listed) === JSON.stringify(["Data\\Index.lua"]) ? [] : ["ForeverGuide.toc must list Data\\Index.lua and no other Data file"];
 }
 
+/** Tasks in one guide above which the build says so. From 20 on a guide has about 100; a starting zone has 200, of which a character sees 150. */
+const BIG_GUIDE = 210;
+
 function main(argv: string[]): number {
   const i = argv.indexOf("--data");
   const dataDir = i >= 0 && argv[i + 1] ? resolve(argv[i + 1]!) : undefined;
@@ -1341,6 +1469,10 @@ function main(argv: string[]): number {
     for (const w of data.warnings) byKind.set(w.split(":")[0]!, (byKind.get(w.split(":")[0]!) ?? 0) + 1);
     if (byKind.size) console.log(`[addon-data] warnings: ${[...byKind].map(([k, n]) => `${k} ${n}`).join(", ")} (text: a task got text built from its actions; text-order: lines matched by name)`);
     const counts = data.packs.map((p) => `${p.id} ${p.tasks.length}`).join(", ");
+    // A guide is in memory whole, and the next one waits beside it for its last steps: the big ones are what puts the addon
+    // over its memory budget (docs/FOREVER_GUIDE_ADDON_PLAN.md §9, addon/ForeverGuide/tests/perf.lua).
+    const big = data.packs.filter((p) => p.tasks.length > BIG_GUIDE).map((p) => `${p.id} ${p.tasks.length}`);
+    if (big.length) console.log(`[addon-data] guides of more than ${BIG_GUIDE} tasks, to split when their route is next reworked: ${big.join(", ")}`);
     const problems = checkToc(mainToc);
     if (check) {
       problems.push(...staleFiles(ADDON_ROOT, files));

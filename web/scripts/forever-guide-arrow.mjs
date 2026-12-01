@@ -4,6 +4,7 @@
  * dark outline:
  *   addon/ForeverGuide/media/arrow.tga   points straight up
  *   addon/ForeverGuide/media/here.tga    check mark, shown on arrival
+ *   addon/ForeverGuide/media/mark.tga    points down, over the NPCs and monsters of the step
  * and, in colour, for the window:
  *   addon/ForeverGuide/media/grip.tga     the corner that resizes it (16×16)
  *   addon/ForeverGuide/media/box.tga      an empty check box (16×16)
@@ -36,6 +37,13 @@ const CHECK = [
   [0.74, 0.2],
   [0.86, 0.32],
   [0.43, 0.8],
+];
+// The marker over a head.
+const MARK = [
+  [0.5, 0.84],
+  [0.12, 0.3],
+  [0.5, 0.42],
+  [0.88, 0.3],
 ];
 const OUTLINE = 0.03; // outline width in unit coordinates
 
@@ -140,7 +148,7 @@ function box(x, y) {
 }
 
 function main() {
-  for (const [name, shape] of [["arrow", INNER], ["here", CHECK]]) {
+  for (const [name, shape] of [["arrow", INNER], ["here", CHECK], ["mark", MARK]]) {
     const out = join(repo, `addon/ForeverGuide/media/${name}.tga`);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, render(shape));

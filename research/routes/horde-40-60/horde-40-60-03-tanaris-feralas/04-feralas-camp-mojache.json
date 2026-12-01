@@ -1,0 +1,812 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-03-tanaris-feralas",
+ "title": "Feralas: Camp Mojache",
+ "steps": [
+  {
+   "id": "h4060:feralas:fp-mojache",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Camp Mojache (level ~46.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shyn (75.4, 44.4): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Witch Doctor Uzer'i (74.4, 43.4): turn in On the Other Side. Leave A Strange Request: it goes to Orgrimmar and back."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rok Orhan (75.8, 43.6): turn in A Threat in Feralas. Accept The Ogres of Feralas."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Orwin Gizzmick (75.7, 44.3): accept Gordunni Cobalt."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krueg Skullsplitter (75.9, 42.7): accept A New Cloak's Sheen."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hadoken Swiftstrider (74.9, 42.5): accept War on the Woodpaw."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jangdor Swiftstrider (74.4, 42.9): accept The Mark of Quality."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.45,
+      "y": 44.36,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Camp Mojache flight path from Shyn",
+     "place": "Camp Mojache"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 74.42,
+      "y": 43.36,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95033,
+     "label": "On the Other Side"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.8,
+      "y": 43.58,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2981,
+     "label": "A Threat in Feralas"
+    },
+    {
+     "type": "accept",
+     "questId": 2975,
+     "label": "The Ogres of Feralas"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.7,
+      "y": 44.31,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 2987,
+     "label": "Gordunni Cobalt"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.94,
+      "y": 42.74,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 2973,
+     "label": "A New Cloak's Sheen"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 74.91,
+      "y": 42.46,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 2862,
+     "label": "War on the Woodpaw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 74.43,
+      "y": 42.91,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 2822,
+     "label": "The Mark of Quality"
+    }
+   ],
+   "conditions": [],
+   "professionHooks": [
+    {
+     "profession": "Cooking",
+     "itemId": 12203,
+     "itemName": "Red Wolf Meat",
+     "qty": 40,
+     "skillTarget": 215,
+     "npc": {
+      "id": 8145,
+      "name": "Sheendra Tallgrass",
+      "zone": "Feralas",
+      "x": 74.5,
+      "y": 42.7,
+      "mapId": 1444
+     },
+     "note": "Keep Red Wolf Meat from Longtooth Runner (Feralas, lvl 40-41) for Hot Wolf Ribs. Buy Recipe: Hot Wolf Ribs from Sheendra Tallgrass (Feralas 74.5, 42.7) for 50s. Recipe learnable at 175; every craft gives a point until 215 (about 40 crafts). Feralas/Hinterlands/Desolace wolves; Sheendra is in Camp Mojache.",
+     "sources": [
+      {
+       "url": "https://theforeverguides.com/professions/cooking-recipes/",
+       "label": "Forever Guides: Cooking recipes (client-datamined vendor lists)"
+      },
+      {
+       "url": "https://wowfdb.com/professions/cooking/recipes/",
+       "label": "WoW Forever DB: Cooking recipes (client build 1.60.1.71037)"
+      },
+      {
+       "url": "https://github.com/Questie/Questie/blob/master/Database/Classic/classicItemDB.lua",
+       "label": "QuestieDB classicItemDB (GitHub)"
+      },
+      {
+       "url": "https://github.com/Questie/Questie/blob/master/Database/Classic/classicNpcDB.lua",
+       "label": "QuestieDB classicNpcDB (GitHub)"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=12203",
+       "label": "Wowhead Classic item"
+      },
+      {
+       "url": "https://wowfdb.com/zones/feralas/map/",
+       "label": "WoW Forever DB zone map (NPC positions)"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/npc=8145",
+       "label": "Wowhead Classic NPC"
+      },
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/tree/sentinel/professions/research/professions",
+       "label": "Project Forever research: professions (Sentinel)"
+      }
+     ],
+     "verified": true
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95033",
+     "label": "Wowhead quest 95033 (On the Other Side)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2981",
+     "label": "Wowhead quest 2981 (A Threat in Feralas)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2975",
+     "label": "Wowhead quest 2975 (The Ogres of Feralas)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2987",
+     "label": "Wowhead quest 2987 (Gordunni Cobalt)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2973",
+     "label": "Wowhead quest 2973 (A New Cloak's Sheen)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2862",
+     "label": "Wowhead quest 2862 (War on the Woodpaw)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2822",
+     "label": "Wowhead quest 2822 (The Mark of Quality)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:feralas:c2975",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 8, the Gordunni Outpost, north-east (75-81, 26-35), level ~46.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Ogres of Feralas: 10 Ogres (40-41), 10 Ogre-Magi (41-42), 5 Brutes (42-43)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gordunni Cobalt: use the shovel on 12 blue-glowing mounds, 75-81, 29-35."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A scroll lies behind the cauldron (74.5, 27.9): use it and accept The Gordunni Scroll."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 77.5,
+      "y": 31,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2975,
+     "label": "The Ogres of Feralas"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 78,
+      "y": 32,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2987,
+     "label": "Gordunni Cobalt"
+    },
+    {
+     "type": "accept",
+     "questId": 2978,
+     "label": "The Gordunni Scroll"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 74.52,
+      "y": 27.9,
+      "zone": "Feralas",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2975",
+     "label": "Wowhead quest 2975 (The Ogres of Feralas)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2987",
+     "label": "Wowhead quest 2987 (Gordunni Cobalt)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:feralas:c2862",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 9, the gnolls and the Sprite Darters west of the village (65-76, 36-55), level ~46.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "War on the Woodpaw: 10 manes from any Woodpaw gnoll (40-43)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A New Cloak's Sheen: 10 wings from Sprite Darters (43-45), 65-70, 46-49."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 73,
+      "y": 48,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2862,
+     "label": "War on the Woodpaw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 67.5,
+      "y": 47.5,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2973,
+     "label": "A New Cloak's Sheen"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2862",
+     "label": "Wowhead quest 2862 (War on the Woodpaw)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2973",
+     "label": "Wowhead quest 2973 (A New Cloak's Sheen)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:feralas:t2862",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 9, Camp Mojache (level ~46.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hadoken Swiftstrider (74.9, 42.5): turn in War on the Woodpaw. Accept Alpha Strike."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rok Orhan (75.8, 43.6): turn in The Ogres of Feralas, The Gordunni Scroll. Accept The Ogres of Feralas, Dark Ceremony."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Orwin Gizzmick (75.7, 44.3): turn in Gordunni Cobalt."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krueg Skullsplitter (75.9, 42.7): turn in A New Cloak's Sheen. Accept A Grim Discovery."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 74.91,
+      "y": 42.46,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2862,
+     "label": "War on the Woodpaw"
+    },
+    {
+     "type": "accept",
+     "questId": 2863,
+     "label": "Alpha Strike"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.8,
+      "y": 43.58,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2975,
+     "label": "The Ogres of Feralas"
+    },
+    {
+     "type": "turnin",
+     "questId": 2978,
+     "label": "The Gordunni Scroll"
+    },
+    {
+     "type": "accept",
+     "questId": 2980,
+     "label": "The Ogres of Feralas"
+    },
+    {
+     "type": "accept",
+     "questId": 2979,
+     "label": "Dark Ceremony"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.7,
+      "y": 44.31,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2987,
+     "label": "Gordunni Cobalt"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.94,
+      "y": 42.74,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2973,
+     "label": "A New Cloak's Sheen"
+    },
+    {
+     "type": "accept",
+     "questId": 2974,
+     "label": "A Grim Discovery"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2862",
+     "label": "Wowhead quest 2862 (War on the Woodpaw)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2863",
+     "label": "Wowhead quest 2863 (Alpha Strike)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2975",
+     "label": "Wowhead quest 2975 (The Ogres of Feralas)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2978",
+     "label": "Wowhead quest 2978 (The Gordunni Scroll)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2980",
+     "label": "Wowhead quest 2980 (The Ogres of Feralas)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2979",
+     "label": "Wowhead quest 2979 (Dark Ceremony)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2987",
+     "label": "Wowhead quest 2987 (Gordunni Cobalt)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2973",
+     "label": "Wowhead quest 2973 (A New Cloak's Sheen)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2974",
+     "label": "Wowhead quest 2974 (A Grim Discovery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:feralas:c2863",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 10, south and west: Alphas and Grimtotem (65-75, 38-57), level ~46.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Grim Discovery: 20 horns from Grimtotem (41-44), 66-70, 38-48."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Alpha Strike, a one hour timer: 5 Woodpaw Alphas (43-44), 65-75, 52-57. Do it last and go straight back."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 68,
+      "y": 43,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2974,
+     "label": "A Grim Discovery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 71,
+      "y": 55,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2863,
+     "label": "Alpha Strike"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2974",
+     "label": "Wowhead quest 2974 (A Grim Discovery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2863",
+     "label": "Wowhead quest 2863 (Alpha Strike)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:feralas:t2863",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 10, Camp Mojache (level ~46.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hadoken Swiftstrider (74.9, 42.5): turn in Alpha Strike. Accept Woodpaw Investigation."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krueg Skullsplitter (75.9, 42.7): turn in A Grim Discovery. Accept A Grim Discovery. It goes to Orgrimmar, in the next guide."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 74.91,
+      "y": 42.46,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2863,
+     "label": "Alpha Strike"
+    },
+    {
+     "type": "accept",
+     "questId": 2902,
+     "label": "Woodpaw Investigation"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.94,
+      "y": 42.74,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2974,
+     "label": "A Grim Discovery"
+    },
+    {
+     "type": "accept",
+     "questId": 2976,
+     "label": "A Grim Discovery"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2863",
+     "label": "Wowhead quest 2863 (Alpha Strike)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2902",
+     "label": "Wowhead quest 2902 (Woodpaw Investigation)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2974",
+     "label": "Wowhead quest 2974 (A Grim Discovery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2976",
+     "label": "Wowhead quest 2976 (A Grim Discovery)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  }
+ ]
+}

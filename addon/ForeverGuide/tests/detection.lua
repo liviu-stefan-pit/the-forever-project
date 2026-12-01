@@ -201,7 +201,7 @@ end
 local RACES = { Orc = "durotar-1-12", Troll = "durotar-1-12", Tauren = "mulgore-1-12", Scourge = "tirisfal-1-12", Skyborne = "zephras-isle" }
 local ORDER = { "Orc", "Troll", "Tauren", "Scourge", "Skyborne" }
 local STARTS = { "durotar-1-12", "mulgore-1-12", "tirisfal-1-12", "zephras-isle" }
-local LAST = "horde-20-40-07-swamp-riverglades"
+local LAST = "horde-40-60-09-wrapup"
 local lastArrival = load(LAST).tasks[1][1]
 local SOUTH = "barrens-12-20:117" -- the arrival step from Durotar
 local durotarStep = load("durotar-1-12").tasks[60][1]
@@ -383,17 +383,17 @@ local function none()
     cmd("status")
     cmd("guide barrens")
     is(route(), nil, "nor can one be chosen")
-    for _, level in ipairs({ 40, 47, 60 }) do
+    for _, level in ipairs({ 60 }) do
         login({ level = level, done = old })
-        check(kind() == "end" and pending().url:find(D.handoff, 1, true) ~= nil and route() == nil and dataModules() == 0,
+        check(kind() == "end" and pending().url == NS.Progress.handoffURL() and route() == nil and dataModules() == 0,
             "level " .. level .. ": the hand-off, nothing is loaded")
     end
     cmd("status")
-    check(said(D.handoff), "/fg status says where it goes on")
-    cmd("guide swamp")
+    check(said("theforeverproject.app"), "/fg status names the website")
+    cmd("guide silithus")
     is(route(), LAST, "a guide can still be chosen")
-    login({ level = 41, saved = { sure = true, cursor = { pack = LAST, step = lastArrival, idx = 1 } } })
-    is(route(), LAST, "who is in the last guide at 40 finishes it")
+    login({ level = 60, saved = { sure = true, cursor = { pack = LAST, step = lastArrival, idx = 1 } } })
+    is(route(), LAST, "who is in the last guide at 60 finishes it")
     login({ race = "Human", level = 5 })
     W.faction = nil
     check(route() == nil and pending() == nil, "an unknown race has no start and no error")
@@ -455,8 +455,8 @@ local function changes()
     check(kind() == "ahead" and pending().text:find("are grey", 1, true) ~= nil, "most of what is left is grey")
     cmd("suggest yes")
     check(route() == BARRENS and (NS.Progress.current()[11] or 0) >= 18, "accepted: on at the steps for the level")
-    at(42, LAST, lastArrival)
-    is(kind(), "end", "far above the last guide: the hand-off")
+    at(60, LAST, lastArrival)
+    check(kind() ~= "end", "nobody is sent away from the last guide")
 
     -- Another starting zone
     at(5, "durotar-1-12", durotarStep, { map = D.maps["mulgore-1-12"] })
@@ -591,7 +591,7 @@ local function api()
     check(heard and heard.kind == "ahead" and heard.act and heard.text, "a listener gets the suggestion")
     check(#chat == 0, "... and chat does not")
     local o = NS.Suggest.options()
-    check(#o == 13 and o[1].mine and o[1].guide == "durotar-1-12" and not o[13].mine, "options: all 13 guides, this character's line first")
+    check(#o == 22 and o[1].mine and o[1].guide == "durotar-1-12" and not o[22].mine, "options: all 22 guides, this character's line first")
     check(NS.Suggest.choose("nonsense") == false, "a guide that does not exist cannot be chosen")
     local guide = heard.guide
     check(NS.Suggest.accept() == true and pending() == nil and gone == 1, "accepted: it is gone, and the listener knows")

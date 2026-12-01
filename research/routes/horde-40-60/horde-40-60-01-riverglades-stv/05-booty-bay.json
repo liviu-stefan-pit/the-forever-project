@@ -10,91 +10,49 @@
     {
      "segments": [
       {
-       "t": "Ride or fly to Booty Bay."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "zone",
-     "label": "Ride or fly to Booty Bay."
-    }
-   ],
-   "conditions": [],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "horde-20-40:turnin-1116",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Optional, with 10 Specks of Dream Dust:"
+       "t": "Town stop 7, Booty Bay (level ~41.1):"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Krazek (26.9, 77.2): turn in Dream Dust in the Swamp. Accept Rumors for Kravel."
+       "t": "First Mate Crazz (28.1, 76.2): accept The Bloodsail Buccaneers."
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 26.95,
-      "y": 77.21,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
     },
-    {
-     "type": "turnin",
-     "questId": 1116,
-     "label": "Dream Dust in the Swamp"
-    },
-    {
-     "type": "accept",
-     "questId": 1117,
-     "label": "Rumors for Kravel"
-    }
-   ],
-   "conditions": [],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-35-40-plan.md",
-     "label": "Shared 35-40 route plan 2026-11-30 (research pass, not play-tested yet)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a595",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Accept: The Bloodsail Buccaneers"
+       "t": "\"Sea Wolf\" MacKinley (27.8, 77.1): accept Scaring Shaky, Stoley's Debt. Stoley's Debt goes to Tanaris, two guides on."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kebok (27.0, 77.1): accept Skullsplitter Tusks."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Crank Fizzlebub (27.1, 77.2): accept Venture Company Mining, Zanzil's Secret."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Privateer Bloads (26.8, 76.4): accept Akiris by the Bundle."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Whiskey Slim (27.1, 77.5): accept Whiskey Slim's Lost Grog. You pick the bottles up in the Hinterlands, at about 49."
       }
      ]
     }
@@ -105,7 +63,7 @@
      "at": {
       "mapId": 1434,
       "x": 28.1,
-      "y": 76.2,
+      "y": 76.22,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
@@ -114,6 +72,91 @@
      "type": "accept",
      "questId": 595,
      "label": "The Bloodsail Buccaneers"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.78,
+      "y": 77.07,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 606,
+     "label": "Scaring Shaky"
+    },
+    {
+     "type": "accept",
+     "questId": 2872,
+     "label": "Stoley's Debt"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27,
+      "y": 77.13,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 209,
+     "label": "Skullsplitter Tusks"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.12,
+      "y": 77.21,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 600,
+     "label": "Venture Company Mining"
+    },
+    {
+     "type": "accept",
+     "questId": 621,
+     "label": "Zanzil's Secret"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.76,
+      "y": 76.38,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 617,
+     "label": "Akiris by the Bundle"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.14,
+      "y": 77.45,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 580,
+     "label": "Whiskey Slim's Lost Grog"
     }
    ],
    "conditions": [],
@@ -171,237 +214,94 @@
       }
      ],
      "verified": true
+    },
+    {
+     "profession": "Cooking",
+     "itemName": "Recipe: Undermine Clam Chowder",
+     "npc": {
+      "id": 8139,
+      "name": "Jabbey",
+      "zone": "Tanaris",
+      "x": 67,
+      "y": 22,
+      "mapId": 1446
+     },
+     "note": "Jabbey at Steamwheedle Port sells Recipe: Undermine Clam Chowder; it uses the clam meat you have been saving.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/item=16767",
+       "label": "Wowhead Classic item 16767 (reference link)"
+      }
+     ],
+     "verified": true
     }
    ],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=595",
-     "label": "Wowhead Classic quest 595 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a617",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Akiris by the Bundle"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 26.8,
-      "y": 76.4,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
+     "label": "Wowhead quest 595 (The Bloodsail Buccaneers)"
     },
     {
-     "type": "accept",
-     "questId": 617,
-     "label": "Akiris by the Bundle"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=617",
-     "label": "Wowhead Classic quest 617 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a621",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Zanzil's Secret"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.1,
-      "y": 77.2,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 621,
-     "label": "Zanzil's Secret"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=621",
-     "label": "Wowhead Classic quest 621 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a209",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Skullsplitter Tusks"
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Needs the earlier quest(s) 189 from the 30-40 route.",
-       "kind": "warn"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27,
-      "y": 77.1,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 209,
-     "label": "Skullsplitter Tusks"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=209",
-     "label": "Wowhead Classic quest 209 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a2872",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Stoley's Debt"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.8,
-      "y": 77.1,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 2872,
-     "label": "Stoley's Debt"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=606",
+     "label": "Wowhead quest 606 (Scaring Shaky)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=2872",
-     "label": "Wowhead Classic quest 2872 (reference link)"
+     "label": "Wowhead quest 2872 (Stoley's Debt)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=209",
+     "label": "Wowhead quest 209 (Skullsplitter Tusks)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=600",
+     "label": "Wowhead quest 600 (Venture Company Mining)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=621",
+     "label": "Wowhead quest 621 (Zanzil's Secret)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=617",
+     "label": "Wowhead quest 617 (Akiris by the Bundle)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=580",
+     "label": "Wowhead quest 580 (Whiskey Slim's Lost Grog)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 8
   },
   {
-   "id": "h4060:stranglethorn-vale:a580",
-   "tags": {},
+   "id": "horde-20-40:turnin-1116",
+   "tags": {
+    "optional": true
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Whiskey Slim's Lost Grog (580) is level 50 in the import, too high for this visit: leave it."
+       "t": "Optional, with 10 Specks of Dream Dust:"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "zone",
-     "label": "Whiskey Slim's Lost Grog (580) is level 50 in the import, too high for this visit: leave it."
-    }
-   ],
-   "conditions": [],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t595",
-   "tags": {},
-   "text": [
+    },
     {
      "segments": [
       {
-       "t": "Turn in: The Bloodsail Buccaneers"
+       "t": "Krazek (26.9, 77.2): turn in Dream Dust in the Swamp. Accept Rumors for Kravel."
       }
      ]
     }
@@ -411,8 +311,85 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 27.3,
-      "y": 69.5,
+      "x": 26.95,
+      "y": 77.21,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1116,
+     "label": "Dream Dust in the Swamp"
+    },
+    {
+     "type": "accept",
+     "questId": 1117,
+     "label": "Rumors for Kravel"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1116",
+     "label": "Wowhead quest 1116 (Dream Dust in the Swamp)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1117",
+     "label": "Wowhead quest 1117 (Rumors for Kravel)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 1
+  },
+  {
+   "id": "h4060:stranglethorn-vale:c606",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 7, the hills north of town (27-34, 60-70), level ~41.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bloodsail Correspondence (27.3, 69.5): turn in The Bloodsail Buccaneers. Accept The Bloodsail Buccaneers. It lies on a crate in the pirate camp; the Raiders and Mages here are 39-41."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Scaring Shaky: 5 giblets, and the Aged Gorilla Sinew for Mok'thardin's Enchantment, from Elder Mistvale Gorillas (40-41). Leave at level 41.21 (about 40 kills on Elder Mistvale Gorillas, 40-41). Spawn points: 28. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "\"Shaky\" Phillipe (26.9, 73.6): turn in Scaring Shaky. Accept Return to MacKinley."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.28,
+      "y": 69.52,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
@@ -421,166 +398,95 @@
      "type": "turnin",
      "questId": 595,
      "label": "The Bloodsail Buccaneers"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=595",
-     "label": "Wowhead Classic quest 595 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a597",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Bloodsail Buccaneers"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.3,
-      "y": 69.5,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 597,
      "label": "The Bloodsail Buccaneers"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.5,
+      "y": 64,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 606,
+     "label": "Scaring Shaky"
+    },
+    {
+     "type": "complete",
+     "questId": 571,
+     "label": "Mok'thardin's Enchantment"
+    },
+    {
+     "type": "xp",
+     "level": 41,
+     "label": "Leave at level 41.21. Kill Elder Mistvale Gorilla until then; skip it if you are already there.",
+     "mobId": 1557,
+     "mobName": "Elder Mistvale Gorilla",
+     "mobLevel": 41,
+     "extra": 20099
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 26.9,
+      "y": 73.59,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 606,
+     "label": "Scaring Shaky"
+    },
+    {
+     "type": "accept",
+     "questId": 607,
+     "label": "Return to MacKinley"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=595",
+     "label": "Wowhead quest 595 (The Bloodsail Buccaneers)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=597",
-     "label": "Wowhead Classic quest 597 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a600",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Venture Company Mining"
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Needs Singing Blue Shards (605), done in the 20-40 route.",
-       "kind": "warn"
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Needs the earlier quest(s) 605 from the 30-40 route.",
-       "kind": "warn"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.1,
-      "y": 77.2,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 600,
-     "label": "Venture Company Mining"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=600",
-     "label": "Wowhead Classic quest 600 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a606",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Scaring Shaky"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.8,
-      "y": 77.1,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 606,
-     "label": "Scaring Shaky"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "label": "Wowhead quest 597 (The Bloodsail Buccaneers)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=606",
-     "label": "Wowhead Classic quest 606 (reference link)"
+     "label": "Wowhead quest 606 (Scaring Shaky)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=571",
+     "label": "Wowhead quest 571 (Mok'thardin's Enchantment)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=607",
+     "label": "Wowhead quest 607 (Return to MacKinley)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 35
   },
   {
    "id": "h4060:stranglethorn-vale:t597",
@@ -589,7 +495,42 @@
     {
      "segments": [
       {
-       "t": "Turn in: The Bloodsail Buccaneers"
+       "t": "Town stop 8, Booty Bay (level ~41.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First Mate Crazz (28.1, 76.2): turn in The Bloodsail Buccaneers. Accept The Bloodsail Buccaneers."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "\"Sea Wolf\" MacKinley (27.8, 77.1): turn in Return to MacKinley. Accept Voodoo Dues."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fleet Master Seahorn (27.2, 77.0): turn in The Bloodsail Buccaneers. Accept The Bloodsail Buccaneers."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dizzy One-Eye (28.6, 75.9): accept Keep An Eye Out."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deeg (26.9, 77.3): accept Up to Snuff."
       }
      ]
     }
@@ -600,7 +541,7 @@
      "at": {
       "mapId": 1434,
       "x": 28.1,
-      "y": 76.2,
+      "y": 76.22,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
@@ -609,48 +550,57 @@
      "type": "turnin",
      "questId": 597,
      "label": "The Bloodsail Buccaneers"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=597",
-     "label": "Wowhead Classic quest 597 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a576",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Keep An Eye Out"
-      }
-     ]
+     "type": "accept",
+     "questId": 599,
+     "label": "The Bloodsail Buccaneers"
     },
-    {
-     "segments": [
-      {
-       "t": "Opens once The Bloodsail Buccaneers (597) is handed in.",
-       "kind": "warn"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 28.6,
+      "x": 27.78,
+      "y": 77.07,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 607,
+     "label": "Return to MacKinley"
+    },
+    {
+     "type": "accept",
+     "questId": 609,
+     "label": "Voodoo Dues"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 27.17,
+      "y": 77.01,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 599,
+     "label": "The Bloodsail Buccaneers"
+    },
+    {
+     "type": "accept",
+     "questId": 604,
+     "label": "The Bloodsail Buccaneers"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 28.59,
       "y": 75.9,
       "zone": "Stranglethorn Vale",
       "exact": true
@@ -660,84 +610,13 @@
      "type": "accept",
      "questId": 576,
      "label": "Keep An Eye Out"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=576",
-     "label": "Wowhead Classic quest 576 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a599",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Bloodsail Buccaneers"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 28.1,
-      "y": 76.2,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 599,
-     "label": "The Bloodsail Buccaneers"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=599",
-     "label": "Wowhead Classic quest 599 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a587",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Up to Snuff"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 26.9,
-      "y": 77.3,
+      "x": 26.92,
+      "y": 77.35,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
@@ -749,104 +628,46 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=587",
-     "label": "Wowhead Classic quest 587 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t599",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Bloodsail Buccaneers"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.2,
-      "y": 77,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 599,
-     "label": "The Bloodsail Buccaneers"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=597",
+     "label": "Wowhead quest 597 (The Bloodsail Buccaneers)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=599",
-     "label": "Wowhead Classic quest 599 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a604",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Bloodsail Buccaneers"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 27.2,
-      "y": 77,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
+     "label": "Wowhead quest 599 (The Bloodsail Buccaneers)"
     },
     {
-     "type": "accept",
-     "questId": 604,
-     "label": "The Bloodsail Buccaneers"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
+     "url": "https://www.wowhead.com/classic/quest=607",
+     "label": "Wowhead quest 607 (Return to MacKinley)"
+    },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=609",
+     "label": "Wowhead quest 609 (Voodoo Dues)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=604",
-     "label": "Wowhead Classic quest 604 (reference link)"
+     "label": "Wowhead quest 604 (The Bloodsail Buccaneers)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=576",
+     "label": "Wowhead quest 576 (Keep An Eye Out)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=587",
+     "label": "Wowhead quest 587 (Up to Snuff)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 6
   },
   {
    "id": "h4060:stranglethorn-vale:c604",
@@ -855,7 +676,28 @@
     {
      "segments": [
       {
-       "t": "Complete: The Bloodsail Buccaneers"
+       "t": "Field trip 8, the Bloodsail camps on both coasts (24-33, 54-86), level ~41.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Bloodsail Buccaneers: 10 Swashbucklers (41-43). Start at the camps of Raiders and Mages (39-41) around 27-33, 66-74. Keep off the three ships in the south, their crews are 43-48."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Charts and the Orders lie in one of the camps on the south shore, 27-30, 81-83."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Up to Snuff: 15 Snuff. Keep An Eye Out: Dizzy's Eye. Both drop from any Bloodsail, not only Swashbucklers. Leave at level 41.45 (about 40 kills on Swashbucklers and Warlocks, 41-43). Spawn points: 18. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -865,8 +707,8 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 33,
-      "y": 77.2,
+      "x": 30,
+      "y": 70,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
@@ -874,339 +716,110 @@
     {
      "type": "complete",
      "questId": 604,
-     "objective": 1,
-     "label": "Bloodsail Swashbuckler"
+     "label": "The Bloodsail Buccaneers"
     },
     {
-     "type": "collect",
-     "itemId": 3920,
-     "count": 1,
-     "questId": 604,
-     "objective": 2,
-     "label": "Bloodsail Charts"
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 28.5,
+      "y": 82,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
     },
     {
-     "type": "collect",
-     "itemId": 3921,
-     "count": 1,
-     "questId": 604,
-     "objective": 3,
-     "label": "Bloodsail Orders"
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 28,
+      "y": 72,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
     },
     {
-     "type": "mob",
-     "name": "Bloodsail Swashbuckler",
-     "npcIds": [
-      1563
-     ]
+     "type": "complete",
+     "questId": 587,
+     "label": "Up to Snuff"
+    },
+    {
+     "type": "complete",
+     "questId": 576,
+     "label": "Keep An Eye Out"
+    },
+    {
+     "type": "xp",
+     "level": 41,
+     "label": "Leave at level 41.45. Kill Bloodsail Swashbuckler until then; skip it if you are already there.",
+     "mobId": 1563,
+     "mobName": "Bloodsail Swashbuckler",
+     "mobLevel": 42,
+     "extra": 42832
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Bloodsail Swashbuckler (level 41-43) spawns are densest around 33.0, 77.2 (18 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1563
-     ],
-     "name": "Bloodsail Swashbuckler",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 33,
-      "y": 77.2
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=604",
-     "label": "Wowhead Classic quest 604 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c576",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Keep An Eye Out"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.3,
-      "y": 71.7,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 3897,
-     "count": 1,
-     "questId": 576,
-     "objective": 1,
-     "label": "Dizzy's Eye"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Bloodsail Raider (level 39-41) spawns are densest around 32.3, 71.7. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1561
-     ],
-     "name": "Bloodsail Raider",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 32.3,
-      "y": 71.7
-     },
-     "radius": 5.2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1562
-     ],
-     "name": "Bloodsail Mage",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 27.5,
-      "y": 69.3
-     },
-     "radius": 3.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1563
-     ],
-     "name": "Bloodsail Swashbuckler",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 33,
-      "y": 77.2
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=576",
-     "label": "Wowhead Classic quest 576 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c587",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Up to Snuff"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.3,
-      "y": 71.7,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 3910,
-     "count": 1,
-     "questId": 587,
-     "objective": 1,
-     "label": "Snuff"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Bloodsail Raider (level 39-41) spawns are densest around 32.3, 71.7. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1561
-     ],
-     "name": "Bloodsail Raider",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 32.3,
-      "y": 71.7
-     },
-     "radius": 5.2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1562
-     ],
-     "name": "Bloodsail Mage",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 27.5,
-      "y": 69.3
-     },
-     "radius": 3.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1563
-     ],
-     "name": "Bloodsail Swashbuckler",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 33,
-      "y": 77.2
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "label": "Wowhead quest 604 (The Bloodsail Buccaneers)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=587",
-     "label": "Wowhead Classic quest 587 (reference link)"
+     "label": "Wowhead quest 587 (Up to Snuff)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=576",
+     "label": "Wowhead quest 576 (Keep An Eye Out)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 45
   },
   {
-   "id": "h4060:stranglethorn-vale:c606",
+   "id": "h4060:stranglethorn-vale:t604",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete: Scaring Shaky"
+       "t": "Town stop 9, Booty Bay (level ~41.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fleet Master Seahorn (27.2, 77.0): turn in The Bloodsail Buccaneers. Leave the last part: the captains are 45-48."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dizzy One-Eye (28.6, 75.9): turn in Keep An Eye Out."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deeg (26.9, 77.3): turn in Up to Snuff."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gringer (26.9, 77.1): fly to Grom'gol."
       }
      ]
     }
@@ -1216,665 +829,87 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 33,
-      "y": 64.8,
+      "x": 27.17,
+      "y": 77.01,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 3919,
-     "count": 1,
-     "questId": 606,
-     "objective": 1,
-     "label": "Mistvale Giblets"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Elder Mistvale Gorilla (level 40-41) spawns are densest around 33.0, 64.8. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1557
-     ],
-     "name": "Elder Mistvale Gorilla",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 33,
-      "y": 64.8
-     },
-     "radius": 3.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "type": "turnin",
+     "questId": 604,
+     "label": "The Bloodsail Buccaneers"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=606",
-     "label": "Wowhead Classic quest 606 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c571",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Mok'thardin's Enchantment"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 33,
-      "y": 64.8,
+      "x": 28.59,
+      "y": 75.9,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 3862,
-     "count": 1,
-     "questId": 571,
-     "objective": 1,
-     "label": "Aged Gorilla Sinew"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Elder Mistvale Gorilla (level 40-41) spawns are densest around 33.0, 64.8. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1557
-     ],
-     "name": "Elder Mistvale Gorilla",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 33,
-      "y": 64.8
-     },
-     "radius": 3.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "type": "turnin",
+     "questId": 576,
+     "label": "Keep An Eye Out"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=571",
-     "label": "Wowhead Classic quest 571 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c617",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Akiris by the Bundle"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 26.2,
-      "y": 62.4,
+      "x": 26.92,
+      "y": 77.35,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 4029,
-     "count": 1,
-     "questId": 617,
-     "objective": 1,
-     "label": "Akiris Reed"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Naga Explorer (level 43-44) spawns are densest around 26.2, 62.4. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1907
-     ],
-     "name": "Naga Explorer",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 26.2,
-      "y": 62.4
-     },
-     "radius": 2.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "type": "turnin",
+     "questId": 587,
+     "label": "Up to Snuff"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=617",
-     "label": "Wowhead Classic quest 617 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c600",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Venture Company Mining"
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Needs the earlier quest(s) 605 from the 30-40 route.",
-       "kind": "warn"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 41.5,
-      "y": 43.5,
+      "x": 26.87,
+      "y": 77.1,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 3917,
-     "count": 1,
-     "questId": 600,
-     "objective": 1,
-     "label": "Singing Blue Crystal"
+     "type": "fly",
+     "label": "Fly to Grom'gol"
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Venture Co. Strip Miner (level 40-41) spawns are densest around 41.5, 43.5. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      674
-     ],
-     "name": "Venture Co. Strip Miner",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 41.5,
-      "y": 43.5
-     },
-     "radius": 1.8,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      675
-     ],
-     "name": "Venture Co. Foreman",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 41.9,
-      "y": 42.6
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      676
-     ],
-     "name": "Venture Co. Surveyor",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 42.1,
-      "y": 44.5
-     },
-     "radius": 1.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=600",
-     "label": "Wowhead Classic quest 600 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c209",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Skullsplitter Tusks"
-      }
-     ]
+     "url": "https://www.wowhead.com/classic/quest=604",
+     "label": "Wowhead quest 604 (The Bloodsail Buccaneers)"
     },
     {
-     "segments": [
-      {
-       "t": "Needs the earlier quest(s) 189 from the 30-40 route.",
-       "kind": "warn"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 45.9,
-      "y": 38,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
+     "url": "https://www.wowhead.com/classic/quest=576",
+     "label": "Wowhead quest 576 (Keep An Eye Out)"
     },
     {
-     "type": "collect",
-     "itemId": 1524,
-     "count": 1,
-     "questId": 209,
-     "objective": 1,
-     "label": "Skullsplitter Tusk"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Skullsplitter Warrior (level 39-40) spawns are densest around 45.9, 38.0. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      667
-     ],
-     "name": "Skullsplitter Warrior",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 45.9,
-      "y": 38
-     },
-     "radius": 4.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
+     "url": "https://www.wowhead.com/classic/quest=587",
+     "label": "Wowhead quest 587 (Up to Snuff)"
     },
     {
-     "kind": "mobArea",
-     "npcIds": [
-      669
-     ],
-     "name": "Skullsplitter Hunter",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 45.9,
-      "y": 42.4
-     },
-     "radius": 3,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      670
-     ],
-     "name": "Skullsplitter Witch Doctor",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 45,
-      "y": 41.8
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=209",
-     "label": "Wowhead Classic quest 209 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c621",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Zanzil's Secret"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 38.9,
-      "y": 57.6,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 4016,
-     "count": 1,
-     "questId": 621,
-     "objective": 1,
-     "label": "Zanzil's Mixture"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Zanzil Zombie (level 43-44) spawns are densest around 38.9, 57.6. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1488
-     ],
-     "name": "Zanzil Zombie",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 38.9,
-      "y": 57.6
-     },
-     "radius": 7.2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1489
-     ],
-     "name": "Zanzil Hunter",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 39.3,
-      "y": 58.8
-     },
-     "radius": 8.2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1490
-     ],
-     "name": "Zanzil Witch Doctor",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 38.7,
-      "y": 56.6
-     },
-     "radius": 2.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=621",
-     "label": "Wowhead Classic quest 621 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a593",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Filling the Soul Gem"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 39,
-      "y": 58.4,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 593,
-     "label": "Filling the Soul Gem"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=593",
-     "label": "Wowhead Classic quest 593 (reference link)"
-    }
-   ],
-   "verified": true
+   "verified": false,
+   "minutes": 6
   }
  ]
 }
