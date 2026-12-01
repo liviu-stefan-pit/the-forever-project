@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applyPageMeta, guidePage, sitemapXml, writeSeo, type GuideMeta } from "./build-seo.ts";
+import { applyPageMeta, guidePage, preloadTags, sitemapXml, writeSeo, type BuildManifest, type GuideMeta } from "./build-seo.ts";
 
 const SHELL = `<!doctype html>
 <html lang="en">
@@ -42,8 +42,8 @@ describe("build-seo", () => {
   it("writes one HTML file per public URL and a sitemap that omits quests", () => {
     const dist = mkdtempSync(join(tmpdir(), "seo-"));
     const pages = writeSeo(dist, SHELL, [DUROTAR, { slug: "rfc", displayName: "Ragefire Chasm", minLevel: 13, maxLevel: 18, subgroup: "Dungeons" }]);
-    const horde = readFileSync(join(dist, "horde", "index.html"), "utf8");
-    const guide = readFileSync(join(dist, "guide", "durotar-1-12", "index.html"), "utf8");
+    const horde = readFileSync(join(dist, "horde.html"), "utf8");
+    const guide = readFileSync(join(dist, "guide", "durotar-1-12.html"), "utf8");
     const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
     expect(horde).toContain("<title>Horde 1–60 · The Forever Project</title>");
     expect(guide).toContain("Durotar");
@@ -55,6 +55,33 @@ describe("build-seo", () => {
     expect(sitemap).not.toContain("/profile");
     expect(pages.some((page) => page.path === "/quest/1")).toBe(false);
     expect(readFileSync(join(dist, "robots.txt"), "utf8")).toContain("Sitemap: https://theforeverproject.app/sitemap.xml");
+  });
+
+  it("preloads a guide's chunks and first data files, but nothing the entry script already loads", () => {
+    const manifest: BuildManifest = {
+      "index.html": { file: "assets/index-abc.js", isEntry: true, css: ["assets/index-abc.css"] },
+      "src/pages/GuidePage.tsx": { file: "assets/GuidePage-1.js", imports: ["index.html", "_QuestLink-2.js"] },
+      "_QuestLink-2.js": { file: "assets/QuestLink-2.js", imports: ["index.html"] },
+      "src/lib/reopenRebuilt.ts": { file: "assets/reopenRebuilt-3.js", imports: ["index.html"] },
+      "src/pages/LandingPage.tsx": { file: "assets/LandingPage-4.js", imports: ["index.html"], css: ["assets/LandingPage-4.css"] },
+    };
+    expect(preloadTags(guidePage(DUROTAR), manifest)).toEqual([
+      '<link rel="modulepreload" crossorigin href="/assets/GuidePage-1.js" />',
+      '<link rel="modulepreload" crossorigin href="/assets/QuestLink-2.js" />',
+      '<link rel="modulepreload" crossorigin href="/assets/reopenRebuilt-3.js" />',
+      '<link rel="preload" as="fetch" crossorigin href="/data/guides/durotar-1-12.json" />',
+      '<link rel="preload" as="fetch" crossorigin href="/data/guide_index.json" />',
+      '<link rel="preload" as="fetch" crossorigin href="/data/quest-steps.json" />',
+      '<link rel="preload" as="fetch" crossorigin href="/data/quests-min.json" />',
+    ]);
+    expect(preloadTags({ path: "/", title: "", description: "" }, manifest)).toEqual([
+      '<link rel="modulepreload" crossorigin href="/assets/LandingPage-4.js" />',
+      '<link rel="stylesheet" crossorigin href="/assets/LandingPage-4.css" />',
+      '<link rel="preload" as="fetch" crossorigin href="/data/landing.json" />',
+    ]);
+    const dist = mkdtempSync(join(tmpdir(), "seo-"));
+    writeSeo(dist, SHELL, [DUROTAR], manifest);
+    expect(readFileSync(join(dist, "guide", "durotar-1-12.html"), "utf8")).toContain('href="/assets/GuidePage-1.js" />');
   });
 
   it("lists every page in the sitemap", () => {

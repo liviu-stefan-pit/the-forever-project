@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Guide, GuideIndex, Profile, QuestMin } from "../data/schema";
 import { hydrateQuestMin } from "../data/loader";
-import { createMemoryStorage, createProfileEngine, setStepPickQuestCatalog, STORAGE_KEY } from "../state/profileStore";
+import { createMemoryStorage, createProfileEngine, setReopenRebuilt, setStepPickQuestCatalog, STORAGE_KEY } from "../state/profileStore";
 import { reopenRebuiltSteps } from "./reopenRebuilt";
 
 const read = <T>(p: string) => JSON.parse(readFileSync(join(__dirname, "../../public/data", p), "utf8")) as T;
@@ -48,6 +48,7 @@ describe("reopenRebuiltSteps", () => {
     const ticks = Object.fromEntries(guide.steps.map((s, i) => [s.id, { done: true as const, at: OLD + i }]));
     const storage = createMemoryStorage();
     storage.setItem(STORAGE_KEY, JSON.stringify({ schema: 1, activeId: "a", profiles: [profile({ steps: ticks })], guestRouteStyle: "balanced" }));
+    setReopenRebuilt(reopenRebuiltSteps);
     setStepPickQuestCatalog(quests);
     try {
       const e = createProfileEngine({ storage });
@@ -62,6 +63,7 @@ describe("reopenRebuiltSteps", () => {
       e.reconcileGuides(index, [guide]);
       expect(Object.keys(e.active()!.steps)).toHaveLength(guide.steps.length);
     } finally {
+      setReopenRebuilt(undefined);
       setStepPickQuestCatalog(undefined);
     }
   });

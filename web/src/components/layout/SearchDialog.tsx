@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { searchResultPath } from "../../search/query";
+import { searchResultPath } from "../../search/resultPath";
 import type { SearchDoc, SearchKind } from "../../search/types";
 import { querySearch, searchPhase, startSearchWorker, subscribeSearch } from "../../search/workerClient";
 import { useUi } from "../../state/ui";

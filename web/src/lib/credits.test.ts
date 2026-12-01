@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { CREDITS, parseCredits, safeUrl } from "./credits";
+import { parseCredits, safeUrl } from "./credits";
+import { CREDITS } from "./creditsData";
 
 // Copy of the CREDITS.md table format (sentinel/credits 2b3fab5).
 const SAMPLE = `# Credits and sources

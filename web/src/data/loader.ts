@@ -9,7 +9,7 @@
  */
 import type { SearchDoc } from "../search/types";
 import type { GoldPlan } from "../lib/goldPlan";
-import { setStepPickQuestCatalog } from "../state/profileStore";
+import { setReopenRebuilt, setStepPickQuestCatalog } from "../state/profileStore";
 import type { ClassProfessionsFile, Guide, GuideIndex, GuideStatus, Insights, QuestDetail, QuestGeo, QuestInfo, QuestMin, ZoneInfo } from "./schema";
 
 export class DataError extends Error {
@@ -263,9 +263,11 @@ function questMap<T extends { id: number }>(key: string, file: string, what: str
 /** Slim catalog: names, levels, masks, prerequisites, giver names. */
 export function loadQuestsMin(): Promise<QuestMap> {
   return cached(keys.quests, async () => {
-    const list = await fetchJson<QuestMin[]>("quests-min.json");
+    // The rebuild tables load next to the catalog: the profile store needs both at the same moment.
+    const [list, rebuilt] = await Promise.all([fetchJson<QuestMin[]>("quests-min.json"), import("../lib/reopenRebuilt")]);
     assert(Array.isArray(list), "quests-min.json", "a QuestMin[]");
     const map = new Map(list.map((q) => [q.id, hydrateQuestMin(q)]));
+    setReopenRebuilt(rebuilt.reopenRebuiltSteps);
     setStepPickQuestCatalog(map);
     return map;
   });

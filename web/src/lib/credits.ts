@@ -75,7 +75,3 @@ export function parseCredits(md: string | undefined | null): Credits {
 export function safeUrl(u: string): string | undefined {
   return /^https?:\/\/[^\s]+$/i.test(u.trim()) ? u.trim() : undefined;
 }
-
-/** `CREDITS.md` from the repo root, bundled at build time. Missing file = empty credits. */
-const files = import.meta.glob("../../../CREDITS.md", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
-export const CREDITS: Credits = parseCredits(Object.values(files)[0]);

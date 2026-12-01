@@ -1,6 +1,7 @@
 /** `/credits`: every data source and its licence, generated from the root CREDITS.md (DESIGN.md §8). */
 import { Link } from "react-router";
-import { CREDITS, safeUrl } from "../lib/credits";
+import { safeUrl } from "../lib/credits";
+import { CREDITS } from "../lib/creditsData";
 import { Icon } from "../components/ui/Icon";
 
 const plain = (t: string) => t.replace(/`/g, "");

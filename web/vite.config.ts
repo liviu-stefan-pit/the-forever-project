@@ -11,6 +11,8 @@ export default defineConfig({
   plugins: [react(), gameSyncPlugin(), pagesPreviewPlugin(fileURLToPath(new URL("./dist", import.meta.url)))],
   // Absolute asset paths: pages live at real paths (/guide/<slug>), so "./" would break there.
   base: "/",
+  // The manifest tells scripts/build-seo.ts which hashed chunk each page needs (it then deletes it).
+  build: { manifest: true },
   resolve: {
     alias: { "@contracts": contractsDir },
   },

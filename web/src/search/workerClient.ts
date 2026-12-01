@@ -3,7 +3,6 @@
  * if the worker fails to start or to load the index.
  */
 import { dataUrl, loadSearchIndex } from "../data/loader";
-import { createSearchEngine, searchDocs } from "./query";
 import type { SearchDoc } from "./types";
 
 type Phase = "idle" | "loading" | "ready" | "error";
@@ -23,7 +22,8 @@ let errorMessage: string | null = null;
 let fallingBack = false;
 let worker: Worker | null = null;
 let useMainThread = false;
-let mainEngine: ReturnType<typeof createSearchEngine> | null = null;
+/** Main-thread search, set only by the fallback: MiniSearch is loaded on demand, not with the first chunk. */
+let mainSearch: ((query: string) => SearchDoc[]) | null = null;
 let seq = 0;
 const pending = new Map<number, Pending>();
 const listeners = new Set<() => void>();
@@ -42,8 +42,7 @@ export function searchPhase(): { status: Phase; error: string | null } {
 }
 
 function answer(query: string): SearchDoc[] {
-  if (!mainEngine) return [];
-  return searchDocs(mainEngine, query).slice(0, 30);
+  return mainSearch ? mainSearch(query).slice(0, 30) : [];
 }
 
 function flushPendingToMain() {
@@ -60,13 +59,15 @@ async function fallBack(message: string) {
   worker = null;
   useMainThread = true;
   try {
-    mainEngine = createSearchEngine(await loadSearchIndex());
+    const [{ createSearchEngine, searchDocs }, docs] = await Promise.all([import("./query"), loadSearchIndex()]);
+    const engine = createSearchEngine(docs);
+    mainSearch = (query) => searchDocs(engine, query);
     phase = "ready";
     errorMessage = null;
   } catch (e) {
     phase = "error";
     errorMessage = e instanceof Error ? e.message : message;
-    mainEngine = null;
+    mainSearch = null;
   }
   flushPendingToMain();
   notify();

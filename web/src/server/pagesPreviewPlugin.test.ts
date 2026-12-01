@@ -21,6 +21,9 @@ describe("pages preview routing", () => {
     writeFileSync(join(dist, "robots.txt"), "User-agent: *\n");
     expect(hasDistFile(dist, "/guide/durotar-1-12")).toBe(true);
     expect(distFileUrl(dist, "/guide/durotar-1-12")).toBe("/guide/durotar-1-12/index.html");
+    writeFileSync(join(dist, "guide", "barrens-12-20.html"), "<html></html>");
+    expect(distFileUrl(dist, "/guide/barrens-12-20")).toBe("/guide/barrens-12-20.html");
+    expect(distFileUrl(dist, "/guide/barrens-12-20/")).toBe("/guide/barrens-12-20.html");
     expect(distFileUrl(dist, "/robots.txt")).toBe("/robots.txt");
     expect(hasDistFile(dist, "/wp-admin")).toBe(false);
   });

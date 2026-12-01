@@ -1,13 +1,14 @@
 /**
  * After `vite build`, write crawl files into dist:
  * - sitemap.xml for the public pages and every guide
- * - a copy of the built shell at each of those URLs, with that page's title,
- *   description, canonical and Open Graph tags already in the HTML
+ * - a copy of the built shell for each of those URLs (`guide/<slug>.html`, served at
+ *   `/guide/<slug>`), with that page's title, description, canonical and Open Graph tags, and
+ *   preload tags for the script chunks and data files the page asks for first
  *
  * Quest, profile and transfer stay on the shared shell (see public/_redirects).
  */
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const SITE_ORIGIN = "https://theforeverproject.app";
@@ -137,18 +138,84 @@ export function loadGuides(guidesDir: string): GuideMeta[] {
     });
 }
 
-/** Write sitemap.xml and one index.html per public URL. `shellHtml` is the built homepage. */
-export function writeSeo(distDir: string, shellHtml: string, guides: readonly GuideMeta[]): SeoPage[] {
+/** One chunk in Vite's build manifest (`build.manifest`), keyed by source path. */
+export interface ManifestChunk {
+  file: string;
+  isEntry?: boolean;
+  imports?: string[];
+  css?: string[];
+}
+export type BuildManifest = Record<string, ManifestChunk>;
+
+/** The lazy page module behind a public path (see src/router.tsx). */
+function pageModule(path: string): string {
+  if (path.startsWith("/guide/")) return "src/pages/GuidePage.tsx";
+  const name: Record<string, string> = {
+    "/": "LandingPage",
+    "/about": "AboutPage",
+    "/credits": "CreditsPage",
+    "/addons": "AddonsPage",
+    "/horde": "DashboardPage",
+    "/overview": "OverviewPage",
+    "/gold": "GoldPage",
+  };
+  return `src/pages/${name[path]}.tsx`;
+}
+
+/** Data files (under /data/) a page fetches as soon as it starts. Keep in step with the pages' hooks. */
+export function pageData(path: string): string[] {
+  if (path === "/") return ["landing.json"];
+  if (path === "/about" || path === "/credits" || path === "/addons") return [];
+  // The profile store wants the quest catalog and quest-steps on every guide-side page.
+  const shared = ["guide_index.json", "quest-steps.json", "quests-min.json"];
+  if (path.startsWith("/guide/")) return [`guides/${encodeURIComponent(path.slice("/guide/".length))}.json`, ...shared];
+  return path === "/gold" ? ["gold-plan.json", ...shared] : shared;
+}
+
+/** Files of a lazy module and everything it imports, leaving out what the entry script already loads. */
+function chunkFiles(manifest: BuildManifest, key: string, js = new Set<string>(), css = new Set<string>(), seen = new Set<string>()) {
+  const chunk = manifest[key];
+  if (!chunk || chunk.isEntry || seen.has(key)) return { js, css };
+  seen.add(key);
+  js.add(chunk.file);
+  for (const file of chunk.css ?? []) css.add(file);
+  for (const dep of chunk.imports ?? []) chunkFiles(manifest, dep, js, css, seen);
+  return { js, css };
+}
+
+/**
+ * `<link>` tags that start a page's own script chunks and first data files while the entry script
+ * is still downloading. Without them the browser learns about both only after that script has run.
+ * The data tags carry `crossorigin` so the app's `fetch()` reuses the response.
+ */
+export function preloadTags(page: SeoPage, manifest: BuildManifest): string[] {
+  const { js, css } = chunkFiles(manifest, pageModule(page.path));
+  const data = pageData(page.path);
+  // The quest catalog waits for the route-rebuild tables (data/loader.ts): fetch both together.
+  if (data.includes("quests-min.json")) chunkFiles(manifest, "src/lib/reopenRebuilt.ts", js, css);
+  return [
+    ...[...js].map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
+    ...[...css].map((file) => `<link rel="stylesheet" crossorigin href="/${file}" />`),
+    ...data.map((file) => `<link rel="preload" as="fetch" crossorigin href="/data/${file}" />`),
+  ];
+}
+
+function addToHead(html: string, tags: readonly string[]): string {
+  return tags.length ? html.replace("</head>", `${tags.map((tag) => `    ${tag}\n`).join("")}  </head>`) : html;
+}
+
+/**
+ * Write sitemap.xml and one HTML file per public URL. `shellHtml` is the built homepage.
+ * A page is `<path>.html`, not `<path>/index.html`: Cloudflare Pages serves the first at `/path`
+ * (the canonical URL) and the second only at `/path/`, behind a redirect.
+ */
+export function writeSeo(distDir: string, shellHtml: string, guides: readonly GuideMeta[], manifest?: BuildManifest): SeoPage[] {
   const pages = pagesFor(guides);
   for (const page of pages) {
-    const html = applyPageMeta(shellHtml, page);
-    if (page.path === "/") {
-      writeFileSync(join(distDir, "index.html"), html);
-      continue;
-    }
-    const dir = join(distDir, page.path.slice(1));
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, "index.html"), html);
+    const html = addToHead(applyPageMeta(shellHtml, page), manifest ? preloadTags(page, manifest) : []);
+    const file = join(distDir, page.path === "/" ? "index.html" : `${page.path.slice(1)}.html`);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, html);
   }
   writeFileSync(join(distDir, "sitemap.xml"), sitemapXml(pages));
   writeFileSync(join(distDir, "robots.txt"), ROBOTS_TXT);
@@ -179,7 +246,13 @@ function main(): void {
   const guidesDir = join(distDir, "data", "guides");
   const shellHtml = readFileSync(shellPath, "utf8");
   const guides = loadGuides(guidesDir);
-  const pages = writeSeo(distDir, shellHtml, guides);
+  // Vite's manifest names the hashed chunk files. It is build input only: not deployed.
+  const manifestDir = join(distDir, ".vite");
+  const manifestPath = join(manifestDir, "manifest.json");
+  const manifest = existsSync(manifestPath) ? (JSON.parse(readFileSync(manifestPath, "utf8")) as BuildManifest) : undefined;
+  if (!manifest) console.warn("[seo] no Vite manifest: pages are written without preload tags");
+  const pages = writeSeo(distDir, shellHtml, guides, manifest);
+  rmSync(manifestDir, { recursive: true, force: true });
   console.log(`[seo] ${pages.length} pages (${guides.length} guides) → sitemap.xml`);
 }
 

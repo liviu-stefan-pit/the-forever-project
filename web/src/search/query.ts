@@ -48,17 +48,4 @@ export function searchDocs(engine: MiniSearch<IndexedDoc>, query: string): Searc
     }));
 }
 
-export function searchResultPath(doc: SearchDoc): string {
-  switch (doc.kind) {
-    case "guide":
-      return `/guide/${doc.id}`;
-    case "step":
-      return `/guide/${doc.guide}?step=${encodeURIComponent(doc.id)}`;
-    case "quest":
-      return `/quest/${doc.id}`;
-    case "zone":
-      return doc.guide ? `/guide/${doc.guide}` : `/overview?zone=${encodeURIComponent(doc.title)}`;
-    case "npc":
-      return doc.guide ? `/guide/${doc.guide}` : "/overview";
-  }
-}
+export { searchResultPath } from "./resultPath";

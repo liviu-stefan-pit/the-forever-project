@@ -2,6 +2,7 @@ import "./legacyHash";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router";
+import { loadGuide, loadGuideIndex, loadQuestSteps } from "./data/loader";
 import { router } from "./router";
 import { reloadOnStaleChunk } from "./staleChunk";
 import { startSearchWorker } from "./search/workerClient";
@@ -17,26 +18,15 @@ import "@fontsource/source-sans-3/700.css";
 import "./index.css";
 
 /**
- * Same URL shape as `dataUrl()` in data/loader.ts:
- * `<BASE_URL>data/<path>`, Accept: application/json.
- * Inlined so this runs before the loader module (and profile store) evaluate.
+ * Start the data this page needs before React mounts. It goes through the loader, so the pages
+ * that ask for the same files later get the same request. Built pages also name these files in
+ * `<link rel="preload">` tags (scripts/build-seo.ts), which start them before this script runs.
  */
-function dataUrl(path: string): string {
-  const base = import.meta.env.BASE_URL || "/";
-  return `${base.endsWith("/") ? base : `${base}/`}data/${path}`;
-}
-
-function warm(path: string): void {
-  void fetch(dataUrl(path), { headers: { Accept: "application/json" } }).catch(() => undefined);
-}
-
-/** Prime the HTTP cache for the route the loader will fetch. Does not block paint. */
 function warmRouteData(): void {
-  const path = window.location.pathname;
-  const slug = /^\/guide\/([^/]+)/.exec(path)?.[1];
-  if (slug) warm(`guides/${decodeURIComponent(slug)}.json`);
-  warm("guide_index.json");
-  warm("quest-steps.json");
+  const slug = /^\/guide\/([^/]+)/.exec(window.location.pathname)?.[1];
+  if (slug) void loadGuide(decodeURIComponent(slug)).catch(() => undefined);
+  void loadGuideIndex().catch(() => undefined);
+  void loadQuestSteps().catch(() => undefined);
 }
 
 /** The faction landing page (`/`) needs none of the guide data: let it paint and animate first. */

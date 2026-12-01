@@ -20,7 +20,7 @@ import {
 import type { QuestLookup } from "./questAvailability";
 import { pickCurrentStepId } from "../lib/guideList";
 import { applyMergedProgress, storedMergedStepIsDone } from "../lib/mergedProgress";
-import { reopenRebuiltSteps } from "../lib/reopenRebuilt";
+import type { reopenRebuiltSteps } from "../lib/reopenRebuilt";
 import { isGreyStep } from "../lib/hideQuests";
 import { isPassedStep } from "../lib/passedSteps";
 import { startOf } from "../lib/routeChains";
@@ -62,6 +62,17 @@ let stepPickQuests: QuestLookup | undefined;
 
 export function setStepPickQuestCatalog(quests: QuestLookup | undefined): void {
   stepPickQuests = quests;
+}
+
+/**
+ * `reopenRebuiltSteps`, handed in by the loader. Its tables (data/routeRebuild*.ts) are large and
+ * only matter once the quest catalog is here, so they load with the catalog instead of with the
+ * first chunk. The loader sets this before the catalog, so a catalog never runs without it.
+ */
+let reopenRebuilt: typeof reopenRebuiltSteps | undefined;
+
+export function setReopenRebuilt(fn: typeof reopenRebuiltSteps | undefined): void {
+  reopenRebuilt = fn;
 }
 
 /** What a new character starts with: finished and grey quests out of the way, dungeons off. */
@@ -675,7 +686,7 @@ export function reconcileProfile(
 
   const open = current ? guides.get(current.guide) : undefined;
   let reopened = profile.reopened;
-  if (open && stepPickQuests) ({ steps, reopened } = reopenRebuiltSteps({ ...profile, steps }, open, stepPickQuests));
+  if (open && stepPickQuests && reopenRebuilt) ({ steps, reopened } = reopenRebuilt({ ...profile, steps }, open, stepPickQuests));
 
   // The route was rebuilt and the saved step is gone from its guide (removed, or moved to another one).
   const here = current ? guides.get(current.guide) : undefined;

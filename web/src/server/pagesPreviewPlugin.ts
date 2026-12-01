@@ -15,7 +15,8 @@ export function servesAppShell(pathname: string): boolean {
 
 /**
  * URL of a real file in dist for this path.
- * A directory is its `index.html` (preview does not resolve that on its own).
+ * A page is `<path>.html` (how build-seo.ts writes them), and a directory is its `index.html`;
+ * preview resolves neither on its own.
  * `null` when nothing in dist matches.
  */
 export function distFileUrl(distDir: string, pathname: string): string | null {
@@ -26,6 +27,7 @@ export function distFileUrl(distDir: string, pathname: string): string | null {
     if (existsSync(direct) && statSync(direct).isFile()) return pathname.startsWith("/") ? pathname : `/${pathname}`;
   }
   const indexRel = rel.replace(/\/$/, "");
+  if (indexRel && existsSync(join(distDir, `${indexRel}.html`))) return `/${indexRel}.html`;
   const index = join(distDir, indexRel, "index.html");
   if (!existsSync(index)) return null;
   return indexRel ? `/${indexRel}/index.html` : "/index.html";
