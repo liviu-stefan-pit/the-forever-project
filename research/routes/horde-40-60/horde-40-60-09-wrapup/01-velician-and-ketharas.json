@@ -1,0 +1,238 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-09-wrapup",
+ "title": "Mount Hyjal: Velician's branch",
+ "steps": [
+  {
+   "id": "horde-40-60-09-wrapup:arrive",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: the Curious Crow in the Tainted Foothills of Mount Hyjal, level 57 or better."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: from the Curious Crow (48.3, 85.7) ride west along the southern road, then north-west to Velician (36.7, 78.2). Deadwood furbolgs 56-57 stand north of the place."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: The Western Post (Zet'gan, Elderwild) and Farsight Guided (Ortak Lomgok, Elderwild). Hearthstone at Everlook. Flight paths at the Tainted Foothills, Everlook, Bloodvenom Post and Light's Hope Chapel."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Town stop 1 at Velician (next step)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 36.7,
+      "y": 78.2,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a96321",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Velician (level ~57.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Velician (36.7, 78.2): accept The Dying God. Ride back to the Curious Crow."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 36.67,
+      "y": 78.25,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96321,
+     "label": "The Dying God"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96321",
+     "label": "Wowhead quest 96321 (The Dying God)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:mount-hyjal:t96321",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, the Curious Crow (level ~57.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Curious Crow (48.3, 85.7): turn in The Dying God. Accept An Oldstone But An Old Friend. Ride east to the cave of Ketharas."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.26,
+      "y": 85.72,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96321,
+     "label": "The Dying God"
+    },
+    {
+     "type": "accept",
+     "questId": 96131,
+     "label": "An Oldstone But An Old Friend"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96321",
+     "label": "Wowhead quest 96321 (The Dying God)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96131",
+     "label": "Wowhead quest 96131 (An Oldstone But An Old Friend)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "h4060:mount-hyjal:t96131",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, the cave of Ketharas (level ~57.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ketharas (73.3, 81.9): turn in An Oldstone But An Old Friend. Accept Aid from Moonglade. Hearth to Everlook."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 73.34,
+      "y": 81.88,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96131,
+     "label": "An Oldstone But An Old Friend"
+    },
+    {
+     "type": "accept",
+     "questId": 92612,
+     "label": "Aid from Moonglade"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96131",
+     "label": "Wowhead quest 96131 (An Oldstone But An Old Friend)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92612",
+     "label": "Wowhead quest 92612 (Aid from Moonglade)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  }
+ ]
+}

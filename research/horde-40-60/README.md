@@ -1,6 +1,6 @@
 # Horde 40-60: Balanced and Speedrun (Orion research)
 
-**Packs 01–05 (40–50) were rebuilt on 2026-12-01:** [shared-40-50-plan.md](../playtests/shared-40-50-plan.md). **Packs 06–07 (50–54)** the same day: [shared-50-54-plan.md](../playtests/shared-50-54-plan.md). **Pack 08 (54–57)** too: [shared-54-57-plan.md](../playtests/shared-54-57-plan.md); its old 57+ steps moved to 09. What this file says about them is history.
+**Packs 01–05 (40–50) were rebuilt on 2026-12-01:** [shared-40-50-plan.md](../playtests/shared-40-50-plan.md). **Packs 06–07 (50–54)** the same day: [shared-50-54-plan.md](../playtests/shared-50-54-plan.md). **Pack 08 (54–57)** too: [shared-54-57-plan.md](../playtests/shared-54-57-plan.md); its old 57+ steps moved to 09. **Pack 09 (57–60)** last: [shared-57-60-plan.md](../playtests/shared-57-60-plan.md). What this file says about them is history.
 
 **Where the route lives:** `research/routes/horde-40-60/<pack>/`, a `pack.json` manifest plus one file per segment (see [docs/ROUTE_FILES.md](../../docs/ROUTE_FILES.md)). Edit those files directly. The old catalog monolith (`research/catalog/horde-40-60.route.json`), its `split-pack` config and `tools/apply-band-patches.mjs` were removed in Nov 2026; the three band patches in `patches/` are already in the route and are kept as a record. Do not re-run `research/horde-40-60/tools/build.py`.
 

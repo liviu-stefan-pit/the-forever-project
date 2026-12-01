@@ -734,7 +734,7 @@ return function(ROOT, tocFiles, check, widget, mode)
         check(table.concat(seen, " ") == table.concat(chain, " "), "progress: " .. name .. " plays every guide of the chain, in order")
         check(not missing, "progress: " .. name .. " opens every guide on its arrival step" .. (missing and (" (not " .. missing .. ")") or ""))
         check(not wrong, "progress: " .. name .. " is never shown someone else's task" .. (wrong and (" (" .. wrong .. ")") or ""))
-        check(NS.Route.next(NS.Progress.route().id) == nil and NS.Progress.handoffURL():find(NS.data.handoff, 1, true) ~= nil,
+        check(NS.Route.next(NS.Progress.route().id) == nil and NS.Progress.handoffURL():find(NS.data.handoff or "theforeverproject.app", 1, true) ~= nil,
             "progress: " .. name .. " ends at the website")
         io.write(string.format("INFO %s: %d rounds, %d by hand, %d arrivals, %d behind\n", name, steps, hand, arrivals, #NS.Progress.behind()))
     end

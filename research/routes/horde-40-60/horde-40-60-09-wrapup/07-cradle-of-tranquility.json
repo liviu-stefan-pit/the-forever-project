@@ -1,0 +1,949 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-09-wrapup",
+ "title": "Mount Hyjal: the Cradle of Tranquility",
+ "steps": [
+  {
+   "id": "h4060:mount-hyjal:a93615",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 30, the western edge of the Cradle (level ~58.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shalla'kal (31.3, 50.3): accept Kits and Cats."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Galvinquam Leafsyre (32.9, 54.4): accept Sacred Refreshment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sacred Refreshment: fill the gourd at the waterfall just ahead."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Galvinquam Leafsyre (32.9, 54.4): turn in Sacred Refreshment. Accept Trail Assist. Carry it to the Summit."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 31.3,
+      "y": 50.3,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93615,
+     "label": "Kits and Cats"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 32.89,
+      "y": 54.44,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96979,
+     "label": "Sacred Refreshment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 33.5,
+      "y": 54,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96979,
+     "label": "Sacred Refreshment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 32.89,
+      "y": 54.44,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96979,
+     "label": "Sacred Refreshment"
+    },
+    {
+     "type": "accept",
+     "questId": 96991,
+     "label": "Trail Assist"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93615",
+     "label": "Wowhead quest 93615 (Kits and Cats)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96979",
+     "label": "Wowhead quest 96979 (Sacred Refreshment)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96991",
+     "label": "Wowhead quest 96991 (Trail Assist)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:mount-hyjal:t96931",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 31, the bridge over the Cradle (level ~58.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jereman (41.3, 45.3): turn in Heading Up the Mountain. Accept Violent Venison, The Balance of Life and Death, A Clever Creature. Touch the Crow Effigy on the bridge to call Jereman."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lisbael Highfeather (42.1, 52.1): accept Past Wing and Claw."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 41.27,
+      "y": 45.33,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96931,
+     "label": "Heading Up the Mountain"
+    },
+    {
+     "type": "accept",
+     "questId": 96978,
+     "label": "Violent Venison"
+    },
+    {
+     "type": "accept",
+     "questId": 96939,
+     "label": "The Balance of Life and Death"
+    },
+    {
+     "type": "accept",
+     "questId": 96964,
+     "label": "A Clever Creature"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 42.07,
+      "y": 52.09,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96145,
+     "label": "Past Wing and Claw"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96931",
+     "label": "Wowhead quest 96931 (Heading Up the Mountain)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96978",
+     "label": "Wowhead quest 96978 (Violent Venison)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96939",
+     "label": "Wowhead quest 96939 (The Balance of Life and Death)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96964",
+     "label": "Wowhead quest 96964 (A Clever Creature)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96145",
+     "label": "Wowhead quest 96145 (Past Wing and Claw)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 7
+  },
+  {
+   "id": "h4060:mount-hyjal:t96978",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 32, Kala'th (level ~58.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kala'th (28.7, 43.0): turn in Violent Venison. Accept Prey and Predator."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 28.68,
+      "y": 43.04,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96978,
+     "label": "Violent Venison"
+    },
+    {
+     "type": "accept",
+     "questId": 93617,
+     "label": "Prey and Predator"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96978",
+     "label": "Wowhead quest 96978 (Violent Venison)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93617",
+     "label": "Wowhead quest 93617 (Prey and Predator)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:mount-hyjal:c93617",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 10, the stag woods (30-38, 41-50), level ~58.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Prey and Predator: Predatory Hyjal Stags (57-58), 30-38, 42-49, until the quest is done."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Herbs for the Bruised and Weary: 12 Hyjal Silphium, 30-37, 43-50."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kits and Cats: the kittens, marked on your map."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Old Wardrobe (33.3, 41.0): accept Sawyer's Legacy. In the burnt house. Take the ledger: it goes to Undercity."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The rest of the woods: Predatory Hyjal Stags and Children of Tortolla (57-58), 31-38, 42-50. Leave at level 58.45 (about 30 kills on Predatory Hyjal Stags, 57-58). Spawn points: 128. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 34,
+      "y": 46,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93617,
+     "label": "Prey and Predator"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 33.5,
+      "y": 46.5,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96616,
+     "label": "Herbs for the Bruised and Weary"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 33,
+      "y": 47,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93615,
+     "label": "Kits and Cats"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 33.29,
+      "y": 40.96,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97001,
+     "label": "Sawyer's Legacy"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 34.5,
+      "y": 46,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 58,
+     "label": "Leave at level 58.45. Kill Predatory Hyjal Stag until then; skip it if you are already there.",
+     "mobId": 256809,
+     "mobName": "Predatory Hyjal Stag",
+     "mobLevel": 58,
+     "extra": 91397
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93617",
+     "label": "Wowhead quest 93617 (Prey and Predator)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96616",
+     "label": "Wowhead quest 96616 (Herbs for the Bruised and Weary)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93615",
+     "label": "Wowhead quest 93615 (Kits and Cats)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97001",
+     "label": "Wowhead quest 97001 (Sawyer's Legacy)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 55
+  },
+  {
+   "id": "h4060:mount-hyjal:t93617",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 33, Kala'th and Shalla'kal (level ~58.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kala'th (28.7, 43.0): turn in Prey and Predator."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shalla'kal (31.3, 50.3): turn in Kits and Cats."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 28.68,
+      "y": 43.04,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93617,
+     "label": "Prey and Predator"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 31.3,
+      "y": 50.3,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93615,
+     "label": "Kits and Cats"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93617",
+     "label": "Wowhead quest 93617 (Prey and Predator)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93615",
+     "label": "Wowhead quest 93615 (Kits and Cats)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:mount-hyjal:t96939",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 34, Marrosis, east of Mourning's Rest (level ~58.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marrosis (27.1, 50.0): turn in The Balance of Life and Death. Accept Stolen Life, Bone Sweet Bone. Ride around the ruins to Elderwild."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 27.1,
+      "y": 49.99,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96939,
+     "label": "The Balance of Life and Death"
+    },
+    {
+     "type": "accept",
+     "questId": 92317,
+     "label": "Stolen Life"
+    },
+    {
+     "type": "accept",
+     "questId": 96957,
+     "label": "Bone Sweet Bone"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96939",
+     "label": "Wowhead quest 96939 (The Balance of Life and Death)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92317",
+     "label": "Wowhead quest 92317 (Stolen Life)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96957",
+     "label": "Wowhead quest 96957 (Bone Sweet Bone)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "h4060:mount-hyjal:a92592",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 35, Elderwild (level ~58.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ortak Lomgok (12.9, 52.9): turn in Herbs for the Bruised and Weary."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zet'gan (13.8, 54.8): accept Final Death. Do it at 58 or better."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 12.93,
+      "y": 52.85,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96616,
+     "label": "Herbs for the Bruised and Weary"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 13.82,
+      "y": 54.75,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92592,
+     "label": "Final Death"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96616",
+     "label": "Wowhead quest 96616 (Herbs for the Bruised and Weary)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92592",
+     "label": "Wowhead quest 92592 (Final Death)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:mount-hyjal:c92592",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 11, Mourning's Rest, the second time (20-27, 48-61), level ~58.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bone Sweet Bone: 20 Sun-Bleached Bones from the ground, 23-26, 48-57."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stolen Life: a drop from Fleshflay Raveners and Forgotten Soldiers (57-58)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Final Death: burn the bone pile with the torch. A Scourge Reanimator (59-60) comes: clear the spot first and fight at full health. Take the amulet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The rest of the ruins: Forgotten Soldiers and Fleshflay Raveners, 20-27, 49-61. Leave at level 58.57 (about 30 kills on Forgotten Soldiers and Fleshflay Raveners, 57-58). Spawn points: 135. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 24.5,
+      "y": 53,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96957,
+     "label": "Bone Sweet Bone"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 24,
+      "y": 55,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92317,
+     "label": "Stolen Life"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 25.8,
+      "y": 53.3,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92592,
+     "label": "Final Death"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 24,
+      "y": 55,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 58,
+     "label": "Leave at level 58.57. Kill Forgotten Soldier until then; skip it if you are already there.",
+     "mobId": 249247,
+     "mobName": "Forgotten Soldier",
+     "mobLevel": 58,
+     "extra": 114788
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96957",
+     "label": "Wowhead quest 96957 (Bone Sweet Bone)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92317",
+     "label": "Wowhead quest 92317 (Stolen Life)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92592",
+     "label": "Wowhead quest 92592 (Final Death)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 50
+  },
+  {
+   "id": "h4060:mount-hyjal:t92592",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 36, Elderwild (level ~58.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zet'gan (13.8, 54.8): turn in Final Death. Accept To the Summit of Eternity."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 13.82,
+      "y": 54.75,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92592,
+     "label": "Final Death"
+    },
+    {
+     "type": "accept",
+     "questId": 95248,
+     "label": "To the Summit of Eternity"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92592",
+     "label": "Wowhead quest 92592 (Final Death)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95248",
+     "label": "Wowhead quest 95248 (To the Summit of Eternity)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:mount-hyjal:t96957",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 37, Marrosis (level ~58.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marrosis (27.1, 50.0): turn in Bone Sweet Bone. Stolen Life goes to Ketharas, later. Ride east through the Cradle to the Shrine of Aviana."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 27.1,
+      "y": 49.99,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96957,
+     "label": "Bone Sweet Bone"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96957",
+     "label": "Wowhead quest 96957 (Bone Sweet Bone)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  }
+ ]
+}

@@ -176,7 +176,7 @@ check(last:find("session 2, a new Orc Warrior", 1, true) and last:find("session 
 play({ level = 1, race = "Orc", map = 1411 }, { 2 }, account)
 play({ level = 1, race = "Skyborne", map = 2521 }, { 3, 4 }, account)
 play({ level = 37, race = "Troll", map = 2548 }, { 5 }, account)
-local _, final = play({ level = 58, race = "Undead", map = 1420 }, { 6 }, account)
+local _, final = play({ level = 60, race = "Undead", map = 1420 }, { 6 }, account)
 check(final:find("tests done", 1, true) and not final:find("Next: ", 1, true), "nothing is left at the end: " .. final)
 
 -- The document -------------------------------------------------------------------------------

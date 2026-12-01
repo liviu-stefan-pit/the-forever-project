@@ -1,0 +1,665 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-09-wrapup",
+ "title": "Everlook, Orgrimmar and Undercity",
+ "steps": [
+  {
+   "id": "h4060:mount-hyjal:t93197",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 57, Everlook (level ~59.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Vizzie (61.4, 38.8): turn in Mending Communications. Accept Unfrozen Deliveries."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 61.36,
+      "y": 38.83,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93197,
+     "label": "Mending Communications"
+    },
+    {
+     "type": "accept",
+     "questId": 93406,
+     "label": "Unfrozen Deliveries"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93197",
+     "label": "Wowhead quest 93197 (Mending Communications)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93406",
+     "label": "Wowhead quest 93406 (Unfrozen Deliveries)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "horde-40-60-09-wrapup:c93406",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 18, the hills east of Everlook (58-72, 32-45), level ~59.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Unfrozen Deliveries: 4 pieces of Missing Mail from Ice Thistle Yetis (55-56), Matriarchs (56-57) and Patriarchs (57-58), 58-72, 32-45. Leave at level 59.57 (about 20 kills on Ice Thistle Patriarchs and Matriarchs, 57-58). Spawn points: 13. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 68,
+      "y": 41,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93406,
+     "label": "Unfrozen Deliveries"
+    },
+    {
+     "type": "xp",
+     "level": 59,
+     "label": "Leave at level 59.57. Kill Ice Thistle Patriarch until then; skip it if you are already there.",
+     "mobId": 7460,
+     "mobName": "Ice Thistle Patriarch",
+     "mobLevel": 58,
+     "extra": 120039
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93406",
+     "label": "Wowhead quest 93406 (Unfrozen Deliveries)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "h4060:winterspring:t93406",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 58, Everlook (level ~59.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Vizzie (61.4, 38.8): turn in Unfrozen Deliveries. Leave Top of the Post: Sebelia is too far."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Yugrek (60.5, 36.3): fly to Bloodvenom Post."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 61.36,
+      "y": 38.83,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93406,
+     "label": "Unfrozen Deliveries"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 60.47,
+      "y": 36.3,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Bloodvenom Post",
+     "place": "Bloodvenom Post"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93406",
+     "label": "Wowhead quest 93406 (Unfrozen Deliveries)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "horde-40-60-09-wrapup:t4741",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 59, Bloodvenom Post (level ~59.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Trull Failbane (34.7, 52.8): turn in Wild Guardians. Leave the next Wild Guardians."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brakkar (34.4, 54.0): fly to Valormok."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.73,
+      "y": 52.79,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4741,
+     "label": "Wild Guardians"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.44,
+      "y": 53.96,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Valormok",
+     "place": "Valormok"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4741",
+     "label": "Wowhead quest 4741 (Wild Guardians)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "h4060:azshara:travel-8b9b3b",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 60, Valormok (level ~59.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kroum (22.0, 49.6): fly to Orgrimmar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 21.96,
+      "y": 49.62,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Orgrimmar",
+     "place": "Orgrimmar"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "h4060:silithus:a8276",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 61, Orgrimmar (level ~59.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Cenarion Emissary Blackhoof (47.6, 65.8): accept Taking Back Silithus. Ride south through Durotar to Sen'jin Village."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 47.64,
+      "y": 65.76,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 8276,
+     "label": "Taking Back Silithus"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=8276",
+     "label": "Wowhead quest 8276 (Taking Back Silithus)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:mount-hyjal:t96999",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 62, Sen'jin Village (level ~59.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tai'tasi (56.4, 73.8): turn in Wrap Return. Ride back to Orgrimmar and take the zeppelin to Undercity."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1411,
+      "x": 56.41,
+      "y": 73.79,
+      "zone": "Durotar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96999,
+     "label": "Wrap Return"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96999",
+     "label": "Wowhead quest 96999 (Wrap Return)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "h4060:mount-hyjal:t97001",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 63, Undercity, the War Quarter (level ~59.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Abigail Sawyer (54.7, 38.8): turn in Sawyer's Legacy. Accept Notarized Claim."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 54.7,
+      "y": 38.76,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97001,
+     "label": "Sawyer's Legacy"
+    },
+    {
+     "type": "accept",
+     "questId": 97006,
+     "label": "Notarized Claim"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97001",
+     "label": "Wowhead quest 97001 (Sawyer's Legacy)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97006",
+     "label": "Wowhead quest 97006 (Notarized Claim)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "horde-40-60-09-wrapup:t97006",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 64, Undercity, the Trade Quarter (level ~59.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Royal Overseer Bauhaus (69.8, 43.2): turn in Notarized Claim. Accept Wood Remains."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 69.79,
+      "y": 43.16,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97006,
+     "label": "Notarized Claim"
+    },
+    {
+     "type": "accept",
+     "questId": 97007,
+     "label": "Wood Remains"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97006",
+     "label": "Wowhead quest 97006 (Notarized Claim)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97007",
+     "label": "Wowhead quest 97007 (Wood Remains)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:mount-hyjal:t97007",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 65, Undercity, the War Quarter (level ~59.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Abigail Sawyer (54.7, 38.8): turn in Wood Remains. Take the zeppelin back to Orgrimmar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 54.7,
+      "y": 38.76,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97007,
+     "label": "Wood Remains"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97007",
+     "label": "Wowhead quest 97007 (Wood Remains)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "horde-40-60-09-wrapup:fly-silithus",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 66, Orgrimmar (level ~59.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Doras (45.1, 63.9): fly to Gadgetzan, and from there to Marshal's Refuge in Un'Goro Crater."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Gadgetzan, then Marshal's Refuge",
+     "place": "Marshal's Refuge"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 14
+  }
+ ]
+}

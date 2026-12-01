@@ -4,7 +4,7 @@ NS.data = NS.data or {}
 local D = NS.data
 
 -- Packs in load order: id -> {title, minLevel, maxLevel, next, tasks, module, highest level of a task, start level}
-D.order = {"durotar-1-12", "mulgore-1-12", "tirisfal-1-12", "silverpine-11-15", "zephras-isle", "barrens-12-20", "horde-20-40-01-barrens-a", "horde-20-40-02-barrens-b", "horde-20-40-03-stonetalon-ashenvale-hillsbrad", "horde-20-40-04-needles", "horde-20-40-05-desolace", "horde-20-40-06-stv-arathi", "horde-20-40-07-swamp-riverglades", "horde-40-60-01-riverglades-stv", "horde-40-60-02-riverglades-arathi", "horde-40-60-03-tanaris-feralas", "horde-40-60-04-hinterlands-azshara", "horde-40-60-05-ungoro-felwood", "horde-40-60-06-plaguelands", "horde-40-60-07-hyjal-winterspring", "horde-40-60-08-hyjal-to-60"}
+D.order = {"durotar-1-12", "mulgore-1-12", "tirisfal-1-12", "silverpine-11-15", "zephras-isle", "barrens-12-20", "horde-20-40-01-barrens-a", "horde-20-40-02-barrens-b", "horde-20-40-03-stonetalon-ashenvale-hillsbrad", "horde-20-40-04-needles", "horde-20-40-05-desolace", "horde-20-40-06-stv-arathi", "horde-20-40-07-swamp-riverglades", "horde-40-60-01-riverglades-stv", "horde-40-60-02-riverglades-arathi", "horde-40-60-03-tanaris-feralas", "horde-40-60-04-hinterlands-azshara", "horde-40-60-05-ungoro-felwood", "horde-40-60-06-plaguelands", "horde-40-60-07-hyjal-winterspring", "horde-40-60-08-hyjal-to-60", "horde-40-60-09-wrapup"}
 D.packs = {
   ["durotar-1-12"] = {"Durotar", 1, 12, "barrens-12-20", 205, "Durotar", 12.26, 1.1},
   ["mulgore-1-12"] = {"Mulgore", 1, 12, "barrens-12-20", 155, "Mulgore", 12.28, 1},
@@ -27,14 +27,15 @@ D.packs = {
   ["horde-40-60-06-plaguelands"] = {"Azshara", 50, 52, "horde-40-60-07-hyjal-winterspring", 136, "50_52", 52.1, 50.63},
   ["horde-40-60-07-hyjal-winterspring"] = {"Felwood & Western Plaguelands", 52, 54, "horde-40-60-08-hyjal-to-60", 100, "52_54", 54.18, 52.1},
   ["horde-40-60-08-hyjal-to-60"] = {"Winterspring, Eastern Plaguelands & Hyjal", 54, 57, "horde-40-60-09-wrapup", 138, "54_57", 57.25, 54.18},
+  ["horde-40-60-09-wrapup"] = {"Mount Hyjal & Silithus", 57, 60, nil, 234, "57_60", 60, 57.25},
 }
 
 -- Starting zone (its first pack) -> packs in play order
 D.chains = {
-  ["durotar-1-12"] = {"durotar-1-12", "barrens-12-20", "horde-20-40-01-barrens-a", "horde-20-40-02-barrens-b", "horde-20-40-03-stonetalon-ashenvale-hillsbrad", "horde-20-40-04-needles", "horde-20-40-05-desolace", "horde-20-40-06-stv-arathi", "horde-20-40-07-swamp-riverglades", "horde-40-60-01-riverglades-stv", "horde-40-60-02-riverglades-arathi", "horde-40-60-03-tanaris-feralas", "horde-40-60-04-hinterlands-azshara", "horde-40-60-05-ungoro-felwood", "horde-40-60-06-plaguelands", "horde-40-60-07-hyjal-winterspring", "horde-40-60-08-hyjal-to-60"},
-  ["mulgore-1-12"] = {"mulgore-1-12", "barrens-12-20", "horde-20-40-01-barrens-a", "horde-20-40-02-barrens-b", "horde-20-40-03-stonetalon-ashenvale-hillsbrad", "horde-20-40-04-needles", "horde-20-40-05-desolace", "horde-20-40-06-stv-arathi", "horde-20-40-07-swamp-riverglades", "horde-40-60-01-riverglades-stv", "horde-40-60-02-riverglades-arathi", "horde-40-60-03-tanaris-feralas", "horde-40-60-04-hinterlands-azshara", "horde-40-60-05-ungoro-felwood", "horde-40-60-06-plaguelands", "horde-40-60-07-hyjal-winterspring", "horde-40-60-08-hyjal-to-60"},
-  ["tirisfal-1-12"] = {"tirisfal-1-12", "silverpine-11-15", "barrens-12-20", "horde-20-40-01-barrens-a", "horde-20-40-02-barrens-b", "horde-20-40-03-stonetalon-ashenvale-hillsbrad", "horde-20-40-04-needles", "horde-20-40-05-desolace", "horde-20-40-06-stv-arathi", "horde-20-40-07-swamp-riverglades", "horde-40-60-01-riverglades-stv", "horde-40-60-02-riverglades-arathi", "horde-40-60-03-tanaris-feralas", "horde-40-60-04-hinterlands-azshara", "horde-40-60-05-ungoro-felwood", "horde-40-60-06-plaguelands", "horde-40-60-07-hyjal-winterspring", "horde-40-60-08-hyjal-to-60"},
-  ["zephras-isle"] = {"zephras-isle", "barrens-12-20", "horde-20-40-01-barrens-a", "horde-20-40-02-barrens-b", "horde-20-40-03-stonetalon-ashenvale-hillsbrad", "horde-20-40-04-needles", "horde-20-40-05-desolace", "horde-20-40-06-stv-arathi", "horde-20-40-07-swamp-riverglades", "horde-40-60-01-riverglades-stv", "horde-40-60-02-riverglades-arathi", "horde-40-60-03-tanaris-feralas", "horde-40-60-04-hinterlands-azshara", "horde-40-60-05-ungoro-felwood", "horde-40-60-06-plaguelands", "horde-40-60-07-hyjal-winterspring", "horde-40-60-08-hyjal-to-60"},
+  ["durotar-1-12"] = {"durotar-1-12", "barrens-12-20", "horde-20-40-01-barrens-a", "horde-20-40-02-barrens-b", "horde-20-40-03-stonetalon-ashenvale-hillsbrad", "horde-20-40-04-needles", "horde-20-40-05-desolace", "horde-20-40-06-stv-arathi", "horde-20-40-07-swamp-riverglades", "horde-40-60-01-riverglades-stv", "horde-40-60-02-riverglades-arathi", "horde-40-60-03-tanaris-feralas", "horde-40-60-04-hinterlands-azshara", "horde-40-60-05-ungoro-felwood", "horde-40-60-06-plaguelands", "horde-40-60-07-hyjal-winterspring", "horde-40-60-08-hyjal-to-60", "horde-40-60-09-wrapup"},
+  ["mulgore-1-12"] = {"mulgore-1-12", "barrens-12-20", "horde-20-40-01-barrens-a", "horde-20-40-02-barrens-b", "horde-20-40-03-stonetalon-ashenvale-hillsbrad", "horde-20-40-04-needles", "horde-20-40-05-desolace", "horde-20-40-06-stv-arathi", "horde-20-40-07-swamp-riverglades", "horde-40-60-01-riverglades-stv", "horde-40-60-02-riverglades-arathi", "horde-40-60-03-tanaris-feralas", "horde-40-60-04-hinterlands-azshara", "horde-40-60-05-ungoro-felwood", "horde-40-60-06-plaguelands", "horde-40-60-07-hyjal-winterspring", "horde-40-60-08-hyjal-to-60", "horde-40-60-09-wrapup"},
+  ["tirisfal-1-12"] = {"tirisfal-1-12", "silverpine-11-15", "barrens-12-20", "horde-20-40-01-barrens-a", "horde-20-40-02-barrens-b", "horde-20-40-03-stonetalon-ashenvale-hillsbrad", "horde-20-40-04-needles", "horde-20-40-05-desolace", "horde-20-40-06-stv-arathi", "horde-20-40-07-swamp-riverglades", "horde-40-60-01-riverglades-stv", "horde-40-60-02-riverglades-arathi", "horde-40-60-03-tanaris-feralas", "horde-40-60-04-hinterlands-azshara", "horde-40-60-05-ungoro-felwood", "horde-40-60-06-plaguelands", "horde-40-60-07-hyjal-winterspring", "horde-40-60-08-hyjal-to-60", "horde-40-60-09-wrapup"},
+  ["zephras-isle"] = {"zephras-isle", "barrens-12-20", "horde-20-40-01-barrens-a", "horde-20-40-02-barrens-b", "horde-20-40-03-stonetalon-ashenvale-hillsbrad", "horde-20-40-04-needles", "horde-20-40-05-desolace", "horde-20-40-06-stv-arathi", "horde-20-40-07-swamp-riverglades", "horde-40-60-01-riverglades-stv", "horde-40-60-02-riverglades-arathi", "horde-40-60-03-tanaris-feralas", "horde-40-60-04-hinterlands-azshara", "horde-40-60-05-ungoro-felwood", "horde-40-60-06-plaguelands", "horde-40-60-07-hyjal-winterspring", "horde-40-60-08-hyjal-to-60", "horde-40-60-09-wrapup"},
 }
 -- Race (site name) -> starting zone unless the player chose another
 D.starts = {
@@ -44,9 +45,8 @@ D.starts = {
   ["Troll"] = "durotar-1-12",
   ["Undead"] = "tirisfal-1-12",
 }
-D.handoff = "horde-40-60-09-wrapup"
 -- The addon's guides end at this level
-D.top = 57
+D.top = 60
 -- Guide -> quests that prove it was played (text: smaller than a list); starting zone -> its map
 D.markers = {
   ["durotar-1-12"] = " 788 4402 818 823 96822 808 817 835 837 828 97249 829 ",
@@ -70,6 +70,7 @@ D.markers = {
   ["horde-40-60-06-plaguelands"] = " 5536 91568 3505 86926 5534 86812 3565 3541 ",
   ["horde-40-60-07-hyjal-winterspring"] = " 86577 4102 6162 5096 5229 5230 4985 5082 ",
   ["horde-40-60-08-hyjal-to-60"] = " 6029 5543 5234 4971 97319 92009 90487 95319 ",
+  ["horde-40-60-09-wrapup"] = " 92612 93831 96550 92592 97009 93407 90647 8318 ",
 }
 D.maps = {["durotar-1-12"] = 1411, ["mulgore-1-12"] = 1412, ["tirisfal-1-12"] = 1420, ["zephras-isle"] = 2521}
 
@@ -90,6 +91,8 @@ D.dungeons = {
   ["scarlet-monastery"] = {"Scarlet Monastery", 26, 45},
   ["scholomance"] = {"Scholomance", 55, 60},
   ["shadowfang-keep"] = {"Shadowfang Keep", 22, 30},
+  ["shapers-terrace"] = {"Shaper's Terrace", 58, 60},
+  ["stratholme"] = {"Stratholme", 58, 60},
   ["sunken-temple"] = {"Sunken Temple (Temple of Atal'Hakkar)", 50, 60},
   ["the-drowned-city"] = {"The Drowned City"},
   ["uldaman"] = {"Uldaman", 42, 52},

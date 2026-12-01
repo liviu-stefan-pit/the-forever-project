@@ -131,8 +131,8 @@ local function view()
     end
 
     local function handoff()
-        add("Levels " .. NS.data.top .. " and up", "title")
-        add("The route from level " .. NS.data.top .. " on is on the website for now. Click the line below, press Ctrl+C and paste it into your browser:")
+        add("Level " .. NS.data.top, "title")
+        add("The route ends here. The website: click the line below, press Ctrl+C and paste it into your browser:")
         add("", "link")
         add("On the website, Sync (with the addon AdventureLog) ticks off what you have already done.", "small")
         add("Choose a guide to play here", "button", "page", "guides")

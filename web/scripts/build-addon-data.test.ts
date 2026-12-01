@@ -206,11 +206,13 @@ describe("packs and hand-off", () => {
     expect(new Set(ADDON_PACKS)).toEqual(rebuilt);
     for (const c of ROUTE_CHAINS) {
       const mine = ADDON_CHAINS.find((x) => x.start === c.packs.balanced[0])!;
-      expect([...mine.packs, HANDOFF]).toEqual(c.packs.balanced.slice(0, mine.packs.length + 1));
+      expect(HANDOFF ? [...mine.packs, HANDOFF] : mine.packs).toEqual(c.packs.balanced.slice(0, mine.packs.length + 1));
       expect(mine.packs.every((id) => ADDON_PACKS.includes(id) && !NOT_REBUILT.has(id))).toBe(true);
       expect([...mine.packs].sort((a, b) => ADDON_PACKS.indexOf(a) - ADDON_PACKS.indexOf(b))).toEqual(mine.packs);
     }
-    expect(NOT_REBUILT.has(HANDOFF!)).toBe(true);
+    // Once every guide is rebuilt there is nothing to hand off to.
+    if (HANDOFF) expect(NOT_REBUILT.has(HANDOFF)).toBe(true);
+    else expect(NOT_REBUILT.size).toBe(0);
   });
 });
 
@@ -528,13 +530,13 @@ describe("Lua output", () => {
   describe("load-on-demand modules", () => {
     const toc = "## Interface: 16001\n## Author: A\n## X-License: GPL-3.0-or-later\n## Version: 1.2.3\n";
     const db = { quests: {}, npcs: {}, objects: {}, items: {}, zones: {} } as unknown as QuestDb;
-    const LEVELS = [1, 1, 1, 11, 1, 12, 20, 22, 25, 27, 30, 35, 38, 40, 43, 45, 47, 49, 50, 52, 54, 57];
+    const LEVELS = [1, 1, 1, 11, 1, 12, 20, 22, 25, 27, 30, 35, 38, 40, 43, 45, 47, 49, 50, 52, 54, 57, 60];
     const data = buildAddonData(ADDON_PACKS.map((slug, i) => ({ ...guide([]), slug, minLevel: LEVELS[i]!, maxLevel: LEVELS[i + 1]! })), db, { Undead: "tirisfal-1-12" });
 
     it("puts every guide in one module, a start with its own guides, the shared ones alone", () => {
       expect([...modules(data)].map(([name, packs]) => [name, packs.length])).toEqual([
         ["Durotar", 1], ["Mulgore", 1], ["Tirisfal", 2], ["Zephras", 1], ["Barrens", 1], ["20_22", 1], ["22_25", 1], ["25_27", 1], ["27_30", 1], ["30_35", 1], ["35_38", 1], ["38_40", 1],
-        ["40_43", 1], ["43_45", 1], ["45_47", 1], ["47_49", 1], ["49_50", 1], ["50_52", 1], ["52_54", 1], ["54_57", 1],
+        ["40_43", 1], ["43_45", 1], ["45_47", 1], ["47_49", 1], ["49_50", 1], ["50_52", 1], ["52_54", 1], ["54_57", 1], ["57_60", 1],
       ]);
     });
     it("writes a load-on-demand TOC that depends on the addon and has its version", () => {

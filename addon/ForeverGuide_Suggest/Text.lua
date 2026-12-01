@@ -228,9 +228,9 @@ f`4_,a`)t[T.ACTIONS]`M
 `!`==#`5>0 `G{"You would leave behind: `?names(`5).."."}`4`O
 `!why=far`%`0you are %d, %s `'s at %d",`&,`*.title,`9`*.`K[3])
 `4`0%d of the %d `N left`T%s are grey",grey,#`5,`*.title)
-`>id==`,h`Goff `/
+`>id==`,h`Goff `4`&>=`,top `/
 `+`B`'`F`'"`I0,url=P.h`GoffURL(),`==`=,
-`L From `?`,top .." on the `* is on the website: `?P.h`GoffURL()}
+`L The `* `'s at `?`,top ..". The website: `?P.h`GoffURL()}
 `'
 `!at,now=`8(`(,`K,`8(`(,`*.`K
 `-at `4`Cnow `4at<now `"`O `'

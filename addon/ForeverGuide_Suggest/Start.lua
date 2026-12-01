@@ -425,7 +425,7 @@ function M.login()
     elseif level >= NS.data.top and not placed then
         State.off = "end"
         S.offer({ kind = "end", key = "end", rank = 0, url = P.handoffURL(),
-            text = "levels " .. NS.data.top .. " and up are on the website for now: " .. P.handoffURL() })
+            text = "you are level " .. NS.data.top .. ", the route ends here. The website: " .. P.handoffURL() })
         return false
     end
     local ev, n = S.evidence()

@@ -1,4 +1,4 @@
-# Route style and merge points (levels 1–57)
+# Route style and merge points (levels 1–60)
 
 One solo leveling route, written the same way everywhere. Goal: fastest safe leveling. Gold and gear planning come
 later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_SCHEMA.md) and, for how one guide leads into the next,
@@ -27,6 +27,7 @@ later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_
 | `horde-40-60-06-plaguelands` (Azshara) | 50.6, Orgrimmar | 52.1, Splintertree Post | `horde-40-60-07-hyjal-winterspring` |
 | `horde-40-60-07-hyjal-winterspring` (Felwood, Western Plaguelands) | 52.1, Splintertree Post | 54.2, Everlook | `horde-40-60-08-hyjal-to-60` |
 | `horde-40-60-08-hyjal-to-60` (Winterspring, Plaguelands, Hyjal foothills) | 54.2, Everlook | 57.2, Curious Crow | `horde-40-60-09-wrapup` |
+| `horde-40-60-09-wrapup` (Mount Hyjal, Silithus) | 57.2, Curious Crow | 60, Cenarion Hold | the end |
 
 Any race may play any starting zone. From 20 on there is one line for everyone.
 

@@ -1,0 +1,373 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-09-wrapup",
+ "title": "Winterspring, north",
+ "steps": [
+  {
+   "id": "h4060:winterspring:a97264",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, the camp in the north of Winterspring (level ~57.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sar Browneye (58.3, 12.8): accept Shardtooth Pulling. From Everlook ride north along the road."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rilan Howard (58.3, 12.9): accept Two-Headed Ravagers."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 58.3,
+      "y": 12.79,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97264,
+     "label": "Shardtooth Pulling"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 58.26,
+      "y": 12.87,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97403,
+     "label": "Two-Headed Ravagers"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97264",
+     "label": "Wowhead quest 97264 (Shardtooth Pulling)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97403",
+     "label": "Wowhead quest 97403 (Two-Headed Ravagers)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "horde-40-60-09-wrapup:c97264",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 1, the northern snowfields (56-62, 14-30), level ~57.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shardtooth Pulling: 12 Elder Shardtooth (57-58), 57-62, 14-30."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Two-Headed Ravagers: 15 Chillwind Ravagers (57-59), 56-62, 14-30, one at a time. Arcterris (58, elite) walks at 63-65, 16-19. Leave at level 57.35 (about 40 kills on Chillwind Ravagers, 57-59). Spawn points: 39. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 59,
+      "y": 20,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 97264,
+     "label": "Shardtooth Pulling"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 59,
+      "y": 22,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 97403,
+     "label": "Two-Headed Ravagers"
+    },
+    {
+     "type": "xp",
+     "level": 57,
+     "label": "Leave at level 57.35. Kill Chillwind Ravager until then; skip it if you are already there.",
+     "mobId": 7449,
+     "mobName": "Chillwind Ravager",
+     "mobLevel": 58,
+     "extra": 68754
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97264",
+     "label": "Wowhead quest 97264 (Shardtooth Pulling)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97403",
+     "label": "Wowhead quest 97403 (Two-Headed Ravagers)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 55
+  },
+  {
+   "id": "h4060:winterspring:t97264",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, the camp in the north of Winterspring (level ~57.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sar Browneye (58.3, 12.8): turn in Shardtooth Pulling. Accept Too Bad to Bear."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rilan Howard (58.3, 12.9): turn in Two-Headed Ravagers."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 58.3,
+      "y": 12.79,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97264,
+     "label": "Shardtooth Pulling"
+    },
+    {
+     "type": "accept",
+     "questId": 97404,
+     "label": "Too Bad to Bear"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 58.26,
+      "y": 12.87,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97403,
+     "label": "Two-Headed Ravagers"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97264",
+     "label": "Wowhead quest 97264 (Shardtooth Pulling)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97404",
+     "label": "Wowhead quest 97404 (Too Bad to Bear)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97403",
+     "label": "Wowhead quest 97403 (Two-Headed Ravagers)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "horde-40-60-09-wrapup:c97404",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 2, the den of the matriarchs (59-60, 10-13), level ~57.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Too Bad to Bear: Kuroma and Kamuro (59), one at a time, 59-60, 10-13. Take both heads."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 59.5,
+      "y": 12,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 97404,
+     "label": "Too Bad to Bear"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97404",
+     "label": "Wowhead quest 97404 (Too Bad to Bear)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:winterspring:t97404",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, the camp in the north of Winterspring (level ~57.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sar Browneye (58.3, 12.8): turn in Too Bad to Bear. Ride south past Everlook, then west to Timbermaw Hold (27.7, 34.5) and through its tunnel to Moonglade."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 58.3,
+      "y": 12.79,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97404,
+     "label": "Too Bad to Bear"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97404",
+     "label": "Wowhead quest 97404 (Too Bad to Bear)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-57-60-plan.md",
+     "label": "Shared 57-60 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  }
+ ]
+}

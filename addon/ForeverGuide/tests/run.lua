@@ -199,7 +199,7 @@ if #packIds > 0 then
             check(good, id .. ": every task well formed" .. (firstBad and (" (first bad #" .. firstBad .. ")") or ""))
         end
     end
-    check(#packIds == #NS.data.order and #packIds == 21, "21 guides")
+    check(#packIds == #NS.data.order and #packIds == 22, "22 guides")
     for start, chain in pairs(NS.data.chains) do
         local whole = NS.data.packs[chain[#chain]][4] == NS.data.handoff
         for i, id in ipairs(chain) do
@@ -239,7 +239,7 @@ if #packIds > 0 then
     end
     io.write(string.format("INFO data files %.0f KB of Lua; two packs built %.0f KB\n", dataKB, packsKB))
     check(#built == 2 and packsKB < 400, "two built packs stay under 400 KB")
-    check(dataKB < 1100, "generated Lua of the 21 guides stays under 1100 KB on disk")
+    check(dataKB < 1100, "generated Lua of the 22 guides stays under 1100 KB on disk")
     local q = NS.data.quests[8]
     check(type(q) == "table" and type(q[1]) == "number", "quest meta for A Rogue's Deal (8)")
 end

@@ -224,9 +224,9 @@ local function ahead(route, level, start, ev)
     local lines = #list > 0 and { "You would leave behind: " .. names(list) .. "." } or nil
     local why = far and string.format("you are %d, %s ends at %d", level, route.title, pack(route.id)[3])
         or string.format("%d of the %d quests left in %s are grey", grey, #list, route.title)
-    if id == NS.data.handoff then
+    if id == NS.data.handoff or level >= NS.data.top then
         return { kind = "end", key = "end", rank = 0, url = P.handoffURL(), lines = lines,
-            text = why .. ". From " .. NS.data.top .. " on the route is on the website: " .. P.handoffURL() }
+            text = why .. ". The route ends at " .. NS.data.top .. ". The website: " .. P.handoffURL() }
     end
     local at, now = indexOf(chain, id), indexOf(chain, route.id)
     if not at or not now or at < now then return nil end
