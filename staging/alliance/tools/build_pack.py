@@ -483,6 +483,8 @@ class Builder:
             if (sub.get("filter") and sub.get("filter") != gflt) or (sub.get("classes") and sub.get("classes") != (gcls or g.get("classes"))):
                 self.errors.append(f"{sub['id']}: race/class/start-limited entry inside group {g.get('title')!r}; "
                                    "give it its own step or put the same races/classes/starts on the group")
+            if isinstance(raw, dict) and raw.get("optional") and not g.get("optional"):
+                self.errors.append(f"{sub['id']}: optional entry inside group {g.get('title')!r}; give it its own step")
             subs.append(sub)
         if not subs:
             return None
@@ -590,6 +592,8 @@ class Builder:
 def step_visible(st: dict, route: str, race: str, cls: str | None, dungeons: bool, start: str | None = None) -> bool:
     if st.get("dungeon") and not dungeons:
         return False
+    if st.get("tags", {}).get("optional") and not WALK_OPTIONAL:
+        return False
     if st.get("dungeonsOff") and dungeons:
         return False
     flt = st.get("filter")
@@ -627,6 +631,7 @@ def kill_estimate(qid: int, objective: int, plevel: int) -> int:
     return kills * adb.mob_xp(plevel, lvl, elite)
 
 
+WALK_OPTIONAL = False  # the walk leaves optional steps out (worst case, like the site's xp:gate); --optional
 completed_before: set[int] = set()  # quests whose objectives were done in an earlier pack
 
 
@@ -837,7 +842,10 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true", help="checks and XP walk only, write nothing")
     ap.add_argument("--verbose", "-v", action="store_true", help="print the level after every balanced step")
     ap.add_argument("--classes", default="", help="comma list of classes to walk (default: classless walk)")
+    ap.add_argument("--optional", action="store_true", help="walk optional steps too")
     args = ap.parse_args(argv)
+    global WALK_OPTIONAL
+    WALK_OPTIONAL = args.optional
     plans = all_plans()
     paths = [p for p, _ in plans.values()] if args.all else [Path(p) for p in args.plans]
     classes = [c for c in args.classes.split(",") if c] or [None]
