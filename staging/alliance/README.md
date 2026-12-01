@@ -1,6 +1,10 @@
 # Alliance 1-20 routes (staging, not on the site)
 
-Alliance leveling routes for WoW Forever, levels 1-20, in **balanced** and **speedrun** styles. This folder is
+Alliance leveling routes for WoW Forever, from each starting zone to the point where every start joins one line.
+They follow the current Horde model: **one route**, `start` filters in guides several starts share, and an arrival
+step for every way into a guide ([docs/ROUTE_CONTINUITY.md](../../docs/ROUTE_CONTINUITY.md),
+[docs/ROUTE_STYLE.md](../../docs/ROUTE_STYLE.md)). The first version (Nov 2026) was written as balanced + speedrun;
+the builder now drops speedrun-only steps and the plans are being rewritten (see `research/`). This folder is
 **not read by the website**. `web/scripts/build-data.ts` only discovers packs under `research/`. To publish a pack
 later, move its folder from `staging/alliance/routes/alliance-1-20/` to `research/routes/alliance-1-20/`. You also
 need Alliance quest data wired into the build (see "Going live" below).
@@ -30,8 +34,9 @@ python3 -I staging/alliance/tools/build_pack.py --all             # build every 
 python3 -I staging/alliance/tools/build_pack.py -v --classes Hunter,Mage plans/X   # level after each step
 ```
 
-The checker walks every race in the plan × both routes (× the classes you pass), starting from the packs named in
-`after`. It reports these problems:
+The checker walks every start the pack serves (a level-1 pack serves itself; later packs list `starts`), with
+that start's races (Elwynn: Human; Dun Morogh: Dwarf, Gnome; Teldrassil: Night Elf; Zephras Isle: Skyborne) and the
+classes you pass, starting from the packs named in `after`. It reports these problems:
 
 - an accept below the quest's required level
 - missing prerequisites (`pre.single`: one of them turned in; `pre.group`: all of them)
@@ -41,6 +46,10 @@ The checker walks every race in the plan × both routes (× the classes you pass
 - a quest log above 20
 - quests left open at the end (unless they are listed in `carry`)
 - a giver, turn-in or objective with no coordinates
+- the continuity rules marked [checked] in ROUTE_CONTINUITY.md: first step of every later guide is its arrival
+  step, one per start, on the map of the first stop, the four lines with level and hearthstone, no "if you came
+  from" text in shared guides, and the guide ends on a travel step or town stop
+- a race-, class- or start-limited entry inside a town stop group (give it its own step)
 
 The XP walk is the worst case (no rested XP, no food, dungeons off, one kill per kill objective and about 1.6 kills
 per drop). It reports the level on leaving each pack, so the next pack's `enterLevel` can be checked.
@@ -52,11 +61,12 @@ per drop). It reports the level on leaving each pack, so the next pack's `enterL
   "id": "elwynn-1-12",                     // pack id = folder name; step ids are "<id>:<action>-<questId>"
   "title": "Elwynn Forest 1-12 (Alliance)",
   "levels": [1, 12],
-  "next": "westfall-12-17",                // balanced successor; "nextByRoute": {"speedrun": "..."} optional
+  "next": "westfall-12-17",                // the guide after this one
   "races": ["Human"],                      // races this pack serves: Human, Dwarf, Gnome, NightElf, Skyborne
+  "starts": ["elwynn-1-12"],               // later packs only: the starts that play it (start filter values)
   "maps": [1429, 1453],                    // preferred UiMap ids, first = main zone (picks spawns / clusters)
   "enterLevel": 1,                         // level on entering when there is no "after" chain
-  "after": {"Human": ["elwynn-1-12"], "*": []},   // packs a race has done before this one (prereqs, log, level)
+  "after": {"elwynn-1-12": ["elwynn-1-12"]},   // per start (or race, or "*"): packs done before this one
   "carry": [123],                          // quests deliberately left open for the next pack
   "segments": [
     {"file": "01-northshire-valley.json", "title": "Northshire Valley", "routes": null, "steps": [ ... ]}
@@ -65,7 +75,7 @@ per drop). It reports the level on leaving each pack, so the next pack's `enterL
 ```
 
 A segment is a hub or zone visit (Northshire Valley, Goldshire, Eastvale), not a level. It should hold about 15-60
-steps. A segment-level `"routes": "b"` makes every step in it balanced-only.
+steps.
 
 ### Steps
 
@@ -86,14 +96,25 @@ Each entry in `steps` is a string or an object with `"do"`.
 | `xp <level> <mobId> [extra]` | grind to `level` on that mob (camp chosen from spawns); `extra` = XP past the level |
 | `goto` | free step: needs `"at": [x, y]` (and `"map"` if not the previous map) and `"text"` |
 
-Suffix `@b` = balanced only, `@s` = speedrun only (e.g. `"A 5261 @b"`). Object options:
+Two more entry kinds:
+
+- **Town stop / field trip** (one step, several NPCs or objectives, as ROUTE_STYLE asks):
+  `{"title": "Town stop 3, Goldshire (level ~6).", "group": ["T 783; A 7", "A 5261", "home 295"], "lines": ["…"]}`.
+  The title is the first line; each entry adds its own line and goto, in order. An id is optional (default: the
+  first entry's). Race-, class- or start-locked quests can't sit inside a group with a different filter.
+- **Arrival step**, first in a later guide, one per start:
+  `{"do": "arrive", "id": "arrive-elwynn", "starts": ["elwynn-1-12"], "from": "…level 12 or better.", "get": "…",
+  "with": "…Hearthstone…", "first": "…", "at": [x, y], "map": 1436, "extra": ["…"]}`.
+
+Accept/turn-in steps get the line `Name (Zone, x, y): turn in A. Accept B.` unless `text` says otherwise; `text`
+may be a list of lines. The old `@s` suffix (speedrun only) drops the step; `@b` is ignored. Object options:
 
 | Key | Effect |
 |---|---|
-| `routes` | `"b"`, `"s"` or `"both"` |
+| `starts` | start slugs the step is for (`start` filter; later packs only) |
 | `text` | replaces the generated step text (write your own words; never copy guide prose) |
 | `at`, `map` | override the location (`[x, y]` zone %, `map` = UiMap id) |
-| `tip` / `speed` / `elite` / `prof` | string or list: general / speedrun-only / elite tactic / profession tip |
+| `tip` / `elite` / `prof` | string or list: general / elite tactic / profession tip (`speed` is read as a general tip) |
 | `tipSources` | `[{url,label}]` for the tips (default: the step's own sources) |
 | `races`, `classes` | restrict the step (quests with race/class masks get these automatically) |
 | `optional` | `true`: marked optional |
@@ -108,13 +129,13 @@ Suffix `@b` = balanced only, `@s` = speedrun only (e.g. `"A 5261 @b"`). Object o
 1. **Every quest id must come from the catalog / `content/questie-db-alliance`.** Never invent ids, NPCs or
    coordinates. The builder fills names and coordinates from the data, so if a step needs `at` that is a sign to
    double-check.
-2. **Balanced** is the complete, relaxed line: worthwhile side quests, class quests, gear rewards, Forever
-   additions, Camping 101 and gathering-trainer pickups when cheap, and an optional dungeon detour (`dungeon`).
-   **Speedrun** is its own optimised order. It is not just balanced without the extras: it batches quests, skips
-   bad XP-per-minute quests and long walks, grinds where that beats walking (`xp`), uses hearthstone and deathskips
-   (as tips), and accepts that some quests are left undone.
-3. Aim for the pack's level range on **both** routes in the worst-case walk. Speedrun may end with a short `xp`
-   grind to reach the exit level. Don't accept quests below their required level (the checker fails it).
+2. **One route**, fastest safe leveling (ROUTE_STYLE "What to keep"): keep a quest when its XP per extra minute
+   beats killing the mobs around you, it opens a chain that does, gives a class spell, or costs no extra time.
+   Escorts, elites, long detours and low drop rates are cut or `optional` with one line on what they cost.
+   Dungeons are `dungeon` lines. Town stops and field trips are `group` steps, not one NPC per step.
+3. Follow the level-spike rules of ROUTE_STYLE: arrive at a zone's first objective at its mob level minus 1 at
+   most, end every hub a quarter level above what the next needs, close gaps with short `xp` top-offs at a camp the
+   route is already at ("kill until 12.5"). Don't accept quests below their required level (the checker fails it).
 4. Keep the quest log ≤ 20. Abandon nothing silently: quests you don't finish are simply never accepted.
 5. Race/class quests get filters automatically from their masks; add every class's class quest at the right
    trainer (the site hides other classes' steps).

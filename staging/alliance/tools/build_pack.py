@@ -5,7 +5,8 @@
     python3 -I staging/alliance/tools/build_pack.py --check PLAN    # checks and XP walk only, no files
 
 A plan is the authored order; the builder fills in names, coordinates, objective indexes, filters, pins and
-sources from content/questie-db-alliance. Output goes to staging/alliance/routes/alliance-1-20/<pack>/ in the
+sources from content/questie-db-alliance. There is one route (no balanced/speedrun split any more): shared guides
+use `start` filters and open with one arrival step per way in, as docs/ROUTE_CONTINUITY.md describes. Output goes to staging/alliance/routes/alliance-1-20/<pack>/ in the
 layout docs/ROUTE_FILES.md describes. The plan format is documented in staging/alliance/README.md.
 """
 from __future__ import annotations
@@ -23,7 +24,20 @@ import adb  # noqa: E402
 BASE = Path(__file__).resolve().parents[1]
 PLANS = BASE / "plans"
 OUT = BASE / "routes" / "alliance-1-20"
-ROUTES = ("balanced", "speedrun")
+ROUTES = ("balanced",)  # one route; the name is kept only for the walk's report
+
+# Starting zones (first guide of each Alliance start) and the races that begin there. Any race may play any
+# start; the walk uses each start's own races.
+STARTS = {
+    "elwynn-1-12": ["Human"],
+    "dunmorogh-1-12": ["Dwarf", "Gnome"],
+    "teldrassil-1-12": ["NightElf"],
+    "zephras-isle-alliance": ["Skyborne"],
+}
+ARRIVAL_LINES = ("You come from:", "Get there:", "With you:", "First:")
+ASKS_ORIGIN = re.compile(r"\b(if you (came|come) (from|another way)|you came another way|where to start)\b|"
+                         r"\b(from|for characters from) (Elwynn|Dun Morogh|Teldrassil|Zephras Isle|Westfall|"
+                         r"Loch Modan|Darkshore)\b", re.I)
 
 QDB_SRC = {"url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
            "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"}
@@ -106,9 +120,12 @@ def parse_entry(entry) -> dict:
     s = e["do"].strip()
     # trailing route marker:  "A 123 @b"
     m = re.search(r"\s@(b|s|bs)$", s)
-    if m:
-        e.setdefault("routes", m.group(1))
+    if m:  # old balanced/speedrun marker: balanced and both stay, speedrun-only steps are dropped
+        if m.group(1) == "s":
+            e["drop"] = True
         s = s[: m.start()].strip()
+    if e.get("routes") == "s":
+        e["drop"] = True
     e["do"] = s
     return e
 
@@ -140,6 +157,11 @@ class Builder:
         self.pack = plan["id"]
         self.maps = plan.get("maps") or []
         self.races = plan.get("races") or list(adb.ALLIANCE_RACES)
+        # starts this pack serves: a level-1 guide serves itself; a later one lists them in "starts"
+        self.starts = [self.pack] if self.pack in STARTS else list(plan.get("starts") or [])
+        unknown = [x for x in self.starts if x not in STARTS]
+        if unknown:
+            self.errors.append(f"unknown start(s) {unknown}; known: {list(STARTS)}")
         self.prev = None
         self.ids: dict[str, int] = {}
         self.errors: list[str] = []
@@ -210,13 +232,33 @@ class Builder:
             cm = q.get("classes") or 0
             if cm and classes is None:
                 classes = adb.class_names(cm)
-        flt = {"any": [[{"race": r}] for r in races]} if races and len(races) < len(self.races) else None
+        race_terms = [r for r in races] if races and len(races) < len(self.races) else []
+        starts = e.get("starts")
+        if starts:
+            bad = [x for x in starts if x not in self.starts]
+            if bad:
+                self.errors.append(f"{e.get('do')!r}: start filter {bad} is not a start of this pack ({self.starts})")
+        if starts and len(starts) < max(1, len(self.starts)):
+            groups = []
+            for st in starts:
+                if race_terms:
+                    groups += [[{"start": st}, {"race": r}] for r in race_terms]
+                else:
+                    groups.append([{"start": st}])
+            return {"any": groups}, classes
+        flt = {"any": [[{"race": r}] for r in race_terms]} if race_terms else None
         return flt, classes
 
     # ---- one step ----
     def build_step(self, raw, seg_routes) -> dict | None:
+        if isinstance(raw, dict) and "group" in raw:
+            return self.build_group(raw, seg_routes)
+        if isinstance(raw, dict) and raw.get("do") == "arrive":
+            return self.build_arrival(raw)
         e = parse_entry(raw)
-        routes = norm_routes(e.get("routes", seg_routes))
+        if e.get("drop") or seg_routes == "s":
+            return None
+        routes = list(ROUTES)
         s = e["do"]
         acts = parse_actions(s)
         step: dict = {"tags": {}, "text": [], "actions": [], "conditions": [], "routes": routes}
@@ -281,7 +323,7 @@ class Builder:
                 for src in self.quest_sources(qid):
                     if src not in sources:
                         sources.append(src)
-            text = e.get("text") or "; ".join(phrases)
+            text = e.get("text") or self.npc_line(acts, pos) or "; ".join(phrases)
             first = acts[0]
             step["id"] = self.step_id(e.get("id") or f"{first[0]}-{first[1]}")
             if any(adb.quest(q).get("forever") for q in qids):
@@ -364,7 +406,8 @@ class Builder:
         if pos:
             step["actions"].insert(0, {"type": "goto", "at": at(*pos)})
             self.prev = pos
-        step["text"] = [{"segments": [{"t": text}]}]
+        lines = text if isinstance(text, list) else [text]
+        step["text"] = [{"segments": [{"t": ln}]} for ln in lines]
         flt, classes = self.filter_for(qids, e)
         if flt:
             step["filter"] = flt
@@ -372,6 +415,7 @@ class Builder:
             step["classes"] = classes
         if e.get("races") and not flt:
             step["filter"] = {"any": [[{"race": r}] for r in e["races"]]}
+        step.pop("routes", None)
         step["sources"] = sources or [QDB_SRC]
         step["verified"] = not any(adb.quest(q).get("forever") for q in qids) and not e.get("unverified", False)
         if e.get("optional"):
@@ -388,9 +432,7 @@ class Builder:
             if not vals:
                 continue
             for t in ([vals] if isinstance(vals, str) else vals):
-                tip = {"kind": kind, "text": t}
-                if kind == "speed":
-                    tip["routes"] = ["speedrun"]
+                tip = {"kind": "general" if kind == "speed" else kind, "text": t}
                 tip["sources"] = e.get("tipSources") or step["sources"]
                 tip["verified"] = bool(e.get("tipVerified", False))
                 tips.append(tip)
@@ -401,6 +443,126 @@ class Builder:
         # stable key order like the hand-made packs
         order = ["id", "tags", "text", "actions", "conditions", "routes", "dungeon", "dungeonsOff", "classes",
                  "filter", "minutes", "sources", "verified", "tips", "pins"]
+        return {k: step[k] for k in order if k in step}
+
+    def npc_line(self, acts, pos) -> str | None:
+        """'Name (Zone, x, y): turn in A, B. Accept C.' when every action is an accept/turn-in at one NPC."""
+        if not pos or any(k == "complete" for k, _, _ in acts):
+            return None
+        who = None
+        for kind, qid, _ in acts:
+            q = adb.quest(qid)
+            ent = q.get("start" if kind == "accept" else "end") or {}
+            for gk in ("npc", "object"):
+                if ent.get(gk):
+                    who = who or adb.name_of(gk, ent[gk][0])
+                    break
+        if not who:
+            return None
+        tin = [adb.quest(q).get("name") for k, q, _ in acts if k == "turnin"]
+        acc = [adb.quest(q).get("name") for k, q, _ in acts if k == "accept"]
+        parts = []
+        if tin:
+            parts.append("turn in " + ", ".join(tin) + ".")
+        if acc:
+            parts.append(("Accept " if tin else "accept ") + ", ".join(acc) + ".")
+        return f"{who} ({adb.zone_name_for_map(pos[0])}, {pos[1]:.1f}, {pos[2]:.1f}): " + " ".join(parts)
+
+    # ---- town stop / field trip: several entries in one step ----
+    def build_group(self, g: dict, seg_routes) -> dict | None:
+        if g.get("routes") == "s" or seg_routes == "s":
+            return None
+        if not g.get("title"):
+            self.errors.append(f"group without \"title\" (first line, e.g. 'Town stop 3, Goldshire (level ~6).'): {g['group'][:2]}")
+        gflt, gcls = self.filter_for([], g)
+        subs = []
+        for raw in g["group"]:
+            sub = self.build_step(raw, seg_routes)
+            if not sub:
+                continue
+            if (sub.get("filter") and sub.get("filter") != gflt) or (sub.get("classes") and sub.get("classes") != (gcls or g.get("classes"))):
+                self.errors.append(f"{sub['id']}: race/class/start-limited entry inside group {g.get('title')!r}; "
+                                   "give it its own step or put the same races/classes/starts on the group")
+            subs.append(sub)
+        if not subs:
+            return None
+        step: dict = {"id": self.step_id(g["id"]) if g.get("id") else subs[0]["id"], "tags": {}, "text": [], "actions": [],
+                      "conditions": []}
+        step["text"].append({"segments": [{"t": g.get("title", "")}]})
+        sources, pins, tips = [], [], []
+        for sub in subs:
+            step["text"] += sub["text"]
+            step["actions"] += sub["actions"]
+            pins += sub.get("pins", [])
+            tips += sub.get("tips", [])
+            for src in sub["sources"]:
+                if src not in sources:
+                    sources.append(src)
+            step["tags"].update({k: v for k, v in sub["tags"].items() if k != "optional"})
+        for ln in ([g["lines"]] if isinstance(g.get("lines"), str) else g.get("lines") or []):
+            step["text"].append({"segments": [{"t": ln}]})
+        if gflt:
+            step["filter"] = gflt
+        if gcls or g.get("classes"):
+            step["classes"] = gcls or g["classes"]
+        if g.get("races") and not gflt:
+            step["filter"] = {"any": [[{"race": r}] for r in g["races"]]}
+        step["sources"] = sources or [QDB_SRC]
+        step["verified"] = all(x["verified"] for x in subs) and not g.get("unverified", False)
+        if g.get("optional"):
+            step["tags"]["optional"] = True
+        if g.get("dungeon"):
+            step["dungeon"] = g["dungeon"]
+            step["tags"]["dungeonPart"] = g.get("dungeonPart", "run")
+        if g.get("dungeonsOff"):
+            step["dungeonsOff"] = True
+        if g.get("minutes"):
+            step["minutes"] = g["minutes"]
+        for kind, key in (("general", "tip"), ("general", "speed"), ("elite", "elite"), ("profession", "prof")):
+            for t in ([g[key]] if isinstance(g.get(key), str) else g.get(key) or []):
+                tips.append({"kind": kind, "text": t, "sources": g.get("tipSources") or step["sources"],
+                             "verified": bool(g.get("tipVerified", False))})
+        if tips:
+            step["tips"] = tips
+        if pins:
+            step["pins"] = pins
+        order = ["id", "tags", "text", "actions", "conditions", "dungeon", "dungeonsOff", "classes",
+                 "filter", "minutes", "sources", "verified", "tips", "pins"]
+        return {k: step[k] for k in order if k in step}
+
+    # ---- arrival step (docs/ROUTE_CONTINUITY.md) ----
+    def build_arrival(self, e: dict) -> dict | None:
+        lines = []
+        for head, key in zip(ARRIVAL_LINES, ("from", "get", "with", "first")):
+            t = (e.get(key) or "").strip()
+            if not t:
+                self.errors.append(f"arrival {e.get('id')}: missing \"{key}\" ({head})")
+            lines.append(t if t.startswith(head) else f"{head} {t}")
+        lines += [e["extra"]] if isinstance(e.get("extra"), str) else (e.get("extra") or [])
+        if not re.search(r"\blevel ~?\d+", lines[0]):
+            self.errors.append(f"arrival {e.get('id')}: \"You come from:\" must say the level")
+        if not re.search(r"[Hh]earthstone", lines[2]):
+            self.errors.append(f"arrival {e.get('id')}: \"With you:\" must say where the hearthstone is set")
+        if self.pack in STARTS:
+            self.errors.append(f"arrival {e.get('id')}: a level 1 guide has no arrival step")
+        pts = []
+        if "at" in e:
+            pts.append((e.get("map") or self.maps[0], float(e["at"][0]), float(e["at"][1])))
+        for extra in e.get("also") or []:
+            pts.append((int(extra[0]), float(extra[1]), float(extra[2])))
+        if not pts:
+            self.errors.append(f"arrival {e.get('id')}: needs \"at\" (the place it sends the player to)")
+        step = {"id": self.step_id(e.get("id") or "arrive"), "tags": {"arrival": True},
+                "text": [{"segments": [{"t": ln}]} for ln in lines],
+                "actions": [{"type": "goto", "at": at(*pt)} for pt in pts], "conditions": []}
+        flt, _ = self.filter_for([], {"starts": e.get("starts"), "do": "arrive"})
+        if flt:
+            step["filter"] = flt
+        step["sources"] = e.get("sources") or [QDB_SRC]
+        step["verified"] = False
+        if pts:
+            self.prev = pts[-1]
+        order = ["id", "tags", "text", "actions", "conditions", "filter", "sources", "verified"]
         return {k: step[k] for k in order if k in step}
 
     def build(self) -> tuple[dict, list[tuple[str, dict]]]:
@@ -417,8 +579,6 @@ class Builder:
                     "title": self.plan["title"], "levels": self.plan["levels"]}
         if self.plan.get("next"):
             manifest["next"] = self.plan["next"]
-        if self.plan.get("nextByRoute"):
-            manifest["nextByRoute"] = self.plan["nextByRoute"]
         manifest["segments"] = [f for f, _ in segs]
         return manifest, segs
 
@@ -427,9 +587,7 @@ class Builder:
 # checks + XP walk
 # ---------------------------------------------------------------------------------------------
 
-def step_visible(st: dict, route: str, race: str, cls: str | None, dungeons: bool) -> bool:
-    if route not in st.get("routes", ROUTES):
-        return False
+def step_visible(st: dict, route: str, race: str, cls: str | None, dungeons: bool, start: str | None = None) -> bool:
     if st.get("dungeon") and not dungeons:
         return False
     if st.get("dungeonsOff") and dungeons:
@@ -440,7 +598,8 @@ def step_visible(st: dict, route: str, race: str, cls: str | None, dungeons: boo
         for alt in flt["any"]:
             good = True
             for c in alt:
-                hit = (c.get("race") is None or c["race"] == race) and (c.get("cls") is None or c["cls"] == cls)
+                hit = ((c.get("race") is None or c["race"] == race) and (c.get("cls") is None or c["cls"] == cls)
+                       and (c.get("start") is None or c["start"] == start))
                 if c.get("not"):
                     hit = not hit
                 good = good and hit
@@ -471,7 +630,7 @@ completed_before: set[int] = set()  # quests whose objectives were done in an ea
 
 def walk(steps: list[dict], route: str, race: str, cls: str | None, enter: tuple[int, int],
          done_before: set[int], dungeons: bool = False, log_before: set[int] | None = None,
-         carry: set[int] | None = None):
+         carry: set[int] | None = None, start: str | None = None):
     """Returns (issues, exit (level, xp), done set, per-step levels, open log)."""
     level, xp = enter
     issues: list[str] = []
@@ -489,7 +648,7 @@ def walk(steps: list[dict], route: str, race: str, cls: str | None, enter: tuple
             level += 1
 
     for st in steps:
-        if not step_visible(st, route, race, cls, dungeons):
+        if not step_visible(st, route, race, cls, dungeons, start):
             continue
         for a in st["actions"]:
             t = a["type"]
@@ -559,10 +718,10 @@ def all_plans() -> dict[str, tuple[Path, dict]]:
     return out
 
 
-def context_done(plan: dict, plans: dict, race: str, route: str, cls: str | None):
-    """Quests turned in, open log and (level, xp) after the packs listed in plan['after'][race or '*']."""
+def context_done(plan: dict, plans: dict, race: str, route: str, cls: str | None, start: str | None = None):
+    """Quests turned in, open log and (level, xp) after the packs listed in plan['after'][start, race or '*']."""
     after = plan.get("after") or {}
-    chain = after.get(race, after.get("*", []))
+    chain = after.get(start, after.get(race, after.get("*", [])))
     done: set[int] = set()
     log: set[int] = set()
     completed_before.clear()
@@ -579,13 +738,42 @@ def context_done(plan: dict, plans: dict, race: str, route: str, cls: str | None
         b = Builder(d, p)
         _, segs = b.build()
         steps = [s for _, sd in segs for s in sd["steps"]]
-        start = (d.get("enterLevel") or d["levels"][0], 0) if first else lvl
-        _, lvl, done, _, log = walk(steps, route, race, cls, start, done, log_before=log,
-                                    carry=set(d.get("carry") or ()))
+        start_lvl = (d.get("enterLevel") or d["levels"][0], 0) if first else lvl
+        _, lvl, done, _, log = walk(steps, route, race, cls, start_lvl, done, log_before=log,
+                                    carry=set(d.get("carry") or ()), start=start)
         first = False
     if not chain:
         lvl = (plan.get("enterLevel") or plan["levels"][0], 0)
     return done, lvl, log
+
+
+def continuity(plan: dict, b: "Builder", own: list[dict], start: str | None) -> list[str]:
+    """The [checked] rules of docs/ROUTE_CONTINUITY.md, for one way in."""
+    out = []
+    if plan["id"] in STARTS or not own:
+        return out
+    first = own[0]
+    if not first["tags"].get("arrival"):
+        out.append(f"the first step is {first['id']}, not an arrival step")
+    n = sum(1 for s in own if s["tags"].get("arrival"))
+    if n > 1:
+        out.append(f"{n} arrival steps, expected one")
+    gmap = lambda s: next((a["at"]["mapId"] for a in s["actions"] if a["type"] == "goto"), None)
+    stop = next((s for s in own if not s["tags"].get("arrival") and gmap(s) is not None), None)
+    if first["tags"].get("arrival") and stop and gmap(first) != gmap(stop):
+        out.append(f"{first['id']}: its first goto must be on the map of the first stop ({stop['id']})")
+    if len(b.starts) > 1:
+        for s in own:
+            for ln in s["text"]:
+                t = "".join(x["t"] for x in ln["segments"])
+                if ASKS_ORIGIN.search(t):
+                    out.append(f"{s['id']}: asks the player where they came from; use a start filter ({t[:60]!r})")
+    last = own[-1]
+    if not plan.get("next"):
+        pass
+    elif not (any(a["type"] in ("fly", "hs", "goto") for a in last["actions"])):
+        out.append(f"the last step {last['id']} is not a travel step or town stop (rule 4)")
+    return out
 
 
 def write_pack(manifest: dict, segs) -> Path:
@@ -607,20 +795,25 @@ def run(path: Path, plans: dict, write: bool, verbose: bool, classes: list[str])
     steps = [s for _, sd in segs for s in sd["steps"]]
     problems = list(b.errors)
     report = [f"== {plan['id']}: {len(steps)} steps in {len(segs)} segments"]
-    for race in b.races:
-        for route in ROUTES:
+    route = ROUTES[0]
+    starts = b.starts or [None]
+    for start in starts:
+        races = [r for r in (STARTS.get(start) or b.races) if r in b.races] or b.races
+        for race in races:
             for cls in classes:
-                done, enter, log0 = context_done(plan, plans, race, route, cls)
+                done, enter, log0 = context_done(plan, plans, race, route, cls, start)
                 if plan.get("enterLevel") and not (plan.get("after") or {}):
                     enter = (plan["enterLevel"], 0)
+                if isinstance(plan.get("enterLevels"), dict) and start in plan["enterLevels"] and not (plan.get("after") or {}).get(start):
+                    enter = (int(plan["enterLevels"][start]), 0)
                 issues, exit_, _, levels, _ = walk(steps, route, race, cls, enter, done, log_before=log0,
-                                                   carry=set(plan.get("carry") or ()))
-                n = sum(1 for s in steps if step_visible(s, route, race, cls, False))
+                                                   carry=set(plan.get("carry") or ()), start=start)
+                own = [s for s in steps if step_visible(s, route, race, cls, False, start)]
                 pct = exit_[1] / max(1, adb.xp_to_next(exit_[0])) * 100
-                report.append(f"   {race:9s} {route:9s} {cls or '-':8s} {n:4d} steps  enter L{enter[0]} -> exit L{exit_[0]} +{pct:.0f}%")
-                for i in issues:
-                    problems.append(f"[{race}/{route}/{cls or '-'}] {i}")
-                if verbose and route == "balanced" and cls == classes[0]:
+                report.append(f"   {start or '-':22s} {race:9s} {cls or '-':8s} {len(own):4d} steps  enter L{enter[0]} -> exit L{exit_[0]} +{pct:.0f}%")
+                for i in issues + continuity(plan, b, own, start):
+                    problems.append(f"[{start or '-'}/{race}/{cls or '-'}] {i}")
+                if verbose and cls == classes[0]:
                     for sid, (lv, x) in levels.items():
                         report.append(f"      {sid:50s} L{lv} {x}")
     print("\n".join(report))
