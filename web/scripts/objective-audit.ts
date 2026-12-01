@@ -7,12 +7,25 @@
  *    it is about one objective, the number may be set only if the game's order is known: tpf-db's `index`, recorded in
  *    the game. QuestieDB's order is not the game's, and a wrong number ticks the wrong objective.
  * 2. Field waypoints whose line says kill or collect and that track nothing.
+ * 3. In the route files themselves: a number above the quest's number of objectives, a number on a quest whose order
+ *    was never recorded (it may be right; nothing proves it), and an `alternativeTo` that names no step.
+ *
+ * It fails (exit 1) on a number that contradicts the recorded order or is out of range, on an `alternativeTo` without
+ * its step, and when there are more unrecorded numbers than UNRECORDED: a new one needs the order from the game first.
  */
 import { pathToFileURL } from "node:url";
 import { join } from "node:path";
 import { buildAddonData, loadBuilt, ADDON_PACKS } from "./build-addon-data.ts";
 import { loadBuildQuestDb } from "./build-data.ts";
 import { loadTpfDb } from "./tpf-db.ts";
+import { discoverPacks } from "./routeSource.ts";
+
+/**
+ * Numbered objectives of quests with several, whose order in the game is not in tpf-db: the old-world quests of
+ * 1-20 and the dungeons. Each task of such a step ticks on its number, so they stay until a play log confirms or
+ * corrects them. Lower this when it goes down; never raise it.
+ */
+export const UNRECORDED = 211;
 
 export interface Named { name: string; index?: number | undefined }
 
@@ -44,13 +57,33 @@ export function verdict(line: string, objectives: readonly Named[]): { kind: "wh
   return index === undefined ? { kind: "one" } : { kind: "one", index };
 }
 
+interface SourceStep { id: string; alternativeTo?: string[]; actions?: { type?: string; questId?: number; objective?: number; label?: string }[] }
+
+/** What is wrong in the route files: `range` and `dangling` are errors, `unrecorded` is counted against UNRECORDED. */
+export function sourceProblems(steps: readonly SourceStep[], objectivesOf: (quest: number) => readonly Named[]): { range: string[]; unrecorded: string[]; dangling: string[] } {
+  const out = { range: [] as string[], unrecorded: [] as string[], dangling: [] as string[] };
+  const ids = new Set(steps.map((s) => s.id));
+  for (const s of steps) {
+    for (const other of s.alternativeTo ?? []) if (!ids.has(other)) out.dangling.push(`${s.id}: alternativeTo ${other}, which is no step`);
+    for (const a of s.actions ?? []) {
+      if (a.objective === undefined || a.questId === undefined) continue;
+      const objectives = objectivesOf(a.questId);
+      const said = `${s.id} quest ${a.questId} objective ${a.objective}${a.label ? ` (${a.label})` : ""}`;
+      // A quest the data has no objectives for is not judged: the number may be all that is known about it.
+      if (objectives.length && (a.objective < 1 || a.objective > objectives.length)) out.range.push(`${said}: the quest has ${objectives.length}`);
+      else if (objectives.length > 1 && objectives.some((o) => o.index === undefined)) out.unrecorded.push(said);
+    }
+  }
+  return out;
+}
+
 function main(): void {
   const db = loadBuildQuestDb() as any;
   const tpf = loadTpfDb() as any;
   const built = loadBuilt(join(import.meta.dirname, "../public/data"));
   const data = buildAddonData(built.guides, db, built.starts);
   const objectivesOf = (q: number): Named[] => {
-    const live = tpf?.confirmed?.quests?.[q]?.objectives ?? tpf?.quests?.[q]?.objectives;
+    const live = tpf?.quests?.[q]?.objectives;
     const rec = live ?? db.quests[q]?.objectives ?? {};
     const out: Named[] = [];
     for (const [type, table] of [["creatures", "npcs"], ["objects", "objects"], ["items", "items"], ["events", ""]] as const) {
@@ -89,6 +122,26 @@ function main(): void {
     for (const l of lists[k]!) console.log(`  ${l}`);
   }
   console.log(`\nabout the whole quest, nothing to do: ${lists.whole!.length}`);
+
+  const steps = discoverPacks(join(import.meta.dirname, "../../research/routes")).flatMap((f) => f.pack.steps as unknown as SourceStep[]);
+  const source = sourceProblems(steps, objectivesOf);
+  for (const [k, words] of [["range", "the quest has no objective of that number: fix it"], ["dangling", "alternativeTo names no step: fix it"]] as const) {
+    console.log(`
+${words}: ${source[k].length}`);
+    for (const l of source[k]) console.log(`  ${l}`);
+  }
+  console.log(`
+a number on a quest whose order was never recorded in the game: ${source.unrecorded.length} (at most ${UNRECORDED})`);
+  if (process.argv.includes("--unrecorded")) for (const l of source.unrecorded) console.log(`  ${l}`);
+
+  const failed = lists.wrong!.length + source.range.length + source.dangling.length;
+  if (failed || source.unrecorded.length > UNRECORDED) {
+    if (source.unrecorded.length > UNRECORDED) console.error(`
+${source.unrecorded.length - UNRECORDED} more numbered objectives without a recorded order than before: leave the number out until it is seen in the game (docs/ROUTE_STYLE.md). List them with -- --unrecorded.`);
+    process.exitCode = 1;
+  } else if (source.unrecorded.length < UNRECORDED) {
+    console.log(`fewer than the ${UNRECORDED} allowed: lower UNRECORDED in scripts/objective-audit.ts to ${source.unrecorded.length}.`);
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

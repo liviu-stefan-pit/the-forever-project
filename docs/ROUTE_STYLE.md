@@ -56,7 +56,9 @@ Never send the player somewhere too early. Arriving in the Barrens at 10, for ex
    names with levels, place. Merge quests that share mobs or ground. The addon shows them as one card when they lie
    together; *then*, *first*, *last*, *after*, *before*, *once* and *until* in a line keep it apart, so write them only
    where the order matters. An objective number is the game's order (`GetQuestObjectives`), not QuestieDB's: leave it out
-   when it is not known (`npm run audit:objectives`).
+   when it is not known (`npm run audit:objectives`). The 211 numbers of 1-20 and the dungeons that were written before
+   this rule stay until a play log confirms them, because each waypoint of such a step ticks on its number; the audit
+   and CI fail when there are more of them than that.
 3. **Travel** is a line inside the next step unless it needs its own (flight path, zeppelin, hearth).
 4. No filler (`Work through X`, `Complete X`). No one-NPC-at-a-time steps. No text copied from a guide: write it fresh.
 5. Class, race and profession lines stay separate short steps with `classes` / `filter`, so others don't see them.

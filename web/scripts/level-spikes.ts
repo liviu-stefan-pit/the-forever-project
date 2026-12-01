@@ -30,7 +30,8 @@ for (const g of loadBuiltGuides(join(ROOT, "web/public/data"))) {
         for (const c of q?.objectives?.creatures ?? []) {
           const npc = tables.npcs.get(c.id);
           const mob = npc?.minLevel;
-          if (mob === undefined || isHordeFriendlyNpc(npc)) continue;
+          // A level of 100 or more is the data's "no level" (a boss-flagged quest giver), not a mob to fight.
+          if (mob === undefined || mob >= 100 || isHordeFriendlyNpc(npc)) continue;
           const elite = npc!.rank === 1 || npc!.rank === 2;
           const over = mob - Math.floor(level);
           if (elite ? over >= 0 : over >= SPIKE) {
