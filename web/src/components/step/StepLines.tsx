@@ -168,7 +168,7 @@ function Way({ goto }: { goto: Goto }) {
 }
 
 /**
- * The body of every step card: the author's lines, each with its waypoint pinned in the right column,
+ * The body of every step card: the author's lines, each with its waypoint pinned in the right column (three or more go in a row under the line),
  * quest names highlighted where the text says them, and only the actions the text doesn't cover as chips.
  */
 export function StepLines({
@@ -206,7 +206,7 @@ export function StepLines({
               <Trailing actions={l.trailing} ctx={ctx} />
             </p>
             {l.ways.length > 0 && (
-              <div className="flex flex-col items-end">
+              <div data-testid="step-ways" className={l.ways.length > 2 ? "col-span-2 flex flex-wrap gap-x-4" : "flex flex-col items-end"}>
                 {l.ways.map((g, k) => (
                   <Way key={k} goto={g} />
                 ))}

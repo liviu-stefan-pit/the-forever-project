@@ -60,14 +60,80 @@ function splitPlace(line: RichText, labels: readonly string[]): { place: string;
   return { place: m[1]!.trim(), line: rest };
 }
 
+/** Every "43.5, 8.4" the text prints. Ranges such as "44-58, 9-91" have no single point and don't match. */
+function printedPoints(text: string): { x: number; y: number }[] {
+  return [...text.matchAll(/(?<![\d.-])(\d{1,3}\.\d+),\s*(\d{1,3}\.\d+)(?![\d-])/g)].map((m) => ({ x: Number(m[1]), y: Number(m[2]) }));
+}
+
+/** The text prints an area around the waypoint: "37-43, 40-47", or a whole-number spot such as "44, 20". */
+function printsArea(text: string, at: { x: number; y: number }): boolean {
+  for (const m of text.matchAll(/(?<![\d.-])(\d{1,3}(?:\.\d+)?)(?:-(\d{1,3}(?:\.\d+)?))?,\s*(\d{1,3}(?:\.\d+)?)(?:-(\d{1,3}(?:\.\d+)?))?(?!\d)/g)) {
+    const [x0, x1, y0, y1] = [Number(m[1]), Number(m[2] ?? m[1]), Number(m[3]), Number(m[4] ?? m[3])];
+    // Exact points are printedPoints' job.
+    if (m[1]!.includes(".") && !m[2] && m[3]!.includes(".") && !m[4]) continue;
+    if (at.x >= x0 - 0.8 && at.x <= x1 + 0.8 && at.y >= y0 - 0.8 && at.y <= y1 + 0.8) return true;
+  }
+  return false;
+}
+
+/** The text is rounded to one decimal and now and then a hair off the waypoint. */
+const samePoint = (p: { x: number; y: number }, at: { x: number; y: number }) => Math.abs(p.x - at.x) <= 0.11 && Math.abs(p.y - at.y) <= 0.11;
+
+const VERB = /\b(accept|turn (?:it |them )?in|hand (?:it |them )?in)\b/g;
+
+const PRINTED = 1000;
+const NAMED = 10;
+const RIGHT_VERB = 4;
+const WRONG_VERB = -3;
+const AREA = 6;
+const ERRAND = 2;
+
 /**
- * Lays a step out as its own lines. Each waypoint goes on the line that names the most of the quests or
- * objectives done there; a step with one waypoint puts it on its first line; anything left goes on the
- * last line. Quest names the text already says are highlighted in place instead of repeated as chips.
+ * How well a line fits one quest action: 0 when it doesn't name the quest, more when the verb in front
+ * of the name (same sentence) is the action's own, less when it is another one.
+ */
+function fit(text: string, a: QuestAction): number {
+  const label = a.label.toLowerCase();
+  let best = 0;
+  for (let at = text.indexOf(label); at >= 0; at = text.indexOf(label, at + label.length)) {
+    const before = text.slice(0, at);
+    const sentence = before.slice(before.search(/[^.!?]*$/));
+    const verb = [...sentence.matchAll(VERB)].pop()?.[1];
+    const said = !verb ? undefined : verb === "accept" ? "accept" : "turnin";
+    const wants = a.type === "accept" || a.type === "turnin" ? a.type : undefined;
+    best = Math.max(best, NAMED + (said === undefined ? 0 : said === wants ? RIGHT_VERB : WRONG_VERB));
+  }
+  // "Beware of Pterrordax: accept Beware of Pterrordax" is the accept, not the hunt.
+  if (best === NAMED && a.type !== "accept" && a.type !== "turnin" && text.startsWith(`${label}:`) && text.includes(`accept ${label}`)) best += WRONG_VERB;
+  return best;
+}
+
+/** A heading over the lines below it ("Optional: A, B and C, in the west", "Town stop 1. Take everything:"). */
+function isIntro(texts: readonly string[], i: number): boolean {
+  return i === 0 && texts.length > 1 && (/^optional\b/.test(texts[0]!) || /:\s*$/.test(texts[0]!));
+}
+
+/**
+ * Lays a step out as its own lines. Each waypoint goes on the line that prints its coordinates or, failing
+ * that, names the most of the quests done there with the right verb. On a tie it is the first line at or
+ * after the previous waypoint's. A step with one waypoint puts it on its first line; anything left goes on
+ * the last line. Quest names the text already says are highlighted in place instead of repeated as chips.
  */
 export function stepLines(lines: readonly RichText[], actions: readonly Action[]): CardModel {
   const texts = lines.map((l) => linePlainText(l).toLowerCase());
-  const lineOf = (label: string) => texts.findIndex((t) => t.includes(label.toLowerCase()));
+  const points = texts.map(printedPoints);
+  const bestLine = (score: (text: string, i: number) => number, from: number) => {
+    let home = -1;
+    let best = 0;
+    texts.forEach((t, i) => {
+      const n = score(t, i) - (isIntro(texts, i) ? 1 : 0);
+      if (n > best || (n === best && n > 0 && home < from && i >= from)) {
+        best = n;
+        home = i;
+      }
+    });
+    return home;
+  };
 
   const groups: { goto?: Goto; actions: Action[] }[] = [{ actions: [] }];
   for (const a of actions) {
@@ -82,18 +148,22 @@ export function stepLines(lines: readonly RichText[], actions: readonly Action[]
   const extra: Action[] = [];
 
   let cursor = 0;
+  // Waypoints that nothing in the text places: they lead to the next one, so they share its line.
+  let leading: Goto[] = [];
+  const addWay = (to: CardLine, goto: Goto) => {
+    // There and back again on one line is still one place.
+    if (!to.ways.some((w) => wayKey(w) === wayKey(goto))) to.ways.push(goto);
+  };
   for (const g of groups) {
     const quest = g.actions.filter(isQuestAction);
-    // The line that names the most of this waypoint's quests; on a tie, the first one at or after the previous waypoint's line.
-    let home = -1;
-    let best = 0;
-    texts.forEach((t, i) => {
-      const score = quest.filter((a) => t.includes(a.label.toLowerCase())).length;
-      if (score > best || (score === best && score > 0 && home < cursor && i >= cursor)) {
-        best = score;
-        home = i;
-      }
-    });
+    const errands = g.actions.filter((a) => !isQuestAction(a));
+    let home = bestLine((t, i) => {
+      const near = points[i]!.filter((p) => g.goto && samePoint(p, g.goto.at)).map((p) => Math.hypot(p.x - g.goto!.at.x, p.y - g.goto!.at.y));
+      const printed = near.length ? PRINTED - (Math.min(...near) > 0.072 ? 100 : 0) : 0;
+      const said = errands.some((a) => SAID[a.type]?.test(t)) ? ERRAND : 0;
+      const area = g.goto && !isIntro(texts, i) && printsArea(t, g.goto.at) ? AREA + (out[i]!.ways.length ? 0 : 1) : 0;
+      return printed + area + said + quest.reduce((n, a) => n + fit(t, a), 0);
+    }, cursor);
     const unnamed: QuestAction[] = [];
     for (const a of g.actions) {
       if (!isQuestAction(a)) {
@@ -101,7 +171,7 @@ export function stepLines(lines: readonly RichText[], actions: readonly Action[]
         if (!(said && texts.some((t) => said.test(t)))) extra.push(a);
         continue;
       }
-      const i = home >= 0 && texts[home]!.includes(a.label.toLowerCase()) ? home : lineOf(a.label);
+      const i = home >= 0 && texts[home]!.includes(a.label.toLowerCase()) ? home : bestLine((t) => fit(t, a), cursor);
       if (i >= 0) out[i]!.marks.push({ label: a.label, action: a });
       else if (a.type === "complete" || a.type === "collect") unnamed.push(a);
       else extra.push(a);
@@ -111,9 +181,16 @@ export function stepLines(lines: readonly RichText[], actions: readonly Action[]
       if (out.length) out[home >= 0 ? home : 0]!.trailing.push(...unnamed);
       continue;
     }
+    if (home < 0 && !g.actions.length && g !== groups[groups.length - 1]) {
+      leading.push(g.goto);
+      continue;
+    }
     if (home < 0) home = gotoCount === 1 ? firstMarkedLine(out) : out.length - 1;
-    out[home]!.ways.push(g.goto);
-    out[home]!.trailing.push(...unnamed);
+    const to = out[home]!;
+    for (const w of leading) addWay(to, w);
+    leading = [];
+    addWay(to, g.goto);
+    to.trailing.push(...unnamed);
   }
 
   for (const l of out) {
@@ -125,6 +202,8 @@ export function stepLines(lines: readonly RichText[], actions: readonly Action[]
   }
   return { lines: out, extra };
 }
+
+const wayKey = (g: Goto) => JSON.stringify([g.at, g.filter]);
 
 function firstMarkedLine(lines: readonly CardLine[]): number {
   const i = lines.findIndex((l) => l.marks.length > 0);
