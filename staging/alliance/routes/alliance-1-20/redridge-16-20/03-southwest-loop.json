@@ -1,0 +1,469 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "redridge-16-20",
+ "title": "Gnolls south of Lakeshire",
+ "steps": [
+  {
+   "id": "redridge-16-20:southwest-loop",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, the hills south of Lakeshire (level ~16.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Redridge Mongrels (15-16) and Poachers (16-17) in the hills south of the bridge: 10 and 6."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Redridge Thrashers (14) around the same hills: 5 Spiked Collars."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tarantulas (15-16) south of the Three Corners road: 5 Crisp Spider Meat."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keep killing Mongrels and Poachers on the way back until about 16.7 (about 38 kills)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 25.8,
+      "y": 82.4,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 246,
+     "objective": 1,
+     "label": "Assessing the Threat"
+    },
+    {
+     "type": "complete",
+     "questId": 246,
+     "objective": 2,
+     "label": "Assessing the Threat"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 10.4,
+      "y": 64.6,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98407,
+     "objective": 1,
+     "label": "Show of Force"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 48.8,
+      "y": 42.8,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92,
+     "objective": 3,
+     "label": "Redridge Goulash"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 10.5,
+      "y": 62.4,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 16,
+     "label": "Keep killing Mongrels and Poachers on the way back until about 16.7 (about 38 kills).",
+     "extra": 4800,
+     "mobId": 423,
+     "mobName": "Redridge Mongrel",
+     "mobLevel": 16
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=246",
+     "label": "Wowhead Classic quest 246"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98407",
+     "label": "Wowhead Forever quest 98407"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=92",
+     "label": "Wowhead Classic quest 92"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=423",
+     "label": "Wowhead NPC 423"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Poachers stand in pairs; pull with line of sight.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=246",
+       "label": "Wowhead Classic quest 246"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=98407",
+       "label": "Wowhead Forever quest 98407"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=92",
+       "label": "Wowhead Classic quest 92"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/npc=423",
+       "label": "Wowhead NPC 423"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      423,
+      424
+     ],
+     "name": "Redridge Mongrel",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 25.8,
+      "y": 82.4
+     },
+     "radius": 3.9,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=423",
+       "label": "Wowhead NPC 423"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      712
+     ],
+     "name": "Redridge Thrasher",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 10.4,
+      "y": 64.6
+     },
+     "radius": 3.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=712",
+       "label": "Wowhead NPC 712"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      217,
+      442,
+      505,
+      539,
+      569,
+      574
+     ],
+     "name": "Venom Web Spider",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 48.8,
+      "y": 42.8
+     },
+     "radius": 7.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=217",
+       "label": "Wowhead NPC 217"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      423
+     ],
+     "name": "Redridge Mongrel",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 10.5,
+      "y": 62.4
+     },
+     "radius": 3.6,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=423",
+       "label": "Wowhead NPC 423"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:parker-stop-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, Guard Parker (level ~17)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Guard Parker (Redridge Mountains, 10.4, 71.3): turn in A Free Lunch. Accept Visit the Herbalist."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 10.4,
+      "y": 71.3,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 129,
+     "label": "A Free Lunch"
+    },
+    {
+     "type": "accept",
+     "questId": 130,
+     "label": "Visit the Herbalist"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=129",
+     "label": "Wowhead Classic quest 129"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=130",
+     "label": "Wowhead Classic quest 130"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:lakeshire-stop-2",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, Lakeshire (level ~17.2)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deputy Feldon (Redridge Mountains, 25.6, 60.0): turn in Assessing the Threat, Show of Force."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Martie Jainrose (Redridge Mountains, 16.8, 46.3): turn in Visit the Herbalist. Accept Delivering Daffodils."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Darcy (Redridge Mountains, 21.5, 44.3): turn in Delivering Daffodils."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 25.6,
+      "y": 60.0,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 246,
+     "label": "Assessing the Threat"
+    },
+    {
+     "type": "turnin",
+     "questId": 98407,
+     "label": "Show of Force"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 16.8,
+      "y": 46.3,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 130,
+     "label": "Visit the Herbalist"
+    },
+    {
+     "type": "accept",
+     "questId": 131,
+     "label": "Delivering Daffodils"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 21.5,
+      "y": 44.3,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 131,
+     "label": "Delivering Daffodils"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=246",
+     "label": "Wowhead Classic quest 246"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98407",
+     "label": "Wowhead Forever quest 98407"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=130",
+     "label": "Wowhead Classic quest 130"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=131",
+     "label": "Wowhead Classic quest 131"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

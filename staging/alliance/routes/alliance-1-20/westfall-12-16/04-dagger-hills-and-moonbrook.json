@@ -1,0 +1,432 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "westfall-12-16",
+ "title": "The Dagger Hills and Moonbrook",
+ "steps": [
+  {
+   "id": "westfall-12-16:complete-13",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, the Dagger Hills and Moonbrook (level 14.5-15)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete The People's Militia: 15 Defias Pillager, 15 Defias Looter"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Moonbrook Espionage: 8 Suspicious Industrial Supplies"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Red Leather Bandanas: 15 Red Leather Bandana"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Defias Looters (13-14) and Pillagers (14-15) hold the Dagger Hills; Pillagers cast, kill them first."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The suspicious crates sit round the Moonbrook houses. Highwaymen (17-18) walk the road through the village: wait for them to pass."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Every Westfall Defias can drop Red Leather Bandanas."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 38.5,
+      "y": 61.0,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 13,
+     "objective": 1,
+     "label": "The People's Militia"
+    },
+    {
+     "type": "complete",
+     "questId": 13,
+     "objective": 2,
+     "label": "The People's Militia"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 43.2,
+      "y": 68.8,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92747,
+     "objective": 1,
+     "label": "Moonbrook Espionage"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 43.3,
+      "y": 69.1,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 153,
+     "objective": 1,
+     "label": "Red Leather Bandanas"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=13",
+     "label": "Wowhead Classic quest 13"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92747",
+     "label": "Wowhead Forever quest 92747"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=153",
+     "label": "Wowhead Classic quest 153"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      589,
+      590
+     ],
+     "name": "Defias Pillager",
+     "mapId": 1436,
+     "zone": "Westfall",
+     "center": {
+      "x": 43.6,
+      "y": 68.9
+     },
+     "radius": 4.9,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=589",
+       "label": "Wowhead NPC 589"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      95,
+      121,
+      122,
+      449,
+      450,
+      481
+     ],
+     "name": "Defias Smuggler",
+     "mapId": 1436,
+     "zone": "Westfall",
+     "center": {
+      "x": 43.3,
+      "y": 69.1
+     },
+     "radius": 6.3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=95",
+       "label": "Wowhead NPC 95"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "westfall-12-16:accept-103",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Follow the road west from Moonbrook to the lighthouse on the south-west point."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captain Grayson (Westfall, 30.0, 86.0): accept Keeper of the Flame. The oil comes from harvest golems near Sentinel Hill, later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 30.0,
+      "y": 86.0,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 103,
+     "label": "Keeper of the Flame"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=103",
+     "label": "Wowhead Classic quest 103"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Stay on the road: the murlocs on the south coast are 16-19.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=103",
+       "label": "Wowhead Classic quest 103"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "westfall-12-16:hs",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hearth to Sentinel Hill"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "hs",
+     "label": "Hearth to Sentinel Hill"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Hearth back to Sentinel Hill.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "westfall-12-16:turnin-13",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 7, Sentinel Hill (level ~15)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gryan Stoutmantle (Westfall, 56.3, 47.5): turn in The People's Militia. Accept The People's Militia."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Scout Galiaan (Westfall, 54.0, 53.0): turn in Red Leather Bandanas."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Alba Fairmoon (Westfall, 52.5, 53.0): turn in Moonbrook Espionage. Accept Explosive Consultation."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Explosive Consultation sends you to Stormwind; the Humans' crate quest goes there too."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 56.3,
+      "y": 47.5,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 13,
+     "label": "The People's Militia"
+    },
+    {
+     "type": "accept",
+     "questId": 14,
+     "label": "The People's Militia"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 54.0,
+      "y": 53.0,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 153,
+     "label": "Red Leather Bandanas"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 52.5,
+      "y": 53.0,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92747,
+     "label": "Moonbrook Espionage"
+    },
+    {
+     "type": "accept",
+     "questId": 92748,
+     "label": "Explosive Consultation"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=13",
+     "label": "Wowhead Classic quest 13"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=14",
+     "label": "Wowhead Classic quest 14"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=153",
+     "label": "Wowhead Classic quest 153"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92747",
+     "label": "Wowhead Forever quest 92747"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92748",
+     "label": "Wowhead Forever quest 92748"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

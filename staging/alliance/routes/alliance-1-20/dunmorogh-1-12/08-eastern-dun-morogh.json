@@ -4,51 +4,6 @@
  "title": "Amberstill Ranch, Gol'Bolar Quarry and the gates",
  "steps": [
   {
-   "id": "dunmorogh-1-12:accept-314",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Protecting the Herd from Rudra Amberstill"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1426,
-      "x": 63.1,
-      "y": 49.9,
-      "zone": "Dun Morogh",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 314,
-     "label": "Protecting the Herd"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=314",
-     "label": "Wowhead Classic quest 314"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
    "id": "dunmorogh-1-12:accept-95212",
    "tags": {
     "label": "New in Forever"
@@ -57,7 +12,14 @@
     {
      "segments": [
       {
-       "t": "Accept Never Saddle on Quality from Rudra Amberstill"
+       "t": "Town stop 22, Amberstill Ranch (level ~10.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rudra Amberstill (Dun Morogh, 63.1, 49.9): accept Never Saddle on Quality."
       }
      ]
     }
@@ -80,10 +42,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=95212",
@@ -98,11 +56,68 @@
    "tips": [
     {
      "kind": "general",
-     "text": "New in Forever. The Elder Snow Leopards are east of the quarry, so you collect pelts while doing the trogg quests.",
+     "text": "New in Forever. The Elder Snow Leopards are east of the quarry, so you collect pelts while doing the trogg quests. A November hotfix made the pelts drop more often.",
      "sources": [
       {
-       "url": "https://www.wowhead.com/forever/quest=95212",
-       "label": "Wowhead Forever quest 95212"
+       "url": "https://news.blizzard.com/en-us/article/24315281",
+       "label": "Blizzard: WoW Forever hotfixes (November 2026)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "dunmorogh-1-12:accept-314",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Rudra Amberstill (Dun Morogh, 63.1, 49.9): accept Protecting the Herd."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 63.1,
+      "y": 49.9,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 314,
+     "label": "Protecting the Herd"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=314",
+     "label": "Wowhead Classic quest 314"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Optional, for a group: Vagash is an elite level 11 wolf in the hills north of the ranch. Alone at 10-11 he kills you.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=314",
+       "label": "Wowhead Classic quest 314"
       },
       {
        "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
@@ -115,12 +130,14 @@
   },
   {
    "id": "dunmorogh-1-12:complete-314",
-   "tags": {},
+   "tags": {
+    "optional": true
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Complete Protecting the Herd: Fang of Vagash"
+       "t": "Group only: kill Vagash (elite, level 11) north of the ranch for his fang"
       }
      ]
     }
@@ -144,9 +161,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=314",
@@ -158,23 +172,6 @@
     }
    ],
    "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Vagash is an elite level 11 wolf in the hills just north of the ranch. Bring a friend or come back at 12; skip it if you are alone and low.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=314",
-       "label": "Wowhead Classic quest 314"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -205,12 +202,14 @@
   },
   {
    "id": "dunmorogh-1-12:turnin-314",
-   "tags": {},
+   "tags": {
+    "optional": true
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Protecting the Herd to Rudra Amberstill"
+       "t": "Rudra Amberstill (Dun Morogh, 63.1, 49.9): turn in Protecting the Herd."
       }
      ]
     }
@@ -233,9 +232,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=314",
@@ -257,7 +253,21 @@
     {
      "segments": [
       {
-       "t": "Climb to Earthseer Farsen's camp on the ridge above Gol'Bolar Quarry, turn in A Visitor to Dun Morogh and accept Farsen's Watch"
+       "t": "Town stop 23, Earthseer Farsen's camp above Gol'Bolar Quarry (level ~11)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Earthseer Farsen (Dun Morogh, 64.9, 58.5): turn in A Visitor to Dun Morogh. Accept Farsen's Watch."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Earthseer Farsen: ask for his far sight, watch the Dark Iron camp, then turn in Farsen's Watch and accept Nip 'Em in the Bud"
       }
      ]
     }
@@ -282,44 +292,7 @@
      "type": "accept",
      "questId": 96392,
      "label": "Farsen's Watch"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=96408",
-     "label": "Wowhead Forever quest 96408"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=96392",
-     "label": "Wowhead Forever quest 96392"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "dunmorogh-1-12:complete-96392",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Ask Farsen for his far sight, watch the Dark Iron camp, then turn in Farsen's Watch and accept Nip 'Em in the Bud"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -348,18 +321,18 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=96392",
-     "label": "Wowhead Forever quest 96392"
+     "url": "https://www.wowhead.com/forever/quest=96408",
+     "label": "Wowhead Forever quest 96408"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96392",
+     "label": "Wowhead Forever quest 96392"
     },
     {
      "url": "https://www.wowhead.com/forever/quest=96390",
@@ -402,7 +375,21 @@
     {
      "segments": [
       {
-       "t": "Accept Those Blasted Troggs! from Foreman Stonebrow"
+       "t": "Town stop 24, Gol'Bolar Quarry (level ~11)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Foreman Stonebrow (Dun Morogh, 69.1, 56.3): accept Those Blasted Troggs!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senator Mehr Stonehallow (Dun Morogh, 68.7, 56.0): accept The Public Servant."
       }
      ]
     }
@@ -422,38 +409,7 @@
      "type": "accept",
      "questId": 432,
      "label": "Those Blasted Troggs!"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=432",
-     "label": "Wowhead Classic quest 432"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "dunmorogh-1-12:accept-433",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept The Public Servant from Senator Mehr Stonehallow"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -471,30 +427,53 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=433",
-     "label": "Wowhead Classic quest 433"
+     "url": "https://www.wowhead.com/classic/quest=432",
+     "label": "Wowhead Classic quest 432"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=433",
+     "label": "Wowhead Classic quest 433"
     }
    ],
    "verified": true
   },
   {
    "id": "dunmorogh-1-12:complete-432",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Complete Those Blasted Troggs!: 6 Rockjaw Skullthumper"
+       "t": "Field trip, the quarry and the trogg camps east of it (level ~11)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 6 Rockjaw Skullthumpers (level 8-9) on the quarry floor"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 10 Rockjaw Bonesnappers (level 9-10) east of the quarry"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Elder Snow Leopards (level 9-10) east of the quarry for 6 Pristine Leopard Pelts"
       }
      ]
     }
@@ -515,13 +494,41 @@
      "questId": 432,
      "objective": 1,
      "label": "Those Blasted Troggs!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 73.5,
+      "y": 54.5,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 433,
+     "objective": 1,
+     "label": "The Public Servant"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 76.0,
+      "y": 56.0,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95212,
+     "objective": 1,
+     "label": "Never Saddle on Quality"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=432",
@@ -530,13 +537,21 @@
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=433",
+     "label": "Wowhead Classic quest 433"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95212",
+     "label": "Wowhead Forever quest 95212"
     }
    ],
-   "verified": true,
+   "verified": false,
    "tips": [
     {
      "kind": "general",
-     "text": "Skullthumpers are on the quarry floor and around the mine entrance.",
+     "text": "If an Empty Powder Keg drops from a trogg, it starts Stolen Blasting Powder at the quarry.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=432",
@@ -545,6 +560,14 @@
       {
        "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
        "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=433",
+       "label": "Wowhead Classic quest 433"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=95212",
+       "label": "Wowhead Forever quest 95212"
       }
      ],
      "verified": false
@@ -575,6 +598,56 @@
       }
      ],
      "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1117
+     ],
+     "name": "Rockjaw Bonesnapper",
+     "mapId": 1426,
+     "zone": "Dun Morogh",
+     "center": {
+      "x": 73.5,
+      "y": 54.5
+     },
+     "radius": 7.6,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1117",
+       "label": "Wowhead NPC 1117"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      260157
+     ],
+     "name": "Elder Snow Leopard",
+     "mapId": 1426,
+     "zone": "Dun Morogh",
+     "center": {
+      "x": 76.0,
+      "y": 56.0
+     },
+     "radius": 7.4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=260157",
+       "label": "Wowhead NPC 260157"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
     }
    ]
   },
@@ -587,7 +660,7 @@
     {
      "segments": [
       {
-       "t": "Loot Empty Powder Keg and accept Stolen Blasting Powder"
+       "t": "Loot the Empty Powder Keg from a trogg to start Stolen Blasting Powder"
       }
      ]
     }
@@ -597,7 +670,7 @@
      "type": "goto",
      "at": {
       "mapId": 1426,
-      "x": 71.4,
+      "x": 73.1,
       "y": 54.8,
       "zone": "Dun Morogh",
       "exact": true
@@ -610,10 +683,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=95213",
@@ -624,24 +693,7 @@
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     }
    ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "If an Empty Powder Keg drops from a trogg, it starts a Forever quest at the quarry.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=95213",
-       "label": "Wowhead Forever quest 95213"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": false
   },
   {
    "id": "dunmorogh-1-12:complete-95213",
@@ -652,7 +704,7 @@
     {
      "segments": [
       {
-       "t": "Complete Stolen Blasting Powder: Empty Powder Keg"
+       "t": "Keep killing troggs until the keg drops"
       }
      ]
     }
@@ -662,7 +714,7 @@
      "type": "goto",
      "at": {
       "mapId": 1426,
-      "x": 71.3,
+      "x": 72.7,
       "y": 54.7,
       "zone": "Dun Morogh",
       "exact": true
@@ -676,10 +728,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=95213",
@@ -690,37 +738,7 @@
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     }
    ],
-   "verified": false,
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1115,
-      1116,
-      1117,
-      1118
-     ],
-     "name": "Rockjaw Skullthumper",
-     "mapId": 1426,
-     "zone": "Dun Morogh",
-     "center": {
-      "x": 71.3,
-      "y": 54.7
-     },
-     "radius": 6.9,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=1115",
-       "label": "Wowhead NPC 1115"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": false
   },
   {
    "id": "dunmorogh-1-12:turnin-95213",
@@ -759,10 +777,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=95213",
@@ -780,97 +794,6 @@
    "verified": false
   },
   {
-   "id": "dunmorogh-1-12:complete-433",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete The Public Servant: 10 Rockjaw Bonesnapper"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1426,
-      "x": 73.5,
-      "y": 54.5,
-      "zone": "Dun Morogh",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 433,
-     "objective": 1,
-     "label": "The Public Servant"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=433",
-     "label": "Wowhead Classic quest 433"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Bonesnappers patrol east of the quarry. Pull them one at a time; they hit hard for their level.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=433",
-       "label": "Wowhead Classic quest 433"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1117
-     ],
-     "name": "Rockjaw Bonesnapper",
-     "mapId": 1426,
-     "zone": "Dun Morogh",
-     "center": {
-      "x": 73.5,
-      "y": 54.5
-     },
-     "radius": 7.6,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=1117",
-       "label": "Wowhead NPC 1117"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
    "id": "dunmorogh-1-12:complete-95214",
    "tags": {
     "label": "New in Forever"
@@ -879,7 +802,7 @@
     {
      "segments": [
       {
-       "t": "Complete Stolen Blasting Powder: 16 Stolen Blasting Powder"
+       "t": "Kill Rockjaw Ambushers (level 9-10) and Backbreakers (level 11-12) east of the quarry for 16 Stolen Blasting Powder"
       }
      ]
     }
@@ -889,8 +812,8 @@
      "type": "goto",
      "at": {
       "mapId": 1426,
-      "x": 74.9,
-      "y": 55.2,
+      "x": 74.4,
+      "y": 55.1,
       "zone": "Dun Morogh",
       "exact": true
      }
@@ -903,10 +826,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=95214",
@@ -929,10 +848,10 @@
      "mapId": 1426,
      "zone": "Dun Morogh",
      "center": {
-      "x": 74.9,
-      "y": 55.2
+      "x": 74.4,
+      "y": 55.1
      },
-     "radius": 5.4,
+     "radius": 5.5,
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/npc=1116",
@@ -948,148 +867,6 @@
    ]
   },
   {
-   "id": "dunmorogh-1-12:complete-95212",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Never Saddle on Quality: 6 Pristine Leopard Pelt"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1426,
-      "x": 76.0,
-      "y": 56.0,
-      "zone": "Dun Morogh",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 95212,
-     "objective": 1,
-     "label": "Never Saddle on Quality"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=95212",
-     "label": "Wowhead Forever quest 95212"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      260157
-     ],
-     "name": "Elder Snow Leopard",
-     "mapId": 1426,
-     "zone": "Dun Morogh",
-     "center": {
-      "x": 76.0,
-      "y": 56.0
-     },
-     "radius": 7.4,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=260157",
-       "label": "Wowhead NPC 260157"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "dunmorogh-1-12:complete-1681",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Ironband's Compound: Umbral Ore"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1426,
-      "x": 78.0,
-      "y": 62.2,
-      "zone": "Dun Morogh",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 1681,
-     "objective": 1,
-     "label": "Ironband's Compound"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "classes": [
-    "Warrior"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=1681",
-     "label": "Wowhead Classic quest 1681"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Ironband's Strongbox is inside the compound by the lake. Dark Iron Spies wander here; they also drop the map for the Hall of Thanes later.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=1681",
-       "label": "Wowhead Classic quest 1681"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
    "id": "dunmorogh-1-12:complete-96390",
    "tags": {
     "label": "New in Forever"
@@ -1098,7 +875,7 @@
     {
      "segments": [
       {
-       "t": "Complete Nip 'Em in the Bud: 10 Dark Iron Spy"
+       "t": "Kill 10 Dark Iron Spies (level 9-11) around Ironband's Compound by the lake"
       }
      ]
     }
@@ -1122,10 +899,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=96390",
@@ -1140,22 +913,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Dark Iron Spies walk around Ironband's Compound by the lake. There are only about a dozen, so tag what you can when others are here.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=96390",
-       "label": "Wowhead Forever quest 96390"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "If a Dark Iron Map drops, keep it. It starts Underground Map, the way into the Hall of Thanes quests around level 15.",
+     "text": "There are only about a dozen spies. If a Dark Iron Map drops, keep it: it opens the Hall of Thanes quests.",
      "sources": [
       {
        "url": "https://www.wowhead.com/forever/quest=96390",
@@ -1198,15 +956,13 @@
    ]
   },
   {
-   "id": "dunmorogh-1-12:turnin-96390",
-   "tags": {
-    "label": "New in Forever"
-   },
+   "id": "dunmorogh-1-12:complete-1681",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Nip 'Em in the Bud to Earthseer Farsen"
+       "t": "Warriors: open Ironband's Strongbox inside the compound for the Umbral Ore"
       }
      ]
     }
@@ -1216,34 +972,34 @@
      "type": "goto",
      "at": {
       "mapId": 1426,
-      "x": 64.9,
-      "y": 58.5,
+      "x": 78.0,
+      "y": 62.2,
       "zone": "Dun Morogh",
       "exact": true
      }
     },
     {
-     "type": "turnin",
-     "questId": 96390,
-     "label": "Nip 'Em in the Bud"
+     "type": "complete",
+     "questId": 1681,
+     "objective": 1,
+     "label": "Ironband's Compound"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
+   "classes": [
+    "Warrior"
    ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=96390",
-     "label": "Wowhead Forever quest 96390"
+     "url": "https://www.wowhead.com/classic/quest=1681",
+     "label": "Wowhead Classic quest 1681"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     }
    ],
-   "verified": false
+   "verified": true
   },
   {
    "id": "dunmorogh-1-12:accept-96391",
@@ -1278,9 +1034,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "dungeon": {
     "name": "Hall of Thanes",
     "levels": [
@@ -1301,6 +1054,57 @@
    "verified": false
   },
   {
+   "id": "dunmorogh-1-12:turnin-96390",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 25, Earthseer Farsen's camp (level ~11.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Earthseer Farsen (Dun Morogh, 64.9, 58.5): turn in Nip 'Em in the Bud."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 64.9,
+      "y": 58.5,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96390,
+     "label": "Nip 'Em in the Bud"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=96390",
+     "label": "Wowhead Forever quest 96390"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
    "id": "dunmorogh-1-12:turnin-96391",
    "tags": {
     "label": "New in Forever",
@@ -1310,7 +1114,7 @@
     {
      "segments": [
       {
-       "t": "Give the map to Earthseer Farsen and accept Old Ironforge Incursion"
+       "t": "Give the Dark Iron Map to Earthseer Farsen and accept Old Ironforge Incursion"
       }
      ]
     }
@@ -1338,9 +1142,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "dungeon": {
     "name": "Hall of Thanes",
     "levels": [
@@ -1387,12 +1188,35 @@
   },
   {
    "id": "dunmorogh-1-12:turnin-432",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Those Blasted Troggs! to Foreman Stonebrow"
+       "t": "Town stop 26, Gol'Bolar Quarry (level ~11.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Foreman Stonebrow (Dun Morogh, 69.1, 56.3): turn in Those Blasted Troggs!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senator Mehr Stonehallow (Dun Morogh, 68.7, 56.0): turn in The Public Servant."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Quarrymaster Thesten (Dun Morogh, 69.2, 54.8): turn in Stolen Blasting Powder."
       }
      ]
     }
@@ -1412,38 +1236,7 @@
      "type": "turnin",
      "questId": 432,
      "label": "Those Blasted Troggs!"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=432",
-     "label": "Wowhead Classic quest 432"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "dunmorogh-1-12:turnin-433",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Public Servant to Senator Mehr Stonehallow"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1458,40 +1251,7 @@
      "type": "turnin",
      "questId": 433,
      "label": "The Public Servant"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=433",
-     "label": "Wowhead Classic quest 433"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "dunmorogh-1-12:turnin-95214",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Stolen Blasting Powder to Quarrymaster Thesten"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1509,18 +1269,22 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=95214",
-     "label": "Wowhead Forever quest 95214"
+     "url": "https://www.wowhead.com/classic/quest=432",
+     "label": "Wowhead Classic quest 432"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=433",
+     "label": "Wowhead Classic quest 433"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95214",
+     "label": "Wowhead Forever quest 95214"
     }
    ],
    "verified": false
@@ -1534,7 +1298,21 @@
     {
      "segments": [
       {
-       "t": "Turn in Never Saddle on Quality to Rudra Amberstill at the ranch"
+       "t": "Town stop 27, Amberstill Ranch (level ~11.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rudra Amberstill (Dun Morogh, 63.1, 49.9): turn in Never Saddle on Quality."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then follow the road northeast to the North Gate Pass."
       }
      ]
     }
@@ -1557,10 +1335,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=95212",
@@ -1580,7 +1354,7 @@
     {
      "segments": [
       {
-       "t": "Accept The Lost Pilot from Pilot Hammerfoot"
+       "t": "Pilot Hammerfoot (Dun Morogh, 83.9, 39.2): accept The Lost Pilot."
       }
      ]
     }
@@ -1603,10 +1377,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=419",
@@ -1671,10 +1441,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=419",
@@ -1698,7 +1464,7 @@
     {
      "segments": [
       {
-       "t": "Complete A Pilot's Revenge: Mangy Claw"
+       "t": "Kill Mangeclaw (level 11), a leopard roaming near the corpse, for his claw"
       }
      ]
     }
@@ -1722,10 +1488,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=417",
@@ -1740,7 +1502,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Mangeclaw roams near the corpse. He is a level 11 leopard; fight him with full health.",
+     "text": "Not elite, but fight him with full health.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=417",
@@ -1789,7 +1551,7 @@
     {
      "segments": [
       {
-       "t": "Turn in A Pilot's Revenge to Pilot Hammerfoot"
+       "t": "Pilot Hammerfoot (Dun Morogh, 83.9, 39.2): turn in A Pilot's Revenge."
       }
      ]
     }
@@ -1812,10 +1574,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=417",
@@ -1829,158 +1587,13 @@
    "verified": true
   },
   {
-   "id": "dunmorogh-1-12:turnin-413",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Go to the South Gate Outpost, turn in Shimmer Stout to Mountaineer Barleybrew and accept Stout to Kadrell"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1426,
-      "x": 86.3,
-      "y": 48.8,
-      "zone": "Dun Morogh",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 413,
-     "label": "Shimmer Stout"
-    },
-    {
-     "type": "accept",
-     "questId": 414,
-     "label": "Stout to Kadrell"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=413",
-     "label": "Wowhead Classic quest 413"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=414",
-     "label": "Wowhead Classic quest 414"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "dunmorogh-1-12:turnin-94449",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Shamans: turn in Call of Fire to Bruegs Kindleborn north of the gate and accept the next part"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1426,
-      "x": 87.9,
-      "y": 44.8,
-      "zone": "Dun Morogh",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 94449,
-     "label": "Call of Fire"
-    },
-    {
-     "type": "accept",
-     "questId": 94465,
-     "label": "Call of Fire"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "classes": [
-    "Shaman"
-   ],
-   "filter": {
-    "any": [
-     [
-      {
-       "race": "Dwarf"
-      }
-     ]
-    ]
-   },
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=94449",
-     "label": "Wowhead Forever quest 94449"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=94465",
-     "label": "Wowhead Forever quest 94465"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The bug report about With Wind Beneath Your Wings (79365) does not affect you here: that quest is not in our data, so this route skips it.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=94449",
-       "label": "Wowhead Forever quest 94449"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/forever/quest=94465",
-       "label": "Wowhead Forever quest 94465"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
    "id": "dunmorogh-1-12:grind-12",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Grind Rockjaw Backbreakers east of the quarry until level 12 if you are short"
+       "t": "Kill Rockjaw Backbreakers (level 11-12) at the trogg camp east of the quarry until level 12.25"
       }
      ]
     }
@@ -1999,16 +1612,14 @@
     {
      "type": "xp",
      "level": 12,
-     "label": "Grind Rockjaw Backbreakers east of the quarry until level 12 if you are short",
+     "label": "Kill Rockjaw Backbreakers (level 11-12) at the trogg camp east of the quarry until level 12.25",
+     "extra": 2525,
      "mobId": 1118,
      "mobName": "Rockjaw Backbreaker",
      "mobLevel": 12
     }
    ],
    "conditions": [],
-   "routes": [
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/npc=1118",
@@ -2022,11 +1633,8 @@
    "verified": true,
    "tips": [
     {
-     "kind": "speed",
-     "text": "Only grind what you are missing. Backbreakers give the best XP here; Loch Modan's first quests start at level 10-12, so a few percent short is fine.",
-     "routes": [
-      "speedrun"
-     ],
+     "kind": "general",
+     "text": "About 25 kills. Loch Modan's first troggs are level 11-12.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/npc=1118",
@@ -2067,6 +1675,149 @@
      "verified": true
     }
    ]
+  },
+  {
+   "id": "dunmorogh-1-12:turnin-94449",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Shamans: turn in Call of Fire to Bruegs Kindleborn in the cave above the South Gate Outpost and accept the next part"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 87.9,
+      "y": 44.8,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94449,
+     "label": "Call of Fire"
+    },
+    {
+     "type": "accept",
+     "questId": 94465,
+     "label": "Call of Fire"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Shaman"
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Dwarf"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94449",
+     "label": "Wowhead Forever quest 94449"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94465",
+     "label": "Wowhead Forever quest 94465"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Reported path: from about 86.7, 47.0 behind the farm near the tunnel, up the hill to his cave.",
+     "sources": [
+      {
+       "url": "https://games.gg/world-of-warcraft/guides/call-of-fire-wow-forever-every-step-for-horde-and-dwarf-shamans/",
+       "label": "games.gg: Call of Fire in WoW Forever"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "dunmorogh-1-12:turnin-413",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 28, South Gate Outpost (level ~12)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mountaineer Barleybrew (Dun Morogh, 86.3, 48.8): turn in Shimmer Stout. Accept Stout to Kadrell."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then walk east through the tunnel to Algaz Station in Loch Modan and on to Thelsamar (next guide)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 86.3,
+      "y": 48.8,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 413,
+     "label": "Shimmer Stout"
+    },
+    {
+     "type": "accept",
+     "questId": 414,
+     "label": "Stout to Kadrell"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=413",
+     "label": "Wowhead Classic quest 413"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=414",
+     "label": "Wowhead Classic quest 414"
+    }
+   ],
+   "verified": true
   }
  ]
 }

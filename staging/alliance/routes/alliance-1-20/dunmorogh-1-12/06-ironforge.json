@@ -1,16 +1,39 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "dunmorogh-1-12",
- "title": "Ironforge (class quests)",
+ "title": "Ironforge",
  "steps": [
   {
    "id": "dunmorogh-1-12:fp-1573",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Get the Ironforge flight path from Gryth Thurden"
+       "t": "Town stop 19, Ironforge (level ~10)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gryth Thurden (Great Forge, 55.5, 47.7): get the Ironforge flight path"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senator Barin Redstone (Ironforge, 39.5, 57.5): turn in The Reports."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jemma Quikswitch (Ironforge, 67.7, 44.2): accept Data Hoarders."
       }
      ]
     }
@@ -28,13 +51,40 @@
     },
     {
      "type": "fp",
-     "label": "Get the Ironforge flight path from Gryth Thurden"
+     "label": "Gryth Thurden (Great Forge, 55.5, 47.7): get the Ironforge flight path"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1455,
+      "x": 39.5,
+      "y": 57.5,
+      "zone": "Ironforge",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 291,
+     "label": "The Reports"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1455,
+      "x": 67.7,
+      "y": 44.2,
+      "zone": "Ironforge",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95041,
+     "label": "Data Hoarders"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/npc=1573",
@@ -43,9 +93,65 @@
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
      "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=291",
+     "label": "Wowhead Classic quest 291"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95041",
+     "label": "Wowhead Forever quest 95041"
     }
    ],
-   "verified": true,
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "You need it for the Honor Students flight from Thelsamar. Whether Dwarves and Gnomes know it from the start in Forever is not confirmed, so take it now.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1573",
+       "label": "Wowhead NPC 1573"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "general",
+     "text": "Data Hoarders is new in Forever. The data cards are in snowdrifts outside Gnomeregan, where you go next. Keep the finished quest for your next Ironforge visit from Loch Modan.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1573",
+       "label": "Wowhead NPC 1573"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=291",
+       "label": "Wowhead Classic quest 291"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=95041",
+       "label": "Wowhead Forever quest 95041"
+      }
+     ],
+     "verified": false
+    }
+   ],
    "pins": [
     {
      "kind": "npc",
@@ -71,51 +177,6 @@
      "verified": true
     }
    ]
-  },
-  {
-   "id": "dunmorogh-1-12:turnin-291",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Reports to Senator Barin Redstone in the High Seat"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1455,
-      "x": 39.5,
-      "y": 57.5,
-      "zone": "Ironforge",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 291,
-     "label": "The Reports"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=291",
-     "label": "Wowhead Classic quest 291"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
   },
   {
    "id": "dunmorogh-1-12:turnin-1679",
@@ -152,9 +213,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Warrior"
    ],
@@ -209,9 +267,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Mage"
    ],
@@ -275,9 +330,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Rogue"
    ],
@@ -306,7 +358,7 @@
     {
      "segments": [
       {
-       "t": "Priests: turn in Confounding Flash to High Priestess Mims in the Mystic Ward"
+       "t": "Gnome priests: turn in Confounding Flash to High Priestess Mims in the Mystic Ward for your racial spell"
       }
      ]
     }
@@ -329,9 +381,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Priest"
    ],
@@ -357,15 +406,13 @@
    "verified": false
   },
   {
-   "id": "dunmorogh-1-12:accept-95041",
-   "tags": {
-    "label": "New in Forever"
-   },
+   "id": "dunmorogh-1-12:turnin-6086",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Accept Data Hoarders from Jemma Quikswitch"
+       "t": "Hunters: turn in Training the Beast to Belia Thundergranite in the Hall of Arms"
       }
      ]
     }
@@ -375,50 +422,75 @@
      "type": "goto",
      "at": {
       "mapId": 1455,
-      "x": 67.7,
-      "y": 44.2,
+      "x": 70.9,
+      "y": 85.8,
       "zone": "Ironforge",
       "exact": true
      }
     },
     {
-     "type": "accept",
-     "questId": 95041,
-     "label": "Data Hoarders"
+     "type": "turnin",
+     "questId": 6086,
+     "label": "Training the Beast"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
+   "classes": [
+    "Hunter"
    ],
+   "filter": {
+    "any": [
+     [
+      {
+       "race": "Dwarf"
+      }
+     ]
+    ]
+   },
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=95041",
-     "label": "Wowhead Forever quest 95041"
+     "url": "https://www.wowhead.com/classic/quest=6086",
+     "label": "Wowhead Classic quest 6086"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     }
    ],
-   "verified": false,
-   "tips": [
+   "verified": true
+  },
+  {
+   "id": "dunmorogh-1-12:goto-139",
+   "tags": {},
+   "text": [
     {
-     "kind": "general",
-     "text": "New in Forever. The data cards are in snowdrifts outside Gnomeregan, which you are heading back to.",
-     "sources": [
+     "segments": [
       {
-       "url": "https://www.wowhead.com/forever/quest=95041",
-       "label": "Wowhead Forever quest 95041"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+       "t": "Leave Ironforge and take the road west past Kharanos toward Brewnall Village"
       }
-     ],
-     "verified": false
+     ]
     }
-   ]
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 34.0,
+      "y": 51.5,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
   }
  ]
 }

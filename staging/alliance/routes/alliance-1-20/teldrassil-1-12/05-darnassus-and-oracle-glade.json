@@ -6,7 +6,8 @@
   {
    "id": "teldrassil-1-12:complete-98403",
    "tags": {
-    "label": "New in Forever"
+    "label": "New in Forever",
+    "optional": true
    },
    "text": [
     {
@@ -42,10 +43,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=98403",
@@ -60,7 +57,22 @@
    "tips": [
     {
      "kind": "general",
-     "text": "The Befouled Webwoods crawl around the hill north of Fel Rock. Xethorr is a named spider among them.",
+     "text": "The Befouled Webwoods crawl around the hill north of Fel Rock, on your way west.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/forever/quest=98403",
+       "label": "Wowhead Forever quest 98403"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "elite",
+     "text": "Xethorr is elite: pull him alone, at full health and mana.",
      "sources": [
       {
        "url": "https://www.wowhead.com/forever/quest=98403",
@@ -112,7 +124,49 @@
     {
      "segments": [
       {
-       "t": "Turn in Bounty: Gnarlpine Furbolg to Sentinel Shayla Nightbreeze"
+       "t": "Town stop 10, the road and Darnassus (level ~10.3)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sentinel Shayla Nightbreeze (Teldrassil, 40.5, 50.7): turn in Bounty: Gnarlpine Furbolg."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rellian Greenspyre (Darnassus, 38.2, 21.6): turn in Rellian Greenspyre. Accept Tumors."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sister Aquinne (Darnassus, 28.9, 45.8): turn in The Sisterhood of Elune. Accept The Temple of the Moon."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Priestess A'moora (Darnassus, 36.6, 85.9): turn in The Temple of the Moon. Accept Tears of the Moon."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rellian is in the Cenarion Enclave, north-west of the city. Sister Aquinne and Priestess A'moora send you on to Lady Sathrah."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mossy Tumors drop from the bigger Timberlings near the Oracle Glade."
       }
      ]
     }
@@ -132,54 +186,7 @@
      "type": "turnin",
      "questId": 490,
      "label": "Bounty: Gnarlpine Furbolg"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=490",
-     "label": "Wowhead Forever quest 490"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Shayla is at the bend in the road below Darnassus.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=490",
-       "label": "Wowhead Forever quest 490"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:turnin-922",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Rellian Greenspyre to Rellian Greenspyre; Accept Tumors from Rellian Greenspyre"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -199,49 +206,80 @@
      "type": "accept",
      "questId": 923,
      "label": "Tumors"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1457,
+      "x": 28.9,
+      "y": 45.8,
+      "zone": "Darnassus",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98391,
+     "label": "The Sisterhood of Elune"
+    },
+    {
+     "type": "accept",
+     "questId": 2519,
+     "label": "The Temple of the Moon"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1457,
+      "x": 36.6,
+      "y": 85.9,
+      "zone": "Darnassus",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2519,
+     "label": "The Temple of the Moon"
+    },
+    {
+     "type": "accept",
+     "questId": 2518,
+     "label": "Tears of the Moon"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=922",
-     "label": "Wowhead Classic quest 922"
+     "url": "https://www.wowhead.com/forever/quest=490",
+     "label": "Wowhead Forever quest 490"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     },
     {
+     "url": "https://www.wowhead.com/classic/quest=922",
+     "label": "Wowhead Classic quest 922"
+    },
+    {
      "url": "https://www.wowhead.com/classic/quest=923",
      "label": "Wowhead Classic quest 923"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98391",
+     "label": "Wowhead Forever quest 98391"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2519",
+     "label": "Wowhead Classic quest 2519"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2518",
+     "label": "Wowhead Classic quest 2518"
     }
    ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Rellian is in the Cenarion Enclave, in the north-west of Darnassus. Mossy Tumors drop from the bigger Timberlings near the Oracle Glade.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=922",
-       "label": "Wowhead Classic quest 922"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=923",
-       "label": "Wowhead Classic quest 923"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": false
   },
   {
    "id": "teldrassil-1-12:turnin-1684",
@@ -250,7 +288,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Elanaria to Elanaria; Accept Vorlus Vilehoof from Elanaria"
+       "t": "Elanaria (Darnassus, 57.3, 34.6): turn in Elanaria. Accept Vorlus Vilehoof."
       }
      ]
     }
@@ -278,10 +316,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Warrior"
    ],
@@ -303,7 +337,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Warriors: Vorlus Vilehoof is just east of the barrow den. Do him when you head back toward Dolanaar.",
+     "text": "Vorlus Vilehoof is just east of the barrow den. You pass him when you head back to Dolanaar.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=1684",
@@ -329,7 +363,7 @@
     {
      "segments": [
       {
-       "t": "Turn in The Apple Falls to Syurna; Accept Destiny Calls from Syurna"
+       "t": "Syurna (Darnassus, 37.0, 21.9): turn in The Apple Falls. Accept Destiny Calls."
       }
      ]
     }
@@ -357,10 +391,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Rogue"
    ],
@@ -382,7 +412,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Rogues: Sethir the Ancient sits on a hill north of the Oracle Glade.",
+     "text": "Sethir the Ancient sits on a hill north of the Oracle Glade.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=2241",
@@ -408,7 +438,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Heeding the Call to Mathrengyl Bearwalker; Accept Moonglade from Mathrengyl Bearwalker"
+       "t": "Mathrengyl Bearwalker (Darnassus, 35.4, 8.4): turn in Heeding the Call. Accept Moonglade."
       }
      ]
     }
@@ -436,10 +466,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Druid"
    ],
@@ -461,7 +487,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Druids: keep Moonglade in your log. You go there from Darnassus on your last visit.",
+     "text": "Keep Moonglade in your log; you go there from Darnassus on the last visit.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=5925",
@@ -487,7 +513,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Returning Home to Priestess Alathea"
+       "t": "Priestess Alathea (Darnassus, 39.5, 81.2): turn in Returning Home."
       }
      ]
     }
@@ -510,10 +536,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Priest"
    ],
@@ -527,235 +549,7 @@
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     }
    ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Priests: Alathea trains you in the Temple of the Moon.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=5629",
-       "label": "Wowhead Classic quest 5629"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:turnin-98391",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Sisterhood of Elune to Sister Aquinne; Accept The Temple of the Moon from Sister Aquinne"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1457,
-      "x": 28.9,
-      "y": 45.8,
-      "zone": "Darnassus",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 98391,
-     "label": "The Sisterhood of Elune"
-    },
-    {
-     "type": "accept",
-     "questId": 2519,
-     "label": "The Temple of the Moon"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=98391",
-     "label": "Wowhead Forever quest 98391"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2519",
-     "label": "Wowhead Classic quest 2519"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "teldrassil-1-12:turnin-2519",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Temple of the Moon to Priestess A'moora; Accept Tears of the Moon from Priestess A'moora"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1457,
-      "x": 36.6,
-      "y": 85.9,
-      "zone": "Darnassus",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 2519,
-     "label": "The Temple of the Moon"
-    },
-    {
-     "type": "accept",
-     "questId": 2518,
-     "label": "Tears of the Moon"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=2519",
-     "label": "Wowhead Classic quest 2519"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2518",
-     "label": "Wowhead Classic quest 2518"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Lady Sathrah is a big spider on the ridge north of the Oracle Glade.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=2519",
-       "label": "Wowhead Classic quest 2519"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=2518",
-       "label": "Wowhead Classic quest 2518"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:accept-2518",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Tears of the Moon from Priestess A'moora"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1457,
-      "x": 36.6,
-      "y": 85.9,
-      "zone": "Darnassus",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 2518,
-     "label": "Tears of the Moon"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=2518",
-     "label": "Wowhead Classic quest 2518"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Priestess A'moora is in the Temple of the Moon. You do not need the breadcrumb to take Tears of the Moon.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=2518",
-       "label": "Wowhead Classic quest 2518"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "speed",
-     "text": "Speedrun: skip the Sisterhood breadcrumbs and take Tears of the Moon straight from A'moora; Sathrah and the fountain step together pay over 2,000 XP.",
-     "routes": [
-      "speedrun"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=2518",
-       "label": "Wowhead Classic quest 2518"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": true
   },
   {
    "id": "teldrassil-1-12:turnin-99046",
@@ -766,7 +560,91 @@
     {
      "segments": [
       {
-       "t": "Turn in The Lost Runner to Sentinel Eralya Leafshadow; Accept Not Dead Yet from Sentinel Eralya Leafshadow"
+       "t": "Field trip: the Oracle Glade (level 10.5-11)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sentinel Eralya Leafshadow (Teldrassil, 37.5, 36.8): turn in The Lost Runner. Accept Not Dead Yet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sentinel Arynia Cloudsbreak (Teldrassil, 38.3, 34.4): accept The Enchanted Glade."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Crown of the Earth: Filled Amethyst Phial"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete The Enchanted Glade: 6 Bloodfeather Belt"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sentinel Arynia Cloudsbreak (Teldrassil, 38.3, 34.4): turn in The Enchanted Glade. Accept Darkness in the Glade."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Darkness in the Glade: Hatescreech's Amulet, Windmistress Gaedress' Amulet, Witchmother Arysa's Amulet"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Strange Fronded Plant (Teldrassil, 34.6, 28.8): accept The Shimmering Frond."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sentinel Arynia Cloudsbreak (Teldrassil, 38.3, 34.4): turn in Darkness in the Glade. Accept The Oracle Tree."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Oracle Tree Bark (Teldrassil, 37.0, 34.0): turn in The Oracle Tree. Accept Teldrassil."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Eralya lies wounded on the road to the glade (Forever). The Bloodfeather harpies cast and run; pull them away from their friends."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Darkness in the Glade (Forever): three named harpies, each at her own nest around the glade. The Strange Fronded Plant grows by the water north-west of the glade."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Touch the Oracle Tree bark at the end: Teldrassil goes to Fandral and opens Grove of the Ancients in Darkshore."
       }
      ]
     }
@@ -791,63 +669,7 @@
      "type": "accept",
      "questId": 99047,
      "label": "Not Dead Yet"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=99046",
-     "label": "Wowhead Forever quest 99046"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=99047",
-     "label": "Wowhead Forever quest 99047"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Eralya lies wounded on the road to the Oracle Glade. Byancie in Dolanaar can help her.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=99046",
-       "label": "Wowhead Forever quest 99046"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/forever/quest=99047",
-       "label": "Wowhead Forever quest 99047"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:accept-937",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept The Enchanted Glade from Sentinel Arynia Cloudsbreak"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -862,55 +684,7 @@
      "type": "accept",
      "questId": 937,
      "label": "The Enchanted Glade"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=937",
-     "label": "Wowhead Classic quest 937"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Arynia guards the Oracle Glade. The Bloodfeather harpies nest on the slopes all around it.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=937",
-       "label": "Wowhead Classic quest 937"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-7383",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Crown of the Earth: Filled Amethyst Phial"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -926,55 +700,7 @@
      "questId": 7383,
      "objective": 1,
      "label": "Crown of the Earth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=7383",
-     "label": "Wowhead Classic quest 7383"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The Oracle Glade moonwell is right next to Arynia.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=7383",
-       "label": "Wowhead Classic quest 7383"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-937",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete The Enchanted Glade: 6 Bloodfeather Belt"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -990,41 +716,151 @@
      "questId": 937,
      "objective": 1,
      "label": "The Enchanted Glade"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 38.3,
+      "y": 34.4,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 937,
+     "label": "The Enchanted Glade"
+    },
+    {
+     "type": "accept",
+     "questId": 98392,
+     "label": "Darkness in the Glade"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 34.1,
+      "y": 37.7,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98392,
+     "objective": 1,
+     "label": "Darkness in the Glade"
+    },
+    {
+     "type": "complete",
+     "questId": 98392,
+     "objective": 2,
+     "label": "Darkness in the Glade"
+    },
+    {
+     "type": "complete",
+     "questId": 98392,
+     "objective": 3,
+     "label": "Darkness in the Glade"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 34.6,
+      "y": 28.8,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 931,
+     "label": "The Shimmering Frond"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 38.3,
+      "y": 34.4,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98392,
+     "label": "Darkness in the Glade"
+    },
+    {
+     "type": "accept",
+     "questId": 98398,
+     "label": "The Oracle Tree"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 37.0,
+      "y": 34.0,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98398,
+     "label": "The Oracle Tree"
+    },
+    {
+     "type": "accept",
+     "questId": 940,
+     "label": "Teldrassil"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=99046",
+     "label": "Wowhead Forever quest 99046"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99047",
+     "label": "Wowhead Forever quest 99047"
+    },
     {
      "url": "https://www.wowhead.com/classic/quest=937",
      "label": "Wowhead Classic quest 937"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
+     "url": "https://www.wowhead.com/classic/quest=7383",
+     "label": "Wowhead Classic quest 7383"
+    },
     {
-     "kind": "general",
-     "text": "Harpies cast and run; pull them away from their friends.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=937",
-       "label": "Wowhead Classic quest 937"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
+     "url": "https://www.wowhead.com/forever/quest=98392",
+     "label": "Wowhead Forever quest 98392"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=931",
+     "label": "Wowhead Classic quest 931"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98398",
+     "label": "Wowhead Forever quest 98398"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=940",
+     "label": "Wowhead Classic quest 940"
     }
    ],
+   "verified": false,
    "pins": [
     {
      "kind": "mobArea",
@@ -1055,165 +891,7 @@
       }
      ],
      "verified": true
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:turnin-937",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Enchanted Glade to Sentinel Arynia Cloudsbreak; Accept Darkness in the Glade from Sentinel Arynia Cloudsbreak"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 38.3,
-      "y": 34.4,
-      "zone": "Teldrassil",
-      "exact": true
-     }
     },
-    {
-     "type": "turnin",
-     "questId": 937,
-     "label": "The Enchanted Glade"
-    },
-    {
-     "type": "accept",
-     "questId": 98392,
-     "label": "Darkness in the Glade"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=937",
-     "label": "Wowhead Classic quest 937"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=98392",
-     "label": "Wowhead Forever quest 98392"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever quest: three named harpies, each at a different nest around the glade.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=937",
-       "label": "Wowhead Classic quest 937"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/forever/quest=98392",
-       "label": "Wowhead Forever quest 98392"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-98392",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Darkness in the Glade: Hatescreech's Amulet, Windmistress Gaedress' Amulet, Witchmother Arysa's Amulet"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 34.1,
-      "y": 37.7,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 98392,
-     "objective": 1,
-     "label": "Darkness in the Glade"
-    },
-    {
-     "type": "complete",
-     "questId": 98392,
-     "objective": 2,
-     "label": "Darkness in the Glade"
-    },
-    {
-     "type": "complete",
-     "questId": 98392,
-     "objective": 3,
-     "label": "Darkness in the Glade"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=98392",
-     "label": "Wowhead Forever quest 98392"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The three named harpies each hold a nest around the glade. Clear the adds before you engage.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=98392",
-       "label": "Wowhead Forever quest 98392"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
     {
      "kind": "mobArea",
      "npcIds": [
@@ -1245,12 +923,14 @@
   },
   {
    "id": "teldrassil-1-12:accept-938",
-   "tags": {},
+   "tags": {
+    "optional": true
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Accept Mist from Mist"
+       "t": "Mist (Teldrassil, 31.5, 31.6): accept Mist."
       }
      ]
     }
@@ -1273,9 +953,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=938",
@@ -1290,7 +967,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Mist is a lost nightsaber cub among the harpies. She follows you back to Arynia; do not run too far ahead.",
+     "text": "Optional: Mist is a lost nightsaber cub among the harpies. She follows you back to Arynia at walking pace (910 XP).",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=938",
@@ -1306,76 +983,15 @@
    ]
   },
   {
-   "id": "teldrassil-1-12:accept-931",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept The Shimmering Frond at the Strange Fronded Plant"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 34.6,
-      "y": 28.8,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 931,
-     "label": "The Shimmering Frond"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=931",
-     "label": "Wowhead Classic quest 931"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The Strange Fronded Plant grows by the water north-west of the glade.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=931",
-       "label": "Wowhead Classic quest 931"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
    "id": "teldrassil-1-12:turnin-938",
-   "tags": {},
+   "tags": {
+    "optional": true
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Mist to Sentinel Arynia Cloudsbreak"
+       "t": "Sentinel Arynia Cloudsbreak (Teldrassil, 38.3, 34.4): turn in Mist."
       }
      ]
     }
@@ -1398,9 +1014,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=938",
@@ -1412,141 +1025,6 @@
     }
    ],
    "verified": true
-  },
-  {
-   "id": "teldrassil-1-12:turnin-98392",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Darkness in the Glade to Sentinel Arynia Cloudsbreak; Accept The Oracle Tree from Sentinel Arynia Cloudsbreak"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 38.3,
-      "y": 34.4,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 98392,
-     "label": "Darkness in the Glade"
-    },
-    {
-     "type": "accept",
-     "questId": 98398,
-     "label": "The Oracle Tree"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=98392",
-     "label": "Wowhead Forever quest 98392"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=98398",
-     "label": "Wowhead Forever quest 98398"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "teldrassil-1-12:turnin-98398",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Oracle Tree at the Oracle Tree Bark; Accept Teldrassil at the Oracle Tree Bark"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 37.0,
-      "y": 34.0,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 98398,
-     "label": "The Oracle Tree"
-    },
-    {
-     "type": "accept",
-     "questId": 940,
-     "label": "Teldrassil"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=98398",
-     "label": "Wowhead Forever quest 98398"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=940",
-     "label": "Wowhead Classic quest 940"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Touch the Oracle Tree bark. Teldrassil goes to Fandral in Darnassus and opens Grove of the Ancients in Darkshore.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=98398",
-       "label": "Wowhead Forever quest 98398"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=940",
-       "label": "Wowhead Classic quest 940"
-      }
-     ],
-     "verified": false
-    }
-   ]
   },
   {
    "id": "teldrassil-1-12:complete-2242",
@@ -1579,10 +1057,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Rogue"
    ],
@@ -1600,7 +1074,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Rogues: Sethir is up the hill to the north. Clear around him before you pull.",
+     "text": "Sethir is up the hill north of the glade. Clear around him before you pull.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=2242",
@@ -1649,7 +1123,28 @@
     {
      "segments": [
       {
+       "t": "Field trip: Lady Sathrah's ridge and the Wellspring (level 11)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
        "t": "Complete Tears of the Moon: Silvery Spinnerets"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Tumors: 5 Mossy Tumor"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lady Sathrah (level 12) drifts along the ridge north of the glade with her spiders; start at full health and mana. Elder Timberlings and Mire Beasts round the Wellspring lake drop the tumors."
       }
      ]
     }
@@ -1670,13 +1165,25 @@
      "questId": 2518,
      "objective": 1,
      "label": "Tears of the Moon"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 43.4,
+      "y": 30.2,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 923,
+     "objective": 1,
+     "label": "Tumors"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=2518",
@@ -1685,26 +1192,13 @@
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=923",
+     "label": "Wowhead Classic quest 923"
     }
    ],
    "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Lady Sathrah drifts around the ridge with her spiders. She is level 12; use a full health and mana bar.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=2518",
-       "label": "Wowhead Classic quest 2518"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -1730,73 +1224,7 @@
       }
      ],
      "verified": true
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-923",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Tumors: 5 Mossy Tumor"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 43.4,
-      "y": 30.2,
-      "zone": "Teldrassil",
-      "exact": true
-     }
     },
-    {
-     "type": "complete",
-     "questId": 923,
-     "objective": 1,
-     "label": "Tumors"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=923",
-     "label": "Wowhead Classic quest 923"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Elder Timberlings and Mire Beasts around the Wellspring lake drop the tumors.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=923",
-       "label": "Wowhead Classic quest 923"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
     {
      "kind": "mobArea",
      "npcIds": [
@@ -1828,7 +1256,9 @@
   },
   {
    "id": "teldrassil-1-12:accept-927",
-   "tags": {},
+   "tags": {
+    "optional": true
+   },
    "text": [
     {
      "segments": [
@@ -1856,9 +1286,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=927",
@@ -1873,7 +1300,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Blackmoss the Fetid is a level 13 timberling by the Wellspring. His heart starts a good quest for Denalan; skip him if he is too strong for you.",
+     "text": "Optional: Blackmoss the Fetid is a rare level 13 timberling by the Wellspring. His heart starts a quest for Denalan; skip him if he is too strong.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=927",

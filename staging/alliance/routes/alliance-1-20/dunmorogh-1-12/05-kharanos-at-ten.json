@@ -4,45 +4,91 @@
  "title": "Kharanos at level 10",
  "steps": [
   {
-   "id": "dunmorogh-1-12:trainer-4",
+   "id": "dunmorogh-1-12:grind-10",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Back in Kharanos, train your level 10 spells"
+       "t": "If you are not level 10 yet, kill Elder Crag Boars just outside Kharanos until you are"
       }
      ]
     }
    ],
    "actions": [
     {
-     "type": "trainer",
-     "label": "Back in Kharanos, train your level 10 spells"
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 58.4,
+      "y": 56.7,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 10,
+     "label": "If you are not level 10 yet, kill Elder Crag Boars just outside Kharanos until you are",
+     "mobId": 1127,
+     "mobName": "Elder Crag Boar",
+     "mobLevel": 8
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+     "url": "https://www.wowhead.com/classic/npc=1127",
+     "label": "Wowhead NPC 1127"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
     }
    ],
    "verified": true,
    "tips": [
     {
      "kind": "general",
-     "text": "Warlocks: the Voidwalker quest starts from Lago Blackwrench in Ironforge and runs through Stormwind. Dwarf priests: Desperate Prayer also ends in Stormwind; pick it up when you go there for Redridge.",
+     "text": "Usually only a few kills. The class quests here need level 10.",
      "sources": [
       {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+       "url": "https://www.wowhead.com/classic/npc=1127",
+       "label": "Wowhead NPC 1127"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
       }
      ],
      "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1127
+     ],
+     "name": "Elder Crag Boar",
+     "mapId": 1426,
+     "zone": "Dun Morogh",
+     "center": {
+      "x": 58.4,
+      "y": 56.7
+     },
+     "radius": 6.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1127",
+       "label": "Wowhead NPC 1127"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
     }
    ]
   },
@@ -53,7 +99,21 @@
     {
      "segments": [
       {
-       "t": "Accept The Reports from Senir Whitebeard"
+       "t": "Town stop 18, Kharanos (level ~10)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senir Whitebeard (Dun Morogh, 46.7, 53.8): accept The Reports."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Visit your class trainer"
       }
      ]
     }
@@ -73,12 +133,13 @@
      "type": "accept",
      "questId": 291,
      "label": "The Reports"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=291",
@@ -98,7 +159,7 @@
     {
      "segments": [
       {
-       "t": "Accept Muren Stormpike from Granis Swiftaxe"
+       "t": "Granis Swiftaxe (Dun Morogh, 47.4, 52.6): accept Muren Stormpike."
       }
      ]
     }
@@ -121,9 +182,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Warrior"
    ],
@@ -146,7 +204,7 @@
     {
      "segments": [
       {
-       "t": "Accept Speak with Bink from Magis Sparkmantle"
+       "t": "Magis Sparkmantle (Dun Morogh, 47.5, 52.1): accept Speak with Bink."
       }
      ]
     }
@@ -169,9 +227,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Mage"
    ],
@@ -203,7 +258,7 @@
     {
      "segments": [
       {
-       "t": "Accept Road to Salvation from Hogral Bakkan"
+       "t": "Hogral Bakkan (Dun Morogh, 47.6, 52.6): accept Road to Salvation."
       }
      ]
     }
@@ -226,9 +281,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Rogue"
    ],
@@ -253,7 +305,7 @@
     {
      "segments": [
       {
-       "t": "Accept Confounding Flash from Maxan Anvol"
+       "t": "Maxan Anvol (Dun Morogh, 47.3, 52.2): accept Confounding Flash."
       }
      ]
     }
@@ -276,9 +328,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Priest"
    ],
@@ -312,7 +361,7 @@
     {
      "segments": [
       {
-       "t": "Accept Call of Fire from Eldrun Stormbreaker"
+       "t": "Eldrun Stormbreaker (Ironforge, 47.1, 13.8): accept Call of Fire."
       }
      ]
     }
@@ -335,9 +384,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Shaman"
    ],
@@ -386,7 +432,7 @@
     {
      "segments": [
       {
-       "t": "Accept Taming the Beast from Grif Wildheart"
+       "t": "Grif Wildheart (Dun Morogh, 45.8, 53.0): accept Taming the Beast."
       }
      ]
     }
@@ -409,9 +455,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -443,7 +486,7 @@
     {
      "segments": [
       {
-       "t": "Complete Taming the Beast: Large Crag Boar"
+       "t": "Hunters: use the Taming Rod on a Large Crag Boar from range and let the channel finish"
       }
      ]
     }
@@ -467,9 +510,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -493,23 +533,6 @@
     }
    ],
    "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Use the Taming Rod on a Large Crag Boar from range, then just let the channel finish.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=6064",
-       "label": "Wowhead Classic quest 6064"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -545,7 +568,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Taming the Beast to Grif Wildheart; Accept Taming the Beast from Grif Wildheart"
+       "t": "Grif Wildheart (Dun Morogh, 45.8, 53.0): turn in Taming the Beast. Accept Taming the Beast."
       }
      ]
     }
@@ -573,9 +596,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -611,7 +631,7 @@
     {
      "segments": [
       {
-       "t": "Complete Taming the Beast: Snow Leopard"
+       "t": "Hunters: tame a Snow Leopard with the rod"
       }
      ]
     }
@@ -635,9 +655,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -696,7 +713,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Taming the Beast to Grif Wildheart; Accept Taming the Beast from Grif Wildheart"
+       "t": "Grif Wildheart (Dun Morogh, 45.8, 53.0): turn in Taming the Beast. Accept Taming the Beast."
       }
      ]
     }
@@ -724,9 +741,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -762,7 +776,7 @@
     {
      "segments": [
       {
-       "t": "Complete Taming the Beast: Ice Claw Bear"
+       "t": "Hunters: tame an Ice Claw Bear with the rod"
       }
      ]
     }
@@ -786,9 +800,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -847,7 +858,7 @@
     {
      "segments": [
       {
-       "t": "Turn in the last Taming the Beast and accept Training the Beast"
+       "t": "Hunters: turn in the last Taming the Beast and accept Training the Beast"
       }
      ]
     }
@@ -875,9 +886,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -926,6 +934,39 @@
      "verified": false
     }
    ]
+  },
+  {
+   "id": "dunmorogh-1-12:goto-130",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Follow the road north from Kharanos to the gates of Ironforge"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 53.5,
+      "y": 35.2,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
   }
  ]
 }

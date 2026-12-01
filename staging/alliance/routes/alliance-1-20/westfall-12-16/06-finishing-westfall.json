@@ -1,0 +1,639 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "westfall-12-16",
+ "title": "Finishing Westfall and the flight to Stormwind",
+ "steps": [
+  {
+   "id": "westfall-12-16:complete-103",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, the golem fields and Alexston Farmstead (level ~15.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Keeper of the Flame: 5 Flask of Oil"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Humble Beginnings: A Simple Compass"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Any harvest golem drops the Flasks of Oil; the Harvest Golems (11-12) west of Sentinel Hill are the easy ones."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Alexston's chest is in the ruined farmhouse at Alexston Farmstead, on the way to Moonbrook."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 45.0,
+      "y": 43.0,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 103,
+     "objective": 1,
+     "label": "Keeper of the Flame"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 36.2,
+      "y": 54.5,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 399,
+     "objective": 1,
+     "label": "Humble Beginnings"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=103",
+     "label": "Wowhead Classic quest 103"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=399",
+     "label": "Wowhead Classic quest 399"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      36,
+      114,
+      115,
+      480,
+      573,
+      1030
+     ],
+     "name": "Harvest Golem",
+     "mapId": 1436,
+     "zone": "Westfall",
+     "center": {
+      "x": 52.2,
+      "y": 26.9
+     },
+     "radius": 7.4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=36",
+       "label": "Wowhead NPC 36"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "westfall-12-16:accept-79008",
+   "tags": {
+    "label": "New in Forever",
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional: the Burned-Out Remains beside the farmhouse (Westfall, 37.4, 50.7) start ... and that note you found, the first step to the Cozy Sleeping Bag."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "It ends in the southern Barrens and carries on into the 20-30 zones; it costs one quest log slot until then."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 37.4,
+      "y": 50.7,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 79008,
+     "label": "... and that note you found"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=79008",
+     "label": "Wowhead Forever quest 79008"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "New in Forever. The bag gives +1% XP per stack, up to three, while you are logged out near it.",
+     "sources": [
+      {
+       "url": "https://www.warcrafttavern.com/forever/guides/cozy-sleeping-bag/",
+       "label": "Warcraft Tavern: Cozy Sleeping Bag guide"
+      },
+      {
+       "url": "https://www.icy-veins.com/wow-forever/sleeping-bag",
+       "label": "Icy Veins: Cozy Sleeping Bag"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "westfall-12-16:complete-14",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, Moonbrook (level ~15.7)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete The People's Militia: 15 Defias Highwayman, 5 Defias Pathstalker, 5 Defias Knuckleduster"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Highwaymen (17-18), Pathstalkers (15-16) and Knuckledusters (15-17) hold the roads and houses of Moonbrook. Pull one at a time; Highwaymen hit hard."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 45.0,
+      "y": 75.0,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 14,
+     "objective": 1,
+     "label": "The People's Militia"
+    },
+    {
+     "type": "complete",
+     "questId": 14,
+     "objective": 2,
+     "label": "The People's Militia"
+    },
+    {
+     "type": "complete",
+     "questId": 14,
+     "objective": 3,
+     "label": "The People's Militia"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=14",
+     "label": "Wowhead Classic quest 14"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      122,
+      121,
+      449
+     ],
+     "name": "Defias Highwayman",
+     "mapId": 1436,
+     "zone": "Westfall",
+     "center": {
+      "x": 37.6,
+      "y": 76.3
+     },
+     "radius": 7.1,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=122",
+       "label": "Wowhead NPC 122"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "westfall-12-16:turnin-103",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "West along the road to the lighthouse again."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captain Grayson (Westfall, 30.0, 86.0): turn in Keeper of the Flame."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 30.0,
+      "y": 86.0,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 103,
+     "label": "Keeper of the Flame"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=103",
+     "label": "Wowhead Classic quest 103"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "westfall-12-16:grind-15",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "On the way back north-east, kill Defias Pillagers in the Dagger Hills: about 37 kills in the worst case, so that the hand-ins below reach 16. Stop once you are three quarters into level 15."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 43.3,
+      "y": 69.1,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 15,
+     "label": "On the way back north-east, kill Defias Pillagers in the Dagger Hills: about 37 kills in the worst case, so that the hand-ins below reach 16. Stop once you are three quarters into level 15.",
+     "extra": 3650,
+     "mobId": 589,
+     "mobName": "Defias Pillager",
+     "mobLevel": 14
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "elwynn-1-12"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=589",
+     "label": "Wowhead NPC 589"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      589
+     ],
+     "name": "Defias Pillager",
+     "mapId": 1436,
+     "zone": "Westfall",
+     "center": {
+      "x": 43.3,
+      "y": 69.1
+     },
+     "radius": 4.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=589",
+       "label": "Wowhead NPC 589"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "westfall-12-16:turnin-14",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 9, Sentinel Hill (level ~16)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gryan Stoutmantle (Westfall, 56.3, 47.5): turn in The People's Militia."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gryan Stoutmantle (Westfall, 56.3, 47.5): accept The Defias Brotherhood."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Defias Brotherhood sends you to Wiley the Black in Lakeshire: keep it for the Redridge guide."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 56.3,
+      "y": 47.5,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 14,
+     "label": "The People's Militia"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 56.3,
+      "y": 47.5,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 65,
+     "label": "The Defias Brotherhood"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=14",
+     "label": "Wowhead Classic quest 14"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=65",
+     "label": "Wowhead Classic quest 65"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "westfall-12-16:fly-523-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Fly from Thor to Stormwind."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 56.5,
+      "y": 52.6,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly from Thor to Stormwind."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=523",
+     "label": "Wowhead NPC 523"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 523,
+     "name": "Thor",
+     "at": {
+      "mapId": 1436,
+      "zone": "Westfall",
+      "x": 56.5,
+      "y": 52.6
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=523",
+       "label": "Wowhead NPC 523"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "westfall-12-16:turnin-399",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 10, Stormwind (level ~16)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Baros Alexston (Stormwind City, 57.7, 47.9): turn in Humble Beginnings."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Baros Alexston in Cathedral Square takes the compass."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The next guide, Redridge Mountains, starts here in Stormwind."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 57.7,
+      "y": 47.9,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 399,
+     "label": "Humble Beginnings"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=399",
+     "label": "Wowhead Classic quest 399"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  }
+ ]
+}

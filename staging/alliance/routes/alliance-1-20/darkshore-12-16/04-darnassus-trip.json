@@ -1,0 +1,647 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "darkshore-12-16",
+ "title": "Darnassus Trip",
+ "steps": [
+  {
+   "id": "darkshore-12-16:fly-3841",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Fly to Rut'theran Village (level ~14)"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.3,
+      "y": 45.6,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Rut'theran Village (level ~14)"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=3841",
+     "label": "Wowhead NPC 3841"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "One trip for Nessa's reward (1,050 XP), new spells, and the warrior and druid class quests.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3841",
+       "label": "Wowhead NPC 3841"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 3841,
+     "name": "Caylais Moonfeather",
+     "at": {
+      "mapId": 1439,
+      "zone": "Darkshore",
+      "x": 36.3,
+      "y": 45.6
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3841",
+       "label": "Wowhead NPC 3841"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:turnin-6343",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Rut'theran and Darnassus (level ~14)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nessa Shadowsong (Teldrassil, 56.3, 92.4): turn in Return to Nessa."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chief Archaeologist Greywhisker (Darnassus, 31.2, 84.5): accept Trouble In Darkshore?."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Visit your class trainer"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nessa is at the fishing dock in Rut'theran. Take the portal up; Chief Archaeologist Greywhisker (Trouble in Darkshore?) is in the south-west of the city."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 56.3,
+      "y": 92.4,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6343,
+     "label": "Return to Nessa"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1457,
+      "x": 31.2,
+      "y": 84.5,
+      "zone": "Darnassus",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 730,
+     "label": "Trouble In Darkshore?"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=6343",
+     "label": "Wowhead Classic quest 6343"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=730",
+     "label": "Wowhead Classic quest 730"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "darkshore-12-16:turnin-1686",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Elanaria (Darnassus, 57.3, 34.6): turn in The Shade of Elura. Accept Smith Mathiel."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1457,
+      "x": 57.3,
+      "y": 34.6,
+      "zone": "Darnassus",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1686,
+     "label": "The Shade of Elura"
+    },
+    {
+     "type": "accept",
+     "questId": 1692,
+     "label": "Smith Mathiel"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1686",
+     "label": "Wowhead Classic quest 1686"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1692",
+     "label": "Wowhead Classic quest 1692"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Elanaria is on the warrior terrace.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=1686",
+       "label": "Wowhead Classic quest 1686"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=1692",
+       "label": "Wowhead Classic quest 1692"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:turnin-1692",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Mathiel (Darnassus, 59.5, 45.4): turn in Smith Mathiel. Accept Weapons of Elunite."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1457,
+      "x": 59.5,
+      "y": 45.4,
+      "zone": "Darnassus",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1692,
+     "label": "Smith Mathiel"
+    },
+    {
+     "type": "accept",
+     "questId": 1693,
+     "label": "Weapons of Elunite"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1692",
+     "label": "Wowhead Classic quest 1692"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1693",
+     "label": "Wowhead Classic quest 1693"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Smith Mathiel works on the Tradesmen's Terrace.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=1692",
+       "label": "Wowhead Classic quest 1692"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=1693",
+       "label": "Wowhead Classic quest 1693"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:turnin-1693",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Mathiel (Darnassus, 59.5, 45.4): turn in Weapons of Elunite."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1457,
+      "x": 59.5,
+      "y": 45.4,
+      "zone": "Darnassus",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1693,
+     "label": "Weapons of Elunite"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1693",
+     "label": "Wowhead Classic quest 1693"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Pick the Elunite weapon that fits your build.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=1693",
+       "label": "Wowhead Classic quest 1693"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:turnin-6001",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Mathrengyl Bearwalker (Darnassus, 35.4, 8.4): turn in Body and Heart. Accept Lessons Anew."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1457,
+      "x": 35.4,
+      "y": 8.4,
+      "zone": "Darnassus",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6001,
+     "label": "Body and Heart"
+    },
+    {
+     "type": "accept",
+     "questId": 6121,
+     "label": "Lessons Anew"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=6001",
+     "label": "Wowhead Classic quest 6001"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6121",
+     "label": "Wowhead Classic quest 6121"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Mathrengyl teaches you Bear Form. Lessons Anew starts the Cure Poison quests.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=6001",
+       "label": "Wowhead Classic quest 6001"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=6121",
+       "label": "Wowhead Classic quest 6121"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:turnin-6121",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Teleport to Moonglade and turn in Lessons Anew to Dendrite Starblaze"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1450,
+      "x": 56.2,
+      "y": 30.6,
+      "zone": "Moonglade",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6121,
+     "label": "Lessons Anew"
+    },
+    {
+     "type": "accept",
+     "questId": 6122,
+     "label": "The Principal Source"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=6121",
+     "label": "Wowhead Classic quest 6121"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6122",
+     "label": "Wowhead Classic quest 6122"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Hearth back to Auberdine afterwards (next step); the river sample is in Darkshore.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=6121",
+       "label": "Wowhead Classic quest 6121"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=6122",
+       "label": "Wowhead Classic quest 6122"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:hs-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hearth back to Auberdine"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "hs",
+     "label": "Hearth back to Auberdine"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "darkshore-12-16:fly-3838",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Go back down to Rut'theran and fly to Auberdine"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 58.4,
+      "y": 94.0,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Go back down to Rut'theran and fly to Auberdine"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior",
+    "Hunter",
+    "Rogue",
+    "Priest"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=3838",
+     "label": "Wowhead NPC 3838"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 3838,
+     "name": "Vesprystus",
+     "at": {
+      "mapId": 1438,
+      "zone": "Teldrassil",
+      "x": 58.4,
+      "y": 94.0
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3838",
+       "label": "Wowhead NPC 3838"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

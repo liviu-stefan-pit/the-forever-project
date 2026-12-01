@@ -1,0 +1,296 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "lochmodan-12-16",
+ "title": "Ironband's camp",
+ "steps": [
+  {
+   "id": "lochmodan-12-16:accept-298",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Ironband's Excavation (level ~14)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Prospector Ironband (Loch Modan, 65.9, 65.6): accept Excavation Progress Report."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magmar Fellhew (Loch Modan, 64.9, 66.7): turn in Ironband's Excavation."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 65.9,
+      "y": 65.6,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 298,
+     "label": "Excavation Progress Report"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 64.9,
+      "y": 66.7,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 436,
+     "label": "Ironband's Excavation"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=298",
+     "label": "Wowhead Classic quest 298"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=436",
+     "label": "Wowhead Classic quest 436"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Do not take Gathering Idols: the dig-site troggs are level 17-20. Cliff Lurkers (18) sit near the road around 59, 64; stay on it.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=298",
+       "label": "Wowhead Classic quest 298"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=436",
+       "label": "Wowhead Classic quest 436"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:hs",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hearth to Thelsamar"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "hs",
+     "label": "Hearth to Thelsamar"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "lochmodan-12-16:turnin-298",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 9, Thelsamar (level ~14)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jern Hornhelm (Loch Modan, 37.2, 47.4): turn in Excavation Progress Report. Accept Report to Ironforge."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thorgrum Borrelson (Loch Modan, 33.9, 51.0): turn in Honor Students. Accept Ride to Ironforge."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fly to Ironforge from Thorgrum Borrelson."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 37.2,
+      "y": 47.4,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 298,
+     "label": "Excavation Progress Report"
+    },
+    {
+     "type": "accept",
+     "questId": 301,
+     "label": "Report to Ironforge"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 33.9,
+      "y": 51.0,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6387,
+     "label": "Honor Students"
+    },
+    {
+     "type": "accept",
+     "questId": 6391,
+     "label": "Ride to Ironforge"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=298",
+     "label": "Wowhead Classic quest 298"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=301",
+     "label": "Wowhead Classic quest 301"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6387",
+     "label": "Wowhead Classic quest 6387"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6391",
+     "label": "Wowhead Classic quest 6391"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "lochmodan-12-16:fly-1572",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Fly from Thelsamar to Ironforge"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 33.9,
+      "y": 51.0,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly from Thelsamar to Ironforge"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=1572",
+     "label": "Wowhead NPC 1572"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 1572,
+     "name": "Thorgrum Borrelson",
+     "at": {
+      "mapId": 1432,
+      "zone": "Loch Modan",
+      "x": 33.9,
+      "y": 51.0
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1572",
+       "label": "Wowhead NPC 1572"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

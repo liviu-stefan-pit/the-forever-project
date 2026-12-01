@@ -1,0 +1,304 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "lochmodan-12-16",
+ "title": "The excavation escort",
+ "steps": [
+  {
+   "id": "lochmodan-12-16:turnin-6392",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 11, Thelsamar (level ~14)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brock Stoneseeker (Loch Modan, 37.0, 47.8): turn in Return to Brock."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jern Hornhelm (Loch Modan, 37.2, 47.4): turn in Powder to Ironband. Accept Resupplying the Excavation."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 37.0,
+      "y": 47.8,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6392,
+     "label": "Return to Brock"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 37.2,
+      "y": 47.4,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 302,
+     "label": "Powder to Ironband"
+    },
+    {
+     "type": "accept",
+     "questId": 273,
+     "label": "Resupplying the Excavation"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=6392",
+     "label": "Wowhead Classic quest 6392"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=302",
+     "label": "Wowhead Classic quest 302"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=273",
+     "label": "Wowhead Classic quest 273"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "lochmodan-12-16:complete-273",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Find Huldar at the ambushed cart on the south road, turn in Resupplying the Excavation and accept After the Ambush"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 52.2,
+      "y": 69.4,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 273,
+     "objective": 1,
+     "label": "Resupplying the Excavation"
+    },
+    {
+     "type": "turnin",
+     "questId": 273,
+     "label": "Resupplying the Excavation"
+    },
+    {
+     "type": "accept",
+     "questId": 454,
+     "label": "After the Ambush"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=273",
+     "label": "Wowhead Classic quest 273"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=454",
+     "label": "Wowhead Classic quest 454"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1379,
+      2057
+     ],
+     "name": "Miran",
+     "mapId": 1432,
+     "zone": "Loch Modan",
+     "center": {
+      "x": 52.2,
+      "y": 69.4
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1379",
+       "label": "Wowhead NPC 1379"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:turnin-454",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Talk to Miran next to Huldar and accept Protecting the Shipment"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 52.2,
+      "y": 69.4,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 454,
+     "label": "After the Ambush"
+    },
+    {
+     "type": "accept",
+     "questId": 309,
+     "label": "Protecting the Shipment"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=454",
+     "label": "Wowhead Classic quest 454"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=309",
+     "label": "Wowhead Classic quest 309"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Troggs ambush the cart once you start. Keep Miran alive; they do not hit hard.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=454",
+       "label": "Wowhead Classic quest 454"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=309",
+       "label": "Wowhead Classic quest 309"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:turnin-309",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 12, Ironband's Excavation (level ~14.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Prospector Ironband (Loch Modan, 65.9, 65.6): turn in Protecting the Shipment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then follow the road east to the Farstrider Lodge."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 65.9,
+      "y": 65.6,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 309,
+     "label": "Protecting the Shipment"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=309",
+     "label": "Wowhead Classic quest 309"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  }
+ ]
+}

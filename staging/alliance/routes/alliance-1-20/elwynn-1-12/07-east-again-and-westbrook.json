@@ -1,0 +1,900 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "elwynn-1-12",
+ "title": "East Elwynn again, the southern farms and Westbrook",
+ "steps": [
+  {
+   "id": "elwynn-1-12:accept-46",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 12, the east Elwynn bridge (level ~11)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Guard Thomas (Elwynn Forest, 74.0, 72.2): accept Bounty on Murlocs."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Walk back through Goldshire and east along the road to Guard Thomas."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 74.0,
+      "y": 72.2,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 46,
+     "label": "Bounty on Murlocs"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=46",
+     "label": "Wowhead Classic quest 46"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:complete-46",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, the river south of the bridge (level ~11)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Bounty on Murlocs: 8 Torn Murloc Fin"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Guard Thomas (Elwynn Forest, 74.0, 72.2): turn in Bounty on Murlocs."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sara Timberlain (Elwynn Forest, 79.5, 68.8): turn in Cloth and Leather Armor."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Murloc Foragers and Lurkers (9-10) line the river; fins drop about every other kill."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then Sara Timberlain in the Eastvale camp takes the armor marker."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 76.9,
+      "y": 83.2,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 46,
+     "objective": 1,
+     "label": "Bounty on Murlocs"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 74.0,
+      "y": 72.2,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 46,
+     "label": "Bounty on Murlocs"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 79.5,
+      "y": 68.8,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 59,
+     "label": "Cloth and Leather Armor"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=46",
+     "label": "Wowhead Classic quest 46"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=59",
+     "label": "Wowhead Classic quest 59"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      46,
+      732,
+      248278,
+      276180
+     ],
+     "name": "Murloc Forager",
+     "mapId": 1429,
+     "zone": "Elwynn Forest",
+     "center": {
+      "x": 76.9,
+      "y": 83.2
+     },
+     "radius": 6.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=46",
+       "label": "Wowhead NPC 46"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "elwynn-1-12:complete-1688",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete Surena Caledon: Surena's Choker"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 71.0,
+      "y": 80.8,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1688,
+     "objective": 1,
+     "label": "Surena Caledon"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warlock"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1688",
+     "label": "Wowhead Classic quest 1688"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Warlocks: Surena Caledon (9) and her guards are in the Brackwell Pumpkin Patch; her choker is the item.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=1688",
+       "label": "Wowhead Classic quest 1688"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      881
+     ],
+     "name": "Surena Caledon",
+     "mapId": 1429,
+     "zone": "Elwynn Forest",
+     "center": {
+      "x": 71.0,
+      "y": 80.8
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=881",
+       "label": "Wowhead NPC 881"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "elwynn-1-12:turnin-1666",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warriors: Marshal Haggard (Elwynn Forest, 84.6, 69.4): turn in Marshal Haggard. Accept Dead-tooth Jack."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 84.6,
+      "y": 69.4,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1666,
+     "label": "Marshal Haggard"
+    },
+    {
+     "type": "accept",
+     "questId": 1667,
+     "label": "Dead-tooth Jack"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1666",
+     "label": "Wowhead Classic quest 1666"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1667",
+     "label": "Wowhead Classic quest 1667"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:complete-1667",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete Dead-tooth Jack: Marshal Haggard's Badge"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 89.3,
+      "y": 78.9,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1667,
+     "objective": 1,
+     "label": "Dead-tooth Jack"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1667",
+     "label": "Wowhead Classic quest 1667"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Dead-tooth Jack's camp is south-east of the farm; the badge is in his strongbox.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=1667",
+       "label": "Wowhead Classic quest 1667"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "elwynn-1-12:turnin-1667",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Marshal Haggard (Elwynn Forest, 84.6, 69.4): turn in Dead-tooth Jack."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 84.6,
+      "y": 69.4,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1667,
+     "label": "Dead-tooth Jack"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1667",
+     "label": "Wowhead Classic quest 1667"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:complete-2206",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete Snatch and Grab: Defias Shipping Schedule"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 48.1,
+      "y": 87.0,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2206,
+     "objective": 1,
+     "label": "Snatch and Grab"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Rogue"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2206",
+     "label": "Wowhead Classic quest 2206"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Rogues: the Defias Dockmaster stands on Jerod's Landing south-east of the Maclure farm, with a bodyguard. Hand the schedule to Shaw on your next Stormwind visit (Westfall's city trip).",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=2206",
+       "label": "Wowhead Classic quest 2206"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      6846
+     ],
+     "name": "Defias Dockmaster",
+     "mapId": 1429,
+     "zone": "Elwynn Forest",
+     "center": {
+      "x": 48.1,
+      "y": 87.0
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=6846",
+       "label": "Wowhead NPC 6846"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "elwynn-1-12:turnin-114",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, the southern farms on the way west (level ~11.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Maybell Maclure (Elwynn Forest, 43.1, 89.6): turn in The Escape."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ma Stonefield (Elwynn Forest, 34.7, 84.5): turn in Princess Must Die!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Follow the south road west from the bridge: Maybell at the Maclure farm, Ma Stonefield at the next farm."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 43.1,
+      "y": 89.6,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 114,
+     "label": "The Escape"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 34.7,
+      "y": 84.5,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 88,
+     "label": "Princess Must Die!"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=114",
+     "label": "Wowhead Classic quest 114"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=88",
+     "label": "Wowhead Classic quest 88"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:turnin-239",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 13, Westbrook Garrison (level ~11.7)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deputy Rainer (Elwynn Forest, 24.2, 74.5): turn in Westbrook Garrison Needs Help!. Accept Riverpaw Gnoll Bounty."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Riverpaw Gnoll Bounty: 8 Painted Gnoll Armband"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deputy Rainer (Elwynn Forest, 24.2, 74.5): turn in Riverpaw Gnoll Bounty."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Riverpaw Runts and Outrunners (8-10) fill Forest's Edge south of the garrison."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 24.2,
+      "y": 74.5,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 239,
+     "label": "Westbrook Garrison Needs Help!"
+    },
+    {
+     "type": "accept",
+     "questId": 11,
+     "label": "Riverpaw Gnoll Bounty"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 27.2,
+      "y": 86.9,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 11,
+     "objective": 1,
+     "label": "Riverpaw Gnoll Bounty"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 24.2,
+      "y": 74.5,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 11,
+     "label": "Riverpaw Gnoll Bounty"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=239",
+     "label": "Wowhead Classic quest 239"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=11",
+     "label": "Wowhead Classic quest 11"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "elite",
+     "text": "Hogger (elite 11) walks the south end of Forest's Edge. His wanted poster is skipped: it needs a group and a walk back to Goldshire.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=239",
+       "label": "Wowhead Classic quest 239"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=11",
+       "label": "Wowhead Classic quest 11"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      97,
+      478
+     ],
+     "name": "Riverpaw Runt",
+     "mapId": 1429,
+     "zone": "Elwynn Forest",
+     "center": {
+      "x": 27.2,
+      "y": 86.9
+     },
+     "radius": 7.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=97",
+       "label": "Wowhead NPC 97"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "elwynn-1-12:grind-12",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Kill Riverpaw Outrunners at Forest's Edge until level 12 (worst case about 45 kills; the extra kills on the way usually cut that by half)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 26.7,
+      "y": 87.4,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 12,
+     "label": "Kill Riverpaw Outrunners at Forest's Edge until level 12 (worst case about 45 kills; the extra kills on the way usually cut that by half).",
+     "mobId": 478,
+     "mobName": "Riverpaw Outrunner",
+     "mobLevel": 10
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=478",
+     "label": "Wowhead NPC 478"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      478
+     ],
+     "name": "Riverpaw Outrunner",
+     "mapId": 1429,
+     "zone": "Elwynn Forest",
+     "center": {
+      "x": 26.7,
+      "y": 87.4
+     },
+     "radius": 7.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=478",
+       "label": "Wowhead NPC 478"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "elwynn-1-12:goto-156",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Walk west on the road over the bridge into Westfall. Farmer Furlbrow's camp is by the road just past it (60, 19)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Westfall guide starts there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 60.0,
+      "y": 19.4,
+      "zone": "Westfall",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  }
+ ]
+}

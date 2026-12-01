@@ -5,12 +5,56 @@
  "steps": [
   {
    "id": "teldrassil-1-12:accept-487",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Accept The Road to Darnassus from Moon Priestess Amara"
+       "t": "Field trip: Fel Rock and the road west (level 8-9)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Moon Priestess Amara (Teldrassil, 52.9, 57.2): accept The Road to Darnassus."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Twisted Hatred: Melenas' Head"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete The Road to Darnassus: 6 Gnarlpine Ambusher"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sentinel Shayla Nightbreeze (Teldrassil, 40.5, 50.7): accept Bounty: Gnarlpine Furbolg."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fel Rock is the cave north of the road; Lord Melenas is at the back and the satyrs come in pairs."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Ambushers hide in the trees along the road further west. Shayla stands where the road bends below Darnassus; her furbolg bounty fills itself in the barrow den."
       }
      ]
     }
@@ -30,55 +74,7 @@
      "type": "accept",
      "questId": 487,
      "label": "The Road to Darnassus"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=487",
-     "label": "Wowhead Classic quest 487"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Moon Priestess Amara stands on the road west of Dolanaar.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=487",
-       "label": "Wowhead Classic quest 487"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-932",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Twisted Hatred: Melenas' Head"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -94,41 +90,59 @@
      "questId": 932,
      "objective": 1,
      "label": "Twisted Hatred"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 46.5,
+      "y": 53.3,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 487,
+     "objective": 1,
+     "label": "The Road to Darnassus"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 40.5,
+      "y": 50.7,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 490,
+     "label": "Bounty: Gnarlpine Furbolg"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=487",
+     "label": "Wowhead Classic quest 487"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
     {
      "url": "https://www.wowhead.com/classic/quest=932",
      "label": "Wowhead Classic quest 932"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+     "url": "https://www.wowhead.com/forever/quest=490",
+     "label": "Wowhead Forever quest 490"
     }
    ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Fel Rock is the cave north of the road. Lord Melenas is at the back; the satyrs inside come in pairs, so rest before each pull.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=932",
-       "label": "Wowhead Classic quest 932"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
+   "verified": false,
    "pins": [
     {
      "kind": "mobArea",
@@ -154,73 +168,7 @@
       }
      ],
      "verified": true
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-487",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete The Road to Darnassus: 6 Gnarlpine Ambusher"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 46.5,
-      "y": 53.3,
-      "zone": "Teldrassil",
-      "exact": true
-     }
     },
-    {
-     "type": "complete",
-     "questId": 487,
-     "objective": 1,
-     "label": "The Road to Darnassus"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=487",
-     "label": "Wowhead Classic quest 487"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The Ambushers hide in the trees on both sides of the road further west.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=487",
-       "label": "Wowhead Classic quest 487"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
     {
      "kind": "mobArea",
      "npcIds": [
@@ -249,7 +197,7 @@
    ]
   },
   {
-   "id": "teldrassil-1-12:accept-490",
+   "id": "teldrassil-1-12:accept-2541",
    "tags": {
     "label": "New in Forever"
    },
@@ -257,69 +205,70 @@
     {
      "segments": [
       {
-       "t": "Accept Bounty: Gnarlpine Furbolg from Sentinel Shayla Nightbreeze"
+       "t": "Field trip: Ban'ethil Barrow Den (level 9)."
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 40.5,
-      "y": 50.7,
-      "zone": "Teldrassil",
-      "exact": true
-     }
     },
-    {
-     "type": "accept",
-     "questId": 490,
-     "label": "Bounty: Gnarlpine Furbolg"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=490",
-     "label": "Wowhead Forever quest 490"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Shayla stands on the road just outside Darnassus. Gnarlpine Shamans in the barrow den drop the fangs.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=490",
-       "label": "Wowhead Forever quest 490"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:accept-2541",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Accept The Sleeping Druid from Oben Rageclaw"
+       "t": "Oben Rageclaw (Teldrassil, 44.9, 61.6): accept The Sleeping Druid."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete The Sleeping Druid: Shaman Voodoo Charm"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Bounty: Gnarlpine Furbolg: 15 Gnarlpine Fang"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Oben Rageclaw (Teldrassil, 44.9, 61.6): turn in The Sleeping Druid. Accept Druid of the Claw."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete The Relics of Wakening: Raven Claw Talisman, Black Feather Quill, Sapphire of Sky, Rune of Nesting"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Druid of the Claw: Rageclaw"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Oben Rageclaw (Teldrassil, 44.9, 61.6): turn in Druid of the Claw."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Oben Rageclaw sleeps at the entrance. Clear the den room by room and loot each relic chest as you reach it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rageclaw waits in the deepest chamber; use the Voodoo Charm on his body."
       }
      ]
     }
@@ -339,55 +288,7 @@
      "type": "accept",
      "questId": 2541,
      "label": "The Sleeping Druid"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=2541",
-     "label": "Wowhead Classic quest 2541"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Oben Rageclaw sleeps at the entrance of Ban'ethil Barrow Den, south of the road.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=2541",
-       "label": "Wowhead Classic quest 2541"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-2541",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete The Sleeping Druid: Shaman Voodoo Charm"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -403,84 +304,7 @@
      "questId": 2541,
      "objective": 1,
      "label": "The Sleeping Druid"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=2541",
-     "label": "Wowhead Classic quest 2541"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Gnarlpine Shamans are in and around the barrow den entrance.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=2541",
-       "label": "Wowhead Classic quest 2541"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2009
-     ],
-     "name": "Gnarlpine Shaman",
-     "mapId": 1438,
-     "zone": "Teldrassil",
-     "center": {
-      "x": 44.9,
-      "y": 59.6
-     },
-     "radius": 6.6,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=2009",
-       "label": "Wowhead NPC 2009"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-490",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Bounty: Gnarlpine Furbolg: 15 Gnarlpine Fang"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -496,86 +320,7 @@
      "questId": 490,
      "objective": 1,
      "label": "Bounty: Gnarlpine Furbolg"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=490",
-     "label": "Wowhead Forever quest 490"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Fifteen fangs is a lot; keep killing Gnarlpine here and you will finish it before you leave the den.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=490",
-       "label": "Wowhead Forever quest 490"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2006,
-      2007,
-      2008,
-      2009,
-      2010,
-      2011
-     ],
-     "name": "Gnarlpine Ursa",
-     "mapId": 1438,
-     "zone": "Teldrassil",
-     "center": {
-      "x": 45.3,
-      "y": 59.1
-     },
-     "radius": 6.5,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=2006",
-       "label": "Wowhead NPC 2006"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:turnin-2541",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Sleeping Druid to Oben Rageclaw; Accept Druid of the Claw from Oben Rageclaw"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -595,42 +340,7 @@
      "type": "accept",
      "questId": 2561,
      "label": "Druid of the Claw"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=2541",
-     "label": "Wowhead Classic quest 2541"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2561",
-     "label": "Wowhead Classic quest 2561"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "teldrassil-1-12:complete-483",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete The Relics of Wakening: Raven Claw Talisman, Black Feather Quill, Sapphire of Sky, Rune of Nesting"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -664,55 +374,7 @@
      "questId": 483,
      "objective": 4,
      "label": "The Relics of Wakening"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=483",
-     "label": "Wowhead Classic quest 483"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The four relic chests are spread through the barrow den. Clear the furbolgs room by room and loot each chest as you reach it.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=483",
-       "label": "Wowhead Classic quest 483"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-2561",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Druid of the Claw: Rageclaw"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -728,42 +390,103 @@
      "questId": 2561,
      "objective": 1,
      "label": "Druid of the Claw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 44.9,
+      "y": 61.6,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2561,
+     "label": "Druid of the Claw"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2541",
+     "label": "Wowhead Classic quest 2541"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=490",
+     "label": "Wowhead Forever quest 490"
+    },
     {
      "url": "https://www.wowhead.com/classic/quest=2561",
      "label": "Wowhead Classic quest 2561"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+     "url": "https://www.wowhead.com/classic/quest=483",
+     "label": "Wowhead Classic quest 483"
     }
    ],
-   "verified": true,
-   "tips": [
+   "verified": false,
+   "pins": [
     {
-     "kind": "general",
-     "text": "Rageclaw is in the deepest chamber of the den. When he dies, use the Voodoo Charm on his body.",
+     "kind": "mobArea",
+     "npcIds": [
+      2009
+     ],
+     "name": "Gnarlpine Shaman",
+     "mapId": 1438,
+     "zone": "Teldrassil",
+     "center": {
+      "x": 44.9,
+      "y": 59.6
+     },
+     "radius": 6.6,
      "sources": [
       {
-       "url": "https://www.wowhead.com/classic/quest=2561",
-       "label": "Wowhead Classic quest 2561"
+       "url": "https://www.wowhead.com/classic/npc=2009",
+       "label": "Wowhead NPC 2009"
       },
       {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011
+     ],
+     "name": "Gnarlpine Ursa",
+     "mapId": 1438,
+     "zone": "Teldrassil",
+     "center": {
+      "x": 45.3,
+      "y": 59.1
+     },
+     "radius": 6.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=2006",
+       "label": "Wowhead NPC 2006"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
       }
      ],
      "verified": false
-    }
-   ],
-   "pins": [
+    },
     {
      "kind": "mobArea",
      "npcIds": [
@@ -792,15 +515,106 @@
    ]
   },
   {
+   "id": "teldrassil-1-12:grind-9",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Before you leave the den, keep killing Gnarlpine Augurs and Defenders for about 1,700 more XP (about 20 kills)"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 45.3,
+      "y": 59.4,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 9,
+     "label": "Before you leave the den, keep killing Gnarlpine Augurs and Defenders for about 1,700 more XP (about 20 kills)",
+     "extra": 1700,
+     "mobId": 2011,
+     "mobName": "Gnarlpine Augur",
+     "mobLevel": 8
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=2011",
+     "label": "Wowhead NPC 2011"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Teldrassil's quests alone end short of 12; these kills, the pools top-off and one more at Gnarlpine Hold make up the difference.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=2011",
+       "label": "Wowhead NPC 2011"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      2011
+     ],
+     "name": "Gnarlpine Augur",
+     "mapId": 1438,
+     "zone": "Teldrassil",
+     "center": {
+      "x": 45.3,
+      "y": 59.4
+     },
+     "radius": 3.4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=2011",
+       "label": "Wowhead NPC 2011"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
    "id": "teldrassil-1-12:accept-99053",
    "tags": {
-    "label": "New in Forever"
+    "label": "New in Forever",
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Accept Escaping Ban'ethil from Sentinel Lynessa Duskblossom"
+       "t": "Sentinel Lynessa Duskblossom (Teldrassil, 44.7, 58.9): accept Escaping Ban'ethil."
       }
      ]
     }
@@ -823,10 +637,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=99053",
@@ -841,7 +651,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Forever escort. Sentinel Lynessa is held in the barrow den; talk to her and walk her out. You report to Sentinel Kyra in Dolanaar.",
+     "text": "Optional, new in Forever: Sentinel Lynessa is held in the den. Escorting her out costs a few minutes; 840 XP when you report to Kyra in Dolanaar.",
      "sources": [
       {
        "url": "https://www.wowhead.com/forever/quest=99053",
@@ -857,59 +667,13 @@
    ]
   },
   {
-   "id": "teldrassil-1-12:turnin-2561",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Druid of the Claw to Oben Rageclaw"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 44.9,
-      "y": 61.6,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 2561,
-     "label": "Druid of the Claw"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=2561",
-     "label": "Wowhead Classic quest 2561"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
    "id": "teldrassil-1-12:turnin-487",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Back on the road east: turn in The Road to Darnassus to Moon Priestess Amara"
+       "t": "Moon Priestess Amara (Teldrassil, 52.9, 57.2): turn in The Road to Darnassus."
       }
      ]
     }
@@ -932,10 +696,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=487",
@@ -957,7 +717,49 @@
     {
      "segments": [
       {
-       "t": "Turn in Twisted Hatred to Tallonkai Swiftroot; Accept Twisted Hatred from Tallonkai Swiftroot"
+       "t": "Town stop 8, Dolanaar (level ~9.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tallonkai Swiftroot (Teldrassil, 55.6, 57.0): turn in Twisted Hatred."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Athridas Bearmantle (Teldrassil, 56.0, 57.3): turn in The Relics of Wakening. Accept Ursal the Mauler."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sentinel Kyra Starsong (Teldrassil, 56.0, 59.5): accept The Lost Runner."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Laurna Morninglight (Teldrassil, 55.6, 56.8): accept The Sisterhood of Elune."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ursal the Mauler is a level 12 bear: keep the quest for the end of Teldrassil."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Lost Runner and The Sisterhood of Elune are Forever breadcrumbs toward the Oracle Glade and Darnassus."
       }
      ]
     }
@@ -979,67 +781,6 @@
      "label": "Twisted Hatred"
     },
     {
-     "type": "accept",
-     "questId": 98403,
-     "label": "Twisted Hatred"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=932",
-     "label": "Wowhead Classic quest 932"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=98403",
-     "label": "Wowhead Forever quest 98403"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever follow-up: the Befouled Webwoods and Xethorr are just north of Fel Rock, on the way to Darnassus.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=932",
-       "label": "Wowhead Classic quest 932"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/forever/quest=98403",
-       "label": "Wowhead Forever quest 98403"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:turnin-483",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Relics of Wakening to Athridas Bearmantle; Accept Ursal the Mauler from Athridas Bearmantle"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
      "type": "goto",
      "at": {
       "mapId": 1438,
@@ -1058,39 +799,78 @@
      "type": "accept",
      "questId": 486,
      "label": "Ursal the Mauler"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 56.0,
+      "y": 59.5,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 99046,
+     "label": "The Lost Runner"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 55.6,
+      "y": 56.8,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 98391,
+     "label": "The Sisterhood of Elune"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=483",
-     "label": "Wowhead Classic quest 483"
+     "url": "https://www.wowhead.com/classic/quest=932",
+     "label": "Wowhead Classic quest 932"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     },
     {
+     "url": "https://www.wowhead.com/classic/quest=483",
+     "label": "Wowhead Classic quest 483"
+    },
+    {
      "url": "https://www.wowhead.com/classic/quest=486",
      "label": "Wowhead Classic quest 486"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99046",
+     "label": "Wowhead Forever quest 99046"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98391",
+     "label": "Wowhead Forever quest 98391"
     }
    ],
-   "verified": true
+   "verified": false
   },
   {
    "id": "teldrassil-1-12:turnin-99053",
    "tags": {
-    "label": "New in Forever"
+    "label": "New in Forever",
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Escaping Ban'ethil to Sentinel Kyra Starsong"
+       "t": "Sentinel Kyra Starsong (Teldrassil, 56.0, 59.5): turn in Escaping Ban'ethil."
       }
      ]
     }
@@ -1113,10 +893,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=99053",
@@ -1127,100 +903,19 @@
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     }
    ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Sentinel Kyra stands in the middle of Dolanaar.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=99053",
-       "label": "Wowhead Forever quest 99053"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": false
   },
   {
-   "id": "teldrassil-1-12:accept-99046",
+   "id": "teldrassil-1-12:accept-98403",
    "tags": {
-    "label": "New in Forever"
+    "label": "New in Forever",
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Accept The Lost Runner from Sentinel Kyra Starsong"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 56.0,
-      "y": 59.5,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 99046,
-     "label": "The Lost Runner"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=99046",
-     "label": "Wowhead Forever quest 99046"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever quest: Sentinel Eralya is on the road to the Oracle Glade, which you reach after Darnassus.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=99046",
-       "label": "Wowhead Forever quest 99046"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:accept-98391",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept The Sisterhood of Elune from Laurna Morninglight"
+       "t": "Tallonkai Swiftroot (Teldrassil, 55.6, 57.0): accept Twisted Hatred."
       }
      ]
     }
@@ -1231,25 +926,22 @@
      "at": {
       "mapId": 1438,
       "x": 55.6,
-      "y": 56.8,
+      "y": 57.0,
       "zone": "Teldrassil",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 98391,
-     "label": "The Sisterhood of Elune"
+     "questId": 98403,
+     "label": "Twisted Hatred"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=98391",
-     "label": "Wowhead Forever quest 98391"
+     "url": "https://www.wowhead.com/forever/quest=98403",
+     "label": "Wowhead Forever quest 98403"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
@@ -1260,11 +952,26 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Forever breadcrumb from Laurna to the Sisterhood of Elune in Darnassus. It opens Tears of the Moon, a good level 12 quest.",
+     "text": "New in Forever: eight Befouled Webwoods and Xethorr's Mature Fel Moss, on the hill north of Fel Rock.",
      "sources": [
       {
-       "url": "https://www.wowhead.com/forever/quest=98391",
-       "label": "Wowhead Forever quest 98391"
+       "url": "https://www.wowhead.com/forever/quest=98403",
+       "label": "Wowhead Forever quest 98403"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "elite",
+     "text": "Xethorr the Wicked is an elite level 12 spider. Skip this unless you are grouped or already 12.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/forever/quest=98403",
+       "label": "Wowhead Forever quest 98403"
       },
       {
        "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",

@@ -1,0 +1,829 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "redridge-16-20",
+ "title": "Northern gnolls and Alther's Mill",
+ "steps": [
+  {
+   "id": "redridge-16-20:northern-gnolls",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, the gnolls north of Lakeshire (level ~18.6)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Redridge Brutes (17-18) and Mystics (18-19) north of the lake: 10 and 8. Iron Pikes and Iron Rivets (5 each) drop from the same gnolls."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stay on the Brutes and Mystics until about 18.4 (about 40 kills)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 24.0,
+      "y": 31.5,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 124,
+     "objective": 1,
+     "label": "A Baying of Gnolls"
+    },
+    {
+     "type": "complete",
+     "questId": 124,
+     "objective": 2,
+     "label": "A Baying of Gnolls"
+    },
+    {
+     "type": "complete",
+     "questId": 89,
+     "objective": 1,
+     "label": "The Everstill Bridge"
+    },
+    {
+     "type": "complete",
+     "questId": 89,
+     "objective": 2,
+     "label": "The Everstill Bridge"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 17.3,
+      "y": 35.6,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 17,
+     "label": "Stay on the Brutes and Mystics until about 18.4 (about 40 kills).",
+     "extra": 5400,
+     "mobId": 426,
+     "mobName": "Redridge Brute",
+     "mobLevel": 18
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=124",
+     "label": "Wowhead Classic quest 124"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=89",
+     "label": "Wowhead Classic quest 89"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=426",
+     "label": "Wowhead NPC 426"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Redridge Bashers (19-20) stand deeper in the camp: stay at its southern edge. Skip Howling in the Hills (Yowler is 25).",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=124",
+       "label": "Wowhead Classic quest 124"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=89",
+       "label": "Wowhead Classic quest 89"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/npc=426",
+       "label": "Wowhead NPC 426"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      426,
+      430
+     ],
+     "name": "Redridge Brute",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 18.7,
+      "y": 36.2
+     },
+     "radius": 6.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=426",
+       "label": "Wowhead NPC 426"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      426,
+      430,
+      446,
+      580
+     ],
+     "name": "Redridge Brute",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 19.6,
+      "y": 31.5
+     },
+     "radius": 7.1,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=426",
+       "label": "Wowhead NPC 426"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      426
+     ],
+     "name": "Redridge Brute",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 17.3,
+      "y": 35.6
+     },
+     "radius": 3.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=426",
+       "label": "Wowhead NPC 426"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:lakeshire-stop-5",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 11, Lakeshire (level ~19.2)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Verner Osgood (Redridge Mountains, 25.9, 47.3): turn in A Baying of Gnolls."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Foreman Oslow (Redridge Mountains, 27.1, 48.6): turn in The Everstill Bridge. Accept Alther's Mill."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marshal Marris (Redridge Mountains, 28.4, 49.0): accept Blackrock Menace, Blackrock Blockade."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 25.9,
+      "y": 47.3,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 124,
+     "label": "A Baying of Gnolls"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 27.1,
+      "y": 48.6,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 89,
+     "label": "The Everstill Bridge"
+    },
+    {
+     "type": "accept",
+     "questId": 98386,
+     "label": "Alther's Mill"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 28.4,
+      "y": 49.0,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 20,
+     "label": "Blackrock Menace"
+    },
+    {
+     "type": "accept",
+     "questId": 98387,
+     "label": "Blackrock Blockade"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=124",
+     "label": "Wowhead Classic quest 124"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=89",
+     "label": "Wowhead Classic quest 89"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98386",
+     "label": "Wowhead Forever quest 98386"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=20",
+     "label": "Wowhead Classic quest 20"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98387",
+     "label": "Wowhead Forever quest 98387"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "redridge-16-20:althers-mill",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, Alther's Mill and the Blackrock camps (level ~19.3)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Alther's Mill: 12 Greater Tarantulas (18-20) and 6 Tarantula Eggs."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Blackrock Outrunners and Grunts (19-21) east of the mill: 10 Battleworn Axes."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Black Dragon Whelps (17-18) south of the lake: 6 Underbelly Whelp Scales."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The south-east Blackrock camp (63-72, 67-81): 8 Stolen Weapons from the racks and 10 Blackrock Supplies from the barrels and meat."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Blackrock Outrunners and Grunts (19-21) around the camp: kill until about 19.1 (about 37 kills)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 48.6,
+      "y": 42.2,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98386,
+     "objective": 1,
+     "label": "Alther's Mill"
+    },
+    {
+     "type": "complete",
+     "questId": 98386,
+     "objective": 2,
+     "label": "Alther's Mill"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 62.2,
+      "y": 54.5,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 20,
+     "objective": 1,
+     "label": "Blackrock Menace"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 39.4,
+      "y": 33.4,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 122,
+     "objective": 1,
+     "label": "Underbelly Scales"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 70.1,
+      "y": 76.3,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98387,
+     "objective": 1,
+     "label": "Blackrock Blockade"
+    },
+    {
+     "type": "complete",
+     "questId": 98387,
+     "objective": 2,
+     "label": "Blackrock Blockade"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 69.8,
+      "y": 75.1,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 18,
+     "label": "Blackrock Outrunners and Grunts (19-21) around the camp: kill until about 19.1 (about 37 kills).",
+     "extra": 5500,
+     "mobId": 485,
+     "mobName": "Blackrock Outrunner",
+     "mobLevel": 20
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=98386",
+     "label": "Wowhead Forever quest 98386"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=20",
+     "label": "Wowhead Classic quest 20"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=122",
+     "label": "Wowhead Classic quest 122"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98387",
+     "label": "Wowhead Forever quest 98387"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=485",
+     "label": "Wowhead NPC 485"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Alther's Mill and Blackrock Blockade are new in Forever.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/forever/quest=98386",
+       "label": "Wowhead Forever quest 98386"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=20",
+       "label": "Wowhead Classic quest 20"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=122",
+       "label": "Wowhead Classic quest 122"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=98387",
+       "label": "Wowhead Forever quest 98387"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/npc=485",
+       "label": "Wowhead NPC 485"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "general",
+     "text": "Dro'zem the Blasphemous (23) walks the road past the mill and the camp: keep out of his way.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/forever/quest=98386",
+       "label": "Wowhead Forever quest 98386"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=20",
+       "label": "Wowhead Classic quest 20"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=122",
+       "label": "Wowhead Classic quest 122"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=98387",
+       "label": "Wowhead Forever quest 98387"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/npc=485",
+       "label": "Wowhead NPC 485"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      505,
+      271898,
+      271988
+     ],
+     "name": "Greater Tarantula",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 48.6,
+      "y": 42.2
+     },
+     "radius": 6.9,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=505",
+       "label": "Wowhead NPC 505"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      435,
+      436,
+      437,
+      440,
+      485,
+      615
+     ],
+     "name": "Blackrock Champion",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 62.2,
+      "y": 54.5
+     },
+     "radius": 7.3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=435",
+       "label": "Wowhead NPC 435"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      441,
+      14272
+     ],
+     "name": "Black Dragon Whelp",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 39.4,
+      "y": 33.4
+     },
+     "radius": 7.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=441",
+       "label": "Wowhead NPC 441"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      485
+     ],
+     "name": "Blackrock Outrunner",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 69.8,
+      "y": 75.1
+     },
+     "radius": 7.1,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=485",
+       "label": "Wowhead NPC 485"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:complete-2282",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Lucius's Lockbox in Alther's Mill (47.0, 44.7): take the Token of Thievery."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 47.0,
+      "y": 44.7,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2282,
+     "objective": 1,
+     "label": "Alther's Mill"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Rogue"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2282",
+     "label": "Wowhead Classic quest 2282"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:complete-2358",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Keep the Horns of Nez'ra that the Blackrock orcs drop."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 62.3,
+      "y": 54.8,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2358,
+     "objective": 1,
+     "label": "Horns of Nez'ra"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Rogue"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2358",
+     "label": "Wowhead Classic quest 2358"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      334,
+      435,
+      436,
+      437,
+      440,
+      485
+     ],
+     "name": "Gath'Ilzogg",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 62.3,
+      "y": 54.8
+     },
+     "radius": 7.6,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=334",
+       "label": "Wowhead NPC 334"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

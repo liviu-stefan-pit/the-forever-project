@@ -1,0 +1,657 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "darkshore-12-16",
+ "title": "Auberdine",
+ "steps": [
+  {
+   "id": "darkshore-12-16:arrive-teldrassil",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: Rut'theran Village, on the free hippogryph of Flight to Auberdine, level 12 or better."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: Vesprystus (Rut'theran, 58.4, 94.0) flies you to the Auberdine pier; Laird stands where the hippogryph lands (36.8, 44.3). The boat from the Rut'theran dock goes to the same pier."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: Flight to Auberdine (Laird, right here), Grove of the Ancients (Onu, southern Darkshore, later in this guide); warriors The Shade of Elura (Darnassus), druids Body and Heart (Moonkin Stone, Auberdine). Hearthstone: Dolanaar. Flight paths: Rut'theran Village."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Town stop 1 in Auberdine: Laird, the flight master and the inn."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.8,
+      "y": 44.3,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "darkshore-12-16:turnin-6342",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Auberdine (level ~12)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Laird (Darkshore, 36.8, 44.3): turn in Flight to Auberdine. Accept Return to Nessa."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get the flight path from Caylais Moonfeather"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Set your hearthstone at Innkeeper Shaussiy"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wizbang Cranktoggle (Darkshore, 37.0, 44.1): accept Buzzbox 827."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gwennyth Bly'Leggonde (Darkshore, 36.6, 45.6): accept Washed Ashore."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED: Murkdeep! (Darkshore, 37.2, 44.2): accept WANTED: Jai'vhanel."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sentinel Glynda Nal'Shea (Darkshore, 37.7, 43.4): accept The Red Crystal."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tharnariun Treetender (Darkshore, 38.8, 43.4): accept Plagued Lands."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Terenthis (Darkshore, 39.4, 43.5): accept How Big a Threat?."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thundris Windweaver (Darkshore, 37.4, 40.1): accept Bashal'Aran, Tools of the Highborne."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Return to Nessa stays in your log until the Darnassus trip at level 14."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED: Jai'vhanel is new in Forever: a black owl (level 12) roaming north of Ameth'Aran."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Terenthis only wants you to find the Blackwood camp for now."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.8,
+      "y": 44.3,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6342,
+     "label": "Flight to Auberdine"
+    },
+    {
+     "type": "accept",
+     "questId": 6343,
+     "label": "Return to Nessa"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.3,
+      "y": 45.6,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the flight path from Caylais Moonfeather"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 37.0,
+      "y": 44.1,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Innkeeper Shaussiy"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 37.0,
+      "y": 44.1,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 983,
+     "label": "Buzzbox 827"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.6,
+      "y": 45.6,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3524,
+     "label": "Washed Ashore"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 37.2,
+      "y": 44.2,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 98025,
+     "label": "WANTED: Jai'vhanel"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 37.7,
+      "y": 43.4,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4811,
+     "label": "The Red Crystal"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 38.8,
+      "y": 43.4,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 2118,
+     "label": "Plagued Lands"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 39.4,
+      "y": 43.5,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 984,
+     "label": "How Big a Threat?"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 37.4,
+      "y": 40.1,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 954,
+     "label": "Bashal'Aran"
+    },
+    {
+     "type": "accept",
+     "questId": 958,
+     "label": "Tools of the Highborne"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=6342",
+     "label": "Wowhead Classic quest 6342"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6343",
+     "label": "Wowhead Classic quest 6343"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=3841",
+     "label": "Wowhead NPC 3841"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=6737",
+     "label": "Wowhead NPC 6737"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=983",
+     "label": "Wowhead Classic quest 983"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3524",
+     "label": "Wowhead Classic quest 3524"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98025",
+     "label": "Wowhead Forever quest 98025"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4811",
+     "label": "Wowhead Classic quest 4811"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2118",
+     "label": "Wowhead Classic quest 2118"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=984",
+     "label": "Wowhead Classic quest 984"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=954",
+     "label": "Wowhead Classic quest 954"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=958",
+     "label": "Wowhead Classic quest 958"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 3841,
+     "name": "Caylais Moonfeather",
+     "at": {
+      "mapId": 1439,
+      "zone": "Darkshore",
+      "x": 36.3,
+      "y": 45.6
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3841",
+       "label": "Wowhead NPC 3841"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "npc",
+     "npcId": 6737,
+     "name": "Innkeeper Shaussiy",
+     "at": {
+      "mapId": 1439,
+      "zone": "Darkshore",
+      "x": 37.0,
+      "y": 44.1
+     },
+     "service": "innkeeper",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=6737",
+       "label": "Wowhead NPC 6737"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:accept-963",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Cerellean Whiteclaw (Darkshore, 35.7, 43.7): accept For Love Eternal."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 35.7,
+      "y": 43.7,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 963,
+     "label": "For Love Eternal"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=963",
+     "label": "Wowhead Classic quest 963"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Optional: Anaya Dawnrunner's ghost is level 16 and you meet her at level 13-14. Take it only if you like the fight; 880 XP.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=963",
+       "label": "Wowhead Classic quest 963"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:complete-1686",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete The Shade of Elura: Elunite Ore, Elura's Medallion"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 32.5,
+      "y": 44.6,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1686,
+     "objective": 1,
+     "label": "The Shade of Elura"
+    },
+    {
+     "type": "complete",
+     "questId": 1686,
+     "objective": 2,
+     "label": "The Shade of Elura"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1686",
+     "label": "Wowhead Classic quest 1686"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "The Elunite crates and the Shade of Elura (level 11) are in the sunken ship west of Auberdine. Watch your breath bar.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=1686",
+       "label": "Wowhead Classic quest 1686"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      6133
+     ],
+     "name": "Shade of Elura",
+     "mapId": 1439,
+     "zone": "Darkshore",
+     "center": {
+      "x": 32.5,
+      "y": 44.6
+     },
+     "radius": 2.2,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=6133",
+       "label": "Wowhead NPC 6133"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:complete-6001",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Use the Cenarion Moondust at the Moonkin Stone east of Auberdine and defeat Lunaclaw"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 43.4,
+      "y": 45.8,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6001,
+     "objective": 1,
+     "label": "Body and Heart"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=6001",
+     "label": "Wowhead Classic quest 6001"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Lunaclaw (level 12) appears when you use the moondust. Talk to the Lunaclaw Spirit after the fight. The stone's position is set by hand: check it on the map.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=6001",
+       "label": "Wowhead Classic quest 6001"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  }
+ ]
+}

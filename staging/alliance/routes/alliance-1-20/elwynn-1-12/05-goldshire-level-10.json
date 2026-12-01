@@ -10,7 +10,35 @@
     {
      "segments": [
       {
-       "t": "Turn in Deliver Thomas' Report to Marshal Dughan"
+       "t": "Town stop 10, Goldshire (level ~10.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marshal Dughan (Elwynn Forest, 42.1, 65.9): turn in Deliver Thomas' Report, The Jasperlode Mine. Accept Cloth and Leather Armor, Westbrook Garrison Needs Help!, Report to Gryan Stoutmantle."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "William Pestle (Elwynn Forest, 43.3, 65.7): turn in Collecting Kelp. Accept The Escape."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Visit your class trainer"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Carry Report to Gryan Stoutmantle to Westfall. Pick up your class quest (next steps)."
       }
      ]
     }
@@ -30,109 +58,11 @@
      "type": "turnin",
      "questId": 39,
      "label": "Deliver Thomas' Report"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=39",
-     "label": "Wowhead Classic quest 39"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "elwynn-1-12:accept-59",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Cloth and Leather Armor from Marshal Dughan"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1429,
-      "x": 42.1,
-      "y": 65.9,
-      "zone": "Elwynn Forest",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 59,
      "label": "Cloth and Leather Armor"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=59",
-     "label": "Wowhead Classic quest 59"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "This one goes back to Sara in the logging camp; you return east later on the balanced route.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=59",
-       "label": "Wowhead Classic quest 59"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "elwynn-1-12:turnin-76",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Jasperlode Mine to Marshal Dughan; Accept Westbrook Garrison Needs Help! from Marshal Dughan"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1429,
-      "x": 42.1,
-      "y": 65.9,
-      "zone": "Elwynn Forest",
-      "exact": true
-     }
     },
     {
      "type": "turnin",
@@ -143,42 +73,12 @@
      "type": "accept",
      "questId": 239,
      "label": "Westbrook Garrison Needs Help!"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=76",
-     "label": "Wowhead Classic quest 76"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+     "type": "accept",
+     "questId": 109,
+     "label": "Report to Gryan Stoutmantle"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=239",
-     "label": "Wowhead Classic quest 239"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "elwynn-1-12:turnin-112",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Collecting Kelp to William Pestle; Accept The Escape from William Pestle"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -198,119 +98,45 @@
      "type": "accept",
      "questId": 114,
      "label": "The Escape"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=112",
-     "label": "Wowhead Classic quest 112"
+     "url": "https://www.wowhead.com/classic/quest=39",
+     "label": "Wowhead Classic quest 39"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=114",
-     "label": "Wowhead Classic quest 114"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "elwynn-1-12:accept-109",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Report to Gryan Stoutmantle from Marshal Dughan"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1429,
-      "x": 42.1,
-      "y": 65.9,
-      "zone": "Elwynn Forest",
-      "exact": true
-     }
+     "url": "https://www.wowhead.com/classic/quest=59",
+     "label": "Wowhead Classic quest 59"
     },
     {
-     "type": "accept",
-     "questId": 109,
-     "label": "Report to Gryan Stoutmantle"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
+     "url": "https://www.wowhead.com/classic/quest=76",
+     "label": "Wowhead Classic quest 76"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=239",
+     "label": "Wowhead Classic quest 239"
+    },
     {
      "url": "https://www.wowhead.com/classic/quest=109",
      "label": "Wowhead Classic quest 109"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
+     "url": "https://www.wowhead.com/classic/quest=112",
+     "label": "Wowhead Classic quest 112"
+    },
     {
-     "kind": "general",
-     "text": "This sends you to Sentinel Hill in Westfall; keep it for the next pack.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=109",
-       "label": "Wowhead Classic quest 109"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "elwynn-1-12:trainer-5",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Train level 10 spells and pick up your class quest"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "trainer",
-     "label": "Train level 10 spells and pick up your class quest"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+     "url": "https://www.wowhead.com/classic/quest=114",
+     "label": "Wowhead Classic quest 114"
     }
    ],
    "verified": true
@@ -322,7 +148,7 @@
     {
      "segments": [
       {
-       "t": "Accept A Warrior's Training from Lyria Du Lac"
+       "t": "Warriors: Lyria Du Lac (Goldshire, 41.1, 65.8): accept A Warrior's Training (Stormwind)."
       }
      ]
     }
@@ -345,10 +171,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Warrior"
    ],
@@ -371,7 +193,7 @@
     {
      "segments": [
       {
-       "t": "Accept Speak with Jennea from Zaldimar Wefhellt"
+       "t": "Mages: Zaldimar Wefhellt (Goldshire, 43.2, 66.2): accept Speak with Jennea (Stormwind)."
       }
      ]
     }
@@ -394,10 +216,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Mage"
    ],
@@ -420,7 +238,7 @@
     {
      "segments": [
       {
-       "t": "Accept Gakin's Summons from Remen Marcot"
+       "t": "Warlocks: Remen Marcot (Goldshire, 44.5, 66.3): accept Gakin's Summons (Stormwind)."
       }
      ]
     }
@@ -443,10 +261,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Warlock"
    ],
@@ -469,7 +283,7 @@
     {
      "segments": [
       {
-       "t": "Accept Seek out SI: 7 from Keryn Sylvius"
+       "t": "Rogues: Keryn Sylvius (Goldshire, 43.9, 65.9): accept Seek out SI: 7 (Stormwind)."
       }
      ]
     }
@@ -492,10 +306,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Rogue"
    ],
@@ -520,7 +330,7 @@
     {
      "segments": [
       {
-       "t": "Accept Divine Grace from Priestess Josetta"
+       "t": "Priests: Priestess Josetta (Goldshire, 43.3, 65.7): accept Divine Grace (Stormwind)."
       }
      ]
     }
@@ -543,10 +353,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Priest"
    ],
@@ -571,7 +377,7 @@
     {
      "segments": [
       {
-       "t": "Accept Taming the Beast from Josephine Carson"
+       "t": "Josephine Carson (Elwynn Forest, 41.1, 66.2): accept Taming the Beast."
       }
      ]
     }
@@ -594,10 +400,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -615,7 +417,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "New in Forever: Human Hunters learn to tame from Josephine Carson in Goldshire.",
+     "text": "New in Forever: Josephine Carson is the Goldshire Hunter trainer. Each tame goes back to her before the next one.",
      "sources": [
       {
        "url": "https://www.wowhead.com/forever/quest=94792",
@@ -649,8 +451,8 @@
      "type": "goto",
      "at": {
       "mapId": 1429,
-      "x": 54.0,
-      "y": 76.8,
+      "x": 46.5,
+      "y": 76.0,
       "zone": "Elwynn Forest",
       "exact": true
      }
@@ -663,10 +465,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -684,7 +482,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Rockhide Boars roam south of Goldshire toward the Maclure farm. Use the Taming Rod on one.",
+     "text": "Rockhide Boars (7-8) start just south of Goldshire, toward the Maclure farm. Use the Taming Rod.",
      "sources": [
       {
        "url": "https://www.wowhead.com/forever/quest=94792",
@@ -735,7 +533,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Taming the Beast to Josephine Carson; Accept Taming the Beast from Josephine Carson"
+       "t": "Josephine Carson (Elwynn Forest, 41.1, 66.2): turn in Taming the Beast. Accept Taming the Beast."
       }
      ]
     }
@@ -763,10 +561,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -805,8 +599,8 @@
      "type": "goto",
      "at": {
       "mapId": 1429,
-      "x": 61.0,
-      "y": 64.8,
+      "x": 58.7,
+      "y": 63.5,
       "zone": "Elwynn Forest",
       "exact": true
      }
@@ -819,10 +613,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -840,7 +630,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Gray Forest Wolves prowl east of Crystal Lake.",
+     "text": "Gray Forest Wolves (7-8) begin on the east shore of Crystal Lake.",
      "sources": [
       {
        "url": "https://www.wowhead.com/forever/quest=94863",
@@ -891,7 +681,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Taming the Beast to Josephine Carson; Accept Taming the Beast from Josephine Carson"
+       "t": "Josephine Carson (Elwynn Forest, 41.1, 66.2): turn in Taming the Beast. Accept Taming the Beast."
       }
      ]
     }
@@ -919,10 +709,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -961,8 +747,8 @@
      "type": "goto",
      "at": {
       "mapId": 1429,
-      "x": 61.3,
-      "y": 77.5,
+      "x": 45.6,
+      "y": 76.0,
       "zone": "Elwynn Forest",
       "exact": true
      }
@@ -975,10 +761,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -996,7 +778,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Young Forest Bears wander the woods south-west of the Tower of Azora.",
+     "text": "Young Forest Bears (8-9) share the fields south of Goldshire with the boars.",
      "sources": [
       {
        "url": "https://www.wowhead.com/forever/quest=94864",
@@ -1047,7 +829,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Taming the Beast to Josephine Carson; Accept Training the Beast from Josephine Carson"
+       "t": "Josephine Carson (Elwynn Forest, 41.1, 66.2): turn in Taming the Beast. Accept Training the Beast."
       }
      ]
     }
@@ -1075,10 +857,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -1107,7 +885,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Training the Beast to Isaac Chan"
+       "t": "Hunters: Isaac Chan (Goldshire, 41.8, 66.4): turn in Training the Beast and learn your pet skills."
       }
      ]
     }
@@ -1130,10 +908,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Hunter"
    ],

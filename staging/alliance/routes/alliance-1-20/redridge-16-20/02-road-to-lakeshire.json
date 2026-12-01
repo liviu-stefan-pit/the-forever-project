@@ -1,0 +1,761 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "redridge-16-20",
+ "title": "The road to Lakeshire",
+ "steps": [
+  {
+   "id": "redridge-16-20:complete-1688",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Brackwell Pumpkin Patch, Elwynn (71, 81): kill Surena Caledon (9) for her choker."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 71.0,
+      "y": 80.8,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1688,
+     "objective": 1,
+     "label": "Surena Caledon"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warlock"
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "dunmorogh-1-12"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1688",
+     "label": "Wowhead Classic quest 1688"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      881
+     ],
+     "name": "Surena Caledon",
+     "mapId": 1429,
+     "zone": "Elwynn Forest",
+     "center": {
+      "x": 71.0,
+      "y": 80.8
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=881",
+       "label": "Wowhead NPC 881"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:parker-stop",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Guard Parker at Three Corners (level ~16)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Guard Parker (Redridge Mountains, 10.4, 71.3): accept Encroaching Gnolls."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "He stands where the Elwynn road meets the Duskwood road. Follow the road north-east to Lakeshire."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 10.4,
+      "y": 71.3,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 244,
+     "label": "Encroaching Gnolls"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=244",
+     "label": "Wowhead Classic quest 244"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:lakeshire-bridge",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, Lakeshire bridge (level ~16)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deputy Feldon (Redridge Mountains, 25.6, 60.0): turn in Encroaching Gnolls. Accept Assessing the Threat, Show of Force."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ariena Stormfeather (Redridge Mountains, 25.5, 59.4): Lakeshire flight path."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 25.6,
+      "y": 60.0,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 244,
+     "label": "Encroaching Gnolls"
+    },
+    {
+     "type": "accept",
+     "questId": 246,
+     "label": "Assessing the Threat"
+    },
+    {
+     "type": "accept",
+     "questId": 98407,
+     "label": "Show of Force"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 25.5,
+      "y": 59.4,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Ariena Stormfeather (Redridge Mountains, 25.5, 59.4): Lakeshire flight path."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=244",
+     "label": "Wowhead Classic quest 244"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=246",
+     "label": "Wowhead Classic quest 246"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98407",
+     "label": "Wowhead Forever quest 98407"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=931",
+     "label": "Wowhead NPC 931"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Show of Force is new in Forever. Its Spiked Collars drop from the Redridge Thrashers next to the mongrels.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=244",
+       "label": "Wowhead Classic quest 244"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=246",
+       "label": "Wowhead Classic quest 246"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=98407",
+       "label": "Wowhead Forever quest 98407"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/npc=931",
+       "label": "Wowhead NPC 931"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 931,
+     "name": "Ariena Stormfeather",
+     "at": {
+      "mapId": 1433,
+      "zone": "Redridge Mountains",
+      "x": 25.5,
+      "y": 59.4
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=931",
+       "label": "Wowhead NPC 931"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:lakeshire-stop-1",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Lakeshire (level ~16.2)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Brianna (Redridge Mountains, 21.9, 44.8): set your hearthstone in Lakeshire."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Darcy (Redridge Mountains, 21.5, 44.3): accept A Free Lunch."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shawn (Redridge Mountains, 24.2, 53.6): accept Hilary's Necklace."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Foreman Oslow (Redridge Mountains, 27.1, 48.6): accept The Lost Tools."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chef Breanna (Redridge Mountains, 17.6, 43.8): accept Redridge Goulash."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Verner Osgood (Redridge Mountains, 25.9, 47.3): accept The Price of Shoes."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magistrate Solomon (Redridge Mountains, 24.9, 44.5): accept Messenger to Stormwind."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dockmaster Baren (Redridge Mountains, 22.6, 47.4): accept Selling Fish."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keep the goulash parts in mind all guide: snouts by the south shore, condors east of the lake, spider meat south-west."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 21.9,
+      "y": 44.8,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Innkeeper Brianna (Redridge Mountains, 21.9, 44.8): set your hearthstone in Lakeshire."
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 21.5,
+      "y": 44.3,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 129,
+     "label": "A Free Lunch"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 24.2,
+      "y": 53.6,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3741,
+     "label": "Hilary's Necklace"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 27.1,
+      "y": 48.6,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 125,
+     "label": "The Lost Tools"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 17.6,
+      "y": 43.8,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92,
+     "label": "Redridge Goulash"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 25.9,
+      "y": 47.3,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 118,
+     "label": "The Price of Shoes"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 24.9,
+      "y": 44.5,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 120,
+     "label": "Messenger to Stormwind"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 22.6,
+      "y": 47.4,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 127,
+     "label": "Selling Fish"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=6727",
+     "label": "Wowhead NPC 6727"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=129",
+     "label": "Wowhead Classic quest 129"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3741",
+     "label": "Wowhead Classic quest 3741"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=125",
+     "label": "Wowhead Classic quest 125"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=92",
+     "label": "Wowhead Classic quest 92"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=118",
+     "label": "Wowhead Classic quest 118"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=120",
+     "label": "Wowhead Classic quest 120"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=127",
+     "label": "Wowhead Classic quest 127"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 6727,
+     "name": "Innkeeper Brianna",
+     "at": {
+      "mapId": 1433,
+      "zone": "Redridge Mountains",
+      "x": 21.9,
+      "y": 44.8
+     },
+     "service": "innkeeper",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=6727",
+       "label": "Wowhead NPC 6727"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:turnin-65",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Wiley the Black (Redridge Mountains, 21.4, 45.4): turn in The Defias Brotherhood."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 21.4,
+      "y": 45.4,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 65,
+     "label": "The Defias Brotherhood"
+    }
+   ],
+   "conditions": [],
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "elwynn-1-12"
+      }
+     ],
+     [
+      {
+       "start": "zephras-isle-alliance"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=65",
+     "label": "Wowhead Classic quest 65"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:turnin-2281",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Lucius (Redridge Mountains, 23.0, 52.0): turn in Redridge Rendezvous. Accept Alther's Mill, Horns of Nez'ra."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 23.0,
+      "y": 52.0,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2281,
+     "label": "Redridge Rendezvous"
+    },
+    {
+     "type": "accept",
+     "questId": 2282,
+     "label": "Alther's Mill"
+    },
+    {
+     "type": "accept",
+     "questId": 2358,
+     "label": "Horns of Nez'ra"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Rogue"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2281",
+     "label": "Wowhead Classic quest 2281"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2282",
+     "label": "Wowhead Classic quest 2282"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2358",
+     "label": "Wowhead Classic quest 2358"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Horns of Nez'ra drop from any Blackrock orc: they come with the Blackrock trip at the end.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=2281",
+       "label": "Wowhead Classic quest 2281"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=2282",
+       "label": "Wowhead Classic quest 2282"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=2358",
+       "label": "Wowhead Classic quest 2358"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:glinting-mud",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, Lakeshire shore (level ~16.3)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Glinting Mud piles along the shore west of the dock (17-21, 53-55): dig them until Hilary's Necklace turns up."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 24.0,
+      "y": 54.1,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3741,
+     "objective": 1,
+     "label": "Hilary's Necklace"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=3741",
+     "label": "Wowhead Classic quest 3741"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  }
+ ]
+}

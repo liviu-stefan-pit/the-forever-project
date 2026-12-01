@@ -12,7 +12,14 @@
     {
      "segments": [
       {
-       "t": "Bring the candles to Father Gavin at Misty Pine Refuge and accept Finding Warmth"
+       "t": "Town stop 12, Misty Pine Refuge (level ~8)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Father Gavin (Dun Morogh, 57.7, 44.9): turn in Dawn in the Mountains. Accept Finding Warmth."
       }
      ]
     }
@@ -40,10 +47,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=99158",
@@ -62,7 +65,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Misty Pine Refuge is new in Forever, on the hill east of the Ironforge road.",
+     "text": "Misty Pine Refuge is new in Forever. It comes before Brewnall so you reach the Leper Gnomes and Frostmane trolls in the west at level 8.5 or better.",
      "sources": [
       {
        "url": "https://www.wowhead.com/forever/quest=99158",
@@ -90,7 +93,7 @@
     {
      "segments": [
       {
-       "t": "Complete Finding Warmth: 14 Mostly Dry Firewood"
+       "t": "Collect 14 Mostly Dry Firewood from the fallen logs in the pine woods south of the refuge"
       }
      ]
     }
@@ -114,10 +117,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=99159",
@@ -128,24 +127,7 @@
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     }
    ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Fallen logs lie in the pine woods south of the refuge.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=99159",
-       "label": "Wowhead Forever quest 99159"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": false
   },
   {
    "id": "dunmorogh-1-12:turnin-99159",
@@ -156,7 +138,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Finding Warmth and accept Rime's Wrath and Treacherous Cold"
+       "t": "Father Gavin (Dun Morogh, 57.7, 44.9): turn in Finding Warmth. Accept Rime's Wrath, Treacherous Cold."
       }
      ]
     }
@@ -189,10 +171,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=99159",
@@ -222,7 +200,21 @@
     {
      "segments": [
       {
-       "t": "Complete Rime's Wrath: 10 Minor Ice Elemental"
+       "t": "Field trip, the snowfields around the refuge (level ~8)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Destroy 10 Minor Ice Elementals (level 7-8) west of the refuge"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pick up Coalbeard's Rifle in the snow west of the elementals"
       }
      ]
     }
@@ -243,13 +235,25 @@
      "questId": 99160,
      "objective": 1,
      "label": "Rime's Wrath"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 52.1,
+      "y": 44.0,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 99162,
+     "objective": 3,
+     "label": "Treacherous Cold"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=99160",
@@ -258,26 +262,13 @@
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=99162",
+     "label": "Wowhead Forever quest 99162"
     }
    ],
    "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Minor Ice Elementals drift around the snowfield west of the refuge.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=99160",
-       "label": "Wowhead Forever quest 99160"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -307,55 +298,6 @@
    ]
   },
   {
-   "id": "dunmorogh-1-12:complete-99162",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Pick up Coalbeard's Rifle in the snow west of the elementals"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1426,
-      "x": 52.1,
-      "y": 44.0,
-      "zone": "Dun Morogh",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 99162,
-     "objective": 3,
-     "label": "Treacherous Cold"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=99162",
-     "label": "Wowhead Forever quest 99162"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false
-  },
-  {
    "id": "dunmorogh-1-12:turnin-99160",
    "tags": {
     "label": "New in Forever"
@@ -364,7 +306,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Rime's Wrath to Father Gavin; Accept Rime's Wrath from Father Gavin"
+       "t": "Father Gavin (Dun Morogh, 57.7, 44.9): turn in Rime's Wrath. Accept Rime's Wrath."
       }
      ]
     }
@@ -392,10 +334,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=99160",
@@ -421,7 +359,7 @@
     {
      "segments": [
       {
-       "t": "Complete Rime's Wrath: Avala's Core"
+       "t": "Kill Avala (level 8), the bigger ice elemental north of the refuge, for its core"
       }
      ]
     }
@@ -445,10 +383,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=99161",
@@ -463,7 +397,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Avala is a bigger ice elemental north of the refuge. Clear the small ones nearby first.",
+     "text": "Clear the small elementals around it first.",
      "sources": [
       {
        "url": "https://www.wowhead.com/forever/quest=99161",
@@ -514,7 +448,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Rime's Wrath to Father Gavin"
+       "t": "Father Gavin (Dun Morogh, 57.7, 44.9): turn in Rime's Wrath."
       }
      ]
     }
@@ -537,10 +471,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=99161",
@@ -562,7 +492,21 @@
     {
      "segments": [
       {
+       "t": "Field trip, the fallen mountaineers south of the refuge (level ~8.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
        "t": "Pick up Sunhammer's Rifle in the snow southeast of the refuge"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pick up Stoneanvil's Rifle in the snow to the south"
       }
      ]
     }
@@ -583,40 +527,7 @@
      "questId": 99162,
      "objective": 2,
      "label": "Treacherous Cold"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=99162",
-     "label": "Wowhead Forever quest 99162"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "dunmorogh-1-12:complete-99162-3",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Pick up Stoneanvil's Rifle in the snow to the south, then go back to Father Gavin"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -635,10 +546,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=99162",
@@ -660,7 +567,21 @@
     {
      "segments": [
       {
-       "t": "Turn in Treacherous Cold to Father Gavin"
+       "t": "Town stop 13, Misty Pine Refuge (level ~8.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Father Gavin (Dun Morogh, 57.7, 44.9): turn in Treacherous Cold."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then walk back west to Kharanos."
       }
      ]
     }
@@ -683,10 +604,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=99162",
@@ -698,98 +615,6 @@
     }
    ],
    "verified": false
-  },
-  {
-   "id": "dunmorogh-1-12:grind-10",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "If you are still short of level 10, kill Minor Ice Elementals around the refuge until you ding"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1426,
-      "x": 55.3,
-      "y": 45.5,
-      "zone": "Dun Morogh",
-      "exact": true
-     }
-    },
-    {
-     "type": "xp",
-     "level": 10,
-     "label": "If you are still short of level 10, kill Minor Ice Elementals around the refuge until you ding",
-     "mobId": 276003,
-     "mobName": "Minor Ice Elemental",
-     "mobLevel": 8
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/npc=276003",
-     "label": "Wowhead NPC 276003"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-     "label": "QuestieDB Forever NPC data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Most players reach 10 here without grinding. The level 10 class quests in Kharanos need it.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=276003",
-       "label": "Wowhead NPC 276003"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      276003
-     ],
-     "name": "Minor Ice Elemental",
-     "mapId": 1426,
-     "zone": "Dun Morogh",
-     "center": {
-      "x": 55.3,
-      "y": 45.5
-     },
-     "radius": 6.2,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=276003",
-       "label": "Wowhead NPC 276003"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
   }
  ]
 }

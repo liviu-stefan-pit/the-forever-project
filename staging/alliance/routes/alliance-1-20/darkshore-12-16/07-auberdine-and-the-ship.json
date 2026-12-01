@@ -1,0 +1,1037 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "darkshore-12-16",
+ "title": "Last Auberdine Stop and the Ship to Stormwind",
+ "steps": [
+  {
+   "id": "darkshore-12-16:turnin-6123",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Alanndarian Nightsong (Darkshore, 37.7, 40.7): turn in Gathering the Cure. Accept Curing the Sick."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 37.7,
+      "y": 40.7,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6123,
+     "label": "Gathering the Cure"
+    },
+    {
+     "type": "accept",
+     "questId": 6124,
+     "label": "Curing the Sick"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=6123",
+     "label": "Wowhead Classic quest 6123"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6124",
+     "label": "Wowhead Classic quest 6124"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Sickly Deer wander the woods just south-east of Auberdine. Use the salve on ten of them.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=6123",
+       "label": "Wowhead Classic quest 6123"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=6124",
+       "label": "Wowhead Classic quest 6124"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:complete-6124",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete Curing the Sick: 10 Sickly Deer"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 44.2,
+      "y": 40.8,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6124,
+     "objective": 1,
+     "label": "Curing the Sick"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=6124",
+     "label": "Wowhead Classic quest 6124"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      12298
+     ],
+     "name": "Sickly Deer",
+     "mapId": 1439,
+     "zone": "Darkshore",
+     "center": {
+      "x": 44.2,
+      "y": 40.8
+     },
+     "radius": 7.3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=12298",
+       "label": "Wowhead NPC 12298"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:turnin-6124",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Teleport to Moonglade and turn in Curing the Sick"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1450,
+      "x": 56.2,
+      "y": 30.6,
+      "zone": "Moonglade",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6124,
+     "label": "Curing the Sick"
+    },
+    {
+     "type": "accept",
+     "questId": 6125,
+     "label": "Power over Poison"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=6124",
+     "label": "Wowhead Classic quest 6124"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6125",
+     "label": "Wowhead Classic quest 6125"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "darkshore-12-16:turnin-6125",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Mathrengyl Bearwalker (Darnassus, 35.4, 8.4): turn in Power over Poison."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1457,
+      "x": 35.4,
+      "y": 8.4,
+      "zone": "Darnassus",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6125,
+     "label": "Power over Poison"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=6125",
+     "label": "Wowhead Classic quest 6125"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Take the druid flight from Nighthaven to Rut'theran and learn Cure Poison from Mathrengyl. A Lesson to Learn (Aquatic Form, level 16) is offered by Mathrengyl too; its pendant halves are in Darkshore's north coast and Westfall, so it is a later errand.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=6125",
+       "label": "Wowhead Classic quest 6125"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:fly-3841-2",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, at level 16: fly to Rut'theran for Erion's Behest"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.3,
+      "y": 45.6,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Optional, at level 16: fly to Rut'theran for Erion's Behest"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Rogue"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=3841",
+     "label": "Wowhead NPC 3841"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "About ten minutes there and back. The quest ends in Stormwind, where the ship goes anyway, and leads to the next rogue quest.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3841",
+       "label": "Wowhead NPC 3841"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 3841,
+     "name": "Caylais Moonfeather",
+     "at": {
+      "mapId": 1439,
+      "zone": "Darkshore",
+      "x": 36.3,
+      "y": 45.6
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3841",
+       "label": "Wowhead NPC 3841"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:accept-2260",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Erion Shadewhisper (Darnassus, 34.5, 25.9): accept Erion's Behest."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1457,
+      "x": 34.5,
+      "y": 25.9,
+      "zone": "Darnassus",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 2260,
+     "label": "Erion's Behest"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Rogue"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2260",
+     "label": "Wowhead Classic quest 2260"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Erion Shadewhisper is in the rogue area in the west of Darnassus.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=2260",
+       "label": "Wowhead Classic quest 2260"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:fly-3838-2",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Go back down to Rut'theran and fly to Auberdine"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 58.4,
+      "y": 94.0,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Go back down to Rut'theran and fly to Auberdine"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Rogue"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=3838",
+     "label": "Wowhead NPC 3838"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 3838,
+     "name": "Vesprystus",
+     "at": {
+      "mapId": 1438,
+      "zone": "Teldrassil",
+      "x": 58.4,
+      "y": 94.0
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3838",
+       "label": "Wowhead NPC 3838"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:turnin-98042",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 7, Auberdine (level ~16.2)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thundris Windweaver (Darkshore, 37.4, 40.1): turn in It's All Fun and Games Until...."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Terenthis (Darkshore, 39.4, 43.5): turn in How Big a Threat?."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gubber Blump (Darkshore, 36.1, 44.9): turn in Fruit of the Sea."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gwennyth Bly'Leggonde (Darkshore, 36.6, 45.6): turn in Beached Sea Creature."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gwennyth Bly'Leggonde (Darkshore, 36.6, 45.6): turn in Beached Sea Creature."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gwennyth Bly'Leggonde (Darkshore, 36.6, 45.6): turn in Beached Sea Turtle."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gwennyth Bly'Leggonde (Darkshore, 36.6, 45.6): turn in Beached Sea Turtle."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gwennyth Bly'Leggonde (Darkshore, 36.6, 45.6): turn in Beached Sea Creature."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thundris takes the Peerless Eye. Do not take The Blackwood Corrupted, A Lost Master or Making Do: they belong to a Kalimdor route."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Your hearthstone stays in Auberdine; set it again in Lakeshire."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 37.4,
+      "y": 40.1,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98042,
+     "label": "It's All Fun and Games Until..."
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 39.4,
+      "y": 43.5,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 985,
+     "label": "How Big a Threat?"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.1,
+      "y": 44.9,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1138,
+     "label": "Fruit of the Sea"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.6,
+      "y": 45.6,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4728,
+     "label": "Beached Sea Creature"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.6,
+      "y": 45.6,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4730,
+     "label": "Beached Sea Creature"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.6,
+      "y": 45.6,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4731,
+     "label": "Beached Sea Turtle"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.6,
+      "y": 45.6,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4732,
+     "label": "Beached Sea Turtle"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 36.6,
+      "y": 45.6,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4733,
+     "label": "Beached Sea Creature"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=98042",
+     "label": "Wowhead Forever quest 98042"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=985",
+     "label": "Wowhead Classic quest 985"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1138",
+     "label": "Wowhead Classic quest 1138"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4728",
+     "label": "Wowhead Classic quest 4728"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4730",
+     "label": "Wowhead Classic quest 4730"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4731",
+     "label": "Wowhead Classic quest 4731"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4732",
+     "label": "Wowhead Classic quest 4732"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4733",
+     "label": "Wowhead Classic quest 4733"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "darkshore-12-16:turnin-731",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Archaeologist Hollee (Darkshore, 37.4, 41.8): turn in The Absent Minded Prospector."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 37.4,
+      "y": 41.8,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 731,
+     "label": "The Absent Minded Prospector"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=731",
+     "label": "Wowhead Classic quest 731"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "darkshore-12-16:boat-stormwind",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Take the ship from Auberdine's west pier to Stormwind Harbor"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1439,
+      "x": 32.4,
+      "y": 43.8,
+      "zone": "Darkshore",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=97914",
+     "label": "Wowhead Forever quest 97914 (Thundris: a boat in Auberdine goes to Stormwind)"
+    },
+    {
+     "url": "https://www.warcrafttavern.com/forever/guides/how-to-get-to-darnassus-from-stormwind/",
+     "label": "Warcraft Tavern: Stormwind to Darnassus"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "New in Forever: a direct ship joins Auberdine and Stormwind Harbor. It leaves from the west pier; the ship on the other side goes to Menethil Harbor and Southshore, which is too high for you. The exact pier position is unconfirmed.",
+     "sources": [
+      {
+       "url": "https://www.foreverwisp.com/guides/wow-forever-night-elf-leveling-guide",
+       "label": "foreverwisp: Night Elf leveling guide (Auberdine west pier)"
+      },
+      {
+       "url": "https://www.warcrafttavern.com/forever/guides/how-to-get-to-darnassus-from-stormwind/",
+       "label": "Warcraft Tavern: Stormwind to Darnassus"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "general",
+     "text": "In Stormwind you land at the harbor south-west of the city.",
+     "sources": [
+      {
+       "url": "https://www.foreverwisp.com/guides/wow-forever-night-elf-leveling-guide",
+       "label": "foreverwisp: Night Elf leveling guide (Auberdine west pier)"
+      },
+      {
+       "url": "https://www.warcrafttavern.com/forever/guides/how-to-get-to-darnassus-from-stormwind/",
+       "label": "Warcraft Tavern: Stormwind to Darnassus"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:turnin-2260",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Renzik \"The Shiv\" (Stormwind City, 78.3, 71.1): turn in Erion's Behest."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 78.3,
+      "y": 71.1,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2260,
+     "label": "Erion's Behest"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Rogue"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2260",
+     "label": "Wowhead Classic quest 2260"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Renzik \"The Shiv\" is in Old Town. Redridge Rendezvous comes up in the Stormwind stop of the next guide.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=2260",
+       "label": "Wowhead Classic quest 2260"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "darkshore-12-16:turnin-97914",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Stormwind City (level ~16.2)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Baros Alexston (Stormwind City, 57.7, 47.9): turn in Expanding Horizons."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get the flight path from Dungar Longdrink"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "From the harbor walk east into the city. Baros Alexston, the city architect, takes Thundris' letter."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then get the Stormwind flight path from Dungar Longdrink in the Trade District. Do not take Making Do back to Auberdine. The next guide starts here in Stormwind (training, then Redridge)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 57.7,
+      "y": 47.9,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97914,
+     "label": "Expanding Horizons"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 71.3,
+      "y": 72.2,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the flight path from Dungar Longdrink"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=97914",
+     "label": "Wowhead Forever quest 97914"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=352",
+     "label": "Wowhead NPC 352"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 352,
+     "name": "Dungar Longdrink",
+     "at": {
+      "mapId": 1453,
+      "zone": "Stormwind City",
+      "x": 71.3,
+      "y": 72.2
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=352",
+       "label": "Wowhead NPC 352"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

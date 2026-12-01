@@ -1,7 +1,7 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "teldrassil-1-12",
- "title": "Pools of Arlithrien and Gnarlpine Hold",
+ "title": "Pools of Arlithrien",
  "steps": [
   {
    "id": "teldrassil-1-12:complete-933",
@@ -10,7 +10,28 @@
     {
      "segments": [
       {
+       "t": "Field trip: Pools of Arlithrien (level 9.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
        "t": "Complete Crown of the Earth: Filled Tourmaline Phial"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Strange Fruited Plant (Teldrassil, 42.6, 76.2): accept The Glowing Fruit."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fill the phial at the moonwell south of the barrow den. The Strange Fruited Plant grows on the hillside south of the pools."
       }
      ]
     }
@@ -31,55 +52,7 @@
      "questId": 933,
      "objective": 1,
      "label": "Crown of the Earth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=933",
-     "label": "Wowhead Classic quest 933"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Pools of Arlithrien are south of the barrow den. Fill the phial at the moonwell.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=933",
-       "label": "Wowhead Classic quest 933"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:accept-930",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept The Glowing Fruit at the Strange Fruited Plant"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -97,147 +70,21 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=933",
+     "label": "Wowhead Classic quest 933"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
     {
      "url": "https://www.wowhead.com/classic/quest=930",
      "label": "Wowhead Classic quest 930"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     }
    ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The Strange Fruited Plant grows on the hillside south of the pools. Take it now; the quest ends at Denalan.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=930",
-       "label": "Wowhead Classic quest 930"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-486",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Ursal the Mauler: Ursal the Mauler"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 38.8,
-      "y": 79.8,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 486,
-     "objective": 1,
-     "label": "Ursal the Mauler"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=486",
-     "label": "Wowhead Classic quest 486"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Ursal the Mauler roams Gnarlpine Hold, just west of the fruit plant. He hits hard; pull him away from the furbolgs and fight him alone.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=486",
-       "label": "Wowhead Classic quest 486"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "speed",
-     "text": "Speedrun: after Ursal, die on purpose and take the spirit healer just south of Dolanaar instead of walking back.",
-     "routes": [
-      "speedrun"
-     ],
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=486",
-       "label": "Wowhead Classic quest 486"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      2039
-     ],
-     "name": "Ursal the Mauler",
-     "mapId": 1438,
-     "zone": "Teldrassil",
-     "center": {
-      "x": 38.8,
-      "y": 79.8
-     },
-     "radius": 2.0,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=2039",
-       "label": "Wowhead NPC 2039"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
+   "verified": true
   },
   {
    "id": "teldrassil-1-12:grind-10",
@@ -246,7 +93,7 @@
     {
      "segments": [
       {
-       "t": "If you are not level 10 yet, kill Gnarlpine Pathfinders around the hold until you are"
+       "t": "Kill Gnarlpine Pathfinders around the pools until level 10 (a handful of kills at most)"
       }
      ]
     }
@@ -265,17 +112,13 @@
     {
      "type": "xp",
      "level": 10,
-     "label": "If you are not level 10 yet, kill Gnarlpine Pathfinders around the hold until you are",
+     "label": "Kill Gnarlpine Pathfinders around the pools until level 10 (a handful of kills at most)",
      "mobId": 2012,
      "mobName": "Gnarlpine Pathfinder",
      "mobLevel": 10
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/npc=2012",
@@ -290,7 +133,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "The class quests in Dolanaar need level 10. A handful of kills here is usually enough.",
+     "text": "Ursal the Mauler roams the hold just west of here, but he is level 12: leave him for later.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/npc=2012",
@@ -339,7 +182,7 @@
     {
      "segments": [
       {
-       "t": "Lake Al'Ameth: turn in The Glowing Fruit to Denalan"
+       "t": "Denalan (Teldrassil, 60.9, 68.5): turn in The Glowing Fruit."
       }
      ]
     }
@@ -362,10 +205,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=930",
@@ -380,7 +219,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Denalan is on your way back north to Dolanaar.",
+     "text": "Denalan is on the way back north to Dolanaar.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=930",
@@ -402,7 +241,28 @@
     {
      "segments": [
       {
-       "t": "Back in Dolanaar: turn in Crown of the Earth to Corithras and accept the next step"
+       "t": "Town stop 9, Dolanaar (level 10)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Corithras Moonrage (Teldrassil, 56.1, 61.7): turn in Crown of the Earth. Accept Crown of the Earth."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Visit your class trainer"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 10 spells. Every class gets its class quest here."
       }
      ]
     }
@@ -427,13 +287,13 @@
      "type": "accept",
      "questId": 7383,
      "label": "Crown of the Earth"
+    },
+    {
+     "type": "trainer",
+     "label": "Visit your class trainer"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=933",
@@ -451,90 +311,13 @@
    "verified": true
   },
   {
-   "id": "teldrassil-1-12:turnin-486",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Ursal the Mauler to Athridas Bearmantle"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 56.0,
-      "y": 57.3,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 486,
-     "label": "Ursal the Mauler"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=486",
-     "label": "Wowhead Classic quest 486"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "teldrassil-1-12:trainer-3",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "At level 10, train your spells and pick up your class quest in Dolanaar"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "trainer",
-     "label": "At level 10, train your spells and pick up your class quest in Dolanaar"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
    "id": "teldrassil-1-12:accept-1684",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Accept Elanaria from Moon Priestess Amara"
+       "t": "Moon Priestess Amara (Teldrassil, 52.9, 57.2): accept Elanaria."
       }
      ]
     }
@@ -557,10 +340,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Warrior"
    ],
@@ -578,7 +357,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Warriors: Kyra Windblade sends you to Elanaria in Darnassus.",
+     "text": "Moon Priestess Amara, on the road west of Dolanaar, sends you to Elanaria in Darnassus.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=1684",
@@ -600,7 +379,7 @@
     {
      "segments": [
       {
-       "t": "Accept The Apple Falls from Jannok Breezesong"
+       "t": "Jannok Breezesong (Teldrassil, 56.4, 60.1): accept The Apple Falls."
       }
      ]
     }
@@ -623,10 +402,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Rogue"
    ],
@@ -644,7 +419,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Rogues: Jannok sends you to Syurna in Darnassus.",
+     "text": "Jannok sends you to Syurna in Darnassus.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=2241",
@@ -666,7 +441,7 @@
     {
      "segments": [
       {
-       "t": "Accept Returning Home from Laurna Morninglight"
+       "t": "Laurna Morninglight (Teldrassil, 55.6, 56.8): accept Returning Home."
       }
      ]
     }
@@ -689,10 +464,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Priest"
    ],
@@ -710,7 +481,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Priests: Laurna sends you to Priestess Alathea in the Temple of the Moon.",
+     "text": "Laurna sends you to Priestess Alathea in the Temple of the Moon.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=5629",
@@ -732,7 +503,7 @@
     {
      "segments": [
       {
-       "t": "Accept Heeding the Call from Kal"
+       "t": "Kal (Teldrassil, 56.0, 61.6): accept Heeding the Call."
       }
      ]
     }
@@ -755,10 +526,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Druid"
    ],
@@ -776,7 +543,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Druids: Kal sends you to Mathrengyl in Darnassus to start the bear form quests.",
+     "text": "Kal sends you to Mathrengyl in Darnassus to start the bear form quests.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=5925",
@@ -798,7 +565,7 @@
     {
      "segments": [
       {
-       "t": "Accept Taming the Beast from Dazalar"
+       "t": "Dazalar (Teldrassil, 56.7, 59.5): accept Taming the Beast."
       }
      ]
     }
@@ -821,10 +588,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -842,7 +605,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Hunters: tame a Webwood Lurker with the Taming Rod. They are just south of Dolanaar.",
+     "text": "Tame a Webwood Lurker with the Taming Rod. They live just south of Dolanaar.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=6063",
@@ -888,10 +651,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Hunter"
    ],
@@ -958,7 +717,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Taming the Beast to Dazalar; Accept Taming the Beast from Dazalar"
+       "t": "Dazalar (Teldrassil, 56.7, 59.5): turn in Taming the Beast. Accept Taming the Beast."
       }
      ]
     }
@@ -986,10 +745,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Hunter"
    ],

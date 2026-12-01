@@ -1,10 +1,10 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "zephras-isle-alliance",
- "title": "Shen'dar Village, the highlands and Falaath",
+ "title": "Shen'dar Village",
  "steps": [
   {
-   "id": "zephras-isle-alliance:turnin-96638",
+   "id": "zephras-isle-alliance:056",
    "tags": {
     "label": "New in Forever"
    },
@@ -12,7 +12,91 @@
     {
      "segments": [
       {
-       "t": "Turn in The Adventurer to Raan Wildwind; Accept The Great Outdoors from Raan Wildwind; Complete The Great Outdoors: Basic Campfire, Basic Campfire; Turn in The Great Outdoors to Raan Wildwind"
+       "t": "Town stop 1, Shen'dar Village (level 6). Take everything here before going out:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Raan Wildwind (west edge, 41.7, 44.8): turn in The Adventurer, accept The Great Outdoors, sit at his campfire until Boosted Rest appears (about a minute), turn it in."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Raan Wildwind: accept Camping 101: Cooking and Camping 101: First Aid (270 XP each), plus the Camping 101 for any primary profession you learn here."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Constable Aonda (Zephras Isle, 45.7, 45.5): turn in The Next Step. Accept Welcome to Shen'dar Village."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rathiril Sunlance (45.0, 46.4): talk to him for Welcome, accept The High Order, sit on the bench beside him and listen, turn it in, accept A Magical Affront."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Coriella Calmbreeze (innkeeper, 43.0, 43.2): talk to her for Welcome."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Constable Aonda (Zephras Isle, 45.7, 45.5): turn in Welcome to Shen'dar Village. Accept The Criminal Element."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Teeri Wellwind (Zephras Isle, 44.5, 45.0): accept Pilfered Windstones, Hippogryph Harassment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Taleen Shimmerthread (Zephras Isle, 44.9, 44.3): accept A Little Beauty."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Indari Sunseam (Zephras Isle, 44.7, 44.5): accept The Problem With Prideclaws."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zerril Softbreeze (43.9, 43.8): learn Cooking, turn in Camping 101: Cooking, accept Restocking the Larders."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bounty board (43.4, 45.8): accept WANTED: Vulgara the Insatiable."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Naleeia Tattermend (43.1, 46.3): learn First Aid. Camping 101: First Aid finishes at skill 20, so make Linen Bandages as cloth drops."
       }
      ]
     }
@@ -54,65 +138,7 @@
      "type": "turnin",
      "questId": 96101,
      "label": "The Great Outdoors"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=96638",
-     "label": "Wowhead Forever quest 96638"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=96101",
-     "label": "Wowhead Forever quest 96101"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Raan Wildwind is at the west edge of the village. Sit by his campfire until Boosted Rest appears, about a minute.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=96638",
-       "label": "Wowhead Forever quest 96638"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/forever/quest=96101",
-       "label": "Wowhead Forever quest 96101"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle-alliance:accept-96646",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Camping 101: Cooking from Raan Wildwind"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -127,121 +153,12 @@
      "type": "accept",
      "questId": 96646,
      "label": "Camping 101: Cooking"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=96646",
-     "label": "Wowhead Forever quest 96646"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "profession",
-     "text": "Camping 101: Cooking is a free 270 XP: you only need to learn Cooking from Zerril Softbreeze in the village.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=96646",
-       "label": "Wowhead Forever quest 96646"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle-alliance:accept-97965",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Camping 101: First Aid from Raan Wildwind"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 41.7,
-      "y": 44.8,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 97965,
      "label": "Camping 101: First Aid"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=97965",
-     "label": "Wowhead Forever quest 97965"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "profession",
-     "text": "Camping 101: First Aid is handed in once your First Aid skill is high enough. Make Linen Bandages from cloth while you quest.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=97965",
-       "label": "Wowhead Forever quest 97965"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle-alliance:turnin-92472",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Next Step to Constable Aonda; Accept Welcome to Shen'dar Village from Constable Aonda"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -261,44 +178,7 @@
      "type": "accept",
      "questId": 93461,
      "label": "Welcome to Shen'dar Village"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=92472",
-     "label": "Wowhead Forever quest 92472"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=93461",
-     "label": "Wowhead Forever quest 93461"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:complete-93461",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Welcome to Shen'dar Village: Rathiril Sunlance; Accept The High Order from Rathiril Sunlance; Complete The High Order: Rathiril Sunlance; Turn in The High Order to Rathiril Sunlance; Accept A Magical Affront from Rathiril Sunlance"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -335,125 +215,7 @@
      "type": "accept",
      "questId": 94413,
      "label": "A Magical Affront"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=93461",
-     "label": "Wowhead Forever quest 93461"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=92596",
-     "label": "Wowhead Forever quest 92596"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=94413",
-     "label": "Wowhead Forever quest 94413"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Sit on the bench next to Rathiril Sunlance to start the conversation.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=93461",
-       "label": "Wowhead Forever quest 93461"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/forever/quest=92596",
-       "label": "Wowhead Forever quest 92596"
-      },
-      {
-       "url": "https://www.wowhead.com/forever/quest=94413",
-       "label": "Wowhead Forever quest 94413"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      251903
-     ],
-     "name": "Rathiril Sunlance",
-     "mapId": 2521,
-     "zone": "Zephras Isle",
-     "center": {
-      "x": 45.0,
-      "y": 46.4
-     },
-     "radius": 2.0,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=251903",
-       "label": "Wowhead NPC 251903"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      251903
-     ],
-     "name": "Rathiril Sunlance",
-     "mapId": 2521,
-     "zone": "Zephras Isle",
-     "center": {
-      "x": 45.0,
-      "y": 46.4
-     },
-     "radius": 2.0,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=251903",
-       "label": "Wowhead NPC 251903"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle-alliance:complete-93461-2",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Welcome to Shen'dar Village: Coriella Calmbreeze"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -469,42 +231,396 @@
      "questId": 93461,
      "objective": 2,
      "label": "Welcome to Shen'dar Village"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 45.7,
+      "y": 45.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93461,
+     "label": "Welcome to Shen'dar Village"
+    },
+    {
+     "type": "accept",
+     "questId": 92517,
+     "label": "The Criminal Element"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 44.5,
+      "y": 45.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93319,
+     "label": "Pilfered Windstones"
+    },
+    {
+     "type": "accept",
+     "questId": 92516,
+     "label": "Hippogryph Harassment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 44.9,
+      "y": 44.3,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93951,
+     "label": "A Little Beauty"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 44.7,
+      "y": 44.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92515,
+     "label": "The Problem With Prideclaws"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.9,
+      "y": 43.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96646,
+     "objective": 1,
+     "label": "Camping 101: Cooking"
+    },
+    {
+     "type": "turnin",
+     "questId": 96646,
+     "label": "Camping 101: Cooking"
+    },
+    {
+     "type": "accept",
+     "questId": 92553,
+     "label": "Restocking the Larders"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.4,
+      "y": 45.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93318,
+     "label": "WANTED: Vulgara the Insatiable"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.1,
+      "y": 46.3,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Naleeia Tattermend (43.1, 46.3): learn First Aid. Camping 101: First Aid finishes at skill 20, so make Linen Bandages as cloth drops."
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=96638",
+     "label": "Wowhead Forever quest 96638"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96101",
+     "label": "Wowhead Forever quest 96101"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96646",
+     "label": "Wowhead Forever quest 96646"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97965",
+     "label": "Wowhead Forever quest 97965"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92472",
+     "label": "Wowhead Forever quest 92472"
+    },
     {
      "url": "https://www.wowhead.com/forever/quest=93461",
      "label": "Wowhead Forever quest 93461"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+     "url": "https://www.wowhead.com/forever/quest=92596",
+     "label": "Wowhead Forever quest 92596"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94413",
+     "label": "Wowhead Forever quest 94413"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92517",
+     "label": "Wowhead Forever quest 92517"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93319",
+     "label": "Wowhead Forever quest 93319"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92516",
+     "label": "Wowhead Forever quest 92516"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93951",
+     "label": "Wowhead Forever quest 93951"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92515",
+     "label": "Wowhead Forever quest 92515"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92553",
+     "label": "Wowhead Forever quest 92553"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93318",
+     "label": "Wowhead Forever quest 93318"
     }
    ],
    "verified": false,
    "tips": [
     {
-     "kind": "general",
-     "text": "Coriella Calmbreeze is the innkeeper at the north end of the village.",
+     "kind": "profession",
+     "text": "Camping 101: Herbalism is handed in to Halassa Fernbreeze here in Shen'dar (43.0, 43.5), even though its text still names Syriel in Valanaar.",
      "sources": [
+      {
+       "url": "https://www.wowhead.com/forever/quest=96638",
+       "label": "Wowhead Forever quest 96638"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=96101",
+       "label": "Wowhead Forever quest 96101"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=96646",
+       "label": "Wowhead Forever quest 96646"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=97965",
+       "label": "Wowhead Forever quest 97965"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=92472",
+       "label": "Wowhead Forever quest 92472"
+      },
       {
        "url": "https://www.wowhead.com/forever/quest=93461",
        "label": "Wowhead Forever quest 93461"
       },
       {
+       "url": "https://www.wowhead.com/forever/quest=92596",
+       "label": "Wowhead Forever quest 92596"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=94413",
+       "label": "Wowhead Forever quest 94413"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=92517",
+       "label": "Wowhead Forever quest 92517"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=93319",
+       "label": "Wowhead Forever quest 93319"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=92516",
+       "label": "Wowhead Forever quest 92516"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=93951",
+       "label": "Wowhead Forever quest 93951"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=92515",
+       "label": "Wowhead Forever quest 92515"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=92553",
+       "label": "Wowhead Forever quest 92553"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=93318",
+       "label": "Wowhead Forever quest 93318"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "profession",
+     "text": "There is no Engineering Camping 101 for the High Order.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/forever/quest=96638",
+       "label": "Wowhead Forever quest 96638"
+      },
+      {
        "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
        "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=96101",
+       "label": "Wowhead Forever quest 96101"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=96646",
+       "label": "Wowhead Forever quest 96646"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=97965",
+       "label": "Wowhead Forever quest 97965"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=92472",
+       "label": "Wowhead Forever quest 92472"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=93461",
+       "label": "Wowhead Forever quest 93461"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=92596",
+       "label": "Wowhead Forever quest 92596"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=94413",
+       "label": "Wowhead Forever quest 94413"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=92517",
+       "label": "Wowhead Forever quest 92517"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=93319",
+       "label": "Wowhead Forever quest 93319"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=92516",
+       "label": "Wowhead Forever quest 92516"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=93951",
+       "label": "Wowhead Forever quest 93951"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=92515",
+       "label": "Wowhead Forever quest 92515"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=92553",
+       "label": "Wowhead Forever quest 92553"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=93318",
+       "label": "Wowhead Forever quest 93318"
       }
      ],
      "verified": false
     }
    ],
    "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251903
+     ],
+     "name": "Rathiril Sunlance",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 45.0,
+      "y": 46.4
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251903",
+       "label": "Wowhead NPC 251903"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251903
+     ],
+     "name": "Rathiril Sunlance",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 45.0,
+      "y": 46.4
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251903",
+       "label": "Wowhead NPC 251903"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
     {
      "kind": "mobArea",
      "npcIds": [
@@ -529,273 +645,7 @@
       }
      ],
      "verified": false
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle-alliance:turnin-93461",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Welcome to Shen'dar Village to Constable Aonda; Accept The Criminal Element from Constable Aonda"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 45.7,
-      "y": 45.5,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
     },
-    {
-     "type": "turnin",
-     "questId": 93461,
-     "label": "Welcome to Shen'dar Village"
-    },
-    {
-     "type": "accept",
-     "questId": 92517,
-     "label": "The Criminal Element"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=93461",
-     "label": "Wowhead Forever quest 93461"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=92517",
-     "label": "Wowhead Forever quest 92517"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:accept-93319",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Pilfered Windstones from Teeri Wellwind; Accept Hippogryph Harassment from Teeri Wellwind"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 44.5,
-      "y": 45.0,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 93319,
-     "label": "Pilfered Windstones"
-    },
-    {
-     "type": "accept",
-     "questId": 92516,
-     "label": "Hippogryph Harassment"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=93319",
-     "label": "Wowhead Forever quest 93319"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=92516",
-     "label": "Wowhead Forever quest 92516"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:accept-93951",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept A Little Beauty from Taleen Shimmerthread"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 44.9,
-      "y": 44.3,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 93951,
-     "label": "A Little Beauty"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=93951",
-     "label": "Wowhead Forever quest 93951"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:accept-92515",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept The Problem With Prideclaws from Indari Sunseam"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 44.7,
-      "y": 44.5,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 92515,
-     "label": "The Problem With Prideclaws"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=92515",
-     "label": "Wowhead Forever quest 92515"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:complete-96646",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Learn Cooking from Zerril Softbreeze and turn in Camping 101: Cooking."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 43.9,
-      "y": 43.8,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 96646,
-     "objective": 1,
-     "label": "Camping 101: Cooking"
-    },
-    {
-     "type": "turnin",
-     "questId": 96646,
-     "label": "Camping 101: Cooking"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=96646",
-     "label": "Wowhead Forever quest 96646"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "pins": [
     {
      "kind": "mobArea",
      "npcIds": [
@@ -824,7 +674,7 @@
    ]
   },
   {
-   "id": "zephras-isle-alliance:accept-93318",
+   "id": "zephras-isle-alliance:082",
    "tags": {
     "label": "New in Forever"
    },
@@ -832,7 +682,28 @@
     {
      "segments": [
       {
-       "t": "Accept WANTED: Vulgara the Insatiable at the Bounty Available: Vulgara the Insatiable!"
+       "t": "Highlands west of the village (level 6-7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Prideclaws (level 5-6) until you have 10 Prideclaw Pelts, about 13 kills."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Galestriders (level 5-6) in the same field for 3 Small Eggs and 8 Strider Meat, about 12 kills. More stand a little further south-west."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 6 Windshaper Novice Seers (level 5-6) just south-west of the Prideclaws. They are casters: close in fast."
       }
      ]
     }
@@ -842,81 +713,40 @@
      "type": "goto",
      "at": {
       "mapId": 2521,
-      "x": 43.4,
-      "y": 45.8,
+      "x": 39.4,
+      "y": 44.0,
       "zone": "Zephras Isle",
       "exact": true
      }
     },
     {
-     "type": "accept",
-     "questId": 93318,
-     "label": "WANTED: Vulgara the Insatiable"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=93318",
-     "label": "Wowhead Forever quest 93318"
+     "type": "complete",
+     "questId": 92515,
+     "objective": 1,
+     "label": "The Problem With Prideclaws"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:trainer-3",
-   "tags": {},
-   "text": [
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 39.4,
+      "y": 42.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
     {
-     "segments": [
-      {
-       "t": "Train at your class trainer in Shen'dar Village if you have new ranks."
-      }
-     ]
-    }
-   ],
-   "actions": [
+     "type": "complete",
+     "questId": 92553,
+     "objective": 1,
+     "label": "Restocking the Larders"
+    },
     {
-     "type": "trainer",
-     "label": "Train at your class trainer in Shen'dar Village if you have new ranks."
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "zephras-isle-alliance:complete-94413",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete A Magical Affront: 6 Windshaper Novice Seer"
-      }
-     ]
-    }
-   ],
-   "actions": [
+     "type": "complete",
+     "questId": 92553,
+     "objective": 2,
+     "label": "Restocking the Larders"
+    },
     {
      "type": "goto",
      "at": {
@@ -935,39 +765,81 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=94413",
-     "label": "Wowhead Forever quest 94413"
+     "url": "https://www.wowhead.com/forever/quest=92515",
+     "label": "Wowhead Forever quest 92515"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92553",
+     "label": "Wowhead Forever quest 92553"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94413",
+     "label": "Wowhead Forever quest 94413"
     }
    ],
    "verified": false,
-   "tips": [
+   "pins": [
     {
-     "kind": "general",
-     "text": "The Novice Seers stand in the open highlands just west of the village. They are casters, so close the gap fast.",
+     "kind": "mobArea",
+     "npcIds": [
+      251245
+     ],
+     "name": "Prideclaw",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 42.6,
+      "y": 46.1
+     },
+     "radius": 7.8,
      "sources": [
       {
-       "url": "https://www.wowhead.com/forever/quest=94413",
-       "label": "Wowhead Forever quest 94413"
+       "url": "https://www.wowhead.com/classic/npc=251245",
+       "label": "Wowhead NPC 251245"
       },
       {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
       }
      ],
      "verified": false
-    }
-   ],
-   "pins": [
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      154,
+      199,
+      428,
+      1109,
+      1194,
+      1995
+     ],
+     "name": "Greater Fleshripper",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 47.4,
+      "y": 59.2
+     },
+     "radius": 8.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=154",
+       "label": "Wowhead NPC 154"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
     {
      "kind": "mobArea",
      "npcIds": [
@@ -996,7 +868,7 @@
    ]
   },
   {
-   "id": "zephras-isle-alliance:complete-92515",
+   "id": "zephras-isle-alliance:083",
    "tags": {
     "label": "New in Forever"
    },
@@ -1004,7 +876,35 @@
     {
      "segments": [
       {
-       "t": "Complete The Problem With Prideclaws: 10 Prideclaw Pelt"
+       "t": "Town stop 2, Shen'dar Village (level ~7). You pass it on the way north-east:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zerril Softbreeze (Zephras Isle, 43.9, 43.8): turn in Restocking the Larders."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Indari Sunseam (Zephras Isle, 44.7, 44.5): turn in The Problem With Prideclaws."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rathiril Sunlance (Zephras Isle, 45.0, 46.4): turn in A Magical Affront."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "If you have a primary profession, train it now and hand in its Camping 101."
       }
      ]
     }
@@ -1014,95 +914,32 @@
      "type": "goto",
      "at": {
       "mapId": 2521,
-      "x": 42.0,
-      "y": 51.0,
+      "x": 43.9,
+      "y": 43.8,
       "zone": "Zephras Isle",
       "exact": true
      }
     },
     {
-     "type": "complete",
-     "questId": 92515,
-     "objective": 1,
-     "label": "The Problem With Prideclaws"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=92515",
-     "label": "Wowhead Forever quest 92515"
+     "type": "turnin",
+     "questId": 92553,
+     "label": "Restocking the Larders"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 44.7,
+      "y": 44.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
     {
-     "kind": "general",
-     "text": "Prideclaws roam the whole highlands. Pick up pelts from here on whenever one is in your way; you don't need a dedicated loop.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=92515",
-       "label": "Wowhead Forever quest 92515"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      251245
-     ],
-     "name": "Prideclaw",
-     "mapId": 2521,
-     "zone": "Zephras Isle",
-     "center": {
-      "x": 40.7,
-      "y": 47.1
-     },
-     "radius": 7.3,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=251245",
-       "label": "Wowhead NPC 251245"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle-alliance:turnin-94413",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in A Magical Affront to Rathiril Sunlance"
-      }
-     ]
-    }
-   ],
-   "actions": [
+     "type": "turnin",
+     "questId": 92515,
+     "label": "The Problem With Prideclaws"
+    },
     {
      "type": "goto",
      "at": {
@@ -1120,24 +957,28 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=94413",
-     "label": "Wowhead Forever quest 94413"
+     "url": "https://www.wowhead.com/forever/quest=92553",
+     "label": "Wowhead Forever quest 92553"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92515",
+     "label": "Wowhead Forever quest 92515"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94413",
+     "label": "Wowhead Forever quest 94413"
     }
    ],
    "verified": false
   },
   {
-   "id": "zephras-isle-alliance:complete-92517",
+   "id": "zephras-isle-alliance:070",
    "tags": {
     "label": "New in Forever"
    },
@@ -1145,7 +986,21 @@
     {
      "segments": [
       {
-       "t": "Complete The Criminal Element: 10 Highlands Bandit, \"Badwind\" Bennic; Complete Pilfered Windstones: 10 Pilfered Windstone"
+       "t": "Bandit camp and Bandit Hideout, north-east (level 7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 10 Highlands Bandits and \"Badwind\" Bennic (inside the hideout, 50.6, 34.3)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pilfered Windstones drop from the same bandits: expect about 18 kills for all 10."
       }
      ]
     }
@@ -1174,6 +1029,16 @@
      "label": "The Criminal Element"
     },
     {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 48.8,
+      "y": 37.3,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
      "type": "complete",
      "questId": 93319,
      "objective": 1,
@@ -1181,10 +1046,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=92517",
@@ -1200,27 +1061,6 @@
     }
    ],
    "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Highlands Bandits camp north of Shen'dar. Badwind Bennic is at the far end of their camp and drops a windstone too.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=92517",
-       "label": "Wowhead Forever quest 92517"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/forever/quest=93319",
-       "label": "Wowhead Forever quest 93319"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -1258,10 +1098,10 @@
      "mapId": 2521,
      "zone": "Zephras Isle",
      "center": {
-      "x": 48.6,
-      "y": 37.7
+      "x": 48.8,
+      "y": 37.3
      },
-     "radius": 3.5,
+     "radius": 4.2,
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/npc=251918",
@@ -1277,7 +1117,7 @@
    ]
   },
   {
-   "id": "zephras-isle-alliance:turnin-92517",
+   "id": "zephras-isle-alliance:071",
    "tags": {
     "label": "New in Forever"
    },
@@ -1285,12 +1125,48 @@
     {
      "segments": [
       {
-       "t": "Turn in The Criminal Element to Constable Aonda; Turn in Pilfered Windstones to Teeri Wellwind; Accept Infiltrating the Cult from Constable Aonda"
+       "t": "Town stop 3, Shen'dar Village (level 7-8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Teeri Wellwind (Zephras Isle, 44.5, 45.0): turn in Pilfered Windstones."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Constable Aonda (Zephras Isle, 45.7, 45.5): turn in The Criminal Element. Accept Infiltrating the Cult."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sania Silverstream (Zephras Isle, 44.9, 45.5): turn in Infiltrating the Cult. Accept Falaath Village."
       }
      ]
     }
    ],
    "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 44.5,
+      "y": 45.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93319,
+     "label": "Pilfered Windstones"
+    },
     {
      "type": "goto",
      "at": {
@@ -1307,56 +1183,10 @@
      "label": "The Criminal Element"
     },
     {
-     "type": "turnin",
-     "questId": 93319,
-     "label": "Pilfered Windstones"
-    },
-    {
      "type": "accept",
      "questId": 93036,
      "label": "Infiltrating the Cult"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=92517",
-     "label": "Wowhead Forever quest 92517"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=93319",
-     "label": "Wowhead Forever quest 93319"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=93036",
-     "label": "Wowhead Forever quest 93036"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:turnin-93036",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Infiltrating the Cult to Sania Silverstream; Accept Falaath Village from Sania Silverstream"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1379,18 +1209,22 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=93036",
-     "label": "Wowhead Forever quest 93036"
+     "url": "https://www.wowhead.com/forever/quest=93319",
+     "label": "Wowhead Forever quest 93319"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92517",
+     "label": "Wowhead Forever quest 92517"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93036",
+     "label": "Wowhead Forever quest 93036"
     },
     {
      "url": "https://www.wowhead.com/forever/quest=92529",
@@ -1400,7 +1234,7 @@
    "verified": false
   },
   {
-   "id": "zephras-isle-alliance:complete-93318",
+   "id": "zephras-isle-alliance:079",
    "tags": {
     "label": "New in Forever"
    },
@@ -1408,7 +1242,28 @@
     {
      "segments": [
       {
-       "t": "Complete WANTED: Vulgara the Insatiable: Vulgara's Head"
+       "t": "South and south-west of the village (level 8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "On the way south: kill Vulgara the Insatiable (level 8, 42.7, 52.3) and take her head."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hippogryph nests: kill 8 Hippogryph Youths (38, 52), then further west 6 Hippogryph Protectors and the Hippogryph Matriarch (35.5, 54.2). Only one Matriarch is needed."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pick up 8 Hippogryph Down from the ground between the nests."
       }
      ]
     }
@@ -1429,84 +1284,7 @@
      "questId": 93318,
      "objective": 1,
      "label": "WANTED: Vulgara the Insatiable"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=93318",
-     "label": "Wowhead Forever quest 93318"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Vulgara the Insatiable is a single level 8 rare-style mob south of the village. Pull her alone.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=93318",
-       "label": "Wowhead Forever quest 93318"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      254589
-     ],
-     "name": "Vulgara the Insatiable",
-     "mapId": 2521,
-     "zone": "Zephras Isle",
-     "center": {
-      "x": 42.7,
-      "y": 52.8
-     },
-     "radius": 2.0,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=254589",
-       "label": "Wowhead NPC 254589"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle-alliance:complete-92516",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Hippogryph Harassment: 8 Hippogryph Youth, 6 Hippogryph Protector, Hippogryph Matriarch; Complete A Little Beauty: 8 Hippogryph Down"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1536,6 +1314,16 @@
      "label": "Hippogryph Harassment"
     },
     {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 36.1,
+      "y": 53.7,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
      "type": "complete",
      "questId": 93951,
      "objective": 1,
@@ -1543,18 +1331,18 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=92516",
-     "label": "Wowhead Forever quest 92516"
+     "url": "https://www.wowhead.com/forever/quest=93318",
+     "label": "Wowhead Forever quest 93318"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92516",
+     "label": "Wowhead Forever quest 92516"
     },
     {
      "url": "https://www.wowhead.com/forever/quest=93951",
@@ -1562,28 +1350,32 @@
     }
    ],
    "verified": false,
-   "tips": [
+   "pins": [
     {
-     "kind": "general",
-     "text": "Hippogryph Down feathers lie on the ground among the nests. The Matriarch stands at the west end of the area.",
+     "kind": "mobArea",
+     "npcIds": [
+      254589
+     ],
+     "name": "Vulgara the Insatiable",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 42.7,
+      "y": 52.8
+     },
+     "radius": 2.0,
      "sources": [
       {
-       "url": "https://www.wowhead.com/forever/quest=92516",
-       "label": "Wowhead Forever quest 92516"
+       "url": "https://www.wowhead.com/classic/npc=254589",
+       "label": "Wowhead NPC 254589"
       },
       {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/forever/quest=93951",
-       "label": "Wowhead Forever quest 93951"
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
       }
      ],
      "verified": false
-    }
-   ],
-   "pins": [
+    },
     {
      "kind": "mobArea",
      "npcIds": [
@@ -1614,7 +1406,7 @@
    ]
   },
   {
-   "id": "zephras-isle-alliance:turnin-92529",
+   "id": "zephras-isle-alliance:090",
    "tags": {
     "label": "New in Forever"
    },
@@ -1622,7 +1414,21 @@
     {
      "segments": [
       {
-       "t": "Turn in Falaath Village to Missionary Jasaan; Accept Among the Faithful from Missionary Jasaan"
+       "t": "Falaath Village, on the way back (level 8). It saves a second trip out here:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Missionary Jasaan (Zephras Isle, 46.9, 56.2): turn in Falaath Village. Accept Among the Faithful."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Search the village with the Mark of Akir up: the wardrobe north-east of Jasaan (48.9, 53.9) finishes Among the Faithful."
       }
      ]
     }
@@ -1647,44 +1453,7 @@
      "type": "accept",
      "questId": 92528,
      "label": "Among the Faithful"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=92529",
-     "label": "Wowhead Forever quest 92529"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=92528",
-     "label": "Wowhead Forever quest 92528"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:complete-92528",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Among the Faithful: Wardrobe"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1703,38 +1472,21 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=92528",
-     "label": "Wowhead Forever quest 92528"
+     "url": "https://www.wowhead.com/forever/quest=92529",
+     "label": "Wowhead Forever quest 92529"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92528",
+     "label": "Wowhead Forever quest 92528"
     }
    ],
    "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Walk through Falaath Village with the Mark of Akir up; the cult leaves you alone. Inspect the wardrobe in the house.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=92528",
-       "label": "Wowhead Forever quest 92528"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -1764,7 +1516,7 @@
    ]
   },
   {
-   "id": "zephras-isle-alliance:turnin-93951",
+   "id": "zephras-isle-alliance:086",
    "tags": {
     "label": "New in Forever"
    },
@@ -1772,7 +1524,42 @@
     {
      "segments": [
       {
-       "t": "Turn in A Little Beauty to Taleen Shimmerthread"
+       "t": "Town stop 4, Shen'dar Village (level 8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Taleen Shimmerthread (Zephras Isle, 44.9, 44.3): turn in A Little Beauty."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Teeri Wellwind (Zephras Isle, 44.5, 45.0): turn in Hippogryph Harassment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Constable Aonda (Zephras Isle, 45.7, 45.5): turn in Among the Faithful. Accept Havoc in the Highlands, The Western Watch."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Danarii Bellowveil (Zephras Isle, 45.2, 45.2): turn in WANTED: Vulgara the Insatiable. Accept Stolen Supplies."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Naleeia Tattermend: turn in Camping 101: First Aid once your First Aid is 20."
       }
      ]
     }
@@ -1792,40 +1579,7 @@
      "type": "turnin",
      "questId": 93951,
      "label": "A Little Beauty"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=93951",
-     "label": "Wowhead Forever quest 93951"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:turnin-92516",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Hippogryph Harassment to Teeri Wellwind"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1840,136 +1594,7 @@
      "type": "turnin",
      "questId": 92516,
      "label": "Hippogryph Harassment"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=92516",
-     "label": "Wowhead Forever quest 92516"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:turnin-93318",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in WANTED: Vulgara the Insatiable to Danarii Bellowveil"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 45.2,
-      "y": 45.2,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 93318,
-     "label": "WANTED: Vulgara the Insatiable"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=93318",
-     "label": "Wowhead Forever quest 93318"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:turnin-92515",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Problem With Prideclaws to Indari Sunseam"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 44.7,
-      "y": 44.5,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 92515,
-     "label": "The Problem With Prideclaws"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=92515",
-     "label": "Wowhead Forever quest 92515"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:turnin-92528",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Among the Faithful to Constable Aonda; Accept Havoc in the Highlands from Constable Aonda; Accept The Western Watch from Constable Aonda"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1994,48 +1619,7 @@
      "type": "accept",
      "questId": 93926,
      "label": "The Western Watch"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=92528",
-     "label": "Wowhead Forever quest 92528"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=92550",
-     "label": "Wowhead Forever quest 92550"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=93926",
-     "label": "Wowhead Forever quest 93926"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:accept-92551",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Stolen Supplies from Danarii Bellowveil"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -2047,51 +1631,136 @@
      }
     },
     {
+     "type": "turnin",
+     "questId": 93318,
+     "label": "WANTED: Vulgara the Insatiable"
+    },
+    {
      "type": "accept",
      "questId": 92551,
      "label": "Stolen Supplies"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.1,
+      "y": 46.3,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 97965,
+     "objective": 1,
+     "label": "Camping 101: First Aid"
+    },
+    {
+     "type": "turnin",
+     "questId": 97965,
+     "label": "Camping 101: First Aid"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93951",
+     "label": "Wowhead Forever quest 93951"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92516",
+     "label": "Wowhead Forever quest 92516"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92528",
+     "label": "Wowhead Forever quest 92528"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92550",
+     "label": "Wowhead Forever quest 92550"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93926",
+     "label": "Wowhead Forever quest 93926"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93318",
+     "label": "Wowhead Forever quest 93318"
+    },
     {
      "url": "https://www.wowhead.com/forever/quest=92551",
      "label": "Wowhead Forever quest 92551"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+     "url": "https://www.wowhead.com/forever/quest=97965",
+     "label": "Wowhead Forever quest 97965"
     }
    ],
-   "verified": false
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      257018
+     ],
+     "name": "Naleeia Tattermend",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 43.1,
+      "y": 46.3
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=257018",
+       "label": "Wowhead NPC 257018"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
   },
   {
-   "id": "zephras-isle-alliance:trainer-4",
-   "tags": {},
+   "id": "zephras-isle-alliance:fishing-shendar",
+   "tags": {
+    "optional": true
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Train before going back into Falaath."
+       "t": "Optional, 270 XP for about 7 minutes (about 40 XP/min, far below killing): Fenn Fairweather (45.0, 48.4) trains Fishing. Raan's Camping 101: Fishing finishes at Fishing 20, at Windsong Lake."
       }
      ]
     }
    ],
    "actions": [
     {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 45.0,
+      "y": 48.4,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
      "type": "trainer",
-     "label": "Train before going back into Falaath."
+     "label": "Optional, 270 XP for about 7 minutes (about 40 XP/min, far below killing): Fenn Fairweather (45.0, 48.4) trains Fishing. Raan's Camping 101: Fishing finishes at Fishing 20, at Windsong Lake."
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
@@ -2101,7 +1770,7 @@
    "verified": true
   },
   {
-   "id": "zephras-isle-alliance:complete-92550",
+   "id": "zephras-isle-alliance:097",
    "tags": {
     "label": "New in Forever"
    },
@@ -2109,7 +1778,21 @@
     {
      "segments": [
       {
-       "t": "Complete Havoc in the Highlands: 6 Al'Aketh Stormcaller, 4 Living Lightning; Complete Stolen Supplies: 10 Stolen Shen'dar Supplies"
+       "t": "Falaath Village ruins (level 8-9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 6 Al'Aketh Stormcallers and 4 Living Lightning, and take the head of Commander Cyclas (east edge, 50.4, 57.0)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stolen Shen'dar Supplies drop from the same Stormcallers: about 19 kills for all 10."
       }
      ]
     }
@@ -2139,16 +1822,28 @@
     },
     {
      "type": "complete",
+     "questId": 92550,
+     "objective": 3,
+     "label": "Havoc in the Highlands"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 47.9,
+      "y": 56.7,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
      "questId": 92551,
      "objective": 1,
      "label": "Stolen Supplies"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=92550",
@@ -2164,42 +1859,22 @@
     }
    ],
    "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "This time the cult is hostile. The Stolen Supplies drop from the Stormcallers you kill for Havoc in the Highlands.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=92550",
-       "label": "Wowhead Forever quest 92550"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/forever/quest=92551",
-       "label": "Wowhead Forever quest 92551"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
      "npcIds": [
       252068,
-      251662
+      251662,
+      251966
      ],
      "name": "Al'Aketh Stormcaller",
      "mapId": 2521,
      "zone": "Zephras Isle",
      "center": {
-      "x": 49.0,
-      "y": 53.9
+      "x": 49.4,
+      "y": 54.9
      },
-     "radius": 2.0,
+     "radius": 2.2,
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/npc=252068",
@@ -2224,10 +1899,10 @@
      "mapId": 2521,
      "zone": "Zephras Isle",
      "center": {
-      "x": 64.8,
-      "y": 64.0
+      "x": 64.9,
+      "y": 64.8
      },
-     "radius": 9.1,
+     "radius": 5.8,
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/npc=252068",
@@ -2243,7 +1918,7 @@
    ]
   },
   {
-   "id": "zephras-isle-alliance:complete-92550-2",
+   "id": "zephras-isle-alliance:095",
    "tags": {
     "label": "New in Forever"
    },
@@ -2251,100 +1926,21 @@
     {
      "segments": [
       {
-       "t": "Complete Havoc in the Highlands: Commander Cyclas's Head"
+       "t": "Western watchtower, south-west (level 9):"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 50.4,
-      "y": 57.0,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
     },
-    {
-     "type": "complete",
-     "questId": 92550,
-     "objective": 3,
-     "label": "Havoc in the Highlands"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=92550",
-     "label": "Wowhead Forever quest 92550"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Commander Cyclas waits at the south end of the village. Clear around him first.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=92550",
-       "label": "Wowhead Forever quest 92550"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      251966
-     ],
-     "name": "Commander Cyclas",
-     "mapId": 2521,
-     "zone": "Zephras Isle",
-     "center": {
-      "x": 50.4,
-      "y": 57.0
-     },
-     "radius": 2.0,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=251966",
-       "label": "Wowhead NPC 251966"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle-alliance:complete-93926",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
     {
      "segments": [
       {
-       "t": "Complete The Western Watch: Peacekeeper Vaaniel; Turn in The Western Watch to Peacekeeper Vaaniel; Accept A Last Request from Peacekeeper Vaaniel"
+       "t": "Peacekeeper Vaaniel (42.3, 62.0): turn in The Western Watch, accept A Last Request."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Read the Bloody Note by the dead peacekeeper, kill Skypriest Aanders at the West Pylon Watchtower (41.1, 64.1) and loot the feather and the signet from the bodies there."
       }
      ]
     }
@@ -2375,13 +1971,43 @@
      "type": "accept",
      "questId": 93927,
      "label": "A Last Request"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 41.4,
+      "y": 63.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93927,
+     "objective": 1,
+     "label": "A Last Request"
+    },
+    {
+     "type": "complete",
+     "questId": 93927,
+     "objective": 2,
+     "label": "A Last Request"
+    },
+    {
+     "type": "complete",
+     "questId": 93927,
+     "objective": 3,
+     "label": "A Last Request"
+    },
+    {
+     "type": "complete",
+     "questId": 93927,
+     "objective": 4,
+     "label": "A Last Request"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/forever/quest=93926",
@@ -2422,93 +2048,7 @@
       }
      ],
      "verified": false
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle-alliance:complete-93927",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete A Last Request: Skypriest Aanders, Bloody Note, Raani's Lucky Feather, Shadowsong Family Signet"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 41.4,
-      "y": 63.5,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
     },
-    {
-     "type": "complete",
-     "questId": 93927,
-     "objective": 1,
-     "label": "A Last Request"
-    },
-    {
-     "type": "complete",
-     "questId": 93927,
-     "objective": 2,
-     "label": "A Last Request"
-    },
-    {
-     "type": "complete",
-     "questId": 93927,
-     "objective": 3,
-     "label": "A Last Request"
-    },
-    {
-     "type": "complete",
-     "questId": 93927,
-     "objective": 4,
-     "label": "A Last Request"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=93927",
-     "label": "Wowhead Forever quest 93927"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Kill Skypriest Aanders by the tower, then loot the note and the two keepsakes from the bodies around it.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=93927",
-       "label": "Wowhead Forever quest 93927"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
     {
      "kind": "mobArea",
      "npcIds": [
@@ -2537,7 +2077,7 @@
    ]
   },
   {
-   "id": "zephras-isle-alliance:turnin-92551",
+   "id": "zephras-isle-alliance:098",
    "tags": {
     "label": "New in Forever"
    },
@@ -2545,7 +2085,28 @@
     {
      "segments": [
       {
-       "t": "Turn in Stolen Supplies to Danarii Bellowveil"
+       "t": "Town stop 5, Shen'dar Village (level 9). Last stop in Shen'dar:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Danarii Bellowveil (Zephras Isle, 45.2, 45.2): turn in Stolen Supplies."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Constable Aonda (Zephras Isle, 45.7, 45.5): turn in Havoc in the Highlands, A Last Request. Accept To Valanaar, Deliver the Signet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "There is no flight path on the island. The walk east to Valanaar is long: sell and drink up first."
       }
      ]
     }
@@ -2565,40 +2126,7 @@
      "type": "turnin",
      "questId": 92551,
      "label": "Stolen Supplies"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=92551",
-     "label": "Wowhead Forever quest 92551"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:turnin-92550",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Havoc in the Highlands to Constable Aonda; Turn in A Last Request to Constable Aonda; Accept To Valanaar from Constable Aonda; Accept Deliver the Signet from Constable Aonda"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -2631,18 +2159,18 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=92550",
-     "label": "Wowhead Forever quest 92550"
+     "url": "https://www.wowhead.com/forever/quest=92551",
+     "label": "Wowhead Forever quest 92551"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92550",
+     "label": "Wowhead Forever quest 92550"
     },
     {
      "url": "https://www.wowhead.com/forever/quest=93927",
@@ -2658,150 +2186,6 @@
     }
    ],
    "verified": false
-  },
-  {
-   "id": "zephras-isle-alliance:complete-97965",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Camping 101: First Aid: Naleeia Tattermend; Turn in Camping 101: First Aid to Naleeia Tattermend"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2521,
-      "x": 43.1,
-      "y": 46.3,
-      "zone": "Zephras Isle",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 97965,
-     "objective": 1,
-     "label": "Camping 101: First Aid"
-    },
-    {
-     "type": "turnin",
-     "questId": 97965,
-     "label": "Camping 101: First Aid"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=97965",
-     "label": "Wowhead Forever quest 97965"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "profession",
-     "text": "Hand this in at Naleeia Tattermend once your First Aid is high enough; skip it if you are not there yet.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=97965",
-       "label": "Wowhead Forever quest 97965"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      257018
-     ],
-     "name": "Naleeia Tattermend",
-     "mapId": 2521,
-     "zone": "Zephras Isle",
-     "center": {
-      "x": 43.1,
-      "y": 46.3
-     },
-     "radius": 2.0,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=257018",
-       "label": "Wowhead NPC 257018"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "zephras-isle-alliance:trainer-5",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Last training in Shen'dar. Valanaar has every trainer from here on."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "trainer",
-     "label": "Last training in Shen'dar. Valanaar has every trainer from here on."
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "The run to Valanaar is long. Use it to drink up and sell; there is no flight path on the island.",
-     "routes": [
-      "speedrun"
-     ],
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
   }
  ]
 }

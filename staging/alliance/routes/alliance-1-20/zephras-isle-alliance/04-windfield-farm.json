@@ -1,0 +1,642 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "zephras-isle-alliance",
+ "title": "Windfield farm",
+ "steps": [
+  {
+   "id": "zephras-isle-alliance:overlook-stones",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Overlook Standing Stones (48, 69), south-west of the Shriekling Den: use the Index Esoteria on the Windstone Formations."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 47.6,
+      "y": 68.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92840,
+     "objective": 1,
+     "label": "Catching Wind"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92840",
+     "label": "Wowhead Forever quest 92840"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:122",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Windfield Orchard: find Aamelia Windfield at her house (46.7, 81.9), turn in Blood Tithe, accept Make Yourself Useful, Ornery Ornery Galestriders and Flutterfly Dust."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Aamelia moves between her house and the edge of the field (47.5, 78.5). Look in both spots on later hand-ins."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 46.7,
+      "y": 82.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92679,
+     "objective": 1,
+     "label": "Blood Tithe"
+    },
+    {
+     "type": "turnin",
+     "questId": 92679,
+     "label": "Blood Tithe"
+    },
+    {
+     "type": "accept",
+     "questId": 92682,
+     "label": "Make Yourself Useful"
+    },
+    {
+     "type": "accept",
+     "questId": 92684,
+     "label": "Ornery Ornery Galestriders"
+    },
+    {
+     "type": "accept",
+     "questId": 92683,
+     "label": "Flutterfly Dust"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92679",
+     "label": "Wowhead Forever quest 92679"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92682",
+     "label": "Wowhead Forever quest 92682"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92684",
+     "label": "Wowhead Forever quest 92684"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92683",
+     "label": "Wowhead Forever quest 92683"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252800
+     ],
+     "name": "Aamelia Windfield",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 46.7,
+      "y": 82.0
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252800",
+       "label": "Wowhead NPC 252800"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:124",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orchard field (46-48.6, 77-80), level 10:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pick up 10 Ripe Stormapples under the trees and kill 5 Hungry Bandits (level 8-9) among them."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Grab 5 Flutterfly Dust from the ground on the north side of the field (47-48.6, 77-79.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Malfunctioning Cyclone Construct (48.9, 78.2): accept What Is My Purpose? and hand it to Aamelia at the field edge."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "All of this took about 6 minutes in the Horde playtest."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 48.1,
+      "y": 80.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92682,
+     "objective": 1,
+     "label": "Make Yourself Useful"
+    },
+    {
+     "type": "complete",
+     "questId": 92682,
+     "objective": 2,
+     "label": "Make Yourself Useful"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 50.3,
+      "y": 78.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92683,
+     "objective": 1,
+     "label": "Flutterfly Dust"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 48.9,
+      "y": 78.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92698,
+     "label": "What Is My Purpose?"
+    },
+    {
+     "type": "turnin",
+     "questId": 92698,
+     "label": "What Is My Purpose?"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92682",
+     "label": "Wowhead Forever quest 92682"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92683",
+     "label": "Wowhead Forever quest 92683"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92698",
+     "label": "Wowhead Forever quest 92698"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252802
+     ],
+     "name": "Hungry Bandit",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 48.1,
+      "y": 80.8
+     },
+     "radius": 6.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252802",
+       "label": "Wowhead NPC 252802"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:127",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Galestrider field east of the orchard (49-53, 78-82.5): kill Ornery Galestriders (level 8-9) for 7 Lowlands Galestrider Tenderloins."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Low drop rate: about 19 kills and 11 minutes. They give about 67 XP each at 10, so the time is not lost."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 50.5,
+      "y": 80.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92684,
+     "objective": 1,
+     "label": "Ornery Ornery Galestriders"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92684",
+     "label": "Wowhead Forever quest 92684"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251707
+     ],
+     "name": "Ornery Galestrider",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 52.0,
+      "y": 77.3
+     },
+     "radius": 7.4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251707",
+       "label": "Wowhead NPC 251707"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:125",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Aamelia Windfield: turn in Make Yourself Useful, Flutterfly Dust and Ornery Ornery Galestriders (boots, bracers or pants). Accept The Hills Have Eyes."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 46.7,
+      "y": 82.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92682,
+     "label": "Make Yourself Useful"
+    },
+    {
+     "type": "turnin",
+     "questId": 92683,
+     "label": "Flutterfly Dust"
+    },
+    {
+     "type": "turnin",
+     "questId": 92684,
+     "label": "Ornery Ornery Galestriders"
+    },
+    {
+     "type": "accept",
+     "questId": 92685,
+     "label": "The Hills Have Eyes"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92682",
+     "label": "Wowhead Forever quest 92682"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92683",
+     "label": "Wowhead Forever quest 92683"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92684",
+     "label": "Wowhead Forever quest 92684"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92685",
+     "label": "Wowhead Forever quest 92685"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:135",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Bandit camp north-west of the orchard (45-50, 74-77): kill Bandit Highwaymen (level 8-9) for 7 Blood-Stained Bandit Masks, about 10 kills."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 47.5,
+      "y": 75.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92685,
+     "objective": 1,
+     "label": "The Hills Have Eyes"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92685",
+     "label": "Wowhead Forever quest 92685"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252820
+     ],
+     "name": "Bandit Highwayman",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 48.6,
+      "y": 75.8
+     },
+     "radius": 6.3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252820",
+       "label": "Wowhead NPC 252820"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:136",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Aamelia Windfield: turn in The Hills Have Eyes, accept Standing Our Ground and talk to her. Follow her to the field edge for the stand against Ferauu the Bludgeon, turn it in and accept Deliver the News."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 46.7,
+      "y": 82.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92685,
+     "label": "The Hills Have Eyes"
+    },
+    {
+     "type": "accept",
+     "questId": 92693,
+     "label": "Standing Our Ground"
+    },
+    {
+     "type": "complete",
+     "questId": 92693,
+     "objective": 1,
+     "label": "Standing Our Ground"
+    },
+    {
+     "type": "complete",
+     "questId": 92693,
+     "objective": 2,
+     "label": "Standing Our Ground"
+    },
+    {
+     "type": "turnin",
+     "questId": 92693,
+     "label": "Standing Our Ground"
+    },
+    {
+     "type": "accept",
+     "questId": 92703,
+     "label": "Deliver the News"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92685",
+     "label": "Wowhead Forever quest 92685"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92693",
+     "label": "Wowhead Forever quest 92693"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92703",
+     "label": "Wowhead Forever quest 92703"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252800,
+      252863
+     ],
+     "name": "Aamelia Windfield",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 48.2,
+      "y": 77.5
+     },
+     "radius": 4.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252800",
+       "label": "Wowhead NPC 252800"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  }
+ ]
+}

@@ -147,12 +147,18 @@ may be a list of lines. The old `@s` suffix (speedrun only) drops the step; `@b`
 
 ## Pack chain
 
-| Race | Balanced | Notes |
-|---|---|---|
-| Human | `elwynn-1-12` → `westfall-12-17` → `redridge-17-20` | Hall of Thanes (dungeons on) via the Deeprun Tram from Westfall |
-| Dwarf, Gnome | `dunmorogh-1-12` → `lochmodan-12-17` → `redridge-17-20` | Hall of Thanes under Ironforge |
-| Night Elf | `teldrassil-1-12` → `darkshore-12-17` → `redridge-17-20` | Forever Auberdine → Stormwind boat; Ashenvale named as the Kalimdor alternative |
-| Skyborne (High Order) | `zephras-isle-alliance` (1-13) → `westfall-12-17` → `redridge-17-20` | exits via the Valanaar Skycutter to Dalaran, then Stormwind |
+The route decision and the hand-over contract are in [research/ROUTE_PLAN.md](research/ROUTE_PLAN.md); each pack
+has a plan note `research/<pack>-plan.md`.
+
+| Start (races) | 1-12/14 | 12-16 | Meets |
+|---|---|---|---|
+| `elwynn-1-12` (Human) | Elwynn → bridge into Westfall | `westfall-12-16` from Furlbrow's camp | Stormwind, flight from Sentinel Hill |
+| `zephras-isle-alliance` (Skyborne) | Zephras Isle (Horde route + Alliance swaps), skycutter → Dalaran → portal → Stormwind | `westfall-12-16` from Sentinel Hill at 14 | Stormwind, flight from Sentinel Hill |
+| `dunmorogh-1-12` (Dwarf, Gnome) | Dun Morogh → Ironforge | `lochmodan-12-16`, Hall of Thanes optional | Stormwind, Deeprun Tram |
+| `teldrassil-1-12` (Night Elf) | Teldrassil → Rut'theran | `darkshore-12-16` | Stormwind, Auberdine ship |
+
+Everyone meets at **Town stop 1 in Stormwind at level 16** and plays `redridge-16-20` (Redridge, a short Darkshire
+visit at 19-20, Deadmines as dungeon lines), which ends at a Lakeshire town stop at 20, hearth in Lakeshire.
 
 ## Going live (later, not done)
 
@@ -162,21 +168,23 @@ the packs can move to `research/routes/`, that build (and `web/scripts/xp-sim.ts
 validated with the real site build in a scratch worktree, with the Alliance data swapped in:
 `bash staging/alliance/tools/validate.sh`.
 
-## Status (last validation)
+## Status (last validation, 1 Dec 2026)
 
-All 8 packs pass the site data build (schema, prerequisite, duplicate turn-in and breadcrumb checks). The site's
-XP sim (worst case: no rested XP, no food, dungeons off) gives these exit levels:
+`python3 -I staging/alliance/tools/build_pack.py --all`: 0 problems except one, explained in
+`research/elwynn-1-12-plan.md` (Elwynn's last top-off is ~43 kills, the limit is ~40).
+`bash staging/alliance/tools/validate.sh` builds each start's line with the real site build: all four pass
+(schema, prerequisites, one turn-in per quest per line). The site's XP sim (worst case, optional steps out) gives:
 
-| Pack | Balanced | Speedrun |
+| Pack | Builder walk | Site sim (enters at the pack's first level) |
 |---|---|---|
-| elwynn-1-12 | 12.44 | 12.00 |
-| dunmorogh-1-12 | 12.80 | 12.00 |
-| teldrassil-1-12 | 12.96 | 12.56 |
-| zephras-isle-alliance | 14.32 | 13.04 |
-| westfall-12-17 | 17.21 | 17.21 |
-| lochmodan-12-17 | 17.27 | 17.15 |
-| darkshore-12-17 | 17.48 | 17.50 |
-| redridge-17-20 | 20.12 | 20.00 |
+| elwynn-1-12 | 12.0 | 12.19 |
+| dunmorogh-1-12 | 12.29 | 12.59 |
+| teldrassil-1-12 | 12.28 | 13.03 |
+| zephras-isle-alliance | 14.0-14.1 | 14.44 |
+| westfall-12-16 | 16.0 (Elwynn), 16.35 (Zephras) | 15.82 (entered at 12.0) |
+| lochmodan-12-16 | 16.20 | 16.40 |
+| darkshore-12-16 | 16.52 | 16.82 |
+| redridge-16-20 | 20.0 every start | 20.00 |
 
-Nothing has been playtested. Forever-new quests are `verified: false`. See the authors' data doubts in
-`research/data-doubts.md`.
+Nothing has been playtested. Forever-new quests are `verified: false`. Open questions for an in-game test are at
+the end of every plan note and research file; data doubts are in `research/data-doubts.md`.

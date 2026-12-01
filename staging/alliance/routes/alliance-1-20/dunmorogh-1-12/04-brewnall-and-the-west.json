@@ -4,13 +4,102 @@
  "title": "Brewnall Village, Gnomeregan and Frostmane Hold",
  "steps": [
   {
+   "id": "dunmorogh-1-12:accept-287",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 14, Kharanos on the way west (level ~8)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senir Whitebeard (Dun Morogh, 46.7, 53.8): accept Frostmane Hold."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Razzle Sprysprocket (Dun Morogh, 45.9, 49.4): accept Operation Recombobulation."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then follow the road west past the Grizzled Den to Tundra MacGrann's camp."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 46.7,
+      "y": 53.8,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 287,
+     "label": "Frostmane Hold"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 45.9,
+      "y": 49.4,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 412,
+     "label": "Operation Recombobulation"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=287",
+     "label": "Wowhead Classic quest 287"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=412",
+     "label": "Wowhead Classic quest 412"
+    }
+   ],
+   "verified": true
+  },
+  {
    "id": "dunmorogh-1-12:accept-312",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Accept Tundra MacGrann's Stolen Stash from Tundra MacGrann"
+       "t": "Town stop 15, Tundra MacGrann's camp (level ~8.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tundra MacGrann (Dun Morogh, 34.6, 51.6): accept Tundra MacGrann's Stolen Stash."
       }
      ]
     }
@@ -33,10 +122,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=312",
@@ -51,7 +136,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Tundra MacGrann camps on the road west of Kharanos. His meat locker is in Old Icebeard's cave, which you pass on the way back.",
+     "text": "His meat locker is in Old Icebeard's cave, which you pass on the way back east.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=312",
@@ -68,12 +153,35 @@
   },
   {
    "id": "dunmorogh-1-12:turnin-318",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "In Brewnall Village, turn in Evershine to Rejold Barleybrew and accept A Favor for Evershine and The Perfect Stout"
+       "t": "Town stop 16, Brewnall Village (level ~8.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rejold Barleybrew (Dun Morogh, 30.2, 45.7): turn in Evershine. Accept A Favor for Evershine, The Perfect Stout."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marleth Barleybrew (Dun Morogh, 30.2, 45.5): accept Bitter Rivals."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gretta Ganter (Dun Morogh, 31.5, 44.6): accept Frosthowl."
       }
      ]
     }
@@ -103,46 +211,7 @@
      "type": "accept",
      "questId": 315,
      "label": "The Perfect Stout"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=318",
-     "label": "Wowhead Classic quest 318"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=319",
-     "label": "Wowhead Classic quest 319"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=315",
-     "label": "Wowhead Classic quest 315"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "dunmorogh-1-12:accept-310",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Bitter Rivals from Marleth Barleybrew"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -157,40 +226,7 @@
      "type": "accept",
      "questId": 310,
      "label": "Bitter Rivals"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=310",
-     "label": "Wowhead Classic quest 310"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "dunmorogh-1-12:accept-98326",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Frosthowl from Gretta Ganter"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -208,38 +244,33 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=98326",
-     "label": "Wowhead Forever quest 98326"
+     "url": "https://www.wowhead.com/classic/quest=318",
+     "label": "Wowhead Classic quest 318"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=319",
+     "label": "Wowhead Classic quest 319"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=315",
+     "label": "Wowhead Classic quest 315"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=310",
+     "label": "Wowhead Classic quest 310"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98326",
+     "label": "Wowhead Forever quest 98326"
     }
    ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "New in Forever. Frosthowl is a named wolf near the Grizzled Den, so you get it on the way back east.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=98326",
-       "label": "Wowhead Forever quest 98326"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": false
   },
   {
    "id": "dunmorogh-1-12:complete-315",
@@ -248,7 +279,21 @@
     {
      "segments": [
       {
-       "t": "Complete The Perfect Stout: 6 Shimmerweed"
+       "t": "Field trip, Shimmer Ridge and the Gnomeregan entrance (level ~9)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Loot Shimmerweed baskets and kill Frostmane Seers (level 8-9) on Shimmer Ridge for 6 Shimmerweed"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Leper Gnomes (level 8-10) outside Gnomeregan for 8 Restabilization Cogs and 8 Gyromechanic Gears"
       }
      ]
     }
@@ -269,13 +314,31 @@
      "questId": 315,
      "objective": 1,
      "label": "The Perfect Stout"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 26.2,
+      "y": 39.5,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 412,
+     "objective": 1,
+     "label": "Operation Recombobulation"
+    },
+    {
+     "type": "complete",
+     "questId": 412,
+     "objective": 2,
+     "label": "Operation Recombobulation"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=315",
@@ -284,13 +347,17 @@
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=412",
+     "label": "Wowhead Classic quest 412"
     }
    ],
    "verified": true,
    "tips": [
     {
      "kind": "general",
-     "text": "Shimmer Ridge is the hill northeast of Brewnall. Loot the Shimmerweed baskets and kill the Frostmane Seers; both give weed.",
+     "text": "Gibblewilt (level 11) is a rare Leper Gnome with better odds. Skip him if he comes with friends.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=315",
@@ -299,6 +366,10 @@
       {
        "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
        "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=412",
+       "label": "Wowhead Classic quest 412"
       }
      ],
      "verified": false
@@ -329,79 +400,7 @@
       }
      ],
      "verified": true
-    }
-   ]
-  },
-  {
-   "id": "dunmorogh-1-12:complete-412",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Operation Recombobulation: 8 Restabilization Cog, 8 Gyromechanic Gear"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1426,
-      "x": 26.2,
-      "y": 39.5,
-      "zone": "Dun Morogh",
-      "exact": true
-     }
     },
-    {
-     "type": "complete",
-     "questId": 412,
-     "objective": 1,
-     "label": "Operation Recombobulation"
-    },
-    {
-     "type": "complete",
-     "questId": 412,
-     "objective": 2,
-     "label": "Operation Recombobulation"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=412",
-     "label": "Wowhead Classic quest 412"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Leper Gnomes wander outside the Gnomeregan entrance. Both parts drop from them; Gibblewilt is a named one with better odds.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=412",
-       "label": "Wowhead Classic quest 412"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
     {
      "kind": "mobArea",
      "npcIds": [
@@ -437,7 +436,7 @@
     {
      "segments": [
       {
-       "t": "Complete Frostmane Hold: 5 Frostmane Headhunter"
+       "t": "Kill 5 Frostmane Headhunters (level 8-9) at Frostmane Hold, the troll cave southwest of Brewnall"
       }
      ]
     }
@@ -461,10 +460,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=287",
@@ -479,7 +474,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "Frostmane Hold is the troll cave southwest of Brewnall. The Headhunters throw axes, so fight them at the entrance instead of inside.",
+     "text": "They throw axes, so fight them at the entrance instead of inside.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=287",
@@ -530,7 +525,28 @@
     {
      "segments": [
       {
-       "t": "Complete Frosthowl: Sack of Fish"
+       "t": "Field trip, between Brewnall and the Grizzled Den (level ~9.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Frosthowl (level 9), a named wolf near the Grizzled Den, for the Sack of Fish"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 6 Ice Claw Bears, 8 Elder Crag Boars and 8 Snow Leopards (level 7-8) on the open ground"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Loot MacGrann's Meat Locker in Old Icebeard's cave"
       }
      ]
     }
@@ -551,65 +567,7 @@
      "questId": 98326,
      "objective": 1,
      "label": "Frosthowl"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=98326",
-     "label": "Wowhead Forever quest 98326"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      271587
-     ],
-     "name": "Frosthowl",
-     "mapId": 1426,
-     "zone": "Dun Morogh",
-     "center": {
-      "x": 39.3,
-      "y": 48.8
-     },
-     "radius": 2.0,
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=271587",
-       "label": "Wowhead NPC 271587"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "dunmorogh-1-12:complete-319",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete A Favor for Evershine: 6 Ice Claw Bear, 8 Elder Crag Boar, 8 Snow Leopard"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -637,32 +595,52 @@
      "questId": 319,
      "objective": 3,
      "label": "A Favor for Evershine"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1426,
+      "x": 38.5,
+      "y": 53.9,
+      "zone": "Dun Morogh",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 312,
+     "objective": 1,
+     "label": "Tundra MacGrann's Stolen Stash"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=98326",
+     "label": "Wowhead Forever quest 98326"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
     {
      "url": "https://www.wowhead.com/classic/quest=319",
      "label": "Wowhead Classic quest 319"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+     "url": "https://www.wowhead.com/classic/quest=312",
+     "label": "Wowhead Classic quest 312"
     }
    ],
-   "verified": true,
+   "verified": false,
    "tips": [
     {
-     "kind": "general",
-     "text": "Ice Claw Bears, Elder Crag Boars and Snow Leopards share the open ground between the Grizzled Den and Kharanos.",
+     "kind": "elite",
+     "text": "Old Icebeard is an elite level 11 wendigo asleep beside the locker. Pull the Wendigos one by one and loot the locker without touching him.",
      "sources": [
       {
-       "url": "https://www.wowhead.com/classic/quest=319",
-       "label": "Wowhead Classic quest 319"
+       "url": "https://www.wowhead.com/classic/quest=312",
+       "label": "Wowhead Classic quest 312"
       },
       {
        "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
@@ -673,6 +651,31 @@
     }
    ],
    "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      271587
+     ],
+     "name": "Frosthowl",
+     "mapId": 1426,
+     "zone": "Dun Morogh",
+     "center": {
+      "x": 39.3,
+      "y": 48.8
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=271587",
+       "label": "Wowhead NPC 271587"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
     {
      "kind": "mobArea",
      "npcIds": [
@@ -703,77 +706,13 @@
    ]
   },
   {
-   "id": "dunmorogh-1-12:complete-312",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Tundra MacGrann's Stolen Stash: MacGrann's Dried Meats"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1426,
-      "x": 38.5,
-      "y": 53.9,
-      "zone": "Dun Morogh",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 312,
-     "objective": 1,
-     "label": "Tundra MacGrann's Stolen Stash"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=312",
-     "label": "Wowhead Classic quest 312"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Old Icebeard's cave is just east of Tundra's camp. Old Icebeard himself is level 11, so pull the Wendigos one by one and grab the locker without waking him if you can.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=312",
-       "label": "Wowhead Classic quest 312"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
    "id": "dunmorogh-1-12:turnin-312",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Walk back west to Tundra MacGrann and turn in his stash"
+       "t": "Tundra MacGrann (Dun Morogh, 34.6, 51.6): turn in Tundra MacGrann's Stolen Stash."
       }
      ]
     }
@@ -796,10 +735,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=312",
@@ -819,7 +754,28 @@
     {
      "segments": [
       {
-       "t": "Go down into the Thunderbrew Distillery basement in Kharanos and swap the barrel: turn in Bitter Rivals and accept Return to Marleth"
+       "t": "Town stop 17, Kharanos (level ~10)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Unguarded Thunder Ale Barrel (Thunderbrew Distillery basement): swap the barrels. Turn in Bitter Rivals, accept Return to Marleth."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senir Whitebeard (Dun Morogh, 46.7, 53.8): turn in Frostmane Hold."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Razzle Sprysprocket (Dun Morogh, 45.9, 49.4): turn in Operation Recombobulation."
       }
      ]
     }
@@ -844,63 +800,7 @@
      "type": "accept",
      "questId": 311,
      "label": "Return to Marleth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=310",
-     "label": "Wowhead Classic quest 310"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=311",
-     "label": "Wowhead Classic quest 311"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Jarven guards the barrel. Talk to him first and buy him a Thunder Ale from the innkeeper, or he will not move.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=310",
-       "label": "Wowhead Classic quest 310"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=311",
-       "label": "Wowhead Classic quest 311"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "dunmorogh-1-12:turnin-287",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Frostmane Hold to Senir Whitebeard"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -915,38 +815,7 @@
      "type": "turnin",
      "questId": 287,
      "label": "Frostmane Hold"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=287",
-     "label": "Wowhead Classic quest 287"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "dunmorogh-1-12:turnin-412",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Operation Recombobulation to Razzle Sprysprocket"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -964,21 +833,58 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=412",
-     "label": "Wowhead Classic quest 412"
+     "url": "https://www.wowhead.com/classic/quest=310",
+     "label": "Wowhead Classic quest 310"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=311",
+     "label": "Wowhead Classic quest 311"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=287",
+     "label": "Wowhead Classic quest 287"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=412",
+     "label": "Wowhead Classic quest 412"
     }
    ],
-   "verified": true
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Jarven guards the barrel. Talk to him and buy him a Thunder Ale from the innkeeper, or he will not move.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=310",
+       "label": "Wowhead Classic quest 310"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=311",
+       "label": "Wowhead Classic quest 311"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=287",
+       "label": "Wowhead Classic quest 287"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=412",
+       "label": "Wowhead Classic quest 412"
+      }
+     ],
+     "verified": false
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,648 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "redridge-16-20",
+ "title": "Duskwood detour",
+ "steps": [
+  {
+   "id": "redridge-16-20:darkshire-stop-1",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 13, Darkshire (level ~19.4)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Felicia Maline (Duskwood, 77.5, 44.3): Darkshire flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elaine Carevin (Duskwood, 75.3, 48.8): accept Raven Hill, Deliveries to Sven."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sirra Von'Indi (Duskwood, 72.6, 47.6): accept The Valor Family."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 77.5,
+      "y": 44.3,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Felicia Maline (Duskwood, 77.5, 44.3): Darkshire flight path."
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 75.3,
+      "y": 48.8,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 163,
+     "label": "Raven Hill"
+    },
+    {
+     "type": "accept",
+     "questId": 164,
+     "label": "Deliveries to Sven"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 72.6,
+      "y": 47.6,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96139,
+     "label": "The Valor Family"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=2409",
+     "label": "Wowhead NPC 2409"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=163",
+     "label": "Wowhead Classic quest 163"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=164",
+     "label": "Wowhead Classic quest 164"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96139",
+     "label": "Wowhead Forever quest 96139"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 2409,
+     "name": "Felicia Maline",
+     "at": {
+      "mapId": 1431,
+      "zone": "Duskwood",
+      "x": 77.5,
+      "y": 44.3
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=2409",
+       "label": "Wowhead NPC 2409"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:west-duskwood",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, western Duskwood (level ~19.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Watcher Dodds (Duskwood, 45.1, 67.0): accept Eight-Legged Menaces."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pygmy Venom Web Spiders (18-19) in the woods north-west of Dodds (33, 36): 15."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jitters (Duskwood, 18.4, 56.4): turn in Raven Hill. Accept Jitters' Growling Gut."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Raven Hill, beside Jitters (21, 56): search the Memory of Valor for the Raven Hill Tome."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sven Yorgen (Duskwood, 7.8, 34.1): turn in Deliveries to Sven."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lars (Duskwood, 7.7, 33.2): accept Wolves at Our Heels."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Starving Dire Wolves (19-20) east of Lars (36, 24): 12, and one Rabid Dire Wolf (20-21) further south (28, 31)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lars (Duskwood, 7.7, 33.2): turn in Wolves at Our Heels."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Watcher Dodds (Duskwood, 45.1, 67.0): turn in Eight-Legged Menaces."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 45.1,
+      "y": 67.0,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 245,
+     "label": "Eight-Legged Menaces"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 10.5,
+      "y": 57.6,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 245,
+     "objective": 1,
+     "label": "Eight-Legged Menaces"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 18.4,
+      "y": 56.4,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 163,
+     "label": "Raven Hill"
+    },
+    {
+     "type": "accept",
+     "questId": 5,
+     "label": "Jitters' Growling Gut"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 21.1,
+      "y": 55.6,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96139,
+     "objective": 1,
+     "label": "The Valor Family"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 7.8,
+      "y": 34.1,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 164,
+     "label": "Deliveries to Sven"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 7.7,
+      "y": 33.2,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 226,
+     "label": "Wolves at Our Heels"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 16.0,
+      "y": 27.7,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 226,
+     "objective": 1,
+     "label": "Wolves at Our Heels"
+    },
+    {
+     "type": "complete",
+     "questId": 226,
+     "objective": 2,
+     "label": "Wolves at Our Heels"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 7.7,
+      "y": 33.2,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 226,
+     "label": "Wolves at Our Heels"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 45.1,
+      "y": 67.0,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 245,
+     "label": "Eight-Legged Menaces"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=245",
+     "label": "Wowhead Classic quest 245"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=163",
+     "label": "Wowhead Classic quest 163"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5",
+     "label": "Wowhead Classic quest 5"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96139",
+     "label": "Wowhead Forever quest 96139"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=164",
+     "label": "Wowhead Classic quest 164"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=226",
+     "label": "Wowhead Classic quest 226"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Sven's next quests need level 20 and lead deep into Duskwood: leave them for the next guide.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=245",
+       "label": "Wowhead Classic quest 245"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=163",
+       "label": "Wowhead Classic quest 163"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=5",
+       "label": "Wowhead Classic quest 5"
+      },
+      {
+       "url": "https://www.wowhead.com/forever/quest=96139",
+       "label": "Wowhead Forever quest 96139"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=164",
+       "label": "Wowhead Classic quest 164"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=226",
+       "label": "Wowhead Classic quest 226"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      539
+     ],
+     "name": "Pygmy Venom Web Spider",
+     "mapId": 1431,
+     "zone": "Duskwood",
+     "center": {
+      "x": 10.5,
+      "y": 57.6
+     },
+     "radius": 5.2,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=539",
+       "label": "Wowhead NPC 539"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      213,
+      565
+     ],
+     "name": "Starving Dire Wolf",
+     "mapId": 1431,
+     "zone": "Duskwood",
+     "center": {
+      "x": 16.0,
+      "y": 27.7
+     },
+     "radius": 7.4,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=213",
+       "label": "Wowhead NPC 213"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:darkshire-stop-2",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 14, Darkshire (level ~19.8)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chef Grual (Duskwood, 73.8, 43.5): turn in Jitters' Growling Gut."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sirra Von'Indi (Duskwood, 72.6, 47.6): turn in The Valor Family."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chef Grual offers Dusky Crab Cakes next: leave it, the spiders are back in the west."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 73.8,
+      "y": 43.5,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5,
+     "label": "Jitters' Growling Gut"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 72.6,
+      "y": 47.6,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96139,
+     "label": "The Valor Family"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=5",
+     "label": "Wowhead Classic quest 5"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96139",
+     "label": "Wowhead Forever quest 96139"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "redridge-16-20:fly-2409",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Fly Darkshire → Lakeshire (Felicia Maline)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1431,
+      "x": 77.5,
+      "y": 44.3,
+      "zone": "Duskwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly Darkshire → Lakeshire (Felicia Maline)."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=2409",
+     "label": "Wowhead NPC 2409"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 2409,
+     "name": "Felicia Maline",
+     "at": {
+      "mapId": 1431,
+      "zone": "Duskwood",
+      "x": 77.5,
+      "y": 44.3
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=2409",
+       "label": "Wowhead NPC 2409"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

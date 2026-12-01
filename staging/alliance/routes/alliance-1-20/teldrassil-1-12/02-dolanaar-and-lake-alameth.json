@@ -5,12 +5,112 @@
  "steps": [
   {
    "id": "teldrassil-1-12:turnin-2159",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Dolanaar Delivery to Innkeeper Keldamyr"
+       "t": "Town stop 6, Dolanaar (level ~5.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Keldamyr (Teldrassil, 55.6, 59.8): turn in Dolanaar Delivery."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Set your hearthstone at Innkeeper Keldamyr"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Corithras Moonrage (Teldrassil, 56.1, 61.7): turn in Crown of the Earth. Accept Crown of the Earth."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Syral Bladeleaf (Teldrassil, 56.1, 57.7): accept Denalan's Earth."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Athridas Bearmantle (Teldrassil, 56.0, 57.3): accept A Troubling Breeze."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tallonkai Swiftroot (Teldrassil, 55.6, 57.0): accept The Emerald Dreamcatcher, Twisted Hatred."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Aldia (Teldrassil, 55.5, 57.1): accept Soft Saber Pelts."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lyreena Duskblade (Teldrassil, 57.6, 56.6): turn in The Adventurer. Accept The Great Outdoors."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete The Great Outdoors: Basic Campfire, Basic Campfire"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lyreena Duskblade (Teldrassil, 57.6, 56.6): turn in The Great Outdoors. Accept Camping 101: Cooking."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Camping 101: Cooking: Zarrin; Turn in Camping 101: Cooking to Zarrin"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dolanaar is your hub for the rest of Teldrassil."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Twisted Hatred (Lord Melenas in Fel Rock) waits for the western loop at level 8."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Camping 101 has one quest per profession and you may take only one. Cooking is the cheapest, since Zarrin stands in Dolanaar; take another if you plan that profession."
       }
      ]
     }
@@ -30,55 +130,7 @@
      "type": "turnin",
      "questId": 2159,
      "label": "Dolanaar Delivery"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=2159",
-     "label": "Wowhead Classic quest 2159"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Dolanaar is your hub for the rest of Teldrassil.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=2159",
-       "label": "Wowhead Classic quest 2159"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:home-6736",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Set your hearthstone at the Dolanaar inn"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -91,64 +143,8 @@
     },
     {
      "type": "home",
-     "label": "Set your hearthstone at the Dolanaar inn"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/npc=6736",
-     "label": "Wowhead NPC 6736"
+     "label": "Set your hearthstone at Innkeeper Keldamyr"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-     "label": "QuestieDB Forever NPC data (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "pins": [
-    {
-     "kind": "npc",
-     "npcId": 6736,
-     "name": "Innkeeper Keldamyr",
-     "at": {
-      "mapId": 1438,
-      "zone": "Teldrassil",
-      "x": 55.6,
-      "y": 59.8
-     },
-     "service": "innkeeper",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/npc=6736",
-       "label": "Wowhead NPC 6736"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
-       "label": "QuestieDB Forever NPC data (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:turnin-928",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Crown of the Earth to Corithras Moonrage; Accept Crown of the Earth from Corithras Moonrage"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -168,100 +164,7 @@
      "type": "accept",
      "questId": 929,
      "label": "Crown of the Earth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=928",
-     "label": "Wowhead Classic quest 928"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=929",
-     "label": "Wowhead Classic quest 929"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "teldrassil-1-12:turnin-5622",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in In Favor of Elune to Laurna Morninglight; Accept Garments of the Moon from Laurna Morninglight"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 55.6,
-      "y": 56.8,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 5622,
-     "label": "In Favor of Elune"
-    },
-    {
-     "type": "accept",
-     "questId": 5621,
-     "label": "Garments of the Moon"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "classes": [
-    "Priest"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=5622",
-     "label": "Wowhead Classic quest 5622"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=5621",
-     "label": "Wowhead Classic quest 5621"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "teldrassil-1-12:accept-997",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Denalan's Earth from Syral Bladeleaf"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -276,38 +179,7 @@
      "type": "accept",
      "questId": 997,
      "label": "Denalan's Earth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=997",
-     "label": "Wowhead Classic quest 997"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "teldrassil-1-12:accept-475",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept A Troubling Breeze from Athridas Bearmantle"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -322,38 +194,7 @@
      "type": "accept",
      "questId": 475,
      "label": "A Troubling Breeze"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=475",
-     "label": "Wowhead Classic quest 475"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "teldrassil-1-12:accept-2438",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept The Emerald Dreamcatcher from Tallonkai Swiftroot; Accept Twisted Hatred from Tallonkai Swiftroot"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -373,65 +214,7 @@
      "type": "accept",
      "questId": 932,
      "label": "Twisted Hatred"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=2438",
-     "label": "Wowhead Classic quest 2438"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=932",
-     "label": "Wowhead Classic quest 932"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Twisted Hatred needs Lord Melenas in Fel Rock, north of Dolanaar. Keep it for the western loop at level 8.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=2438",
-       "label": "Wowhead Classic quest 2438"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=932",
-       "label": "Wowhead Classic quest 932"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:accept-87288",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Soft Saber Pelts from Aldia"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -446,57 +229,7 @@
      "type": "accept",
      "questId": 87288,
      "label": "Soft Saber Pelts"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=87288",
-     "label": "Wowhead Forever quest 87288"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Forever quest from Aldia. The pelts come off the Nightsabers right outside Dolanaar.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/forever/quest=87288",
-       "label": "Wowhead Forever quest 87288"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:turnin-96630",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Adventurer to Lyreena Duskblade; Accept The Great Outdoors from Lyreena Duskblade"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -516,61 +249,7 @@
      "type": "accept",
      "questId": 96606,
      "label": "The Great Outdoors"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=96630",
-     "label": "Wowhead Forever quest 96630"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=96606",
-     "label": "Wowhead Forever quest 96606"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Lyreena teaches you Camping. Build the campfire right next to her.",
-     "sources": [
-      {
-       "url": "https://news.blizzard.com/en-us/article/24301516/gather-around-the-campfire-in-world-of-warcraft-forever",
-       "label": "Blizzard: Gather around the campfire"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-96606",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete The Great Outdoors: Basic Campfire, Basic Campfire"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -592,40 +271,7 @@
      "questId": 96606,
      "objective": 2,
      "label": "The Great Outdoors"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=96606",
-     "label": "Wowhead Forever quest 96606"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "teldrassil-1-12:turnin-96606",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Great Outdoors to Lyreena Duskblade; Accept Camping 101: Cooking from Lyreena Duskblade"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -645,76 +291,7 @@
      "type": "accept",
      "questId": 96634,
      "label": "Camping 101: Cooking"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/forever/quest=96606",
-     "label": "Wowhead Forever quest 96606"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/forever/quest=96634",
-     "label": "Wowhead Forever quest 96634"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Camping 101 has one quest per profession and you can only take one. Cooking is the shortest, since Zarrin is in Dolanaar; pick another if you plan that profession.",
-     "sources": [
-      {
-       "url": "https://news.blizzard.com/en-us/article/24301516/gather-around-the-campfire-in-world-of-warcraft-forever",
-       "label": "Blizzard: Gather around the campfire"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "profession",
-     "text": "Forever: every profession unlocks a camp feature at skill 20, and Cooking gives the Basic Campfire at skill 1.",
-     "sources": [
-      {
-       "url": "https://news.blizzard.com/en-us/article/24301516/gather-around-the-campfire-in-world-of-warcraft-forever",
-       "label": "Blizzard: Gather around the campfire"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-96634",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Talk to Zarrin, the cook in Dolanaar, and turn in Camping 101: Cooking"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -738,22 +315,89 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=96634",
-     "label": "Wowhead Forever quest 96634"
+     "url": "https://www.wowhead.com/classic/quest=2159",
+     "label": "Wowhead Classic quest 2159"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=6736",
+     "label": "Wowhead NPC 6736"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=928",
+     "label": "Wowhead Classic quest 928"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=929",
+     "label": "Wowhead Classic quest 929"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=997",
+     "label": "Wowhead Classic quest 997"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=475",
+     "label": "Wowhead Classic quest 475"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2438",
+     "label": "Wowhead Classic quest 2438"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=932",
+     "label": "Wowhead Classic quest 932"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=87288",
+     "label": "Wowhead Forever quest 87288"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96630",
+     "label": "Wowhead Forever quest 96630"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96606",
+     "label": "Wowhead Forever quest 96606"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96634",
+     "label": "Wowhead Forever quest 96634"
     }
    ],
    "verified": false,
    "pins": [
+    {
+     "kind": "npc",
+     "npcId": 6736,
+     "name": "Innkeeper Keldamyr",
+     "at": {
+      "mapId": 1438,
+      "zone": "Teldrassil",
+      "x": 55.6,
+      "y": 59.8
+     },
+     "service": "innkeeper",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=6736",
+       "label": "Wowhead NPC 6736"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
     {
      "kind": "mobArea",
      "npcIds": [
@@ -782,13 +426,118 @@
    ]
   },
   {
-   "id": "teldrassil-1-12:accept-488",
+   "id": "teldrassil-1-12:turnin-5622",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Accept Zenn's Bidding from Zenn Foulhoof"
+       "t": "Laurna Morninglight (Teldrassil, 55.6, 56.8): turn in In Favor of Elune. Accept Garments of the Moon."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 55.6,
+      "y": 56.8,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5622,
+     "label": "In Favor of Elune"
+    },
+    {
+     "type": "accept",
+     "questId": 5621,
+     "label": "Garments of the Moon"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Priest"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=5622",
+     "label": "Wowhead Classic quest 5622"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5621",
+     "label": "Wowhead Classic quest 5621"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Sentinel Shaya is south of Dolanaar: heal her with Lesser Heal (Rank 2), then buff her with Power Word: Fortitude.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=5622",
+       "label": "Wowhead Classic quest 5622"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=5621",
+       "label": "Wowhead Classic quest 5621"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "teldrassil-1-12:accept-488",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip: the woods east of Dolanaar (level 6-7)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zenn Foulhoof (Teldrassil, 60.4, 56.2): accept Zenn's Bidding."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Zenn's Bidding: 3 Nightsaber Fang, 3 Strigid Owl Feather, Webwood Spider Silk"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Soft Saber Pelts: 6 Soft Nightsaber Pelt"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nightsabers, Strigid Owls and Webwood Lurkers all live between Dolanaar and the road east. The pelts are new in Forever."
       }
      ]
     }
@@ -808,57 +557,7 @@
      "type": "accept",
      "questId": 488,
      "label": "Zenn's Bidding"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=488",
-     "label": "Wowhead Classic quest 488"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Zenn waits just east of the village. Every fang, feather and silk comes from mobs around Dolanaar.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=488",
-       "label": "Wowhead Classic quest 488"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-488",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Zenn's Bidding: 3 Nightsaber Fang, 3 Strigid Owl Feather, Webwood Spider Silk; Complete Soft Saber Pelts: 6 Soft Nightsaber Pelt"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -888,6 +587,16 @@
      "label": "Zenn's Bidding"
     },
     {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 52.4,
+      "y": 59.5,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
      "type": "complete",
      "questId": 87288,
      "objective": 1,
@@ -895,10 +604,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=488",
@@ -914,27 +619,6 @@
     }
    ],
    "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Nightsabers, Strigid Owls and Webwood Lurkers all live in the woods between Dolanaar and the road east.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=488",
-       "label": "Wowhead Classic quest 488"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/forever/quest=87288",
-       "label": "Wowhead Forever quest 87288"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -975,10 +659,10 @@
      "mapId": 1438,
      "zone": "Teldrassil",
      "center": {
-      "x": 59.4,
-      "y": 59.9
+      "x": 52.4,
+      "y": 59.5
      },
-     "radius": 7.2,
+     "radius": 7.5,
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/npc=2042",
@@ -1024,10 +708,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Priest"
    ],
@@ -1042,23 +722,6 @@
     }
    ],
    "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Sentinel Shaya is south of Dolanaar. Heal her with Lesser Heal (Rank 2), then buff her with Power Word: Fortitude.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=5621",
-       "label": "Wowhead Classic quest 5621"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -1094,7 +757,35 @@
     {
      "segments": [
       {
-       "t": "Turn in A Troubling Breeze to Gaerolas Talvethren; Accept Gnarlpine Corruption from Gaerolas Talvethren"
+       "t": "Field trip: Starbreeze Village (level 7)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gaerolas Talvethren (Teldrassil, 66.3, 58.5): turn in A Troubling Breeze. Accept Gnarlpine Corruption."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Crown of the Earth: Filled Jade Phial"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete The Emerald Dreamcatcher: Emerald Dreamcatcher"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Gnarlpine here hit harder than the wildlife: pull one at a time. The moonwell is at the west edge of the village, the dresser in the house at the far east end."
       }
      ]
     }
@@ -1119,63 +810,7 @@
      "type": "accept",
      "questId": 476,
      "label": "Gnarlpine Corruption"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=475",
-     "label": "Wowhead Classic quest 475"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=476",
-     "label": "Wowhead Classic quest 476"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Gaerolas hides in a hut in Starbreeze Village, east of Dolanaar. The Gnarlpine there hit harder than the wildlife, so pull one at a time.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=475",
-       "label": "Wowhead Classic quest 475"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=476",
-       "label": "Wowhead Classic quest 476"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-929",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Crown of the Earth: Filled Jade Phial"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1191,55 +826,7 @@
      "questId": 929,
      "objective": 1,
      "label": "Crown of the Earth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=929",
-     "label": "Wowhead Classic quest 929"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The Starbreeze moonwell is at the west edge of the village.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=929",
-       "label": "Wowhead Classic quest 929"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-2438",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete The Emerald Dreamcatcher: Emerald Dreamcatcher"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1258,47 +845,89 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/classic/quest=2438",
-     "label": "Wowhead Classic quest 2438"
+     "url": "https://www.wowhead.com/classic/quest=475",
+     "label": "Wowhead Classic quest 475"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=476",
+     "label": "Wowhead Classic quest 476"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=929",
+     "label": "Wowhead Classic quest 929"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2438",
+     "label": "Wowhead Classic quest 2438"
     }
    ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Tallonkai's Dresser is in the house at the far east end of Starbreeze.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=2438",
-       "label": "Wowhead Classic quest 2438"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": true
   },
   {
    "id": "teldrassil-1-12:turnin-488",
-   "tags": {},
+   "tags": {
+    "label": "New in Forever"
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Zenn's Bidding to Zenn Foulhoof; Accept Seek Redemption! from Sentinel Kyra Starsong"
+       "t": "Town stop 7, Dolanaar (level ~7.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zenn Foulhoof (Teldrassil, 60.4, 56.2): turn in Zenn's Bidding."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sentinel Kyra Starsong (Teldrassil, 56.0, 59.5): accept Seek Redemption!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Corithras Moonrage (Teldrassil, 56.1, 61.7): turn in Crown of the Earth. Accept Crown of the Earth."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Athridas Bearmantle (Teldrassil, 56.0, 57.3): turn in Gnarlpine Corruption. Accept The Relics of Wakening."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tallonkai Swiftroot (Teldrassil, 55.6, 57.0): turn in The Emerald Dreamcatcher. Accept Ferocitas the Dream Eater."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Aldia (Teldrassil, 55.5, 57.1): turn in Soft Saber Pelts."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zenn waits just east of the village. Seek Redemption's Fel Cones lie under the trees by Lake Al'Ameth; do them with Denalan's quests."
       }
      ]
     }
@@ -1320,66 +949,20 @@
      "label": "Zenn's Bidding"
     },
     {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 56.0,
+      "y": 59.5,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
      "type": "accept",
      "questId": 489,
      "label": "Seek Redemption!"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=488",
-     "label": "Wowhead Classic quest 488"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=489",
-     "label": "Wowhead Classic quest 489"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Zenn is on your way back to Dolanaar. Fel Cones fall near the trees south of Dolanaar, by Lake Al'Ameth.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=488",
-       "label": "Wowhead Classic quest 488"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=489",
-       "label": "Wowhead Classic quest 489"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:turnin-929",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Crown of the Earth to Corithras Moonrage; Accept Crown of the Earth from Corithras Moonrage"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1399,42 +982,7 @@
      "type": "accept",
      "questId": 933,
      "label": "Crown of the Earth"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=929",
-     "label": "Wowhead Classic quest 929"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=933",
-     "label": "Wowhead Classic quest 933"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "teldrassil-1-12:turnin-476",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Gnarlpine Corruption to Athridas Bearmantle; Accept The Relics of Wakening from Athridas Bearmantle"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1454,42 +1002,7 @@
      "type": "accept",
      "questId": 483,
      "label": "The Relics of Wakening"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=476",
-     "label": "Wowhead Classic quest 476"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=483",
-     "label": "Wowhead Classic quest 483"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "teldrassil-1-12:turnin-2438",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in The Emerald Dreamcatcher to Tallonkai Swiftroot"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1504,86 +1017,12 @@
      "type": "turnin",
      "questId": 2438,
      "label": "The Emerald Dreamcatcher"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=2438",
-     "label": "Wowhead Classic quest 2438"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "teldrassil-1-12:accept-2459",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept Ferocitas the Dream Eater from Tallonkai Swiftroot"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 55.6,
-      "y": 57.0,
-      "zone": "Teldrassil",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 2459,
      "label": "Ferocitas the Dream Eater"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=2459",
-     "label": "Wowhead Classic quest 2459"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "teldrassil-1-12:turnin-87288",
-   "tags": {
-    "label": "New in Forever"
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Soft Saber Pelts to Aldia"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1601,18 +1040,46 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
-     "url": "https://www.wowhead.com/forever/quest=87288",
-     "label": "Wowhead Forever quest 87288"
+     "url": "https://www.wowhead.com/classic/quest=488",
+     "label": "Wowhead Classic quest 488"
     },
     {
      "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=489",
+     "label": "Wowhead Classic quest 489"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=929",
+     "label": "Wowhead Classic quest 929"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=933",
+     "label": "Wowhead Classic quest 933"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=476",
+     "label": "Wowhead Classic quest 476"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=483",
+     "label": "Wowhead Classic quest 483"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2438",
+     "label": "Wowhead Classic quest 2438"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2459",
+     "label": "Wowhead Classic quest 2459"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=87288",
+     "label": "Wowhead Forever quest 87288"
     }
    ],
    "verified": false
@@ -1624,7 +1091,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Garments of the Moon to Laurna Morninglight"
+       "t": "Laurna Morninglight (Teldrassil, 55.6, 56.8): turn in Garments of the Moon."
       }
      ]
     }
@@ -1647,10 +1114,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "classes": [
     "Priest"
    ],
@@ -1703,10 +1166,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=2459",
@@ -1721,25 +1180,7 @@
    "tips": [
     {
      "kind": "general",
-     "text": "The Gnarlpine Mystics camp north of Starbreeze Village. One of them carries the jewel.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=2459",
-       "label": "Wowhead Classic quest 2459"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "speed",
-     "text": "Speedrun: the mystics are a short run from Starbreeze and the quest pays well. Pick up Gnarlpine kills on the way.",
-     "routes": [
-      "speedrun"
-     ],
+     "text": "The Gnarlpine Mystics camp north of Starbreeze Village; one of them carries the jewel.",
      "sources": [
       {
        "url": "https://www.wowhead.com/classic/quest=2459",
@@ -1788,7 +1229,7 @@
     {
      "segments": [
       {
-       "t": "Turn in Ferocitas the Dream Eater to Tallonkai Swiftroot"
+       "t": "Tallonkai Swiftroot (Teldrassil, 55.6, 57.0): turn in Ferocitas the Dream Eater."
       }
      ]
     }
@@ -1811,10 +1252,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=2459",
@@ -1834,7 +1271,49 @@
     {
      "segments": [
       {
-       "t": "Turn in Denalan's Earth to Denalan; Accept Timberling Seeds from Denalan; Accept Timberling Sprouts from Denalan"
+       "t": "Field trip: Lake Al'Ameth (level 8)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Denalan (Teldrassil, 60.9, 68.5): turn in Denalan's Earth. Accept Timberling Seeds, Timberling Sprouts."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Timberling Seeds: 8 Timberling Seed"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Timberling Sprouts: 12 Timberling Sprout"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Complete Seek Redemption!: 3 Fel Cone"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Denalan (Teldrassil, 60.9, 68.5): turn in Timberling Seeds, Timberling Sprouts. Accept Rellian Greenspyre."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Timberlings walk the shore and drop the seeds; the sprouts are small plants west of the lake. Fel Cones lie under the trees north-west of the lake."
       }
      ]
     }
@@ -1864,13 +1343,82 @@
      "type": "accept",
      "questId": 919,
      "label": "Timberling Sprouts"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 57.8,
+      "y": 67.8,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 918,
+     "objective": 1,
+     "label": "Timberling Seeds"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 57.3,
+      "y": 68.7,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 919,
+     "objective": 1,
+     "label": "Timberling Sprouts"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 55.2,
+      "y": 64.5,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 489,
+     "objective": 1,
+     "label": "Seek Redemption!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1438,
+      "x": 60.9,
+      "y": 68.5,
+      "zone": "Teldrassil",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 918,
+     "label": "Timberling Seeds"
+    },
+    {
+     "type": "turnin",
+     "questId": 919,
+     "label": "Timberling Sprouts"
+    },
+    {
+     "type": "accept",
+     "questId": 922,
+     "label": "Rellian Greenspyre"
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=997",
@@ -1887,98 +1435,17 @@
     {
      "url": "https://www.wowhead.com/classic/quest=919",
      "label": "Wowhead Classic quest 919"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=489",
+     "label": "Wowhead Classic quest 489"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=922",
+     "label": "Wowhead Classic quest 922"
     }
    ],
    "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Denalan tends his planters on the south shore of Lake Al'Ameth.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=997",
-       "label": "Wowhead Classic quest 997"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=918",
-       "label": "Wowhead Classic quest 918"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=919",
-       "label": "Wowhead Classic quest 919"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-918",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Timberling Seeds: 8 Timberling Seed"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 57.8,
-      "y": 67.8,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 918,
-     "objective": 1,
-     "label": "Timberling Seeds"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=918",
-     "label": "Wowhead Classic quest 918"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Timberlings walk the shore around the lake. Kill them for seeds and pick up sprouts in the same loop.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=918",
-       "label": "Wowhead Classic quest 918"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "pins": [
     {
      "kind": "mobArea",
@@ -2013,205 +1480,13 @@
    ]
   },
   {
-   "id": "teldrassil-1-12:complete-919",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Timberling Sprouts: 12 Timberling Sprout"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 57.3,
-      "y": 68.7,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 919,
-     "objective": 1,
-     "label": "Timberling Sprouts"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=919",
-     "label": "Wowhead Classic quest 919"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Timberling Sprouts are small plants on the ground west of the lake.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=919",
-       "label": "Wowhead Classic quest 919"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:complete-489",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete Seek Redemption!: 3 Fel Cone"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 55.2,
-      "y": 64.5,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 489,
-     "objective": 1,
-     "label": "Seek Redemption!"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=489",
-     "label": "Wowhead Classic quest 489"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Fel Cones lie under the trees north-west of the lake, toward Dolanaar.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=489",
-       "label": "Wowhead Classic quest 489"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "teldrassil-1-12:turnin-918",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in Timberling Seeds to Denalan; Turn in Timberling Sprouts to Denalan; Accept Rellian Greenspyre from Denalan"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1438,
-      "x": 60.9,
-      "y": 68.5,
-      "zone": "Teldrassil",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 918,
-     "label": "Timberling Seeds"
-    },
-    {
-     "type": "turnin",
-     "questId": 919,
-     "label": "Timberling Sprouts"
-    },
-    {
-     "type": "accept",
-     "questId": 922,
-     "label": "Rellian Greenspyre"
-    }
-   ],
-   "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=918",
-     "label": "Wowhead Classic quest 918"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=919",
-     "label": "Wowhead Classic quest 919"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=922",
-     "label": "Wowhead Classic quest 922"
-    }
-   ],
-   "verified": true
-  },
-  {
    "id": "teldrassil-1-12:turnin-489",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in Seek Redemption! to Zenn Foulhoof"
+       "t": "Zenn Foulhoof (Teldrassil, 60.4, 56.2): turn in Seek Redemption!."
       }
      ]
     }
@@ -2234,10 +1509,6 @@
     }
    ],
    "conditions": [],
-   "routes": [
-    "balanced",
-    "speedrun"
-   ],
    "sources": [
     {
      "url": "https://www.wowhead.com/classic/quest=489",
@@ -2248,24 +1519,7 @@
      "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
     }
    ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Zenn is a short run north, just east of Dolanaar.",
-     "sources": [
-      {
-       "url": "https://www.wowhead.com/classic/quest=489",
-       "label": "Wowhead Classic quest 489"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
-       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": true
   }
  ]
 }

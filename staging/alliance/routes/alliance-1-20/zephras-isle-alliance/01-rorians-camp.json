@@ -1,0 +1,1690 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "zephras-isle-alliance",
+ "title": "Rorian's camp",
+ "steps": [
+  {
+   "id": "zephras-isle-alliance:001",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Thendal Grove (level 1). Take everything here before going out:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ailee Farheart (Zephras Isle, 42.8, 23.4): accept Coming of Age."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rorian the Dayseeker (Zephras Isle, 42.0, 23.5): turn in Coming of Age. Accept Harmony in Balance."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elatrell Featherlight (Zephras Isle, 43.4, 24.8): accept Infestation Investigation."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.8,
+      "y": 23.4,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92460,
+     "label": "Coming of Age"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.0,
+      "y": 23.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92460,
+     "label": "Coming of Age"
+    },
+    {
+     "type": "accept",
+     "questId": 92461,
+     "label": "Harmony in Balance"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.4,
+      "y": 24.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92462,
+     "label": "Infestation Investigation"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92460",
+     "label": "Wowhead Forever quest 92460"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92461",
+     "label": "Wowhead Forever quest 92461"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92462",
+     "label": "Wowhead Forever quest 92462"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:004",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Grove east of camp (level 1-2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 8 Juvenile Vuldren (level 1)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 8 Pesky Cirrusflies (level 1) in the same field."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keep any Stringy Wolf Meat: Cooking in Shen'dar Village wants it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 45.2,
+      "y": 25.3,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92461,
+     "objective": 1,
+     "label": "Harmony in Balance"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 46.0,
+      "y": 26.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92462,
+     "objective": 1,
+     "label": "Infestation Investigation"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92461",
+     "label": "Wowhead Forever quest 92461"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92462",
+     "label": "Wowhead Forever quest 92462"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      250873
+     ],
+     "name": "Juvenile Vuldren",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 45.2,
+      "y": 25.3
+     },
+     "radius": 5.3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=250873",
+       "label": "Wowhead NPC 250873"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251169
+     ],
+     "name": "Pesky Cirrusfly",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 46.0,
+      "y": 26.8
+     },
+     "radius": 3.9,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251169",
+       "label": "Wowhead NPC 251169"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:005",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Thendal Grove (level 2-3). Hand in both, then take everything:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rorian the Dayseeker (Zephras Isle, 42.0, 23.5): turn in Harmony in Balance. Accept Elemental Unrest."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Falorne Fallwind (43.3, 24.9): accept Reading the Leylines. It is the High Order's own racial quest; the Ley Line is in the north-east field."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elatrell Featherlight (Zephras Isle, 43.4, 24.8): turn in Infestation Investigation. Accept The Cirrusfly Queen."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dalia the Collector (Zephras Isle, 43.4, 24.0): accept Harvesting Windstones."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Halaan Hawk-Eye (43.8, 24.1): accept The Anchors of Zephras, look through his gift at the pylon, turn it in."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Myriaal Mistwake (43.7, 24.1): accept Falling With Style. Jump off the watchtower and use Walk on Air before you land."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rorian the Dayseeker: turn in Falling With Style."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.0,
+      "y": 23.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92461,
+     "label": "Harmony in Balance"
+    },
+    {
+     "type": "accept",
+     "questId": 92464,
+     "label": "Elemental Unrest"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.3,
+      "y": 24.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92597,
+     "label": "Reading the Leylines"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.4,
+      "y": 24.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92462,
+     "label": "Infestation Investigation"
+    },
+    {
+     "type": "accept",
+     "questId": 92463,
+     "label": "The Cirrusfly Queen"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.4,
+      "y": 24.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93552,
+     "label": "Harvesting Windstones"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.8,
+      "y": 24.1,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94414,
+     "label": "The Anchors of Zephras"
+    },
+    {
+     "type": "complete",
+     "questId": 94414,
+     "objective": 1,
+     "label": "The Anchors of Zephras"
+    },
+    {
+     "type": "turnin",
+     "questId": 94414,
+     "label": "The Anchors of Zephras"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.7,
+      "y": 24.1,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92474,
+     "label": "Falling With Style"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.0,
+      "y": 23.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92474,
+     "label": "Falling With Style"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92461",
+     "label": "Wowhead Forever quest 92461"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92464",
+     "label": "Wowhead Forever quest 92464"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92597",
+     "label": "Wowhead Forever quest 92597"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92462",
+     "label": "Wowhead Forever quest 92462"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92463",
+     "label": "Wowhead Forever quest 92463"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93552",
+     "label": "Wowhead Forever quest 93552"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94414",
+     "label": "Wowhead Forever quest 94414"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92474",
+     "label": "Wowhead Forever quest 92474"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      257554
+     ],
+     "name": "Halaan Hawk-Eye",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 43.8,
+      "y": 24.1
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=257554",
+       "label": "Wowhead NPC 257554"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:class-mage-2",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Mage: accept A Student of the Arcane from Rorian, examine the Glowing Recall Crystal, then hand it to Dorii Brightwhisper (41.5, 23.7) and train."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.0,
+      "y": 23.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92481,
+     "label": "A Student of the Arcane"
+    },
+    {
+     "type": "turnin",
+     "questId": 92481,
+     "label": "A Student of the Arcane"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Mage"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92481",
+     "label": "Wowhead Forever quest 92481"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:012",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hunter: accept The Way of the Hunter from Rorian, read the note, then hand it to Tai'ree Farsight (42.5, 23.8) and train."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.0,
+      "y": 23.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92482,
+     "label": "The Way of the Hunter"
+    },
+    {
+     "type": "turnin",
+     "questId": 92482,
+     "label": "The Way of the Hunter"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Hunter"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92482",
+     "label": "Wowhead Forever quest 92482"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:016",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Druid: accept A Student of Nature from Rorian, read the parchment, then hand it to Xyton Silverwind (41.9, 23.4) and train."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.0,
+      "y": 23.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92485,
+     "label": "A Student of Nature"
+    },
+    {
+     "type": "turnin",
+     "questId": 92485,
+     "label": "A Student of Nature"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92485",
+     "label": "Wowhead Forever quest 92485"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:018",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Rogue: accept At Home in the Shadows from Rorian, read the note, then hand it to Akeri Duskblade inside the watchtower (43.7, 24.4) and train."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.0,
+      "y": 23.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92483,
+     "label": "At Home in the Shadows"
+    },
+    {
+     "type": "turnin",
+     "questId": 92483,
+     "label": "At Home in the Shadows"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Rogue"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92483",
+     "label": "Wowhead Forever quest 92483"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:020",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warrior: accept The Warrior's Path from Rorian, read the note, then hand it to Blademaster Ren inside the watchtower (43.6, 24.1) and train."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.0,
+      "y": 23.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92532,
+     "label": "The Warrior's Path"
+    },
+    {
+     "type": "turnin",
+     "questId": 92532,
+     "label": "The Warrior's Path"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92532",
+     "label": "Wowhead Forever quest 92532"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:023",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Yala Windwatcher (Zephras Isle, 47.2, 22.0): turn in Elemental Unrest. Accept Agitators."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 47.2,
+      "y": 22.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92464,
+     "label": "Elemental Unrest"
+    },
+    {
+     "type": "accept",
+     "questId": 92465,
+     "label": "Agitators"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92464",
+     "label": "Wowhead Forever quest 92464"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92465",
+     "label": "Wowhead Forever quest 92465"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:036",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Standing Stones, north-east (level 3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 6 Roiling Winds and 7 Al'Aketh Converts (level 2-3)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Use Read Leyline on the Ley Line just north of the Converts (46, 18)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Loot Windstone Clusters as you pass them; they lie all over the east side, so the 15 come on their own."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 47.1,
+      "y": 20.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92465,
+     "objective": 1,
+     "label": "Agitators"
+    },
+    {
+     "type": "complete",
+     "questId": 92465,
+     "objective": 2,
+     "label": "Agitators"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 46.3,
+      "y": 17.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92597,
+     "objective": 1,
+     "label": "Reading the Leylines"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 45.0,
+      "y": 23.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93552,
+     "objective": 1,
+     "label": "Harvesting Windstones"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92465",
+     "label": "Wowhead Forever quest 92465"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92597",
+     "label": "Wowhead Forever quest 92597"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93552",
+     "label": "Wowhead Forever quest 93552"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251160,
+      251143
+     ],
+     "name": "Al'Aketh Convert",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 47.1,
+      "y": 20.2
+     },
+     "radius": 5.1,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251160",
+       "label": "Wowhead NPC 251160"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:037",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Yala Windwatcher (Zephras Isle, 47.2, 22.0): turn in Agitators. Accept Return to Rorian."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 47.2,
+      "y": 22.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92465,
+     "label": "Agitators"
+    },
+    {
+     "type": "accept",
+     "questId": 92469,
+     "label": "Return to Rorian"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92465",
+     "label": "Wowhead Forever quest 92465"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92469",
+     "label": "Wowhead Forever quest 92469"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:010",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Kill the Cirrusfly Queen (level 3) to the south, then head back to camp."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 48.4,
+      "y": 28.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92463,
+     "objective": 1,
+     "label": "The Cirrusfly Queen"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92463",
+     "label": "Wowhead Forever quest 92463"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251404
+     ],
+     "name": "Cirrusfly Queen",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 48.4,
+      "y": 28.5
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251404",
+       "label": "Wowhead NPC 251404"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:026",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, Thendal Grove (level ~4). Hand in everything, then take the west quests:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Falorne Fallwind (Zephras Isle, 43.3, 24.9): turn in Reading the Leylines."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elatrell Featherlight (Zephras Isle, 43.4, 24.8): turn in The Cirrusfly Queen."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dalia the Collector (Zephras Isle, 43.4, 24.0): turn in Harvesting Windstones."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rorian the Dayseeker (Zephras Isle, 42.0, 23.5): turn in Return to Rorian. Accept Aetheen of the Gales."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Aetheen of the Gales (Zephras Isle, 42.8, 23.7): turn in Aetheen of the Gales. Accept Foul Matriarch."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Valreaa Valewind (Zephras Isle, 42.4, 25.2): accept Aggressive Encroachment."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.3,
+      "y": 24.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92597,
+     "label": "Reading the Leylines"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.4,
+      "y": 24.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92463,
+     "label": "The Cirrusfly Queen"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 43.4,
+      "y": 24.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93552,
+     "label": "Harvesting Windstones"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.0,
+      "y": 23.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92469,
+     "label": "Return to Rorian"
+    },
+    {
+     "type": "accept",
+     "questId": 92471,
+     "label": "Aetheen of the Gales"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.8,
+      "y": 23.7,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92471,
+     "label": "Aetheen of the Gales"
+    },
+    {
+     "type": "accept",
+     "questId": 92470,
+     "label": "Foul Matriarch"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.4,
+      "y": 25.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92473,
+     "label": "Aggressive Encroachment"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92597",
+     "label": "Wowhead Forever quest 92597"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92463",
+     "label": "Wowhead Forever quest 92463"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93552",
+     "label": "Wowhead Forever quest 93552"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92469",
+     "label": "Wowhead Forever quest 92469"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92471",
+     "label": "Wowhead Forever quest 92471"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92470",
+     "label": "Wowhead Forever quest 92470"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92473",
+     "label": "Wowhead Forever quest 92473"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:052",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hanaa Nightwind (Zephras Isle, 38.3, 30.2): accept Al'Aketh Thugs."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 38.3,
+      "y": 30.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92544,
+     "label": "Al'Aketh Thugs"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92544",
+     "label": "Wowhead Forever quest 92544"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:047",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "West grove and the den (level 4-5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Scrawny Ursera (level 3-4) until you have 6 Scrawny Ursera Claws."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Den: kill 8 Ursera Scavengers and Urs'anah (level 5) and take her head. Pull one at a time: the den killed the playtester once."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "South: kill 6 Al'Aketh Brutes, 4 Al'Aketh Neophytes and Malduko Cloudcrush (level 5)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 39.7,
+      "y": 28.3,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92473,
+     "objective": 1,
+     "label": "Aggressive Encroachment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 37.8,
+      "y": 26.1,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92470,
+     "objective": 1,
+     "label": "Foul Matriarch"
+    },
+    {
+     "type": "complete",
+     "questId": 92470,
+     "objective": 2,
+     "label": "Foul Matriarch"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 37.3,
+      "y": 32.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92544,
+     "objective": 1,
+     "label": "Al'Aketh Thugs"
+    },
+    {
+     "type": "complete",
+     "questId": 92544,
+     "objective": 2,
+     "label": "Al'Aketh Thugs"
+    },
+    {
+     "type": "complete",
+     "questId": 92544,
+     "objective": 3,
+     "label": "Al'Aketh Thugs"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92473",
+     "label": "Wowhead Forever quest 92473"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92470",
+     "label": "Wowhead Forever quest 92470"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92544",
+     "label": "Wowhead Forever quest 92544"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      250926
+     ],
+     "name": "Scrawny Ursera",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 39.7,
+      "y": 28.3
+     },
+     "radius": 6.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=250926",
+       "label": "Wowhead NPC 250926"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      250937,
+      251115
+     ],
+     "name": "Ursera Scavenger",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 37.8,
+      "y": 26.1
+     },
+     "radius": 3.9,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=250937",
+       "label": "Wowhead NPC 250937"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251145,
+      251448,
+      256935
+     ],
+     "name": "Al'Aketh Brute",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 37.3,
+      "y": 32.8
+     },
+     "radius": 3.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251145",
+       "label": "Wowhead NPC 251145"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:054",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hanaa Nightwind (Zephras Isle, 38.3, 30.2): turn in Al'Aketh Thugs."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 38.3,
+      "y": 30.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92544,
+     "label": "Al'Aketh Thugs"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92544",
+     "label": "Wowhead Forever quest 92544"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:048",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Thendal Grove (level 6). Last stop before Shen'dar Village:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Valreaa Valewind (Zephras Isle, 42.4, 25.2): turn in Aggressive Encroachment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Aetheen of the Gales (Zephras Isle, 42.8, 23.7): turn in Foul Matriarch. Accept The Adventurer, The Next Step."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 6 spells."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "XP check: if you are a few kills short of 6, kill them on the way in so you train only once."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.4,
+      "y": 25.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92473,
+     "label": "Aggressive Encroachment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 42.8,
+      "y": 23.7,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92470,
+     "label": "Foul Matriarch"
+    },
+    {
+     "type": "accept",
+     "questId": 96638,
+     "label": "The Adventurer"
+    },
+    {
+     "type": "accept",
+     "questId": 92472,
+     "label": "The Next Step"
+    },
+    {
+     "type": "trainer",
+     "label": "Train your level 6 spells."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92473",
+     "label": "Wowhead Forever quest 92473"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92470",
+     "label": "Wowhead Forever quest 92470"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96638",
+     "label": "Wowhead Forever quest 96638"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92472",
+     "label": "Wowhead Forever quest 92472"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

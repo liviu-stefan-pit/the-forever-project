@@ -1,0 +1,1880 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "zephras-isle-alliance",
+ "title": "East Pylon, the cult and the skycutter to Dalaran",
+ "steps": [
+  {
+   "id": "zephras-isle-alliance:153",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "East Pylon Watchtower (69.7, 67.1). Yorana Windyreed: turn in Tower Defense (bracers, slippers or legguards), accept Disrupting Logistics and Breaking the Breaker."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Walk straight to her: Brawlers and Healers killed before Disrupting Logistics is in the log don't count."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 69.7,
+      "y": 67.1,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93320,
+     "label": "Tower Defense"
+    },
+    {
+     "type": "accept",
+     "questId": 92642,
+     "label": "Disrupting Logistics"
+    },
+    {
+     "type": "accept",
+     "questId": 92645,
+     "label": "Breaking the Breaker"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93320",
+     "label": "Wowhead Forever quest 93320"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92642",
+     "label": "Wowhead Forever quest 92642"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92645",
+     "label": "Wowhead Forever quest 92645"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:155",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Gustberry Lowlands below the watchtower (64.5-69, 64.8-69.4), level 12:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 4 Al'Aketh Healers and 8 Al'Aketh Brawlers (level 8-10). Healers first."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Commander Belguilos (level 10, 65.7, 65.5)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 65.8,
+      "y": 67.1,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92642,
+     "objective": 1,
+     "label": "Disrupting Logistics"
+    },
+    {
+     "type": "complete",
+     "questId": 92642,
+     "objective": 2,
+     "label": "Disrupting Logistics"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 65.6,
+      "y": 65.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92645,
+     "objective": 1,
+     "label": "Breaking the Breaker"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92642",
+     "label": "Wowhead Forever quest 92642"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92645",
+     "label": "Wowhead Forever quest 92645"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      254596,
+      270201
+     ],
+     "name": "Al'Aketh Healer",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 65.8,
+      "y": 67.1
+     },
+     "radius": 5.9,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=254596",
+       "label": "Wowhead NPC 254596"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252666
+     ],
+     "name": "Commander Belguilos",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 65.6,
+      "y": 65.6
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252666",
+       "label": "Wowhead NPC 252666"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:156",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Yorana Windyreed: turn in Disrupting Logistics and Breaking the Breaker (cord, bangles or gauntlets), accept Return to Valanaar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 69.7,
+      "y": 67.1,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92642,
+     "label": "Disrupting Logistics"
+    },
+    {
+     "type": "turnin",
+     "questId": 92645,
+     "label": "Breaking the Breaker"
+    },
+    {
+     "type": "accept",
+     "questId": 92880,
+     "label": "Return to Valanaar"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92642",
+     "label": "Wowhead Forever quest 92642"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92645",
+     "label": "Wowhead Forever quest 92645"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92880",
+     "label": "Wowhead Forever quest 92880"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:167",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Valanaar (level 13):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Valennia Stormfist (Zephras Isle, 66.1, 76.6): turn in Return to Valanaar. Accept The High Elder's Request."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Talaanis Shadowsong (Zephras Isle, 66.2, 76.5): turn in The High Elder's Request. Accept The Turncoat."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 66.1,
+      "y": 76.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92880,
+     "label": "Return to Valanaar"
+    },
+    {
+     "type": "accept",
+     "questId": 92881,
+     "label": "The High Elder's Request"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 66.2,
+      "y": 76.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92881,
+     "label": "The High Elder's Request"
+    },
+    {
+     "type": "accept",
+     "questId": 92643,
+     "label": "The Turncoat"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92880",
+     "label": "Wowhead Forever quest 92880"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92881",
+     "label": "Wowhead Forever quest 92881"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92643",
+     "label": "Wowhead Forever quest 92643"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:w2-98512-1",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Fendaal Windstone on the road north-west (56.8, 61.1): accept Al'Aketh Assassins."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 56.8,
+      "y": 61.1,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 98512,
+     "label": "Al'Aketh Assassins"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=98512",
+     "label": "Wowhead Forever quest 98512"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:171",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "The secluded house just north of Fendaal (level 13):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Find the house (56.1, 60.8) and the turncoat: he is the Dead Cultist (56.2, 59.0)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dead Cultist: turn in The Turncoat, accept Unfortunate News."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 10 Al'Aketh Assassins (level 9-10) around the house (55.8-56.7, 59.3-61), about 4 minutes. They stealth: watch for them as you move."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 56.2,
+      "y": 59.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92643,
+     "objective": 1,
+     "label": "The Turncoat"
+    },
+    {
+     "type": "complete",
+     "questId": 92643,
+     "objective": 2,
+     "label": "The Turncoat"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 56.2,
+      "y": 59.0,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92643,
+     "label": "The Turncoat"
+    },
+    {
+     "type": "accept",
+     "questId": 92644,
+     "label": "Unfortunate News"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 55.9,
+      "y": 60.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 98512,
+     "objective": 1,
+     "label": "Al'Aketh Assassins"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92643",
+     "label": "Wowhead Forever quest 92643"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92644",
+     "label": "Wowhead Forever quest 92644"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98512",
+     "label": "Wowhead Forever quest 98512"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      255013,
+      253372
+     ],
+     "name": "DNT KILL CREDIT",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 56.2,
+      "y": 59.8
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=255013",
+       "label": "Wowhead NPC 255013"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      254626
+     ],
+     "name": "Al'Aketh Assassin",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 55.9,
+      "y": 60.5
+     },
+     "radius": 3.8,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=254626",
+       "label": "Wowhead NPC 254626"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:w2-98512-3",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Fendaal Windstone: turn in Al'Aketh Assassins."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 56.8,
+      "y": 61.1,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 98512,
+     "label": "Al'Aketh Assassins"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=98512",
+     "label": "Wowhead Forever quest 98512"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:174",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, Valanaar (level 13):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Talaanis Shadowsong (66.2, 76.5): turn in Unfortunate News, accept The Cult's True Plans and watch the crystal (about 2.5 minutes), turn it in, accept Desperate Times."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Desperate Times: speak with Valennia Stormfist (66.1, 76.6)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Speak with Ayessa Dawnsinger at the west side (59.1, 79.7)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Speak with Elaadrin Evengale (66.6, 79.9)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Valennia Stormfist: turn in Desperate Times (chest, leggings or gloves), accept Prepare for Battle."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 66.2,
+      "y": 76.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92644,
+     "label": "Unfortunate News"
+    },
+    {
+     "type": "accept",
+     "questId": 94568,
+     "label": "The Cult's True Plans"
+    },
+    {
+     "type": "complete",
+     "questId": 94568,
+     "objective": 1,
+     "label": "The Cult's True Plans"
+    },
+    {
+     "type": "turnin",
+     "questId": 94568,
+     "label": "The Cult's True Plans"
+    },
+    {
+     "type": "accept",
+     "questId": 92640,
+     "label": "Desperate Times"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 66.1,
+      "y": 76.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92640,
+     "objective": 1,
+     "label": "Desperate Times"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 59.1,
+      "y": 79.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92640,
+     "objective": 2,
+     "label": "Desperate Times"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 66.6,
+      "y": 79.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92640,
+     "objective": 3,
+     "label": "Desperate Times"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 66.1,
+      "y": 76.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92640,
+     "label": "Desperate Times"
+    },
+    {
+     "type": "accept",
+     "questId": 93065,
+     "label": "Prepare for Battle"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92644",
+     "label": "Wowhead Forever quest 92644"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94568",
+     "label": "Wowhead Forever quest 94568"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92640",
+     "label": "Wowhead Forever quest 92640"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93065",
+     "label": "Wowhead Forever quest 93065"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252476
+     ],
+     "name": "Talaanis Shadowsong",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 66.2,
+      "y": 76.5
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252476",
+       "label": "Wowhead NPC 252476"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252383
+     ],
+     "name": "Valennia Stormfist",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 66.1,
+      "y": 76.6
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252383",
+       "label": "Wowhead NPC 252383"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251968
+     ],
+     "name": "Ayessa Dawnsinger",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 59.1,
+      "y": 79.8
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251968",
+       "label": "Wowhead NPC 251968"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252475
+     ],
+     "name": "Elaadrin Evengale",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 66.6,
+      "y": 79.9
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252475",
+       "label": "Wowhead NPC 252475"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:181",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Valennia Stormfist waits on the road north-west of Valanaar (61.1, 70.9): talk to her, turn in Prepare for Battle, accept Making Our Move."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 61.1,
+      "y": 70.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93065,
+     "objective": 1,
+     "label": "Prepare for Battle"
+    },
+    {
+     "type": "turnin",
+     "questId": 93065,
+     "label": "Prepare for Battle"
+    },
+    {
+     "type": "accept",
+     "questId": 92947,
+     "label": "Making Our Move"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93065",
+     "label": "Wowhead Forever quest 93065"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92947",
+     "label": "Wowhead Forever quest 92947"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      253844
+     ],
+     "name": "Valennia Stormfist",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 61.1,
+      "y": 70.9
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=253844",
+       "label": "Wowhead NPC 253844"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:183",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Shrine of Akir (59-63, 49.8-52.4): kill 7 Al'Aketh Guardians, 7 Al'Aketh Spiritcallers and 7 Al'Aketh Blademasters (level 10-11)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pull one at a time: the Spiritcallers stand in pairs, and two at once killed the playtester at the west entrance (59.4, 51.3)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 62.6,
+      "y": 51.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92947,
+     "objective": 1,
+     "label": "Making Our Move"
+    },
+    {
+     "type": "complete",
+     "questId": 92947,
+     "objective": 2,
+     "label": "Making Our Move"
+    },
+    {
+     "type": "complete",
+     "questId": 92947,
+     "objective": 3,
+     "label": "Making Our Move"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92947",
+     "label": "Wowhead Forever quest 92947"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252762,
+      252763,
+      252765
+     ],
+     "name": "Al'Aketh Guardian",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 62.6,
+      "y": 51.2
+     },
+     "radius": 6.3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252762",
+       "label": "Wowhead NPC 252762"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:184",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hyusaa Quickbreeze at the shrine (63.8, 50.5): report to finish Making Our Move, turn it in, accept The Inner Sanctum."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 63.8,
+      "y": 50.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92947,
+     "objective": 4,
+     "label": "Making Our Move"
+    },
+    {
+     "type": "turnin",
+     "questId": 92947,
+     "label": "Making Our Move"
+    },
+    {
+     "type": "accept",
+     "questId": 93958,
+     "label": "The Inner Sanctum"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92947",
+     "label": "Wowhead Forever quest 92947"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93958",
+     "label": "Wowhead Forever quest 93958"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      253576
+     ],
+     "name": "Hyusaa Quickbreeze",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 63.8,
+      "y": 50.5
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=253576",
+       "label": "Wowhead NPC 253576"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:186",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Sanctum of Storms, just east of the shrine (65-67, 50-51.4), level ~14:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fight past the Al'Aketh Skypriests and Honor Guards (level 10-11) to Valennia Stormfist (65.2, 50.4): turn in The Inner Sanctum."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "XP check: kill Al'Aketh Skypriests and Honor Guards here (55-75 XP each) until you are level 14. Most characters need none or a handful; the guide shows how many are left."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 65.2,
+      "y": 50.4,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93958,
+     "label": "The Inner Sanctum"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 65.7,
+      "y": 50.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 14,
+     "label": "XP check: kill Al'Aketh Skypriests and Honor Guards here (55-75 XP each) until you are level 14. Most characters need none or a handful; the guide shows how many are left.",
+     "mobId": 252764,
+     "mobName": "Al'Aketh Skypriest",
+     "mobLevel": 10
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93958",
+     "label": "Wowhead Forever quest 93958"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=252764",
+     "label": "Wowhead NPC 252764"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252764
+     ],
+     "name": "Al'Aketh Skypriest",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 65.7,
+      "y": 50.9
+     },
+     "radius": 5.2,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252764",
+       "label": "Wowhead NPC 252764"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:confront-lorthuna",
+   "tags": {
+    "label": "New in Forever",
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional Finale (level 14): 725 XP for about 12 minutes and a level 13 elite. Do it only in a group or for the Empyrean gear."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Valennia Stormfist in the Sanctum (65.2, 50.4): accept Confront Lorthuna."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Take the portal up to the Rohashi Spires (68.4, 50.6)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fight to the far end (75.2, 53.2), past Skypriests, Honor Guards, two Malevolent Storms (level 12) and Duke Anvillaxx (level 13 elite). When Lorthuna is dealt with you are sent back to Valanaar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 65.2,
+      "y": 50.4,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93835,
+     "label": "Confront Lorthuna"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 68.4,
+      "y": 50.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 75.2,
+      "y": 53.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93835",
+     "label": "Wowhead Forever quest 93835"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:188",
+   "tags": {
+    "label": "New in Forever",
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Finale hand-ins, Valanaar (level 14). Only if you did the Finale:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elaadrin Evengale (66.6, 79.9): turn in Confront Lorthuna, accept The Fate of Zephras."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Talaanis Shadowsong (66.2, 76.5): talk to her, turn in The Fate of Zephras, accept What Comes Next."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elaadrin Evengale: turn in What Comes Next, accept The Magical City of Dalaran."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 66.6,
+      "y": 79.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93835,
+     "label": "Confront Lorthuna"
+    },
+    {
+     "type": "accept",
+     "questId": 94369,
+     "label": "The Fate of Zephras"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 66.2,
+      "y": 76.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94369,
+     "objective": 1,
+     "label": "The Fate of Zephras"
+    },
+    {
+     "type": "turnin",
+     "questId": 94369,
+     "label": "The Fate of Zephras"
+    },
+    {
+     "type": "accept",
+     "questId": 93089,
+     "label": "What Comes Next"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 66.6,
+      "y": 79.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93089,
+     "label": "What Comes Next"
+    },
+    {
+     "type": "accept",
+     "questId": 94946,
+     "label": "The Magical City of Dalaran"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93835",
+     "label": "Wowhead Forever quest 93835"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94369",
+     "label": "Wowhead Forever quest 94369"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93089",
+     "label": "Wowhead Forever quest 93089"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94946",
+     "label": "Wowhead Forever quest 94946"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252476
+     ],
+     "name": "Talaanis Shadowsong",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 66.2,
+      "y": 76.5
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252476",
+       "label": "Wowhead NPC 252476"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:leave-zephras",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, Valanaar (level 14), the last one:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hearth to Valanaar from the Sanctum (after the Finale you are sent back anyway)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 14 spells."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Take the Valanaar Skycutter from the town's dock to Dalaran. No quest is needed for the ride. The skycutter comes about every 5 minutes; the High Order's dock is reported to be the eastern one."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "hs",
+     "label": "Hearth to Valanaar from the Sanctum (after the Finale you are sent back anyway)."
+    },
+    {
+     "type": "trainer",
+     "label": "Train your level 14 spells."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "The skycutter's dock and its timetable are not in our data; three guide sites agree it goes from Valanaar to the north side of Dalaran.",
+     "sources": [
+      {
+       "url": "https://www.magicgameworld.com/?p=149917",
+       "label": "How to Leave Zephras Isle in WoW Forever (magicgameworld)"
+      },
+      {
+       "url": "https://gamer-guides.com/warcraft-forever/zephras-isle-to-stormwind-orgrimmar/",
+       "label": "Zephras Isle to Stormwind or Orgrimmar (gamer-guides)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:dalaran-finale",
+   "tags": {
+    "label": "New in Forever",
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Only if you did the Finale: Denaaris Stargale in Dalaran (Alterac Mountains, 12.3, 56.3): turn in The Magical City of Dalaran."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1416,
+      "x": 12.3,
+      "y": 56.3,
+      "zone": "Alterac Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94946,
+     "label": "The Magical City of Dalaran"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94946",
+     "label": "Wowhead Forever quest 94946"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:dalaran",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Dalaran, where the skycutter docks (level 14):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Denaaris Stargale (Alterac Mountains, 12.3, 56.3): accept Welcome to Azeroth. It needs no earlier quest."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Take the Skyborne Portal to Stormwind right next to her (12.0, 56.2)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dalaran has no flight master. Don't walk out: the portal is the way to Stormwind."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1416,
+      "x": 12.3,
+      "y": 56.3,
+      "zone": "Alterac Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94947,
+     "label": "Welcome to Azeroth"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1416,
+      "x": 12.0,
+      "y": 56.2,
+      "zone": "Alterac Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94947,
+     "objective": 1,
+     "label": "Welcome to Azeroth"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94947",
+     "label": "Wowhead Forever quest 94947"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:stormwind",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 7, Stormwind City (level 14):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Highlord Bolvar Fordragon in Stormwind Keep (80.2, 38.4): turn in Welcome to Azeroth, accept Journey to Sentinel Hill."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dungar Longdrink, Trade District (71.3, 72.2): get the Stormwind flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bolvar also offers Exploring the Alliance, a tour of Stormwind, Ironforge and Darnassus. Leave it: no guide up to 20 goes to Ironforge and Darnassus, and you can take it from him later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 80.2,
+      "y": 38.4,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94947,
+     "label": "Welcome to Azeroth"
+    },
+    {
+     "type": "accept",
+     "questId": 98021,
+     "label": "Journey to Sentinel Hill"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 71.3,
+      "y": 72.2,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Dungar Longdrink, Trade District (71.3, 72.2): get the Stormwind flight path."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94947",
+     "label": "Wowhead Forever quest 94947"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=98021",
+     "label": "Wowhead Forever quest 98021"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=352",
+     "label": "Wowhead NPC 352"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 352,
+     "name": "Dungar Longdrink",
+     "at": {
+      "mapId": 1453,
+      "zone": "Stormwind City",
+      "x": 71.3,
+      "y": 72.2
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=352",
+       "label": "Wowhead NPC 352"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:to-westfall",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Walk to Westfall: out of Stormwind's main gate into Elwynn Forest, west on the road through Goldshire, over the bridge into Westfall and south-west along the road to Sentinel Hill (56.3, 47.5). About 8-10 minutes, all grey mobs."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Next guide: Westfall. Your first stop is Sentinel Hill, at level 14."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 56.3,
+      "y": 47.5,
+      "zone": "Westfall",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  }
+ ]
+}

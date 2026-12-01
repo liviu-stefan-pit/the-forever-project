@@ -1,0 +1,1148 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "redridge-16-20",
+ "title": "Stormwind errand and the Deadmines",
+ "steps": [
+  {
+   "id": "redridge-16-20:fly-931",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Fly Lakeshire → Stormwind (Ariena Stormfeather)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 25.5,
+      "y": 59.4,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly Lakeshire → Stormwind (Ariena Stormfeather)."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=931",
+     "label": "Wowhead NPC 931"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 931,
+     "name": "Ariena Stormfeather",
+     "at": {
+      "mapId": 1433,
+      "zone": "Redridge Mountains",
+      "x": 25.5,
+      "y": 59.4
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=931",
+       "label": "Wowhead NPC 931"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:stormwind-stop-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Stormwind (level ~18.2)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "General Marcus Jonathan (Stormwind City, 69.2, 82.7): turn in Messenger to Stormwind. Accept Messenger to Stormwind."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 69.2,
+      "y": 82.7,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 120,
+     "label": "Messenger to Stormwind"
+    },
+    {
+     "type": "accept",
+     "questId": 121,
+     "label": "Messenger to Stormwind"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=120",
+     "label": "Wowhead Classic quest 120"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=121",
+     "label": "Wowhead Classic quest 121"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:turnin-92752",
+   "tags": {
+    "label": "New in Forever",
+    "dungeonPart": "pickup"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Alba Fairmoon (Westfall, 52.5, 53.0), on the way to the dungeon: turn in Explosive Consultation, accept Destruction in Deadmines."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 52.5,
+      "y": 53.0,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92752,
+     "label": "Explosive Consultation"
+    },
+    {
+     "type": "accept",
+     "questId": 92753,
+     "label": "Destruction in Deadmines"
+    }
+   ],
+   "conditions": [],
+   "dungeon": {
+    "name": "The Deadmines",
+    "levels": [
+     17,
+     26
+    ]
+   },
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "elwynn-1-12"
+      }
+     ],
+     [
+      {
+       "start": "zephras-isle-alliance"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92752",
+     "label": "Wowhead Forever quest 92752"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92753",
+     "label": "Wowhead Forever quest 92753"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "redridge-16-20:deadmines-run",
+   "tags": {
+    "dungeonPart": "run"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Dungeon: The Deadmines (level 17-26)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Skeletal and undead miners in the first tunnels: 4 Miners' Union Cards."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Foreman Thistlenettle (20): his Explorers' League Badge."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sneed's Shredder (20): the Gnoam Sprecklesprocket."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The entrance is in Moonbrook, Westfall: walk out of Stormwind through Goldshire, or fly to Sentinel Hill if you have it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 41.3,
+      "y": 82.1,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 168,
+     "objective": 1,
+     "label": "Collecting Memories"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 42.2,
+      "y": 82.6,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 167,
+     "objective": 1,
+     "label": "Oh Brother. . ."
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 42.2,
+      "y": 82.6,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2040,
+     "objective": 1,
+     "label": "Underground Assault"
+    }
+   ],
+   "conditions": [],
+   "dungeon": {
+    "name": "The Deadmines",
+    "levels": [
+     17,
+     26
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=168",
+     "label": "Wowhead Classic quest 168"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=167",
+     "label": "Wowhead Classic quest 167"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2040",
+     "label": "Wowhead Classic quest 2040"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Dungeon kill XP in Forever is 60% of Classic, and nobody in the party gets kill XP from a mob more than 12 levels below the highest member.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=168",
+       "label": "Wowhead Classic quest 168"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=167",
+       "label": "Wowhead Classic quest 167"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=2040",
+       "label": "Wowhead Classic quest 2040"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      623,
+      624,
+      625
+     ],
+     "name": "Skeletal Miner",
+     "mapId": 1436,
+     "zone": "Westfall",
+     "center": {
+      "x": 41.3,
+      "y": 82.1
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=623",
+       "label": "Wowhead NPC 623"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      626
+     ],
+     "name": "Foreman Thistlenettle",
+     "mapId": 1436,
+     "zone": "Westfall",
+     "center": {
+      "x": 42.2,
+      "y": 82.6
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=626",
+       "label": "Wowhead NPC 626"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:complete-92753",
+   "tags": {
+    "label": "New in Forever",
+    "dungeonPart": "run"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Inside the Deadmines: plant the explosives by the hidden forge."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 42.2,
+      "y": 82.6,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92753,
+     "objective": 1,
+     "label": "Destruction in Deadmines"
+    }
+   ],
+   "conditions": [],
+   "dungeon": {
+    "name": "The Deadmines",
+    "levels": [
+     17,
+     26
+    ]
+   },
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "elwynn-1-12"
+      }
+     ],
+     [
+      {
+       "start": "zephras-isle-alliance"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92753",
+     "label": "Wowhead Forever quest 92753"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "redridge-16-20:turnin-92753",
+   "tags": {
+    "label": "New in Forever",
+    "dungeonPart": "turnin"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Alba Fairmoon (Westfall, 38.7, 83.7): turn in Destruction in Deadmines. Accept Destruction in Deadmines."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 38.7,
+      "y": 83.7,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92753,
+     "label": "Destruction in Deadmines"
+    },
+    {
+     "type": "accept",
+     "questId": 92819,
+     "label": "Destruction in Deadmines"
+    }
+   ],
+   "conditions": [],
+   "dungeon": {
+    "name": "The Deadmines",
+    "levels": [
+     17,
+     26
+    ]
+   },
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "elwynn-1-12"
+      }
+     ],
+     [
+      {
+       "start": "zephras-isle-alliance"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92753",
+     "label": "Wowhead Forever quest 92753"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92819",
+     "label": "Wowhead Forever quest 92819"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "redridge-16-20:complete-92819",
+   "tags": {
+    "label": "New in Forever",
+    "dungeonPart": "turnin"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Use the detonator beside Alba at the dungeon exit (39, 84)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 38.7,
+      "y": 83.6,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92819,
+     "objective": 1,
+     "label": "Destruction in Deadmines"
+    }
+   ],
+   "conditions": [],
+   "dungeon": {
+    "name": "The Deadmines",
+    "levels": [
+     17,
+     26
+    ]
+   },
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "elwynn-1-12"
+      }
+     ],
+     [
+      {
+       "start": "zephras-isle-alliance"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92819",
+     "label": "Wowhead Forever quest 92819"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "redridge-16-20:turnin-92819",
+   "tags": {
+    "label": "New in Forever",
+    "dungeonPart": "turnin"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Alba Fairmoon (Westfall, 38.7, 83.7): turn in Destruction in Deadmines."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1436,
+      "x": 38.7,
+      "y": 83.7,
+      "zone": "Westfall",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92819,
+     "label": "Destruction in Deadmines"
+    }
+   ],
+   "conditions": [],
+   "dungeon": {
+    "name": "The Deadmines",
+    "levels": [
+     17,
+     26
+    ]
+   },
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "elwynn-1-12"
+      }
+     ],
+     [
+      {
+       "start": "zephras-isle-alliance"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92819",
+     "label": "Wowhead Forever quest 92819"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "redridge-16-20:turnin-168",
+   "tags": {
+    "dungeonPart": "turnin"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Wilder Thistlenettle (Stormwind City, 70.3, 40.8): turn in Collecting Memories, Oh Brother. . .."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 70.3,
+      "y": 40.8,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 168,
+     "label": "Collecting Memories"
+    },
+    {
+     "type": "turnin",
+     "questId": 167,
+     "label": "Oh Brother. . ."
+    }
+   ],
+   "conditions": [],
+   "dungeon": {
+    "name": "The Deadmines",
+    "levels": [
+     17,
+     26
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=168",
+     "label": "Wowhead Classic quest 168"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=167",
+     "label": "Wowhead Classic quest 167"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:turnin-2040",
+   "tags": {
+    "dungeonPart": "turnin"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Shoni the Shilent (Stormwind City, 62.6, 34.1): turn in Underground Assault."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 62.6,
+      "y": 34.1,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2040,
+     "label": "Underground Assault"
+    }
+   ],
+   "conditions": [],
+   "dungeon": {
+    "name": "The Deadmines",
+    "levels": [
+     17,
+     26
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2040",
+     "label": "Wowhead Classic quest 2040"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:turnin-1688",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Gakin the Darkbinder (Stormwind City, 39.2, 85.2): turn in Surena Caledon. Accept The Binding."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 39.2,
+      "y": 85.2,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1688,
+     "label": "Surena Caledon"
+    },
+    {
+     "type": "accept",
+     "questId": 1689,
+     "label": "The Binding"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warlock"
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "dunmorogh-1-12"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1688",
+     "label": "Wowhead Classic quest 1688"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1689",
+     "label": "Wowhead Classic quest 1689"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:complete-1689",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Use the Bloodstone Choker at the summoning circle beside Gakin and defeat the voidwalker."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 39.2,
+      "y": 85.2,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1689,
+     "objective": 1,
+     "label": "The Binding"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warlock"
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "dunmorogh-1-12"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1689",
+     "label": "Wowhead Classic quest 1689"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:turnin-1689",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Gakin the Darkbinder (Stormwind City, 39.2, 85.2): turn in The Binding."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 39.2,
+      "y": 85.2,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1689,
+     "label": "The Binding"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warlock"
+   ],
+   "filter": {
+    "any": [
+     [
+      {
+       "start": "dunmorogh-1-12"
+      }
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1689",
+     "label": "Wowhead Classic quest 1689"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:goldshire-stop",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 9, Goldshire (level ~18.3)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Smith Argus (Elwynn Forest, 41.7, 65.5): turn in The Price of Shoes. Accept Return to Verner."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Walk out of the main gate to Goldshire, then hearth to Lakeshire."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 41.7,
+      "y": 65.5,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 118,
+     "label": "The Price of Shoes"
+    },
+    {
+     "type": "accept",
+     "questId": 119,
+     "label": "Return to Verner"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=118",
+     "label": "Wowhead Classic quest 118"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=119",
+     "label": "Wowhead Classic quest 119"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:hs",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hearth to Lakeshire."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "hs",
+     "label": "Hearth to Lakeshire."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:lakeshire-stop-4",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 10, Lakeshire (level ~18.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magistrate Solomon (Redridge Mountains, 24.9, 44.5): turn in Messenger to Stormwind."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Verner Osgood (Redridge Mountains, 25.9, 47.3): turn in Return to Verner. Accept Underbelly Scales, A Baying of Gnolls."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 24.9,
+      "y": 44.5,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 121,
+     "label": "Messenger to Stormwind"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 25.9,
+      "y": 47.3,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 119,
+     "label": "Return to Verner"
+    },
+    {
+     "type": "accept",
+     "questId": 122,
+     "label": "Underbelly Scales"
+    },
+    {
+     "type": "accept",
+     "questId": 124,
+     "label": "A Baying of Gnolls"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=121",
+     "label": "Wowhead Classic quest 121"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=119",
+     "label": "Wowhead Classic quest 119"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=122",
+     "label": "Wowhead Classic quest 122"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=124",
+     "label": "Wowhead Classic quest 124"
+    }
+   ],
+   "verified": true
+  }
+ ]
+}

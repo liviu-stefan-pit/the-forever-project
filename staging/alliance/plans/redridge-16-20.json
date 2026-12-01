@@ -73,7 +73,7 @@
      "starts": [
       "zephras-isle-alliance"
      ],
-     "from": "You come from: Sentinel Hill in Westfall, by the flight to Stormwind, level 16 or better.",
+     "from": "You come from: Sentinel Hill in Westfall, by the flight to Stormwind, level ~16.3.",
      "get": "Get there: Thor's gryphon at Sentinel Hill to Stormwind (Dungar Longdrink, Trade District, 71.3, 72.2). Baros Alexston in Cathedral Square (57.7, 47.9) is where the last guide ended.",
      "with": "With you: The Defias Brotherhood for Wiley the Black in Lakeshire (21.4, 45.4); if you took it, ... and that note you found (Barrens, later). Hearthstone at Sentinel Hill. Flight paths: Stormwind and Sentinel Hill.",
      "first": "First: Town stop 1 in Stormwind (next step): training and the city quests, then the road east to Lakeshire, where you set a new hearthstone.",
@@ -89,7 +89,7 @@
      "starts": [
       "dunmorogh-1-12"
      ],
-     "from": "You come from: Loch Modan and Ironforge, by the Deeprun Tram, level 16 or better.",
+     "from": "You come from: Loch Modan and Ironforge, by the Deeprun Tram, level ~16.2.",
      "get": "Get there: Thelsamar gryphon to Ironforge, Tinker Town, the Deeprun Tram to the Dwarven District of Stormwind (Furen Longbeard, 64.6, 37.2).",
      "with": "With you: priests carry Desperate Prayer for High Priestess Laurena (Cathedral of Light, 49.5, 44.6); warlocks carry The Slaughtered Lamb for Gakin the Darkbinder (Mage Quarter, 39.2, 85.2). Hearthstone in Thelsamar. Flight paths: Ironforge, Thelsamar and Stormwind.",
      "first": "First: Town stop 1 in Stormwind (next step): training and the city quests, then the road east to Lakeshire, where you set a new hearthstone.",
@@ -105,7 +105,7 @@
      "starts": [
       "teldrassil-1-12"
      ],
-     "from": "You come from: Auberdine in Darkshore, by the ship to Stormwind Harbor, level 16 or better.",
+     "from": "You come from: Auberdine in Darkshore, by the ship to Stormwind Harbor, level ~16.5.",
      "get": "Get there: Auberdine's west pier, the ship to Stormwind Harbor (new in Forever), then east along the canals to Baros Alexston in Cathedral Square (57.7, 47.9).",
      "with": "With you: nothing to hand in. Hearthstone in Auberdine. Flight paths: Rut'theran Village, Auberdine and Stormwind.",
      "first": "First: Town stop 1 in Stormwind (next step): training and the city quests, then the road east to Lakeshire, where you set a new hearthstone.",
@@ -160,6 +160,58 @@
     },
     {
      "do": "A 2040",
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "pickup"
+    },
+    {
+     "do": "A 92749",
+     "starts": [
+      "elwynn-1-12",
+      "zephras-isle-alliance"
+     ],
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "pickup",
+     "text": "Sprite Jumpsprocket (Dwarven District, 61.9, 30.6): accept A Dynamite Plan. It wants 10 Rough Dynamite (Engineering or the auction house)."
+    },
+    {
+     "do": "C 92749",
+     "starts": [
+      "elwynn-1-12",
+      "zephras-isle-alliance"
+     ],
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "prep",
+     "at": [
+      61.9,
+      30.6
+     ],
+     "map": 1453,
+     "text": "Bring 10 Rough Dynamite (crafted or bought)."
+    },
+    {
+     "do": "T 92749; A 92752",
+     "starts": [
+      "elwynn-1-12",
+      "zephras-isle-alliance"
+     ],
      "dungeon": {
       "name": "The Deadmines",
       "levels": [
@@ -335,7 +387,7 @@
       },
       {
        "do": "xp 17 422 5400",
-       "text": "Murloc Flesheaters (18-19) on the east shore: kill until about 17.4 (about 40 kills)."
+       "text": "Murloc Flesheaters (18-19) on the east shore: kill until about 17.5 (about 40 kills)."
       }
      ]
     },
@@ -365,6 +417,22 @@
      "group": [
       "T 120; A 121"
      ]
+    },
+    {
+     "do": "T 92752; A 92753",
+     "starts": [
+      "elwynn-1-12",
+      "zephras-isle-alliance"
+     ],
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "pickup",
+     "text": "Alba Fairmoon (Westfall, 52.5, 53.0), on the way to the dungeon: turn in Explosive Consultation, accept Destruction in Deadmines."
     },
     {
      "title": "Dungeon: The Deadmines (level 17-26).",
@@ -400,6 +468,73 @@
      },
      "dungeonPart": "run",
      "tip": "Dungeon kill XP in Forever is 60% of Classic, and nobody in the party gets kill XP from a mob more than 12 levels below the highest member."
+    },
+    {
+     "do": "C 92753",
+     "starts": [
+      "elwynn-1-12",
+      "zephras-isle-alliance"
+     ],
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "run",
+     "at": [
+      42.2,
+      82.6
+     ],
+     "map": 1436,
+     "text": "Inside the Deadmines: plant the explosives by the hidden forge."
+    },
+    {
+     "do": "T 92753; A 92819",
+     "starts": [
+      "elwynn-1-12",
+      "zephras-isle-alliance"
+     ],
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "turnin"
+    },
+    {
+     "do": "C 92819",
+     "starts": [
+      "elwynn-1-12",
+      "zephras-isle-alliance"
+     ],
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "turnin",
+     "text": "Use the detonator beside Alba at the dungeon exit (39, 84)."
+    },
+    {
+     "do": "T 92819",
+     "starts": [
+      "elwynn-1-12",
+      "zephras-isle-alliance"
+     ],
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "turnin"
     },
     {
      "do": "T 168; T 167",
@@ -490,7 +625,7 @@
       },
       {
        "do": "xp 17 426 5400",
-       "text": "Stay on the Brutes and Mystics until about 18.3 (about 40 kills)."
+       "text": "Stay on the Brutes and Mystics until about 18.4 (about 40 kills)."
       }
      ],
      "tip": "Redridge Bashers (19-20) stand deeper in the camp: stay at its southern edge. Skip Howling in the Hills (Yowler is 25)."
@@ -513,10 +648,6 @@
        "text": "Alther's Mill: 12 Greater Tarantulas (18-20) and 6 Tarantula Eggs."
       },
       {
-       "do": "xp 18 271898 4600",
-       "text": "Stay at the mill and kill tarantulas until about 18.85 (about 35-38 kills)."
-      },
-      {
        "do": "C 20",
        "text": "Blackrock Outrunners and Grunts (19-21) east of the mill: 10 Battleworn Axes."
       },
@@ -525,16 +656,12 @@
        "text": "Black Dragon Whelps (17-18) south of the lake: 6 Underbelly Whelp Scales."
       },
       {
-       "do": "xp 18 441 3600",
-       "text": "Stay on the whelps until about 19.2 (about 30 kills)."
-      },
-      {
        "do": "C 98387",
        "text": "The south-east Blackrock camp (63-72, 67-81): 8 Stolen Weapons from the racks and 10 Blackrock Supplies from the barrels and meat."
       },
       {
        "do": "xp 18 485 5500",
-       "text": "Blackrock Outrunners and Grunts (19-21) around the camp: kill until about 19.45 (about 38 kills)."
+       "text": "Blackrock Outrunners and Grunts (19-21) around the camp: kill until about 19.1 (about 37 kills)."
       }
      ],
      "tip": [
@@ -553,26 +680,93 @@
    ]
   },
   {
-   "file": "07-finish.json",
-   "title": "Finish at 20",
+   "file": "07-lakeshire.json",
+   "title": "Lakeshire hand-ins",
    "steps": [
     {
-     "do": "T 2282; T 2358"
-    },
-    {
-     "title": "Town stop 12, Lakeshire (level ~19.5).",
+     "title": "Town stop 12, Lakeshire (level ~19.4).",
      "id": "lakeshire-stop-6",
      "group": [
       "T 98386",
       "T 122",
       "T 20; T 98387"
      ],
+     "lines": [
+      "Then walk west out of Lakeshire to Three Corners and take the road west into Duskwood, to Darkshire."
+     ],
      "tip": "Marshal Marris now offers Shadow Magic and Tharil'zun: leave them for your next Redridge visit (Shadowcasters 22-23, Tharil'zun is an elite)."
+    }
+   ]
+  },
+  {
+   "file": "08-duskwood.json",
+   "title": "Duskwood detour",
+   "steps": [
+    {
+     "title": "Town stop 13, Darkshire (level ~19.4).",
+     "id": "darkshire-stop-1",
+     "group": [
+      {
+       "do": "fp 2409",
+       "text": "Felicia Maline (Duskwood, 77.5, 44.3): Darkshire flight path."
+      },
+      "A 163; A 164",
+      "A 96139"
+     ]
+    },
+    {
+     "title": "Field trip, western Duskwood (level ~19.5).",
+     "id": "west-duskwood",
+     "group": [
+      "A 245",
+      {
+       "do": "C 245",
+       "text": "Pygmy Venom Web Spiders (18-19) in the woods north-west of Dodds (33, 36): 15."
+      },
+      "T 163; A 5",
+      {
+       "do": "C 96139",
+       "text": "Raven Hill, beside Jitters (21, 56): search the Memory of Valor for the Raven Hill Tome."
+      },
+      "T 164",
+      "A 226",
+      {
+       "do": "C 226",
+       "text": "Starving Dire Wolves (19-20) east of Lars (36, 24): 12, and one Rabid Dire Wolf (20-21) further south (28, 31)."
+      },
+      "T 226",
+      "T 245"
+     ],
+     "tip": "Sven's next quests need level 20 and lead deep into Duskwood: leave them for the next guide."
+    },
+    {
+     "title": "Town stop 14, Darkshire (level ~19.8).",
+     "id": "darkshire-stop-2",
+     "group": [
+      "T 5",
+      "T 96139"
+     ],
+     "lines": [
+      "Chef Grual offers Dusky Crab Cakes next: leave it, the spiders are back in the west."
+     ]
+    },
+    {
+     "do": "fly 2409 Lakeshire",
+     "text": "Fly Darkshire → Lakeshire (Felicia Maline)."
+    }
+   ]
+  },
+  {
+   "file": "09-finish.json",
+   "title": "Finish at 20",
+   "steps": [
+    {
+     "do": "T 2282; T 2358"
     },
     {
      "do": "xp 20 426",
      "text": [
-      "Redridge Brutes and Mystics (17-19) at the gnoll camp north of Lakeshire: kill until level 20 (about 35-40 kills)."
+      "Redridge Brutes and Mystics (17-19) at the gnoll camp north of Lakeshire: kill until level 20 (about 10-15 kills)."
      ]
     },
     {
@@ -580,7 +774,7 @@
      "tip": "The Rethban ore comes from the Blackrock cave in Redridge: do it on your next visit."
     },
     {
-     "title": "Town stop 13, Lakeshire (level 20).",
+     "title": "Town stop 15, Lakeshire (level 20).",
      "id": "lakeshire-stop-final",
      "group": [
       {
@@ -593,7 +787,7 @@
       }
      ],
      "lines": [
-      "You have the Stormwind and Lakeshire flight paths. Redridge's level 21-25 quests and Duskwood come next."
+      "You have the Stormwind, Lakeshire and Darkshire flight paths. Redridge's level 21-25 quests and the rest of Duskwood come next."
      ]
     }
    ]

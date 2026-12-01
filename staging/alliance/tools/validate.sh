@@ -17,29 +17,40 @@ git worktree add --detach "$WT" HEAD >/dev/null
 cleanup() { if [ "${KEEP:-0}" != "1" ]; then git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1 || true; fi; }
 trap cleanup EXIT
 
-rm -rf "$WT/content/questie-db" "$WT/research/routes"
+rm -rf "$WT/content/questie-db"
 cp -r "$ROOT/content/questie-db-alliance" "$WT/content/questie-db"
-mkdir -p "$WT/research/routes"
-cp -r "$ROOT/staging/alliance/routes/." "$WT/research/routes/"
 # Horde-only plans that name Horde packs would only add noise; the dungeon plan is optional for the build.
 mv "$WT/research/dungeons/integration-plan.json" "$WT/research/dungeons/integration-plan.horde.json" 2>/dev/null || true
 ln -s "$ROOT/web/node_modules" "$WT/web/node_modules"
 
+# The site's duplicate turn-in check only knows the Horde chains (routeChains.ts), so it would treat all Alliance
+# packs as one line. Build each start's line on its own instead: that is the real rule (one turn-in per line).
+LINES=(
+  "elwynn-1-12 westfall-12-16 redridge-16-20"
+  "zephras-isle-alliance westfall-12-16 redridge-16-20"
+  "dunmorogh-1-12 lochmodan-12-16 redridge-16-20"
+  "teldrassil-1-12 darkshore-12-16 redridge-16-20"
+)
+FAIL=0
 cd "$WT/web"
-echo "== build-data"
-# The build's whole-chain XP pass is hardwired to the Horde packs (leveling-chain.ts) and stops with
-# "missing guide pack durotar-1-12" after the guides are written; schema / prereq / turn-in errors come first.
-LOG="$WT/build-data.log"
-node --experimental-strip-types scripts/build-data.ts >"$LOG" 2>&1 || true
-grep -v "tpf-db vs QuestieDB" "$LOG" | tail -40
-if grep -qE "validation failed|Error:|error:" "$LOG" && ! grep -q "missing guide pack durotar" "$LOG"; then
-  echo "build-data FAILED"; exit 1
-fi
-if grep -q "validation failed" "$LOG"; then echo "build-data FAILED"; exit 1; fi
-echo "== xp-sim per pack"
-for d in "$WT"/research/routes/alliance-1-20/*/; do
-  id="$(basename "$d")"
-  lvl="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['levels'][0])" "$d/pack.json")"
-  echo "-- $id (enter $lvl)"
-  node --experimental-strip-types scripts/xp-sim.ts --only "$id" --enter-level "$lvl" 2>&1 | tail -8 || true
+for line in "${LINES[@]}"; do
+  echo "== build-data: $line"
+  rm -rf "$WT/research/routes" "$WT/web/public/data/guides"
+  mkdir -p "$WT/research/routes/alliance-1-20"
+  for id in $line; do cp -r "$ROOT/staging/alliance/routes/alliance-1-20/$id" "$WT/research/routes/alliance-1-20/"; done
+  # The build's whole-chain XP pass is hardwired to the Horde packs (leveling-chain.ts) and stops with
+  # "missing guide pack durotar-1-12" after the guides are written; schema / prereq / turn-in errors come first.
+  LOG="$WT/build-data.log"
+  node --experimental-strip-types scripts/build-data.ts >"$LOG" 2>&1 || true
+  grep -v "tpf-db vs QuestieDB" "$LOG" | grep -iE "fail|error|duplicate|^- |prereq|warn" | grep -v "missing guide pack durotar" | tail -25
+  if grep -q "validation failed\|check (leveling packs) failed" "$LOG" || { grep -qE "Error:|error:" "$LOG" && ! grep -q "missing guide pack durotar" "$LOG"; }; then
+    echo "   build-data FAILED"; FAIL=1; continue
+  fi
+  echo "   build-data ok"
+  for id in $line; do
+    lvl="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['levels'][0])" "$WT/research/routes/alliance-1-20/$id/pack.json")"
+    echo "   -- xp-sim $id (enter $lvl)"
+    node --experimental-strip-types scripts/xp-sim.ts --only "$id" --enter-level "$lvl" 2>&1 | grep -oE "[a-z0-9-]+/balanced=[0-9.]+|FAIL.*" | tail -3 | sed 's/^/      /' || true
+  done
 done
+exit $FAIL

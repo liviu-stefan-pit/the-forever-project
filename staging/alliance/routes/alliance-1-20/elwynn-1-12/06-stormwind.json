@@ -1,0 +1,747 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "elwynn-1-12",
+ "title": "Stormwind",
+ "steps": [
+  {
+   "id": "elwynn-1-12:turnin-61",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 11, Stormwind (level ~10.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Morgan Pestle (Stormwind City, 63.2, 74.4): turn in Shipment to Stormwind."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get the flight path from Dungar Longdrink"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Take the road north-west from Goldshire to the city gate."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Stormwind flight path is the only one in Elwynn; Westfall flies you back here later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 63.2,
+      "y": 74.4,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 61,
+     "label": "Shipment to Stormwind"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 71.3,
+      "y": 72.2,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the flight path from Dungar Longdrink"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=61",
+     "label": "Wowhead Classic quest 61"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=352",
+     "label": "Wowhead NPC 352"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 352,
+     "name": "Dungar Longdrink",
+     "at": {
+      "mapId": 1453,
+      "zone": "Stormwind City",
+      "x": 71.3,
+      "y": 72.2
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=352",
+       "label": "Wowhead NPC 352"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "elwynn-1-12:turnin-1638",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warriors: Harry Burlguard in the Pig and Whistle (Old Town): turn in A Warrior's Training. Accept Bartleby the Drunk."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 77.1,
+      "y": 53.3,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1638,
+     "label": "A Warrior's Training"
+    },
+    {
+     "type": "accept",
+     "questId": 1639,
+     "label": "Bartleby the Drunk"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1638",
+     "label": "Wowhead Classic quest 1638"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1639",
+     "label": "Wowhead Classic quest 1639"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:turnin-1639",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Bartleby (Stormwind City, 76.8, 52.5): turn in Bartleby the Drunk. Accept Beat Bartleby."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 76.8,
+      "y": 52.5,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1639,
+     "label": "Bartleby the Drunk"
+    },
+    {
+     "type": "accept",
+     "questId": 1640,
+     "label": "Beat Bartleby"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1639",
+     "label": "Wowhead Classic quest 1639"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1640",
+     "label": "Wowhead Classic quest 1640"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:complete-1640",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete Beat Bartleby: Bartleby"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 76.8,
+      "y": 52.5,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1640,
+     "objective": 1,
+     "label": "Beat Bartleby"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1640",
+     "label": "Wowhead Classic quest 1640"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Bartleby gives up at low health.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=1640",
+       "label": "Wowhead Classic quest 1640"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      6090
+     ],
+     "name": "Bartleby",
+     "mapId": 1453,
+     "zone": "Stormwind City",
+     "center": {
+      "x": 76.8,
+      "y": 52.5
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=6090",
+       "label": "Wowhead NPC 6090"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "elwynn-1-12:turnin-1640",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Bartleby (Stormwind City, 76.8, 52.5): turn in Beat Bartleby. Accept Bartleby's Mug."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 76.8,
+      "y": 52.5,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1640,
+     "label": "Beat Bartleby"
+    },
+    {
+     "type": "accept",
+     "questId": 1665,
+     "label": "Bartleby's Mug"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1640",
+     "label": "Wowhead Classic quest 1640"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1665",
+     "label": "Wowhead Classic quest 1665"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:turnin-1665",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warriors: Harry Burlguard: turn in Bartleby's Mug. Accept Marshal Haggard (east Elwynn, on your way)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 77.1,
+      "y": 53.3,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1665,
+     "label": "Bartleby's Mug"
+    },
+    {
+     "type": "accept",
+     "questId": 1666,
+     "label": "Marshal Haggard"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1665",
+     "label": "Wowhead Classic quest 1665"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1666",
+     "label": "Wowhead Classic quest 1666"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:turnin-1860",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Mages: Jennea Cannon in the Wizard's Sanctum (Mage Quarter): turn in Speak with Jennea. Accept Mirror Lake."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 49.6,
+      "y": 85.8,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1860,
+     "label": "Speak with Jennea"
+    },
+    {
+     "type": "accept",
+     "questId": 1861,
+     "label": "Mirror Lake"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Mage"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1860",
+     "label": "Wowhead Classic quest 1860"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1861",
+     "label": "Wowhead Classic quest 1861"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:complete-1861",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete Mirror Lake: Mirror Lake Water Sample"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1429,
+      "x": 28.6,
+      "y": 61.4,
+      "zone": "Elwynn Forest",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1861,
+     "objective": 1,
+     "label": "Mirror Lake"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Mage"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1861",
+     "label": "Wowhead Classic quest 1861"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Mirror Lake is just outside the city gate to the south-west. Use the empty vial at the waterfall.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=1861",
+       "label": "Wowhead Classic quest 1861"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "elwynn-1-12:turnin-1861",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Mages: back to Jennea Cannon."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 49.6,
+      "y": 85.8,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1861,
+     "label": "Mirror Lake"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Mage"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1861",
+     "label": "Wowhead Classic quest 1861"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:turnin-2205",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Rogues: Master Mathias Shaw in SI:7 (Old Town): turn in Seek out SI: 7. Accept Snatch and Grab (Jerod's Landing, south Elwynn)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 78.3,
+      "y": 70.7,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2205,
+     "label": "Seek out SI: 7"
+    },
+    {
+     "type": "accept",
+     "questId": 2206,
+     "label": "Snatch and Grab"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Rogue"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2205",
+     "label": "Wowhead Classic quest 2205"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2206",
+     "label": "Wowhead Classic quest 2206"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:turnin-1685",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warlocks: Gakin the Darkbinder in the Slaughtered Lamb cellar (Mage Quarter): turn in Gakin's Summons. Accept Surena Caledon (east Elwynn)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 39.2,
+      "y": 85.2,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 1685,
+     "label": "Gakin's Summons"
+    },
+    {
+     "type": "accept",
+     "questId": 1688,
+     "label": "Surena Caledon"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warlock"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1685",
+     "label": "Wowhead Classic quest 1685"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1688",
+     "label": "Wowhead Classic quest 1688"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "elwynn-1-12:turnin-94774",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Priests: High Priestess Laurena in the Cathedral of Light: turn in Divine Grace."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1453,
+      "x": 49.5,
+      "y": 44.6,
+      "zone": "Stormwind City",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94774,
+     "label": "Divine Grace"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Priest"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94774",
+     "label": "Wowhead Forever quest 94774"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

@@ -1,0 +1,855 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "lochmodan-12-16",
+ "title": "The Farstrider Lodge and the east shore",
+ "steps": [
+  {
+   "id": "lochmodan-12-16:accept-385",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 13, the Farstrider Lodge (level ~14.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marek Ironheart (Loch Modan, 81.8, 61.7): accept Crocolisk Hunting."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marek Ironheart (Loch Modan, 81.8, 61.7): accept Twisting the Knife."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Daryl the Youngling (Loch Modan, 83.5, 65.5): accept A Hunter's Boast."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 81.8,
+      "y": 61.7,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 385,
+     "label": "Crocolisk Hunting"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 81.8,
+      "y": 61.7,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 86758,
+     "label": "Twisting the Knife"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 83.5,
+      "y": 65.5,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 257,
+     "label": "A Hunter's Boast"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=385",
+     "label": "Wowhead Classic quest 385"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86758",
+     "label": "Wowhead Forever quest 86758"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=257",
+     "label": "Wowhead Classic quest 257"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "lochmodan-12-16:complete-257",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Kill 6 Mountain Buzzards (level 15-16) in the hills just south of the lodge"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 75.6,
+      "y": 71.8,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 257,
+     "objective": 1,
+     "label": "A Hunter's Boast"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=257",
+     "label": "Wowhead Classic quest 257"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "15-minute timer.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=257",
+       "label": "Wowhead Classic quest 257"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1194
+     ],
+     "name": "Mountain Buzzard",
+     "mapId": 1432,
+     "zone": "Loch Modan",
+     "center": {
+      "x": 75.6,
+      "y": 71.8
+     },
+     "radius": 8.2,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1194",
+       "label": "Wowhead NPC 1194"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:turnin-257",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Daryl the Youngling (Farstrider Lodge): turn in A Hunter's Boast"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 83.5,
+      "y": 65.5,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 257,
+     "label": "A Hunter's Boast"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=257",
+     "label": "Wowhead Classic quest 257"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "lochmodan-12-16:accept-258",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional: accept A Hunter's Challenge from Daryl"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 83.5,
+      "y": 65.5,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 258,
+     "label": "A Hunter's Challenge"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=258",
+     "label": "Wowhead Classic quest 258"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "5 Elder Mountain Boars (level 16-17) in 12 minutes, two levels over you. Skip it below 15.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=258",
+       "label": "Wowhead Classic quest 258"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:complete-258",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Kill 5 Elder Mountain Boars (level 16-17) northwest of the lodge"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 64.6,
+      "y": 39.6,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 258,
+     "objective": 1,
+     "label": "A Hunter's Challenge"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=258",
+     "label": "Wowhead Classic quest 258"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Eat between pulls.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=258",
+       "label": "Wowhead Classic quest 258"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1192
+     ],
+     "name": "Elder Mountain Boar",
+     "mapId": 1432,
+     "zone": "Loch Modan",
+     "center": {
+      "x": 64.6,
+      "y": 39.6
+     },
+     "radius": 5.8,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1192",
+       "label": "Wowhead NPC 1192"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:turnin-258",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Daryl the Youngling (Loch Modan, 83.5, 65.5): turn in A Hunter's Challenge."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 83.5,
+      "y": 65.5,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 258,
+     "label": "A Hunter's Challenge"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=258",
+     "label": "Wowhead Classic quest 258"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "lochmodan-12-16:complete-86758",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, the east shore (level ~15)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Daggerfang (level 15), a named crocolisk that swims along the east shore, for Marek's knife"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Loch Crocolisks (level 14-15) for 5 Crocolisk Meat and 6 Crocolisk Skins"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 65.0,
+      "y": 51.0,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 86758,
+     "objective": 1,
+     "label": "Twisting the Knife"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 63.7,
+      "y": 49.7,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 385,
+     "objective": 1,
+     "label": "Crocolisk Hunting"
+    },
+    {
+     "type": "complete",
+     "questId": 385,
+     "objective": 2,
+     "label": "Crocolisk Hunting"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=86758",
+     "label": "Wowhead Forever quest 86758"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=385",
+     "label": "Wowhead Classic quest 385"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Daggerfang roams; check the water between Bingles' camp and the lodge. Stay out of deep water so you do not pull two crocs at once.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/forever/quest=86758",
+       "label": "Wowhead Forever quest 86758"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=385",
+       "label": "Wowhead Classic quest 385"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      270693
+     ],
+     "name": "Daggerfang",
+     "mapId": 1432,
+     "zone": "Loch Modan",
+     "center": {
+      "x": 65.0,
+      "y": 51.0
+     },
+     "radius": 6.1,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=270693",
+       "label": "Wowhead NPC 270693"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1151,
+      1400,
+      1417,
+      1693,
+      2089,
+      2476
+     ],
+     "name": "Saltwater Crocolisk",
+     "mapId": 1432,
+     "zone": "Loch Modan",
+     "center": {
+      "x": 63.7,
+      "y": 49.7
+     },
+     "radius": 7.5,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1151",
+       "label": "Wowhead NPC 1151"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:turnin-385",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 14, the Farstrider Lodge (level ~15)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marek Ironheart (Loch Modan, 81.8, 61.7): turn in Crocolisk Hunting, Twisting the Knife."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then walk north along the east shore to Bingles Blastenheimer's camp."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 81.8,
+      "y": 61.7,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 385,
+     "label": "Crocolisk Hunting"
+    },
+    {
+     "type": "turnin",
+     "questId": 86758,
+     "label": "Twisting the Knife"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=385",
+     "label": "Wowhead Classic quest 385"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86758",
+     "label": "Wowhead Forever quest 86758"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "lochmodan-12-16:turnin-2039",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 15, Bingles' camp (level ~15)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bingles Blastenheimer (Loch Modan, 63.6, 47.9): turn in Find Bingles. Accept Bingles' Missing Supplies."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 63.6,
+      "y": 47.9,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2039,
+     "label": "Find Bingles"
+    },
+    {
+     "type": "accept",
+     "questId": 2038,
+     "label": "Bingles' Missing Supplies"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2039",
+     "label": "Wowhead Classic quest 2039"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2038",
+     "label": "Wowhead Classic quest 2038"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "lochmodan-12-16:complete-2038",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Collect Bingles' Wrench, Screwdriver and Hammer from his tool buckets on the north shore, and the Blastencapper furthest east"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 50.8,
+      "y": 25.3,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2038,
+     "objective": 1,
+     "label": "Bingles' Missing Supplies"
+    },
+    {
+     "type": "complete",
+     "questId": 2038,
+     "objective": 2,
+     "label": "Bingles' Missing Supplies"
+    },
+    {
+     "type": "complete",
+     "questId": 2038,
+     "objective": 3,
+     "label": "Bingles' Missing Supplies"
+    },
+    {
+     "type": "complete",
+     "questId": 2038,
+     "objective": 4,
+     "label": "Bingles' Missing Supplies"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2038",
+     "label": "Wowhead Classic quest 2038"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Stonesplinter Bonesnappers and Shamans (15-16) camp around the buckets.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=2038",
+       "label": "Wowhead Classic quest 2038"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:turnin-2038",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 16, Bingles' camp (level ~15.5)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bingles Blastenheimer (Loch Modan, 63.6, 47.9): turn in Bingles' Missing Supplies."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Then walk back west along the south shore road to Thelsamar and on to the southern guard tower."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 63.6,
+      "y": 47.9,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2038,
+     "label": "Bingles' Missing Supplies"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2038",
+     "label": "Wowhead Classic quest 2038"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  }
+ ]
+}

@@ -1,0 +1,573 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "lochmodan-12-16",
+ "title": "Ironband's dig site and the Stonewrought Dam",
+ "steps": [
+  {
+   "id": "lochmodan-12-16:accept-297",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 19, Ironband's Excavation (level ~15.7)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magmar Fellhew (Loch Modan, 64.9, 66.7): accept Gathering Idols."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 64.9,
+      "y": 66.7,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 297,
+     "label": "Gathering Idols"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=297",
+     "label": "Wowhead Classic quest 297"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "The dig-site troggs are level 17-20. Work the edge and pull Stonesplinter Geomancers (17-18) one at a time; leave the Berserk Troggs (19-20) alone.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=297",
+       "label": "Wowhead Classic quest 297"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:accept-86613",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Loot Excavation Tools and accept Excavation Tools"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 69.2,
+      "y": 65.2,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 86613,
+     "label": "Excavation Tools"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=86613",
+     "label": "Wowhead Forever quest 86613"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "New in Forever. Loot any Excavation Tools pile in the dig site to start this.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/forever/quest=86613",
+       "label": "Wowhead Forever quest 86613"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:complete-297",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip, the dig site (level ~15.8)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Stonesplinter Geomancers and Diggers (level 17-19) for 8 Carved Stone Idols"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Loot 6 Excavation Tools piles around the dig site"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 70.2,
+      "y": 64.4,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 297,
+     "objective": 1,
+     "label": "Gathering Idols"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 69.1,
+      "y": 64.8,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 86613,
+     "objective": 1,
+     "label": "Excavation Tools"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=297",
+     "label": "Wowhead Classic quest 297"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86613",
+     "label": "Wowhead Forever quest 86613"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1165,
+      1167,
+      1393
+     ],
+     "name": "Stonesplinter Geomancer",
+     "mapId": 1432,
+     "zone": "Loch Modan",
+     "center": {
+      "x": 70.2,
+      "y": 64.4
+     },
+     "radius": 5.9,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1165",
+       "label": "Wowhead NPC 1165"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:turnin-297",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 20, Ironband's Excavation (level ~16)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Magmar Fellhew (Loch Modan, 64.9, 66.7): turn in Gathering Idols."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Prospector Ironband (Loch Modan, 65.9, 65.6): turn in Excavation Tools."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 64.9,
+      "y": 66.7,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 297,
+     "label": "Gathering Idols"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 65.9,
+      "y": 65.6,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 86613,
+     "label": "Excavation Tools"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=297",
+     "label": "Wowhead Classic quest 297"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86613",
+     "label": "Wowhead Forever quest 86613"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "lochmodan-12-16:grind-16",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "If you are not level 16 yet, kill Mountain Buzzards (level 15-16) in the hills east of the dig site until you are"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 74.8,
+      "y": 73.5,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 16,
+     "label": "If you are not level 16 yet, kill Mountain Buzzards (level 15-16) in the hills east of the dig site until you are",
+     "mobId": 1194,
+     "mobName": "Mountain Buzzard",
+     "mobLevel": 16
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=1194",
+     "label": "Wowhead NPC 1194"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "About 35 kills in the worst case (no rested XP); usually fewer. The dam quests next need level 16.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1194",
+       "label": "Wowhead NPC 1194"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      1194
+     ],
+     "name": "Mountain Buzzard",
+     "mapId": 1432,
+     "zone": "Loch Modan",
+     "center": {
+      "x": 74.8,
+      "y": 73.5
+     },
+     "radius": 6.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1194",
+       "label": "Wowhead NPC 1194"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:accept-250",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 21, Stonewrought Dam (level ~16.1)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chief Engineer Hinderweir VII (Loch Modan, 46.0, 13.6): accept A Dark Threat Looms."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Suspicious Barrel (eastern ramp of the dam): turn in A Dark Threat Looms and accept the next part"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chief Engineer Hinderweir: bring back the clue"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 46.0,
+      "y": 13.6,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 250,
+     "label": "A Dark Threat Looms"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 56.0,
+      "y": 13.2,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 250,
+     "label": "A Dark Threat Looms"
+    },
+    {
+     "type": "accept",
+     "questId": 199,
+     "label": "A Dark Threat Looms"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 46.0,
+      "y": 13.6,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 199,
+     "label": "A Dark Threat Looms"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=250",
+     "label": "Wowhead Classic quest 250"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=199",
+     "label": "Wowhead Classic quest 199"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "Chief Engineer Hinderweir stands on top of the dam at the north end of the loch. Walk north along the east shore.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=250",
+       "label": "Wowhead Classic quest 250"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "general",
+     "text": "The chain goes on into the Wetlands at level 18+. Leave it.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=250",
+       "label": "Wowhead Classic quest 250"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      },
+      {
+       "url": "https://www.wowhead.com/classic/quest=199",
+       "label": "Wowhead Classic quest 199"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:hs-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hearth to Thelsamar"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "hs",
+     "label": "Hearth to Thelsamar"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true
+  }
+ ]
+}

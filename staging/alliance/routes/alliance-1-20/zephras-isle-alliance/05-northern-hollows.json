@@ -1,0 +1,2220 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "zephras-isle-alliance",
+ "title": "Valanaar stop 2 and the northern hollows",
+ "steps": [
+  {
+   "id": "zephras-isle-alliance:141",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Valanaar (level 10):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Alvarion Windfield (62.1, 73.3): turn in Deliver the News. Take the one-handed weapon for your class."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elaadrin Evengale (Zephras Isle, 66.6, 79.9): turn in Catching Wind. Accept Avenged Tenfold, In Service of Zephras."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Valennia Stormfist (Zephras Isle, 66.1, 76.6): turn in Bugged, In Service of Zephras. Accept Tower Defense."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train your level 10 spells at your class trainer."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Carry Tower Defense: it is handed in at the East Pylon after the hollows."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Avenged Tenfold's Windstone Charms drop from the Al'Aketh in Shadowgale Forest, where you are going next."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 62.1,
+      "y": 73.3,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92703,
+     "label": "Deliver the News"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 66.6,
+      "y": 79.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92840,
+     "label": "Catching Wind"
+    },
+    {
+     "type": "accept",
+     "questId": 92834,
+     "label": "Avenged Tenfold"
+    },
+    {
+     "type": "accept",
+     "questId": 92860,
+     "label": "In Service of Zephras"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 66.1,
+      "y": 76.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93949,
+     "label": "Bugged"
+    },
+    {
+     "type": "turnin",
+     "questId": 92860,
+     "label": "In Service of Zephras"
+    },
+    {
+     "type": "accept",
+     "questId": 93320,
+     "label": "Tower Defense"
+    },
+    {
+     "type": "trainer",
+     "label": "Train your level 10 spells at your class trainer."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=92703",
+     "label": "Wowhead Forever quest 92703"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92840",
+     "label": "Wowhead Forever quest 92840"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92834",
+     "label": "Wowhead Forever quest 92834"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92860",
+     "label": "Wowhead Forever quest 92860"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93949",
+     "label": "Wowhead Forever quest 93949"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93320",
+     "label": "Wowhead Forever quest 93320"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:class-mage-10",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Mage, level 10 (Valanaar):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Anathamaas Aetherwind (mage trainer, 65.9, 80.6): accept Speak with Belann while you train."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Belann Windwood (staff merchant, 62.9, 77.4): turn it in, accept Boughs in the Wind. The Wind-Infused Bough is by the Overlook Standing Stones (49, 68); you get it on the way back from Windsong Lake."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 65.9,
+      "y": 80.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93791,
+     "label": "Speak with Belann"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 62.9,
+      "y": 77.4,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93791,
+     "label": "Speak with Belann"
+    },
+    {
+     "type": "accept",
+     "questId": 93797,
+     "label": "Boughs in the Wind"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Mage"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93791",
+     "label": "Wowhead Forever quest 93791"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93797",
+     "label": "Wowhead Forever quest 93797"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:class-hunter-10",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Hunter: Taming the Beast at Quel'ana Quickgale, west side of Valanaar (level 10):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Quel'ana Quickgale (59.6, 72.6): accept Taming the Beast."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Use the Taming Rod on a Windsong Crawler (level 8-9) by the water west of town, then return the rod."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Quel'ana Quickgale (Zephras Isle, 59.6, 72.6): turn in Taming the Beast. Accept Taming the Beast."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Use the rod on an Ornery Galestrider (level 8-9) on the slopes west of town."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Quel'ana Quickgale (Zephras Isle, 59.6, 72.6): turn in Taming the Beast. Accept Taming the Beast."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Use the rod on a Vuldren Alpha (level 10) in the same area. Keep it as your pet if you like it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Quel'ana Quickgale (Zephras Isle, 59.6, 72.6): turn in Taming the Beast. Accept Training the Beast."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Quel'dora Quickgale (next to her): turn in Training the Beast."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Taming the Beast from Elayaa Easewind in Shen'dar is only a breadcrumb to here; you don't need it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 59.6,
+      "y": 72.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94978,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 57.0,
+      "y": 73.1,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94978,
+     "objective": 1,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 59.6,
+      "y": 72.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94978,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "accept",
+     "questId": 94979,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 58.4,
+      "y": 71.1,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94979,
+     "objective": 1,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 59.6,
+      "y": 72.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94979,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "accept",
+     "questId": 94013,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 58.1,
+      "y": 71.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94013,
+     "objective": 1,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 59.6,
+      "y": 72.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94013,
+     "label": "Taming the Beast"
+    },
+    {
+     "type": "accept",
+     "questId": 94050,
+     "label": "Training the Beast"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 59.7,
+      "y": 72.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94050,
+     "label": "Training the Beast"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Hunter"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94978",
+     "label": "Wowhead Forever quest 94978"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94979",
+     "label": "Wowhead Forever quest 94979"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94013",
+     "label": "Wowhead Forever quest 94013"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94050",
+     "label": "Wowhead Forever quest 94050"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      254588
+     ],
+     "name": "Windsong Crawler",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 57.0,
+      "y": 73.1
+     },
+     "radius": 6.9,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=254588",
+       "label": "Wowhead NPC 254588"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251707
+     ],
+     "name": "Ornery Galestrider",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 58.4,
+      "y": 71.1
+     },
+     "radius": 7.3,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251707",
+       "label": "Wowhead NPC 251707"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      250874
+     ],
+     "name": "Vuldren Alpha",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 58.1,
+      "y": 71.5
+     },
+     "radius": 6.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=250874",
+       "label": "Wowhead NPC 250874"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:163",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warrior: Seena Skybreaker (59.9, 72.9): accept The Skybreaker Bulwark. Zaal Stormshield at the Shrine of Akir has it."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 59.9,
+      "y": 72.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94003,
+     "label": "The Skybreaker Bulwark"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94003",
+     "label": "Wowhead Forever quest 94003"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:118",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Druid: Lotheluum Starbreeze (64.0, 75.1): accept The Great Ursera Spirit."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 64.0,
+      "y": 75.1,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94006,
+     "label": "The Great Ursera Spirit"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94006",
+     "label": "Wowhead Forever quest 94006"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:119",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Druid: Urs'endris at the falls north-east of Valanaar (69.8, 61.7): turn in The Great Ursera Spirit, accept Strength and Mercy."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 69.8,
+      "y": 61.7,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94006,
+     "label": "The Great Ursera Spirit"
+    },
+    {
+     "type": "accept",
+     "questId": 94638,
+     "label": "Strength and Mercy"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94006",
+     "label": "Wowhead Forever quest 94006"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94638",
+     "label": "Wowhead Forever quest 94638"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:161",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Druid: kill Ur'endra (level 10) on the slope at 54.2, 64.6."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 54.4,
+      "y": 65.3,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94638,
+     "objective": 1,
+     "label": "Strength and Mercy"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94638",
+     "label": "Wowhead Forever quest 94638"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      258443
+     ],
+     "name": "Ur'endra",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 54.4,
+      "y": 65.3
+     },
+     "radius": 2.9,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=258443",
+       "label": "Wowhead NPC 258443"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:162",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Druid: back to Urs'endris at the falls: turn in Strength and Mercy."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 69.8,
+      "y": 61.7,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94638,
+     "label": "Strength and Mercy"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Druid"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94638",
+     "label": "Wowhead Forever quest 94638"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:164",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warrior: kill Zaal Stormshield (level 10) at the west side of the Shrine of Akir (56.6, 50.4) and take the Skybreaker Bulwark. Pull him alone."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 56.6,
+      "y": 50.4,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94003,
+     "objective": 1,
+     "label": "The Skybreaker Bulwark"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94003",
+     "label": "Wowhead Forever quest 94003"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      257196
+     ],
+     "name": "Zaal Stormshield",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 56.6,
+      "y": 50.4
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=257196",
+       "label": "Wowhead NPC 257196"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:w2-94484-2",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Elegael Thornpaw (Zephras Isle, 61.7, 39.2): turn in Unnerving Silence. Accept Tears of the Lady, Feathers for Binding, Unwanted and Unworthy."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 61.7,
+      "y": 39.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94484,
+     "label": "Unnerving Silence"
+    },
+    {
+     "type": "accept",
+     "questId": 94485,
+     "label": "Tears of the Lady"
+    },
+    {
+     "type": "accept",
+     "questId": 94486,
+     "label": "Feathers for Binding"
+    },
+    {
+     "type": "accept",
+     "questId": 94487,
+     "label": "Unwanted and Unworthy"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94484",
+     "label": "Wowhead Forever quest 94484"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94485",
+     "label": "Wowhead Forever quest 94485"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94486",
+     "label": "Wowhead Forever quest 94486"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94487",
+     "label": "Wowhead Forever quest 94487"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:w2-93165-1",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Vayn Moongaze at the Nightclaw Cavern entrance (63.8, 36.1): accept Mercy Falls on Deaf Ears."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 63.8,
+      "y": 35.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93165,
+     "label": "Mercy Falls on Deaf Ears"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93165",
+     "label": "Wowhead Forever quest 93165"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:w2-94487-2",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Al'Aketh camp east of Elegael (63-65.5, 36.5-39), level 10-11:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Al'Aketh Stormchasers and Footsoldiers: 10 Bloody Heirlooms drop from almost every kill."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "5 Al'Aketh Cultist's Ears from the same mobs (about 38%): expect about 14 kills for both."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "10 Al'Aketh Windstone Charms for Avenged Tenfold drop from the same Stormchasers and Footsoldiers. If some are missing, the Shrine of Akir cultists drop them too."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pick up 8 Lady's Tear Moss from the ground between Elegael and the camp (58.8-62.2, 36.4-40.4)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Commander Haalien stands in the camp (65.2, 36.4). You need his head later; leave him for now."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 64.0,
+      "y": 37.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94487,
+     "objective": 1,
+     "label": "Unwanted and Unworthy"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 64.0,
+      "y": 37.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93165,
+     "objective": 1,
+     "label": "Mercy Falls on Deaf Ears"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 64.0,
+      "y": 37.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92834,
+     "objective": 1,
+     "label": "Avenged Tenfold"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 60.8,
+      "y": 38.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94485,
+     "objective": 1,
+     "label": "Tears of the Lady"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94487",
+     "label": "Wowhead Forever quest 94487"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93165",
+     "label": "Wowhead Forever quest 93165"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92834",
+     "label": "Wowhead Forever quest 92834"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94485",
+     "label": "Wowhead Forever quest 94485"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252664,
+      252665
+     ],
+     "name": "Al'Aketh Stormchaser",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 63.7,
+      "y": 37.4
+     },
+     "radius": 4.6,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252664",
+       "label": "Wowhead NPC 252664"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252664,
+      252665,
+      252762,
+      252763,
+      252764,
+      252765
+     ],
+     "name": "Al'Aketh Stormchaser",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 64.0,
+      "y": 50.3
+     },
+     "radius": 6.8,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252664",
+       "label": "Wowhead NPC 252664"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252664,
+      252665,
+      252762,
+      252763,
+      252764,
+      252765
+     ],
+     "name": "Al'Aketh Stormchaser",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 64.0,
+      "y": 50.3
+     },
+     "radius": 6.8,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=252664",
+       "label": "Wowhead NPC 252664"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:w2-93165-3",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Vayn Moongaze: turn in Mercy Falls on Deaf Ears (gloves, pants or boots)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 63.8,
+      "y": 35.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93165,
+     "label": "Mercy Falls on Deaf Ears"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93165",
+     "label": "Wowhead Forever quest 93165"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:hermit-accept",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Strange Hermit (54.0, 38.9), west of Elegael: accept The Strange Hermit, talk to him, turn it in, accept The Forest's Bounty and Free the Hollows."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 54.0,
+      "y": 38.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93159,
+     "label": "The Strange Hermit"
+    },
+    {
+     "type": "complete",
+     "questId": 93159,
+     "objective": 1,
+     "label": "The Strange Hermit"
+    },
+    {
+     "type": "turnin",
+     "questId": 93159,
+     "label": "The Strange Hermit"
+    },
+    {
+     "type": "accept",
+     "questId": 93160,
+     "label": "The Forest's Bounty"
+    },
+    {
+     "type": "accept",
+     "questId": 93172,
+     "label": "Free the Hollows"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93159",
+     "label": "Wowhead Forever quest 93159"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93160",
+     "label": "Wowhead Forever quest 93160"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93172",
+     "label": "Wowhead Forever quest 93172"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251684
+     ],
+     "name": "Strange Hermit",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 54.0,
+      "y": 38.9
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251684",
+       "label": "Wowhead NPC 251684"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:w2-93736-2",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Ruins of Ban'aethal, north-west (56.7-59, 27-34), level 11:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Loot 8 Abandoned Belongings from the ground."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Find Resaan Nimbuswalker (57.0, 29.4) and take his heirloom."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill 10 Wind Hollows (level 10-11), most at 57-58, 29-31."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 58.2,
+      "y": 32.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94896,
+     "objective": 1,
+     "label": "Aid For The Refugees"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 57.0,
+      "y": 29.4,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94897,
+     "objective": 1,
+     "label": "The Fate of a Loved One"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 58.4,
+      "y": 32.4,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93172,
+     "objective": 1,
+     "label": "Free the Hollows"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94896",
+     "label": "Wowhead Forever quest 94896"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94897",
+     "label": "Wowhead Forever quest 94897"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93172",
+     "label": "Wowhead Forever quest 93172"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      259013
+     ],
+     "name": "Resaan Nimbuswalker",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 57.0,
+      "y": 29.4
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=259013",
+       "label": "Wowhead NPC 259013"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251676
+     ],
+     "name": "Wind Hollow",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 58.4,
+      "y": 32.4
+     },
+     "radius": 6.2,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251676",
+       "label": "Wowhead NPC 251676"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:w2-94486-2",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Shadowgale Shrieklings between the ruins and Elegael (56-63, 36-41), level 11:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "20 Pristine Shriekling Feathers: each drop is a bundle of 2-4, about half the Shrieklings drop one, so plan on 12-13 kills."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "8 Shriekling Talons from the same Shrieklings."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 59.9,
+      "y": 37.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94486,
+     "objective": 1,
+     "label": "Feathers for Binding"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 57.5,
+      "y": 38.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92741,
+     "objective": 1,
+     "label": "Unwelcome Visitors"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94486",
+     "label": "Wowhead Forever quest 94486"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92741",
+     "label": "Wowhead Forever quest 92741"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      256092
+     ],
+     "name": "Shadowgale Shriekling",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 59.9,
+      "y": 37.9
+     },
+     "radius": 6.1,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=256092",
+       "label": "Wowhead NPC 256092"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      251247,
+      256092
+     ],
+     "name": "Shadowgale Manticore",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 59.3,
+      "y": 38.7
+     },
+     "radius": 6.7,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=251247",
+       "label": "Wowhead NPC 251247"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:w2-94485-3",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Elegael Thornpaw (Zephras Isle, 61.7, 39.2): turn in Tears of the Lady, Feathers for Binding, Unwanted and Unworthy. Accept The Ties That Bind, The Wounds of Betrayal."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 61.7,
+      "y": 39.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94485,
+     "label": "Tears of the Lady"
+    },
+    {
+     "type": "turnin",
+     "questId": 94486,
+     "label": "Feathers for Binding"
+    },
+    {
+     "type": "turnin",
+     "questId": 94487,
+     "label": "Unwanted and Unworthy"
+    },
+    {
+     "type": "accept",
+     "questId": 94488,
+     "label": "The Ties That Bind"
+    },
+    {
+     "type": "accept",
+     "questId": 94489,
+     "label": "The Wounds of Betrayal"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94485",
+     "label": "Wowhead Forever quest 94485"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94486",
+     "label": "Wowhead Forever quest 94486"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94487",
+     "label": "Wowhead Forever quest 94487"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94488",
+     "label": "Wowhead Forever quest 94488"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94489",
+     "label": "Wowhead Forever quest 94489"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:w2-94488-2",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Commander Haalien and the Nightclaw Cavern (level 11-12):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kill Commander Haalien (level 10, 65.2, 36.4) for his head."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "He also drops a Ripped Missive: right-click it to accept Ripped Missive."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nightclaw Cavern next to Vayn: heal 7 Injured Druids (64.5-66, 33-35) and find Jorel Windsinger at the back (64.4, 31.9)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 65.5,
+      "y": 36.3,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94488,
+     "objective": 1,
+     "label": "The Ties That Bind"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 65.5,
+      "y": 36.3,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94490,
+     "label": "Ripped Missive"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 64.9,
+      "y": 33.7,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94489,
+     "objective": 1,
+     "label": "The Wounds of Betrayal"
+    },
+    {
+     "type": "complete",
+     "questId": 94489,
+     "objective": 2,
+     "label": "The Wounds of Betrayal"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94488",
+     "label": "Wowhead Forever quest 94488"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94490",
+     "label": "Wowhead Forever quest 94490"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94489",
+     "label": "Wowhead Forever quest 94489"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      253622
+     ],
+     "name": "Commander Haalien",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 65.5,
+      "y": 36.3
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=253622",
+       "label": "Wowhead NPC 253622"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      258130,
+      258134,
+      258137,
+      258138,
+      258275,
+      258277
+     ],
+     "name": "Jorel Windsinger",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 64.9,
+      "y": 33.7
+     },
+     "radius": 2.0,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=258130",
+       "label": "Wowhead NPC 258130"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:w2-94488-3",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Elegael Thornpaw (Zephras Isle, 61.7, 39.2): turn in The Ties That Bind, The Wounds of Betrayal, Ripped Missive. Accept The Fate of the Den."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 61.7,
+      "y": 39.2,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94488,
+     "label": "The Ties That Bind"
+    },
+    {
+     "type": "turnin",
+     "questId": 94489,
+     "label": "The Wounds of Betrayal"
+    },
+    {
+     "type": "turnin",
+     "questId": 94490,
+     "label": "Ripped Missive"
+    },
+    {
+     "type": "accept",
+     "questId": 94491,
+     "label": "The Fate of the Den"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=94488",
+     "label": "Wowhead Forever quest 94488"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94489",
+     "label": "Wowhead Forever quest 94489"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94490",
+     "label": "Wowhead Forever quest 94490"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94491",
+     "label": "Wowhead Forever quest 94491"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:w2-93159-1",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Zephyrseed Cones and the Strange Hermit, on the way south (level 12):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pick up 8 Zephyrseed Cones from the ground (55.6-62, 37-41)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Strange Hermit (54.0, 38.9): turn in The Forest's Bounty and Free the Hollows."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 59.2,
+      "y": 38.8,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93160,
+     "objective": 1,
+     "label": "The Forest's Bounty"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 54.0,
+      "y": 38.9,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93160,
+     "label": "The Forest's Bounty"
+    },
+    {
+     "type": "turnin",
+     "questId": 93172,
+     "label": "Free the Hollows"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93160",
+     "label": "Wowhead Forever quest 93160"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93172",
+     "label": "Wowhead Forever quest 93172"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "zephras-isle-alliance:w2-93317-2",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Windsong Lake on the way south (52-55.5, 44-53): kill Windsong Crawlers (level 8-9) for 6 Windsong Crawler Meat, about 13 kills. They're densest on the south-east shore."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 53.5,
+      "y": 50.5,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93317,
+     "objective": 1,
+     "label": "Crab Season"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93317",
+     "label": "Wowhead Forever quest 93317"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      254588
+     ],
+     "name": "Windsong Crawler",
+     "mapId": 2521,
+     "zone": "Zephras Isle",
+     "center": {
+      "x": 54.0,
+      "y": 47.9
+     },
+     "radius": 6.6,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=254588",
+       "label": "Wowhead NPC 254588"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "zephras-isle-alliance:class-mage-bough",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Mage: Overlook Standing Stones (49, 68), a short detour west on the way to Valanaar: loot the Wind-Infused Bough."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2521,
+      "x": 48.6,
+      "y": 67.6,
+      "zone": "Zephras Isle",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93797,
+     "objective": 1,
+     "label": "Boughs in the Wind"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Mage"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/forever/quest=93797",
+     "label": "Wowhead Forever quest 93797"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

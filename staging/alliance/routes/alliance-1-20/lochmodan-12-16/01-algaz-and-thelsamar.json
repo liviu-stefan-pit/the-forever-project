@@ -1,0 +1,426 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "lochmodan-12-16",
+ "title": "Algaz Station and Thelsamar",
+ "steps": [
+  {
+   "id": "lochmodan-12-16:arrive-dunmorogh",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: South Gate Outpost in eastern Dun Morogh, at the end of the Dun Morogh guide, level 12 or better."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: walk east through the tunnel from the South Gate Outpost (86, 49); it comes out at Algaz Station in northwest Loch Modan (24.8, 18.4). The road south to Thelsamar (34, 48) is safe."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: Stout to Kadrell (for Mountaineer Kadrell in Thelsamar) and the finished Data Hoarders (for Jemma Quikswitch in Ironforge). Shamans: Call of Fire for Braldir Ashmantle. Warriors: Ironband's Compound for Tormus Deepforge in Ironforge. Mages: the Mage-tastic Gizmonitor for Bink, Rogues: Onin's Report for Hulfdan, both in Ironforge. If a Dark Iron Map dropped: Old Ironforge Incursion. Hearthstone in Kharanos; flight path Ironforge only."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Mountaineer Stormpike at Algaz Station, then Town stop 1 in Thelsamar (flight path, hearthstone)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 24.8,
+      "y": 18.4,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "lochmodan-12-16:accept-307",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Mountaineer Stormpike (Loch Modan, 24.8, 18.4): accept Filthy Paws."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 24.8,
+      "y": 18.4,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 307,
+     "label": "Filthy Paws"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=307",
+     "label": "Wowhead Classic quest 307"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "You come back here after the Silver Stream Mine.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=307",
+       "label": "Wowhead Classic quest 307"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "lochmodan-12-16:turnin-414",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Thelsamar (level ~12)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mountaineer Kadrell (Loch Modan, 32.6, 49.7): turn in Stout to Kadrell. Accept Rat Catching, Mountaineer Stormpike's Task."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Vidra Hearthstove (Loch Modan, 34.8, 49.3): accept Thelsamar Blood Sausages."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brock Stoneseeker (Loch Modan, 37.0, 47.8): accept Honor Students."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Grenhild Darktalon (Thelsamar, 36.5, 48.3): accept Snowbound and take the Jar of Snow"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Keep the Jar of Snow for Norric Lochthane on the northwest shore"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get the flight path from Thorgrum Borrelson"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Set your hearthstone at Innkeeper Hearthstove"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 32.6,
+      "y": 49.7,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 414,
+     "label": "Stout to Kadrell"
+    },
+    {
+     "type": "accept",
+     "questId": 416,
+     "label": "Rat Catching"
+    },
+    {
+     "type": "accept",
+     "questId": 1339,
+     "label": "Mountaineer Stormpike's Task"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 34.8,
+      "y": 49.3,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 418,
+     "label": "Thelsamar Blood Sausages"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 37.0,
+      "y": 47.8,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6387,
+     "label": "Honor Students"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 36.5,
+      "y": 48.3,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 86667,
+     "label": "Snowbound"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 36.5,
+      "y": 48.3,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 86667,
+     "objective": 1,
+     "label": "Snowbound"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 33.9,
+      "y": 51.0,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the flight path from Thorgrum Borrelson"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1432,
+      "x": 35.5,
+      "y": 48.4,
+      "zone": "Loch Modan",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Innkeeper Hearthstove"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=414",
+     "label": "Wowhead Classic quest 414"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=416",
+     "label": "Wowhead Classic quest 416"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1339",
+     "label": "Wowhead Classic quest 1339"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=418",
+     "label": "Wowhead Classic quest 418"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6387",
+     "label": "Wowhead Classic quest 6387"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86667",
+     "label": "Wowhead Forever quest 86667"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=1572",
+     "label": "Wowhead NPC 1572"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/npc=6734",
+     "label": "Wowhead NPC 6734"
+    }
+   ],
+   "verified": false,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "All three ingredients drop around Algaz Station in the north.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=418",
+       "label": "Wowhead Classic quest 418"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "general",
+     "text": "Brock's list sends you on a gryphon round trip to Ironforge later.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=6387",
+       "label": "Wowhead Classic quest 6387"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 1572,
+     "name": "Thorgrum Borrelson",
+     "at": {
+      "mapId": 1432,
+      "zone": "Loch Modan",
+      "x": 33.9,
+      "y": 51.0
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=1572",
+       "label": "Wowhead NPC 1572"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    },
+    {
+     "kind": "npc",
+     "npcId": 6734,
+     "name": "Innkeeper Hearthstove",
+     "at": {
+      "mapId": 1432,
+      "zone": "Loch Modan",
+      "x": 35.5,
+      "y": 48.4
+     },
+     "service": "innkeeper",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=6734",
+       "label": "Wowhead NPC 6734"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  }
+ ]
+}

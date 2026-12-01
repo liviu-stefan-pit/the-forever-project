@@ -1,0 +1,287 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "redridge-16-20",
+ "title": "Finish at 20",
+ "steps": [
+  {
+   "id": "redridge-16-20:turnin-2282",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Lucius (Redridge Mountains, 23.0, 52.0): turn in Alther's Mill, Horns of Nez'ra."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 23.0,
+      "y": 52.0,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2282,
+     "label": "Alther's Mill"
+    },
+    {
+     "type": "turnin",
+     "questId": 2358,
+     "label": "Horns of Nez'ra"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Rogue"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=2282",
+     "label": "Wowhead Classic quest 2282"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2358",
+     "label": "Wowhead Classic quest 2358"
+    }
+   ],
+   "verified": true
+  },
+  {
+   "id": "redridge-16-20:grind-20",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Redridge Brutes and Mystics (17-19) at the gnoll camp north of Lakeshire: kill until level 20 (about 10-15 kills)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 16.9,
+      "y": 36.6,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 20,
+     "label": [
+      "Redridge Brutes and Mystics (17-19) at the gnoll camp north of Lakeshire: kill until level 20 (about 10-15 kills)."
+     ],
+     "mobId": 426,
+     "mobName": "Redridge Brute",
+     "mobLevel": 18
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=426",
+     "label": "Wowhead NPC 426"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      426
+     ],
+     "name": "Redridge Brute",
+     "mapId": 1433,
+     "zone": "Redridge Mountains",
+     "center": {
+      "x": 16.9,
+      "y": 36.6
+     },
+     "radius": 3.8,
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=426",
+       "label": "Wowhead NPC 426"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:accept-1699",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Yorus Barleybrew (Redridge Mountains, 21.5, 44.7): accept The Rethban Gauntlet."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 21.5,
+      "y": 44.7,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1699,
+     "label": "The Rethban Gauntlet"
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/quest=1699",
+     "label": "Wowhead Classic quest 1699"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "tips": [
+    {
+     "kind": "general",
+     "text": "The Rethban ore comes from the Blackrock cave in Redridge: do it on your next visit.",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/quest=1699",
+       "label": "Wowhead Classic quest 1699"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+       "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+      }
+     ],
+     "verified": false
+    }
+   ]
+  },
+  {
+   "id": "redridge-16-20:lakeshire-stop-final",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 15, Lakeshire (level 20)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Brianna (Redridge Mountains, 21.9, 44.8): your hearthstone is already set here."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Train level 20 at your class trainer (Stormwind is one flight away)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "You have the Stormwind, Lakeshire and Darkshire flight paths. Redridge's level 21-25 quests and the rest of Duskwood come next."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1433,
+      "x": 21.9,
+      "y": 44.8,
+      "zone": "Redridge Mountains",
+      "exact": true
+     }
+    },
+    {
+     "type": "trainer",
+     "label": "Train level 20 at your class trainer (Stormwind is one flight away)."
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://www.wowhead.com/classic/npc=6727",
+     "label": "Wowhead NPC 6727"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+     "label": "QuestieDB Forever NPC data (GPL-3.0)"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverQuestDB.lua",
+     "label": "QuestieDB Forever data (GPL-3.0), via content/questie-db-alliance"
+    }
+   ],
+   "verified": true,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 6727,
+     "name": "Innkeeper Brianna",
+     "at": {
+      "mapId": 1433,
+      "zone": "Redridge Mountains",
+      "x": 21.9,
+      "y": 44.8
+     },
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=6727",
+       "label": "Wowhead NPC 6727"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/blob/master/data/Forever/foreverNpcDB.lua",
+       "label": "QuestieDB Forever NPC data (GPL-3.0)"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  }
+ ]
+}
