@@ -27,10 +27,10 @@ only the lowest farm quests (64, 151, 36/38, 22).
 ## Order and sim levels (worst case, class-less)
 
 Elwynn start: Furlbrow/Saldean/Sentinel Hill 12.1 → north loop (Saldean fields, Defias camps, Furlbrow farmhouse, north coast,
-Harvest Watchers) 13.8 → stop 4/5 14.3 → Gold Coast + Jangolode 14.4 → Dagger Hills + Moonbrook 14.8 → hearth, stop 7
+Harvest Watchers) 13.9 → stop 4/5 14.3 → Gold Coast + Jangolode 14.4 → Dagger Hills + Moonbrook 14.8 → hearth, stop 7
 15.0 → Stormwind trip 15.2 → golems/Alexston, Moonbrook 15.5 → lighthouse 15.6 → top-off → stop 9, flight, stop 10
 **16.0**.
-Zephras start: 14.1 → north loop 14.9 → 15.3 after Moonbrook → **16.35**. All classes walk with 0 order problems.
+Zephras start: 14.1 → north loop 15.0 → 15.6 after Moonbrook → **16.35**. All classes walk with 0 order problems.
 
 ## What changed and why
 

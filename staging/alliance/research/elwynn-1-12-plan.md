@@ -25,7 +25,7 @@ Source of truth: `staging/alliance/plans/elwynn-1-12.json`. Research: `human-elw
 
 ## Sim levels (worst case, class-less)
 
-Northshire stop 4 ~5.1 · leaving Northshire 6.0 · Goldshire stop 6 ~6.3 · Goldshire stop 7 8.6 · Eastvale
+Northshire stop 4 5.5 · Goldshire stop 6 6.5 · Goldshire stop 7 8.9 · Eastvale
 stop 9 10.4 · Goldshire stop 10 10.8 · Stormwind 10.9 · Westbrook 11.6 → top-off to 12.0. All classes walk clean.
 
 ## Spikes and the top-off

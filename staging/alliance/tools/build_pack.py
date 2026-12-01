@@ -156,6 +156,7 @@ class Builder:
         self.path = plan_path
         self.pack = plan["id"]
         self.maps = plan.get("maps") or []
+        self.errors: list[str] = []
         self.races = plan.get("races") or list(adb.ALLIANCE_RACES)
         # starts this pack serves: a level-1 guide serves itself; a later one lists them in "starts"
         self.starts = [self.pack] if self.pack in STARTS else list(plan.get("starts") or [])
@@ -164,7 +165,6 @@ class Builder:
             self.errors.append(f"unknown start(s) {unknown}; known: {list(STARTS)}")
         self.prev = None
         self.ids: dict[str, int] = {}
-        self.errors: list[str] = []
 
     # ---- ids / sources ----
     def step_id(self, base: str) -> str:
