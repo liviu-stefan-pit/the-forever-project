@@ -772,7 +772,7 @@ return function(ROOT, tocFiles, check)
         clean("minimap")
         login({ menuUtil = true })
         UI.mini.scripts.OnClick(UI.mini, "RightButton")
-        ok(W.menu and #W.menu == 24 and UI.open == nil, "right click: the client's own menu where there is one")
+        ok(W.menu and #W.menu == 26 and UI.open == nil, "right click: the client's own menu where there is one")
         for _, it in ipairs(W.menu) do
             if it[1]:find("^Lock") then it[2]() end
         end
@@ -1098,6 +1098,8 @@ return function(ROOT, tocFiles, check)
         L = function() return L end, P = function() return P end, UI = function() return UI end, listens = function()
             return UI.hears and (UI.hears[1] or UI.hears[2] or UI.hears[3] or UI.hears[4])
         end })
+    dofile(ROOT .. "/tests/marks.lua")({ login = login, fire = fire, wait = wait, ok = ok, is = is, has = has, press = press, copy = copy, layout = layout, clean = clean,
+        guide = function(fn) guide = fn end, heard = listens, W = function() return W end, NS = function() return NS end, L = function() return L end, UI = function() return UI end })
     for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
         everything(race)
         play(race)

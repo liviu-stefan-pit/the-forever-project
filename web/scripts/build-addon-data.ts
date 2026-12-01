@@ -151,6 +151,8 @@ export interface QuestMeta {
   /** Who gives it and who takes it: "n" + NPC id or "o" + object id. Not in the quest's row: see `npcsOf`. */
   givers?: string[];
   enders?: string[];
+  /** Who is killed or drops something for it. Not in the quest's row: see `mobsOf`. */
+  mobs?: number[];
 }
 
 export interface AddonData {
@@ -778,7 +780,7 @@ export function packFromGuide(guide: Guide, quests: QuestLookup, warnings: strin
 
 type DbQuest = QuestDb["quests"][string];
 
-export function questMeta(id: number, q: DbQuest | undefined): QuestMeta {
+export function questMeta(id: number, q: DbQuest | undefined, items: QuestDb["items"] = {}): QuestMeta {
   const m: QuestMeta = { id };
   if (!q) return m;
   if (typeof q.level === "number") m.level = q.level;
@@ -793,6 +795,9 @@ export function questMeta(id: number, q: DbQuest | undefined): QuestMeta {
   const enders = who(q.end);
   if (givers.length) m.givers = givers;
   if (enders.length) m.enders = enders;
+  const mobs = new Set((q.objectives?.creatures ?? []).map((c) => c.id));
+  for (const it of q.objectives?.items ?? []) for (const id of (items[String(it.id)]?.npcDrops ?? []).slice(0, 8)) mobs.add(id);
+  if (mobs.size) m.mobs = [...mobs].sort((a, b) => a - b);
   return m;
 }
 
@@ -811,6 +816,23 @@ export function npcsOf(pack: AddonPack, quests: readonly QuestMeta[]): string | 
     }
   }
   return out.size ? ` ${[...out].map(([who, what]) => who + [...what].join("")).join(" ")} ` : undefined;
+}
+
+/**
+ * Which monsters the quests of this guide are about, as one text: " ow:2f2 ox:2es,4d " is quest and ids in base 36, ids
+ * ascending and each as what it is more than the one before. For the markers over them. All of a quest together: our
+ * objective numbers and the game's need not agree.
+ */
+export function mobsOf(pack: AddonPack, quests: readonly QuestMeta[]): string | undefined {
+  const byId = new Map(quests.map((q) => [q.id, q]));
+  const out = new Map<number, string>();
+  for (const t of pack.tasks) {
+    for (const a of t.actions) {
+      const mobs = a[0] === "C" ? byId.get(a[1] as number)?.mobs : undefined;
+      if (mobs) out.set(a[1] as number, mobs.map((id, i) => (id - (mobs[i - 1] ?? 0)).toString(36)).join(","));
+    }
+  }
+  return out.size ? ` ${[...out].map(([q, ids]) => `${q.toString(36)}:${ids}`).join(" ")} ` : undefined;
 }
 
 /** Quest facts for the unbatcher from the DB rows and the site's QuestInfo (giver and objective names). */
@@ -911,7 +933,7 @@ export function buildAddonData(guides: readonly Guide[], db: QuestDb, starts: Re
   const lookup = questLookup(db, buildQuests(db, questIds));
   const trainers = classTrainers(db);
   const packs = ADDON_PACKS.map((id) => packFromGuide(bySlug.get(id)!, lookup, warnings, trainers));
-  const quests = taskQuestIds(packs).map((id) => questMeta(id, db.quests[String(id)]));
+  const quests = taskQuestIds(packs).map((id) => questMeta(id, db.quests[String(id)], db.items));
   for (const q of quests) if (!q.name) warnings.push(`quest: ${q.id} is not in the quest DB`);
   const dungeons: Record<string, DungeonMeta> = {};
   for (const id of ADDON_PACKS) {
@@ -1131,6 +1153,11 @@ export function packLua(pack: AddonPack, quests: readonly QuestMeta[] = []): str
     L.push("    -- Who gives (a) and takes (t) which quest; n NPC, o object.");
     L.push(`    npcs = ${luaString(npcs)},`);
   }
+  const mobs = mobsOf(pack, quests);
+  if (mobs) {
+    L.push("    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.");
+    L.push(`    mobs = ${luaString(mobs)},`);
+  }
   L.push("    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.");
   L.push("    steps = {");
   L.push(...heads);
@@ -1332,6 +1359,7 @@ export const CODE_TEXTS = [
   ["ForeverGuide_UI/View.lua", "ForeverGuide_UI/ViewText.lua", "viewText"],
   ["ForeverGuide_Train/Train.lua", "ForeverGuide_Train/TrainText.lua", "trainText"],
   ["ForeverGuide_UI/Goals.lua", "ForeverGuide_UI/GoalsText.lua", "goalsText"],
+  ["ForeverGuide_Marks/Rare.lua", "ForeverGuide_Marks/RareText.lua", "marksText"],
   ["ForeverGuide_UI/Panel.lua", "ForeverGuide_UI/PanelText.lua", "panelText"],
 ] as const;
 

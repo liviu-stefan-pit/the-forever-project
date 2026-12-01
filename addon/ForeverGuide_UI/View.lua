@@ -118,6 +118,7 @@ local function view()
     local coming, fight = P.loading()
     if fight then t = nil end -- what is shown belongs to the guide before
     local meta = NS.data.packs
+    local mark = NS.Marks and NS.Marks.set(not State.off and not held and t, route, add)
 
     if UI.told then
         add(UI.told[1], "card")
@@ -251,7 +252,7 @@ local function view()
         items.goals = not held and not arrival and UI.goalsOf(t, route and route.quests or {}, add) or nil
         headText(head and head.heading)
         -- Where it counts, the paragraph says how and where: it steps back behind the numbers.
-        add(coloured(t, route and route.quests or {}, arrival), items.goals and "small" or nil)
+        add(coloured(t, route and route.quests or {}, arrival), items.goals and "small" or nil, mark, nil, nil, mark and NS.Marks.tip)
         if learn then add("Open the training list and buy what you want to use. Looking is enough: this ticks when you close it.") end
         if t[T.MAP] and t[T.X] then
             local words = BLUE .. card[3] .. "|r"

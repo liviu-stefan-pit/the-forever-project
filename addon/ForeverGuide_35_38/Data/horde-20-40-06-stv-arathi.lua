@@ -13,6 +13,8 @@ NS.packs["horde-20-40-06-stv-arathi"] = function()
     id = "horde-20-40-06-stv-arathi", title = "Stranglethorn, Dustwallow & Arathi", levels = {35, 38},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n2497a582t582 n717a188t188 n718a192t192 n218230a97047t97047a97048 n2519t596t1240t95775a96078 n773a1116a95789a95791t95789t95791 n2495t577 n218229t97048 o21015a1268 o21016a1268 o21042a1269 o20992a1251 n4508a1144t1144 n4926t1268t1269t1251a1321t1323 n5087t1321a1322t1322a1323 n4791a1201t1201t1238a1202t1202t1239a1240 n4503a1177t1177 o20985a1238a1239 n2465a570t570 n2464a95141t95776 n4486a1164t1164 n5819a97884 n2425a1048t1048 n3981a1051 n2703t638 n2771a677t677a678t678 n2706a701a95143t701a702t847 o138492a642 o2701t642a651 n2792t702a847 o2702t651 n2766a663 n2610t663t668 n2767a662t662 n2769a664t664 n2768a665 n2774t665a666t666a668 n2410a92434t96984a97287 n269127t92434a96984t97287 n2229a503t506 n268743a96987t96987 n2278t96986 n252085t97287 n2316t503a506 n264074a96774 n3978t1049 n264078a97196t97196 n8516a3523t3523a3525 o152097t3525 ",
+    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
+    mobs = " 22vr:ml,3i,13 g1:w0 58:k9 g6:in gk:gb,1,7,2,1r,b,n,3 xd:3qa 10q:3ej,1,1,1,1 wp:3d2,1,1,1,1,1 5c:j0 fu:j0,2g,q5 t4:32e,1,1,1 wc:3gf,1,1 hu:1zg,1,1 it:1yy,1,1 jh:1z5 iu:1za,1 ig:203,1 dz:1sc,37 ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-20-40-06-stv-arathi:arrive"] = {flags = "A"},

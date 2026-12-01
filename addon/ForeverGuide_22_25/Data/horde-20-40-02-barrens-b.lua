@@ -18,6 +18,8 @@ NS.packs["horde-20-40-02-barrens-b"] = function()
     id = "horde-20-40-02-barrens-b", title = "Hillsbrad & Ashenvale", levels = {22, 25},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n4046t1063a1064 n3419t1064a1065t1067 n3024t97538 n3368a95697 n2216t1065a1066a496a501t1066a1067t496t501a499a502 n2229a498t498 n2215a527t549t527a528t528a529a98094t529 o1763a549 o556670a549 n2278a96986 n2418a546t546 n2230t499 n2274t502 n270438t98094a98095t98095 n2934a1013t1013 n3446t1069 n3442t1094a1095 n12696t742a6383t6383t23 n12867a6503t6503 n12858a6544 n12877t6544 n267214a98251t98251 n12719a6442t6442 n12757a216t216 n12721a6462t6462 n12736a6563a6921t6562t6563t6921t6922t824 n4787a6561 n12717a6641 n12863t6641 n259649a95042t95042 n12818a6482 n12737a25t25t1918a824 n12837t6482 n4721t1195a1196 n3441a1131 n11833t5723t5724 ",
+    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
+    mobs = " 1cc:2z3,qi f9:1qs,1 tm:1qc dx:1u8,1,l,1 ds:1t8,1,1,1,3,2,977,1 en:6g,1ki,2m,17 eo:1qz f6:6g,1jw,g,1,3,1,1,1 ep:1qx,3v 23ov:5srx,1,1 50n:9x4 23t7:2xt,8 4yy:2v3,1,1,2,2,6b 54h:9zg 21c2:3pe,1,2,4xvc 60:310,1 p:30t ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-20-40-02-barrens-b:arrive"] = {flags = "A"},

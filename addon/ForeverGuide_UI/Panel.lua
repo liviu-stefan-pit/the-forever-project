@@ -48,6 +48,9 @@ function pages.menu()
         { "What to do at this person?", "here", nil, "Talk to somebody first." },
         { "Show the nearest task", "next" },
         { "Arrow: " .. onOff(db.arrow), "arrow" },
+        { "Mark NPCs: " .. onOff(db.marks ~= false), "marks", nil, "A small marker over the people and monsters of the step. Where the game draws a nameplate, not in dungeons." },
+        NS.Marks and NS.Marks.plates() ~= nil and { "Friendly nameplates: " .. onOff(NS.Marks.plates()), "plates", not NS.Marks.plates(), "The game's setting. The markers over people need it." }
+            or { "Friendly nameplates: see the game's options", nil, nil, "The markers over people need them." },
         { UI.arrowFree and "Drag the arrow, then click here" or "Move the arrow", "movearrow" },
         { "Lock the window: " .. (db.lock and "yes" or "no"), "lock", nil, "Locked, it cannot be moved or resized." },
         { "Window size: " .. percent(db.scale, 1), "scale" },
@@ -373,6 +376,16 @@ end
 function does.fade()
     NS.db.fade = NS.db.fade ~= true
     UI.apply()
+end
+function does.marks() NS.db.marks = NS.db.marks == false end
+function does.mark()
+    if NS.Marks then NS.Marks.mute() end
+end
+function does.plates(on)
+    NS.db.platesAsked = true
+    if not NS.Marks then return end
+    NS.Marks.turn(on)
+    if on and State.combat() then UI.toast("The nameplates come when the fight is over.") end
 end
 function does.minimap()
     NS.db.minimap.hide = NS.db.minimap.hide ~= true

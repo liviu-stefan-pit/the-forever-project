@@ -211,7 +211,7 @@ function R.build(packId, char, dungeons, pack)
     end
     slim(pack, char)
     local route = {
-        id = packId, title = pack.title, steps = pack.steps, quests = pack.quests or {}, npcs = pack.npcs,
+        id = packId, title = pack.title, steps = pack.steps, quests = pack.quests or {}, npcs = pack.npcs, mobs = pack.mobs,
         tasks = {}, first = {}, dropped = {},
     }
     local tasks, first = route.tasks, route.first

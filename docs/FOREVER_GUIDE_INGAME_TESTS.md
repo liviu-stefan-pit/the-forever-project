@@ -2,7 +2,7 @@
 
 <!-- Made from addon/ForeverGuide_Test/Script.lua: lua5.1 addon/ForeverGuide_Test/tests/script.lua --write -->
 
-**6 sessions, about 70 minutes** (12 more if you have the optional characters). You create **2 new characters**. Nothing has to be copied or
+**6 sessions, about 73 minutes** (12 more if you have the optional characters). You create **2 new characters**. Nothing has to be copied or
 photographed: a small window in the game shows these same steps, one at a time, and writes your answers to a file that Claude reads.
 
 ## Before you start
@@ -56,7 +56,7 @@ photographed: a small window in the game shows these same steps, one at a time, 
 
 ## Session 2: Create a new Orc Warrior
 
-> About 25 minutes. Create a new character: Orc, Warrior, any name. Log in and skip the intro. You can delete it afterwards.
+> About 28 minutes. Create a new character: Orc, Warrior, any name. Log in and skip the intro. You can delete it afterwards.
 
 | Step | Do | You should see |
 |---|---|---|
@@ -67,14 +67,18 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 5 | Stand still and wait. | It goes on by itself after a few seconds. |
 | 6 | Read the guide's window again. | Is it clear what to do next, without knowing the addon? **Yes** / **No** |
 | 7 | Follow the arrow to Kaltunk, right in front of you. Talk to him, read, and close his window. Do not accept anything. | Did the guide stay on the same task? **Yes** / **No** |
-| 8 | Talk to Kaltunk again and accept his quest, Your Place In The World. Close his window. | Did the guide go on to the next task by itself? **Yes** / **No** |
-| 9 | Open your quest log with L, select Your Place In The World and abandon it. Wait until this window goes on (up to a minute and a half). | Does the guide tell you again to take that quest? **Yes** / **No** |
-| 10 | Talk to Kaltunk and accept the quest again. | Is the guide on the task after it again? **Yes** / **No** |
-| 11 | Follow the arrow to Gornek in the Den and hand the quest in. Do everything the guide names there. Keep his window open for a second after the last one. | Did the arrow stay until you closed the window, and then move on? **Yes** / **No** |
-| 12 | Follow the guide to the first task where you kill something. Look at the guide's window while you kill two of them. | Is there a row with a number and a bar, and did both go up with each kill? **Yes** / **No** |
-| 13 | At level 2 or 3 go back to the Den, to the step Train your abilities. Open your trainer's list, learn a new ability, close the list. | Did the step stay until you closed the list, and tick then? **Yes** / **No** |
-| 14 | In the guide's window click **Put on bar**. If it offers nothing, click **No**. | Is the new ability on your action bar? **Yes** / **No** |
-| 15 | Follow the guide until you are level 3. It takes about ten minutes. | Did every step tick by itself, at the right moment? **Yes** / **No** |
+| 8 | In the guide's window click **Menu**. If it says Friendly nameplates: off, click that line. Then look at the people around you. | Are there names or bars over the people around you? **Yes** / **No** |
+| 9 | Go near Kaltunk and look above him. In the guide's window click the paragraph that tells you what to do, then click it again. | Was a small gold arrow floating over him, gone with the first click and back with the second? **Yes** / **No** |
+| 10 | Talk to Kaltunk again and accept his quest, Your Place In The World. Close his window. | Did the guide go on to the next task by itself? **Yes** / **No** |
+| 11 | Open your quest log with L, select Your Place In The World and abandon it. Wait until this window goes on (up to a minute and a half). | Does the guide tell you again to take that quest? **Yes** / **No** |
+| 12 | Talk to Kaltunk and accept the quest again. | Is the guide on the task after it again? **Yes** / **No** |
+| 13 | Follow the arrow to Gornek in the Den and hand the quest in. Do everything the guide names there. Keep his window open for a second after the last one. | Did the arrow stay until you closed the window, and then move on? **Yes** / **No** |
+| 14 | Follow the guide to the first task where you kill something. Look at the guide's window while you kill two of them. | Is there a row with a number and a bar, and did both go up with each kill? **Yes** / **No** |
+| 15 | Stay at that task. Look above the monsters it is about, and attack one. When the task is done look again. | Did they have a small red arrow, also in the fight, and was it gone when the task was done? **Yes** / **No** |
+| 16 | At level 2 or 3 go back to the Den, to the step Train your abilities. Open your trainer's list, learn a new ability, close the list. | Did the step stay until you closed the list, and tick then? **Yes** / **No** |
+| 17 | In the guide's window click **Put on bar**. If it offers nothing, click **No**. | Is the new ability on your action bar? **Yes** / **No** |
+| 18 | In the guide's window click **Menu**, then click the line Friendly nameplates: on. | Are the names over people as they were before? **Yes** / **No** |
+| 19 | Follow the guide until you are level 3. It takes about ten minutes. | Did every step tick by itself, at the right moment? **Yes** / **No** |
 | End | Click **Save**, then log out. | The window said *Finished*. |
 
 ## Session 3: Create a new character of another Horde race
@@ -133,9 +137,9 @@ do not print or commit them, and commit nothing from the game folder. Write the 
 New checks: `addon/ForeverGuide_Test/README.md`, then a step in `Script.lua`, then `--write`.
 
 - Session 1: 1: p3b.window; 2: p3.load.calm p4.load.login p4.memory p4.update p4.load.calm p5.cost p6.cost p7.cost p8.cost; 3: p8.window; 4: p5.detect; 5: p8.move; 6: p8.size; 7: p8.scale; 8: p8.done; 9: p8.list; 10: p8.minimap; 11: p6.arrow.east; 12: p6.arrow.turn; 13: p6.arrow.arrive; 14: p6.far; 15: p7.nearest; 16: p8.talk; 17: p5.wait; 18: p8.fight; 19: p4.load.combat p3.load.combat; 20: p4.login.combat; 21: p4.frame; 22: p6.taxi p3.taxi; 23: p11.rank; 24: p6.dungeon
-- Session 2: 1: p3b.window; 2: p9.first; 3: p5.detect; 4: p5.place; 5: p4.memory p4.update p6.cost p7.cost p8.cost; 6: p8.window; 7: p7.window; 8: p9.accept; 9: p9.abandon; 10: p9.again; 11: p7.calm; 12: p11.count; 13: p11.train; 14: p11.bars; 15: p9.level
+- Session 2: 1: p3b.window; 2: p9.first; 3: p5.detect; 4: p5.place; 5: p4.memory p4.update p6.cost p7.cost p8.cost; 6: p8.window; 7: p7.window; 8: p12.on; 9: p12.npc; 10: p9.accept; 11: p9.abandon; 12: p9.again; 13: p7.calm; 14: p11.count; 15: p12.mob; 16: p11.train; 17: p11.bars; 18: p12.off; 19: p9.level
 - Session 3: 1: p3b.window; 2: p9.race; 3: p5.detect; 4: p4.memory p4.update p6.cost p7.cost p8.cost; 5: p8.window
 - Session 4: 1: p6.arrow.2521 p3.position.2521
 - Session 5: 1: p6.arrow.2548 p3.position.2548
 - Session 6: 1: p8.link
-- By itself: p3.client p3.guide p3.races p3.skyborne p3.rects.1-20 p3.rects.20-40 p3.rect.2548 p3.rect.2521 p3.rect.darkspear p3.position.here p3.api.questlog p3.api.professions p3.api.spells p3.api.addons p3.api.map p3.api.ui p3.events p3.minimap p3.memory p4.api p4.memory.core p5.api p6.api p6.rects p6.position p7.api p7.difficulty p7.plan p8.api p8.saved p11.api
+- By itself: p3.client p3.guide p3.races p3.skyborne p3.rects.1-20 p3.rects.20-40 p3.rect.2548 p3.rect.2521 p3.rect.darkspear p3.position.here p3.api.questlog p3.api.professions p3.api.spells p3.api.addons p3.api.map p3.api.ui p3.events p3.minimap p3.memory p4.api p4.memory.core p5.api p6.api p6.rects p6.position p7.api p7.difficulty p7.plan p8.api p8.saved p11.api p12.api

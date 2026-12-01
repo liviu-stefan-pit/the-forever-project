@@ -115,6 +115,7 @@ C_Map = {
     end,
 }
 local NONE = {}
+C_NamePlate = { GetNamePlates = function() return NONE end, GetNamePlateForUnit = function() end }
 local entries = {}
 local function relist()
     entries = {}
@@ -182,7 +183,7 @@ local function core(opts)
     W.modules = dofile(here .. "/modules.lua")(ROOT, addon.data)
     W.modules.ui = W.ui
     W.load = function(name)
-        if name ~= "ForeverGuide_UI" and not name:find("^ForeverGuide_[CNPS]%l") then W.loaded[#W.loaded + 1] = name:sub(14) end
+        if name ~= "ForeverGuide_UI" and name ~= "ForeverGuide_Marks" and not name:find("^ForeverGuide_[CNPS]%l") then W.loaded[#W.loaded + 1] = name:sub(14) end
         return W.modules.load(name)
     end
     if W.mode == "all" then W.modules.loadAll() end

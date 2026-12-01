@@ -18,6 +18,8 @@ NS.packs["horde-20-40-04-needles"] = function()
     id = "horde-20-40-04-needles", title = "Thousand Needles & Shimmering Flats", levels = {27, 30},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n12576t5881 n10079a4542 n10537t4542a4841t4841a5064t5064t5147 o176115a5147 n10539a4821t4821a4865 n10377a4767t4767 n4722t1196a1197t1197a79360t79360 n4877a98069a98070t98069t98070 n2986a1149t1149a1150t1150 n10428t4865a5062 n10638t4881a4966t4966 n10941a5151t5151 n10646a4904 n10645t4904 n4453a1105t1105 n4454a1104t1104t1114 n4452a1110t1110a1111t1112a1114a1115 n4630a1176t1176 n4629a1175t1175 n3433t1153 n3428a1145 n6247t1740 n5906a1532 n4046t5062 n3441t1131 n3978a1049 n9087t6561 n4485t1145 n5892a1531 n5905t1531t1532a79360 n6176t79360 n3041a1718 n3354a1718 n4595a1718 n5113a1718 n5479a1718 n6236t1718a1719t1719 n3453t1111a1112 n773t1115 n2519a629t629a95748t95748a95770t95770 n2464a95773t95773 ",
+    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
+    mobs = " 3qh:35p,1,2 3ty:89s 3z3:8hc vf:3ic w1:369,3,7yf 3yz:8eo 23o6:35w,1,3 vy:3gq up:372,1,1 wo:37e,4 uo:36z,1,1dx wn:377,3,1 1p8g:3et 1br:4ta 21wd:5mgt ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-20-40-04-needles:arrive"] = {flags = "A"},

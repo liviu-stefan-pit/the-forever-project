@@ -18,6 +18,8 @@ NS.packs["horde-20-40-01-barrens-a"] = function()
     id = "horde-20-40-01-barrens-a", title = "Stonetalon Mountains (first visit)", levels = {20, 22},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n3430a879 n3665t959 n5768t1487 n8418t6981a3369 n5769t3369 n3387a874 n6247a1740 n3024a97538 n4721a1195 n10881a742 n3033a98340 n11802t98340a98405 n11957t98405a98342t98342 n3428a868 n3449a1060 n3443a862 n3339a891t898t891 n3446a1069 n3442a1483 n5901a1530 n3465a898 n5899t1530a1535t1535a1536t1536a1534 n4049a1062t1062a1068a1063 n11857a6548t6548a6629t6523a6401t6629 n11856a6523 n3995t1060a1058 n12816a6461t6461 n4201t1483a1093t1093a1094 n11861a6421t6421 n11864a6301t6401t6301 n11862a6562 o177904a6284 ",
+    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
+    mobs = " or:2m1,1,7,1p,1 51w:96u,1 545:95e,1i 4zh:339,2 ti:32t ud:32s 4uk:975 ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-20-40-01-barrens-a:arrive"] = {flags = "A"},

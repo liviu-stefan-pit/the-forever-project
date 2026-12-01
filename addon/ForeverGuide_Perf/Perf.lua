@@ -90,7 +90,7 @@ function Perf.memory()
     safe(update)
     local total = safe(get, NS.name)
     if type(total) ~= "number" then return nil end
-    local names = { "All", "Suggest", "Nav", "Planner", "Train", "UI", "Commands", "Perf" }
+    local names = { "All", "Suggest", "Nav", "Planner", "Train", "Marks", "UI", "Commands", "Perf" }
     for _, name in ipairs(NS.Loader.loads) do names[#names + 1] = name end
     for _, name in ipairs(names) do
         local kb = safe(get, "ForeverGuide_" .. name)

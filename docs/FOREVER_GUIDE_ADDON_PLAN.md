@@ -650,6 +650,16 @@ ticks off what they've done. Below 40 nothing is ever handed off.
   trainer 692 of 700 KB. **Not met:** core 169 KB (165 before, with 40–50), a decision on the worst moment 721 KB for 2 s (702 before); gates 171 and 730, fallback 1260 / 1335 (1315 / 1400 with the guide 54–57, 1445 / 1510 with 57–60: only the mode that loads every guide at once).
 - **Game test open:** `p11.*`. Nothing here has run in the client yet.
 
+### 8.8 As built (phase 12): markers over people and monsters
+- **Nameplates only.** Own art on a frame of our own, parented to the plate (`ForeverGuide_Marks`). No raid icon: on Forever only a click on a secure button may set one, nothing may clear it
+  by itself, and the window would become protected.
+- **Who.** Givers and takers from `npcs`, the trainer from the `L` action, monsters from `mobs` (exporter `mobsOf`, packed in base 36: creatures to kill, and 8 at most that drop each item). All monsters of a
+  quest: our objective numbers and the game's need not agree. Objects have no nameplate.
+- **When.** `Marks.set` is told the task at every look of the window and works only when it changed. The two nameplate events are registered only while somebody is to be marked.
+  By unit, not GUID: who it was may be unreadable when the plate goes. Not in dungeons, not the dead, 40 markers at most. Motion is the client's animations: no OnUpdate.
+- **Friendly nameplates** are the game's setting: never touched unasked, not in a fight, put back by the same line of the menu. Its name on this client is not known: three are tried (`p12.api`).
+- **Game test open:** `p12.*`. Nothing here has run in the client yet.
+
 ## 9. Performance plan
 
 **Budgets** (measured with `/fg perf`, `debugprofilestop`, `GetAddOnMemoryUsage`):

@@ -314,6 +314,7 @@ function M.show(on)
         if not UI.shown then return end
         UI.shown, UI.told, UI.spot, UI.card = nil, nil, nil, nil
         if UI.goals then UI.watch(nil) end
+        if NS.Marks then NS.Marks.set(nil) end
         State.listen(nil)
         if NS.Planner then
             NS.Planner.sleep()
@@ -332,6 +333,7 @@ function M.show(on)
     end
     UI.shown = true
     if not NS.Planner then NS.Loader.part("Planner") end
+    if C_NamePlate and not NS.Marks then NS.Loader.part("Marks") end
     local L = NS.Planner
     if L then
         if not UI.listens then

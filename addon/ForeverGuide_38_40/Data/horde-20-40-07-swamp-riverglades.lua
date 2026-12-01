@@ -11,6 +11,8 @@ NS.packs["horde-20-40-07-swamp-riverglades"] = function()
     id = "horde-20-40-07-swamp-riverglades", title = "Swamp of Sorrows & Riverglades", levels = {38, 40},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n1776a1389t1389t1392 n254770a93430t93430 n254775a93429t93429 n1442a1418 n256418t95141a93786a93787t93786t93787a94480a94483t95062t94483 n256657a93788t93788a93976a94535t94535 n263190t95143a95951t95951a95955t95955 n258031a96107t96103t96107a96104a96108t96104t96108a96109t96109a94532t94532 n256655t94480a94481t94481 n263316a96103 n263367a96063t96063a96067t96067 n255897t93976a95062 n259962a95121t95121 n256710a94672a94680t94672t94680 n259158a94961t94961 n6986a2283 n3368t95697 ",
+    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
+    mobs = " v0:kk,1,1,1,1,1,1,akj 203a:l1 20d6:5htr 20d8:5hv6 20wh:5i3x 225n:5n73 225o:5n63 225k:5n78 21e9:5hga,1,1,1,2,1,ox,6 225p:5jvy,1 221f:5jvq 20wj:5j0m,9tx 20xw:5hcp,1,2 20xz:5hcp,1,2,2,3o 211s:5gf4,1q6,4a 2120:5gf4 219t:5gf4,1q6,4a,33l ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-20-40-07-swamp-riverglades:arrive"] = {flags = "A"},

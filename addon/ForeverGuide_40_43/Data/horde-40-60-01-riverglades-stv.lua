@@ -11,6 +11,8 @@ NS.packs["horde-40-60-01-riverglades-stv"] = function()
     id = "horde-40-60-01-riverglades-stv", title = "Badlands, Stranglethorn & Swamp of Sorrows", levels = {40, 43},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n4485a2981 n5819t97884 n5394t1418a1419a1420t1419 n6868a2258t2258 n2921a710t710a711t711 n2817a703a2418t703 n1068a782t782 n2785a709 n2497a584 n2465a572t572a571t571a573t573 n2519a598t598t588a589t589 o2076t584a585t585a586t586a588 n2490a595t597a599 n2501a606a2872t607a609t609 n737a209t209 n2498a600a621t600t621 n2494a617t617 n2491a580 n773a2864t1116a1117 o2083t595a597 n2502t606a607 n2487t599a604t604 n2493a576t576 n2488a587t587 n1442t1420 n1443a1424t1424a1429 n5591a698a1430t1430 n5592t698a699t699a1422t1427 n5593t1422a1426t1426a1427a1428t1428 ",
+    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
+    mobs = " jq:23z,4x87 13f:23r,1,1,1 1qq:2k,217,1,1,1,5,1,9,7,13,12,1,1,2g,2dy,1qx jj:1e9,ld,1,1,6x,1,1,2s jr:2k lq:29s g8:th,1 fw:j3 gu:179 fv:179 gs:17f gb:17d,1,1,1,1,2g,os,1 g0:17d,1,1,1,1,2g,ot,2 5t:ij,2,1,2,o,2c,1,1 gm:ij,2,1,2,o,2c,1,1 go:iq,1,1,1 je:u2,5 jf:u7 13q:u8 13m:kr,3,1 13o:ku,1,1 fx:1gz h5:1gz gx:1yf,1,1 h9:15c,1,1,1,sv,4,1,1 ga:il,34,2,7o gd:173 ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-40-60-01-riverglades-stv:arrive"] = {flags = "A"},

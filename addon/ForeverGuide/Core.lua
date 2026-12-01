@@ -119,6 +119,7 @@ local DB_DEFAULTS = {
     arrow = true,
     scale = 1,
     lock = false,
+    marks = true,
 }
 
 local CHAR_DEFAULTS = {
@@ -194,8 +195,9 @@ local function clean(db, char)
     if char.catchup then
         for _, name in ipairs({ "skip", "back" }) do only(char.catchup, name, "table") end
     end
-    for _, name in ipairs({ "arrow", "lock", "fade", "ranks" }) do only(db, name, "boolean") end
+    for _, name in ipairs({ "arrow", "lock", "fade", "ranks", "marks", "platesAsked" }) do only(db, name, "boolean") end
     for _, name in ipairs({ "scale", "opacity" }) do only(db, name, "number") end
+    only(db, "plateWas", "string")
     only(db, "loader", "string")
 end
 

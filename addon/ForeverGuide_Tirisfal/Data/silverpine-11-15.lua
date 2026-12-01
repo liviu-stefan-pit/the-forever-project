@@ -13,6 +13,8 @@ NS.packs["silverpine-11-15"] = function()
     id = "silverpine-11-15", title = "Silverpine Forest", levels = {11, 15},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n1938a421t421a422t422a423t423a424t424t481a482 n2121a477t478a481t482a479t479 n1952a428a437t449a3221t437a438t439a440 n1937t445a447t3221t429a430a1359t91920a91921 n6389a6321 n2226t6321a6323 n1950t428a429t435a449a425t425 n1978a435 n1951t430a91920t91921 o1593t438a439 o1627t477a478 n4556t6323a6322 n4551t6322 n7683a97891 n11044t97891 n2055t447 n5204t1359a1358 n266484a92421 n2425a5725 n1499t440 ",
+    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
+    mobs = " bp:1d5 bx:1d1,1,4d,83w 1yxc:3j,95,1p,km,4f,lt,3,1 c5:1j3 bt:1ir br:1df,3 bs:1is cf:1de,2,1,g,87f,1,51zu db:1h4,2,1 ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["silverpine-11-15:arrive"] = {flags = "A"},

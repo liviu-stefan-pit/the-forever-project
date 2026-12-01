@@ -20,6 +20,7 @@ import {
   packText,
   unpackText,
   encodeFilter,
+  mobsOf,
   npcsOf,
   questMeta,
   generatedText,
@@ -475,6 +476,21 @@ describe("Lua output", () => {
     const meta = [questMeta(1, { start: { npc: [7], object: [9] }, end: { npc: [8] } } as never), questMeta(2, { end: { npc: [7] } } as never)];
     expect(npcsOf(pack, meta)).toBe(" n7a1t2 o9a1 ");
     expect(npcsOf(pack, [])).toBeUndefined();
+  });
+
+  it("names the monsters of the quests a guide completes, killed or looted", () => {
+    const step = { ...fixture.steps[0], id: "x:1", actions: [{ type: "complete", questId: 1 }, { type: "accept", questId: 2 }, { type: "complete", questId: 3 }] } as unknown as Step;
+    const pack = packFromGuide(guide([step]), () => undefined, []);
+    const items = { 50: { id: 50, npcDrops: [8, 7, 9, 10, 11, 12, 13, 14, 15] } };
+    const meta = [
+      questMeta(1, { objectives: { creatures: [{ id: 7 }], items: [{ id: 50 }, { id: 51 }] } } as never, items),
+      questMeta(2, { objectives: { creatures: [{ id: 99 }] } } as never, items),
+      questMeta(3, { objectives: { objects: [{ id: 5 }] } } as never, items),
+    ];
+    expect(mobsOf(pack, [questMeta(1, { objectives: { creatures: [{ id: 3281 }, { id: 3124 }] } } as never)])).toBe(" 1:2es,4d ");
+    // Eight a looted item, each once; a quest only taken here and one without monsters have none.
+    expect(mobsOf(pack, meta)).toBe(" 1:7,1,1,1,1,1,1,1 ");
+    expect(mobsOf(pack, [])).toBeUndefined();
   });
 
   it("marks elites and a strict order, and shares action lists that come up again", () => {
