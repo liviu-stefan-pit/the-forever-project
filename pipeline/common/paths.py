@@ -44,7 +44,7 @@ class Paths:
     questie_dir: Path             # Interface/AddOns/Questie
     wtf_account_dir: Path         # WTF/Account/<account>
     saved_variables_dir: Path     # WTF/Account/<account>/SavedVariables
-    gwe_saved_variables: Path     # SavedVariables/GuideWebExport.lua (GuideWebExport addon output)
+    gwe_saved_variables: Path     # SavedVariables/AdventureLog.lua of the account (website sync)
     # --- workspace (outside the project) ---
     workspace_dir: Path           # parent folder of the project by default
     # --- project ---
@@ -85,7 +85,7 @@ def _derive(over: dict[str, str]) -> Paths:
         questie_dir=get("questie_dir", addons_dir / "Questie"),
         wtf_account_dir=wtf_account_dir,
         saved_variables_dir=saved_variables_dir,
-        gwe_saved_variables=get("gwe_saved_variables", saved_variables_dir / "GuideWebExport.lua"),
+        gwe_saved_variables=get("gwe_saved_variables", saved_variables_dir / "AdventureLog.lua"),
         workspace_dir=workspace_dir,
         project_root=project_root,
         data_dir=data_dir,

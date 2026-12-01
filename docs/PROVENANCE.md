@@ -9,7 +9,7 @@ and note (2) below).
 `pipeline/maps/` holds only helpers that read the user's own game files:
 - `images.py` stitches world-map tiles (driven by `pipeline/map_images.py`);
 - `zones_static.py` holds uiMap ids and world-map folder names;
-- `savedvars.py` and `lua_table.py` read our own GuideWebExport addon's SavedVariables.
+- `savedvars.py` and `lua_table.py` read our own AdventureLog addon's SavedVariables.
 
 The `data/` and `web/public/data/` folders are build output and are git-ignored. Zone map images in `web/public/maps/` are committed once generated.
 

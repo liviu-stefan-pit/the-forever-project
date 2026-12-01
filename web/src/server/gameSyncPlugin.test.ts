@@ -17,8 +17,8 @@ function tempRoot(): string {
   return dir;
 }
 
-function writeExport(wowRoot: string, account: string, body: string, mtimeMs: number): string {
-  const path = join(wowRoot, "WTF", "Account", account, "SavedVariables", "GuideWebExport.lua");
+function writeExport(wowRoot: string, account: string, body: string, mtimeMs: number, file = "GuideWebExport.lua"): string {
+  const path = join(wowRoot, "WTF", "Account", account, "SavedVariables", file);
   mkdirSync(join(path, ".."), { recursive: true });
   writeFileSync(path, body, "utf8");
   const when = new Date(mtimeMs);
@@ -29,11 +29,11 @@ function writeExport(wowRoot: string, account: string, body: string, mtimeMs: nu
 describe("findGuideWebExport", () => {
   it("picks the newer GuideWebExport.lua when several accounts exist", () => {
     const root = tempRoot();
-    writeExport(root, "OldAccount", "old", 1_700_000_000_000);
-    const newer = writeExport(root, "NewAccount", "new", 1_800_000_000_000);
+    writeExport(root, "OldAccount", "GuideWebExportDB = { old }", 1_700_000_000_000);
+    const newer = writeExport(root, "NewAccount", "GuideWebExportDB = {}", 1_800_000_000_000);
     const hit = findGuideWebExport({ wowRoot: root });
     expect(hit?.path).toBe(newer);
-    expect(hit?.bytes).toBe(Buffer.byteLength("new"));
+    expect(hit?.bytes).toBe(Buffer.byteLength("GuideWebExportDB = {}"));
     expect(hit?.mtimeMs).toBe(1_800_000_000_000);
   });
 
@@ -46,6 +46,21 @@ describe("findGuideWebExport", () => {
     expect(hit?.bytes).toBe(Buffer.byteLength("preferred-body"));
   });
 
+  it("takes the newest of AdventureLog.lua and the old addon's file, if it holds an export", () => {
+    const root = tempRoot();
+    const old = writeExport(root, "A", "GuideWebExportDB = {}", 1_700_000_000_000);
+    const now = writeExport(root, "A", "GuideWebExportDB = {}", 1_800_000_000_000, "AdventureLog.lua");
+    expect(findGuideWebExport({ wowRoot: root })?.path).toBe(now);
+    writeExport(root, "A", "AdventureLogDB = {}", 1_800_000_000_000, "AdventureLog.lua");
+    expect(findGuideWebExport({ wowRoot: root })?.path).toBe(old);
+  });
+
+  it("never takes a character's diary", () => {
+    const root = tempRoot();
+    writeExport(root, join("A", "Realm", "Someone"), "AdventureLogDB = {} -- GuideWebExportDB", 1_800_000_000_000, "AdventureLog.lua");
+    expect(findGuideWebExport({ wowRoot: root })).toBeNull();
+  });
+
   it("returns null when the saved-variables tree is missing", () => {
     const root = tempRoot();
     expect(findGuideWebExport({ wowRoot: root })).toBeNull();
@@ -53,7 +68,7 @@ describe("findGuideWebExport", () => {
 
   it("uses WOW_FOREVER_ROOT instead of the real install", () => {
     const root = tempRoot();
-    const path = writeExport(root, "EnvAccount", "from-env", 1_700_000_000_000);
+    const path = writeExport(root, "EnvAccount", "GuideWebExportDB = {}", 1_700_000_000_000);
     process.env.WOW_FOREVER_ROOT = root;
     const hit = findGuideWebExport();
     expect(hit?.path).toBe(path);

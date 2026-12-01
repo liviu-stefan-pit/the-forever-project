@@ -1,4 +1,4 @@
-"""Run the GuideWebExport addon under Lua 5.1 with mocked WoW APIs, write its
+"""Run the website sync of AdventureLog under Lua 5.1 with mocked WoW APIs, write its
 SavedVariables like the client does, and read them back with the P3 reader.
 Skipped when no ``lua`` interpreter is on PATH."""
 from __future__ import annotations
@@ -17,7 +17,7 @@ if str(_ROOT) not in sys.path:
 from pipeline.maps import savedvars  # noqa: E402
 from pipeline.maps.savedvars import convert  # noqa: E402
 
-ADDON = _ROOT / "addon" / "GuideWebExport"
+ADDON = _ROOT / "addon" / "AdventureLog"
 LUA = shutil.which("lua") or shutil.which("lua5.1")
 LUAC = shutil.which("luac") or shutil.which("luac5.1")
 
@@ -114,7 +114,7 @@ end
 time = os.time
 date = os.date
 
-assert(loadfile(addonPath))("GuideWebExport")
+assert(loadfile(addonPath))("AdventureLog")
 -- Login, then the first quest-log update runs the full export. No C_Timer here.
 for _, f in ipairs(frames) do if f.events.PLAYER_ENTERING_WORLD then f.handler(f, "PLAYER_ENTERING_WORLD") end end
 for _, f in ipairs(frames) do if f.events.QUEST_LOG_UPDATE then f.handler(f, "QUEST_LOG_UPDATE") end end
@@ -176,20 +176,34 @@ fh:close()
 class AddonTest(unittest.TestCase):
     def test_syntax(self) -> None:
         if LUAC:
-            r = subprocess.run([LUAC, "-p", str(ADDON / "GuideWebExport.lua")], capture_output=True, text=True)
+            r = subprocess.run([LUAC, "-p", str(ADDON / "WebExport.lua")], capture_output=True, text=True)
         else:
-            r = subprocess.run([LUA, "-e", f"assert(loadfile([[{ADDON / 'GuideWebExport.lua'}]]))"], capture_output=True, text=True)
+            r = subprocess.run([LUA, "-e", f"assert(loadfile([[{ADDON / 'WebExport.lua'}]]))"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
-        toc = (ADDON / "GuideWebExport.toc").read_text(encoding="utf-8")
+        toc = (ADDON / "AdventureLog.toc").read_text(encoding="utf-8")
         self.assertIn("## Interface: 16001", toc)
         self.assertIn("## SavedVariables: GuideWebExportDB", toc)
+        self.assertIn("## SavedVariablesPerCharacter: AdventureLogDB", toc)
+        self.assertEqual(toc.split()[-1], "WebExport.lua")
+
+    def test_find_saved_variables(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            acct = Path(td) / "WTF" / "Account" / "A"
+            sv, diary = acct / "SavedVariables", acct / "Realm" / "Char" / "SavedVariables"
+            for d in (sv, diary):
+                d.mkdir(parents=True)
+            (diary / "AdventureLog.lua").write_text("AdventureLogDB = {}", encoding="utf-8")
+            self.assertEqual(savedvars.find_saved_variables(Path(td)), [])
+            file = sv / "AdventureLog.lua"
+            file.write_text("GuideWebExportDB = {}", encoding="utf-8")
+            self.assertEqual(savedvars.find_saved_variables(Path(td)), [file])
 
     def _run(self, mode: str) -> savedvars.ExportData:
         with tempfile.TemporaryDirectory() as td:
             h = Path(td) / "harness.lua"
             h.write_text(HARNESS, encoding="utf-8")
             out = Path(td) / "GuideWebExport.lua"
-            r = subprocess.run([LUA, str(h), str(ADDON / "GuideWebExport.lua"), str(out), mode],
+            r = subprocess.run([LUA, str(h), str(ADDON / "WebExport.lua"), str(out), mode],
                                capture_output=True, text=True, timeout=60)
             self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
             return savedvars.read_export(out)

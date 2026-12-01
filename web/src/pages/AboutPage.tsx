@@ -65,7 +65,7 @@ export function AboutPage() {
           {SITE_NAME} is a free, fan-made leveling guide for WoW Forever. It has one Horde route from level 1 to 60 for every starting zone, solo or
           with dungeons, with zone maps, quest details and class tips. Your progress is ticked off as you go, by hand or from the optional{" "}
           <Link to="/addons" className="text-bronze-400 hover:text-bronze-300">
-            GuideWebExport addon
+            AdventureLog addon
           </Link>
           . Alliance routes are planned.
         </p>
@@ -120,7 +120,7 @@ export function AboutPage() {
           <Link to="/profile" className="text-bronze-400 hover:text-bronze-300">
             Profile
           </Link>{" "}
-          page moves them. Files you upload (such as GuideWebExport.lua) are read in your browser and never sent anywhere.
+          page moves them. Files you upload (such as the sync file) are read in your browser and never sent anywhere.
         </p>
         <p>
           The site is hosted on Cloudflare Pages, which processes standard request data (such as IP address) to deliver and protect the site.

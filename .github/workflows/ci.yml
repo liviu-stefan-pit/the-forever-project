@@ -42,8 +42,16 @@ jobs:
       - name: Build route data
         run: npm run data
 
+      # scripts/addon-conformance.test.ts runs ForeverGuide's Lua against the site's own rules.
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+
       - name: Test
         run: npm test
+
+      # ForeverGuide's generated Lua (addon/ForeverGuide*/Data) must match the route packs.
+      - name: ForeverGuide data is up to date
+        run: npm run addon:data -- --data public/data --check
 
       - name: Build
         run: npm run build
@@ -102,8 +110,18 @@ jobs:
         run: |
           set -euo pipefail
           status=0
+          core_version=$(grep -E '^## Version:' addon/ForeverGuide/ForeverGuide.toc | tr -d '\r')
           for toc in addon/*/*.toc; do
             dir=$(dirname "$toc")
+            # The load-on-demand parts of ForeverGuide: never loaded at login, always the addon's version.
+            if grep -qE '^## X-ForeverGuide-(Data|Part):' "$toc"; then
+              for want in "## LoadOnDemand: 1" "## Dependencies: ForeverGuide" "$core_version"; do
+                if ! tr -d '\r' < "$toc" | grep -qxF "$want"; then
+                  echo "::error file=$toc::missing '$want'"
+                  status=1
+                fi
+              done
+            fi
             echo "Checking $toc"
             for key in Interface Version; do
               if ! grep -Eq "^## ${key}: *[^[:space:]]" "$toc"; then
@@ -126,9 +144,9 @@ jobs:
           done
           exit "$status"
 
-      # Runs GuideWebExport against a mocked WoW Forever client (with its own
+      # Runs AdventureLog's website sync against a mocked WoW Forever client (with its own
       # asserts) and checks that the committed sample export is up to date.
-      - name: GuideWebExport mock-client harness
+      - name: AdventureLog website sync mock-client harness
         run: |
           set -euo pipefail
           lua5.1 addon/tests/mock_client.lua > "$RUNNER_TEMP/GuideWebExport.sample.lua"
@@ -136,6 +154,33 @@ jobs:
             echo "::error file=contracts/fixtures/GuideWebExport.sample.lua::sample is out of date; regenerate it with: lua5.1 addon/tests/mock_client.lua > contracts/fixtures/GuideWebExport.sample.lua"
             exit 1
           fi
+
+      # Loads every file of ForeverGuide.toc against a mocked client: saved variables, /fg and
+      # every generated data pack (docs/FOREVER_GUIDE_ADDON_PLAN.md).
+      - name: ForeverGuide mock-client tests
+        run: lua5.1 addon/ForeverGuide/tests/run.lua
+
+      # Speed, memory and loading as counts, never milliseconds (plan §9).
+      - name: ForeverGuide stress test
+        run: lua5.1 addon/ForeverGuide/tests/chaos.lua 60
+
+      - name: ForeverGuide perf gate
+        run: lua5.1 addon/ForeverGuide/tests/perf.lua
+
+      # The incremental Progress against the plain one, side by side.
+      - name: ForeverGuide side-by-side comparison
+        run: lua5.1 addon/ForeverGuide/tests/compare.lua 60
+
+      # Who is playing, where they start and what is suggested (plan §7.0).
+      - name: ForeverGuide detection suite
+        run: lua5.1 addon/ForeverGuide/tests/detection.lua
+
+      # The in-game test recorder (development only) on a mocked client.
+      - name: ForeverGuide_Test mock-client tests
+        run: lua5.1 addon/ForeverGuide_Test/tests/run.lua
+
+      - name: The game test script and its document
+        run: lua5.1 addon/ForeverGuide_Test/tests/script.lua
 
   pipeline:
     name: "Pipeline: Python tests"

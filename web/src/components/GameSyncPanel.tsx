@@ -105,7 +105,7 @@ export function GameSyncPanel({ profile }: { profile: Profile }) {
           <strong className="text-ink">Import JSON profile</strong>.
         </p>
         <p className="mt-1 text-sm text-muted touch:hidden" data-testid="game-sync-unavailable">
-          One-click sync needs desktop Chrome or Edge. In this browser, use <strong className="text-ink">Import GuideWebExport.lua</strong>{" "}
+          One-click sync needs desktop Chrome or Edge. In this browser, use <strong className="text-ink">Import sync file</strong>{" "}
           below; you can get the addon on the{" "}
           <Link to="/addons" className="text-bronze-400 hover:text-bronze-300">
             Addons
@@ -127,7 +127,7 @@ export function GameSyncPanel({ profile }: { profile: Profile }) {
                   choose; Sync picks up every /reload.
                 </>
               ) : (
-                "The local app reads GuideWebExport.lua straight from your WoW folder."
+                "The local app reads the sync file straight from your WoW folder."
               )}
             </span>
           </div>
@@ -161,7 +161,7 @@ export function GameSyncPanel({ profile }: { profile: Profile }) {
                 </>
               ) : (
                 <>
-                  <strong>Drag GuideWebExport.lua here</strong> from File Explorer, or choose it. This browser remembers it, so later
+                  <strong>Drag the sync file here</strong> from File Explorer, or choose it. This browser remembers it, so later
                   Syncs need one click.
                 </>
               )}
@@ -176,7 +176,7 @@ export function GameSyncPanel({ profile }: { profile: Profile }) {
             <button
               type="button"
               className="press inline-flex min-h-touch items-center rounded-sm border border-stroke px-3 text-sm text-muted hover:border-bronze-400 hover:text-ink"
-              title="Read GuideWebExport.lua one time without remembering it."
+              title="Read the sync file one time without remembering it."
               onClick={() => onceInput.current?.click()}
             >
               Open once
@@ -206,7 +206,7 @@ export function GameSyncPanel({ profile }: { profile: Profile }) {
           {!sync.fileName && <p className="mt-1 break-all text-xs text-muted">{GAME_FILE_PATH_HINT}</p>}
           {!sync.fileName && (
             <p className="mt-1 text-xs text-muted" data-testid="game-sync-program-files">
-              Run <strong className="text-ink">Copy to Documents.bat</strong> from the GuideWebExport addon folder and leave it open while you
+              Run <strong className="text-ink">Copy to Documents.bat</strong> from the AdventureLog addon folder and leave it open while you
               play: it copies the game&rsquo;s file ({GAME_FILE_SOURCE_HINT}) here after every /reload or logout. Chrome refuses to open the
               game&rsquo;s own copy when WoW is under Program Files (&ldquo;contains system files&rdquo;).
             </p>

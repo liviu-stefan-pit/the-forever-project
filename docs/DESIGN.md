@@ -131,14 +131,14 @@ Keep the addon + picked-file sync behaviour (additive quest marks, name match, n
 
 | State | Button | Status line |
 |---|---|---|
-| Addon missing / file not found | Sync, enabled | “The GuideWebExport addon was not found. Install it, type /gwe in game, then /reload.” |
+| Addon missing / file not found | Sync, enabled | “The AdventureLog addon was not found. Install it, type /gwe in game, then /reload.” |
 | Syncing | Sync, disabled, `aria-busy` | “Syncing progress from the game…” |
 | Synced | Sync, enabled | “Synced at 14:32 (Europe/Bucharest). Marked 12 quests.” or “Synced at 14:32. Already up to date.” |
 | No profile | Sync, enabled | “Pick a character profile before syncing.” |
 | Name mismatch | Sync, enabled | “The export is for Thrall, but this profile is Rexxar.” |
 | Empty export | Sync, enabled | “No completed quests in the export. Type /gwe, then /reload.” |
-| No file chosen yet | Sync opens the file picker | “Choose GuideWebExport.lua once, then Sync reads it with one click.” |
-| Browser needs permission again | Sync, enabled | “Click Sync to let the browser read GuideWebExport.lua again.” |
+| No file chosen yet | Sync opens the file picker | “Choose the sync file once, then Sync reads it with one click.” |
+| Browser needs permission again | Sync, enabled | “Click Sync to let the browser read the sync file again.” |
 | Browser without File System Access | Sync hidden; Profile import | “One-click sync needs desktop Chrome or Edge. …” |
 
 Never show a raw path or HTTP code as the only message. Tooltip may repeat: “The game file updates only after /reload or logout.”

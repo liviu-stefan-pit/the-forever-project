@@ -1,7 +1,7 @@
 # Publishes the in-game addons as GitHub releases.
 #
 # For each addon, the version comes from the "## Version:" line of its .toc. A release
-# tagged <lowercase-name>-v<version> (for example guidewebexport-v2.3.0) is created with
+# tagged <lowercase-name>-v<version> (for example adventurelog-v1.3.0) is created with
 # <Name>-<version>.zip, unless that tag already exists. To ship a new build, bump the
 # .toc version. A rolling release <lowercase-name>-latest is then refreshed so this
 # stable link always serves the newest zip:
@@ -18,7 +18,7 @@ on:
       addon:
         description: Which addon to release
         type: choice
-        options: [all, GuideWebExport, AdventureLog]
+        options: [all, AdventureLog, ForeverGuide]
         default: all
       force:
         description: Rebuild and replace the release even if the version tag already exists
@@ -45,6 +45,10 @@ jobs:
       FORCE: ${{ inputs.force && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.node-version
 
       - name: Install Lua 5.1 and zip
         run: sudo apt-get update && sudo apt-get install -y lua5.1 zip
@@ -87,12 +91,17 @@ jobs:
                 echo "AdventureLog keeps a diary of one character while you play: where you go, quests, experience,"
                 echo "loot, kills, deaths and time. WoW saves it to the addon's SavedVariables on logout or /reload,"
                 echo "and **Export Adventure.bat** (in the addon folder) writes it to a local folder and a zip you can share."
-                echo "Nothing is uploaded anywhere."
-              else
-                echo "GuideWebExport saves your character's progress (completed quests, quest log, level, professions,"
-                echo "gold, gear and more) to its SavedVariables file. Type /gwe, then /reload. **Copy to Documents.bat**"
-                echo "(in the addon folder) copies the file to Documents\\TheForeverProject, where Chrome can open it;"
-                echo "pick it on the guide site's Profile page. Nothing is uploaded anywhere by the addon."
+                echo
+                echo "It also saves your progress for the guide site (completed quests, quest log, level, professions, gold, gear and"
+                echo "more). Type /gwe, then /reload. **Copy to Documents.bat** (in the addon folder) copies the file to"
+                echo "Documents\\TheForeverProject, where Chrome can open it; pick it on the site's Profile page."
+                echo "Nothing is uploaded anywhere by the addon."
+              elif [[ "$name" == "ForeverGuide" ]]; then
+                echo "The Forever Project's Horde leveling guide (1-40) in the game: it finds the guide that fits your character, shows one"
+                echo "thing to do at a time and points an arrow at it. Nothing is uploaded anywhere. Copy **every** ForeverGuide folder of the zip."
+                echo
+                echo "This is a test build. New characters, Skyborne, and levels 36 to 40 have had little or no play in the game yet:"
+                echo "please report what is wrong."
               fi
               echo
               echo "### Install"
@@ -111,6 +120,12 @@ jobs:
             local dir="addon/${name}"
             local toc="${dir}/${name}.toc"
 
+            # The in-game test recorder and its helper addons never ship.
+            if [[ "$name" == ForeverGuide_Test* ]]; then
+              echo "::error::${name} is development only and is never released"
+              return 1
+            fi
+
             echo "::group::${name}"
             if [[ ! -f "$toc" ]]; then
               echo "::error file=${toc}::missing .toc"
@@ -124,11 +139,26 @@ jobs:
               return 1
             fi
 
+            # Versions 0.0.x are still being built and tested: never published. Set 0.1.0 in every ForeverGuide*.toc to release.
+            if [[ "$name" == "ForeverGuide" && "$version" == 0.0.* ]]; then
+              echo "::notice title=${name}::${version} is not for release yet; skipped."
+              echo "::endgroup::"
+              return 0
+            fi
+
             local tag="${lower}-v${version}"
             local latest_tag="${lower}-latest"
             echo "${name} ${version} -> ${tag}"
 
             if tag_exists "$tag" || release_exists "$tag"; then
+              # Changed guide data under an old version number would never reach the players.
+              if [[ "$name" == "ForeverGuide" && "$FORCE" != "true" ]]; then
+                git fetch -q --depth=1 origin "refs/tags/${tag}:refs/tags/${tag}" || true
+                if ! git diff --quiet "refs/tags/${tag}" HEAD -- ':(glob)addon/ForeverGuide*/Data/**'; then
+                  echo "::error::the data of ForeverGuide changed since ${tag}: raise '## Version:' in every ForeverGuide*.toc"
+                  return 1
+                fi
+              fi
               if [[ "$FORCE" != "true" ]]; then
                 echo "::notice title=${name}::${tag} already exists; skipped. Bump '## Version:' in ${toc} to release a new build."
                 echo "::endgroup::"
@@ -151,16 +181,27 @@ jobs:
             local stage="${out_dir}/stage-${name}"
             rm -rf "$stage"
             mkdir -p "${stage}/${name}"
-            local rel
-            while IFS= read -r -d '' file; do
-              rel="${file#"${dir}/"}"
-              if is_dev_only "$rel"; then
-                echo "skip ${rel}"
-                continue
-              fi
-              mkdir -p "${stage}/${name}/$(dirname "$rel")"
-              cp -- "$file" "${stage}/${name}/${rel}"
-            done < <(git ls-files -z -- "$dir")
+            # ForeverGuide is a group of folders: the addon, its parts and its guides.
+            local folders=("$name") folder rel
+            if [[ "$name" == "ForeverGuide" ]]; then
+              for folder in addon/ForeverGuide_*/; do
+                folder=$(basename "$folder")
+                [[ "$folder" == ForeverGuide_Test* ]] || folders+=("$folder")
+              done
+              node --experimental-strip-types web/scripts/addon-pack.ts "$stage"
+            fi
+            for folder in "${folders[@]}"; do
+              while IFS= read -r -d '' file; do
+                rel="${file#"addon/${folder}/"}"
+                if is_dev_only "$rel"; then
+                  echo "skip ${folder}/${rel}"
+                  continue
+                fi
+                mkdir -p "${stage}/${folder}/$(dirname "$rel")"
+                cp -- "$file" "${stage}/${folder}/${rel}"
+              done < <(git ls-files -z -- "addon/${folder}")
+              while IFS= read -r -d '' file; do luac5.1 -p -- "$file"; done < <(find "${stage}/${folder}" -name '*.lua' -print0)
+            done
 
             if [[ ! -f "${stage}/${name}/${name}.toc" ]]; then
               echo "::error::${name}.toc is missing from the staged addon"
@@ -170,7 +211,7 @@ jobs:
             local zip_versioned="${out_dir}/${name}-${version}.zip"
             local zip_stable="${out_dir}/${name}.zip"
             rm -f "$zip_versioned" "$zip_stable"
-            (cd "$stage" && zip -r -X -q "$zip_versioned" "$name")
+            (cd "$stage" && zip -r -X -q "$zip_versioned" .)
             cp -- "$zip_versioned" "$zip_stable"
             unzip -l "$zip_versioned"
 
@@ -200,8 +241,8 @@ jobs:
           }
 
           case "$ADDON_CHOICE" in
-            all) addons=(GuideWebExport AdventureLog) ;;
-            GuideWebExport|AdventureLog) addons=("$ADDON_CHOICE") ;;
+            all) addons=(AdventureLog ForeverGuide) ;;
+            AdventureLog|ForeverGuide) addons=("$ADDON_CHOICE") ;;
             *) echo "::error::unknown addon '${ADDON_CHOICE}'"; exit 1 ;;
           esac
 

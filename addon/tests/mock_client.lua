@@ -1,4 +1,4 @@
--- Offline harness: runs GuideWebExport.lua against a mocked WoW Forever 1.60.1
+-- Offline harness: runs AdventureLog/WebExport.lua against a mocked WoW Forever 1.60.1
 -- client (no real game), fires the events it listens to, and prints the
 -- resulting GuideWebExportDB in the same layout WoW writes SavedVariables.
 --
@@ -8,7 +8,7 @@
 -- are the same numbers the Forever client uses for those Barrens quests.
 
 local here = (arg and arg[0] or ""):match("^(.*)[/\\]") or "."
-local ADDON = here .. "/../GuideWebExport/GuideWebExport.lua"
+local ADDON = here .. "/../AdventureLog/WebExport.lua"
 
 local NOW = 1795219200 -- fixed clock so the output is reproducible
 function time() return NOW end
@@ -376,7 +376,8 @@ end
 SlashCmdList = {}
 
 local chunk = assert(loadfile(ADDON))
-chunk("GuideWebExport", {})
+chunk("AdventureLog", {})
+
 
 fire("PLAYER_ENTERING_WORLD")
 fire("QUEST_LOG_UPDATE")

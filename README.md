@@ -7,7 +7,7 @@ written for this project from open data (the GPL-3.0 QuestieDB quest database) a
 [CREDITS.md](CREDITS.md). It runs entirely in your browser: no accounts, no server-side database.
 
 > [!WARNING]
-> **Experimental.** The routes, the site and both addons are a work in progress. WoW: Forever changes
+> **Experimental.** The routes, the site and the addons are a work in progress. WoW: Forever changes
 > often, and some steps are still marked unverified. Expect mistakes, and please
 > [report them](https://github.com/liviu-stefan-pit/the-forever-project/issues/new/choose).
 
@@ -24,9 +24,9 @@ written for this project from open data (the GPL-3.0 QuestieDB quest database) a
   page, search, and profession hooks along the way.
 - **Local character profiles:** ticks, quests and settings live in your browser. **Export** /
   **Import JSON profile** on the Profile page move them between browsers.
-- **Optional in-game sync** with the GuideWebExport addon (see below). On the hosted site, desktop
-  Chrome / Edge can remember the chosen `GuideWebExport.lua` for one-click Sync (and re-sync on `/reload`
-  while the tab is open); other browsers use **Import GuideWebExport.lua** on the Profile page.
+- **Optional in-game sync** with the AdventureLog addon (see below). On the hosted site, desktop
+  Chrome / Edge can remember the chosen sync file for one-click Sync (and re-sync on `/reload`
+  while the tab is open); other browsers use **Import sync file** on the Profile page.
 - **Gold plan** (`/gold`): what to save for (riding at 40, dual spec, riding at 60), a savings pace, and
   where to earn in each level bracket; tracks your gold after a Sync.
 - **Start at your level:** not level 1? Pick your level on the dashboard and the guide opens at the right
@@ -41,14 +41,14 @@ Routes (plain paths; old `#/…` links redirect): `/` (faction landing page), `/
 
 ## The addons
 
-Both addons are for **WoW: Forever 1.60.1** only (`## Interface: 16001`) and are experimental. Download
+The addons are for **WoW: Forever 1.60.1** only (`## Interface: 16001`) and are experimental. Download
 the latest zip from [Releases](https://github.com/liviu-stefan-pit/the-forever-project/releases) and unzip
 it into `World of Warcraft\_forever_\Interface\AddOns\`.
 
 | Addon | Download | What it does |
 |---|---|---|
-| **GuideWebExport** | [GuideWebExport.zip](https://github.com/liviu-stefan-pit/the-forever-project/releases/download/guidewebexport-latest/GuideWebExport.zip) | Exports your character's progress (completed quests, quest log, level, professions, gold, gear and more) to its SavedVariables file. Upload that file on the site's **Profile** page to tick off what you have already done. [README](addon/GuideWebExport/README.md) |
-| **AdventureLog** | [AdventureLog.zip](https://github.com/liviu-stefan-pit/the-forever-project/releases/download/adventurelog-latest/AdventureLog.zip) | Keeps a diary of one character while you play (where you go, quests, XP, loot, kills, deaths, time) so recorded play can improve the guides. [README](addon/AdventureLog/README.md) |
+| **AdventureLog** | [AdventureLog.zip](https://github.com/liviu-stefan-pit/the-forever-project/releases/download/adventurelog-latest/AdventureLog.zip) | Saves your progress (completed quests, quest log, level, professions, gold, gear and more) for the site's **Profile** page, and keeps a diary of each character while you play (where you go, quests, XP, loot, kills, deaths, time) so recorded play can improve the guides. [README](addon/AdventureLog/README.md) |
+| **ForeverGuide** | [ForeverGuide.zip](https://github.com/liviu-stefan-pit/the-forever-project/releases/download/foreverguide-latest/ForeverGuide.zip) | First test build: the Horde 1-40 guide inside the game, with an arrow. Copy every folder of the zip. [README](addon/ForeverGuide/README.md) |
 
 Neither addon sends anything anywhere. They write only to WoW's SavedVariables (and, for AdventureLog's
 export script, a local folder on your PC). Nothing is uploaded unless you upload it yourself.
@@ -109,14 +109,14 @@ Route content follows [docs/ROUTE_SCHEMA.md](docs/ROUTE_SCHEMA.md); how packs ar
 
 ### Sync with the game
 
-In desktop Chrome or Edge, choose `GuideWebExport.lua` once under **Game sync** on the Profile page
-(`World of Warcraft\_forever_\WTF\Account\<ACCOUNT>\SavedVariables\GuideWebExport.lua`). The browser
+In desktop Chrome or Edge, choose the sync file once under **Game sync** on the Profile page
+(`World of Warcraft\_forever_\WTF\Account\<ACCOUNT>\SavedVariables\AdventureLog.lua`, or its copy in `Documents\TheForeverProject`). The browser
 remembers the file, so the top-bar **Sync** button (and **Sync now** on the Profile page) re-reads it with one
 click, and while the tab is open a `/reload` in game is picked up automatically. The file is read in the
 browser and never uploaded. WoW under Program Files? Chrome's picker refuses that folder, so drag the file
 from File Explorer onto the **Game sync** box instead; Chrome remembers a dropped file. In `npm run dev`
 (and `run-app.bat`) the local server reads the file straight from the WoW folder, so there is nothing to
-choose. In Firefox, Safari and on mobile, use **Import GuideWebExport.lua** on the Profile page instead. Full details, character matching
+choose. In Firefox, Safari and on mobile, use **Import sync file** on the Profile page instead. Full details, character matching
 and troubleshooting: [docs/GAME_EXPORT.md](docs/GAME_EXPORT.md).
 
 ### Map images
@@ -155,9 +155,8 @@ interpreter on `PATH`). `python -I pipeline/questie_import.py` regenerates `cont
 | `content/questie-db/` | Compact QuestieDB-derived quest, NPC, object, item and zone data (GPL-3.0) |
 | `contracts/` | Route schema and test fixtures |
 | `pipeline/` | Python tools: QuestieDB import, map image export, SavedVariables readers, tests |
-| `addon/GuideWebExport/` | In-game progress export addon |
-| `addon/AdventureLog/` | In-game play diary addon and its export script |
-| `addon/tests/` | Offline Lua harness for GuideWebExport |
+| `addon/AdventureLog/` | In-game addon: website sync, play diary and its export script |
+| `addon/tests/` | Offline Lua harness for AdventureLog's website sync |
 | `docs/` | Route schema, game export, map images, provenance and design notes |
 
 ## Contributing
