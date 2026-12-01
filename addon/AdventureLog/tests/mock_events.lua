@@ -4,9 +4,9 @@
 --   lua mock_events.lua
 
 local src = (arg and arg[0]) or "mock_events.lua"
-src = src:gsub("/", "\\")
-local here = src:match("^(.*)\\") or "."
-local ADDON = here .. "\\.."
+src = src:gsub("\\", "/") -- forward slashes work on Windows too
+local here = src:match("^(.*)/") or "."
+local ADDON = here .. "/.."
 
 local results = {}
 local failed = 0
@@ -655,7 +655,7 @@ local files = {
 local loadOk = true
 local loadErr = nil
 for i = 1, #files do
-    local path = ADDON .. "\\" .. files[i]
+    local path = ADDON .. "/" .. files[i]
     local chunk, err = loadfile(path)
     if not chunk then
         loadOk = false
@@ -677,7 +677,7 @@ end
 -- The website sync (its behaviour: addon/tests/mock_client.lua) loads next to the diary and takes nothing from it.
 do
     local listed = {}
-    for line in io.lines(ADDON .. "\\AdventureLog.toc") do
+    for line in io.lines(ADDON .. "/AdventureLog.toc") do
         local name = line:match("^([%w_]+%.lua)%s*$")
         if name then listed[#listed + 1] = name end
     end
@@ -689,7 +689,7 @@ do
     for k in pairs(_G) do globals[k] = true end
     local ok, err = pcall(function()
         CreateFrame = function() return { RegisterEvent = function() end, SetScript = function() end } end
-        assert(loadfile(ADDON .. "\\WebExport.lua"))("AdventureLog")
+        assert(loadfile(ADDON .. "/WebExport.lua"))("AdventureLog")
     end)
     CreateFrame = create
     for k, v in pairs(AdventureLog) do if api[k] ~= v then ok, err = false, "changed AdventureLog." .. k end end
@@ -1284,6 +1284,15 @@ local function serialize(value, indent)
         return "{}"
     end
     return "{\n" .. table.concat(lines, "\n") .. "\n" .. pad .. "}"
+end
+
+-- What follows runs export.ps1 (Export Adventure.bat), which is PowerShell: only on Windows. CI (Linux) stops here, with
+-- every event test above done.
+if package.config:sub(1, 1) ~= "\\" then
+    print("")
+    print("SKIP the export script: no PowerShell here")
+    print((failed == 0) and "ALL PASS" or ("FAILED " .. tostring(failed)))
+    os.exit(failed == 0 and 0 or 1)
 end
 
 local temp = os.getenv("TEMP") or "."

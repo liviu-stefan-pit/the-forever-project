@@ -49,6 +49,9 @@ npm run data       # builds web/public/data/, which some tests read
 npm test
 npm run build
 npm run xp:gate    # after npm run data
+npm run audit:breadcrumbs
+npm run audit:objectives
+npm run addon:data -- --data public/data --check
 ```
 
 `npm run xp:gate` walks one character per start (optional steps and other classes and races left out), so it runs every start through the XP simulator and fails if any pack
@@ -60,8 +63,28 @@ add quests or a grind step back before the hand-off it names.
 (`addon/ForeverGuide*/Data/`, and the guide modules' `.toc` files). Edit `research/routes/`, never those files, and commit what
 changed there. CI does not regenerate them: it checks that what you committed matches the routes.
 
-If you touch the addons, also check the Lua syntax with `luac5.1 -p` on the files you changed, and if you
-change `addon/AdventureLog/WebExport.lua`, regenerate its sample:
+`npm run audit:objectives` fails on an objective number that contradicts the order recorded in the game, and when
+there are more numbered objectives without a recorded order than before (see [docs/ROUTE_STYLE.md](docs/ROUTE_STYLE.md)).
+
+If you touch the addons, run what CI's "Addons: Lua checks" job runs, from the repository root, with Lua 5.1:
+
+```
+luacheck addon -q                                  # a write to a global that .luacheckrc does not list
+lua5.1 addon/AdventureLog/tests/mock_events.lua
+lua5.1 addon/ForeverGuide/tests/run.lua
+lua5.1 addon/ForeverGuide/tests/chaos.lua 60
+lua5.1 addon/ForeverGuide/tests/perf.lua           # the memory and speed gate
+lua5.1 addon/ForeverGuide/tests/compare.lua 60
+lua5.1 addon/ForeverGuide/tests/detection.lua
+lua5.1 addon/ForeverGuide_Test/tests/run.lua
+lua5.1 addon/ForeverGuide_Test/tests/script.lua
+```
+
+The memory limits of `perf.lua` are for a **64-bit** Lua, which is what the game and CI have. A 32-bit Lua (Lua for
+Windows) passes them whatever you change, and the run says so: use a 64-bit build, for example `lua5.1` in WSL.
+
+Also check the Lua syntax with `luac5.1 -p` on the files you changed, and if you change
+`addon/AdventureLog/WebExport.lua`, regenerate its sample:
 `lua5.1 addon/tests/mock_client.lua > contracts/fixtures/GuideWebExport.sample.lua`.
 If you touch the pipeline, run `python -I -m unittest discover -s pipeline/tests` from the repo root.
 

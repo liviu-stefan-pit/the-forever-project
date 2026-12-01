@@ -53,8 +53,15 @@ jobs:
       - name: ForeverGuide data is up to date
         run: npm run addon:data -- --data public/data --check
 
+      # A requirement or breadcrumb the route breaks, and an objective number the game's order does not back.
+      - name: Route audits
+        run: |
+          npm run audit:breadcrumbs
+          npm run audit:objectives
+
+      # The data is built above: without its "prebuild", which would build it a second time.
       - name: Build
-        run: npm run build
+        run: npm run build --ignore-scripts
 
   # Walks every start through the XP simulator and fails when a pack ends
   # below the level the next pack needs (next minLevel − 0.5), the 20–40 band below 39.5, or the
@@ -87,12 +94,16 @@ jobs:
   addons:
     name: "Addons: Lua checks"
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install Lua 5.1
-        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: web/.node-version
+
+      - name: Install Lua 5.1 and luacheck
+        run: sudo apt-get update && sudo apt-get install -y lua5.1 lua-check
 
       - name: Lua syntax
         run: |
@@ -105,6 +116,10 @@ jobs:
             fi
           done < <(find addon -name '*.lua' -print0)
           exit "$status"
+
+      # A write to a global that .luacheckrc does not list: a forgotten "local".
+      - name: No accidental globals
+        run: luacheck addon -q
 
       - name: TOC metadata and file list
         run: |
@@ -154,6 +169,18 @@ jobs:
             echo "::error file=contracts/fixtures/GuideWebExport.sample.lua::sample is out of date; regenerate it with: lua5.1 addon/tests/mock_client.lua > contracts/fixtures/GuideWebExport.sample.lua"
             exit 1
           fi
+
+      - name: AdventureLog event tests
+        run: lua5.1 addon/AdventureLog/tests/mock_events.lua
+
+      # What the release workflow adds to the zip (ForeverGuide_All), built and syntax-checked without publishing.
+      - name: ForeverGuide packaging dry run
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/addon-pack"
+          node --experimental-strip-types web/scripts/addon-pack.ts "$stage"
+          test -f "$stage/ForeverGuide_All/ForeverGuide_All.toc"
+          while IFS= read -r -d '' file; do luac5.1 -p -- "$file"; done < <(find "$stage" -name '*.lua' -print0)
 
       # Loads every file of ForeverGuide.toc against a mocked client: saved variables, /fg and
       # every generated data pack (docs/FOREVER_GUIDE_ADDON_PLAN.md).

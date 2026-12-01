@@ -8,11 +8,13 @@
 #   https://github.com/<owner>/<repo>/releases/download/<lowercase-name>-latest/<Name>.zip
 name: Release addons
 
+# It runs after CI has passed on a push to main, never beside it: a commit that fails its checks
+# is not published. (An addon whose version tag exists is skipped, so a push that touched no addon costs a minute.)
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
-    paths:
-      - "addon/**"
   workflow_dispatch:
     inputs:
       addon:
@@ -35,7 +37,10 @@ concurrency:
 jobs:
   release:
     name: Release addons
-    if: github.repository == 'liviu-stefan-pit/the-forever-project'
+    if: >-
+      github.repository == 'liviu-stefan-pit/the-forever-project' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -43,8 +48,12 @@ jobs:
       GH_REPO: ${{ github.repository }}
       ADDON_CHOICE: ${{ inputs.addon || 'all' }}
       FORCE: ${{ inputs.force && 'true' || 'false' }}
+      # The commit CI passed on; github.sha of a workflow_run is whatever main points at by now.
+      RELEASE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - uses: actions/setup-node@v7
         with:
@@ -219,7 +228,7 @@ jobs:
             write_notes "$name" "$version" "$tag" "$notes"
 
             gh release create "$tag" "$zip_versioned" \
-              --target "$GITHUB_SHA" \
+              --target "$RELEASE_SHA" \
               --title "${name} ${version}" \
               --notes-file "$notes" \
               --latest
@@ -231,7 +240,7 @@ jobs:
               git push origin ":refs/tags/${latest_tag}"
             fi
             gh release create "$latest_tag" "$zip_stable" \
-              --target "$GITHUB_SHA" \
+              --target "$RELEASE_SHA" \
               --title "${name} (latest)" \
               --notes "Always the newest ${name} build, currently ${version} (${repo_url}/releases/tag/${tag}). Stable download link: ${repo_url}/releases/download/${latest_tag}/${name}.zip" \
               --latest=false
