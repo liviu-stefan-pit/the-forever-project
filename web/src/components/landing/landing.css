@@ -387,7 +387,285 @@
   animation: enterSigil 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ---------- the ForeverGuide scout (AddonBeacon, ScoutMascot) ---------- */
+
+.beacon {
+  position: fixed;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 20;
+  pointer-events: none;
+}
+.beacon-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 0.75rem;
+  pointer-events: auto;
+  animation: landingFade 0.3s ease-out 1.3s both;
+}
+.beacon-link:focus-visible {
+  outline: 2px solid #ffe9a3;
+  outline-offset: 4px;
+}
+/* Open on every side but the bottom, so the scout rises from behind the sign. */
+.beacon-stage {
+  display: block;
+  clip-path: inset(-60px -60px 0 -60px);
+  margin-bottom: -4px;
+}
+.beacon-hop {
+  display: block;
+  animation: beaconHop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s both;
+}
+@keyframes beaconHop {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.beacon-scout {
+  display: block;
+  height: 76px;
+  width: auto;
+  overflow: visible;
+}
+@media (min-width: 640px) {
+  .beacon-scout {
+    height: 112px;
+  }
+}
+.beacon-sign {
+  position: relative;
+  display: flex;
+  min-height: 36px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #c6a15a;
+  border-radius: 0.6rem;
+  padding: 0.3rem 0.9rem;
+  line-height: 1.2;
+  background: linear-gradient(180deg, #a83232 0%, #7f1d1d 55%, #5c1414 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 233, 163, 0.35),
+    0 10px 24px -8px rgba(0, 0, 0, 0.9);
+  transition: filter 0.3s ease;
+}
+.beacon-sign::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 244, 208, 0.45) 50%, transparent 65%);
+  translate: -120% 0;
+  transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.beacon-link:hover .beacon-sign,
+.beacon-link:focus-visible .beacon-sign {
+  filter: brightness(1.2);
+}
+.beacon-link:hover .beacon-sign::after,
+.beacon-link:focus-visible .beacon-sign::after {
+  translate: 120% 0;
+}
+
+.beacon-bubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 18px);
+  width: min(19rem, calc(100vw - 1.5rem));
+  border: 1px solid #c6a15a;
+  border-radius: 0.9rem;
+  padding: 0.8rem 0.9rem 0.4rem;
+  background: #1c150f;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.95);
+  pointer-events: auto;
+  transform-origin: calc(100% - 4.5rem) 100%;
+  animation: beaconPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.beacon-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  right: 2.2rem;
+  width: 14px;
+  height: 14px;
+  rotate: 45deg;
+  border: solid #c6a15a;
+  border-width: 0 1px 1px 0;
+  background: #1c150f;
+}
+@media (min-width: 640px) {
+  .beacon-bubble::after {
+    right: 4.4rem;
+  }
+}
+@keyframes beaconPop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.scout g {
+  transform-box: view-box;
+}
+.scout-body {
+  transform-origin: 60px 127px;
+  animation: scoutBreathe 3.4s ease-in-out infinite;
+}
+@keyframes scoutBreathe {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale(1.015, 0.975);
+  }
+}
+.scout-head {
+  transform-origin: 60px 78px;
+  animation: scoutSway 5.2s ease-in-out infinite;
+}
+@keyframes scoutSway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+.scout-eyes {
+  transform: translate(var(--look-x, 0px), var(--look-y, 0px));
+  transition: transform 0.12s ease-out;
+}
+.scout-lids {
+  opacity: 0;
+  animation: scoutBlink 4.3s linear infinite;
+}
+@keyframes scoutBlink {
+  0%,
+  93%,
+  97%,
+  100% {
+    opacity: 0;
+  }
+  93.5%,
+  96.5% {
+    opacity: 1;
+  }
+}
+.scout-smile {
+  transform-box: view-box;
+  transform-origin: 60px 67px;
+  transition: transform 0.25s ease;
+}
+.scout-wave-arm {
+  transform-origin: 44px 86px;
+  animation: scoutWave 7s ease-in-out 2.4s infinite both;
+}
+/* Drawn raised; at rest the arm hangs, then comes up for a short wave. */
+@keyframes scoutWave {
+  0%,
+  62%,
+  100% {
+    transform: rotate(-62deg);
+  }
+  68%,
+  76%,
+  84% {
+    transform: rotate(10deg);
+  }
+  72%,
+  80%,
+  90% {
+    transform: rotate(-14deg);
+  }
+}
+.beacon-open .scout-wave-arm {
+  animation: scoutWaveFast 0.8s ease-in-out infinite alternate;
+}
+@keyframes scoutWaveFast {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+.scout-arrow-arm {
+  transform-origin: 76px 86px;
+  animation: scoutBob 2.6s ease-in-out infinite;
+}
+@keyframes scoutBob {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.scout-arrow {
+  transform-origin: 116px 68px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.scout-arrow-glow {
+  animation: scoutGlow 2.6s ease-in-out infinite;
+}
+@keyframes scoutGlow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+/* Hover and focus: a happy jump, a wide smile, and the arrow turns to the sign. */
+.beacon-link:hover .scout-body,
+.beacon-link:focus-visible .scout-body {
+  animation: scoutJump 0.7s ease-in-out infinite;
+}
+@keyframes scoutJump {
+  0%,
+  100% {
+    transform: scale(1.05, 0.93);
+  }
+  45% {
+    transform: translateY(-13px) scale(0.97, 1.04);
+  }
+}
+.beacon-link:hover .scout-smile,
+.beacon-link:focus-visible .scout-smile {
+  transform: scale(1.06, 1.3);
+}
+.beacon-link:hover .scout-arrow,
+.beacon-link:focus-visible .scout-arrow {
+  transform: rotate(180deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .beacon-link,
+  .beacon-hop,
+  .beacon-bubble,
+  .beacon-link .scout-body,
+  .beacon-link .scout-head,
+  .beacon-link .scout-lids,
+  .beacon-link .scout-wave-arm,
+  .beacon-link .scout-arrow-arm,
+  .beacon-link .scout-arrow-glow {
+    animation: none !important;
+  }
   .landing-title,
   .landing-rise,
   .fusion-canvas,

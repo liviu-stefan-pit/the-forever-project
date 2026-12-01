@@ -2,6 +2,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
+import { AddonBeacon } from "../components/landing/AddonBeacon";
+import { shouldGreet } from "../components/landing/addonBeaconState";
 import { LandingPage } from "./LandingPage";
 
 const html = () => renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: ["/"] }, createElement(LandingPage)));
@@ -44,5 +46,21 @@ describe("LandingPage", () => {
     expect(h).toContain('href="/credits"');
     expect(h).toContain('href="/addons"');
     expect(h).toContain('href="/about#experimental"');
+  });
+
+  it("has the floating ForeverGuide button, with its message still closed", () => {
+    const h = html();
+    expect(h).toMatch(/<a [^>]*aria-label="Get the ForeverGuide addon"[^>]*href="\/addons"/);
+    expect(h).not.toContain("alt-tabbing");
+  });
+
+  it("takes the floating button away while the page is left", () => {
+    expect(renderToStaticMarkup(createElement(MemoryRouter, null, createElement(AddonBeacon, { hidden: true })))).toBe("");
+  });
+
+  it("greets once per session and never after a dismissal", () => {
+    expect(shouldGreet(false, false)).toBe(true);
+    expect(shouldGreet(false, true)).toBe(false);
+    expect(shouldGreet(true, false)).toBe(false);
   });
 });

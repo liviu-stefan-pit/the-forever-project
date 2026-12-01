@@ -5,6 +5,7 @@
  */
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { Link, useNavigate } from "react-router";
+import { AddonBeacon } from "../components/landing/AddonBeacon";
 import { FactionCard, type Faction } from "../components/landing/FactionCard";
 import { FusionBackground } from "../components/landing/FusionBackground";
 import { AllianceSigil, HordeSigil } from "../components/landing/Sigils";
@@ -110,7 +111,7 @@ export function LandingPage() {
       <FusionBackground focus={entering ? "horde" : focus} />
       <div className="landing-vignette pointer-events-none fixed inset-0" aria-hidden="true" />
 
-      <main className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col px-4 pb-6 pt-10 sm:px-6 sm:pt-14">
+      <main className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col px-4 pb-36 pt-10 sm:px-6 sm:pb-44 sm:pt-14 2xl:pb-6">
         <header className="text-center">
           <p className="landing-rise text-[11px] font-bold uppercase tracking-[0.22em] text-paleGold/80 sm:text-xs sm:tracking-[0.35em]" style={{ animationDelay: "0ms" }}>
             WoW Forever · Leveling routes 1–60
@@ -229,6 +230,8 @@ export function LandingPage() {
           </nav>
         </footer>
       </main>
+
+      <AddonBeacon hidden={entering !== null} />
 
       {entering && (
         <div
