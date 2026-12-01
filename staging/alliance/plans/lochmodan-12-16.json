@@ -435,10 +435,14 @@
      "tip": "15-minute timer."
     },
     {
-     "do": "T 257; A 258",
+     "do": "T 257",
+     "text": "Daryl the Youngling (Farstrider Lodge): turn in A Hunter's Boast"
+    },
+    {
+     "do": "A 258",
      "optional": true,
-     "text": "Turn in A Hunter's Boast to Daryl the Youngling and accept A Hunter's Challenge",
-     "tip": "Optional: the challenge is 5 Elder Mountain Boars (level 16-17) in 12 minutes, two levels over you. Turn in the Boast and skip the challenge if you are below 15."
+     "text": "Optional: accept A Hunter's Challenge from Daryl",
+     "tip": "5 Elder Mountain Boars (level 16-17) in 12 minutes, two levels over you. Skip it below 15."
     },
     {
      "do": "C 258",
@@ -552,23 +556,82 @@
      "tip": "Grawmug and both guards come together. None are elite, but three at once is hard: pull a guard first, or bring a friend."
     },
     {
-     "do": "xp 16 1164 4000",
-     "text": "Kill Stonesplinter Bonesnappers near Grawmug's camp until level 16.25",
-     "tip": "Worst case without rested XP; usually you are already there."
-    },
-    {
      "title": "Town stop 18, the southern guard tower (level ~16.25).",
      "group": [
       "T 217"
      ],
      "lines": [
-      "Then walk north to Thelsamar for the gryphon."
+      "Then take the south road east to Ironband's Excavation."
      ]
     }
    ]
   },
   {
-   "file": "09-ironforge-and-the-hall-of-thanes.json",
+   "file": "09-dig-site-and-dam.json",
+   "title": "Ironband's dig site and the Stonewrought Dam",
+   "routes": null,
+   "steps": [
+    {
+     "title": "Town stop 19, Ironband's Excavation (level ~15.7).",
+     "group": [
+      "A 297"
+     ],
+     "tip": "The dig-site troggs are level 17-20. Work the edge and pull Stonesplinter Geomancers (17-18) one at a time; leave the Berserk Troggs (19-20) alone."
+    },
+    {
+     "do": "A 86613",
+     "tip": "New in Forever. Loot any Excavation Tools pile in the dig site to start this."
+    },
+    {
+     "title": "Field trip, the dig site (level ~15.8).",
+     "group": [
+      {
+       "do": "C 297",
+       "text": "Kill Stonesplinter Geomancers and Diggers (level 17-19) for 8 Carved Stone Idols"
+      },
+      {
+       "do": "C 86613",
+       "text": "Loot 6 Excavation Tools piles around the dig site"
+      }
+     ]
+    },
+    {
+     "title": "Town stop 20, Ironband's Excavation (level ~16).",
+     "group": [
+      "T 297",
+      "T 86613"
+     ]
+    },
+    {
+     "do": "xp 16 1194 2000",
+     "text": "If you are not level 16.1 yet, kill Mountain Buzzards (level 15-16) in the hills east of the dig site until you are"
+    },
+    {
+     "title": "Town stop 21, Stonewrought Dam (level ~16.1).",
+     "group": [
+      {
+       "do": "A 250",
+       "tip": "Chief Engineer Hinderweir stands on top of the dam at the north end of the loch. Walk north along the east shore."
+      },
+      {
+       "do": "T 250; A 199",
+       "text": "Suspicious Barrel (eastern ramp of the dam): turn in A Dark Threat Looms and accept the next part"
+      },
+      {
+       "do": "T 199",
+       "text": "Chief Engineer Hinderweir: bring back the clue"
+      }
+     ],
+     "tip": "The chain goes on into the Wetlands at level 18+. Leave it."
+    },
+    {
+     "do": "hs Thelsamar",
+     "text": "Hearth to Thelsamar"
+    }
+   ]
+  },
+  {
+   "file": "10-ironforge-and-the-hall-of-thanes.json",
    "title": "Ironforge and the Hall of Thanes",
    "routes": null,
    "steps": [
