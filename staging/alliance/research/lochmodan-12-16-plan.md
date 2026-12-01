@@ -56,16 +56,16 @@ The Dwarf/Gnome corridor from the South Gate to Stormwind, levels 12-16, written
 | Farstrider + Bingles | leave ~14.8 |
 | Stonesplinter + Grawmug | leave ~15.4 |
 | Dig site | leave ~15.8 |
-| Buzzard top-off to 16.1 | about 35 kills |
+| Buzzard top-off to 16.0 | about 36 kills |
 | Dam | 16.2 |
-| **Exit in Stormwind** | **16.30** (Paladin 16.41, Shaman 16.38) |
+| **Exit in Stormwind** | **16.20** (classes with class-quest XP a little higher) |
 
 Top-offs:
 
 | Where | Kills (worst case) | Note |
 |---|---|---|
 | Dun Morogh Backbreakers | ~30 | |
-| Mountain Buzzards (15-16, east of the dig site) | ~35 | Under the 40 limit. Rested XP or the Hall of Thanes removes it. |
+| Mountain Buzzards (15-16, east of the dig site) | ~36 | Top-off to 16.0 only. With a 16.25 target it was ~48 kills (the builder flags over ~40), so the quarter-level buffer comes from the dam quests and the Stormwind turn-ins instead: 16.0 → 16.2. Rested XP or the Hall of Thanes removes the grind. |
 
 ## Spikes left
 
@@ -81,7 +81,7 @@ Top-offs:
 | Item | Value |
 |---|---|
 | Place | Stormwind Dwarven District, off the Deeprun Tram |
-| Level | 16.3 |
+| Level | 16.2 |
 | Hearthstone | Thelsamar |
 | Flight paths | Ironforge, Thelsamar, Stormwind |
 

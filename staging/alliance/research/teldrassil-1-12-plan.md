@@ -71,3 +71,13 @@ The Darkshore arrival step names all four.
   are "A". All of them are killed, so the walk now undercounts. That is why the level-10 top-off at the pools
   shows about 6,600 XP (~80 kills) where the old walk needed none; real play should need a handful. The 3 and 10
   top-offs are artefacts of that and can shrink once the builder only skips NPCs with services or quest roles.
+
+## 7. Rebalance after the talk-target fix (beasts and lashers count again)
+
+- Removed `xp 3 1988` (no longer needed: 3.0 at the grell camp).
+- The quests alone end Teldrassil near 11.55 in the worst case, so about 7,000 XP of kills is spread over three
+  camps the route already visits, none over ~35 kills:
+  `xp 9 2011 1700` in Ban'ethil Barrow Den (Augurs/Defenders, ~21 kills),
+  `xp 10 2012` at the Pools (Pathfinders, ~2,600 XP, ~28 kills), `xp 11 2013 2500` at Gnarlpine Hold after Ursal
+  (~33 kills). Exit **12.28** classless (Hunter 12.59, Rogue 12.43, Warrior 12.39, Druid 12.38, Priest 12.31).
+- Darkshore re-checked: 0 problems, exit 16.52.

@@ -43,9 +43,9 @@ The Dwarf and Gnome start, levels 1-12, rewritten to the one-route model. Resear
 | Backbreaker top-off | 12.25 (about 30 kills worst case) |
 | Exit | **12.29** (Hunter 12.48, Warrior 12.35) |
 
-The current builder gives no kill XP for mobs flagged `friendly: "AH"`. In our data that includes neutral beasts and
-troggs (Ragged Young Wolf, Rockjaw Trogg, Small/Elder Crag Boar, Elder Mountain Boar). So the walk is more
-pessimistic than real play, mostly in Coldridge.
+The Coldridge reorder (3364 on the second Grelin visit, the Felix loop) was made while the builder still gave no
+kill XP to mobs flagged `friendly: "AH"` (neutral beasts and troggs). That rule is now narrowed, but the order is
+kept: it costs little and it holds even in the strictest walk.
 
 ## Spikes left
 
