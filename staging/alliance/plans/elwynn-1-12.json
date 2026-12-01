@@ -16,8 +16,23 @@
  "enterLevel": 1,
  "carry": [
   109,
-  2206
+  2206,
+  1688
  ],
+ "handover": {
+  "place": "Farmer Furlbrow's camp, Westfall (60.0, 19.4), on foot over the bridge from Westbrook",
+  "level": "12.0",
+  "hearthstone": "Goldshire (Lion's Pride Inn)",
+  "flightPaths": [
+   "Stormwind"
+  ],
+  "carry": {
+   "109": "Report to Gryan Stoutmantle, turned in at Sentinel Hill",
+   "2206": "Rogues: Snatch and Grab, turned in to Mathias Shaw on Westfall's Stormwind trip",
+   "1688": "Warlocks: Surena Caledon, turned in to Gakin on Westfall's Stormwind trip"
+  },
+  "path": "Westbrook Garrison → the road west over the bridge → Farmer Furlbrow's camp (Westfall 60, 19)"
+ },
  "segments": [
   {
    "file": "01-northshire-valley.json",
@@ -25,118 +40,157 @@
    "routes": null,
    "steps": [
     {
-     "do": "A 783",
-     "tip": "Deputy Willem stands on the path in front of the Abbey. Kill wolves and kobolds as you go; everything here is quick."
-    },
-    "T 783; A 7",
-    "A 5261",
-    {
-     "do": "T 5261; A 33",
-     "prof": "Riley Peltskinner next to Eagan is the new junior Skinning trainer; Nancy Songflower (east of the Abbey) teaches Herbalism and Kelsey Fargo at Echo Ridge teaches Mining. Learning one now is free XP time later."
-    },
-    {
-     "do": "C 7",
-     "tip": "Kobold Vermin are in the field north of the Abbey. Kobolds here can drop a Nibbled-On Book; it starts a new Forever chain, so loot everything."
-    },
-    {
-     "do": "A 91741",
-     "tip": "New in Forever: the Nibbled-On Book drops from Northshire kobolds."
+     "title": "Town stop 1, Northshire Abbey (level 1).",
+     "group": [
+      "A 783",
+      "T 783; A 7",
+      "A 5261",
+      "T 5261; A 33"
+     ],
+     "lines": [
+      "Deputy Willem gives both of his quests once you have spoken to McBride, so loop back to him on the steps."
+     ],
+     "prof": "Riley Peltskinner next to Eagan teaches Skinning, Nancy Songflower east of the Abbey teaches Herbalism, and Kelsey Fargo at Echo Ridge teaches Mining. One gathering skill now costs nothing."
     },
     {
-     "do": "C 33",
-     "tip": "Timber Wolves and Young Wolves roam the meadows around the Abbey. Meat drops are not guaranteed."
-    },
-    "T 7; A 15",
-    {
-     "do": "A 3100",
-     "tip": "McBride hands out your class letter once the kobold camp is cleared. Read it and take it to your trainer."
-    },
-    "A 3101",
-    "A 3102",
-    "A 3103",
-    "A 3104",
-    "A 3105",
-    {
-     "do": "A 92479",
-     "tip": "New in Forever: Humans can be Hunters. Tordrin Sternblade waits by the stable behind the Abbey."
-    },
-    "T 3100",
-    "T 3101",
-    "T 3105",
-    {
-     "do": "A 1598",
-     "tip": "Warlocks: the Powers of the Void tome sits by the Defias tents east of the Abbey. Do it with the bandana quest."
-    },
-    "T 33",
-    "T 3104",
-    "T 3103",
-    "T 3102",
-    "T 92479",
-    "T 91741; A 92124",
-    "T 92124; A 91743",
-    "A 18",
-    {
-     "do": "trainer",
-     "text": "Train your level 2 spells while you are in the Abbey"
+     "title": "Field trip, the meadows around the Abbey (level 1-2).",
+     "group": [
+      "C 7",
+      "C 33",
+      "A 91741"
+     ],
+     "lines": [
+      "Kill Kobold Vermin in the camp north of the Abbey and the wolves in the meadows on the way back.",
+      "Loot every kobold: one of them drops the Nibbled-On Book. Open it to start the new book chain."
+     ],
+     "tip": "New in Forever: the Nibbled-On Book drops from the Northshire kobolds, not from a quest giver."
     },
     {
-     "do": "C 15; C 91743",
-     "tip": "Kobold Workers fill the field north of the Abbey. Stolen Books drop from any kobold here, so keep killing until both are done."
+     "title": "Town stop 2, Northshire Abbey (level ~3).",
+     "group": [
+      "T 7; A 15",
+      "T 33",
+      "T 91741; A 92124",
+      "T 92124; A 91743",
+      "A 18",
+      "trainer"
+     ],
+     "lines": [
+      "Pick up your class letter from McBride too (next step) and train level 2."
+     ]
     },
     {
-     "do": "C 18",
-     "tip": "Defias Thugs camp in the vineyard east of the Abbey. Bandanas don't drop every kill."
+     "do": "A 3100; T 3100",
+     "text": "Warriors: read the Simple Letter from Marshal McBride and hand it to Llane Beshere in the Abbey (50.2, 42.3)."
+    },
+    {
+     "do": "A 3101; T 3101",
+     "text": "Paladins: read the Consecrated Letter from Marshal McBride and hand it to Brother Sammuel in the Abbey (50.4, 42.1)."
+    },
+    {
+     "do": "A 3102; T 3102",
+     "text": "Rogues: read the Encrypted Letter from Marshal McBride and hand it to Jorik Kerridan in the stable behind the Abbey (50.3, 39.9)."
+    },
+    {
+     "do": "A 3103; T 3103",
+     "text": "Priests: read the Hallowed Letter from Marshal McBride and hand it to Priestess Anetta upstairs (49.8, 39.5)."
+    },
+    {
+     "do": "A 3104; T 3104",
+     "text": "Mages: read the Glyphic Letter from Marshal McBride and hand it to Khelden Bremen in the Abbey library (49.7, 39.4)."
+    },
+    {
+     "do": "A 3105; T 3105; A 1598",
+     "text": "Warlocks: read the Tainted Letter from Marshal McBride and hand it to Drusilla La Salle beside the Abbey (49.9, 42.6). Accept The Stolen Tome from her."
+    },
+    {
+     "do": "A 92479; T 92479",
+     "text": "Hunters: read the Scribbled Letter from Marshal McBride and hand it to Tordrin Sternblade by the stable (51.2, 40.8).",
+     "tip": "New in Forever: Humans can be Hunters. Tordrin is the Northshire Hunter trainer."
+    },
+    {
+     "title": "Field trip, the kobold field and the vineyard (level 3-4).",
+     "group": [
+      "C 15",
+      "C 91743",
+      "C 18"
+     ],
+     "lines": [
+      "Kobold Workers fill the field north of the Abbey; Stolen Books drop from any kobold there.",
+      "Then Defias Thugs (3-4) in the vineyard east of the Abbey for the bandanas."
+     ]
     },
     {
      "do": "C 1598",
-     "tip": "The book pile is by the tents at the north end of the Thug camp."
-    },
-    "T 15; A 21",
-    "T 18; A 6; A 3903",
-    "T 1598",
-    "T 91743; A 91745",
-    "T 3903; A 3904",
-    {
-     "do": "C 3904",
-     "tip": "The crates sit between the vines in the Thug vineyard."
+     "tip": "Warlocks: the book pile is by the tents at the north end of the Thug camp."
     },
     {
-     "do": "C 6",
-     "tip": "Garrick Padfoot stands by the cottage at the east end of the vineyard with two Thugs. Pull the guards first."
-    },
-    "T 3904; A 3905",
-    "T 3905",
-    "T 6",
-    {
-     "do": "trainer",
-     "text": "Train level 4 spells"
+     "title": "Town stop 3, Northshire Abbey (level ~4.5).",
+     "group": [
+      "T 15; A 21",
+      "T 18; A 6; A 3903",
+      "T 91743; A 91745",
+      "T 3903; A 3904"
+     ]
     },
     {
-     "do": "T 91745; A 91752",
-     "tip": "Kelsey Fargo waits at the Echo Ridge Mine entrance. She is also the junior Mining trainer."
+     "do": "T 1598",
+     "text": "Warlocks: hand The Stolen Tome to Drusilla La Salle."
     },
     {
-     "do": "C 21; C 91752",
-     "tip": "Kobold Laborers fill Echo Ridge Mine. Shinyfinder Narf is deep inside; loot his sack of books."
+     "title": "Field trip, the vineyard (level ~4.5).",
+     "group": [
+      "C 3904",
+      "C 6"
+     ],
+     "lines": [
+      "The crates lie between the vines. Garrick Padfoot (5) stands by the cottage at the east end with two Thugs: pull the Thugs first."
+     ]
     },
-    "T 21; A 54",
-    "T 91752; A 91758",
     {
-     "do": "A 96627",
-     "tip": "New in Forever: this sends you to Sam, the Camping 101 teacher near Goldshire. Free XP on the way."
+     "title": "Town stop 4, Northshire Abbey (level ~5).",
+     "group": [
+      "T 3904; A 3905",
+      "T 3905",
+      "T 6",
+      "trainer"
+     ]
     },
-    "T 91758; A 91772",
+    {
+     "title": "Field trip, Echo Ridge Mine (level 5).",
+     "group": [
+      "T 91745; A 91752",
+      "C 21",
+      "C 91752"
+     ],
+     "lines": [
+      "Shinyfinder Narf is deep in the mine; his sack holds the picture books."
+     ]
+    },
+    {
+     "title": "Town stop 5, Northshire Abbey (level ~5.5).",
+     "group": [
+      "T 21; A 54; A 96627",
+      "T 91752; A 91758",
+      "T 91758; A 91772"
+     ],
+     "lines": [
+      "Leave the valley by the road south; Falkhaan stands on it."
+     ]
+    },
     {
      "do": "A 5623",
-     "tip": "Priests: you need level 5 for this. It sends you to Priestess Josetta in Goldshire."
+     "text": "Priests: Priestess Anetta sends you to Goldshire (In Favor of the Light, level 5)."
     },
     {
-     "do": "A 2158",
-     "tip": "Falkhaan stands on the road south out of the valley."
-    },
-    {
-     "do": "C 91772",
-     "tip": "Click the kobold tracks along the road south toward Goldshire."
+     "title": "Field trip, the road south to Goldshire (level ~6).",
+     "group": [
+      "A 2158",
+      "C 91772"
+     ],
+     "lines": [
+      "Click the kobold tracks along the road as you walk to Goldshire."
+     ]
     }
    ]
   },
@@ -145,60 +199,57 @@
    "title": "Goldshire and Crystal Lake",
    "routes": null,
    "steps": [
-    "T 54",
-    "T 91772; A 91775",
-    "A 62",
-    "T 2158",
     {
-     "do": "home 295",
-     "tip": "Set your hearthstone here; Goldshire is the hub for the rest of the zone."
-    },
-    "A 60",
-    "A 47",
-    "T 5623; A 5624",
-    {
-     "do": "T 96627; A 95998",
-     "tip": "Sam sits at a campfire just north-east of Goldshire."
-    },
-    {
-     "do": "C 95998",
-     "tip": "Sit by the fire until the Boosted Rest buff shows."
-    },
-    "T 95998",
-    {
-     "do": "A 96626",
-     "tip": "New in Forever: every Camping 101 path is exclusive. Cooking is the useful pick for everyone; choose your own profession's version instead if you have one."
+     "title": "Town stop 6, Goldshire (level ~6).",
+     "group": [
+      "T 54; T 91772; A 91775; A 62",
+      "T 2158",
+      "home 295",
+      "A 60",
+      "A 47",
+      "T 96627; A 95998",
+      "C 95998",
+      "T 95998; A 96626",
+      "C 96626; T 96626",
+      "trainer"
+     ],
+     "lines": [
+      "Sam Sarsaparilla's campfire is on the north-east edge of town: sit by it until Boosted Rest shows.",
+      "Camping 101 paths are exclusive: Cooking (Tomas, in the inn) suits everyone; take your own profession's path instead if you have one."
+     ]
     },
     {
-     "do": "C 96626; T 96626",
-     "text": "Talk to Tomas the cook in Goldshire and turn in Camping 101: Cooking"
+     "do": "T 5623; A 5624",
+     "text": "Priests: Priestess Josetta (Goldshire, 43.3, 65.7): turn in In Favor of the Light. Accept Garments of the Light."
     },
     {
-     "do": "trainer",
-     "text": "Train level 6 spells in Goldshire"
-    },
-    "A 99127",
-    "A 99143",
-    {
-     "do": "C 99127",
-     "tip": "The traps float along the west shore of Crystal Lake, just east of Goldshire."
+     "title": "Field trip, Crystal Lake (level 6-7).",
+     "group": [
+      "A 99127",
+      "A 99143",
+      "C 99127",
+      "T 99127; A 99128",
+      "C 99128",
+      "C 99143",
+      "T 99128; A 99129",
+      "T 99143"
+     ],
+     "lines": [
+      "Jason Mathers and Lee Brown fish on the west shore. The traps float along that shore; the murloc huts and the junk piles are on the east shore."
+     ]
     },
     {
      "do": "C 5624",
-     "tip": "Heal Guard Roberts with Lesser Heal rank 2, then buff him with Fortitude."
+     "tip": "Priests: Guard Roberts lies south-east of the lake. Heal him with Lesser Heal rank 2, then buff him with Fortitude."
     },
     {
-     "do": "T 99127; A 99128"
+     "do": "T 5624",
+     "text": "Priests: back to Priestess Josetta in Goldshire."
     },
     {
-     "do": "C 99128; C 99143",
-     "tip": "The murloc huts are on the east shore. Junk piles sit between the huts; grab them while you kill."
-    },
-    "T 99128; A 99129",
-    "T 99143",
-    "T 99129; A 99130 @b",
-    "T 99129 @s",
-    "T 5624"
+     "do": "T 99129; A 99130",
+     "text": "Remy \"Two Times\" (Goldshire, 42.1, 67.3): turn in A Man About a Murloc. Accept An Enticing Offer."
+    }
    ]
   },
   {
@@ -207,60 +258,55 @@
    "routes": null,
    "steps": [
     {
-     "do": "A 85",
-     "tip": "Head south-west down the road to the Stonefield Farm."
-    },
-    "A 88",
-    "T 85; A 86",
-    "A 106",
-    {
-     "do": "C 86",
-     "tip": "Stonetusk Boars roam the fields between the two farms.",
-     "at": [
-      38.0,
-      83.0
+     "title": "Field trip, Stonefield and Maclure farms (level ~7).",
+     "group": [
+      "A 85",
+      "A 88",
+      "T 85; A 86",
+      "A 106",
+      "C 86",
+      "C 99130",
+      "T 86; A 84",
+      "T 106; A 111",
+      "T 111; A 107",
+      "T 84; A 87"
      ],
-     "noPin": true
+     "lines": [
+      "Stonetusk Boars (5-6) give the meat and the Animal Blood; the Duskweed grows in the same fields.",
+      "Tommy Joe is at the west end of the Stonefield farm, Gramma inside the house."
+     ]
     },
     {
-     "do": "C 99130",
-     "routes": "b",
-     "tip": "Duskweed grows in the fields around the farms; boars also drop the Animal Blood. 18 petals take a while, so do it while you kill boars."
-    },
-    "T 86; A 84",
-    "T 106; A 111",
-    "T 111; A 107",
-    "T 84; A 87",
-    {
-     "do": "C 47; C 60",
-     "tip": "Fargodeep Mine is just north of the Maclure vineyard. Entering it also completes The Fargodeep Mine. Kobolds drop both Gold Dust and Candles."
-    },
-    {
-     "do": "C 91775",
-     "tip": "Nimsy is a named kobold near the mine; the Lost Books drop from the kobolds inside."
+     "title": "Field trip, Fargodeep Mine (level ~7.5).",
+     "group": [
+      "C 47",
+      "C 60",
+      "C 91775",
+      "C 87"
+     ],
+     "lines": [
+      "Kobold Miners and Tunnelers drop Gold Dust, Candles and the Lost Books.",
+      "Nimsy (6) carries Fun with Elementals; Goldtooth (8) sits in the lower mine. Entering the mine also completes The Fargodeep Mine."
+     ],
+     "elite": "Nimsy is listed as elite: pull her alone and use cooldowns."
     },
     {
-     "do": "C 87",
-     "tip": "Goldtooth sits in the lower part of the mine. Clear your way down; he is a level 8 kobold."
+     "do": "T 87",
+     "text": "\"Auntie\" Bernice Stonefield (Elwynn Forest, 34.5, 84.2): turn in Goldtooth."
     },
-    "T 87",
     {
-     "do": "T 62; A 76",
-     "tip": "Back to Goldshire."
-    },
-    "T 47",
-    "T 60; A 61",
-    "T 91775; A 91777 @b",
-    "T 91775 @s",
-    "T 107; A 112",
-    "T 99130; A 99131 @b",
-    "A 40",
-    "T 40; A 35",
-    {
-     "do": "trainer",
-     "text": "Train level 8 spells"
-    },
-    "T 99131 @b"
+     "title": "Town stop 7, Goldshire (level ~8.5).",
+     "group": [
+      "T 47; T 99130; A 99131; A 40",
+      "T 62; A 76; T 91775; A 91777; T 40; A 35",
+      "T 60; A 61",
+      "T 107; A 112",
+      "trainer"
+     ],
+     "lines": [
+      "Carry William's Shipment (to Stormwind) and Rare Books (back to Northshire); both are handed in on the way later."
+     ]
+    }
    ]
   },
   {
@@ -269,95 +315,96 @@
    "routes": null,
    "steps": [
     {
-     "do": "C 112",
-     "tip": "Kelp comes from the Crystal Lake murlocs on your way east."
-    },
-    {
-     "do": "A 91723",
-     "tip": "Hamish is in the Tower of Azora, south of the road."
-    },
-    "A 91725",
-    {
-     "do": "C 91723",
-     "tip": "Head north to Jasperlode Mine. Geomancers are deeper in; they cast, so fight them in melee range. Walking in also completes The Jasperlode Mine."
-    },
-    {
-     "do": "C 91777",
-     "tip": "Geosculptor Yip and Mother Fang are inside Jasperlode; Mother Fang is a level 10 spider.",
-     "routes": "b"
-    },
-    {
-     "do": "T 91723; A 91724",
-     "tip": "Back to the tower for the follow-up; its wizards are near Rolf's murloc village, which you visit next anyway."
-    },
-    "T 35; A 37",
-    "A 52",
-    {
-     "do": "A 91733"
-    },
-    "A 83",
-    "A 5545",
-    "A 91732",
-    {
-     "do": "C 5545",
-     "tip": "Wood bundles lie in the hills north of the logging camp."
-    },
-    {
-     "do": "C 52",
-     "tip": "Prowlers and bears share the hills around the camp."
-    },
-    {
-     "do": "T 37; A 45",
-     "tip": "Follow the river north; the body lies on the west bank."
-    },
-    {
-     "do": "T 45; A 71",
-     "tip": "Rolf lies in the murloc village further north. Pull carefully; murlocs come in packs."
-    },
-    {
-     "do": "C 91724",
-     "tip": "Defias Rogue Wizards camp north of Stone Cairn Lake, west of the murloc village."
-    },
-    {
-     "do": "C 83",
-     "tip": "Bandanas drop from the Rogue Wizards and other Defias here.",
-     "at": [
-      74.2,
-      51.7
+     "title": "Field trip, Crystal Lake and the Tower of Azora (level ~8.5).",
+     "group": [
+      "T 99131",
+      "C 112",
+      "A 91723",
+      "A 91725"
      ],
-     "noPin": true
+     "lines": [
+      "Kelp drops from the murlocs on the east shore. Hamish and Blixie wait at the Tower of Azora, south of the road."
+     ]
     },
     {
-     "do": "C 91725",
-     "tip": "The supply piles sit in the gnoll camps west of Stone Cairn Lake."
+     "title": "Field trip, Jasperlode Mine (level ~9).",
+     "group": [
+      "C 91723",
+      "C 91777"
+     ],
+     "lines": [
+      "Kobold Geomancers (7-8) are deeper in. They also drop both Rare Books, so Geosculptor Yip and Mother Fang are not needed.",
+      "Walking in completes The Jasperlode Mine."
+     ]
     },
     {
-     "do": "C 91732",
-     "tip": "The mining tools lie near the Jasperlode Mine entrance. Walking into the mine also completes The Jasperlode Mine."
+     "title": "Town stop 8, Tower of Azora, the bridge and Eastvale (level ~9).",
+     "group": [
+      "T 91723; A 91724",
+      "T 35; A 37; A 52",
+      "A 91733",
+      "A 83",
+      "A 5545",
+      "A 91732"
+     ]
     },
     {
-     "do": "T 91724; T 91725",
-     "tip": "South again to the Tower of Azora."
+     "title": "Field trip, the hills and the river north of Eastvale (level ~9.5).",
+     "group": [
+      "C 5545",
+      "C 52",
+      "T 37; A 45",
+      "T 45; A 71"
+     ],
+     "lines": [
+      "Wood bundles lie in the hills north of the camp, among Prowlers (9-10) and Young Forest Bears.",
+      "Follow the river north: the half-eaten body is on the west bank, Rolf in the murloc village. Murlocs come in packs."
+     ]
     },
     {
-     "do": "C 88",
-     "tip": "Princess is the big boar in the Brackwell Pumpkin Patch with two pigs. Pull her alone if you can."
+     "title": "Field trip, Stone Cairn Lake (level ~9.5).",
+     "group": [
+      "C 91724",
+      "C 83",
+      "C 91725",
+      "C 91732"
+     ],
+     "lines": [
+      "Defias Rogue Wizards (9-10) camp north of the lake and drop the bandanas. The supplies sit in the gnoll camps west of it; the mining tools by the Jasperlode entrance."
+     ]
     },
     {
-     "do": "C 91733",
-     "tip": "The tools washed down the river south of the bridge."
+     "title": "Field trip, south to the Tower, Brackwell and the river (level ~10).",
+     "group": [
+      "T 91724; T 91725",
+      "C 88",
+      "C 91733"
+     ],
+     "lines": [
+      "Princess (9) is the big boar in the Brackwell Pumpkin Patch with two pigs: pull her alone.",
+      "The washed-down tools lie along the river south of the bridge."
+     ]
     },
     {
-     "do": "T 91733"
+     "title": "Town stop 9, the bridge and Eastvale (level ~10).",
+     "group": [
+      "T 91733",
+      "T 71; A 39",
+      "T 52",
+      "T 83",
+      "T 5545",
+      "T 91732"
+     ],
+     "lines": [
+      "Walk west along the road from here; do not hearth."
+     ]
     },
-    "T 71; A 39",
-    "T 52",
-    "T 83",
-    "T 5545",
-    "T 91732",
     {
-     "do": "hs Goldshire",
-     "tip": "Hearth back to Goldshire instead of walking west."
+     "do": "T 91777",
+     "text": [
+      "Walk west along the road and turn north into Northshire Valley at the fork.",
+      "Brother Paxton (Elwynn Forest, 49.6, 40.4): turn in Rare Books."
+     ]
     }
    ]
   },
@@ -366,255 +413,221 @@
    "title": "Goldshire: level 10 class quests",
    "routes": null,
    "steps": [
-    "T 39",
     {
-     "do": "A 59",
-     "routes": "b",
-     "tip": "This one goes back to Sara in the logging camp; you return east later on the balanced route."
-    },
-    "T 76; A 239",
-    "T 112; A 114",
-    {
-     "do": "A 109",
-     "tip": "This sends you to Sentinel Hill in Westfall; keep it for the next pack.",
-     "at": [
-      42.1,
-      65.9
+     "title": "Town stop 10, Goldshire (level ~10.5).",
+     "group": [
+      "T 39; A 59; T 76; A 239; A 109",
+      "T 112; A 114",
+      "trainer"
      ],
-     "map": 1429,
-     "text": "Accept Report to Gryan Stoutmantle from Marshal Dughan"
+     "lines": [
+      "Carry Report to Gryan Stoutmantle to Westfall. Pick up your class quest (next steps)."
+     ]
     },
     {
-     "do": "trainer",
-     "text": "Train level 10 spells and pick up your class quest"
+     "do": "A 1638",
+     "text": "Warriors: Lyria Du Lac (Goldshire, 41.1, 65.8): accept A Warrior's Training (Stormwind)."
     },
-    "A 1638",
-    "A 1860",
-    "A 1685",
-    "A 2205",
-    "A 94774",
+    {
+     "do": "A 1860",
+     "text": "Mages: Zaldimar Wefhellt (Goldshire, 43.2, 66.2): accept Speak with Jennea (Stormwind)."
+    },
+    {
+     "do": "A 1685",
+     "text": "Warlocks: Remen Marcot (Goldshire, 44.5, 66.3): accept Gakin's Summons (Stormwind)."
+    },
+    {
+     "do": "A 2205",
+     "text": "Rogues: Keryn Sylvius (Goldshire, 43.9, 65.9): accept Seek out SI: 7 (Stormwind)."
+    },
+    {
+     "do": "A 94774",
+     "text": "Priests: Priestess Josetta (Goldshire, 43.3, 65.7): accept Divine Grace (Stormwind)."
+    },
     {
      "do": "A 94792",
-     "tip": "New in Forever: Human Hunters learn to tame from Josephine Carson in Goldshire."
+     "tip": "New in Forever: Josephine Carson is the Goldshire Hunter trainer. Each tame goes back to her before the next one."
     },
     {
      "do": "C 94792",
-     "tip": "Rockhide Boars roam south of Goldshire toward the Maclure farm. Use the Taming Rod on one."
+     "at": [
+      46.5,
+      76.0
+     ],
+     "tip": "Rockhide Boars (7-8) start just south of Goldshire, toward the Maclure farm. Use the Taming Rod."
     },
-    "T 94792; A 94863",
+    {
+     "do": "T 94792; A 94863"
+    },
     {
      "do": "C 94863",
-     "tip": "Gray Forest Wolves prowl east of Crystal Lake."
+     "at": [
+      58.7,
+      63.5
+     ],
+     "tip": "Gray Forest Wolves (7-8) begin on the east shore of Crystal Lake."
     },
-    "T 94863; A 94864",
+    {
+     "do": "T 94863; A 94864"
+    },
     {
      "do": "C 94864",
-     "tip": "Young Forest Bears wander the woods south-west of the Tower of Azora."
+     "at": [
+      45.6,
+      76.0
+     ],
+     "tip": "Young Forest Bears (8-9) share the fields south of Goldshire with the boars."
     },
-    "T 94864; A 94793",
-    "T 94793"
+    {
+     "do": "T 94864; A 94793"
+    },
+    {
+     "do": "T 94793",
+     "text": "Hunters: Isaac Chan (Goldshire, 41.8, 66.4): turn in Training the Beast and learn your pet skills."
+    }
    ]
   },
   {
-   "file": "06-westbrook-and-forests-edge.json",
-   "title": "Westbrook Garrison and Forest's Edge",
-   "routes": null,
-   "steps": [
-    {
-     "do": "T 114",
-     "routes": "s",
-     "tip": "Maybell is at the Maclure farm south of Goldshire."
-    },
-    {
-     "do": "T 88",
-     "routes": "s",
-     "tip": "Ma Stonefield is at the farm to the west, on the way to Westbrook."
-    },
-    {
-     "do": "T 239; A 11",
-     "tip": "Westbrook Garrison sits on the road west of Goldshire."
-    },
-    {
-     "do": "A 176",
-     "routes": "b",
-     "optional": true,
-     "elite": "Hogger is an elite level 11 gnoll with others around him. Bring a friend, or skip it."
-    },
-    {
-     "do": "C 11",
-     "tip": "Riverpaw gnolls fill Forest's Edge south of the garrison."
-    },
-    {
-     "do": "C 176",
-     "routes": "b",
-     "optional": true,
-     "elite": "Hogger walks the south end of Forest's Edge. Pull him away from the other gnolls."
-    },
-    "T 11"
-   ]
-  },
-  {
-   "file": "07-stormwind.json",
+   "file": "06-stormwind.json",
    "title": "Stormwind",
    "routes": null,
    "steps": [
     {
-     "do": "T 61",
-     "tip": "Stormwind's gate is north of Westbrook. Morgan Pestle is in the Trade District."
+     "title": "Town stop 11, Stormwind (level ~10.5).",
+     "group": [
+      "T 61",
+      "fp 352"
+     ],
+     "lines": [
+      "Take the road north-west from Goldshire to the city gate.",
+      "The Stormwind flight path is the only one in Elwynn; Westfall flies you back here later."
+     ]
     },
-    {
-     "do": "fp 352",
-     "tip": "Grab the Stormwind flight path in Old Town; Westfall's quests fly you back here."
-    },
-    "T 94774",
     {
      "do": "T 1638; A 1639",
-     "tip": "Warriors: Harry Burlguard is in the Pig and Whistle in Old Town."
+     "text": "Warriors: Harry Burlguard in the Pig and Whistle (Old Town): turn in A Warrior's Training. Accept Bartleby the Drunk."
     },
-    "T 1639; A 1640",
+    {
+     "do": "T 1639; A 1640"
+    },
     {
      "do": "C 1640",
-     "tip": "Beat Bartleby; he gives up at low health."
-    },
-    "T 1640; A 1665",
-    "T 1665",
-    {
-     "do": "A 1666",
-     "routes": "b"
+     "tip": "Bartleby gives up at low health."
     },
     {
-     "do": "T 2205; A 2206",
-     "tip": "Rogues: Mathias Shaw is in SI:7 in Old Town. Snatch and Grab's dockmaster is at Jerod's Landing; turn it in on your next city visit."
+     "do": "T 1640; A 1665"
     },
     {
-     "do": "T 1685; A 1688",
-     "tip": "Warlocks: Gakin is in the Slaughtered Lamb cellar in the Mage Quarter."
+     "do": "T 1665; A 1666",
+     "text": "Warriors: Harry Burlguard: turn in Bartleby's Mug. Accept Marshal Haggard (east Elwynn, on your way)."
     },
     {
      "do": "T 1860; A 1861",
-     "tip": "Mages: Jennea Cannon is in the Wizard's Sanctum in the Mage Quarter."
+     "text": "Mages: Jennea Cannon in the Wizard's Sanctum (Mage Quarter): turn in Speak with Jennea. Accept Mirror Lake."
     },
     {
      "do": "C 1861",
      "tip": "Mirror Lake is just outside the city gate to the south-west. Use the empty vial at the waterfall."
     },
-    "T 1861",
     {
-     "do": "C 1688",
-     "tip": "Surena Caledon is in the Brackwell Pumpkin Patch in eastern Elwynn. It is a long walk, but this unlocks your Voidwalker.",
-     "routes": "s"
+     "do": "T 1861",
+     "text": "Mages: back to Jennea Cannon."
     },
     {
-     "do": "T 1688; A 1689",
-     "routes": "s"
+     "do": "T 2205; A 2206",
+     "text": "Rogues: Master Mathias Shaw in SI:7 (Old Town): turn in Seek out SI: 7. Accept Snatch and Grab (Jerod's Landing, south Elwynn)."
     },
     {
-     "do": "C 1689",
-     "tip": "Summon the Voidwalker with the choker in Gakin's cellar and beat it.",
-     "at": [
-      39.2,
-      85.2
-     ],
-     "map": 1453,
-     "routes": "s"
+     "do": "T 1685; A 1688",
+     "text": "Warlocks: Gakin the Darkbinder in the Slaughtered Lamb cellar (Mage Quarter): turn in Gakin's Summons. Accept Surena Caledon (east Elwynn)."
     },
     {
-     "do": "T 1689",
-     "routes": "s"
-    },
-    {
-     "do": "C 2206",
-     "routes": "s",
-     "tip": "Rogues: the Defias Dockmaster stands on Jerod's Landing south-east of Maclure. Turn it in on your next Stormwind visit."
-    },
-    {
-     "do": "xp 12 478",
-     "routes": "s",
-     "text": "Grind Riverpaw gnolls at Forest's Edge to 12 on the way to Westfall",
-     "speed": "Skip the grind if you already killed everything on the way; Westfall's first quests are fine at 11."
+     "do": "T 94774",
+     "text": "Priests: High Priestess Laurena in the Cathedral of Light: turn in Divine Grace."
     }
    ]
   },
   {
-   "file": "08-eastvale-again.json",
-   "title": "Northshire, Goldshire and Eastvale again",
-   "routes": "b",
+   "file": "07-east-again-and-westbrook.json",
+   "title": "East Elwynn again, the southern farms and Westbrook",
+   "routes": null,
    "steps": [
     {
-     "do": "T 91777",
-     "tip": "From the city, head to Northshire Abbey and hand Brother Paxton his books."
+     "title": "Town stop 12, the east Elwynn bridge (level ~11).",
+     "group": [
+      "A 46"
+     ],
+     "lines": [
+      "Walk back through Goldshire and east along the road to Guard Thomas."
+     ]
     },
     {
-     "do": "T 176",
-     "optional": true,
-     "tip": "Marshal Dughan in Goldshire takes Hogger's claw."
+     "title": "Field trip, the river south of the bridge (level ~11).",
+     "group": [
+      "C 46",
+      "T 46",
+      "T 59"
+     ],
+     "lines": [
+      "Murloc Foragers and Lurkers (9-10) line the river; fins drop about every other kill.",
+      "Then Sara Timberlain in the Eastvale camp takes the armor marker."
+     ]
     },
-    {
-     "do": "A 46",
-     "tip": "Guard Thomas has a new bounty now that his report is delivered."
-    },
-    "T 59",
     {
      "do": "C 1688",
-     "tip": "Warlocks: Surena Caledon is in the Brackwell Pumpkin Patch; her choker unlocks your Voidwalker."
+     "tip": "Warlocks: Surena Caledon (9) and her guards are in the Brackwell Pumpkin Patch; her choker is the item."
     },
     {
      "do": "T 1666; A 1667",
-     "tip": "Warriors: Marshal Haggard lives at the farm at the far east end of Elwynn."
+     "text": "Warriors: Marshal Haggard (Elwynn Forest, 84.6, 69.4): turn in Marshal Haggard. Accept Dead-tooth Jack."
     },
     {
      "do": "C 1667",
      "tip": "Dead-tooth Jack's camp is south-east of the farm; the badge is in his strongbox."
     },
-    "T 1667",
     {
-     "do": "C 46",
-     "tip": "Murlocs line the river south of the bridge. Fins drop about every other kill."
-    },
-    "T 46",
-    {
-     "do": "hs Goldshire",
-     "tip": "Hearth if it is off cooldown; otherwise run west along the road."
-    }
-   ]
-  },
-  {
-   "file": "09-back-west-to-westfall.json",
-   "title": "Back west to Westfall",
-   "routes": "b",
-   "steps": [
-    {
-     "do": "T 1688; A 1689",
-     "tip": "Warlocks: back to Gakin in Stormwind."
-    },
-    {
-     "do": "C 1689",
-     "at": [
-      39.2,
-      85.2
-     ],
-     "map": 1453,
-     "tip": "Summon the Voidwalker with the choker in Gakin's cellar and beat it."
-    },
-    "T 1689",
-    {
-     "do": "T 114",
-     "tip": "Maybell is at the Maclure farm south of Goldshire."
+     "do": "T 1667"
     },
     {
      "do": "C 2206",
-     "tip": "Rogues: the Defias Dockmaster stands on Jerod's Landing south-east of the Maclure farm, with a bodyguard. Turn it in on your next Stormwind visit."
+     "tip": "Rogues: the Defias Dockmaster stands on Jerod's Landing south-east of the Maclure farm, with a bodyguard. Hand the schedule to Shaw on your next Stormwind visit (Westfall's city trip)."
     },
     {
-     "do": "T 88",
-     "tip": "Ma Stonefield is at the farm west of Maclure."
+     "title": "Field trip, the southern farms on the way west (level ~11.5).",
+     "group": [
+      "T 114",
+      "T 88"
+     ],
+     "lines": [
+      "Follow the south road west from the bridge: Maybell at the Maclure farm, Ma Stonefield at the next farm."
+     ]
     },
     {
-     "do": "xp 12 116",
-     "text": "Top off to level 12 on Defias Bandits west of Goldshire if you are short",
-     "tip": [
-      "Bandits drop Red Linen; head west over the bridge into Westfall when you are 12.",
-      "Paladins: at 12, Brother Wilhelm in Goldshire starts the Tome of Divinity chain (Duthorian Rall in Stormwind); pick it up when you next pass through."
+     "title": "Town stop 13, Westbrook Garrison (level ~11.7).",
+     "group": [
+      "T 239; A 11",
+      "C 11",
+      "T 11"
+     ],
+     "lines": [
+      "Riverpaw Runts and Outrunners (8-10) fill Forest's Edge south of the garrison."
+     ],
+     "elite": "Hogger (elite 11) walks the south end of Forest's Edge. His wanted poster is skipped: it needs a group and a walk back to Goldshire."
+    },
+    {
+     "do": "xp 12 478",
+     "text": "Kill Riverpaw Outrunners at Forest's Edge until level 12 (about 40 kills in the worst case; most players arrive here closer to 12 from the extra kills on the way)."
+    },
+    {
+     "do": "goto",
+     "at": [
+      60.0,
+      19.4
+     ],
+     "map": 1436,
+     "text": [
+      "Walk west on the road over the bridge into Westfall. Farmer Furlbrow's camp is by the road just past it (60, 19).",
+      "The Westfall guide starts there."
      ]
     }
    ]

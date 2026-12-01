@@ -1,577 +1,1124 @@
 {
  "id": "zephras-isle-alliance",
- "title": "Zephras Isle 1-13 (Alliance Skyborne)",
+ "title": "Zephras Isle 1-14 (Alliance Skyborne)",
  "levels": [
   1,
-  13
+  14
  ],
  "next": "westfall-12-16",
  "races": [
   "Skyborne"
  ],
  "maps": [
-  2521
+  2521,
+  1416,
+  1453,
+  1436
  ],
  "enterLevel": 1,
  "carry": [
-  93963
+  98021
  ],
+ "handover": {
+  "to": "westfall-12-16",
+  "start": "zephras-isle-alliance",
+  "place": "Stormwind City, Trade District flight master (Dungar Longdrink, 71.3, 72.2), walking out to Westfall; first stop is Sentinel Hill (Gryan Stoutmantle, Westfall 56.3, 47.5)",
+  "level": "14.0 or better (worst-case walk without the optional Finale and without friendly-NPC talk credit: Rogue 14.0, Warrior 14.1, Mage 14.1, Druid 14.1, Hunter 14.3; see zephras-isle-alliance-plan.md)",
+  "hearthstone": "Valanaar, Zephras Isle (Donaal Downbreeze). Useless from here: set it at Sentinel Hill.",
+  "flightPaths": [
+   "Stormwind (Dungar Longdrink), learned on the Stormwind town stop. No other Alliance flight path: none on Zephras Isle, none in Dalaran, not Sentinel Hill yet."
+  ],
+  "carry": {
+   "98021": "Journey to Sentinel Hill (455 XP, from Bolvar): turned in to Gryan Stoutmantle at Sentinel Hill, Westfall (56.3, 47.5). Westfall turns it in on its first Sentinel Hill stop."
+  },
+  "notCarried": {
+   "93963": "Exploring the Alliance is NOT accepted (skipped): it needs Ironforge and Darnassus visits that no 1-20 guide makes for this start. Any later guide that visits both can take it from Bolvar (its only prerequisite, 94947, is done)."
+  },
+  "path": "Stormwind Keep (Bolvar, 80.2, 38.4) → Trade District flight master Dungar Longdrink (71.3, 72.2) for the flight path → out of the main gate into Elwynn Forest → west on the road through Goldshire → the bridge over the river into Westfall → road south-west past the Furlbrow and Saldean farms → Sentinel Hill tower (Gryan Stoutmantle, Westfall 56.3, 47.5). On foot, about 8-10 minutes; everything on the way is grey at 14.",
+  "bags": "Quest rewards from the island; Linen Cloth for First Aid. No quest items."
+ },
  "segments": [
   {
-   "file": "01-thendal-grove.json",
-   "title": "Thendal Grove",
-   "routes": null,
+   "file": "01-rorians-camp.json",
+   "title": "Rorian's camp",
    "steps": [
     {
-     "do": "A 92460",
-     "tip": "Your first stop is the small camp in the northwest of the island. Everything in this segment stays within a few minutes of the watchtower."
-    },
-    "T 92460; A 92461",
-    "A 92462",
-    {
-     "do": "C 92461; C 92462",
-     "tip": "Juvenile Vuldren and Pesky Cirrusflies share the same meadow east of camp; kill both as they come."
-    },
-    "T 92461; A 92464",
-    "A 92481; T 92481",
-    "A 92482; T 92482",
-    "A 92483; T 92483",
-    "A 92485; T 92485",
-    "A 92532; T 92532",
-    {
-     "do": "trainer",
-     "text": "Train your level 2 spells while you are at the class trainer."
-    },
-    "A 92597",
-    "T 92462; A 92463",
-    {
-     "do": "A 93552"
+     "title": "Town stop 1, Thendal Grove (level 1). Take everything here before going out:",
+     "id": "001",
+     "group": [
+      "A 92460",
+      "T 92460; A 92461",
+      "A 92462"
+     ]
     },
     {
-     "do": "A 94414; C 94414; T 94414",
-     "tip": "Just talk to Halaan and look through his gift at the pylon; it takes a few seconds."
+     "title": "Grove east of camp (level 1-2):",
+     "id": "004",
+     "group": [
+      {
+       "do": "C 92461",
+       "text": "Kill 8 Juvenile Vuldren (level 1)."
+      },
+      {
+       "do": "C 92462",
+       "text": "Kill 8 Pesky Cirrusflies (level 1) in the same field."
+      }
+     ],
+     "lines": [
+      "Keep any Stringy Wolf Meat: Cooking in Shen'dar Village wants it."
+     ]
     },
     {
-     "do": "A 92474",
-     "tip": "Climb the watchtower, jump off and use Walk on Air before you land. Turn it in to Rorian right after."
+     "title": "Town stop 2, Thendal Grove (level 2-3). Hand in both, then take everything:",
+     "id": "005",
+     "group": [
+      "T 92461; A 92464",
+      {
+       "do": "A 92597",
+       "text": "Falorne Fallwind (43.3, 24.9): accept Reading the Leylines. It is the High Order's own racial quest; the Ley Line is in the north-east field."
+      },
+      "T 92462; A 92463",
+      "A 93552",
+      {
+       "do": "A 94414; C 94414; T 94414",
+       "text": "Halaan Hawk-Eye (43.8, 24.1): accept The Anchors of Zephras, look through his gift at the pylon, turn it in."
+      },
+      {
+       "do": "A 92474",
+       "text": "Myriaal Mistwake (43.7, 24.1): accept Falling With Style. Jump off the watchtower and use Walk on Air before you land."
+      },
+      {
+       "do": "T 92474",
+       "text": "Rorian the Dayseeker: turn in Falling With Style."
+      }
+     ]
     },
-    "T 92474",
-    "T 92464; A 92465",
     {
-     "do": "C 92465; C 92597",
-     "tip": "The Ley Line sits just north of the Al'Aketh camp. Use Read Leyline on it while you clear Converts and Roiling Winds."
+     "do": "A 92481; T 92481",
+     "id": "class-mage-2",
+     "text": "Mage: accept A Student of the Arcane from Rorian, examine the Glowing Recall Crystal, then hand it to Dorii Brightwhisper (41.5, 23.7) and train."
     },
-    "T 92465; A 92469",
+    {
+     "do": "A 92482; T 92482",
+     "id": "012",
+     "text": "Hunter: accept The Way of the Hunter from Rorian, read the note, then hand it to Tai'ree Farsight (42.5, 23.8) and train."
+    },
+    {
+     "do": "A 92485; T 92485",
+     "id": "016",
+     "text": "Druid: accept A Student of Nature from Rorian, read the parchment, then hand it to Xyton Silverwind (41.9, 23.4) and train."
+    },
+    {
+     "do": "A 92483; T 92483",
+     "id": "018",
+     "text": "Rogue: accept At Home in the Shadows from Rorian, read the note, then hand it to Akeri Duskblade inside the watchtower (43.7, 24.4) and train."
+    },
+    {
+     "do": "A 92532; T 92532",
+     "id": "020",
+     "text": "Warrior: accept The Warrior's Path from Rorian, read the note, then hand it to Blademaster Ren inside the watchtower (43.6, 24.1) and train."
+    },
+    {
+     "do": "T 92464; A 92465",
+     "id": "023"
+    },
+    {
+     "title": "Standing Stones, north-east (level 3):",
+     "id": "036",
+     "group": [
+      {
+       "do": "C 92465",
+       "text": "Kill 6 Roiling Winds and 7 Al'Aketh Converts (level 2-3)."
+      },
+      {
+       "do": "C 92597",
+       "text": "Use Read Leyline on the Ley Line just north of the Converts (46, 18)."
+      },
+      {
+       "do": "C 93552",
+       "at": [
+        45.0,
+        23.0
+       ],
+       "text": "Loot Windstone Clusters as you pass them; they lie all over the east side, so the 15 come on their own."
+      }
+     ]
+    },
+    {
+     "do": "T 92465; A 92469",
+     "id": "037"
+    },
     {
      "do": "C 92463",
-     "tip": "The Cirrusfly Queen is alone south of the meadow; at level 3 she is an easy kill."
+     "id": "010",
+     "text": "Kill the Cirrusfly Queen (level 3) to the south, then head back to camp."
     },
     {
-     "do": "C 93552",
-     "tip": "The Raw Windstones dot the meadow between the Queen and camp. Loot them on the walk back."
+     "title": "Town stop 3, Thendal Grove (level ~4). Hand in everything, then take the west quests:",
+     "id": "026",
+     "group": [
+      "T 92597",
+      "T 92463",
+      "T 93552",
+      "T 92469; A 92471",
+      "T 92471; A 92470",
+      "A 92473"
+     ]
     },
-    {
-     "do": "T 93552"
-    },
-    "T 92463",
-    "T 92597",
-    "T 92469; A 92471",
-    "T 92471; A 92470",
-    "A 92473",
     {
      "do": "A 92544",
-     "tip": "Hanaa Nightwind stands on the road southwest of camp, next to the ursera den."
+     "id": "052"
     },
     {
-     "do": "C 92473",
-     "tip": "Scrawny Ursera are all over the slope west of camp; the claws drop often."
+     "title": "West grove and the den (level 4-5):",
+     "id": "047",
+     "group": [
+      {
+       "do": "C 92473",
+       "text": "Kill Scrawny Ursera (level 3-4) until you have 6 Scrawny Ursera Claws."
+      },
+      {
+       "do": "C 92470",
+       "text": "Den: kill 8 Ursera Scavengers and Urs'anah (level 5) and take her head. Pull one at a time: the den killed the playtester once."
+      },
+      {
+       "do": "C 92544",
+       "text": "South: kill 6 Al'Aketh Brutes, 4 Al'Aketh Neophytes and Malduko Cloudcrush (level 5)."
+      }
+     ]
     },
     {
-     "do": "C 92470",
-     "tip": "Urs'anah is the den mother at the back of the den. Clear the Scavengers on the way in so you fight her alone."
+     "do": "T 92544",
+     "id": "054"
     },
     {
-     "do": "C 92544",
-     "tip": "Malduko Cloudcrush stands in the middle of the thug camp. Pull Brutes and Neophytes one or two at a time.",
-     "speed": "If you are low on health after Malduko, die and take the spirit healer; it is close to Shen'dar."
-    },
-    "T 92544",
-    "T 92473",
-    "T 92470; A 92472; A 96638",
-    {
-     "do": "trainer",
-     "text": "Train your new spells before you leave Thendal Grove."
+     "title": "Town stop 4, Thendal Grove (level 6). Last stop before Shen'dar Village:",
+     "id": "048",
+     "group": [
+      "T 92473",
+      "T 92470; A 96638; A 92472",
+      {
+       "do": "trainer",
+       "text": "Train your level 6 spells."
+      }
+     ],
+     "lines": [
+      "XP check: if you are a few kills short of 6, kill them on the way in so you train only once."
+     ]
     }
    ]
   },
   {
    "file": "02-shendar-village.json",
-   "title": "Shen'dar Village, the highlands and Falaath",
-   "routes": null,
+   "title": "Shen'dar Village",
    "steps": [
     {
-     "do": "T 96638; A 96101; C 96101; T 96101",
-     "tip": "Raan Wildwind is at the west edge of the village. Sit by his campfire until Boosted Rest appears, about a minute."
-    },
-    {
-     "do": "A 96646",
-     "prof": "Camping 101: Cooking is a free 270 XP: you only need to learn Cooking from Zerril Softbreeze in the village."
-    },
-    {
-     "do": "A 97965",
-     "routes": "b",
-     "prof": "Camping 101: First Aid is handed in once your First Aid skill is high enough. Make Linen Bandages from cloth while you quest."
-    },
-    "T 92472; A 93461",
-    {
-     "do": "C 93461.1; A 92596; C 92596; T 92596; A 94413",
-     "tip": "Sit on the bench next to Rathiril Sunlance to start the conversation."
-    },
-    {
-     "do": "C 93461.2",
-     "tip": "Coriella Calmbreeze is the innkeeper at the north end of the village."
-    },
-    "T 93461; A 92517",
-    "A 93319; A 92516",
-    "A 93951",
-    "A 92515",
-    {
-     "do": "C 96646; T 96646",
-     "text": "Learn Cooking from Zerril Softbreeze and turn in Camping 101: Cooking."
-    },
-    "A 93318",
-    {
-     "do": "trainer",
-     "text": "Train at your class trainer in Shen'dar Village if you have new ranks."
-    },
-    {
-     "do": "C 94413",
-     "tip": "The Novice Seers stand in the open highlands just west of the village. They are casters, so close the gap fast."
-    },
-    {
-     "do": "C 92515",
-     "at": [
-      42.0,
-      51.0
+     "title": "Town stop 1, Shen'dar Village (level 6). Take everything here before going out:",
+     "id": "056",
+     "group": [
+      {
+       "do": "T 96638; A 96101; C 96101; T 96101",
+       "text": "Raan Wildwind (west edge, 41.7, 44.8): turn in The Adventurer, accept The Great Outdoors, sit at his campfire until Boosted Rest appears (about a minute), turn it in."
+      },
+      {
+       "do": "A 96646; A 97965",
+       "text": "Raan Wildwind: accept Camping 101: Cooking and Camping 101: First Aid (270 XP each), plus the Camping 101 for any primary profession you learn here."
+      },
+      "T 92472; A 93461",
+      {
+       "do": "C 93461.1; A 92596; C 92596; T 92596; A 94413",
+       "text": "Rathiril Sunlance (45.0, 46.4): talk to him for Welcome, accept The High Order, sit on the bench beside him and listen, turn it in, accept A Magical Affront."
+      },
+      {
+       "do": "C 93461.2",
+       "text": "Coriella Calmbreeze (innkeeper, 43.0, 43.2): talk to her for Welcome."
+      },
+      "T 93461; A 92517",
+      "A 93319; A 92516",
+      "A 93951",
+      "A 92515",
+      {
+       "do": "C 96646; T 96646; A 92553",
+       "text": "Zerril Softbreeze (43.9, 43.8): learn Cooking, turn in Camping 101: Cooking, accept Restocking the Larders."
+      },
+      {
+       "do": "A 93318",
+       "text": "Bounty board (43.4, 45.8): accept WANTED: Vulgara the Insatiable."
+      },
+      {
+       "do": "trainer 257018",
+       "text": "Naleeia Tattermend (43.1, 46.3): learn First Aid. Camping 101: First Aid finishes at skill 20, so make Linen Bandages as cloth drops."
+      }
      ],
-     "tip": "Prideclaws roam the whole highlands. Pick up pelts from here on whenever one is in your way; you don't need a dedicated loop."
-    },
-    "T 94413",
-    {
-     "do": "C 92517; C 93319",
-     "tip": "Highlands Bandits camp north of Shen'dar. Badwind Bennic is at the far end of their camp and drops a windstone too."
-    },
-    "T 92517; T 93319; A 93036",
-    "T 93036; A 92529",
-    {
-     "do": "C 93318",
-     "tip": "Vulgara the Insatiable is a single level 8 rare-style mob south of the village. Pull her alone."
+     "prof": [
+      "Camping 101: Herbalism is handed in to Halassa Fernbreeze here in Shen'dar (43.0, 43.5), even though its text still names Syriel in Valanaar.",
+      "There is no Engineering Camping 101 for the High Order."
+     ]
     },
     {
-     "do": "C 92516; C 93951",
-     "tip": "Hippogryph Down feathers lie on the ground among the nests. The Matriarch stands at the west end of the area."
+     "title": "Highlands west of the village (level 6-7):",
+     "id": "082",
+     "group": [
+      {
+       "do": "C 92515",
+       "at": [
+        39.4,
+        44.0
+       ],
+       "text": "Kill Prideclaws (level 5-6) until you have 10 Prideclaw Pelts, about 13 kills."
+      },
+      {
+       "do": "C 92553",
+       "at": [
+        39.4,
+        42.6
+       ],
+       "text": "Kill Galestriders (level 5-6) in the same field for 3 Small Eggs and 8 Strider Meat, about 12 kills. More stand a little further south-west."
+      },
+      {
+       "do": "C 94413",
+       "text": "Kill 6 Windshaper Novice Seers (level 5-6) just south-west of the Prideclaws. They are casters: close in fast."
+      }
+     ]
     },
-    "T 92529; A 92528",
     {
-     "do": "C 92528",
-     "tip": "Walk through Falaath Village with the Mark of Akir up; the cult leaves you alone. Inspect the wardrobe in the house."
-    },
-    "T 93951",
-    "T 92516",
-    "T 93318",
-    "T 92515",
-    "T 92528; A 92550; A 93926",
-    "A 92551",
-    {
-     "do": "trainer",
-     "text": "Train before going back into Falaath."
-    },
-    {
-     "do": "C 92550.1,2; C 92551",
-     "at": [
-      47.9,
-      56.7
+     "title": "Town stop 2, Shen'dar Village (level ~7). You pass it on the way north-east:",
+     "id": "083",
+     "group": [
+      "T 92553",
+      "T 92515",
+      "T 94413"
      ],
-     "tip": "This time the cult is hostile. The Stolen Supplies drop from the Stormcallers you kill for Havoc in the Highlands."
+     "lines": [
+      "If you have a primary profession, train it now and hand in its Camping 101."
+     ]
     },
     {
-     "do": "C 92550.3",
-     "tip": "Commander Cyclas waits at the south end of the village. Clear around him first."
-    },
-    "C 93926; T 93926; A 93927",
-    {
-     "do": "C 93927",
-     "tip": "Kill Skypriest Aanders by the tower, then loot the note and the two keepsakes from the bodies around it."
-    },
-    "T 92551",
-    "T 92550; T 93927; A 92701; A 93948",
-    {
-     "do": "C 97965; T 97965",
-     "routes": "b",
-     "prof": "Hand this in at Naleeia Tattermend once your First Aid is high enough; skip it if you are not there yet."
+     "title": "Bandit camp and Bandit Hideout, north-east (level 7):",
+     "id": "070",
+     "group": [
+      {
+       "do": "C 92517",
+       "text": "Kill 10 Highlands Bandits and \"Badwind\" Bennic (inside the hideout, 50.6, 34.3)."
+      },
+      {
+       "do": "C 93319",
+       "text": "Pilfered Windstones drop from the same bandits: expect about 18 kills for all 10."
+      }
+     ]
     },
     {
-     "do": "trainer",
-     "text": "Last training in Shen'dar. Valanaar has every trainer from here on.",
-     "speed": "The run to Valanaar is long. Use it to drink up and sell; there is no flight path on the island."
+     "title": "Town stop 3, Shen'dar Village (level 7-8):",
+     "id": "071",
+     "group": [
+      "T 93319",
+      "T 92517; A 93036",
+      "T 93036; A 92529"
+     ]
+    },
+    {
+     "title": "South and south-west of the village (level 8):",
+     "id": "079",
+     "group": [
+      {
+       "do": "C 93318",
+       "text": "On the way south: kill Vulgara the Insatiable (level 8, 42.7, 52.3) and take her head."
+      },
+      {
+       "do": "C 92516",
+       "text": "Hippogryph nests: kill 8 Hippogryph Youths (38, 52), then further west 6 Hippogryph Protectors and the Hippogryph Matriarch (35.5, 54.2). Only one Matriarch is needed."
+      },
+      {
+       "do": "C 93951",
+       "text": "Pick up 8 Hippogryph Down from the ground between the nests."
+      }
+     ]
+    },
+    {
+     "title": "Falaath Village, on the way back (level 8). It saves a second trip out here:",
+     "id": "090",
+     "group": [
+      "T 92529; A 92528",
+      {
+       "do": "C 92528",
+       "text": "Search the village with the Mark of Akir up: the wardrobe north-east of Jasaan (48.9, 53.9) finishes Among the Faithful."
+      }
+     ]
+    },
+    {
+     "title": "Town stop 4, Shen'dar Village (level 8):",
+     "id": "086",
+     "group": [
+      "T 93951",
+      "T 92516",
+      "T 92528; A 92550; A 93926",
+      "T 93318; A 92551",
+      {
+       "do": "C 97965; T 97965",
+       "text": "Naleeia Tattermend: turn in Camping 101: First Aid once your First Aid is 20."
+      }
+     ]
+    },
+    {
+     "do": "trainer 251992",
+     "id": "fishing-shendar",
+     "optional": true,
+     "text": "Optional, 270 XP for about 7 minutes (about 40 XP/min, far below killing): Fenn Fairweather (45.0, 48.4) trains Fishing. Raan's Camping 101: Fishing finishes at Fishing 20, at Windsong Lake."
+    },
+    {
+     "title": "Falaath Village ruins (level 8-9):",
+     "id": "097",
+     "group": [
+      {
+       "do": "C 92550",
+       "at": [
+        47.9,
+        56.7
+       ],
+       "text": "Kill 6 Al'Aketh Stormcallers and 4 Living Lightning, and take the head of Commander Cyclas (east edge, 50.4, 57.0)."
+      },
+      {
+       "do": "C 92551",
+       "at": [
+        47.9,
+        56.7
+       ],
+       "text": "Stolen Shen'dar Supplies drop from the same Stormcallers: about 19 kills for all 10."
+      }
+     ]
+    },
+    {
+     "title": "Western watchtower, south-west (level 9):",
+     "id": "095",
+     "group": [
+      {
+       "do": "C 93926; T 93926; A 93927",
+       "text": "Peacekeeper Vaaniel (42.3, 62.0): turn in The Western Watch, accept A Last Request."
+      },
+      {
+       "do": "C 93927",
+       "text": "Read the Bloody Note by the dead peacekeeper, kill Skypriest Aanders at the West Pylon Watchtower (41.1, 64.1) and loot the feather and the signet from the bodies there."
+      }
+     ]
+    },
+    {
+     "title": "Town stop 5, Shen'dar Village (level 9). Last stop in Shen'dar:",
+     "id": "098",
+     "group": [
+      "T 92551",
+      "T 92550; T 93927; A 92701; A 93948"
+     ],
+     "lines": [
+      "There is no flight path on the island. The walk east to Valanaar is long: sell and drink up first."
+     ]
     }
    ]
   },
   {
    "file": "03-valanaar.json",
-   "title": "Valanaar and the Missing Scholar",
-   "routes": null,
+   "title": "Valanaar",
    "steps": [
     {
-     "do": "home 255940",
-     "tip": "Valanaar is the island's city. Set your hearthstone at the inn; the rest of the island is quested from here."
+     "title": "Town stop 1, Valanaar (level 9). Walk in from the west and take everything on the way to the east end:",
+     "id": "103",
+     "group": [
+      {
+       "do": "A 93317",
+       "text": "Nyalah Brightfire (cooking trainer, 60.6, 72.7): accept Crab Season. The crawlers are at Windsong Lake, much later."
+      },
+      {
+       "do": "home 255940",
+       "text": "Donaal Downbreeze (innkeeper, 62.2, 72.6): set your hearthstone here."
+      },
+      {
+       "do": "A 92679",
+       "text": "Alvarion Windfield (62.1, 73.3): accept Blood Tithe. His story is optional."
+      },
+      {
+       "do": "A 94484",
+       "text": "Lotheluum Starbreeze (64.0, 75.1): accept Unnerving Silence and carry it north."
+      },
+      "A 94896; A 94897",
+      "T 92701; A 92699",
+      "T 93948",
+      {
+       "do": "A 93949",
+       "text": "Valennia Stormfist again: accept Bugged (it needs the Signet handed in first)."
+      },
+      {
+       "do": "T 92699; A 92709; C 92709; T 92709",
+       "text": "Elaadrin Evengale (66.6, 79.9): turn in The Supreme Magister, accept A Grand Adventure and listen to her, turn it in."
+      },
+      "A 92727",
+      {
+       "do": "A 92741",
+       "text": "Iaadaria Bitterwind (66.3, 79.5): accept Unwelcome Visitors. The talons come from the Shadowgale Shrieklings up north."
+      }
+     ]
     },
-    "A 92679",
-    {
-     "do": "A 93317"
-    },
-    "T 93948",
-    "T 92701; A 92699; A 93949",
-    {
-     "do": "T 92699; A 92709; C 92709; T 92709",
-     "tip": "A Grand Adventure is just a conversation with Elaadrin Evengale."
-    },
-    "A 92727",
     {
      "do": "C 93949",
-     "tip": "Skyhoppers hop around the streets and gardens of Valanaar. Kill them on the way out of town."
-    },
-    "T 92727; A 92849",
-    {
-     "do": "C 92849",
-     "tip": "Check the bedroll first, then follow the trail north to find Fillion."
-    },
-    "T 92849; A 92850",
-    {
-     "do": "C 92850",
-     "tip": "The Shriekling Matriarch sits deep in the Shriekling Den. Pull the shrieklings on the way in one at a time."
-    },
-    {
-     "do": "C 93317",
-     "tip": "Windsong Crawlers line the water just west of town and along the stream north to the den; the meat drops often."
+     "id": "107",
+     "at": [
+      63.2,
+      78.8
+     ],
+     "text": [
+      "Bugged: kill 8 Enchanted Skyhoppers (level 7-8) as you cross Valanaar to the west. They hop around Valennia (63-65, 76-79) and the west side (58-60, 74-77).",
+      "Only the Enchanted ones count; plain Skyhoppers look the same. Both give 5-7 XP, so hit them on the way and don't hunt.",
+      "Walk around the south ledge below the west side (60, 81): the playtester died there from a fall."
+     ]
     },
     {
-     "do": "hs Valanaar",
-     "routes": "s",
-     "speed": "Hearth back to Valanaar if it is up; the turn-ins are all in town."
+     "title": "West of Valanaar, the Missing Scholar (level 9-10):",
+     "id": "missing-scholar",
+     "group": [
+      {
+       "do": "T 92727; A 92849",
+       "text": "Bloodstained Satchel (53.3, 72.1): look at it, then accept the next The Missing Scholar."
+      },
+      {
+       "do": "C 92849",
+       "text": "Check the Dusty Bedroll (52, 69), then follow the trail north to Fillion Flamebreeze."
+      },
+      {
+       "do": "T 92849; A 92850",
+       "text": "Fillion Flamebreeze (52.1, 69.4): turn in The Missing Scholar, accept the last one."
+      },
+      {
+       "do": "C 92850",
+       "text": "Shriekling Den (51.4, 68.0): kill the Shriekling Matriarch (level 9) deep inside and take her head. Pull the shrieklings on the way in one at a time."
+      }
+     ]
     },
-    "T 93949",
-    "T 92850; A 99260",
-    "T 99260; A 92840",
     {
-     "do": "T 93317"
-    },
-    "A 93791; T 93791; A 93797",
-    "A 94006",
-    "A 94003",
-    {
-     "do": "trainer",
-     "text": "Train your level 10 spells and talents in Valanaar."
-    },
-    {
-     "do": "A 94978",
-     "tip": "Quel'ana Quickgale starts the taming chain directly; you don't need the breadcrumb from Shen'dar. All three tames are just outside the west gate."
-    },
-    {
-     "do": "C 94978",
-     "tip": "Use the Taming Rod on a Windsong Crawler by the water west of town, then return the rod."
-    },
-    "T 94978; A 94979",
-    {
-     "do": "C 94979",
-     "tip": "Ornery Galestriders graze on the same slope west of town."
-    },
-    "T 94979; A 94013",
-    {
-     "do": "C 94013",
-     "tip": "Vuldren Alphas roam among the galestriders. After the quest you can keep this pet or tame another."
-    },
-    "T 94013; A 94050; T 94050"
+     "title": "Town stop 1b, Valanaar east end (level ~10):",
+     "id": "valanaar-1b",
+     "group": [
+      "T 92850; A 99260",
+      "T 99260; A 92840"
+     ],
+     "lines": [
+      "Catching Wind's Windstone Formations are at the Overlook Standing Stones, on the way to the Windfield Orchard."
+     ]
+    }
    ]
   },
   {
-   "file": "04-windfield-orchard.json",
-   "title": "Overlook Standing Stones and the Windfield Orchard",
-   "routes": null,
+   "file": "04-windfield-farm.json",
+   "title": "Windfield farm",
    "steps": [
     {
      "do": "C 92840",
-     "tip": "Use the Index Esoteria on the Windstone Formations at the Overlook Standing Stones."
+     "id": "overlook-stones",
+     "text": "Overlook Standing Stones (48, 69), south-west of the Shriekling Den: use the Index Esoteria on the Windstone Formations."
     },
     {
-     "do": "C 93797",
-     "tip": "The Wind-Infused Bough is right next to the standing stones."
-    },
-    "C 92679; T 92679; A 92682; A 92683; A 92684",
-    {
-     "do": "C 92682",
-     "tip": "Stormapples sit on the ground under the orchard trees; the Hungry Bandits wander between them.",
-     "speed": "Do the apples, dust, galestriders and masks in one sweep; the Highwaymen hills are next to the dust field."
+     "do": "C 92679.1; T 92679; A 92682; A 92684; A 92683",
+     "id": "122",
+     "text": [
+      "Windfield Orchard: find Aamelia Windfield at her house (46.7, 81.9), turn in Blood Tithe, accept Make Yourself Useful, Ornery Ornery Galestriders and Flutterfly Dust.",
+      "Aamelia moves between her house and the edge of the field (47.5, 78.5). Look in both spots on later hand-ins."
+     ]
     },
     {
-     "do": "A 92698; T 92698",
-     "tip": "The Malfunctioning Cyclone Construct is by the barn. Talk to it, then report to Aamelia."
-    },
-    {
-     "do": "C 92683",
-     "tip": "Flutterfly Dust floats over the Gustberry Lowlands east of the orchard."
+     "title": "Orchard field (46-48.6, 77-80), level 10:",
+     "id": "124",
+     "group": [
+      {
+       "do": "C 92682",
+       "text": "Pick up 10 Ripe Stormapples under the trees and kill 5 Hungry Bandits (level 8-9) among them."
+      },
+      {
+       "do": "C 92683",
+       "text": "Grab 5 Flutterfly Dust from the ground on the north side of the field (47-48.6, 77-79.5)."
+      },
+      {
+       "do": "A 92698; T 92698",
+       "text": "Malfunctioning Cyclone Construct (48.9, 78.2): accept What Is My Purpose? and hand it to Aamelia at the field edge."
+      }
+     ],
+     "lines": [
+      "All of this took about 6 minutes in the Horde playtest."
+     ]
     },
     {
      "do": "C 92684",
+     "id": "127",
      "at": [
       50.5,
       80.0
      ],
-     "tip": "Ornery Galestriders graze all over the lowlands."
+     "text": [
+      "Galestrider field east of the orchard (49-53, 78-82.5): kill Ornery Galestriders (level 8-9) for 7 Lowlands Galestrider Tenderloins.",
+      "Low drop rate: about 19 kills and 11 minutes. They give about 67 XP each at 10, so the time is not lost."
+     ]
     },
-    "T 92682; T 92683; T 92684; A 92685",
+    {
+     "do": "T 92682; T 92683; T 92684; A 92685",
+     "id": "125",
+     "text": "Aamelia Windfield: turn in Make Yourself Useful, Flutterfly Dust and Ornery Ornery Galestriders (boots, bracers or pants). Accept The Hills Have Eyes."
+    },
     {
      "do": "C 92685",
-     "tip": "Bandit Highwaymen hold the hills north of the orchard. Not every one drops a mask."
+     "id": "135",
+     "at": [
+      47.5,
+      75.6
+     ],
+     "text": "Bandit camp north-west of the orchard (45-50, 74-77): kill Bandit Highwaymen (level 8-9) for 7 Blood-Stained Bandit Masks, about 10 kills."
     },
-    "T 92685; A 92693",
     {
-     "do": "C 92693",
-     "tip": "Tell Aamelia you are ready and follow her to Ferauu the Bludgeon. Kill his guards first."
-    },
-    "T 92693; A 92703",
-    "T 92703",
-    "T 92840; A 92860; A 92834",
-    "T 92860; A 93320",
-    "T 93797",
-    {
-     "do": "trainer",
-     "text": "Train if you have new ranks."
+     "do": "T 92685; A 92693; C 92693; T 92693; A 92703",
+     "id": "136",
+     "text": "Aamelia Windfield: turn in The Hills Have Eyes, accept Standing Our Ground and talk to her. Follow her to the field edge for the stand against Ferauu the Bludgeon, turn it in and accept Deliver the News."
     }
    ]
   },
   {
-   "file": "05-eastern-watch-and-turncoat.json",
-   "title": "The eastern watchtower and the turncoat",
-   "routes": null,
+   "file": "05-northern-hollows.json",
+   "title": "Valanaar stop 2 and the northern hollows",
    "steps": [
-    "T 93320; A 92642; A 92645",
+    {
+     "title": "Town stop 2, Valanaar (level 10):",
+     "id": "141",
+     "group": [
+      {
+       "do": "T 92703",
+       "text": "Alvarion Windfield (62.1, 73.3): turn in Deliver the News. Take the one-handed weapon for your class."
+      },
+      "T 92840; A 92834; A 92860",
+      "T 93949; T 92860; A 93320",
+      {
+       "do": "trainer",
+       "text": "Train your level 10 spells at your class trainer."
+      }
+     ],
+     "lines": [
+      "Carry Tower Defense: it is handed in at the East Pylon after the hollows.",
+      "Avenged Tenfold's Windstone Charms drop from the Al'Aketh in Shadowgale Forest, where you are going next."
+     ]
+    },
+    {
+     "title": "Mage, level 10 (Valanaar):",
+     "id": "class-mage-10",
+     "classes": [
+      "Mage"
+     ],
+     "group": [
+      {
+       "do": "A 93791",
+       "text": "Anathamaas Aetherwind (mage trainer, 65.9, 80.6): accept Speak with Belann while you train."
+      },
+      {
+       "do": "T 93791; A 93797",
+       "text": "Belann Windwood (staff merchant, 62.9, 77.4): turn it in, accept Boughs in the Wind. The Wind-Infused Bough is by the Overlook Standing Stones (49, 68); you get it on the way back from Windsong Lake."
+      }
+     ]
+    },
+    {
+     "title": "Hunter: Taming the Beast at Quel'ana Quickgale, west side of Valanaar (level 10):",
+     "id": "class-hunter-10",
+     "classes": [
+      "Hunter"
+     ],
+     "group": [
+      {
+       "do": "A 94978",
+       "text": "Quel'ana Quickgale (59.6, 72.6): accept Taming the Beast."
+      },
+      {
+       "do": "C 94978",
+       "text": "Use the Taming Rod on a Windsong Crawler (level 8-9) by the water west of town, then return the rod."
+      },
+      "T 94978; A 94979",
+      {
+       "do": "C 94979",
+       "text": "Use the rod on an Ornery Galestrider (level 8-9) on the slopes west of town."
+      },
+      "T 94979; A 94013",
+      {
+       "do": "C 94013",
+       "text": "Use the rod on a Vuldren Alpha (level 10) in the same area. Keep it as your pet if you like it."
+      },
+      "T 94013; A 94050",
+      {
+       "do": "T 94050",
+       "text": "Quel'dora Quickgale (next to her): turn in Training the Beast."
+      }
+     ],
+     "lines": [
+      "Taming the Beast from Elayaa Easewind in Shen'dar is only a breadcrumb to here; you don't need it."
+     ]
+    },
+    {
+     "do": "A 94003",
+     "id": "163",
+     "text": "Warrior: Seena Skybreaker (59.9, 72.9): accept The Skybreaker Bulwark. Zaal Stormshield at the Shrine of Akir has it."
+    },
+    {
+     "do": "A 94006",
+     "id": "118",
+     "text": "Druid: Lotheluum Starbreeze (64.0, 75.1): accept The Great Ursera Spirit."
+    },
     {
      "do": "T 94006; A 94638",
-     "tip": "Urs'endris waits at the falls just north of the watchtower."
+     "id": "119",
+     "text": "Druid: Urs'endris at the falls north-east of Valanaar (69.8, 61.7): turn in The Great Ursera Spirit, accept Strength and Mercy."
     },
-    {
-     "do": "C 92642; C 92645",
-     "tip": "Healers and Brawlers camp below the tower. Kill the Healers first, they keep their friends alive. Commander Belguilos stands in the middle."
-    },
-    "T 92642; T 92645; A 92880",
-    "T 92880; A 92881",
-    "T 92881; A 92643",
-    {
-     "do": "A 98512",
-     "tip": "Fendaal Windstone stands next to the turncoat's house."
-    },
-    "C 92643",
-    "T 92643; A 92644",
-    {
-     "do": "C 98512",
-     "tip": "The Assassins stealth around the house. Kill them as they show up while you work the area."
-    },
-    "T 98512",
     {
      "do": "C 94638",
-     "tip": "Ur'endra roams the slope south of the house toward the Shriekling Den."
+     "id": "161",
+     "text": "Druid: kill Ur'endra (level 10) on the slope at 54.2, 64.6."
     },
-    {
-     "do": "hs Valanaar",
-     "routes": "s",
-     "speed": "Hearth to Valanaar; everything next is in town."
-    },
-    "T 92644; A 94568; C 94568; T 94568; A 92640",
-    "C 92640.1",
-    "C 92640.3",
-    {
-     "do": "C 92640.2",
-     "tip": "Ayessa Dawnsinger is at the west side of Valanaar; the other two are in the council area."
-    },
-    "T 92640; A 93065",
-    {
-     "do": "A 92741",
-     "routes": "b"
-    },
-    {
-     "do": "A 94484",
-     "routes": "b",
-     "tip": "Lotheluum's Shadowgale Forest chain is a long optional block, but it fills the gap to level 13 comfortably."
-    },
-    {
-     "do": "A 94896; A 94897",
-     "routes": "b"
-    },
-    {
-     "do": "trainer",
-     "text": "Train before the assault on the Shrine of Akir."
-    },
-    "C 93065; T 93065; A 92947"
-   ]
-  },
-  {
-   "file": "06-shrine-of-akir.json",
-   "title": "Shrine of Akir and Shadowgale Forest",
-   "routes": null,
-   "steps": [
     {
      "do": "T 94638",
-     "tip": "On the way north to the shrine, hand in Strength and Mercy at the falls."
-    },
-    {
-     "do": "C 92947.1,2,3; C 92834",
-     "tip": "Guardians, Spiritcallers and Blademasters fill the shrine grounds. The Windstone Charms for Elaadrin drop from the same cultists.",
-     "speed": "Fight on the edge of the shrine and pull two at a time; you need about 21 kills here and the charms come along with them."
+     "id": "162",
+     "text": "Druid: back to Urs'endris at the falls: turn in Strength and Mercy."
     },
     {
      "do": "C 94003",
-     "tip": "Zaal Stormshield stands at the west side of the shrine. He carries the shield you need."
-    },
-    "C 92947.4; T 92947; A 93958",
-    {
-     "do": "T 93958; A 93835",
-     "speed": "Speedrun skips Shadowgale Forest and goes straight up the portal."
+     "id": "164",
+     "text": "Warrior: kill Zaal Stormshield (level 10) at the west side of the Shrine of Akir (56.6, 50.4) and take the Skybreaker Bulwark. Pull him alone."
     },
     {
      "do": "T 94484; A 94485; A 94486; A 94487",
-     "routes": "b"
+     "id": "w2-94484-2"
     },
     {
      "do": "A 93165",
-     "routes": "b"
+     "id": "w2-93165-1",
+     "text": "Vayn Moongaze at the Nightclaw Cavern entrance (63.8, 36.1): accept Mercy Falls on Deaf Ears."
     },
     {
-     "do": "C 94487; C 93165",
-     "routes": "b",
-     "tip": "Footsoldiers and Stormchasers drop both the heirlooms and the ears."
-    },
-    {
-     "do": "C 94485",
-     "routes": "b"
+     "title": "Al'Aketh camp east of Elegael (63-65.5, 36.5-39), level 10-11:",
+     "id": "w2-94487-2",
+     "group": [
+      {
+       "do": "C 94487",
+       "at": [
+        64.0,
+        37.5
+       ],
+       "text": "Kill Al'Aketh Stormchasers and Footsoldiers: 10 Bloody Heirlooms drop from almost every kill."
+      },
+      {
+       "do": "C 93165",
+       "at": [
+        64.0,
+        37.5
+       ],
+       "text": "5 Al'Aketh Cultist's Ears from the same mobs (about 38%): expect about 14 kills for both."
+      },
+      {
+       "do": "C 92834",
+       "at": [
+        64.0,
+        37.5
+       ],
+       "text": "10 Al'Aketh Windstone Charms for Avenged Tenfold drop from the same Stormchasers and Footsoldiers. If some are missing, the Shrine of Akir cultists drop them too."
+      },
+      {
+       "do": "C 94485",
+       "at": [
+        60.8,
+        38.5
+       ],
+       "text": "Pick up 8 Lady's Tear Moss from the ground between Elegael and the camp (58.8-62.2, 36.4-40.4)."
+      }
+     ],
+     "lines": [
+      "Commander Haalien stands in the camp (65.2, 36.4). You need his head later; leave him for now."
+     ]
     },
     {
      "do": "T 93165",
-     "routes": "b"
+     "id": "w2-93165-3",
+     "text": "Vayn Moongaze: turn in Mercy Falls on Deaf Ears (gloves, pants or boots)."
     },
     {
      "do": "A 93159; C 93159; T 93159; A 93160; A 93172",
-     "routes": "b"
+     "id": "hermit-accept",
+     "text": "Strange Hermit (54.0, 38.9), west of Elegael: accept The Strange Hermit, talk to him, turn it in, accept The Forest's Bounty and Free the Hollows."
     },
     {
-     "do": "C 94896; C 94897",
-     "routes": "b",
-     "tip": "The belongings lie in the ruins of Ban'aethal. Resaan is at the north end of the ruins."
+     "title": "Ruins of Ban'aethal, north-west (56.7-59, 27-34), level 11:",
+     "id": "w2-93736-2",
+     "group": [
+      {
+       "do": "C 94896",
+       "text": "Loot 8 Abandoned Belongings from the ground."
+      },
+      {
+       "do": "C 94897",
+       "text": "Find Resaan Nimbuswalker (57.0, 29.4) and take his heirloom."
+      },
+      {
+       "do": "C 93172",
+       "text": "Kill 10 Wind Hollows (level 10-11), most at 57-58, 29-31."
+      }
+     ]
     },
     {
-     "do": "C 93172",
-     "routes": "b"
-    },
-    {
-     "do": "C 93160",
-     "routes": "b"
-    },
-    {
-     "do": "C 94486; C 92741",
-     "routes": "b",
-     "tip": "Shadowgale Shrieklings drop feathers and talons together."
-    },
-    {
-     "do": "T 93160; T 93172",
-     "routes": "b"
+     "title": "Shadowgale Shrieklings between the ruins and Elegael (56-63, 36-41), level 11:",
+     "id": "w2-94486-2",
+     "group": [
+      {
+       "do": "C 94486",
+       "text": "20 Pristine Shriekling Feathers: each drop is a bundle of 2-4, about half the Shrieklings drop one, so plan on 12-13 kills."
+      },
+      {
+       "do": "C 92741",
+       "at": [
+        57.5,
+        38.8
+       ],
+       "text": "8 Shriekling Talons from the same Shrieklings."
+      }
+     ]
     },
     {
      "do": "T 94485; T 94486; T 94487; A 94488; A 94489",
-     "routes": "b"
+     "id": "w2-94485-3"
     },
     {
-     "do": "C 94488",
-     "routes": "b",
-     "tip": "Commander Haalien drops his head and the Ripped Missive; loot both."
-    },
-    {
-     "do": "A 94490",
-     "routes": "b"
-    },
-    {
-     "do": "C 94489",
-     "routes": "b",
-     "tip": "Heal the wounded druids inside the Nightfang Den and find Jorel at the back."
+     "title": "Commander Haalien and the Nightclaw Cavern (level 11-12):",
+     "id": "w2-94488-2",
+     "group": [
+      {
+       "do": "C 94488",
+       "text": "Kill Commander Haalien (level 10, 65.2, 36.4) for his head."
+      },
+      {
+       "do": "A 94490",
+       "text": "He also drops a Ripped Missive: right-click it to accept Ripped Missive."
+      },
+      {
+       "do": "C 94489",
+       "text": "Nightclaw Cavern next to Vayn: heal 7 Injured Druids (64.5-66, 33-35) and find Jorel Windsinger at the back (64.4, 31.9)."
+      }
+     ]
     },
     {
      "do": "T 94488; T 94489; T 94490; A 94491",
-     "routes": "b"
+     "id": "w2-94488-3"
     },
     {
-     "do": "goto",
-     "at": [
-      68.4,
-      50.6
-     ],
-     "text": "Take the portal at the Shrine of Akir up to the Rohashi Spires.",
-     "tip": "The spire is packed with Skypriests and Honor Guards, with a level 13 elite on the way. Rest to full before each pull."
+     "title": "Zephyrseed Cones and the Strange Hermit, on the way south (level 12):",
+     "id": "w2-93159-1",
+     "group": [
+      {
+       "do": "C 93160",
+       "text": "Pick up 8 Zephyrseed Cones from the ground (55.6-62, 37-41)."
+      },
+      {
+       "do": "T 93160; T 93172",
+       "text": "Strange Hermit (54.0, 38.9): turn in The Forest's Bounty and Free the Hollows."
+      }
+     ]
     },
     {
-     "do": "goto",
+     "do": "C 93317",
+     "id": "w2-93317-2",
      "at": [
-      75.2,
-      53.2
+      53.5,
+      50.5
      ],
-     "text": "Fight to High Priestess Lorthuna at the far end of the Rohashi Spires and join the confrontation. You are sent back to Valanaar afterwards."
+     "text": "Windsong Lake on the way south (52-55.5, 44-53): kill Windsong Crawlers (level 8-9) for 6 Windsong Crawler Meat, about 13 kills. They're densest on the south-east shore."
+    },
+    {
+     "do": "C 93797",
+     "id": "class-mage-bough",
+     "text": "Mage: Overlook Standing Stones (49, 68), a short detour west on the way to Valanaar: loot the Wind-Infused Bough."
     }
    ]
   },
   {
-   "file": "07-leaving-zephras.json",
-   "title": "Leaving Zephras Isle",
-   "routes": null,
+   "file": "06-valanaar-town-stop-3.json",
+   "title": "Valanaar town stop 3",
    "steps": [
-    "T 93835; T 92834; A 94369",
-    "C 94369; T 94369; A 93089",
     {
-     "do": "T 92741",
-     "routes": "b"
+     "title": "Town stop 3, Valanaar (level 12):",
+     "id": "142",
+     "group": [
+      {
+       "do": "T 93317",
+       "text": "Nyalah Brightfire: turn in Crab Season (Recipe: Pincer Bites)."
+      },
+      "T 94491",
+      "T 94896; T 94897",
+      "T 92834",
+      "T 92741",
+      {
+       "do": "trainer",
+       "text": "Train your level 12 spells."
+      }
+     ]
     },
     {
-     "do": "T 94491",
-     "routes": "b"
+     "do": "T 93797",
+     "id": "class-mage-12",
+     "text": "Mage: Belann Windwood: turn in Boughs in the Wind."
     },
     {
-     "do": "T 94896; T 94897",
-     "routes": "b"
-    },
-    "T 94003",
+     "do": "T 94003",
+     "id": "165",
+     "text": "Warrior: Seena Skybreaker: turn in The Skybreaker Bulwark."
+    }
+   ]
+  },
+  {
+   "file": "07-east-pylon-and-departure.json",
+   "title": "East Pylon, the cult and the skycutter to Dalaran",
+   "steps": [
     {
-     "do": "trainer",
-     "text": "Last visit to your Valanaar trainer."
-    },
-    {
-     "do": "T 93089; A 94946",
-     "tip": "When you are done on the island, take the Valanaar Skycutter from the town dock to Dalaran. There is no way back by flight path."
-    },
-    "T 94946; A 94947",
-    {
-     "do": "C 94947",
-     "tip": "The Skyborne Portal to Stormwind stands next to Denaaris Stargale."
-    },
-    {
-     "do": "T 94947",
-     "speed": "Leave the capital tour (Exploring the Alliance) for later and head straight out to Westfall."
+     "do": "T 93320; A 92642; A 92645",
+     "id": "153",
+     "text": [
+      "East Pylon Watchtower (69.7, 67.1). Yorana Windyreed: turn in Tower Defense (bracers, slippers or legguards), accept Disrupting Logistics and Breaking the Breaker.",
+      "Walk straight to her: Brawlers and Healers killed before Disrupting Logistics is in the log don't count."
+     ]
     },
     {
-     "do": "A 93963",
-     "routes": "b",
-     "tip": "Exploring the Alliance is a tour of Stormwind, Ironforge and Darnassus. Start it now and finish the visits whenever your route passes those cities."
+     "title": "Gustberry Lowlands below the watchtower (64.5-69, 64.8-69.4), level 12:",
+     "id": "155",
+     "group": [
+      {
+       "do": "C 92642",
+       "text": "Kill 4 Al'Aketh Healers and 8 Al'Aketh Brawlers (level 8-10). Healers first."
+      },
+      {
+       "do": "C 92645",
+       "text": "Kill Commander Belguilos (level 10, 65.7, 65.5)."
+      }
+     ]
     },
     {
-     "do": "C 93963.1",
-     "routes": "b",
-     "tip": "Randal Emerson is inside Stormwind Keep. The other three visits stay in your log for later."
+     "do": "T 92642; T 92645; A 92880",
+     "id": "156",
+     "text": "Yorana Windyreed: turn in Disrupting Logistics and Breaking the Breaker (cord, bangles or gauntlets), accept Return to Valanaar."
+    },
+    {
+     "title": "Town stop 4, Valanaar (level 13):",
+     "id": "167",
+     "group": [
+      "T 92880; A 92881",
+      "T 92881; A 92643"
+     ]
+    },
+    {
+     "do": "A 98512",
+     "id": "w2-98512-1",
+     "text": "Fendaal Windstone on the road north-west (56.8, 61.1): accept Al'Aketh Assassins."
+    },
+    {
+     "title": "The secluded house just north of Fendaal (level 13):",
+     "id": "171",
+     "group": [
+      {
+       "do": "C 92643",
+       "text": "Find the house (56.1, 60.8) and the turncoat: he is the Dead Cultist (56.2, 59.0)."
+      },
+      {
+       "do": "T 92643; A 92644",
+       "text": "Dead Cultist: turn in The Turncoat, accept Unfortunate News."
+      },
+      {
+       "do": "C 98512",
+       "text": "Kill 10 Al'Aketh Assassins (level 9-10) around the house (55.8-56.7, 59.3-61), about 4 minutes. They stealth: watch for them as you move."
+      }
+     ]
+    },
+    {
+     "do": "T 98512",
+     "id": "w2-98512-3",
+     "text": "Fendaal Windstone: turn in Al'Aketh Assassins."
+    },
+    {
+     "title": "Town stop 5, Valanaar (level 13):",
+     "id": "174",
+     "group": [
+      {
+       "do": "T 92644; A 94568; C 94568; T 94568; A 92640",
+       "text": "Talaanis Shadowsong (66.2, 76.5): turn in Unfortunate News, accept The Cult's True Plans and watch the crystal (about 2.5 minutes), turn it in, accept Desperate Times."
+      },
+      {
+       "do": "C 92640.1",
+       "text": "Desperate Times: speak with Valennia Stormfist (66.1, 76.6)."
+      },
+      {
+       "do": "C 92640.2",
+       "text": "Speak with Ayessa Dawnsinger at the west side (59.1, 79.7)."
+      },
+      {
+       "do": "C 92640.3",
+       "text": "Speak with Elaadrin Evengale (66.6, 79.9)."
+      },
+      {
+       "do": "T 92640; A 93065",
+       "text": "Valennia Stormfist: turn in Desperate Times (chest, leggings or gloves), accept Prepare for Battle."
+      }
+     ]
+    },
+    {
+     "do": "C 93065; T 93065; A 92947",
+     "id": "181",
+     "text": "Valennia Stormfist waits on the road north-west of Valanaar (61.1, 70.9): talk to her, turn in Prepare for Battle, accept Making Our Move."
+    },
+    {
+     "do": "C 92947.1,2,3",
+     "id": "183",
+     "text": [
+      "Shrine of Akir (59-63, 49.8-52.4): kill 7 Al'Aketh Guardians, 7 Al'Aketh Spiritcallers and 7 Al'Aketh Blademasters (level 10-11).",
+      "Pull one at a time: the Spiritcallers stand in pairs, and two at once killed the playtester at the west entrance (59.4, 51.3)."
+     ]
+    },
+    {
+     "do": "C 92947.4; T 92947; A 93958",
+     "id": "184",
+     "text": "Hyusaa Quickbreeze at the shrine (63.8, 50.5): report to finish Making Our Move, turn it in, accept The Inner Sanctum."
+    },
+    {
+     "title": "Sanctum of Storms, just east of the shrine (65-67, 50-51.4), level ~14:",
+     "id": "186",
+     "group": [
+      {
+       "do": "T 93958",
+       "text": "Fight past the Al'Aketh Skypriests and Honor Guards (level 10-11) to Valennia Stormfist (65.2, 50.4): turn in The Inner Sanctum."
+      },
+      {
+       "do": "xp 14 252764",
+       "text": "XP check: kill Al'Aketh Skypriests and Honor Guards here (55-75 XP each) until you are level 14. Most characters need none or a handful; the guide shows how many are left."
+      }
+     ]
+    },
+    {
+     "title": "Optional Finale (level 14): 725 XP for about 12 minutes and a level 13 elite. Do it only in a group or for the Empyrean gear.",
+     "id": "confront-lorthuna",
+     "optional": true,
+     "group": [
+      {
+       "do": "A 93835",
+       "text": "Valennia Stormfist in the Sanctum (65.2, 50.4): accept Confront Lorthuna."
+      },
+      {
+       "do": "goto",
+       "at": [
+        68.4,
+        50.6
+       ],
+       "text": "Take the portal up to the Rohashi Spires (68.4, 50.6)."
+      },
+      {
+       "do": "goto",
+       "at": [
+        75.2,
+        53.2
+       ],
+       "text": "Fight to the far end (75.2, 53.2), past Skypriests, Honor Guards, two Malevolent Storms (level 12) and Duke Anvillaxx (level 13 elite). When Lorthuna is dealt with you are sent back to Valanaar."
+      }
+     ]
+    },
+    {
+     "title": "Finale hand-ins, Valanaar (level 14). Only if you did the Finale:",
+     "id": "188",
+     "optional": true,
+     "group": [
+      {
+       "do": "T 93835; A 94369",
+       "text": "Elaadrin Evengale (66.6, 79.9): turn in Confront Lorthuna, accept The Fate of Zephras."
+      },
+      {
+       "do": "C 94369; T 94369; A 93089",
+       "text": "Talaanis Shadowsong (66.2, 76.5): talk to her, turn in The Fate of Zephras, accept What Comes Next."
+      },
+      {
+       "do": "T 93089; A 94946",
+       "text": "Elaadrin Evengale: turn in What Comes Next, accept The Magical City of Dalaran."
+      }
+     ]
+    },
+    {
+     "title": "Town stop 6, Valanaar (level 14), the last one:",
+     "id": "leave-zephras",
+     "group": [
+      {
+       "do": "hs Valanaar",
+       "text": "Hearth to Valanaar from the Sanctum (after the Finale you are sent back anyway)."
+      },
+      {
+       "do": "trainer",
+       "text": "Train your level 14 spells."
+      }
+     ],
+     "lines": [
+      "Take the Valanaar Skycutter from the town's dock to Dalaran. No quest is needed for the ride. The skycutter comes about every 5 minutes; the High Order's dock is reported to be the eastern one."
+     ],
+     "unverified": true,
+     "tipSources": [
+      {
+       "url": "https://www.magicgameworld.com/?p=149917",
+       "label": "How to Leave Zephras Isle in WoW Forever (magicgameworld)"
+      },
+      {
+       "url": "https://gamer-guides.com/warcraft-forever/zephras-isle-to-stormwind-orgrimmar/",
+       "label": "Zephras Isle to Stormwind or Orgrimmar (gamer-guides)"
+      }
+     ],
+     "tip": "The skycutter's dock and its timetable are not in our data; three guide sites agree it goes from Valanaar to the north side of Dalaran."
+    },
+    {
+     "do": "T 94946",
+     "id": "dalaran-finale",
+     "optional": true,
+     "text": "Only if you did the Finale: Denaaris Stargale in Dalaran (Alterac Mountains, 12.3, 56.3): turn in The Magical City of Dalaran."
+    },
+    {
+     "title": "Dalaran, where the skycutter docks (level 14):",
+     "id": "dalaran",
+     "group": [
+      {
+       "do": "A 94947",
+       "text": "Denaaris Stargale (Alterac Mountains, 12.3, 56.3): accept Welcome to Azeroth. It needs no earlier quest."
+      },
+      {
+       "do": "C 94947",
+       "text": "Take the Skyborne Portal to Stormwind right next to her (12.0, 56.2)."
+      }
+     ],
+     "lines": [
+      "Dalaran has no flight master. Don't walk out: the portal is the way to Stormwind."
+     ]
+    },
+    {
+     "title": "Town stop 7, Stormwind City (level 14):",
+     "id": "stormwind",
+     "group": [
+      {
+       "do": "T 94947; A 98021",
+       "text": "Highlord Bolvar Fordragon in Stormwind Keep (80.2, 38.4): turn in Welcome to Azeroth, accept Journey to Sentinel Hill."
+      },
+      {
+       "do": "fp 352",
+       "text": "Dungar Longdrink, Trade District (71.3, 72.2): get the Stormwind flight path."
+      }
+     ],
+     "lines": [
+      "Bolvar also offers Exploring the Alliance, a tour of Stormwind, Ironforge and Darnassus. Leave it: no guide up to 20 goes to Ironforge and Darnassus, and you can take it from him later."
+     ]
+    },
+    {
+     "do": "goto",
+     "id": "to-westfall",
+     "map": 1436,
+     "at": [
+      56.3,
+      47.5
+     ],
+     "text": [
+      "Walk to Westfall: out of Stormwind's main gate into Elwynn Forest, west on the road through Goldshire, over the bridge into Westfall and south-west along the road to Sentinel Hill (56.3, 47.5). About 8-10 minutes, all grey mobs.",
+      "Next guide: Westfall. Your first stop is Sentinel Hill, at level 14."
+     ]
     }
    ]
   }

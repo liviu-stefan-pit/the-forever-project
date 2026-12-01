@@ -1,6 +1,6 @@
 {
  "id": "lochmodan-12-16",
- "title": "Loch Modan 12-17 (Alliance)",
+ "title": "Loch Modan 12-16 (Alliance)",
  "levels": [
   12,
   16
@@ -10,6 +10,9 @@
   "Dwarf",
   "Gnome"
  ],
+ "starts": [
+  "dunmorogh-1-12"
+ ],
  "maps": [
   1432,
   1455,
@@ -17,9 +20,28 @@
  ],
  "enterLevel": 12,
  "after": {
-  "*": [
+  "dunmorogh-1-12": [
    "dunmorogh-1-12"
   ]
+ },
+ "carry": [
+  5639,
+  1715
+ ],
+ "handover": {
+  "place": "Stormwind, Dwarven District (Deeprun Tram exit)",
+  "level": "16.2",
+  "hearthstone": "Thelsamar, Loch Modan (Innkeeper Hearthstove)",
+  "flightPaths": [
+   "Ironforge",
+   "Thelsamar"
+  ],
+  "carry": {
+   "5639": "Dwarf priests: Desperate Prayer, High Priestess Laurena, Cathedral of Light, Stormwind (49.5, 44.6)",
+   "1715": "Warlocks: The Slaughtered Lamb, Gakin the Darkbinder, Mage Quarter, Stormwind (39.2, 85.2); then Surena Caledon (1688) in Elwynn"
+  },
+  "path": "Thelsamar gryphon to Ironforge (Shamans walk the Algaz tunnel to Bruegs Kindleborn, then west to Ironforge); Ironforge town stop; Tinker Town, Deeprun Tram to Stormwind; off the tram in the Dwarven District (Furen Longbeard and Shoni are there); then through the city to Stormwind Keep.",
+  "notes": "Stormwind flight path is not known yet: redridge-16-20 Town stop 1 takes it. Quests ending in Stormwind that everyone has (1338, 2041) are handed in by this pack's last step in the Dwarven District."
  },
  "segments": [
   {
@@ -28,41 +50,53 @@
    "routes": null,
    "steps": [
     {
-     "do": "A 307",
-     "tip": "Mountaineer Stormpike stands in Algaz Station, the first outpost after the tunnel from Dun Morogh. You come back here after the mine."
-    },
-    {
-     "do": "T 414; A 416; A 1339",
-     "text": "Follow the road south to Thelsamar: turn in Stout to Kadrell to Mountaineer Kadrell and accept Rat Catching and Mountaineer Stormpike's Task"
-    },
-    {
-     "do": "A 418",
-     "tip": "All three ingredients drop around Algaz Station in the north: Mountain Boars, Elder Black Bears and Forest Lurkers."
-    },
-    {
-     "do": "A 6387",
-     "tip": "Brock's list sends you on a gryphon round trip to Ironforge. Keep it until you have other business there."
-    },
-    {
-     "do": "A 86667",
-     "text": "Accept Snowbound from Grenhild Darktalon and take the Jar of Snow"
-    },
-    {
-     "do": "C 86667",
-     "at": [
-      36.5,
-      48.3
+     "do": "arrive",
+     "id": "arrive-dunmorogh",
+     "starts": [
+      "dunmorogh-1-12"
      ],
-     "noPin": true,
-     "text": "Keep the Jar of Snow for Norric Lochthane on the northwest shore"
+     "from": "South Gate Outpost in eastern Dun Morogh, at the end of the Dun Morogh guide, level 12 or better.",
+     "get": "walk east through the tunnel from the South Gate Outpost (86, 49); it comes out at Algaz Station in northwest Loch Modan (24.8, 18.4). The road south to Thelsamar (34, 48) is safe.",
+     "with": "Stout to Kadrell (for Mountaineer Kadrell in Thelsamar) and the finished Data Hoarders (for Jemma Quikswitch in Ironforge). Shamans: Call of Fire for Braldir Ashmantle. Warriors: Ironband's Compound for Tormus Deepforge in Ironforge. Mages: the Mage-tastic Gizmonitor for Bink, Rogues: Onin's Report for Hulfdan, both in Ironforge. If a Dark Iron Map dropped: Old Ironforge Incursion. Hearthstone in Kharanos; flight path Ironforge only.",
+     "first": "Mountaineer Stormpike at Algaz Station, then Town stop 1 in Thelsamar (flight path, hearthstone).",
+     "at": [
+      24.8,
+      18.4
+     ],
+     "map": 1432
     },
     {
-     "do": "fp 1572",
-     "text": "Get the Thelsamar flight path from Thorgrum Borrelson"
+     "do": "A 307",
+     "tip": "You come back here after the Silver Stream Mine."
     },
     {
-     "do": "home 6734",
-     "text": "Set your hearthstone at Innkeeper Hearthstove in Thelsamar"
+     "title": "Town stop 1, Thelsamar (level ~12).",
+     "group": [
+      "T 414; A 416; A 1339",
+      {
+       "do": "A 418",
+       "tip": "All three ingredients drop around Algaz Station in the north."
+      },
+      {
+       "do": "A 6387",
+       "tip": "Brock's list sends you on a gryphon round trip to Ironforge later."
+      },
+      {
+       "do": "A 86667",
+       "text": "Grenhild Darktalon (Thelsamar, 36.5, 48.3): accept Snowbound and take the Jar of Snow"
+      },
+      {
+       "do": "C 86667",
+       "at": [
+        36.5,
+        48.3
+       ],
+       "noPin": true,
+       "text": "Keep the Jar of Snow for Norric Lochthane on the northwest shore"
+      },
+      "fp 1572",
+      "home 6734"
+     ]
     }
    ]
   },
@@ -72,11 +106,12 @@
    "routes": null,
    "steps": [
     {
-     "do": "A 224",
-     "tip": "The southern guard tower is on the road to the Badlands, southwest of Thelsamar."
-    },
-    {
-     "do": "A 267"
+     "title": "Town stop 2, the southern guard tower (level ~12).",
+     "group": [
+      "A 224",
+      "A 267"
+     ],
+     "tip": "The tower is on the road to the Badlands, southwest of Thelsamar."
     },
     {
      "do": "T 94465; A 94466",
@@ -84,37 +119,52 @@
       "Dwarf"
      ],
      "text": "Shamans: turn in Call of Fire to Braldir Ashmantle below the Shrine of Eternal Flame and accept the next part",
-     "tip": "The Reagent Pouch drops from Stonesplinter Seers here; the Fire Tar comes from Tunnel Rat Geomancers in the Silver Stream Mine later."
+     "tip": "The Reagent Pouch drops from Stonesplinter Seers here; the Fire Tar comes from Tunnel Rat Geomancers in the Silver Stream Mine (reported by several guides; our data does not list it).",
+     "tipSources": [
+      {
+       "url": "https://urgametips.com/wow-forever/quest-guides/call-fire-braldir-tar-reagent-pouch-loch-modan/",
+       "label": "urgametips: Call of Fire in Loch Modan"
+      }
+     ]
     },
     {
-     "do": "C 224",
-     "tip": "Stonesplinter Troggs and Scouts fill the valley mouth east of the tower."
+     "title": "Field trip, the mouth of Stonesplinter Valley (level ~12).",
+     "group": [
+      {
+       "do": "C 224",
+       "text": "Kill 10 Stonesplinter Troggs and 10 Stonesplinter Scouts (level 11-12) east of the tower"
+      },
+      {
+       "do": "C 267",
+       "text": "Collect 8 Trogg Stone Teeth from the same troggs"
+      }
+     ]
     },
     {
-     "do": "C 267",
-     "speed": "You get most of the teeth from the 20 troggs you kill anyway."
-    },
-    {
-     "do": "T 224; A 237",
-     "text": "Turn in In Defense of the King's Lands to Mountaineer Cobbleflint and accept the next part from Mountaineer Gravelgaw"
-    },
-    {
-     "do": "T 267"
+     "title": "Town stop 3, the southern guard tower (level ~12.5).",
+     "group": [
+      "T 224; A 237",
+      "T 267"
+     ]
     },
     {
      "do": "C 237",
-     "tip": "Skullthumpers stand deeper in Stonesplinter Valley; Seers are on the hill near the shrine. Seers heal, so kill them first."
+     "text": "Kill 10 Stonesplinter Skullthumpers and 10 Stonesplinter Seers (level 13-14) deeper in the valley",
+     "tip": "Seers heal: kill them first."
     },
     {
      "do": "C 94466.2",
      "races": [
       "Dwarf"
-     ]
+     ],
+     "text": "Shamans: loot a Reagent Pouch from the Seers"
     },
     {
-     "do": "T 237; A 263",
-     "text": "Turn in In Defense of the King's Lands to Gravelgaw and accept the last part from Mountaineer Wallbang",
-     "tip": "The Shaman and Bonesnapper troggs for this one are level 15-16. Come back for them later."
+     "title": "Town stop 4, the southern guard tower (level ~13).",
+     "group": [
+      "T 237; A 263"
+     ],
+     "tip": "The Shaman and Bonesnapper troggs for this one are level 15-16. Come back for them at 15."
     }
    ]
   },
@@ -124,125 +174,116 @@
    "routes": null,
    "steps": [
     {
-     "do": "C 418.1",
-     "text": "Kill Mountain Boars south of Algaz Station for 3 Boar Intestines"
+     "title": "Field trip, the hills around Algaz Station (level ~13).",
+     "group": [
+      {
+       "do": "C 418.1",
+       "text": "Kill Mountain Boars for 3 Boar Intestines"
+      },
+      {
+       "do": "C 418.2",
+       "text": "Kill Elder Black Bears for 3 Bear Meat"
+      },
+      {
+       "do": "C 418.3",
+       "text": "Kill Forest Lurkers for 3 Spider Ichor"
+      }
+     ]
     },
     {
-     "do": "C 418.2",
-     "text": "Kill Elder Black Bears in the hills north of Algaz for 3 Bear Meat"
-    },
-    {
-     "do": "C 418.3",
-     "text": "Kill Forest Lurkers in the woods by Algaz for 3 Spider Ichor"
-    },
-    {
-     "do": "C 416",
-     "tip": "The Tunnel Rats are outside and inside the Silver Stream Mine. Geomancers cast fire, so interrupt or burst them."
+     "title": "Field trip, the Silver Stream Mine (level ~13).",
+     "group": [
+      {
+       "do": "C 416",
+       "text": "Kill Tunnel Rats (level 10-13) outside and inside the mine for 12 Tunnel Rat Ears"
+      },
+      {
+       "do": "C 307",
+       "text": "Loot 4 Miners' Gear from the Miners' League crates along the tunnels"
+      }
+     ],
+     "tip": "Geomancers cast fire: interrupt or burst them."
     },
     {
      "do": "C 94466.1",
      "races": [
       "Dwarf"
      ],
-     "text": "Shamans: loot Fire Tar from the Tunnel Rat Geomancers"
+     "at": [
+      36.0,
+      24.0
+     ],
+     "noPin": true,
+     "text": "Shamans: loot Fire Tar from the Tunnel Rat Geomancers in the mine"
     },
     {
-     "do": "C 307",
-     "tip": "Miners' League crates sit along the mine tunnels. Clear the rats around each crate first."
+     "title": "Town stop 5, Algaz Station (level ~13.5).",
+     "group": [
+      "T 307; T 1339; A 1338"
+     ],
+     "tip": "Stormpike's Order is a letter for Stormwind. This guide ends there, so just keep it."
     },
     {
-     "do": "T 307; T 1339; A 1338",
-     "text": "Back at Algaz Station, turn in Filthy Paws and Mountaineer Stormpike's Task to Mountaineer Stormpike, then accept Stormpike's Order",
-     "tip": "Stormpike's Order is a letter for Stormwind. This guide ends there on the way to Redridge, so just keep it."
+     "title": "Town stop 6, the northwest shore (level ~13.5).",
+     "group": [
+      {
+       "do": "T 86667",
+       "text": "Norric Lochthane (his house on the northwest shore, 41.8, 19.1): turn in Snowbound"
+      },
+      {
+       "do": "A 86614",
+       "text": "Walk down the shore and pick up the Discarded Fishing Toolbox to start Silver of the Waves"
+      },
+      {
+       "do": "T 86614",
+       "text": "Khara Deepwater (fishing dock north of Thelsamar, 40.3, 39.3): return the hair clip"
+      }
+     ],
+     "tip": "Silver of the Waves is new in Forever and pays 1,550 XP for a short walk."
     },
     {
-     "do": "T 86667",
-     "text": "Deliver the Jar of Snow to Norric Lochthane's house on the northwest shore of the loch"
-    },
-    {
-     "do": "A 86614",
-     "text": "Walk down the shore and pick up the Discarded Fishing Toolbox to start Silver of the Waves",
-     "tip": "New in Forever. The toolbox lies on the beach northeast of Thelsamar."
-    },
-    {
-     "do": "T 86614",
-     "text": "Return the hair clip to Khara Deepwater at the fishing dock north of Thelsamar"
-    },
-    {
-     "do": "T 416",
-     "text": "Turn in Rat Catching to Mountaineer Kadrell in Thelsamar"
-    },
-    {
-     "do": "T 418"
-    },
-    {
-     "do": "trainer",
-     "text": "Train if you have new spells; the nearest trainers are in Ironforge, or the Hunter trainer at the Farstrider Lodge"
+     "title": "Town stop 7, Thelsamar (level ~14).",
+     "group": [
+      "T 416",
+      "T 418",
+      "A 436"
+     ],
+     "lines": [
+      "Then follow the road east along the south shore to Ironband's camp at the excavation."
+     ]
     }
    ]
   },
   {
-   "file": "04-farstrider-lodge.json",
-   "title": "The Farstrider Lodge and the eastern shore",
+   "file": "04-ironbands-camp.json",
+   "title": "Ironband's camp",
    "routes": null,
    "steps": [
     {
-     "do": "A 298",
-     "tip": "Prospector Ironband's camp is at the excavation on the southeast shore. Follow the road east along the south of the loch."
-    },
-    {
-     "do": "A 385",
-     "tip": "The Farstrider Lodge is the hunting lodge in the far east. Marek gives both crocolisk quests."
-    },
-    {
-     "do": "A 86758"
-    },
-    {
-     "do": "A 257"
-    },
-    {
-     "do": "C 257",
-     "tip": "15-minute timer. Mountain Buzzards circle the hills just south of the lodge."
-    },
-    {
-     "do": "T 257; A 258",
-     "text": "Turn in A Hunter's Boast to Daryl the Youngling and accept A Hunter's Challenge",
-     "tip": "Only accept the challenge when you are ready to go; the timer is 12 minutes."
-    },
-    {
-     "do": "C 258",
-     "tip": "Elder Mountain Boars roam the hills northwest of the lodge. They are level 16-17, so eat between pulls."
-    },
-    {
-     "do": "T 258"
-    },
-    {
-     "do": "C 86758",
-     "tip": "Daggerfang is a named crocolisk that swims along the east shore of the loch; check the water between Bingles' camp and the lodge."
-    },
-    {
-     "do": "C 385",
-     "tip": "Loch Crocolisks crowd the east shore. Stay out of deep water so you do not pull two at once."
-    },
-    {
-     "do": "A 2038",
-     "tip": "Bingles camps on the east shore. His tools are scattered along the north shore near the dam, which you reach later."
-    },
-    {
-     "do": "T 385; T 86758",
-     "text": "Turn in Crocolisk Hunting and Twisting the Knife to Marek Ironheart at the Farstrider Lodge"
+     "title": "Town stop 8, Ironband's Excavation (level ~14).",
+     "group": [
+      "A 298",
+      "T 436"
+     ],
+     "tip": "Do not take Gathering Idols: the dig-site troggs are level 17-20. Cliff Lurkers (18) sit near the road around 59, 64; stay on it."
     },
     {
      "do": "hs Thelsamar",
-     "text": "Hearth back to Thelsamar",
-     "speed": "The walk back west is long; always hearth here."
+     "text": "Hearth to Thelsamar"
     },
     {
-     "do": "T 298",
-     "text": "Turn in Excavation Progress Report to Jern Hornhelm"
+     "title": "Town stop 9, Thelsamar (level ~14).",
+     "group": [
+      "T 298; A 301",
+      "T 6387; A 6391"
+     ],
+     "lines": [
+      "Fly to Ironforge from Thorgrum Borrelson."
+     ]
     },
     {
-     "do": "A 301"
+     "do": "fly 1572 Ironforge",
+     "text": "Fly from Thelsamar to Ironforge"
     }
    ]
   },
@@ -252,35 +293,41 @@
    "routes": null,
    "steps": [
     {
-     "do": "T 6387; A 6391",
-     "text": "Give Brock's List to Thorgrum Borrelson at the Thelsamar gryphon post, accept Ride to Ironforge and fly to Ironforge"
+     "title": "Town stop 10, Ironforge (level ~14).",
+     "group": [
+      "T 6391; A 6388",
+      "T 301; A 302",
+      "T 95041",
+      {
+       "do": "A 2039",
+       "tip": "Find Bingles sends you to Bingles Blastenheimer on the Loch Modan east shore, where you go anyway."
+      },
+      "trainer",
+      "T 6388; A 6392"
+     ]
     },
     {
-     "do": "T 6391; A 6388",
-     "text": "Bring Brock's List to Golnir Bouldertoe in the Great Forge and accept Gryth Thurden"
-    },
-    {
-     "do": "T 6388; A 6392",
-     "text": "Give the picks to Gryth Thurden, the Ironforge gryphon master, and accept Return to Brock"
-    },
-    {
-     "do": "T 301; A 302",
-     "text": "Turn in Report to Ironforge to Prospector Stormpike in the Hall of Explorers and accept Powder to Ironband"
-    },
-    {
-     "do": "T 1681; A 1682; T 1682 @b",
+     "do": "T 1681; A 1682; T 1682",
      "text": "Warriors: bring the Umbral Ore to Tormus Deepforge in the Great Forge, then accept and turn in Grey Iron Weapons for your weapon"
     },
     {
-     "do": "A 2999 @b",
+     "do": "T 1880",
+     "text": "Mages: bring Bink's Toolbox to Bink in the Mystic Ward"
+    },
+    {
+     "do": "T 2239",
+     "text": "Rogues: bring Onin's Report to Hulfdan Blackbeard"
+    },
+    {
+     "do": "A 2999",
      "tip": "Paladins: this starts the Redemption quest line. It ends at Narm Faulk in eastern Dun Morogh, so you walk back to Loch Modan instead of flying."
     },
     {
-     "do": "T 2999; A 1645; T 1645 @b",
+     "do": "T 2999; A 1645; T 1645",
      "text": "Paladins: talk to Tiza Battleforge in the Mystic Ward and take the Tome of Divinity"
     },
     {
-     "do": "A 1646; T 1646; A 1647 @b",
+     "do": "A 1646; T 1646; A 1647",
      "at": [
       27.6,
       12.2
@@ -289,11 +336,11 @@
      "text": "Paladins: read the Tome of Divinity, hand it to Tiza Battleforge and accept the next part"
     },
     {
-     "do": "T 1647; A 1648 @b",
+     "do": "T 1647; A 1648",
      "text": "Paladins: find John Turner in the outer ring of Ironforge"
     },
     {
-     "do": "C 1648; T 1648; A 1778 @b",
+     "do": "C 1648; T 1648; A 1778",
      "at": [
       23.3,
       61.9
@@ -303,32 +350,15 @@
      "text": "Paladins: give John Turner 10 Linen Cloth from your bags and accept the next part"
     },
     {
-     "do": "T 1778; A 1779 @b",
+     "do": "T 1778; A 1779",
      "text": "Paladins: return to Tiza Battleforge"
     },
     {
-     "do": "T 1779; A 1783 @b",
+     "do": "T 1779; A 1783",
      "text": "Paladins: take the Symbol of Life to Muiredon Battleforge and accept the next part"
     },
     {
-     "do": "A 96403",
-     "dungeon": {
-      "name": "Hall of Thanes",
-      "levels": [
-       13,
-       18
-      ]
-     },
-     "dungeonPart": "pickup",
-     "tip": "New Forever dungeon under Ironforge. Pick this up now and run it at the end of Loch Modan, on your way to the tram.",
-     "routes": "b",
-     "races": [
-      "Dwarf",
-      "Gnome"
-     ]
-    },
-    {
-     "do": "fly 1573 Thelsamar @b",
+     "do": "fly 1573 Thelsamar",
      "classes": [
       "Warrior",
       "Hunter",
@@ -341,77 +371,132 @@
      "text": "Fly back to Thelsamar"
     },
     {
-     "do": "fly 1573 Thelsamar @s",
-     "text": "Fly back to Thelsamar"
-    },
-    {
-     "do": "C 1783 @b",
+     "do": "C 1783",
      "text": "Paladins: walk out of Ironforge to Narm Faulk's body by Helm's Bed Lake in eastern Dun Morogh and use the Symbol of Life on him"
     },
     {
-     "do": "T 1783; A 1784 @b",
+     "do": "T 1783; A 1784",
      "text": "Paladins: turn in The Tome of Divinity to Narm Faulk and accept the next part"
     },
     {
-     "do": "C 1784 @b",
-     "tip": "The Dark Iron Spies around Ironband's Compound drop the script. Then take the tunnel at the South Gate back into Loch Modan."
+     "do": "C 1784",
+     "text": "Paladins: take a Dark Iron Script from the Dark Iron Spies around Ironband's Compound, then walk the South Gate tunnel back to Thelsamar"
     }
    ]
   },
   {
-   "file": "06-ironbands-excavation.json",
-   "title": "Ironband's Excavation",
+   "file": "06-excavation-escort.json",
+   "title": "The excavation escort",
    "routes": null,
    "steps": [
     {
-     "do": "T 6392",
-     "text": "Turn in Return to Brock to Brock Stoneseeker in Thelsamar"
-    },
-    {
-     "do": "T 302; A 273",
-     "text": "Turn in Powder to Ironband to Jern Hornhelm and accept Resupplying the Excavation"
-    },
-    {
-     "do": "A 436"
+     "title": "Town stop 11, Thelsamar (level ~14).",
+     "group": [
+      "T 6392",
+      "T 302; A 273"
+     ]
     },
     {
      "do": "C 273; T 273; A 454",
-     "text": "Find Huldar at the ambushed cart on the road to the excavation, turn in Resupplying the Excavation and accept After the Ambush"
+     "text": "Find Huldar at the ambushed cart on the south road, turn in Resupplying the Excavation and accept After the Ambush"
     },
     {
      "do": "T 454; A 309",
      "text": "Talk to Miran next to Huldar and accept Protecting the Shipment",
-     "tip": "Troggs ambush the cart once you start. Keep Miran alive; the Dark Iron dwarves do not hit hard."
+     "tip": "Troggs ambush the cart once you start. Keep Miran alive; they do not hit hard."
     },
     {
-     "do": "T 309",
-     "text": "Turn in Protecting the Shipment to Prospector Ironband at the excavation"
-    },
-    {
-     "do": "T 436; A 297",
-     "text": "Turn in Ironband's Excavation to Magmar Fellhew and accept Gathering Idols"
-    },
-    {
-     "do": "A 86613",
-     "tip": "New in Forever. Loot any Excavation Tools pile in the dig site to start this."
-    },
-    {
-     "do": "C 297",
-     "tip": "The idol troggs in the dig site are level 17-19. Pull one at a time and leave if it gets crowded."
-    },
-    {
-     "do": "C 86613"
-    },
-    {
-     "do": "T 297"
-    },
-    {
-     "do": "T 86613"
+     "title": "Town stop 12, Ironband's Excavation (level ~14.5).",
+     "group": [
+      "T 309"
+     ],
+     "lines": [
+      "Then follow the road east to the Farstrider Lodge."
+     ]
     }
    ]
   },
   {
-   "file": "07-stonesplinter-valley.json",
+   "file": "07-farstrider-lodge.json",
+   "title": "The Farstrider Lodge and the east shore",
+   "routes": null,
+   "steps": [
+    {
+     "title": "Town stop 13, the Farstrider Lodge (level ~14.5).",
+     "group": [
+      "A 385",
+      "A 86758",
+      "A 257"
+     ]
+    },
+    {
+     "do": "C 257",
+     "text": "Kill 6 Mountain Buzzards (level 15-16) in the hills just south of the lodge",
+     "tip": "15-minute timer."
+    },
+    {
+     "do": "T 257; A 258",
+     "optional": true,
+     "text": "Turn in A Hunter's Boast to Daryl the Youngling and accept A Hunter's Challenge",
+     "tip": "Optional: the challenge is 5 Elder Mountain Boars (level 16-17) in 12 minutes, two levels over you. Turn in the Boast and skip the challenge if you are below 15."
+    },
+    {
+     "do": "C 258",
+     "optional": true,
+     "text": "Kill 5 Elder Mountain Boars (level 16-17) northwest of the lodge",
+     "tip": "Eat between pulls."
+    },
+    {
+     "do": "T 258",
+     "optional": true
+    },
+    {
+     "title": "Field trip, the east shore (level ~15).",
+     "group": [
+      {
+       "do": "C 86758",
+       "text": "Kill Daggerfang (level 15), a named crocolisk that swims along the east shore, for Marek's knife"
+      },
+      {
+       "do": "C 385",
+       "text": "Kill Loch Crocolisks (level 14-15) for 5 Crocolisk Meat and 6 Crocolisk Skins"
+      }
+     ],
+     "tip": "Daggerfang roams; check the water between Bingles' camp and the lodge. Stay out of deep water so you do not pull two crocs at once."
+    },
+    {
+     "title": "Town stop 14, the Farstrider Lodge (level ~15).",
+     "group": [
+      "T 385; T 86758"
+     ],
+     "lines": [
+      "Then walk north along the east shore to Bingles Blastenheimer's camp."
+     ]
+    },
+    {
+     "title": "Town stop 15, Bingles' camp (level ~15).",
+     "group": [
+      "T 2039; A 2038"
+     ]
+    },
+    {
+     "do": "C 2038",
+     "text": "Collect Bingles' Wrench, Screwdriver and Hammer from his tool buckets on the north shore, and the Blastencapper furthest east",
+     "tip": "Stonesplinter Bonesnappers and Shamans (15-16) camp around the buckets."
+    },
+    {
+     "title": "Town stop 16, Bingles' camp (level ~15.5).",
+     "group": [
+      "T 2038"
+     ],
+     "lines": [
+      "Then walk back west along the south shore road to Thelsamar and on to the southern guard tower."
+     ]
+    }
+   ]
+  },
+  {
+   "file": "08-stonesplinter-valley.json",
    "title": "Stonesplinter Valley and Grawmug",
    "routes": null,
    "steps": [
@@ -420,14 +505,14 @@
      "races": [
       "Dwarf"
      ],
-     "text": "Shamans: turn in the Fire Tar and Reagent Pouch to Braldir Ashmantle and accept the next Call of Fire"
+     "text": "Shamans: bring the Fire Tar and Reagent Pouch to Braldir Ashmantle and accept the next Call of Fire"
     },
     {
      "do": "C 94467",
      "races": [
       "Dwarf"
      ],
-     "tip": "The Minor Manifestation of Fire waits at the shrine on the hill above Braldir."
+     "text": "Shamans: drink the Fire Sapta and kill the Minor Manifestation of Fire at the shrine on the hill above Braldir"
     },
     {
      "do": "T 94467; A 94468",
@@ -437,72 +522,48 @@
      "text": "Shamans: place the Glowing Ember in the brazier and accept the last part, which ends at Bruegs Kindleborn by the Dun Morogh South Gate"
     },
     {
-     "do": "C 263",
-     "tip": "Stonesplinter Shamans are deep in the valley; Bonesnappers stand on the northern slopes toward the loch."
-    },
-    {
-     "do": "T 263",
-     "text": "Turn in In Defense of the King's Lands to Mountaineer Wallbang"
-    },
-    {
-     "do": "A 217"
-    },
-    {
      "do": "A 86585",
      "tip": "New in Forever. Mountaineer Ylva is at the south end of the valley, near Grawmug's camp."
     },
     {
-     "do": "C 86585",
-     "tip": "Raise the banner and Headsplitter comes to you. Clear nearby troggs first."
+     "title": "Field trip, the back of Stonesplinter Valley (level ~15.5).",
+     "group": [
+      {
+       "do": "C 263",
+       "text": "Kill 10 Stonesplinter Shamans and 10 Stonesplinter Bonesnappers (level 15-16) deep in the valley"
+      },
+      {
+       "do": "C 86585",
+       "text": "Raise the banner and kill Headsplitter (level 15-17) when it comes"
+      }
+     ]
+    },
+    {
+     "title": "Town stop 17, the southern guard tower (level ~16).",
+     "group": [
+      "T 263",
+      "A 217",
+      "T 86585"
+     ]
     },
     {
      "do": "C 217",
-     "tip": "Grawmug and his two guards are together at the back of the valley. Pull a guard first if you can, or bring a friend."
+     "text": "Kill Grawmug (level 17) and his guards Gnasher and Brawler (level 16) at the back of the valley",
+     "tip": "Grawmug and both guards come together. None are elite, but three at once is hard: pull a guard first, or bring a friend."
     },
     {
-     "do": "T 217; T 86585",
-     "text": "Turn in In Defense of the King's Lands and Banner of the Fallen to Captain Rugelfuss at the southern guard tower",
-     "speed": "The Thelsamar spirit healer is close to the dam road. If you are low after Grawmug, a death walks you most of the way north."
+     "do": "xp 16 1164 4000",
+     "text": "Kill Stonesplinter Bonesnappers near Grawmug's camp until level 16.25",
+     "tip": "Worst case without rested XP; usually you are already there."
     },
     {
-     "do": "xp 16 1164",
-     "text": "If you are not level 16 yet, kill Stonesplinter Bonesnappers on the valley's north slopes until you are",
-     "tip": "The dam quests need level 16."
-    }
-   ]
-  },
-  {
-   "file": "08-stonewrought-dam.json",
-   "title": "Stonewrought Dam",
-   "routes": null,
-   "steps": [
-    {
-     "do": "A 250",
-     "tip": "Chief Engineer Hinderweir stands on top of the Stonewrought Dam at the north end of the loch."
-    },
-    {
-     "do": "T 250; A 199",
-     "text": "Search the eastern ramp of the dam for the Suspicious Barrel, turn in A Dark Threat Looms and accept the next part"
-    },
-    {
-     "do": "T 199",
-     "text": "Bring the clue back to Chief Engineer Hinderweir",
-     "tip": "The chain continues into the Wetlands. Leave it for now; you go to Redridge next."
-    },
-    {
-     "do": "C 2038",
-     "tip": "The tool buckets are near the north shore just south of the dam; the Blastencapper is the furthest east."
-    },
-    {
-     "do": "T 2038",
-     "text": "Bring the tools back to Bingles Blastenheimer on the east shore"
-    },
-    {
-     "do": "xp 17 1192",
-     "dungeonsOff": true,
-     "text": "Grind Elder Mountain Boars and Black Bear Patriarchs in the hills east of the loch until level 17",
-     "tip": "Loch Modan runs out of solo quests around level 16. With dungeons on, the Hall of Thanes quests in Ironforge cover this instead.",
-     "speed": "Grind only what you are missing; Redridge's first quests start at 15-17, so a little short is fine."
+     "title": "Town stop 18, the southern guard tower (level ~16.25).",
+     "group": [
+      "T 217"
+     ],
+     "lines": [
+      "Then walk north to Thelsamar for the gryphon."
+     ]
     }
    ]
   },
@@ -511,18 +572,6 @@
    "title": "Ironforge and the Hall of Thanes",
    "routes": null,
    "steps": [
-    {
-     "do": "hs Thelsamar",
-     "text": "Hearth back to Thelsamar",
-     "speed": "If the hearth is still on cooldown, ride; do not wait for it."
-    },
-    {
-     "do": "T 94468",
-     "races": [
-      "Dwarf"
-     ],
-     "text": "Shamans: walk through the Algaz tunnel and give the Torch to Bruegs Kindleborn just past the Dun Morogh South Gate, then continue to Ironforge on foot"
-    },
     {
      "do": "fly 1572 Ironforge",
      "classes": [
@@ -537,19 +586,88 @@
      "text": "Fly from Thelsamar to Ironforge"
     },
     {
-     "do": "T 1784; A 1785; T 1785 @b",
+     "do": "T 94468",
+     "races": [
+      "Dwarf"
+     ],
+     "text": "Shamans: walk north through the Algaz tunnel and give the Torch to Bruegs Kindleborn just past the Dun Morogh South Gate, then walk west to Ironforge",
+     "tip": "Bruegs is the only Shaman stop that needs the tunnel, so Shamans walk instead of flying."
+    },
+    {
+     "title": "Town stop 19, Ironforge (level ~16.25).",
+     "group": [
+      "trainer",
+      {
+       "do": "A 2041",
+       "tip": "Speak with Shoni ends in the Dwarven District of Stormwind, right where the tram stops."
+      }
+     ]
+    },
+    {
+     "do": "A 5639",
+     "text": "Dwarf priests: High Priest Rohan in the Mystic Ward: accept Desperate Prayer (it ends in Stormwind)"
+    },
+    {
+     "do": "A 1715",
+     "text": "Warlocks: Lago Blackwrench in the Mystic Ward: accept The Slaughtered Lamb (it ends in Stormwind and leads to your Voidwalker)"
+    },
+    {
+     "do": "T 1784; A 1785; T 1785",
      "text": "Paladins: give the Dark Iron Script to Muiredon Battleforge, then report to Tiza Battleforge"
     },
     {
-     "do": "trainer",
-     "text": "Train in Ironforge",
-     "tip": "When you are done in Ironforge, take the Deeprun Tram from Tinker Town to Stormwind."
+     "do": "A 96403",
+     "at": [
+      32.2,
+      44.5
+     ],
+     "map": 1455,
+     "dungeon": {
+      "name": "Hall of Thanes",
+      "levels": [
+       13,
+       18
+      ]
+     },
+     "dungeonPart": "pickup",
+     "text": "Old Ironforge: go into the High Seat, take the left corridor into Old Ironforge and follow the lower path to the dungeon portal. Thom Filch, in front of the portal: accept Important Heirlooms",
+     "tip": "The Hall of Thanes is a new Forever dungeon for levels 13-18 under Ironforge. Its quests are worth about a level here.",
+     "tipSources": [
+      {
+       "url": "https://mobalytics.gg/wow-forever/dungeons/hall-of-thanes-dungeon-quests",
+       "label": "mobalytics: Hall of Thanes quests"
+      },
+      {
+       "url": "https://wow.gg/guides/hall-of-thanes",
+       "label": "wow.gg: Hall of Thanes"
+      }
+     ]
     },
-    "A 5639",
-    "A 1715",
     {
-     "do": "A 2041 @b",
-     "tip": "Speak with Shoni sends you to Stormwind, where the tram drops you anyway."
+     "do": "A 96394",
+     "at": [
+      32.2,
+      44.5
+     ],
+     "map": 1455,
+     "noPin": true,
+     "dungeon": {
+      "name": "Hall of Thanes",
+      "levels": [
+       13,
+       18
+      ]
+     },
+     "dungeonPart": "pickup",
+     "unverified": true,
+     "text": "Afadra Dunwall, at the top of the stairs just above Thom Filch: accept The Restless Dead",
+     "tip": "Our quest data puts Afadra at Tundra MacGrann's camp in Dun Morogh; guides agree she stands here in Old Ironforge.",
+     "tipSources": [
+      {
+       "url": "https://outof.games/realms/forever/quest/96394-the-restless-dead/",
+       "label": "Out of Games: The Restless Dead"
+      }
+     ]
     },
     {
      "do": "C 96394",
@@ -566,13 +684,7 @@
       ]
      },
      "dungeonPart": "run",
-     "text": "Run the Hall of Thanes: kill the Enraged Apparitions and Tormented Souls for The Restless Dead",
-     "tip": "The dungeon is reached from Old Ironforge below the city. Level 15 or higher is comfortable.",
-     "routes": "b",
-     "races": [
-      "Dwarf",
-      "Gnome"
-     ]
+     "text": "Hall of Thanes: kill 15 Enraged Apparitions and 10 Tormented Souls"
     },
     {
      "do": "C 96403",
@@ -589,12 +701,7 @@
       ]
      },
      "dungeonPart": "run",
-     "text": "Loot 8 Dwarven Heirlooms in the Hall of Thanes",
-     "routes": "b",
-     "races": [
-      "Dwarf",
-      "Gnome"
-     ]
+     "text": "Hall of Thanes: loot 8 Dwarven Heirlooms"
     },
     {
      "do": "A 96395; C 96395; T 96395",
@@ -611,12 +718,7 @@
       ]
      },
      "dungeonPart": "run",
-     "text": "Talk to the Ghostly Attendant inside, put Faldrim Anvilmar to rest and report back to the Attendant",
-     "routes": "b",
-     "races": [
-      "Dwarf",
-      "Gnome"
-     ]
+     "text": "Hall of Thanes: talk to the Ghostly Attendant, put Faldrim Anvilmar to rest and report back"
     },
     {
      "do": "C 96393",
@@ -633,12 +735,7 @@
       ]
      },
      "dungeonPart": "run",
-     "text": "Kill Durgen Dirgehammer, the last boss, for his head",
-     "routes": "b",
-     "races": [
-      "Dwarf",
-      "Gnome"
-     ]
+     "text": "Hall of Thanes: kill Durgen Dirgehammer, the last boss, for his head (only if you have Old Ironforge Incursion)"
     },
     {
      "do": "A 98423",
@@ -655,13 +752,8 @@
       ]
      },
      "dungeonPart": "run",
-     "text": "Read the Treaty of Understanding tablet in the last vault to start the quest",
-     "tip": "Everyone has to loot the tablet themselves; it cannot be shared.",
-     "routes": "b",
-     "races": [
-      "Dwarf",
-      "Gnome"
-     ]
+     "text": "Hall of Thanes: loot the Treaty of Understanding tablet in the last vault to start the quest",
+     "tip": "Everyone loots their own tablet; it cannot be shared."
     },
     {
      "do": "T 96403",
@@ -673,11 +765,26 @@
       ]
      },
      "dungeonPart": "turnin",
-     "routes": "b",
-     "races": [
-      "Dwarf",
-      "Gnome"
-     ]
+     "text": "Thom Filch, by the portal: turn in Important Heirlooms"
+    },
+    {
+     "do": "T 96394",
+     "at": [
+      32.2,
+      44.5
+     ],
+     "map": 1455,
+     "noPin": true,
+     "dungeon": {
+      "name": "Hall of Thanes",
+      "levels": [
+       13,
+       18
+      ]
+     },
+     "dungeonPart": "turnin",
+     "unverified": true,
+     "text": "Afadra Dunwall, above Thom Filch: turn in The Restless Dead"
     },
     {
      "do": "T 96393; T 98423",
@@ -689,54 +796,23 @@
       ]
      },
      "dungeonPart": "turnin",
-     "text": "Bring Durgen's head and the Treaty to King Magni Bronzebeard in the High Seat",
-     "routes": "b",
-     "races": [
-      "Dwarf",
-      "Gnome"
+     "text": "King Magni Bronzebeard (the High Seat): turn in Durgen's head and the Treaty of Understanding"
+    },
+    {
+     "title": "Town stop 20, Deeprun Tram to Stormwind (level ~16.25).",
+     "group": [
+      {
+       "do": "T 1338",
+       "text": "Ride the Deeprun Tram from Tinker Town to Stormwind. Furen Longbeard (Dwarven District, by the tram): turn in Stormpike's Order"
+      },
+      {
+       "do": "T 2041",
+       "text": "Shoni the Shilent (Dwarven District): turn in Speak with Shoni"
+      }
+     ],
+     "lines": [
+      "You are in Stormwind: the next guide starts here."
      ]
-    },
-    {
-     "do": "T 96394",
-     "dungeon": {
-      "name": "Hall of Thanes",
-      "levels": [
-       13,
-       18
-      ]
-     },
-     "dungeonPart": "turnin",
-     "tip": "Afadra waits at the camp west of Kharanos. It is a walk, so skip it if you are in a hurry to reach Redridge.",
-     "routes": "b",
-     "races": [
-      "Dwarf",
-      "Gnome"
-     ]
-    }
-   ]
-  },
-  {
-   "file": "10-stormwind.json",
-   "title": "Stormwind",
-   "routes": null,
-   "steps": [
-    {
-     "do": "T 1338",
-     "text": "Ride the Deeprun Tram to Stormwind and deliver Stormpike's Order to Furen Longbeard in the Dwarven District"
-    },
-    {
-     "do": "T 2041 @b",
-     "text": "Turn in Speak with Shoni to Shoni the Shilent in the Dwarven District",
-     "tip": "Her follow-up is a Gnomeregan quest for later."
-    },
-    {
-     "do": "T 5639",
-     "text": "Priests: turn in Desperate Prayer to High Priestess Laurena in the Cathedral of Light"
-    },
-    {
-     "do": "T 1715",
-     "text": "Warlocks: turn in The Slaughtered Lamb to Gakin the Darkbinder in the Mage Quarter",
-     "tip": "Gakin's next quest, Surena Caledon, gets you the Voidwalker in Elwynn Forest."
     }
    ]
   }

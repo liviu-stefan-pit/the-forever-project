@@ -2,16 +2,21 @@
 
 | Pack | Quest / item | Doubt | What the route does |
 |---|---|---|---|
-| zephras-isle-alliance | 92553 | Objectives list Westfall and Darkshore mobs | Left out |
-| zephras-isle-alliance | 97968 Camping 101: Herbalism | Turn-in is Halassa in Shen'dar (matches the 16 Nov hotfix), but the objective text still names Syriel in Valanaar | Left out |
-| zephras-isle-alliance | 93161 / 97029 hilt chain | No XP value in the data | Left out |
-| zephras-isle-alliance | 92551, 93949, 94486, 94487 | Objective counts are 1 in the data; the text says 10, 8, 20 and 10 | Text counts used |
-| zephras-isle-alliance | 92516 | Asks for 8 Matriarchs, but only 2 spawn in the data | Kept; check in game |
-| zephras-isle-alliance | Rohashi Spires portal, Lorthuna | Coordinates copied from the Horde pack; not in the Alliance data | `at` override |
+| zephras-isle-alliance | 92553 Restocking the Larders | Resolved: QuestieDB reuses classic item ids (6889, 5469) and lists Westfall/Darkshore drops. Our Horde playtest (tpf-db) got 3 Small Eggs + 8 Strider Meat from Galestriders (npc 251661, level 5-6) at 36-39, 42-47 in the Shen'dar highlands, 410 XP at 7 | Kept, with `at` 39.4, 42.6 next to the Prideclaws (step 082) |
+| zephras-isle-alliance | 97968 Camping 101: Herbalism | Turn-in is Halassa Fernbreeze in Shen'dar (43.0, 43.5), but the objective text still names Syriel Nightrain in Valanaar. No 16 Nov hotfix line for it was found (the 16 Nov notes cover the Fishing Rack), so the date is reported only | Profession tip on Shen'dar town stop 1 names Halassa; not a route action |
+| zephras-isle-alliance | 93161 / 97029 hilt chain | No XP value in either database; never seen in the Horde log | Left out; check XP and reward in game |
+| zephras-isle-alliance | 92551, 93949, 94486, 94487 | Resolved: the Horde playtest (tpf-db) shows 10, 8, 20 and 10, as the text says; adb already uses them. For 93949 only Skyhopper npc 251727 counts | Text counts used |
+| zephras-isle-alliance | 92516 | Resolved: the playtest shows 8 Youths, 6 Protectors and **1** Matriarch (35.5, 54.2); the "8 Matriarchs" was a catalog artefact | Kept, 1 Matriarch |
+| zephras-isle-alliance | 93160 The Forest's Bounty | Count is 1 in our data; the text says 8 (Zephyrseed Cones) | Text count in the step |
+| zephras-isle-alliance | 94413 A Magical Affront | Windshaper Novice Seer spawns cluster at 39, 47 (west); not seen in play | Killed in the west field step 082; check in game |
+| zephras-isle-alliance | 92834 Avenged Tenfold | Charm drop rate unknown; data lists Stormchasers/Footsoldiers (Shadowgale) and Guardians/Spiritcallers (shrine) | Done in the Shadowgale camp step; shrine named as the fallback |
+| zephras-isle-alliance | 94947 Welcome to Azeroth | No prerequisite in our data, so it should be offered without the Finale (94946) | Route skips the Finale and takes it; check in game |
+| zephras-isle-alliance | Rohashi Spires portal, Lorthuna; Valanaar skycutter dock; Skyborne portal landing in Stormwind | Not in the Alliance data: Rohashi coordinates copied from the Horde pack; no dock or landing coordinates | Finale optional with `at` overrides; the skycutter is a text line; dock unverified |
+| zephras-isle-alliance | Walk XP for friendly "kill" objectives | The builder's walk gives kill XP for talk objectives on friendly NPCs (Rathiril L20, Elaadrin L9999 …). On this pack that is about 0.6 of a level: without it the walk reaches the Sanctum at 13.4-13.6 instead of 14.0-14.3 | Reported to the lead; the Sanctum step has an `xp 14` top-off |
 | darkshore-12-17 | 6001 Lunaclaw | No spawn in the data; Moonkin Stone position set by hand (43.4, 45.8) | Step marked unverified |
-| darkshore-12-17 | 272 Trial of the Sea Lion | Pendant listed at the Moonglade shrine | Aquatic Form chain left out |
+| darkshore-12-16 | 272 Trial of the Sea Lion | Not a doubt any more: the item at the Moonglade shrine is the joined pendant (15885). The two halves come from Strange Lockboxes: Half Pendant of Aquatic Agility at Darkshore 48.9, 11.3 (object 177792, north coast among level 19-20 naga) and Half Pendant of Aquatic Endurance at Westfall 17.9, 33.2 (object 177790); the Barrens and Silverpine boxes are the Horde ones. Check both boxes in game | Chain (26 → 29 → 272 → 5061, level 16) left out of Darkshore (north-coast spike); tip on the druid Cure Poison step names it as a later errand. Candidate for an optional druid block in redridge-16-20 (Westfall half is near Stormwind) |
 | darkshore-12-17 | 984, 1693 | No objectives in the data | Kept as talk/turn-in steps |
-| darkshore-12-17 | 98067 Eyes of the Sentinels | Level-60 kill credits | Left out |
+| teldrassil-1-12 | 98067 Eyes of the Sentinels | The four level-60 "Credit" objectives (270418-270421) are invisible placement credits for the Sentinel Owls, not kills: Cenarion Enclave 33.4, 16.8; bank 41.0, 43.6; Craftsmen's Terrace inn 66.5, 15.4; city gate 89.1, 34.8 (Darnassus). Where exactly the owl is used at each spot is unverified | Kept, optional, on the Darnassus visits (accept at the temple in segment 06, owls and turn-in in segment 07, `noPin`) |
 | darkshore-12-17 | Auberdine → Stormwind boat | Forever route reported by third-party sites only; dock position is a guess | Step marked unverified |
 | dunmorogh-1-12 | 79365 With Wind Beneath Your Wings | Reported bugged (level 100 requirement) | See plan |
 | elwynn-1-12 | 2998 Tome of Divinity | Paladin chain continues in Stormwind | Tip only, not a step |

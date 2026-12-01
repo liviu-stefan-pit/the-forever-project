@@ -616,7 +616,9 @@ def kill_estimate(qid: int, objective: int, plevel: int) -> int:
     if objective > len(os_):
         return 0
     o = os_[objective - 1]
-    npcs = [eid for kind, eid in o["src"] if kind == "npc"]
+    # talk / escort credit on friendly NPCs (friendly "A" or "AH" in the data) gives no kill XP
+    npcs = [eid for kind, eid in o["src"] if kind == "npc"
+            and "A" not in str((adb.db()["npcs"].get(eid) or {}).get("friendly") or "")]
     if not npcs:
         return 0
     kills = o["count"] if o["kind"] == "kill" else math.ceil(o["count"] * 1.6)

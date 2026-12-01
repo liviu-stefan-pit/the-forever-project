@@ -1,6 +1,6 @@
 {
  "id": "redridge-16-20",
- "title": "Redridge Mountains 17-20 (Alliance)",
+ "title": "Stormwind and Redridge Mountains 16-20 (Alliance)",
  "levels": [
   16,
   20
@@ -12,6 +12,12 @@
   "NightElf",
   "Skyborne"
  ],
+ "starts": [
+  "elwynn-1-12",
+  "dunmorogh-1-12",
+  "teldrassil-1-12",
+  "zephras-isle-alliance"
+ ],
  "maps": [
   1433,
   1453,
@@ -19,111 +25,200 @@
  ],
  "enterLevel": 16,
  "after": {
-  "Human": [
+  "elwynn-1-12": [
    "elwynn-1-12",
    "westfall-12-16"
   ],
-  "Skyborne": [
+  "zephras-isle-alliance": [
    "zephras-isle-alliance",
    "westfall-12-16"
   ],
-  "Dwarf": [
+  "dunmorogh-1-12": [
    "dunmorogh-1-12",
    "lochmodan-12-16"
   ],
-  "Gnome": [
-   "dunmorogh-1-12",
-   "lochmodan-12-16"
-  ],
-  "NightElf": [
+  "teldrassil-1-12": [
    "teldrassil-1-12",
    "darkshore-12-16"
   ]
  },
+ "carry": [
+  93963,
+  1699
+ ],
  "segments": [
   {
-   "file": "01-road-to-lakeshire.json",
-   "title": "Stormwind to Lakeshire",
+   "file": "01-stormwind.json",
+   "title": "Stormwind",
    "steps": [
     {
-     "do": "fp 352",
-     "text": "Learn the Stormwind flight path from Dungar Longdrink if you don't have it yet",
-     "tip": "Dwarves and Gnomes arrive on the Deeprun Tram, Night Elves on the Auberdine boat. You need this flight path later in the pack. Skyborne on the balanced route: Exploring the Alliance stays in your log; finish the capital tour whenever you pass through Ironforge and Darnassus."
+     "title": "Town stop 1, Stormwind (level ~16).",
+     "id": "stormwind-stop-1",
+     "group": [
+      {
+       "do": "fp 352",
+       "text": "Dungar Longdrink (Stormwind City, 71.3, 72.2): learn the Stormwind flight path if you don't have it."
+      },
+      {
+       "do": "trainer",
+       "text": "Your class trainer in Stormwind: train level 16 spells."
+      },
+      "A 97234",
+      "A 97220",
+      "T 97234; A 97237",
+      {
+       "do": "C 97237",
+       "text": "Royal Library, next to Donyal (76, 30): take the four books off the shelves (Field Accounts of Horde Razings, Trollbane Conquests, The Forsaken Ally, Cycles of Morality)."
+      },
+      "T 97237",
+      "T 97220; A 97222",
+      {
+       "do": "C 97222",
+       "text": "Up the stairs in Trias' shop (66.5, 74.8): leave the shipment at the Gatehouse Door."
+      },
+      "T 97222"
+     ],
+     "lines": [
+      "Leave by the main gate and take the Elwynn road east (Goldshire, Eastvale, Three Corners) into Redridge."
+     ],
+     "tip": [
+      "Reading Room, Shelf Picked, Philmor's Favor and Gatehouse Goods are new in Forever: about 2,200 XP without leaving the city."
+     ],
+     "minutes": 12
     },
     {
-     "do": "A 244",
-     "text": "Take the road east through Elwynn into Redridge. Accept Encroaching Gnolls from Guard Parker at the bridge",
-     "tip": "Follow the road from Goldshire east past Stone Cairn Lake; Guard Parker stands where it crosses into Redridge."
+     "do": "A 168; A 167",
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "pickup",
+     "tip": "Collecting Memories and Oh Brother are Deadmines quests; you run the dungeon on the Stormwind errand later in this guide."
     },
     {
-     "do": "T 244; A 246; A 98407",
-     "tip": "Show of Force is new in Forever. Its Spiked Collars drop from the thrashers right next to the mongrels."
+     "do": "A 2040",
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "pickup"
     },
     {
-     "do": "fp 931",
-     "speed": "Grab the flight path now; the Stormwind errand later is a flight, not a walk."
+     "do": "A 2281",
+     "tip": "Renzik sends you to Lucius in Lakeshire; his lockbox job is at Alther's Mill later in this guide."
     }
    ]
   },
   {
-   "file": "02-lakeshire.json",
-   "title": "Lakeshire",
+   "file": "02-road-to-lakeshire.json",
+   "title": "The road to Lakeshire",
    "steps": [
-    "home 6727",
     {
-     "do": "A 129",
-     "tip": "A Free Lunch goes back to Guard Parker; you pass him on the gnoll loop, so it costs almost nothing."
+     "title": "Town stop 2, Guard Parker at Three Corners (level ~16).",
+     "id": "parker-stop",
+     "group": [
+      "A 244"
+     ],
+     "lines": [
+      "He stands where the Elwynn road meets the Duskwood road. Follow the road north-east to Lakeshire."
+     ]
     },
-    "A 3741",
-    "A 125",
     {
-     "do": "A 92",
-     "tip": "Keep the goulash objectives in mind all pack: snouts by the lake, condors east of it, spider meat in the southwest."
+     "title": "Town stop 3, Lakeshire bridge (level ~16).",
+     "id": "lakeshire-bridge",
+     "group": [
+      "T 244; A 246; A 98407",
+      {
+       "do": "fp 931",
+       "text": "Ariena Stormfeather (Redridge Mountains, 25.5, 59.4): Lakeshire flight path."
+      }
+     ],
+     "tip": "Show of Force is new in Forever. Its Spiked Collars drop from the Redridge Thrashers next to the mongrels."
     },
-    "A 118",
     {
-     "do": "A 120",
-     "tip": "Messenger to Stormwind pairs with The Price of Shoes: one flight covers both."
+     "title": "Town stop 4, Lakeshire (level ~16.2).",
+     "id": "lakeshire-stop-1",
+     "group": [
+      {
+       "do": "home 6727",
+       "text": "Innkeeper Brianna (Redridge Mountains, 21.9, 44.8): set your hearthstone in Lakeshire."
+      },
+      "A 129",
+      "A 3741",
+      "A 125",
+      "A 92",
+      "A 118",
+      "A 120",
+      "A 127"
+     ],
+     "lines": [
+      "Keep the goulash parts in mind all guide: snouts by the south shore, condors east of the lake, spider meat south-west."
+     ]
     },
-    "A 127",
     {
-     "do": "C 3741",
-     "text": "Dig in the Glinting Mud along the shore by the dock for Hilary's Necklace",
-     "tip": "Several mud piles spawn along the water east of the dock; check them all, only one holds the necklace."
+     "do": "T 2281; A 2282; A 2358",
+     "tip": "Horns of Nez'ra drop from any Blackrock orc: they come with the Blackrock trip at the end."
+    },
+    {
+     "title": "Field trip, Lakeshire shore (level ~16.3).",
+     "id": "glinting-mud",
+     "group": [
+      {
+       "do": "C 3741",
+       "text": "Glinting Mud piles along the shore west of the dock (17-21, 53-55): dig them until Hilary's Necklace turns up."
+      }
+     ]
     }
    ]
   },
   {
    "file": "03-southwest-loop.json",
-   "title": "Gnolls of the southwest",
+   "title": "Gnolls south of Lakeshire",
    "steps": [
     {
-     "do": "C 246.1",
-     "tip": "Mongrels roam the hills south of the Lakeshire bridge; pull them one at a time."
+     "title": "Field trip, the hills south of Lakeshire (level ~16.5).",
+     "id": "southwest-loop",
+     "group": [
+      {
+       "do": "C 246",
+       "text": "Redridge Mongrels (15-16) and Poachers (16-17) in the hills south of the bridge: 10 and 6."
+      },
+      {
+       "do": "C 98407",
+       "text": "Redridge Thrashers (14) around the same hills: 5 Spiked Collars."
+      },
+      {
+       "do": "C 92.3",
+       "text": "Tarantulas (15-16) south of the Three Corners road: 5 Crisp Spider Meat."
+      },
+      {
+       "do": "xp 16 423 4800",
+       "text": "Keep killing Mongrels and Poachers on the way back until about 16.7 (about 38 kills)."
+      }
+     ],
+     "tip": "Poachers stand in pairs; pull with line of sight."
     },
     {
-     "do": "C 246.2",
-     "speed": "Poachers stand in pairs by their camps; use line of sight to split them."
+     "title": "Town stop 5, Guard Parker (level ~17).",
+     "id": "parker-stop-2",
+     "group": [
+      "T 129; A 130"
+     ]
     },
     {
-     "do": "C 98407"
-    },
-    {
-     "do": "T 129; A 130"
-    },
-    {
-     "do": "C 92.3",
-     "text": "Kill Tarantulas south of the Three Corners road for Crisp Spider Meat",
-     "speed": "Only if Tarantulas are on your path; the Greater Tarantulas at Alther's Mill drop the same meat later."
-    },
-    {
-     "do": "T 246; T 98407"
-    },
-    {
-     "do": "T 130; A 131"
-    },
-    {
-     "do": "T 131"
+     "title": "Town stop 6, Lakeshire (level ~17.2).",
+     "id": "lakeshire-stop-2",
+     "group": [
+      "T 246; T 98407",
+      "T 130; A 131",
+      "T 131"
+     ]
     }
    ]
   },
@@ -132,68 +227,136 @@
    "title": "Lake Everstill",
    "steps": [
     {
-     "do": "C 125",
-     "text": "Swim to the Sunken Chest on the lake bed and take Oslow's Toolbox",
-     "tip": "The chest sits deep; take a breath at the surface first if a murloc chases you down."
+     "title": "Field trip, Lake Everstill (level ~17.3).",
+     "id": "lake-everstill",
+     "group": [
+      {
+       "do": "C 125",
+       "text": "Sunken Chest on the lake bed (36.4, 54.7): Oslow's Toolbox. Breathe at the surface first."
+      },
+      {
+       "do": "C 92.1",
+       "text": "Great Goretusks (16) on the south shore: 5 Great Goretusk Snouts."
+      },
+      {
+       "do": "C 127",
+       "text": "Murlocs (16-19) along the east shore: 10 Spotted Sunfish. They flee at low health and bring friends."
+      },
+      {
+       "do": "C 92.2",
+       "text": "Dire Condors (18-19) in the hills east of the lake: 5 Tough Condor Meat."
+      },
+      {
+       "do": "xp 17 422 5400",
+       "text": "Murloc Flesheaters (18-19) on the east shore: kill until about 17.4 (about 40 kills)."
+      }
+     ]
     },
     {
-     "do": "C 92.1",
-     "text": "Kill Great Goretusks on the south shore for 5 Great Goretusk Snouts"
-    },
-    {
-     "do": "C 127",
-     "text": "Kill murlocs along the east shore of the lake for 10 Spotted Sunfish",
-     "speed": "Pull murlocs to the shore edge; they run when hurt and bring friends."
-    },
-    {
-     "do": "C 92.2",
-     "text": "Kill Dire Condors in the hills east of the lake for 5 Tough Condor Meat"
-    },
-    {
-     "do": "T 3741",
-     "text": "Back in Lakeshire, turn in Hilary's Necklace to Hilary on the dock"
-    },
-    {
-     "do": "T 125; A 89"
-    },
-    {
-     "do": "T 127"
-    },
-    {
-     "do": "T 92",
-     "speed": "If one goulash part is missing, finish it at Alther's Mill and hand in later."
+     "title": "Town stop 7, Lakeshire (level ~18).",
+     "id": "lakeshire-stop-3",
+     "group": [
+      "T 3741",
+      "T 125; A 89",
+      "T 127",
+      "T 92"
+     ]
     }
    ]
   },
   {
-   "file": "05-stormwind-errands.json",
-   "title": "Stormwind and Goldshire errand",
+   "file": "05-stormwind-errand.json",
+   "title": "Stormwind errand and the Deadmines",
    "steps": [
     {
      "do": "fly 931 Stormwind",
-     "speed": "Use the flight time to set up talents or bags."
+     "text": "Fly Lakeshire → Stormwind (Ariena Stormfeather)."
     },
     {
-     "do": "T 120; A 121"
+     "title": "Town stop 8, Stormwind (level ~18.2).",
+     "id": "stormwind-stop-2",
+     "group": [
+      "T 120; A 121"
+     ]
     },
     {
-     "do": "T 118; A 119",
-     "text": "Walk out to Goldshire. Turn in The Price of Shoes to Smith Argus and accept Return to Verner"
+     "title": "Dungeon: The Deadmines (level 17-26).",
+     "id": "deadmines-run",
+     "group": [
+      {
+       "do": "C 168",
+       "text": "Skeletal and undead miners in the first tunnels: 4 Miners' Union Cards."
+      },
+      {
+       "do": "C 167",
+       "text": "Foreman Thistlenettle (20): his Explorers' League Badge."
+      },
+      {
+       "do": "C 2040",
+       "text": "Sneed's Shredder (20): the Gnoam Sprecklesprocket.",
+       "at": [
+        42.2,
+        82.6
+       ],
+       "map": 1436
+      }
+     ],
+     "lines": [
+      "The entrance is in Moonbrook, Westfall: walk out of Stormwind through Goldshire, or fly to Sentinel Hill if you have it."
+     ],
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "run",
+     "tip": "Dungeon kill XP in Forever is 60% of Classic, and nobody in the party gets kill XP from a mob more than 12 levels below the highest member."
+    },
+    {
+     "do": "T 168; T 167",
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "turnin"
+    },
+    {
+     "do": "T 2040",
+     "dungeon": {
+      "name": "The Deadmines",
+      "levels": [
+       17,
+       26
+      ]
+     },
+     "dungeonPart": "turnin"
+    },
+    {
+     "title": "Town stop 9, Goldshire (level ~18.3).",
+     "id": "goldshire-stop",
+     "group": [
+      "T 118; A 119"
+     ],
+     "lines": [
+      "Walk out of the main gate to Goldshire, then hearth to Lakeshire."
+     ]
     },
     {
      "do": "hs Lakeshire",
-     "tip": "Hearth back; it is set in Lakeshire."
+     "text": "Hearth to Lakeshire."
     },
     {
-     "do": "T 121"
-    },
-    {
-     "do": "T 119; A 122; A 124"
-    },
-    {
-     "do": "A 20; A 98387 @b",
-     "text": "Accept Blackrock Menace and Blackrock Blockade from Marshal Marris",
-     "tip": "Battleworn Axes drop from the orcs just east of Alther's Mill. The Blockade camp is in the far southeast; balanced only."
+     "title": "Town stop 10, Lakeshire (level ~18.5).",
+     "id": "lakeshire-stop-4",
+     "group": [
+      "T 121",
+      "T 119; A 122; A 124"
+     ]
     }
    ]
   },
@@ -202,96 +365,127 @@
    "title": "Northern gnolls and Alther's Mill",
    "steps": [
     {
-     "do": "C 124; C 89",
-     "text": "North of Lakeshire, kill Redridge Brutes and Mystics; collect 5 Iron Pikes and 5 Iron Rivets from the gnolls",
-     "at": [
-      24.0,
-      31.5
+     "title": "Field trip, the gnolls north of Lakeshire (level ~18.6).",
+     "id": "northern-gnolls",
+     "group": [
+      {
+       "do": "C 124; C 89",
+       "text": "Redridge Brutes (17-18) and Mystics (18-19) north of the lake: 10 and 8. Iron Pikes and Iron Rivets (5 each) drop from the same gnolls.",
+       "at": [
+        24.0,
+        31.5
+       ],
+       "map": 1433
+      },
+      {
+       "do": "xp 17 426 5400",
+       "text": "Stay on the Brutes and Mystics until about 18.3 (about 40 kills)."
+      }
      ],
-     "map": 1433,
-     "tip": "Both quests use the same gnoll camp, so do them together.",
-     "speed": "Mystics heal; kill them first."
+     "tip": "Redridge Bashers (19-20) stand deeper in the camp: stay at its southern edge. Skip Howling in the Hills (Yowler is 25)."
     },
     {
-     "do": "T 124",
-     "speed": "Skip Howling in the Hills (Yowler is level 25)."
+     "title": "Town stop 11, Lakeshire (level ~19.2).",
+     "id": "lakeshire-stop-5",
+     "group": [
+      "T 124",
+      "T 89; A 98386",
+      "A 20; A 98387"
+     ]
     },
     {
-     "do": "T 89; A 98386"
+     "title": "Field trip, Alther's Mill and the Blackrock camps (level ~19.3).",
+     "id": "althers-mill",
+     "group": [
+      {
+       "do": "C 98386",
+       "text": "Alther's Mill: 12 Greater Tarantulas (18-20) and 6 Tarantula Eggs."
+      },
+      {
+       "do": "xp 18 271898 5400",
+       "text": "Stay at the mill and kill tarantulas until about 18.9 (about 40 kills)."
+      },
+      {
+       "do": "C 20",
+       "text": "Blackrock Outrunners and Grunts (19-21) east of the mill: 10 Battleworn Axes."
+      },
+      {
+       "do": "C 122",
+       "text": "Black Dragon Whelps (17-18) south of the lake: 6 Underbelly Whelp Scales."
+      },
+      {
+       "do": "xp 18 441 3600",
+       "text": "Stay on the whelps until about 19.2 (about 30 kills)."
+      },
+      {
+       "do": "C 98387",
+       "text": "The south-east Blackrock camp (63-72, 67-81): 8 Stolen Weapons from the racks and 10 Blackrock Supplies from the barrels and meat."
+      },
+      {
+       "do": "xp 18 485 5900",
+       "text": "Blackrock Outrunners and Grunts (19-21) around the camp: kill until about 19.5 (about 40 kills)."
+      }
+     ],
+     "tip": [
+      "Alther's Mill and Blackrock Blockade are new in Forever.",
+      "Dro'zem the Blasphemous (23) walks the road past the mill and the camp: keep out of his way."
+     ]
     },
     {
-     "do": "C 98386",
-     "text": "At Alther's Mill, kill 12 Greater Tarantulas and destroy 6 Tarantula Eggs",
-     "tip": "New in Forever. The mill area is packed with spiders, so move through it slowly."
+     "do": "C 2282",
+     "text": "Lucius's Lockbox in Alther's Mill (47.0, 44.7): take the Token of Thievery."
     },
     {
-     "do": "C 20 @b",
-     "text": "Kill Blackrock Renegades east of Alther's Mill for 10 Battleworn Axes",
-     "tip": "Renegades are level 21-22: pull singles from the camp edge."
-    },
-    {
-     "do": "C 122",
-     "text": "Kill Black Dragon Whelps south of the lake for 6 Underbelly Whelp Scales",
-     "speed": "Whelps sit in groups; burn one, then line of sight the rest."
-    },
-    {
-     "do": "C 98387 @b",
-     "text": "In the southeast orc camp, loot 8 Stolen Weapons from the weapon racks and 10 Blackrock Supplies",
-     "tip": "New in Forever. The racks and supply piles are objects; loot them between pulls and avoid the camp centre."
-    },
-    {
-     "do": "T 98386"
-    },
-    {
-     "do": "T 122"
-    },
-    {
-     "do": "T 20 @b"
-    },
-    "T 98387 @b"
+     "do": "C 2358",
+     "text": "Keep the Horns of Nez'ra that the Blackrock orcs drop."
+    }
    ]
   },
   {
-   "file": "07-wrapup.json",
-   "title": "Finish to 20",
+   "file": "07-finish.json",
+   "title": "Finish at 20",
    "steps": [
     {
-     "do": "A 34 @b",
-     "optional": true,
-     "tip": "Bellygrub is a level 24 boar west of Lakeshire. Skip it below 20 unless you have a partner or a strong pet."
+     "do": "T 2282; T 2358"
     },
     {
-     "do": "C 34 @b",
-     "optional": true
+     "title": "Town stop 12, Lakeshire (level ~19.5).",
+     "id": "lakeshire-stop-6",
+     "group": [
+      "T 98386",
+      "T 122",
+      "T 20; T 98387"
+     ],
+     "tip": "Marshal Marris now offers Shadow Magic and Tharil'zun: leave them for your next Redridge visit (Shadowcasters 22-23, Tharil'zun is an elite)."
     },
     {
-     "do": "T 34 @b",
-     "optional": true
+     "do": "xp 20 426",
+     "text": [
+      "Redridge Brutes and Mystics (17-19) at the gnoll camp north of Lakeshire: kill until level 20 (about 30 kills)."
+     ]
     },
     {
-     "do": "xp 20 422 @s",
-     "text": "Grind murlocs on the east shore of Lake Everstill to level 20",
-     "speed": "Murlocs on the east shore are the densest camp near Lakeshire. Grind them to 20, then head to Duskwood or Wetlands for 20-30."
+     "do": "A 1699",
+     "tip": "The Rethban ore comes from the Blackrock cave in Redridge: do it on your next visit."
     },
     {
-     "do": "xp 20 422 @b",
-     "text": "If you are not yet 20, grind murlocs on the east shore of Lake Everstill",
-     "tip": "Once you are 20, Murloc Poachers from Dockmaster Baren uses the same murlocs."
-    },
-    {
-     "do": "A 150 @b"
-    },
-    {
-     "do": "C 150 @b"
-    },
-    {
-     "do": "T 150 @b",
-     "tip": "Next for 20-30: Duskwood (walk west through Three Corners to Darkshire) or Wetlands via Menethil Harbor."
+     "title": "Town stop 13, Lakeshire (level 20).",
+     "id": "lakeshire-stop-final",
+     "group": [
+      {
+       "do": "npc 6727",
+       "text": "Innkeeper Brianna (Redridge Mountains, 21.9, 44.8): your hearthstone is already set here."
+      },
+      {
+       "do": "trainer",
+       "text": "Train level 20 at your class trainer (Stormwind is one flight away)."
+      }
+     ],
+     "lines": [
+      "You have the Stormwind and Lakeshire flight paths. Redridge's level 21-25 quests and Duskwood come next."
+     ]
     }
    ]
   }
- ],
- "carry": [
-  93963
  ]
 }
