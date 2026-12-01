@@ -97,12 +97,25 @@ function AdventureLog.on(event, handler, unit)
     end
 end
 
+-- The arguments of the event being handled, for record(), which copies what it keeps. One table for every event:
+-- UNIT_HEALTH and the nameplate events come many times a second, and a table each was garbage for nothing.
+local rawNow = { n = 0 }
+
 frame:SetScript("OnEvent", function(_, event, ...)
     local list = handlers[event]
     if not list then
         return
     end
-    AdventureLog.currentRaw = { n = select("#", ...) + 1, event, ... }
+    local n = select("#", ...) + 1
+    rawNow[1] = event
+    for i = 2, n do
+        rawNow[i] = (select(i - 1, ...))
+    end
+    for i = n + 1, rawNow.n do
+        rawNow[i] = nil
+    end
+    rawNow.n = n
+    AdventureLog.currentRaw = rawNow
     for i = 1, #list do
         local ok, err = pcall(list[i], event, ...)
         if not ok and AdventureLog.lastHandlerErr == nil then

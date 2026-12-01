@@ -155,6 +155,7 @@ end
 
 -- Show --------------------------------------------------------------------------------------
 
+local shownName -- the arrow's words for the task on show
 local function show(t)
     local old = now
     now, held = t, nil
@@ -163,7 +164,10 @@ local function show(t)
         for _, a in ipairs(t[ACTIONS]) do
             if a[1] == "X" then G.shownXP, G.sawXP = true, read(UnitXP, "player") end
         end
-        Arrow.point(t[MAP], t[X], t[Y], L.name(t), t)
+        -- The same task again, which is what most updates end in: its name is known, and asking for it would compile
+        -- the rare code (Plan.lua) for nothing.
+        if t ~= old or not shownName then shownName = L.name(t) end
+        Arrow.point(t[MAP], t[X], t[Y], shownName, t)
     elseif old then
         Arrow.clear()
     end
