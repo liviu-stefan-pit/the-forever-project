@@ -309,7 +309,7 @@ NS.packs["horde-40-60-09-wrapup"] = function()
       {"h4060:silithus:t8318", 5, 1, 1451, 51.63, 38.5, {{"A", 8282}}, "Noggle Ficklespragg (51.6, 38.5): accept Noggle's Lost Satchel.", D[8], nil, 60},
       {"horde-40-60-09-wrapup:c8282", 1, 2, 1451, 44.6, 91.4, {{"C", 8282}}, "Noggle's Lost Satchel: it lies at 44.6, 91.4. Deathclasp (59, elite) walks close by at 45.1, 92.3: wait until he is away. Rock Stalkers (57-59) on the way.", nil, nil, 60},
       {"horde-40-60-09-wrapup:c8282", 2, 3, 1451, 45, 82, A[1], "On the way back: Rock Stalkers (57-59), 27-47, 70-86.", nil, nil, 60},
-      {"h4060:silithus:t8285", 1, 1, 1451, 67.19, 69.76, {{"T", 8285}}, "Town stop 71, Hermit Ortell (level ~60.0):\nHermit Ortell (67.2, 69.8): turn in The Deserter. The Twilight Lexicon is the optional step after this one. Hearth to Cenarion Hold.", nil, nil, 60},
+      {"h4060:silithus:t8285", 1, 1, 1451, 67.19, 69.76, {{"T", 8285}}, "Town stop 71, Hermit Ortell (level ~60.0):\nHermit Ortell (67.2, 69.8): turn in The Deserter. The Twilight Lexicon is the optional step after this one. Without it, hearth to Cenarion Hold.", nil, nil, 60},
       {"h4060:silithus:a8279", 1, 1, 1451, 67.19, 69.76, {{"A", 8279}}, "Hermit Ortell (67.2, 69.8): accept The Twilight Lexicon.", nil, nil, 60},
       {"h4060:silithus:a8279", 2, 2, 1451, 26.4, 36.6, {{"C", 8279}}, "The Twilight Lexicon: Keeper Mayna (60) at 26.4, 36.6, Exeter (60) at 16.1, 86.4, Havunth (60) at 40.9, 42.2.", D[1], nil, 60},
       {"h4060:silithus:a8279", 3, 1, 1451, 67.19, 69.76, {{"T", 8279}, {"A", 8287}, {"A", 8323}}, "Hermit Ortell (67.2, 69.8): turn in The Twilight Lexicon. Accept A Terrible Purpose, True Believers.", D[4], nil, 60},

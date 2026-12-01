@@ -10,11 +10,12 @@ NS.packs["horde-40-60-05-ungoro-felwood"] = function()
   return {
     id = "horde-40-60-05-ungoro-felwood", title = "Searing Gorge & Un'Goro", levels = {49, 50},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
-    npcs = " n2491t580 n2501t2874 n1443t1444 o173265a4449t4449 o179827a7728a7729 n14627a7723a7724a7727t7723t7724t7727 n8479a3441t3441a3442t3442a3443t3443a3452t3452a3453t3453a3454a3462 n9544a4136t4136 n9536a4123t4123 n9084a3906t3906a3907t3907 o164867a4081 n9078a4134a7201t7201t4134 n9081a3981 n9020t3981a3982t3982 n9077t4081t4082 o164868a4082 n14626t7728t7729 o149047t3454 n8509t3462a3463t3463 o149502a3481t3481 n14624a7722t7722 n7583t2641a2661 n7564t2661 n7876a4504t2864t2865t4504 n4453a2770t2770 n7804t3042 n7407t2768 n8579t3527 n9619a4290t4290a4291t4291a87492t87492a4289t4289a4301t4301 o161505a3844 o161504t3844a3845 n9618a4243 n9270a3881t3881 n9271a3883t3883 n9998a4503t4503 n8737t3845 n9118a4145t4145a4147 n9623t4243 n10302a974t974a980 o174682a4501 n9272a3882t3882 n9997a4492t4501 n9999t4492 n8496t4147 ",
+    npcs = " n2491t580 n2501t2874 n2498t1118 n1443t1444 o173265a4449t4449 o179827a7728a7729 n14627a7723a7724a7727t7723t7724t7727 n8479a3441t3441a3442t3442a3443t3443a3452t3452a3453t3453a3454a3462 n9544a4136t4136 n9536a4123t4123 n9084a3906t3906a3907t3907 o164867a4081 n9078a4134a7201t7201t4134 n9081a3981 n9020t3981a3982t3982 n9077t4081t4082 o164868a4082 n14626t7728t7729 o149047t3454 n8509t3462a3463t3463 o149502a3481t3481 n14624a7722t7722 n7583t2641a2661 n7564t2661 n7876a4504t2864t2865t4504 n4453a2770t2770 n7804t3042 n7407t2768 n8579t3527 n9619a4290t4290a4291t4291a87492t87492a4289t4289a4301t4301 o161505a3844 o161504t3844a3845 n9618a4243 n9270a3881t3881 n9271a3883t3883 n9998a4503t4503 n8737t3845 n9118a4145t4145a4147 n9623t4243 n10302a974t974a980 o174682a4501 n9272a3882t3882 n9997a4492t4501 n9999t4492 n8496t4147 ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-40-60-05-ungoro-felwood:arrive"] = {flags = "A"},
       ["h4060:stranglethorn-vale:t580"] = {heading = "Town stop 2, Booty Bay (level ~48.8):"},
+      ["horde-20-40:turnin-1118"] = {flags = "P"},
       ["h4060:swamp-of-sorrows:t1444"] = {heading = "Town stop 3, Stonard (level ~48.8):"},
       ["h4060:searing-gorge:t4449"] = {heading = "Field trip 1, the east (61-71, 18-70), level ~48.9:"},
       ["h4060:searing-gorge:a7723"] = {heading = "Town stop 4, Thorium Point (level ~48.9):"},
@@ -71,11 +72,12 @@ NS.packs["horde-40-60-05-ungoro-felwood"] = function()
     -- {stepId, idx, kind (1 stop, 2 field, 3 travel), map, x, y, actions, text, deps, filter, sim, gotoFilter}
     -- A text with filters is a list of {line, filter, what the others read instead}.
     tasks = {
-      {"horde-40-60-05-ungoro-felwood:arrive", 1, 3, 1418, 3.99, 44.78, A[1], "You come from: Revantusk Village in the Hinterlands, level ~49.\nGet there: fly from Revantusk Village to Kargath, by way of Hammerfall.\nWith you: Whiskey Slim's Lost Grog and Deliver to MacKinley for Booty Bay, Return to Fel'Zerul for Stonard, Sprinkle's Secret Ingredient for Gadgetzan. Hearthstone at Gadgetzan: you use it after the Searing Gorge. No flight path at Thorium Point yet.\nFirst: Gorrik (4.0, 44.8), the flight master in Kargath: first a round by air to Booty Bay and Stonard.", nil, nil, 48.78},
+      {"horde-40-60-05-ungoro-felwood:arrive", 1, 3, 1418, 3.99, 44.78, A[1], "You come from: Revantusk Village in the Hinterlands, level ~49.\nGet there: fly from Revantusk Village to Kargath, by way of Hammerfall.\nWith you: Whiskey Slim's Lost Grog and Deliver to MacKinley for Booty Bay (Back to Booty Bay too, if you took it), Return to Fel'Zerul for Stonard, Sprinkle's Secret Ingredient for Gadgetzan. Hearthstone at Gadgetzan: you use it after the Searing Gorge. No flight path at Thorium Point yet.\nFirst: Gorrik (4.0, 44.8), the flight master in Kargath: first a round by air to Booty Bay and Stonard.", nil, nil, 48.78},
       {"horde-40-60-05-ungoro-felwood:kargath", 1, 3, 1418, 3.99, 44.78, {{"Y", "Booty Bay"}}, "Town stop 1, Kargath (level ~48.8):\nGorrik (4.0, 44.8): fly to Booty Bay.", nil, nil, 48.78},
       {"h4060:stranglethorn-vale:t580", 1, 1, 1434, 27.14, 77.45, {{"T", 580}}, "Whiskey Slim (27.1, 77.5): turn in Whiskey Slim's Lost Grog.", nil, nil, 48.84},
       {"h4060:stranglethorn-vale:t580", 2, 1, 1434, 27.78, 77.07, {{"T", 2874}}, "\"Sea Wolf\" MacKinley (27.8, 77.1): turn in Deliver to MacKinley.", nil, nil, 48.84},
       {"h4060:stranglethorn-vale:t580", 3, 3, 1434, 26.87, 77.1, {{"Y", "Stonard"}}, "Gringer (26.9, 77.1): fly to Stonard.", nil, nil, 48.84},
+      {"horde-20-40:turnin-1118", 1, 1, 1434, 27.12, 77.21, {{"T", 1118}}, "Optional, with Back to Booty Bay, before you fly on:\nCrank Fizzlebub (27.1, 77.2): turn in Back to Booty Bay.", nil, nil, 48.84},
       {"h4060:swamp-of-sorrows:t1444", 1, 1, 1435, 47.93, 54.78, {{"T", 1444}}, "Fel'zerul (47.9, 54.8): turn in Return to Fel'Zerul. Leave The Temple of Atal'Hakkar, it is a dungeon quest.", nil, nil, 48.87},
       {"h4060:swamp-of-sorrows:t1444", 2, 3, 1435, 46.07, 54.83, {{"Y", "Kargath"}}, "Breyk (46.1, 54.8): fly to Kargath. Ride south-west out of the Badlands through the pass at 1, 62.", nil, nil, 48.87},
       {"h4060:searing-gorge:a4449", 1, 1, 1427, 65.59, 62.17, {{"A", 4449}}, "Wooden Outhouse (65.6, 62.2): accept Caught!. Knock on the outhouse. It stands in the east of the gorge.", nil, nil, 48.87},
@@ -200,6 +202,7 @@ NS.packs["horde-40-60-05-ungoro-felwood"] = function()
       [580] = {50, 40, "Whiskey Slim's Lost Grog"},
       [974] = {55, 51, "Finding the Source"},
       [980] = {55, 51, "The New Springs", {974}},
+      [1118] = {43, 35, "Back to Booty Bay", {1117}},
       [1444] = {44, 38, "Return to Fel'Zerul", {1429}},
       [2641] = {49, 44, "Sprinkle's Secret Ingredient", {2606}},
       [2661] = {49, 44, "Delivery for Marin", {2641}},
