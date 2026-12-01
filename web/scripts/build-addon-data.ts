@@ -1445,6 +1445,9 @@ function checkToc(toc: string): string[] {
   return JSON.stringify(listed) === JSON.stringify(["Data\\Index.lua"]) ? [] : ["ForeverGuide.toc must list Data\\Index.lua and no other Data file"];
 }
 
+/** Tasks in one guide above which the build says so. From 20 on a guide has about 100; a starting zone has 200, of which a character sees 150. */
+const BIG_GUIDE = 210;
+
 function main(argv: string[]): number {
   const i = argv.indexOf("--data");
   const dataDir = i >= 0 && argv[i + 1] ? resolve(argv[i + 1]!) : undefined;
@@ -1466,6 +1469,10 @@ function main(argv: string[]): number {
     for (const w of data.warnings) byKind.set(w.split(":")[0]!, (byKind.get(w.split(":")[0]!) ?? 0) + 1);
     if (byKind.size) console.log(`[addon-data] warnings: ${[...byKind].map(([k, n]) => `${k} ${n}`).join(", ")} (text: a task got text built from its actions; text-order: lines matched by name)`);
     const counts = data.packs.map((p) => `${p.id} ${p.tasks.length}`).join(", ");
+    // A guide is in memory whole, and the next one waits beside it for its last steps: the big ones are what puts the addon
+    // over its memory budget (docs/FOREVER_GUIDE_ADDON_PLAN.md §9, addon/ForeverGuide/tests/perf.lua).
+    const big = data.packs.filter((p) => p.tasks.length > BIG_GUIDE).map((p) => `${p.id} ${p.tasks.length}`);
+    if (big.length) console.log(`[addon-data] guides of more than ${BIG_GUIDE} tasks, to split when their route is next reworked: ${big.join(", ")}`);
     const problems = checkToc(mainToc);
     if (check) {
       problems.push(...staleFiles(ADDON_ROOT, files));

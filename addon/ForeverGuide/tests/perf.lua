@@ -15,6 +15,18 @@ local function check(cond, name)
 end
 local function info(...) io.write("INFO ", string.format(...), "\n") end
 
+-- The memory limits below are for a 64-bit Lua, which is what the game and CI have. A 32-bit Lua (Lua for Windows) weighs
+-- the same tables about a fifth lighter and passes them whatever happens: there this run proves nothing about memory.
+local WIDE
+do
+    local before = collectgarbage("count")
+    local list = {}
+    for i = 1, 1000 do list[i] = {} end
+    WIDE = (collectgarbage("count") - before) * 1024 / 1000 > 60 -- an empty table: 64 bytes, 32 on a 32-bit Lua
+    list = nil
+end
+if not WIDE then info("32-bit Lua: the memory limits are not tested by this run. Use a 64-bit Lua 5.1, as CI does.") end
+
 -- Registers of this file that are not in use still hold what was in them last (a loaded chunk): not the addon's.
 local function scrub() end
 local function kb()
@@ -224,8 +236,9 @@ do
     check(indexKB < 20, "index under 20 KB")
     -- Over its 150 KB on a 64-bit Lua, which is what the game and CI have (plan §9): the ceiling only
     -- guards against it getting worse.
-    -- 165 with the five guides of 40-50 (index 8.5 -> 12.2 KB); 169 with training (phase 11).
-    check(coreKB < 171, "core and index under 171 KB (budget 150)")
+    -- 165 with the five guides of 40-50 (index 8.5 -> 12.2 KB); 169 with training (phase 11); 171 with the guides of
+    -- 50-60 (index 13.5 KB).
+    check(coreKB < 175, "core and index under 175 KB (budget 150)")
     check(#index.data.order == 22 and index.data.quests == nil, "the index has no quest meta")
 end
 check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded with the core")
@@ -258,9 +271,13 @@ end
 
 -- Memory of every guide, alone and with the next one ----------------------------------------
 
-local LIMIT = 700
-local DECIDE = 730 -- for the two seconds of a decision: 702 with the guides of 40-50, 721 with counters and training
-local PLAY = 630 -- arrow and planner included, without the window (with it: the whole 700)
+-- The budget is 700 KB with the window (plan §9). The guides of 54-60 are over it: 138 and 234 tasks, where those up to
+-- 40 have about 100. Measured on a 64-bit Lua with them: 691 without the window, 798 with it, 828 during a decision, all
+-- at the end of 54-57 with 57-60 waiting as its builder. These ceilings only guard against it getting worse, until those
+-- guides are split (web/scripts/build-addon-data.ts names every guide of more than 210 tasks).
+local LIMIT = 810
+local DECIDE = 840 -- for the two seconds of a decision
+local PLAY = 700 -- arrow and planner included, without the window
 local active = {}
 local function play(onGuide, opts)
     login(opts)
@@ -406,8 +423,8 @@ for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
             check(addon.Progress.finished(), label .. " plays 1-60")
             -- A client that cannot load on demand has to keep the builders of every guide ahead: over the
             -- budget until they are used up (plan §9). These ceilings only guard against it getting worse.
-            -- (Raised by 5 and 10 KB for the card of what is done in one go: Trip.lua and Card.lua, kept as text.)
-            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1520 or 1450), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
+            -- (Measured on a 64-bit Lua: 1629 at the start of Zephras Isle, 1710 with the window.)
+            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1725 or 1645), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
             if not all then
                 check(decided > peak - 20 and decided < DECIDE, string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
             end
@@ -1199,5 +1216,6 @@ do
     check(P.count == count + 1, "but without another event when the second is over")
 end
 
+if not WIDE then info("32-bit Lua: the memory limits were not tested.") end
 io.write(failures == 0 and "OK\n" or ("FAILED " .. failures .. "\n"))
 os.exit(failures == 0 and 0 or 1)

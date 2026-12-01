@@ -869,6 +869,27 @@ To know:
 **After phase 9.** No budget moved: core 158 of 150 KB at login, window open 658 (Durotar) of 700, a decision on top 688, 64-bit. What is
 left of the core is needed as soon as there is a route; the saved-data check added here is dropped after login.
 
+**With the guides to 60 (2026-12-01, `tests/perf.lua --times`, 64-bit Lua 5.1.5, mock client).** The gate had been tuned on the 32-bit Lua
+of the development PC again and failed 41 checks in CI. Measured on 64-bit, all four starts, dungeons on and off:
+
+| What | Reading | Budget | Gate ceiling |
+|---|---|---|---|
+| Core at login | 171 KB (index 13.5) | 150 | 175 |
+| In play, arrow and planner, no window | **691 KB** | – | 700 |
+| In play with the window | **798 KB**, **over** | 700 | 810 |
+| The same during a decision | **828 KB**, **over** | 700 | 840 |
+| Fallback (`ForeverGuide_All`) | 1629 KB, 1710 with the window, **over** | 700 | 1645 / 1725 |
+| Growth a finished guide | 7.4–7.7 KB | 20 | 20 |
+| The window written again | 1.66 ms (1.88 before) | 4 ms a frame | – |
+| The list scrolled | 1.32 ms | 4 ms a frame | – |
+
+Every peak is the end of 54–57 (138 tasks, 127 KB built) with 57–60 waiting as its builder (234 tasks, 116 KB; 200 KB built). Nothing
+leaks and no row is held twice: a session that played 1–60 holds 94 KB more than a fresh login, which is the parts loaded on the way
+(commands, training) and the per-guide rows above. Up to 50 the worst moment is 597 KB without the window. The budget is met again
+only by splitting the two guides into ones of about 100 tasks; until then the ceilings above only stop it from getting worse, and
+`perf.lua` says so when it runs on a 32-bit Lua, where its memory limits prove nothing. The build names every guide of more than
+210 tasks.
+
 `tests/chaos.lua` (in CI) attacks the addon: every saved field with every wrong kind of value, every client function failing, returning nothing,
 nonsense or a secret value, and random storms of quests, fights, flights, deaths, clicks, commands and reloads for all races and classes, with and without
 text code, menus, fonts, minimap, tooltips and on-demand loading. 900 storms ran clean. It found and this phase fixed:
