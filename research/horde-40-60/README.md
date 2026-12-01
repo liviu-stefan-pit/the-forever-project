@@ -1,5 +1,7 @@
 # Horde 40-60: Balanced and Speedrun (Orion research)
 
+**Packs 01–05 (40–50) were rebuilt on 2026-12-01:** [shared-40-50-plan.md](../playtests/shared-40-50-plan.md). What this file says about them is history.
+
 **Where the route lives:** `research/routes/horde-40-60/<pack>/`, a `pack.json` manifest plus one file per segment (see [docs/ROUTE_FILES.md](../../docs/ROUTE_FILES.md)). Edit those files directly. The old catalog monolith (`research/catalog/horde-40-60.route.json`), its `split-pack` config and `tools/apply-band-patches.mjs` were removed in Nov 2026; the three band patches in `patches/` are already in the route and are kept as a record. Do not re-run `research/horde-40-60/tools/build.py`.
 
 The route is in **route schema v2** (`contracts/route-v2.schema.json`). It holds the steps, a `classProfessions` block for all 9 classes (Paladin included) and a `tipsMatrix` (class → role → tips). 36 Riverglades prefix steps before `h4060:badlands:a1419` are owned by 20-40 pack 07 (`appendFrom` until that id).

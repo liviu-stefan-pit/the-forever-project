@@ -224,14 +224,15 @@ do
     -- Over its 150 KB on a 64-bit Lua, which is what the game and CI have (plan §9): the ceiling only
     -- guards against it getting worse.
     check(coreKB < 162, "core and index under 162 KB (budget 150)")
-    check(#index.data.order == 13 and index.data.quests == nil, "the index has no quest meta")
+    check(#index.data.order == 18 and index.data.quests == nil, "the index has no quest meta")
 end
 check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded with the core")
 
 -- Modules per character ------------------------------------------------------------------
 
 for _, case in ipairs({ { "Orc", 1, "Durotar" }, { "Tauren", 1, "Mulgore" }, { "Undead", 1, "Tirisfal" }, { "Skyborne", 1, "Zephras" },
-    { "Orc", 13, "Barrens" }, { "Orc", 21, "20_22" }, { "Orc", 26, "25_27" }, { "Orc", 31, "30_35" }, { "Orc", 39, "38_40" } }) do
+    { "Orc", 13, "Barrens" }, { "Orc", 21, "20_22" }, { "Orc", 26, "25_27" }, { "Orc", 31, "30_35" }, { "Orc", 39, "38_40" }, { "Orc", 41, "40_43" },
+    { "Orc", 46, "45_47" }, { "Orc", 49, "49_50" } }) do
     login({ race = case[1], level = case[2] })
     check(table.concat(W.loaded, " ") == case[3] and addon.Progress.route() ~= nil,
         case[1] .. " " .. case[2] .. " loads " .. case[3] .. " and no other module (" .. table.concat(W.loaded, " ") .. ")")
@@ -393,10 +394,10 @@ for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
             end
             local built, ahead = addon.Loader.list()
             local label = race .. (dungeons and " with dungeons" or "") .. ", " .. mode
-            check(addon.Progress.finished(), label .. " plays 1-40")
+            check(addon.Progress.finished(), label .. " plays 1-50")
             -- A client that cannot load on demand has to keep the builders of every guide ahead: over the
             -- budget until they are used up (plan §9). These ceilings only guard against it getting worse.
-            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1080 or 1010), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
+            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1180 or 1130), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
             if not all then
                 check(decided > peak - 20 and decided < LIMIT, string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
             end

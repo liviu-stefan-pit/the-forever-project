@@ -1,7 +1,7 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-40-60-01-riverglades-stv",
- "title": "Swamp of Sorrows (Stonard)",
+ "title": "Swamp of Sorrows",
  "steps": [
   {
    "id": "h4060:swamp-of-sorrows:t1420",
@@ -10,7 +10,28 @@
     {
      "segments": [
       {
-       "t": "Turn in: Report to Helgrum"
+       "t": "Town stop 12, Stonard (level ~41.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Helgrum the Swift (47.7, 55.2): turn in Report to Helgrum."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fel'zerul (47.9, 54.8): accept Pool of Tears."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dar (44.7, 57.2): accept Lack of Surplus, Fresh Meat."
       }
      ]
     }
@@ -20,7 +41,7 @@
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 47.7,
+      "x": 47.74,
       "y": 55.2,
       "zone": "Swamp of Sorrows",
       "exact": true
@@ -30,62 +51,13 @@
      "type": "turnin",
      "questId": 1420,
      "label": "Report to Helgrum"
-    }
-   ],
-   "conditions": [],
-   "pins": [
-    {
-     "kind": "npc",
-     "npcId": 6026,
-     "name": "Breyk",
-     "at": {
-      "mapId": 1435,
-      "zone": "Swamp of Sorrows",
-      "x": 46.1,
-      "y": 54.8
-     },
-     "service": "flightPath",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1420",
-     "label": "Wowhead Classic quest 1420 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:a1424",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Pool of Tears"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 47.9,
-      "y": 54.8,
+      "x": 47.93,
+      "y": 54.78,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
@@ -94,41 +66,13 @@
      "type": "accept",
      "questId": 1424,
      "label": "Pool of Tears"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1424",
-     "label": "Wowhead Classic quest 1424 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:a698",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Lack of Surplus"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1435,
       "x": 44.7,
-      "y": 57.2,
+      "y": 57.21,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
@@ -137,44 +81,6 @@
      "type": "accept",
      "questId": 698,
      "label": "Lack of Surplus"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=698",
-     "label": "Wowhead Classic quest 698 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:a1430",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Fresh Meat"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 44.7,
-      "y": 57.2,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
     },
     {
      "type": "accept",
@@ -261,18 +167,34 @@
      "verified": true
     }
    ],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1420",
+     "label": "Wowhead quest 1420 (Report to Helgrum)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1424",
+     "label": "Wowhead quest 1424 (Pool of Tears)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=698",
+     "label": "Wowhead quest 698 (Lack of Surplus)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=1430",
-     "label": "Wowhead Classic quest 1430 (reference link)"
+     "label": "Wowhead quest 1430 (Fresh Meat)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 5
   },
   {
    "id": "h4060:swamp-of-sorrows:c698",
@@ -281,110 +203,21 @@
     {
      "segments": [
       {
-       "t": "Complete: Lack of Surplus"
+       "t": "Field trip 11, the Pool of Tears and the way east (60-86, 12-61), level ~41.9:"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 56.9,
-      "y": 39,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
     },
-    {
-     "type": "collect",
-     "itemId": 6169,
-     "count": 1,
-     "questId": 698,
-     "objective": 1,
-     "label": "Unprepared Sawtooth Flank"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Sawtooth Crocolisk (level 38-39) spawns are densest around 56.9, 39.0. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1082
-     ],
-     "name": "Sawtooth Crocolisk",
-     "mapId": 1435,
-     "zone": "Swamp of Sorrows",
-     "center": {
-      "x": 56.9,
-      "y": 39
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1087
-     ],
-     "name": "Sawtooth Snapper",
-     "mapId": 1435,
-     "zone": "Swamp of Sorrows",
-     "center": {
-      "x": 83.4,
-      "y": 36.3
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=698",
-     "label": "Wowhead Classic quest 698 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:c1430",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Complete: Fresh Meat"
+       "t": "Lack of Surplus: 8 Flanks from Sawtooth Crocolisks (38-39) and Snappers (41-42) east of the lake."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pool of Tears: 10 Atal'ai Artifacts on the lake bed, 65-75, 46-61. Come up for air. The dragonkin on the temple island are elites, keep off it. Leave at level 42.06 (about 40 kills on Sawtooth Snappers, 41-42). Spawn points: 33. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -394,70 +227,63 @@
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 96,
-      "y": 46.3,
+      "x": 78,
+      "y": 40,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 6184,
-     "count": 1,
-     "questId": 1430,
-     "objective": 1,
-     "label": "Monstrous Crawler Leg"
+     "type": "complete",
+     "questId": 698,
+     "label": "Lack of Surplus"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1435,
+      "x": 70,
+      "y": 53,
+      "zone": "Swamp of Sorrows",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1424,
+     "label": "Pool of Tears"
+    },
+    {
+     "type": "xp",
+     "level": 42,
+     "label": "Leave at level 42.06. Kill Sawtooth Snapper until then; skip it if you are already there.",
+     "mobId": 1087,
+     "mobName": "Sawtooth Snapper",
+     "mobLevel": 42,
+     "extra": 6460
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Monstrous Crawler (level 43-44) spawns are densest around 96.0, 46.3. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1088
-     ],
-     "name": "Monstrous Crawler",
-     "mapId": 1435,
-     "zone": "Swamp of Sorrows",
-     "center": {
-      "x": 96,
-      "y": 46.3
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=1430",
-     "label": "Wowhead Classic quest 1430 (reference link)"
+     "url": "https://www.wowhead.com/classic/quest=698",
+     "label": "Wowhead quest 698 (Lack of Surplus)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1424",
+     "label": "Wowhead quest 1424 (Pool of Tears)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 30
   },
   {
    "id": "h4060:swamp-of-sorrows:t698",
@@ -466,7 +292,14 @@
     {
      "segments": [
       {
-       "t": "Turn in: Lack of Surplus"
+       "t": "Town stop 13, the south-east shore (level ~42.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tok'Kar (81.3, 81.0): turn in Lack of Surplus. Accept Lack of Surplus."
       }
      ]
     }
@@ -476,8 +309,8 @@
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 81.3,
-      "y": 81,
+      "x": 81.32,
+      "y": 80.97,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
@@ -486,44 +319,6 @@
      "type": "turnin",
      "questId": 698,
      "label": "Lack of Surplus"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=698",
-     "label": "Wowhead Classic quest 698 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:a699",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Lack of Surplus"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 81.3,
-      "y": 81,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
     },
     {
      "type": "accept",
@@ -532,18 +327,26 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=698",
+     "label": "Wowhead quest 698 (Lack of Surplus)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=699",
-     "label": "Wowhead Classic quest 699 (reference link)"
+     "label": "Wowhead quest 699 (Lack of Surplus)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 3
   },
   {
    "id": "h4060:swamp-of-sorrows:c699",
@@ -552,7 +355,35 @@
     {
      "segments": [
       {
-       "t": "Complete: Lack of Surplus"
+       "t": "Field trip 12, the beach north of him (76-99, 12-97), level ~42.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Lack of Surplus: 6 claws from Sawtooth Snappers (41-42)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fresh Meat: 10 legs from Monstrous Crawlers (43-44) along the beach. Leave at level 42.25 (about 40 kills on Monstrous Crawlers, 43-44). Spawn points: 493. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tok'Kar (81.3, 81.0): turn in Lack of Surplus. Accept Threat From the Sea."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Katar (83.8, 80.4): turn in Threat From the Sea. Accept Threat From the Sea."
       }
      ]
     }
@@ -562,90 +393,47 @@
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 83.8,
-      "y": 95.42,
+      "x": 82,
+      "y": 85,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 6168,
-     "count": 1,
+     "type": "complete",
      "questId": 699,
-     "objective": 1,
-     "label": "Sawtooth Snapper Claw"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Sawtooth Snapper (level 41-42) spawn at 83.8, 95.42 sits on the south shore with the Marsh Murlocs. Collect the claws on this same loop.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1087
-     ],
-     "name": "Sawtooth Snapper",
-     "mapId": 1435,
-     "zone": "Swamp of Sorrows",
-     "center": {
-      "x": 83.8,
-      "y": 95.42
-     },
-     "radius": 8,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "label": "Lack of Surplus"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=699",
-     "label": "Wowhead Classic quest 699 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:t699",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Lack of Surplus"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 81.3,
-      "y": 81,
+      "x": 92,
+      "y": 70,
+      "zone": "Swamp of Sorrows",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1430,
+     "label": "Fresh Meat"
+    },
+    {
+     "type": "xp",
+     "level": 42,
+     "label": "Leave at level 42.25. Kill Monstrous Crawler until then; skip it if you are already there.",
+     "mobId": 1088,
+     "mobName": "Monstrous Crawler",
+     "mobLevel": 44,
+     "extra": 25190
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1435,
+      "x": 81.32,
+      "y": 80.97,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
@@ -654,84 +442,18 @@
      "type": "turnin",
      "questId": 699,
      "label": "Lack of Surplus"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=699",
-     "label": "Wowhead Classic quest 699 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:a1422",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Threat From the Sea"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 81.3,
-      "y": 81,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 1422,
      "label": "Threat From the Sea"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1422",
-     "label": "Wowhead Classic quest 1422 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:t1422",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Threat From the Sea"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 83.8,
-      "y": 80.4,
+      "x": 83.76,
+      "y": 80.41,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
@@ -740,44 +462,6 @@
      "type": "turnin",
      "questId": 1422,
      "label": "Threat From the Sea"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1422",
-     "label": "Wowhead Classic quest 1422 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:a1426",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Threat From the Sea"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 83.8,
-      "y": 80.4,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
     },
     {
      "type": "accept",
@@ -786,18 +470,34 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=699",
+     "label": "Wowhead quest 699 (Lack of Surplus)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1430",
+     "label": "Wowhead quest 1430 (Fresh Meat)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1422",
+     "label": "Wowhead quest 1422 (Threat From the Sea)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=1426",
-     "label": "Wowhead Classic quest 1426 (reference link)"
+     "label": "Wowhead quest 1426 (Threat From the Sea)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 35
   },
   {
    "id": "h4060:swamp-of-sorrows:c1426",
@@ -806,7 +506,28 @@
     {
      "segments": [
       {
-       "t": "Complete: Threat From the Sea"
+       "t": "Field trip 13, the murlocs (62-96, 53-98), level ~42.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Threat From the Sea: 10 Marsh Murlocs (41-42) at 83-87, 81-94, 10 Inkspewers (42-43) and 10 Flesheaters (43-44) up the beach."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Katar (83.8, 80.4): turn in Threat From the Sea. Accept Threat From the Sea. Leave at level 42.51 (about 40 kills on Inkspewers and Flesheaters, 42-43). Spawn points: 48. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tok'Kar (81.3, 81.0): turn in Threat From the Sea."
       }
      ]
     }
@@ -816,8 +537,8 @@
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 86.5,
-      "y": 87.2,
+      "x": 86,
+      "y": 85,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
@@ -825,165 +546,14 @@
     {
      "type": "complete",
      "questId": 1426,
-     "objective": 1,
-     "label": "Marsh Murloc"
+     "label": "Threat From the Sea"
     },
-    {
-     "type": "complete",
-     "questId": 1426,
-     "objective": 2,
-     "label": "Marsh Inkspewer"
-    },
-    {
-     "type": "complete",
-     "questId": 1426,
-     "objective": 3,
-     "label": "Marsh Flesheater"
-    },
-    {
-     "type": "mob",
-     "name": "Marsh Murloc",
-     "npcIds": [
-      747
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Marsh Inkspewer",
-     "npcIds": [
-      750
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Marsh Flesheater",
-     "npcIds": [
-      751
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Marsh Murloc (level 41-42) spawns are densest around 86.5, 87.2 (9 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Marsh Inkspewer (level 42-43) spawns are densest around 88.5, 76.4 (48 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      747
-     ],
-     "name": "Marsh Murloc",
-     "mapId": 1435,
-     "zone": "Swamp of Sorrows",
-     "center": {
-      "x": 86.5,
-      "y": 87.2
-     },
-     "radius": 6.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      750
-     ],
-     "name": "Marsh Inkspewer",
-     "mapId": 1435,
-     "zone": "Swamp of Sorrows",
-     "center": {
-      "x": 88.5,
-      "y": 76.4
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      751
-     ],
-     "name": "Marsh Flesheater",
-     "mapId": 1435,
-     "zone": "Swamp of Sorrows",
-     "center": {
-      "x": 66.4,
-      "y": 83.1
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1426",
-     "label": "Wowhead Classic quest 1426 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:t1426",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Threat From the Sea"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 83.8,
-      "y": 80.4,
+      "x": 83.76,
+      "y": 80.41,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
@@ -992,84 +562,27 @@
      "type": "turnin",
      "questId": 1426,
      "label": "Threat From the Sea"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1426",
-     "label": "Wowhead Classic quest 1426 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:a1427",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Threat From the Sea"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 83.8,
-      "y": 80.4,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 1427,
      "label": "Threat From the Sea"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=1427",
-     "label": "Wowhead Classic quest 1427 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:t1427",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Threat From the Sea"
-      }
-     ]
-    }
-   ],
-   "actions": [
+     "type": "xp",
+     "level": 42,
+     "label": "Leave at level 42.51. Kill Marsh Inkspewer until then; skip it if you are already there.",
+     "mobId": 750,
+     "mobName": "Marsh Inkspewer",
+     "mobLevel": 43,
+     "extra": 51850
+    },
     {
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 81.3,
-      "y": 81,
+      "x": 81.32,
+      "y": 80.97,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
@@ -1081,70 +594,58 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1426",
+     "label": "Wowhead quest 1426 (Threat From the Sea)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=1427",
-     "label": "Wowhead Classic quest 1427 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:a1428",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Continued Threat"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 83.8,
-      "y": 80.4,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
+     "label": "Wowhead quest 1427 (Threat From the Sea)"
     },
     {
-     "type": "accept",
-     "questId": 1428,
-     "label": "Continued Threat"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1428",
-     "label": "Wowhead Classic quest 1428 (reference link)"
-    }
-   ],
-   "verified": true
+   "verified": false,
+   "minutes": 45
   },
   {
    "id": "h4060:swamp-of-sorrows:c1428",
-   "tags": {},
+   "tags": {
+    "optional": true
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Complete: Continued Threat"
+       "t": "Optional: Continued Threat. Its Oracles (44-45) are above you and only a few spawn."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Katar (83.8, 80.4): accept Continued Threat."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Continued Threat: 10 Inkspewers, 10 Flesheaters and 10 Oracles, 61-95, 51-87."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Katar (83.8, 80.4): turn in Continued Threat."
       }
      ]
     }
@@ -1154,8 +655,23 @@
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 88.5,
-      "y": 76.4,
+      "x": 83.76,
+      "y": 80.41,
+      "zone": "Swamp of Sorrows",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1428,
+     "label": "Continued Threat"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1435,
+      "x": 80,
+      "y": 65,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
@@ -1163,165 +679,14 @@
     {
      "type": "complete",
      "questId": 1428,
-     "objective": 1,
-     "label": "Marsh Inkspewer"
+     "label": "Continued Threat"
     },
-    {
-     "type": "complete",
-     "questId": 1428,
-     "objective": 2,
-     "label": "Marsh Flesheater"
-    },
-    {
-     "type": "complete",
-     "questId": 1428,
-     "objective": 3,
-     "label": "Marsh Oracle"
-    },
-    {
-     "type": "mob",
-     "name": "Marsh Inkspewer",
-     "npcIds": [
-      750
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Marsh Flesheater",
-     "npcIds": [
-      751
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Marsh Oracle",
-     "npcIds": [
-      752
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Marsh Inkspewer (level 42-43) spawns are densest around 88.5, 76.4 (48 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Marsh Flesheater (level 43-44) spawns are densest around 66.4, 83.1 (16 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      750
-     ],
-     "name": "Marsh Inkspewer",
-     "mapId": 1435,
-     "zone": "Swamp of Sorrows",
-     "center": {
-      "x": 88.5,
-      "y": 76.4
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      751
-     ],
-     "name": "Marsh Flesheater",
-     "mapId": 1435,
-     "zone": "Swamp of Sorrows",
-     "center": {
-      "x": 66.4,
-      "y": 83.1
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      752
-     ],
-     "name": "Marsh Oracle",
-     "mapId": 1435,
-     "zone": "Swamp of Sorrows",
-     "center": {
-      "x": 63.1,
-      "y": 80.4
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1428",
-     "label": "Wowhead Classic quest 1428 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:t1428",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Continued Threat"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1435,
-      "x": 83.8,
-      "y": 80.4,
+      "x": 83.76,
+      "y": 80.41,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
@@ -1333,73 +698,52 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=1428",
-     "label": "Wowhead Classic quest 1428 (reference link)"
+     "label": "Wowhead quest 1428 (Continued Threat)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 30
   },
   {
-   "id": "h4060:swamp-of-sorrows:c1424",
+   "id": "h4060:swamp-of-sorrows:t1424",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete: Pool of Tears"
+       "t": "Town stop 14, Stonard (level ~42.5):"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 74.6,
-      "y": 51.9,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
     },
-    {
-     "type": "collect",
-     "itemId": 6175,
-     "count": 1,
-     "questId": 1424,
-     "objective": 1,
-     "label": "Atal'ai Artifact"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1424",
-     "label": "Wowhead Classic quest 1424 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:t1430",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Fresh Meat"
+       "t": "Dar (44.7, 57.2): turn in Fresh Meat."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fel'zerul (47.9, 54.8): turn in Pool of Tears. Accept The Atal'ai Exile. The Atal'ai Exile is in the Hinterlands; you carry this until 48."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Breyk (46.1, 54.8): fly to Grom'gol."
       }
      ]
     }
@@ -1410,7 +754,7 @@
      "at": {
       "mapId": 1435,
       "x": 44.7,
-      "y": 57.2,
+      "y": 57.21,
       "zone": "Swamp of Sorrows",
       "exact": true
      }
@@ -1419,78 +763,7 @@
      "type": "turnin",
      "questId": 1430,
      "label": "Fresh Meat"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1430",
-     "label": "Wowhead Classic quest 1430 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:t1424",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Pool of Tears"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 47.9,
-      "y": 54.8,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 1424,
-     "label": "Pool of Tears"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1424",
-     "label": "Wowhead Classic quest 1424 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:a1429",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Atal'ai Exile"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1502,172 +775,15 @@
      }
     },
     {
+     "type": "turnin",
+     "questId": 1424,
+     "label": "Pool of Tears"
+    },
+    {
      "type": "accept",
      "questId": 1429,
      "label": "The Atal'ai Exile"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1429",
-     "label": "Wowhead Classic quest 1429 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:a1393",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Galen's Escape"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 65.47,
-      "y": 18.16,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 1393,
-     "label": "Galen's Escape"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1393",
-     "label": "Wowhead Classic quest 1393 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:travel-e1393a",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Escort Galen from 65.47, 18.16 to his strongbox at 47.81, 39.76."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 65.47,
-      "y": 18.16,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
-    },
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 47.81,
-      "y": 39.76,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
-    }
-   ],
-   "conditions": [],
-   "minutes": 6,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1393",
-     "label": "Wowhead Classic quest 1393 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:t1393",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Galen's Escape"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1435,
-      "x": 47.81,
-      "y": 39.76,
-      "zone": "Swamp of Sorrows",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 1393,
-     "label": "Galen's Escape"
-    }
-   ],
-   "conditions": [],
-   "minutes": 2,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1393",
-     "label": "Wowhead Classic quest 1393 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:swamp-of-sorrows:fly-07dca2",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Fly Stonard -> Grom'gol (Stranglethorn)."
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1680,18 +796,34 @@
     },
     {
      "type": "fly",
-     "label": "Fly Stonard -> Grom'gol (Stranglethorn)."
+     "label": "Fly to Grom'gol"
     }
    ],
    "conditions": [],
-   "minutes": 4,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1430",
+     "label": "Wowhead quest 1430 (Fresh Meat)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1424",
+     "label": "Wowhead quest 1424 (Pool of Tears)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1429",
+     "label": "Wowhead quest 1429 (The Atal'ai Exile)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 8
   }
  ]
 }

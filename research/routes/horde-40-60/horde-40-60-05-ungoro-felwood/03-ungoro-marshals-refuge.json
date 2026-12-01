@@ -1,16 +1,37 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-40-60-05-ungoro-felwood",
- "title": "Un'Goro Crater (Marshal's Refuge)",
+ "title": "Un'Goro Crater",
  "steps": [
   {
-   "id": "h4060:un-goro-crater:a3882",
+   "id": "h4060:un-goro-crater:a4504",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Accept: Roll the Bones"
+       "t": "Town stop 6, Gadgetzan (level ~49.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sprinkle (51.1, 26.9): turn in Sprinkle's Secret Ingredient. Accept Delivery for Marin."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marin Noggenfogger (51.8, 28.7): turn in Delivery for Marin."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tran'rek (51.6, 26.8): accept Super Sticky. Ride south-west across the desert and down into Un'Goro (27, 50)."
       }
      ]
     }
@@ -19,1189 +40,79 @@
     {
      "type": "goto",
      "at": {
-      "mapId": 1449,
-      "x": 43.5,
-      "y": 7.4,
-      "zone": "Un'Goro Crater",
+      "mapId": 1446,
+      "x": 51.06,
+      "y": 26.87,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2641,
+     "label": "Sprinkle's Secret Ingredient"
+    },
+    {
+     "type": "accept",
+     "questId": 2661,
+     "label": "Delivery for Marin"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.81,
+      "y": 28.66,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2661,
+     "label": "Delivery for Marin"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.57,
+      "y": 26.76,
+      "zone": "Tanaris",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 3882,
-     "label": "Roll the Bones"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=3882",
-     "label": "Wowhead Classic quest 3882 (reference link)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Keep the four Power Crystal colors if you will run Shaper's Terrace later (dungeons toggle). That is not a required objective.",
-     "dungeons": true,
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/research/levels-40-60.md",
-       "label": "Forever horde 40-60 levels note (Shaper's Terrace crystals)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "general",
-     "text": "Devilsaur and other dinosaur patrols in Un'Goro hit much harder than the quest beasts around Marshal's Refuge, so give those packs a wide path.",
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/research/levels-40-60.md",
-       "label": "Forever horde 40-60 levels note (Un'Goro)"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "h4060:un-goro-crater:fp-marshals",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Get the Marshal's Refuge flight path from Gryfe."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "zone": "Un'Goro Crater",
-      "x": 45.23,
-      "y": 5.83,
-      "exact": true
-     }
-    },
-    {
-     "type": "fp",
-     "label": "Marshal's Refuge flight path",
-     "place": "Marshal's Refuge"
-    }
-   ],
-   "conditions": [],
-   "section": "Un'Goro Crater",
-   "pins": [
-    {
-     "kind": "npc",
-     "npcId": 10583,
-     "name": "Gryfe",
-     "at": {
-      "mapId": 1449,
-      "zone": "Un'Goro Crater",
-      "x": 45.23,
-      "y": 5.83
-     },
-     "service": "flightPath",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-       "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 0.5,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever release (pinned PR #5, commit 8b8df2d)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/blob/0b16829/content/questie-db/README.md",
-     "label": "project-forever QuestieDB import (PR #5, content/questie-db)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:un-goro-crater:a3883",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Alien Ecology"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 43.9,
-      "y": 7.2,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 3883,
-     "label": "Alien Ecology"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=3883",
-     "label": "Wowhead Classic quest 3883 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:a3881",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Expedition Salvation"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 44,
-      "y": 7.1,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 3881,
-     "label": "Expedition Salvation"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=3881",
-     "label": "Wowhead Classic quest 3881 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:a4501",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Beware of Pterrordax"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 43.5,
-      "y": 8.4,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 4501,
-     "label": "Beware of Pterrordax"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4501",
-     "label": "Wowhead Classic quest 4501 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:a4492",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Lost!"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 43.62,
-      "y": 8.5,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 4492,
-     "label": "Lost!"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4492",
-     "label": "Wowhead Classic quest 4492 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:a4503",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Shizzle's Flyer"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 44.2,
-      "y": 11.6,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 4503,
-     "label": "Shizzle's Flyer"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4503",
-     "label": "Wowhead Classic quest 4503 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:a4145",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Larion and Muigin"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 45.5,
-      "y": 8.7,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 4145,
-     "label": "Larion and Muigin"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4145",
-     "label": "Wowhead Classic quest 4145 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:a4243",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Chasing A-Me 01"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 46.4,
-      "y": 13.4,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 4243,
-     "label": "Chasing A-Me 01"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4243",
-     "label": "Wowhead Classic quest 4243 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:c3883",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Alien Ecology"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 48.69,
-      "y": 85.32,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 11131,
-     "count": 1,
-     "questId": 3883,
-     "objective": 1,
-     "label": "Hive Wall Sample"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=3883",
-     "label": "Wowhead Classic quest 3883 (reference link)"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever (content/questie-db)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:c4503",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Shizzle's Flyer"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 66.1,
-      "y": 30.4,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 11830,
-     "count": 1,
-     "questId": 4503,
-     "objective": 1,
-     "label": "Webbed Diemetradon Scale"
-    },
-    {
-     "type": "collect",
-     "itemId": 11831,
-     "count": 1,
-     "questId": 4503,
-     "objective": 2,
-     "label": "Webbed Pterrordax Scale"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Young Diemetradon (level 49-50) spawns are densest around 66.1, 30.4. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Fledgling Pterrordax (level 48-50) spawns are densest around 78.1, 41.0. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      9162
-     ],
-     "name": "Young Diemetradon",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 66.1,
-      "y": 30.4
-     },
-     "radius": 8.8,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      9163
-     ],
-     "name": "Diemetradon",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 52.3,
-      "y": 59
-     },
-     "radius": 12.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      9164
-     ],
-     "name": "Elder Diemetradon",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 35.6,
-      "y": 61.1
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      9165
-     ],
-     "name": "Fledgling Pterrordax",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 78.1,
-      "y": 41
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      9166
-     ],
-     "name": "Pterrordax",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 50.1,
-      "y": 61
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      9167
-     ],
-     "name": "Frenzied Pterrordax",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 31.2,
-      "y": 45.2
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4503",
-     "label": "Wowhead Classic quest 4503 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:c4145",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Larion and Muigin"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 69,
-      "y": 34.6,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 4145,
-     "objective": 1,
-     "label": "Bloodpetal Lasher"
-    },
-    {
-     "type": "complete",
-     "questId": 4145,
-     "objective": 2,
-     "label": "Bloodpetal Trapper"
-    },
-    {
-     "type": "complete",
-     "questId": 4145,
-     "objective": 3,
-     "label": "Bloodpetal Flayer"
-    },
-    {
-     "type": "complete",
-     "questId": 4145,
-     "objective": 4,
-     "label": "Bloodpetal Thresher"
-    },
-    {
-     "type": "mob",
-     "name": "Bloodpetal Lasher",
-     "npcIds": [
-      6509
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Bloodpetal Trapper",
-     "npcIds": [
-      6512
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Bloodpetal Flayer",
-     "npcIds": [
-      6510
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Bloodpetal Thresher",
-     "npcIds": [
-      6511
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Bloodpetal Lasher (level 48-49) spawns are densest around 69.0, 34.6 (27 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Bloodpetal Trapper (level 52-53) spawns are densest around 37.9, 47.9 (52 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6509
-     ],
-     "name": "Bloodpetal Lasher",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 69,
-      "y": 34.6
-     },
-     "radius": 11.8,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6512
-     ],
-     "name": "Bloodpetal Trapper",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 37.9,
-      "y": 47.9
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6510
-     ],
-     "name": "Bloodpetal Flayer",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 57.7,
-      "y": 46.5
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6511
-     ],
-     "name": "Bloodpetal Thresher",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 66.9,
-      "y": 38.9
-     },
-     "radius": 12.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4145",
-     "label": "Wowhead Classic quest 4145 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:c3881",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Expedition Salvation"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 68.5,
-      "y": 36.5,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 11113,
-     "count": 1,
-     "questId": 3881,
-     "objective": 1,
-     "label": "Crate of Foodstuffs"
-    },
-    {
-     "type": "collect",
-     "itemId": 11112,
-     "count": 1,
-     "questId": 3881,
-     "objective": 2,
-     "label": "Research Equipment"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=3881",
-     "label": "Wowhead Classic quest 3881 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:c3882",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Roll the Bones"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 36.5,
-      "y": 72.3,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 11114,
-     "count": 1,
-     "questId": 3882,
-     "objective": 1,
-     "label": "Dinosaur Bone"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Stegodon (level 52-53) spawns are densest around 36.5, 72.3. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6501
-     ],
-     "name": "Stegodon",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 36.5,
-      "y": 72.3
-     },
-     "radius": 8.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6502
-     ],
-     "name": "Plated Stegodon",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 34.2,
-      "y": 67.2
-     },
-     "radius": 10,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6503
-     ],
-     "name": "Spiked Stegodon",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 32.3,
-      "y": 74.7
-     },
-     "radius": 9,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=3882",
-     "label": "Wowhead Classic quest 3882 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:c4504",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Super Sticky"
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Tar beasts in Un'Goro drop the Super Sticky Tar; kill them while doing the crystal and ooze objectives nearby.",
-       "kind": "warn"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 58.1,
-      "y": 30,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 11834,
-     "count": 1,
      "questId": 4504,
-     "objective": 1,
-     "label": "Super Sticky Tar"
+     "label": "Super Sticky"
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Tar Beast (level 50-51) spawns are densest around 58.1, 30.0. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6517
-     ],
-     "name": "Tar Beast",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 58.1,
-      "y": 30
-     },
-     "radius": 10.2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6518
-     ],
-     "name": "Tar Lurker",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 47.4,
-      "y": 21.3
-     },
-     "radius": 6.3,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6519
-     ],
-     "name": "Tar Lord",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 48.1,
-      "y": 22.4
-     },
-     "radius": 6.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2641",
+     "label": "Wowhead quest 2641 (Sprinkle's Secret Ingredient)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2661",
+     "label": "Wowhead quest 2661 (Delivery for Marin)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=4504",
-     "label": "Wowhead Classic quest 4504 (reference link)"
+     "label": "Wowhead quest 4504 (Super Sticky)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 12
   },
   {
    "id": "h4060:un-goro-crater:a4289",
@@ -1210,50 +121,14 @@
     {
      "segments": [
       {
-       "t": "Accept: The Apes of Un'Goro"
+       "t": "Town stop 7, the camp at the south-east entrance (level ~49.7):"
       }
      ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 71.6,
-      "y": 76,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
     },
-    {
-     "type": "accept",
-     "questId": 4289,
-     "label": "The Apes of Un'Goro"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4289",
-     "label": "Wowhead Classic quest 4289 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:a4290",
-   "tags": {},
-   "text": [
     {
      "segments": [
       {
-       "t": "Accept: The Fare of Lar'korwi"
+       "t": "Torwa Pathfinder (71.6, 76.0): accept The Fare of Lar'korwi."
       }
      ]
     }
@@ -1263,8 +138,8 @@
      "type": "goto",
      "at": {
       "mapId": 1449,
-      "x": 71.6,
-      "y": 76,
+      "x": 71.64,
+      "y": 75.96,
       "zone": "Un'Goro Crater",
       "exact": true
      }
@@ -1276,255 +151,22 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=4290",
-     "label": "Wowhead Classic quest 4290 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:a87492",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Uncanny Crystal"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 71.64,
-      "y": 75.96,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
+     "label": "Wowhead quest 4290 (The Fare of Lar'korwi)"
     },
     {
-     "type": "accept",
-     "questId": 87492,
-     "label": "Uncanny Crystal"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=87492",
-     "label": "Wowhead Classic quest 87492 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:t87492",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Uncanny Crystal"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 71.64,
-      "y": 75.96,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 87492,
-     "label": "Uncanny Crystal"
-    }
-   ],
-   "conditions": [],
-   "minutes": 2,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=87492",
-     "label": "Wowhead Classic quest 87492 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:c4289",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: The Apes of Un'Goro"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 65.8,
-      "y": 15.6,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 11478,
-     "count": 1,
-     "questId": 4289,
-     "objective": 1,
-     "label": "Un'Goro Gorilla Pelt"
-    },
-    {
-     "type": "collect",
-     "itemId": 11479,
-     "count": 1,
-     "questId": 4289,
-     "objective": 2,
-     "label": "Un'Goro Stomper Pelt"
-    },
-    {
-     "type": "collect",
-     "itemId": 11480,
-     "count": 1,
-     "questId": 4289,
-     "objective": 3,
-     "label": "Un'Goro Thunderer Pelt"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Un'Goro Gorilla (level 50-51) spawns are densest around 65.8, 15.6. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Un'Goro Stomper (level 51-52) spawns are densest around 65.8, 15.6. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6514
-     ],
-     "name": "Un'Goro Gorilla",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 65.8,
-      "y": 15.6
-     },
-     "radius": 3.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6513
-     ],
-     "name": "Un'Goro Stomper",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 65.8,
-      "y": 15.6
-     },
-     "radius": 3.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      6516
-     ],
-     "name": "Un'Goro Thunderer",
-     "mapId": 1449,
-     "zone": "Un'Goro Crater",
-     "center": {
-      "x": 65.8,
-      "y": 15.6
-     },
-     "radius": 3.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4289",
-     "label": "Wowhead Classic quest 4289 (reference link)"
-    }
-   ],
-   "verified": true
+   "verified": false,
+   "minutes": 4
   },
   {
    "id": "h4060:un-goro-crater:c4290",
@@ -1533,7 +175,35 @@
     {
      "segments": [
       {
-       "t": "Complete: The Fare of Lar'korwi"
+       "t": "Field trip 7, the south-east (58-72, 48-82), level ~49.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Fare of Lar'korwi: take a piece from the carcass at 68.7, 56.7. Hunters there are 49-50. Leave at level 49.83 (about 40 kills on Ravasaur Hunters, 49-50). Spawn points: 19. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Wrecked Raft (63.0, 68.6): accept It's a Secret to Everybody. A wrecked raft in the pond."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Small Pack (63.1, 69.1): turn in It's a Secret to Everybody. Accept It's a Secret to Everybody. Under water next to it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Torwa Pathfinder (71.6, 76.0): turn in The Fare of Lar'korwi. Accept The Scent of Lar'korwi."
       }
      ]
     }
@@ -1550,122 +220,60 @@
      }
     },
     {
-     "type": "collect",
-     "itemId": 11504,
-     "count": 1,
+     "type": "complete",
      "questId": 4290,
-     "objective": 1,
-     "label": "Piece of Threshadon Carcass"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "label": "The Fare of Lar'korwi"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=4290",
-     "label": "Wowhead Classic quest 4290 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:a3884",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "When A Mangled Journal drops, accept Williden's Journal."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "accept",
-     "questId": 3884,
-     "label": "When A Mangled Journal drops, accept Williden's Journal."
-    }
-   ],
-   "conditions": [],
-   "sources": [
-    {
-     "url": "https://www.wowhead.com/classic/quest=3884",
-     "label": "Wowhead Classic quest 3884"
+     "type": "xp",
+     "level": 49,
+     "label": "Leave at level 49.83. Kill Ravasaur Hunter until then; skip it if you are already there.",
+     "mobId": 6507,
+     "mobName": "Ravasaur Hunter",
+     "mobLevel": 50,
+     "extra": 116749
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB 3884 sourceItem 11116, end npc 9270"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:un-goro-crater:t4289",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Apes of Un'Goro"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1449,
-      "x": 71.6,
-      "y": 76,
+      "x": 63.02,
+      "y": 68.6,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3844,
+     "label": "It's a Secret to Everybody"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 63.11,
+      "y": 69.06,
       "zone": "Un'Goro Crater",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 4289,
-     "label": "The Apes of Un'Goro"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "questId": 3844,
+     "label": "It's a Secret to Everybody"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=4289",
-     "label": "Wowhead Classic quest 4289 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:t4290",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Fare of Lar'korwi"
-      }
-     ]
-    }
-   ],
-   "actions": [
+     "type": "accept",
+     "questId": 3845,
+     "label": "It's a Secret to Everybody"
+    },
     {
      "type": "goto",
      "at": {
       "mapId": 1449,
-      "x": 71.6,
-      "y": 76,
+      "x": 71.64,
+      "y": 75.96,
       "zone": "Un'Goro Crater",
       "exact": true
      }
@@ -1674,44 +282,6 @@
      "type": "turnin",
      "questId": 4290,
      "label": "The Fare of Lar'korwi"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4290",
-     "label": "Wowhead Classic quest 4290 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:a4291",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Scent of Lar'korwi"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 71.6,
-      "y": 76,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
     },
     {
      "type": "accept",
@@ -1720,61 +290,34 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4290",
+     "label": "Wowhead quest 4290 (The Fare of Lar'korwi)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3844",
+     "label": "Wowhead quest 3844 (It's a Secret to Everybody)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3845",
+     "label": "Wowhead quest 3845 (It's a Secret to Everybody)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=4291",
-     "label": "Wowhead Classic quest 4291 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:un-goro-crater:a4301",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Mighty U'cha"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1449,
-      "x": 71.6,
-      "y": 76,
-      "zone": "Un'Goro Crater",
-      "exact": true
-     }
+     "label": "Wowhead quest 4291 (The Scent of Lar'korwi)"
     },
     {
-     "type": "accept",
-     "questId": 4301,
-     "label": "The Mighty U'cha"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=4301",
-     "label": "Wowhead Classic quest 4301 (reference link)"
-    }
-   ],
-   "verified": true
+   "verified": false,
+   "minutes": 45
   },
   {
    "id": "h4060:un-goro-crater:c4291",
@@ -1783,7 +326,35 @@
     {
      "segments": [
       {
-       "t": "Complete: The Scent of Lar'korwi"
+       "t": "Field trip 8, the ravasaur ground again (58-70, 60-82), level ~49.9:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Scent of Lar'korwi: step on an egg nest, 60-70, 60-78, and kill the Mates (49-50) that come. 2 glands. Leave at level 49.96 (about 40 kills on Ravasaur Runners, 49-50). Spawn points: 21. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Torwa Pathfinder (71.6, 76.0): turn in The Scent of Lar'korwi. Accept Uncanny Crystal."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Uncanny Crystal: the Damaged Blue Crystal at 66.2, 75.1, next to the camp."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Torwa Pathfinder (71.6, 76.0): turn in Uncanny Crystal. Leave the next part, Lar'korwi is an elite. Ride up the crater's east side."
       }
      ]
     }
@@ -1793,38 +364,1248 @@
      "type": "goto",
      "at": {
       "mapId": 1449,
-      "x": 67,
+      "x": 64,
+      "y": 70,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4291,
+     "label": "The Scent of Lar'korwi"
+    },
+    {
+     "type": "xp",
+     "level": 49,
+     "label": "Leave at level 49.96. Kill Ravasaur Runner until then; skip it if you are already there.",
+     "mobId": 6506,
+     "mobName": "Ravasaur Runner",
+     "mobLevel": 50,
+     "extra": 136059
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 71.64,
+      "y": 75.96,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4291,
+     "label": "The Scent of Lar'korwi"
+    },
+    {
+     "type": "accept",
+     "questId": 87492,
+     "label": "Uncanny Crystal"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 66.2,
+      "y": 75.1,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 87492,
+     "label": "Uncanny Crystal"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 71.64,
+      "y": 75.96,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 87492,
+     "label": "Uncanny Crystal"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4291",
+     "label": "Wowhead quest 4291 (The Scent of Lar'korwi)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=87492",
+     "label": "Wowhead quest 87492 (Uncanny Crystal)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:un-goro-crater:fp-marshals",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 8, Marshal's Refuge (level ~50.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Karna Remtravel (46.4, 13.4): accept Chasing A-Me 01. On the road."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gryfe (45.2, 5.8): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Williden Marshal (44.0, 7.1): accept Expedition Salvation."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hol'anyee Marshal (43.9, 7.2): accept Alien Ecology."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shizzle (44.2, 11.6): accept Shizzle's Flyer."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Linken (44.7, 8.1): turn in It's a Secret to Everybody."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Larion (45.5, 8.7): accept Larion and Muigin."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 46.38,
+      "y": 13.44,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4243,
+     "label": "Chasing A-Me 01"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 45.23,
+      "y": 5.83,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Marshal's Refuge flight path from Gryfe",
+     "place": "Marshal's Refuge"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 43.95,
+      "y": 7.14,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3881,
+     "label": "Expedition Salvation"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 43.89,
+      "y": 7.24,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3883,
+     "label": "Alien Ecology"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 44.23,
+      "y": 11.59,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4503,
+     "label": "Shizzle's Flyer"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 44.66,
+      "y": 8.1,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3845,
+     "label": "It's a Secret to Everybody"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 45.54,
+      "y": 8.72,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4145,
+     "label": "Larion and Muigin"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4243",
+     "label": "Wowhead quest 4243 (Chasing A-Me 01)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3881",
+     "label": "Wowhead quest 3881 (Expedition Salvation)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3883",
+     "label": "Wowhead quest 3883 (Alien Ecology)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4503",
+     "label": "Wowhead quest 4503 (Shizzle's Flyer)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3845",
+     "label": "Wowhead quest 3845 (It's a Secret to Everybody)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4145",
+     "label": "Wowhead quest 4145 (Larion and Muigin)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:un-goro-crater:c4503",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 9, the north-east: flowers and young dinosaurs (59-81, 14-60), level ~50.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A-Me 01 (67.7, 16.8): turn in Chasing A-Me 01. At the back of the gorilla cave. Leave what follows."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Expedition Salvation: the Crate of Foodstuffs at 68.5, 36.5."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shizzle's Flyer: 8 Diemetradon scales from the Young (49-50), 61-70, 26-36, and 8 Pterrordax scales from Fledglings (48-50). Leave at level 50.19 (about 40 kills on Bloodpetal Threshers and Lashers, 49-50). Spawn points: 34. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 67.66,
+      "y": 16.76,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4243,
+     "label": "Chasing A-Me 01"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 68.5,
+      "y": 36.5,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 66,
+      "y": 31,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4503,
+     "label": "Shizzle's Flyer"
+    },
+    {
+     "type": "xp",
+     "level": 50,
+     "label": "Leave at level 50.19. Kill Bloodpetal Thresher until then; skip it if you are already there.",
+     "mobId": 6511,
+     "mobName": "Bloodpetal Thresher",
+     "mobLevel": 50,
+     "extra": 28219
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4243",
+     "label": "Wowhead quest 4243 (Chasing A-Me 01)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4503",
+     "label": "Wowhead quest 4503 (Shizzle's Flyer)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 60
+  },
+  {
+   "id": "h4060:un-goro-crater:c4504",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 10, the tar pits and the marsh (44-63, 24-71), level ~50.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Super Sticky: 12 samples from Tar Beasts (50-51) and Creepers (51-52), 47-65, 24-35. Leave the Lurkers and Lords west of 47."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Larion and Muigin: 5 Lashers (48-49), 5 Threshers (49-50), 5 Flayers (51-52), then 5 Trappers (52-53) west of 45, one at a time. Leave at level 50.35 (about 40 kills on Bloodpetal Flayers, 51-52). Spawn points: 65. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 56,
+      "y": 29,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4504,
+     "label": "Super Sticky"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 52,
+      "y": 50,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4145,
+     "label": "Larion and Muigin"
+    },
+    {
+     "type": "xp",
+     "level": 50,
+     "label": "Leave at level 50.35. Kill Bloodpetal Flayer until then; skip it if you are already there.",
+     "mobId": 6510,
+     "mobName": "Bloodpetal Flayer",
+     "mobLevel": 52,
+     "extra": 51437
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4504",
+     "label": "Wowhead quest 4504 (Super Sticky)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4145",
+     "label": "Wowhead quest 4145 (Larion and Muigin)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 60
+  },
+  {
+   "id": "h4060:un-goro-crater:c3883",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 11, the Slithering Scar, south (44-54, 75-87), and the west (38, 66), level ~50.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Alien Ecology: use the vial in the hatchery deep in the hive, 48.7, 85.3. Gorishi 51-53."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Expedition Salvation: the Research Equipment at 38.5, 66.1. Look for Frenzied Pterrordax (51-54) above you. Leave at level 50.44 (about 40 kills on Gorishi Workers and Wasps, 51-52). Spawn points: 22. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 48.7,
+      "y": 85.3,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3883,
+     "label": "Alien Ecology"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 38.5,
+      "y": 66.1,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3881,
+     "label": "Expedition Salvation"
+    },
+    {
+     "type": "xp",
+     "level": 50,
+     "label": "Leave at level 50.44. Kill Gorishi Worker until then; skip it if you are already there.",
+     "mobId": 6552,
+     "mobName": "Gorishi Worker",
+     "mobLevel": 52,
+     "extra": 64437
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3883",
+     "label": "Wowhead quest 3883 (Alien Ecology)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3881",
+     "label": "Wowhead quest 3881 (Expedition Salvation)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 35
+  },
+  {
+   "id": "h4060:un-goro-crater:t974",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, at 51: Krakle and the hot spots of Fire Plume Ridge."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krakle (30.9, 50.4): accept Finding the Source."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Finding the Source: the hottest spot is at 49.7, 45.6."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Krakle (30.9, 50.4): turn in Finding the Source. Accept The New Springs. Winterspring, later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 30.93,
+      "y": 50.44,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 974,
+     "label": "Finding the Source"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 49.7,
+      "y": 45.6,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 974,
+     "label": "Finding the Source"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 30.93,
+      "y": 50.44,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 974,
+     "label": "Finding the Source"
+    },
+    {
+     "type": "accept",
+     "questId": 980,
+     "label": "The New Springs"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=974",
+     "label": "Wowhead quest 974 (Finding the Source)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=980",
+     "label": "Wowhead quest 980 (The New Springs)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 20
+  },
+  {
+   "id": "h4060:un-goro-crater:t4145",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 9, Marshal's Refuge (level ~50.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Williden Marshal (44.0, 7.1): turn in Expedition Salvation."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hol'anyee Marshal (43.9, 7.2): turn in Alien Ecology."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shizzle (44.2, 11.6): turn in Shizzle's Flyer."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Larion (45.5, 8.7): turn in Larion and Muigin. Accept Marvon's Workshop."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 43.95,
+      "y": 7.14,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3881,
+     "label": "Expedition Salvation"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 43.89,
+      "y": 7.24,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3883,
+     "label": "Alien Ecology"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 44.23,
+      "y": 11.59,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4503,
+     "label": "Shizzle's Flyer"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 45.54,
+      "y": 8.72,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4145,
+     "label": "Larion and Muigin"
+    },
+    {
+     "type": "accept",
+     "questId": 4147,
+     "label": "Marvon's Workshop"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3881",
+     "label": "Wowhead quest 3881 (Expedition Salvation)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3883",
+     "label": "Wowhead quest 3883 (Alien Ecology)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4503",
+     "label": "Wowhead quest 4503 (Shizzle's Flyer)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4145",
+     "label": "Wowhead quest 4145 (Larion and Muigin)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4147",
+     "label": "Wowhead quest 4147 (Marvon's Workshop)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:un-goro-crater:t4501",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional: Beware of Pterrordax, Roll the Bones and Lost!, in the west. Elites (52-55) walk there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Beware of Pterrordax (43.5, 8.4): accept Beware of Pterrordax."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Spark Nilminer (43.5, 7.4): accept Roll the Bones."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Spraggle Frock (43.6, 8.5): accept Lost!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Beware of Pterrordax: 10 Pterrordax (50-52), 44-58, 9-91, and 15 Frenzied Pterrordax (51-54), 23-40, 30-68."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Roll the Bones: 8 Dinosaur Bones on the ground, 31-37, 68-78."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ringo (51.9, 49.9): turn in Lost!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Spraggle Frock (43.6, 8.5): turn in Beware of Pterrordax."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Spark Nilminer (43.5, 7.4): turn in Roll the Bones."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 43.53,
+      "y": 8.44,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4501,
+     "label": "Beware of Pterrordax"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 43.5,
+      "y": 7.42,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3882,
+     "label": "Roll the Bones"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 43.62,
+      "y": 8.5,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4492,
+     "label": "Lost!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 35,
+      "y": 50,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4501,
+     "label": "Beware of Pterrordax"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 34,
       "y": 73,
       "zone": "Un'Goro Crater",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 11509,
-     "count": 1,
-     "questId": 4291,
-     "objective": 1,
-     "label": "Ravasaur Pheromone Gland"
+     "type": "complete",
+     "questId": 3882,
+     "label": "Roll the Bones"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 51.9,
+      "y": 49.85,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4492,
+     "label": "Lost!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 43.62,
+      "y": 8.5,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4501,
+     "label": "Beware of Pterrordax"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 43.5,
+      "y": 7.42,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3882,
+     "label": "Roll the Bones"
     }
    ],
    "conditions": [],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=4291",
-     "label": "Wowhead Classic quest 4291 (reference link)"
+     "url": "https://www.wowhead.com/classic/quest=4501",
+     "label": "Wowhead quest 4501 (Beware of Pterrordax)"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever (content/questie-db)"
+     "url": "https://www.wowhead.com/classic/quest=3882",
+     "label": "Wowhead quest 3882 (Roll the Bones)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4492",
+     "label": "Wowhead quest 4492 (Lost!)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 60
+  },
+  {
+   "id": "h4060:un-goro-crater:t4289",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional: The Apes of Un'Goro and The Mighty U'cha (55, with help), from the south-east camp to the gorilla cave and back."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Torwa Pathfinder (71.6, 76.0): accept The Apes of Un'Goro."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Apes of Un'Goro: 2 pelts each from Gorillas (50-51), Stompers (51-52) and Thunderers (52-53), 62-69, 14-18."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Torwa Pathfinder (71.6, 76.0): turn in The Apes of Un'Goro. Accept The Mighty U'cha."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Mighty U'cha: he stands at 68.1, 12.6."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Torwa Pathfinder (71.6, 76.0): turn in The Mighty U'cha."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 71.64,
+      "y": 75.96,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4289,
+     "label": "The Apes of Un'Goro"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 65,
+      "y": 16,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4289,
+     "label": "The Apes of Un'Goro"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 71.64,
+      "y": 75.96,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4289,
+     "label": "The Apes of Un'Goro"
+    },
+    {
+     "type": "accept",
+     "questId": 4301,
+     "label": "The Mighty U'cha"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 68.1,
+      "y": 12.6,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4301,
+     "label": "The Mighty U'cha"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 71.64,
+      "y": 75.96,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4301,
+     "label": "The Mighty U'cha"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4289",
+     "label": "Wowhead quest 4289 (The Apes of Un'Goro)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4301",
+     "label": "Wowhead quest 4301 (The Mighty U'cha)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:un-goro-crater:fly-919c13",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Gryfe (45.2, 5.8): fly to Gadgetzan."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1449,
+      "x": 45.23,
+      "y": 5.83,
+      "zone": "Un'Goro Crater",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Gadgetzan",
+     "place": "Gadgetzan"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
   }
  ]
 }

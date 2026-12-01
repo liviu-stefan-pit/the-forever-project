@@ -1,4 +1,4 @@
-# Route style and merge points (levels 1–40)
+# Route style and merge points (levels 1–50)
 
 One solo leveling route, written the same way everywhere. Goal: fastest safe leveling. Gold and gear planning come
 later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_SCHEMA.md) and, for how one guide leads into the next,
@@ -19,6 +19,11 @@ later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_
 | `horde-20-40-05-desolace` | 30, Orgrimmar | 35, Grom'gol | `horde-20-40-06-stv-arathi` |
 | `horde-20-40-06-stv-arathi` | 35, Grom'gol | 38, Grom'gol | `horde-20-40-07-swamp-riverglades` |
 | `horde-20-40-07-swamp-riverglades` | 38, Grom'gol | 40, Orgrimmar | `horde-40-60-01-riverglades-stv` |
+| `horde-40-60-01-riverglades-stv` | 40, Orgrimmar | 43.5, Grom'gol | `horde-40-60-02-riverglades-arathi` |
+| `horde-40-60-02-riverglades-arathi` | 43.5, Rog'mar | 45, Powderfuse Port | `horde-40-60-03-tanaris-feralas` |
+| `horde-40-60-03-tanaris-feralas` | 45, Steamwheedle Port | 47, Camp Mojache | `horde-40-60-04-hinterlands-azshara` |
+| `horde-40-60-04-hinterlands-azshara` | 47, Gadgetzan | 48.8, Revantusk Village | `horde-40-60-05-ungoro-felwood` |
+| `horde-40-60-05-ungoro-felwood` | 48.8, Kargath | 50.6, Orgrimmar | `horde-40-60-06-plaguelands` |
 
 Any race may play any starting zone. From 20 on there is one line for everyone.
 

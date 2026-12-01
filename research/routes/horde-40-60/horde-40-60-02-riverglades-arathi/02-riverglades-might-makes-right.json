@@ -1,18 +1,37 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-40-60-02-riverglades-arathi",
- "title": "Riverglades: Might Makes Right",
+ "title": "Bolder'ok",
  "steps": [
   {
-   "id": "h4060:riverglades:t95424",
-   "tags": {
-    "forever": true
-   },
+   "id": "h4060:riverglades:t95420",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Might Makes Right"
+       "t": "Town stop 3, Bolder'ok (level ~43.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Clugfist (64.2, 15.7): turn in Land of Giants. Accept Might Makes Right, Unworthy Champion."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hamur (67.2, 21.8): accept Step One: Rock."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Na'zok (70.7, 28.1): accept Drive Them Back."
       }
      ]
     }
@@ -22,8 +41,294 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 64.2,
-      "y": 15.7,
+      "x": 64.25,
+      "y": 15.72,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95420,
+     "label": "Land of Giants"
+    },
+    {
+     "type": "accept",
+     "questId": 95424,
+     "label": "Might Makes Right"
+    },
+    {
+     "type": "accept",
+     "questId": 95425,
+     "label": "Unworthy Champion"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 67.24,
+      "y": 21.75,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95183,
+     "label": "Step One: Rock"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 70.73,
+      "y": 28.09,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95163,
+     "label": "Drive Them Back"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95420",
+     "label": "Wowhead quest 95420 (Land of Giants)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95424",
+     "label": "Wowhead quest 95424 (Might Makes Right)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95425",
+     "label": "Wowhead quest 95425 (Unworthy Champion)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95183",
+     "label": "Wowhead quest 95183 (Step One: Rock)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95163",
+     "label": "Wowhead quest 95163 (Drive Them Back)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "h4060:riverglades:c95424",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, the Twilight camp east of Bolder'ok (68-79, 25-40), level ~43.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Might Makes Right: 7 Maulers (41-42) and 7 Firecallers (40-41), 68-79, 26-33."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Unworthy Champion: Klunk (42), 73-76, 25-28, carries the Skullbasher."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Step One: Rock: 10 Good Rocks from the piles, 65-75, 25-40."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Drive Them Back: herd 10 Young Paletusks back to Na'zok's farm (70.7, 28.1). Not fighting. Leave at level 43.78 (about 40 kills on Maulers and Firecallers, 41-42). Spawn points: 107. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 75,
+      "y": 29,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95424,
+     "label": "Might Makes Right"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 74.5,
+      "y": 26.5,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95425,
+     "label": "Unworthy Champion"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 70,
+      "y": 32,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95183,
+     "label": "Step One: Rock"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 68,
+      "y": 36,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 43,
+     "label": "Leave at level 43.78. Kill Twilight Mauler until then; skip it if you are already there.",
+     "mobId": 260968,
+     "mobName": "Twilight Mauler",
+     "mobLevel": 42,
+     "extra": 83223
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95424",
+     "label": "Wowhead quest 95424 (Might Makes Right)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95425",
+     "label": "Wowhead quest 95425 (Unworthy Champion)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95183",
+     "label": "Wowhead quest 95183 (Step One: Rock)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 50
+  },
+  {
+   "id": "h4060:riverglades:t95424",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, Bolder'ok (level ~43.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Na'zok (70.7, 28.1): turn in Drive Them Back. Paletusk Harvesting wants 10 Chunks of Boar Meat from low-level zones: only with the meat already in your bags."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hamur (67.2, 21.8): turn in Step One: Rock. Step Two wants 10 Heavy Weightstones: only if you have them."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Clugfist (64.2, 15.7): turn in Might Makes Right, Unworthy Champion. Accept Clugfist's Decree. Ride to Rog'mar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 70.73,
+      "y": 28.09,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95163,
+     "label": "Drive Them Back"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 67.24,
+      "y": 21.75,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95183,
+     "label": "Step One: Rock"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 64.25,
+      "y": 15.72,
       "zone": "Riverglades",
       "exact": true
      }
@@ -32,137 +337,11 @@
      "type": "turnin",
      "questId": 95424,
      "label": "Might Makes Right"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95425",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Unworthy Champion"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 64.2,
-      "y": 15.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "turnin",
      "questId": 95425,
      "label": "Unworthy Champion"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94668",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Bloodmaster's Ring"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 64.2,
-      "y": 15.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 94668,
-     "label": "Bloodmaster's Ring"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95428",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Clugfist's Decree"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 64.2,
-      "y": 15.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
@@ -171,30 +350,70 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=95163",
+     "label": "Wowhead quest 95163 (Drive Them Back)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95183",
+     "label": "Wowhead quest 95183 (Step One: Rock)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95424",
+     "label": "Wowhead quest 95424 (Might Makes Right)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95425",
+     "label": "Wowhead quest 95425 (Unworthy Champion)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95428",
+     "label": "Wowhead quest 95428 (Clugfist's Decree)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 8
   },
   {
-   "id": "h4060:riverglades:t94668",
+   "id": "h4060:riverglades:t94556",
    "tags": {
-    "forever": true,
     "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Bloodmaster's Ring"
+       "t": "Optional escort:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jom-jom (73.4, 24.8): accept Jom-jom's Escape."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jom-jom's Escape: walk Jom-jom through the Twilight camp to Clugfist. Better with someone else."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Clugfist (64.2, 15.7): turn in Jom-jom's Escape."
       }
      ]
     }
@@ -204,8 +423,193 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
+      "x": 73.36,
+      "y": 24.76,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94556,
+     "label": "Jom-jom's Escape"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 70,
+      "y": 20,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 94556,
+     "label": "Jom-jom's Escape"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 64.25,
+      "y": 15.72,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 94556,
+     "label": "Jom-jom's Escape"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94556",
+     "label": "Wowhead quest 94556 (Jom-jom's Escape)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "h4060:riverglades:t94670",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, with a group: Bloodmaster's Ring, about 20,000 XP. Six fights in a row, the deposit is 1 gold."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Clugfist (64.2, 15.7): accept Bloodmaster's Ring."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jezap Jinglesprocket (65.6, 21.4): turn in Bloodmaster's Ring. Accept Pay to Play."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jezap Jinglesprocket (65.6, 21.4): turn in Pay to Play. Accept Bloodmaster's Ring."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jezap Jinglesprocket (65.6, 21.4): turn in Bloodmaster's Ring. Accept Bloodmaster's Ring."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jezap Jinglesprocket (65.6, 21.4): turn in Bloodmaster's Ring. Accept Bloodmaster's Ring."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jezap Jinglesprocket (65.6, 21.4): turn in Bloodmaster's Ring. Accept Bloodmaster's Ring."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jezap Jinglesprocket (65.6, 21.4): turn in Bloodmaster's Ring. Accept Our Ogre Friend."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gobam (67.0, 17.2): turn in Our Ogre Friend. Accept A Boar's Delight."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Boar's Delight: 8 Sweetberries (79-80, 31-38) and 12 Riverweed from the river (43-61, 37-79)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gobam (67.0, 17.2): turn in A Boar's Delight. Accept A Treat for a Friend."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jezap Jinglesprocket (65.6, 21.4): turn in A Treat for a Friend. Accept Bloodmaster's Ring."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jezap Jinglesprocket (65.6, 21.4): turn in Bloodmaster's Ring. Accept Bloodmaster's Ring."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Clugfist (64.2, 15.7): turn in Bloodmaster's Ring."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 64.25,
+      "y": 15.72,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94668,
+     "label": "Bloodmaster's Ring"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 65.58,
+      "y": 21.45,
       "zone": "Riverglades",
       "exact": true
      }
@@ -214,88 +618,18 @@
      "type": "turnin",
      "questId": 94668,
      "label": "Bloodmaster's Ring"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94669",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Pay to Play"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 94669,
      "label": "Pay to Play"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t94669",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Pay to Play"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
+      "x": 65.58,
+      "y": 21.45,
       "zone": "Riverglades",
       "exact": true
      }
@@ -304,90 +638,18 @@
      "type": "turnin",
      "questId": 94669,
      "label": "Pay to Play"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94670",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Bloodmaster's Ring"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 94670,
      "label": "Bloodmaster's Ring"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t94670",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Bloodmaster's Ring"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
+      "x": 65.58,
+      "y": 21.45,
       "zone": "Riverglades",
       "exact": true
      }
@@ -396,90 +658,18 @@
      "type": "turnin",
      "questId": 94670,
      "label": "Bloodmaster's Ring"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94739",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Bloodmaster's Ring"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 94739,
      "label": "Bloodmaster's Ring"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t94739",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Bloodmaster's Ring"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
+      "x": 65.58,
+      "y": 21.45,
       "zone": "Riverglades",
       "exact": true
      }
@@ -488,90 +678,18 @@
      "type": "turnin",
      "questId": 94739,
      "label": "Bloodmaster's Ring"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94962",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Bloodmaster's Ring"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 94962,
      "label": "Bloodmaster's Ring"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t94962",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Bloodmaster's Ring"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
+      "x": 65.58,
+      "y": 21.45,
       "zone": "Riverglades",
       "exact": true
      }
@@ -580,90 +698,18 @@
      "type": "turnin",
      "questId": 94962,
      "label": "Bloodmaster's Ring"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94964",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Bloodmaster's Ring"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 94964,
      "label": "Bloodmaster's Ring"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t94964",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Bloodmaster's Ring"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
+      "x": 65.58,
+      "y": 21.45,
       "zone": "Riverglades",
       "exact": true
      }
@@ -672,1161 +718,180 @@
      "type": "turnin",
      "questId": 94964,
      "label": "Bloodmaster's Ring"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94733",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Our Ogre Friend"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 65.6,
-      "y": 21.4,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 94733,
      "label": "Our Ogre Friend"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95428",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Clugfist's Decree"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 59.4,
-      "y": 45.6,
+      "x": 67,
+      "y": 17.18,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 95428,
-     "label": "Clugfist's Decree"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94744",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Wayward Warrior"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 59.4,
-      "y": 45.6,
-      "zone": "Riverglades",
-      "exact": true
-     }
+     "questId": 94733,
+     "label": "Our Ogre Friend"
     },
     {
      "type": "accept",
-     "questId": 94744,
-     "label": "The Wayward Warrior"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "questId": 94734,
+     "label": "A Boar's Delight"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t94744",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Wayward Warrior"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 33.5,
-      "y": 37.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 94744,
-     "label": "The Wayward Warrior"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94745",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Carving a Path"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 33.5,
-      "y": 37.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 94745,
-     "label": "Carving a Path"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94748",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Break Their Chains"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 33.5,
-      "y": 37.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 94748,
-     "label": "Break Their Chains"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95431",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Rumblings of Discontent"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 33.5,
-      "y": 37.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95431,
-     "label": "Rumblings of Discontent"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c94745",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Carving a Path"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 29.6,
-      "y": 42.9,
+      "x": 79.5,
+      "y": 35,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
      "type": "complete",
-     "questId": 94745,
-     "objective": 1,
-     "label": "Twilight Fanatic"
+     "questId": 94734,
+     "label": "A Boar's Delight"
     },
-    {
-     "type": "complete",
-     "questId": 94745,
-     "objective": 2,
-     "label": "Twilight Corrupter"
-    },
-    {
-     "type": "complete",
-     "questId": 94745,
-     "objective": 3,
-     "label": "Twilight Champion"
-    },
-    {
-     "type": "mob",
-     "name": "Twilight Fanatic",
-     "npcIds": [
-      256795
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Twilight Corrupter",
-     "npcIds": [
-      256797
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Twilight Champion",
-     "npcIds": [
-      256799
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Twilight Fanatic (level 42-43) spawns are densest around 29.6, 42.9 (145 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "speed",
-     "text": "Twilight Corrupter (level 42-43) spawns are densest around 28.8, 42.5 (146 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      256795
-     ],
-     "name": "Twilight Fanatic",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 29.6,
-      "y": 42.9
-     },
-     "radius": 5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      256797
-     ],
-     "name": "Twilight Corrupter",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 28.8,
-      "y": 42.5
-     },
-     "radius": 6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      256799
-     ],
-     "name": "Twilight Champion",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 29.6,
-      "y": 42.9
-     },
-     "radius": 6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c94748",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Break Their Chains"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 28.3,
-      "y": 42.6,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 94748,
-     "objective": 1,
-     "label": "Rog'mar Scout"
-    },
-    {
-     "type": "mob",
-     "name": "Rog'mar Scout",
-     "npcIds": [
-      257450
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Rog'mar Scout (level 38-41) spawns are densest around 28.3, 42.6 (40 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      257450
-     ],
-     "name": "Rog'mar Scout",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 28.3,
-      "y": 42.6
-     },
-     "radius": 3.3,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95431",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Rumblings of Discontent"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 27.7,
-      "y": 36.5,
+      "x": 67,
+      "y": 17.18,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 95431,
-     "label": "Rumblings of Discontent"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95432",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Rise Up!"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 27.7,
-      "y": 36.5,
-      "zone": "Riverglades",
-      "exact": true
-     }
+     "questId": 94734,
+     "label": "A Boar's Delight"
     },
     {
      "type": "accept",
-     "questId": 95432,
-     "label": "Rise Up!"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "questId": 94737,
+     "label": "A Treat for a Friend"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95432",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Rise Up!"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 27.7,
-      "y": 36.5,
+      "x": 65.58,
+      "y": 21.45,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 95432,
-     "label": "Rise Up!"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95433",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Death to the Executioner"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 27.7,
-      "y": 36.5,
-      "zone": "Riverglades",
-      "exact": true
-     }
+     "questId": 94737,
+     "label": "A Treat for a Friend"
     },
     {
      "type": "accept",
-     "questId": 95433,
-     "label": "Death to the Executioner"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "questId": 94965,
+     "label": "Bloodmaster's Ring"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t94745",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Carving a Path"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 33.5,
-      "y": 37.9,
+      "x": 65.58,
+      "y": 21.45,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 94745,
-     "label": "Carving a Path"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t94748",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Break Their Chains"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 33.5,
-      "y": 37.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 94748,
-     "label": "Break Their Chains"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a94768",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Bring Me His Head"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 33.5,
-      "y": 37.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
+     "questId": 94965,
+     "label": "Bloodmaster's Ring"
     },
     {
      "type": "accept",
-     "questId": 94768,
-     "label": "Bring Me His Head"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "questId": 95063,
+     "label": "Bloodmaster's Ring"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c94768",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Bring Me His Head"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 27.5,
-      "y": 43.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 265837,
-     "count": 1,
-     "questId": 94768,
-     "objective": 1,
-     "label": "Kilgar's Head"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Overlord Kilgar (level 46) spawns are densest around 27.5, 43.7. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "elite": [
-    {
-     "name": "Bring Me His Head",
-     "groupSize": 3,
-     "tips": [
-      {
-       "kind": "elite",
-       "text": "Clear the guards around the named target, then have three people burn him down before extra adds join.",
-       "sources": [
-        {
-         "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-         "label": "QuestieDB data/Forever (GPL-3.0)"
-        }
-       ],
-       "verified": false
-      }
-     ],
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-       "label": "github.com"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      256881
-     ],
-     "name": "Overlord Kilgar",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 27.5,
-      "y": 43.7
-     },
-     "radius": 2.8,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t94768",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Bring Me His Head"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 33.5,
-      "y": 37.9,
+      "x": 64.25,
+      "y": 15.72,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 94768,
-     "label": "Bring Me His Head"
+     "questId": 95063,
+     "label": "Bloodmaster's Ring"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95278",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: It Is Time, Brother..."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 33.5,
-      "y": 37.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
+     "url": "https://www.wowhead.com/forever/quest=94668",
+     "label": "Wowhead quest 94668 (Bloodmaster's Ring)"
     },
     {
-     "type": "accept",
-     "questId": 95278,
-     "label": "It Is Time, Brother..."
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://www.wowhead.com/forever/quest=94669",
+     "label": "Wowhead quest 94669 (Pay to Play)"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95278",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: It Is Time, Brother..."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 59.4,
-      "y": 45.6,
-      "zone": "Riverglades",
-      "exact": true
-     }
+     "url": "https://www.wowhead.com/forever/quest=94670",
+     "label": "Wowhead quest 94670 (Bloodmaster's Ring)"
     },
     {
-     "type": "turnin",
-     "questId": 95278,
-     "label": "It Is Time, Brother..."
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://www.wowhead.com/forever/quest=94739",
+     "label": "Wowhead quest 94739 (Bloodmaster's Ring)"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=94962",
+     "label": "Wowhead quest 94962 (Bloodmaster's Ring)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94964",
+     "label": "Wowhead quest 94964 (Bloodmaster's Ring)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94733",
+     "label": "Wowhead quest 94733 (Our Ogre Friend)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94734",
+     "label": "Wowhead quest 94734 (A Boar's Delight)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94737",
+     "label": "Wowhead quest 94737 (A Treat for a Friend)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94965",
+     "label": "Wowhead quest 94965 (Bloodmaster's Ring)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95063",
+     "label": "Wowhead quest 95063 (Bloodmaster's Ring)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 60
   }
  ]
 }

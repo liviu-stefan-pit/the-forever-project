@@ -1,0 +1,586 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-03-tanaris-feralas",
+ "title": "Feralas: the south",
+ "steps": [
+  {
+   "id": "h4060:feralas:t2902",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Woodpaw Battle Map (71.6, 55.9): turn in Woodpaw Investigation. Accept The Battle Plans. In the gnoll camp, on the way south-west."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 71.63,
+      "y": 55.92,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2902,
+     "label": "Woodpaw Investigation"
+    },
+    {
+     "type": "accept",
+     "questId": 2903,
+     "label": "The Battle Plans"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2902",
+     "label": "Wowhead quest 2902 (Woodpaw Investigation)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2903",
+     "label": "Wowhead quest 2903 (The Battle Plans)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "h4060:feralas:c2980",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 11, the Gordunni ruins and the yeti cave (51-64, 55-73), level ~46.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Ogres of Feralas: 10 Shaman (44-45), 10 Warlocks and 5 Maulers (43-44), 58-64, 55-73. Dark Ceremony: the orb from a Mage-Lord (45-46), 58-62, 68-73."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Mark of Quality: 10 Thick Yeti Hides from Feral Scars (43-46) in the cave, 51-56, 56-60. Leave at level 46.73 (about 40 kills on Battlemasters and Shaman, 45-46). Spawn points: 16. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 60.5,
+      "y": 66,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2980,
+     "label": "The Ogres of Feralas"
+    },
+    {
+     "type": "complete",
+     "questId": 2979,
+     "label": "Dark Ceremony"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 54,
+      "y": 57.5,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2822,
+     "label": "The Mark of Quality"
+    },
+    {
+     "type": "xp",
+     "level": 46,
+     "label": "Leave at level 46.73. Kill Gordunni Battlemaster until then; skip it if you are already there.",
+     "mobId": 5238,
+     "mobName": "Gordunni Battlemaster",
+     "mobLevel": 46,
+     "extra": 89606
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2980",
+     "label": "Wowhead quest 2980 (The Ogres of Feralas)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2979",
+     "label": "Wowhead quest 2979 (Dark Ceremony)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2822",
+     "label": "Wowhead quest 2822 (The Mark of Quality)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 70
+  },
+  {
+   "id": "h4060:feralas:hippogryphs",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 12, the hippogryphs (54-59, 61-78), level ~46.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Take a Hippogryph Egg from one of the nests, 54-59, 74-78. The Egg-O-Matic in Gadgetzan wants it. Leave at level 46.82 (about 40 kills on Frayfeather Skystormers and Stagwings, 45-46). Spawn points: 24. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 57,
+      "y": 76.5,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 46,
+     "label": "Leave at level 46.82. Kill Frayfeather Skystormer until then; skip it if you are already there.",
+     "mobId": 5305,
+     "mobName": "Frayfeather Skystormer",
+     "mobLevel": 46,
+     "extra": 100606
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "h4060:feralas:screechers",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 13, the Screecher woods on the way back (44-57, 36-51), level ~46.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rogue Vale Screechers (44-46) fly along the road. Leave at level 46.90 (about 40 kills on Rogue Vale Screechers, 44-46). Spawn points: 20. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 52,
+      "y": 46,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 46,
+     "label": "Leave at level 46.90. Kill Rogue Vale Screecher until then; skip it if you are already there.",
+     "mobId": 5308,
+     "mobName": "Rogue Vale Screecher",
+     "mobLevel": 45,
+     "extra": 110646
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 20
+  },
+  {
+   "id": "h4060:feralas:t2980",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 11, Camp Mojache (level ~46.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hadoken Swiftstrider (74.9, 42.5): turn in The Battle Plans. Accept Zukk'ash Infestation, Stinglasher."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rok Orhan (75.8, 43.6): turn in The Ogres of Feralas, Dark Ceremony. Accept The Gordunni Orb. It goes to Orgrimmar with the horns."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Jangdor Swiftstrider (74.4, 42.9): turn in The Mark of Quality. Leave Improved Quality: the Rage Scar cave is far away."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 74.91,
+      "y": 42.46,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2903,
+     "label": "The Battle Plans"
+    },
+    {
+     "type": "accept",
+     "questId": 7730,
+     "label": "Zukk'ash Infestation"
+    },
+    {
+     "type": "accept",
+     "questId": 7731,
+     "label": "Stinglasher"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.8,
+      "y": 43.58,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2980,
+     "label": "The Ogres of Feralas"
+    },
+    {
+     "type": "turnin",
+     "questId": 2979,
+     "label": "Dark Ceremony"
+    },
+    {
+     "type": "accept",
+     "questId": 3002,
+     "label": "The Gordunni Orb"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 74.43,
+      "y": 42.91,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2822,
+     "label": "The Mark of Quality"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2903",
+     "label": "Wowhead quest 2903 (The Battle Plans)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7730",
+     "label": "Wowhead quest 7730 (Zukk'ash Infestation)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7731",
+     "label": "Wowhead quest 7731 (Stinglasher)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2980",
+     "label": "Wowhead quest 2980 (The Ogres of Feralas)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2979",
+     "label": "Wowhead quest 2979 (Dark Ceremony)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3002",
+     "label": "Wowhead quest 3002 (The Gordunni Orb)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2822",
+     "label": "Wowhead quest 2822 (The Mark of Quality)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:feralas:c7730",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 14, the Writhing Deep (72-79, 60-66), level ~47.0:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zukk'ash Infestation: 20 carapaces from Workers, Wasps (44-45), Stingers and Tunnelers (45-46)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stinglasher (47), at the bottom of the eastern ramp, 75.6, 60.9. Leave at level 47.14 (about 40 kills on Tunnelers and Stingers, 45-46). Spawn points: 29. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.5,
+      "y": 62.5,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 7730,
+     "label": "Zukk'ash Infestation"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.6,
+      "y": 60.9,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 7731,
+     "label": "Stinglasher"
+    },
+    {
+     "type": "xp",
+     "level": 47,
+     "label": "Leave at level 47.14. Kill Zukk'ash Tunneler until then; skip it if you are already there.",
+     "mobId": 5247,
+     "mobName": "Zukk'ash Tunneler",
+     "mobLevel": 46,
+     "extra": 18476
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7730",
+     "label": "Wowhead quest 7730 (Zukk'ash Infestation)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7731",
+     "label": "Wowhead quest 7731 (Stinglasher)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:feralas:t7730",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 12, Camp Mojache (level ~47.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hadoken Swiftstrider (74.9, 42.5): turn in Zukk'ash Infestation, Stinglasher. Accept Zukk'ash Report."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shyn (75.4, 44.4): fly to Gadgetzan. The next guide starts there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 74.91,
+      "y": 42.46,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 7730,
+     "label": "Zukk'ash Infestation"
+    },
+    {
+     "type": "turnin",
+     "questId": 7731,
+     "label": "Stinglasher"
+    },
+    {
+     "type": "accept",
+     "questId": 7732,
+     "label": "Zukk'ash Report"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1444,
+      "x": 75.45,
+      "y": 44.36,
+      "zone": "Feralas",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Gadgetzan",
+     "place": "Gadgetzan"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7730",
+     "label": "Wowhead quest 7730 (Zukk'ash Infestation)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7731",
+     "label": "Wowhead quest 7731 (Stinglasher)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7732",
+     "label": "Wowhead quest 7732 (Zukk'ash Report)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  }
+ ]
+}

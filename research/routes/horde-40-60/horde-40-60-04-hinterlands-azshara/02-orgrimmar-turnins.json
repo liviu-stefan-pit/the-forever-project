@@ -1,0 +1,168 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-04-hinterlands-azshara",
+ "title": "Orgrimmar",
+ "steps": [
+  {
+   "id": "h4060:orgrimmar:t2976",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, Orgrimmar (level ~47.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Zilzibin Drumlore (56.3, 46.7): turn in Rise of the Silithid, Zukk'ash Report."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Belgrom Rockmaul (75.2, 34.2): turn in A Grim Discovery."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Uthel'nay (39.2, 86.3): turn in The Gordunni Orb. Train your spells. Then take the zeppelin to Tirisfal and walk into Undercity. Your hearthstone stays in Gadgetzan."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 56.26,
+      "y": 46.68,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 32,
+     "label": "Rise of the Silithid"
+    },
+    {
+     "type": "turnin",
+     "questId": 7732,
+     "label": "Zukk'ash Report"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 75.23,
+      "y": 34.24,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2976,
+     "label": "A Grim Discovery"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 39.16,
+      "y": 86.27,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3002,
+     "label": "The Gordunni Orb"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=32",
+     "label": "Wowhead quest 32 (Rise of the Silithid)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=7732",
+     "label": "Wowhead quest 7732 (Zukk'ash Report)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2976",
+     "label": "Wowhead quest 2976 (A Grim Discovery)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3002",
+     "label": "Wowhead quest 3002 (The Gordunni Orb)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
+  },
+  {
+   "id": "h4060:feralas:fly-2a22b8",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, Undercity (level ~48.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Michael Garrett (63.3, 48.6): fly to Tarren Mill. Ride east past Durnholde and take the pass north into the Hinterlands. Stay south of Aerie Peak (Alliance)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 63.25,
+      "y": 48.56,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Tarren Mill",
+     "place": "Tarren Mill"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 20
+  }
+ ]
+}

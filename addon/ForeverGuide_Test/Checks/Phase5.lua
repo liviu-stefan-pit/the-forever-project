@@ -56,7 +56,7 @@ T.add({
             env.mem.told = true
             local p = guide and NS.data.packs[guide]
             T.msg(string.format("starting zone: %s (%s). Guide: %s.", start and NS.data.packs[start][1] or "none", tostring(how),
-                p and (p[1] .. " " .. p[2] .. "-" .. p[3]) or "on the website, from level 40 on"))
+                p and (p[1] .. " " .. p[2] .. "-" .. p[3]) or "on the website, from level " .. tostring(NS.data.top) .. " on"))
         end
         return start ~= nil, data
     end,

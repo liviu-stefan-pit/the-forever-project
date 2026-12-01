@@ -2,11 +2,6 @@
  * Guides from before these rules, not rebuilt yet. Take a slug out when you rebuild its pack. Never add one.
  */
 export const NOT_REBUILT: ReadonlySet<string> = new Set([
-  "horde-40-60-01-riverglades-stv",
-  "horde-40-60-02-riverglades-arathi",
-  "horde-40-60-03-tanaris-feralas",
-  "horde-40-60-04-hinterlands-azshara",
-  "horde-40-60-05-ungoro-felwood",
   "horde-40-60-06-plaguelands",
   "horde-40-60-07-hyjal-winterspring",
   "horde-40-60-08-hyjal-to-60",

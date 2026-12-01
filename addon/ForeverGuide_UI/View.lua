@@ -110,7 +110,7 @@ local HERE = { "turnin", "Hand in here: ", "here", "accept", "Take here: ", "her
 -- yards go. from: another task starts at the top again.
 local function view()
     local L = NS.Planner
-    local items = { title = "ForeverGuide", step = "Horde 1-40" }
+    local items = { title = "ForeverGuide", step = "Horde 1-" .. (NS.data and NS.data.top or 50) }
     local function add(text, style, word, arg, n, tip) items[#items + 1] = { text, style or "text", word, arg, n, tip } end
     local route, s = P.route(), State.suggestion()
     local t, held, why
@@ -131,8 +131,8 @@ local function view()
     end
 
     local function handoff()
-        add("Levels 40 and up", "title")
-        add("The route from level 40 on is on the website for now. Click the line below, press Ctrl+C and paste it into your browser:")
+        add("Levels " .. NS.data.top .. " and up", "title")
+        add("The route from level " .. NS.data.top .. " on is on the website for now. Click the line below, press Ctrl+C and paste it into your browser:")
         add("", "link")
         add("On the website, Sync (with the addon AdventureLog) ticks off what you have already done.", "small")
         add("Choose a guide to play here", "button", "page", "guides")

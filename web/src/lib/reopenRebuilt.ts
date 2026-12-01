@@ -1,4 +1,5 @@
 import { GAINED_QUESTS, OLD_QUEST_STEPS, REBUILT_AT } from "../data/routeRebuild";
+import { GAINED_QUESTS_40_50, OLD_QUEST_STEPS_40_50, REBUILT_40_50_AT } from "../data/routeRebuild4050";
 import type { Guide, Profile, Step } from "../data/schema";
 import { isQuestExcluded, lookupQuest, type QuestLookup } from "../state/questAvailability";
 import { matchesFilter } from "../state/visibility";
@@ -9,44 +10,61 @@ import { startOf } from "./routeChains";
 /** "Mark done" in one go (start at my level, done up to here) gives this many ticks the same time. */
 const BULK = 5;
 
-const oldTick = (profile: Profile, id: string): number | undefined => {
+/** One rebuild of a part of the route. The two share no step. */
+interface Rebuild {
+  at: number;
+  gained: Readonly<Record<string, readonly number[]>>;
+  oldSteps: Readonly<Record<number, readonly string[]>>;
+}
+
+const REBUILDS: readonly Rebuild[] = [
+  { at: REBUILT_AT, gained: GAINED_QUESTS, oldSteps: OLD_QUEST_STEPS },
+  { at: REBUILT_40_50_AT, gained: GAINED_QUESTS_40_50, oldSteps: OLD_QUEST_STEPS_40_50 },
+];
+
+const rebuildOf = (stepId: string): Rebuild | undefined => REBUILDS.find((r) => r.gained[stepId]);
+
+const oldTick = (profile: Profile, id: string, rebuild: Rebuild): number | undefined => {
   const rec = profile.steps[id];
-  return rec && "done" in rec && rec.done && rec.at < REBUILT_AT ? rec.at : undefined;
+  return rec && "done" in rec && rec.done && rec.at < rebuild.at ? rec.at : undefined;
 };
 
 /** The step has a quest this character can take and has never met: not done, skipped or ticked on the old route. */
-function hasNewQuest(step: Step, profile: Profile, quests: QuestLookup): boolean {
+function hasNewQuest(step: Step, profile: Profile, quests: QuestLookup, rebuild: Rebuild): boolean {
   const char = { race: profile.race, cls: profile.cls, start: startOf(profile.race, profile.options.start) };
   if (!matchesFilter(step.filter, char)) return false;
-  const gained = GAINED_QUESTS[step.id]!;
+  const gained = rebuild.gained[step.id]!;
   const shown = new Set(stepActionQuestIds({ ...step, actions: step.actions.filter((a) => matchesFilter(a.filter, char)) }));
   return gained.some((id) => {
     if (!shown.has(id) || profile.quests[id] === "done" || profile.quests[id] === "skipped") return false;
     const info = lookupQuest(quests, id);
     if (info && isQuestExcluded(info, profile)) return false;
-    return !OLD_QUEST_STEPS[id]?.some((s) => oldTick(profile, s) !== undefined || profile.reopened?.includes(s));
+    return !rebuild.oldSteps[id]?.some((s) => oldTick(profile, s, rebuild) !== undefined || profile.reopened?.includes(s));
   });
 }
 
 /**
- * Take back ticks from before the 1-40 rebuild where the step has since gained a quest the player never
+ * Take back ticks from before a rebuild (1-40, 40-50) where the step has since gained a quest the player never
  * saw, so hide-completed does not swallow it. Only in the guide the player is in, never behind their
  * level, and never ticks made in bulk. A tick made after the rebuild is newer, so this never undoes it.
  */
 export function reopenRebuiltSteps(profile: Profile, guide: Guide, quests: QuestLookup): Pick<Profile, "steps" | "reopened"> {
-  const candidates = guide.steps.filter((s) => GAINED_QUESTS[s.id] && oldTick(profile, s.id) !== undefined);
+  const candidates = guide.steps.flatMap((step) => {
+    const rebuild = rebuildOf(step.id);
+    const at = rebuild && oldTick(profile, step.id, rebuild);
+    return rebuild && at !== undefined ? [{ step, rebuild, at }] : [];
+  });
   if (!candidates.length) return profile;
   const sameTime = new Map<number, number>();
   for (const rec of Object.values(profile.steps)) if (rec && "at" in rec) sameTime.set(rec.at, (sameTime.get(rec.at) ?? 0) + 1);
   // Judge every step against the ticks as they were, not as this loop leaves them.
-  const reopen = candidates.filter((s) => {
-    const at = oldTick(profile, s.id)!;
+  const reopen = candidates.filter(({ step, rebuild, at }) => {
     // A phone transfer gives every tick the time the profile was added: not a bulk mark.
     const bulk = sameTime.get(at)! >= BULK && at > profile.createdAt;
-    return !bulk && !isPastStep(s, profile) && hasNewQuest(s, profile, quests);
+    return !bulk && !isPastStep(step, profile) && hasNewQuest(step, profile, quests, rebuild);
   });
   if (!reopen.length) return profile;
   const steps = { ...profile.steps };
-  for (const s of reopen) delete steps[s.id];
-  return { steps, reopened: [...(profile.reopened ?? []), ...reopen.map((s) => s.id)] };
+  for (const { step } of reopen) delete steps[step.id];
+  return { steps, reopened: [...(profile.reopened ?? []), ...reopen.map(({ step }) => step.id)] };
 }

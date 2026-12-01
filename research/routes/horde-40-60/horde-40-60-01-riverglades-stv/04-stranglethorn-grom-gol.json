@@ -1,7 +1,7 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-40-60-01-riverglades-stv",
- "title": "Stranglethorn (Grom'gol)",
+ "title": "Stranglethorn: Grom'gol",
  "steps": [
   {
    "id": "h4060:stranglethorn-vale:a584",
@@ -10,15 +10,28 @@
     {
      "segments": [
       {
-       "t": "Accept: Bloodscalp Clan Heads"
+       "t": "Town stop 5, Grom'gol (level ~40.7):"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Needs the earlier quest(s) 582 from the 30-40 route.",
-       "kind": "warn"
+       "t": "Nimboya (32.2, 27.7): accept Bloodscalp Clan Heads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Far Seer Mok'thardin (32.1, 29.2): accept Mok'thardin's Enchantment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kin'weelay (32.3, 27.7): accept Split Bone Necklace."
       }
      ]
     }
@@ -28,8 +41,8 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 32.2,
-      "y": 27.7,
+      "x": 32.16,
+      "y": 27.72,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
@@ -38,49 +51,63 @@
      "type": "accept",
      "questId": 584,
      "label": "Bloodscalp Clan Heads"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.12,
+      "y": 29.24,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 572,
+     "label": "Mok'thardin's Enchantment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.27,
+      "y": 27.71,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 598,
+     "label": "Split Bone Necklace"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=584",
-     "label": "Wowhead Classic quest 584 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:travel-55a914",
-   "tags": {},
-   "text": [
+     "label": "Wowhead quest 584 (Bloodscalp Clan Heads)"
+    },
     {
-     "segments": [
-      {
-       "t": "Run north from Grom'gol for the Bloodscalp steps 584, 585 and 586."
-      }
-     ]
-    }
-   ],
-   "actions": [
+     "url": "https://www.wowhead.com/classic/quest=572",
+     "label": "Wowhead quest 572 (Mok'thardin's Enchantment)"
+    },
     {
-     "type": "zone",
-     "label": "Ride north from Grom'gol for Mok'thardin's Enchantment and the Bloodscalp steps 570, 584, 585, and 586."
-    }
-   ],
-   "conditions": [],
-   "minutes": 4,
-   "sources": [
+     "url": "https://www.wowhead.com/classic/quest=598",
+     "label": "Wowhead quest 598 (Split Bone Necklace)"
+    },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 5
   },
   {
    "id": "h4060:stranglethorn-vale:c584",
@@ -89,15 +116,14 @@
     {
      "segments": [
       {
-       "t": "Complete: Bloodscalp Clan Heads"
+       "t": "Field trip 4, Ruins of Zul'Kunda, far north-west (20-25, 8-14), level ~40.7:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Needs the earlier quest(s) 582 from the 30-40 route.",
-       "kind": "warn"
+       "t": "Bloodscalp Clan Heads: Gan'zulah (41) at 23.4, 8.1 and Nezzliok the Dire (40) at 23.5, 9.5. The trolls around them are 34-37: clear the way and pull each chief alone."
       }
      ]
     }
@@ -107,119 +133,51 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 23.4,
-      "y": 8.1,
+      "x": 23.45,
+      "y": 8.8,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 3904,
-     "count": 1,
+     "type": "complete",
      "questId": 584,
-     "objective": 1,
-     "label": "Gan'zulah's Head"
-    },
-    {
-     "type": "collect",
-     "itemId": 3905,
-     "count": 1,
-     "questId": 584,
-     "objective": 2,
-     "label": "Nezzliok's Head"
+     "label": "Bloodscalp Clan Heads"
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Gan'zulah (level 41) spawns are densest around 23.4, 8.1. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Nezzliok the Dire (level 40) spawns are densest around 23.5, 9.5. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1061
-     ],
-     "name": "Gan'zulah",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 23.4,
-      "y": 8.1
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1062
-     ],
-     "name": "Nezzliok the Dire",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 23.5,
-      "y": 9.5
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=584",
-     "label": "Wowhead Classic quest 584 (reference link)"
+     "label": "Wowhead quest 584 (Bloodscalp Clan Heads)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 20
   },
   {
-   "id": "h4060:stranglethorn-vale:a572",
+   "id": "h4060:stranglethorn-vale:c572",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Accept: Mok'thardin's Enchantment"
+       "t": "Field trip 5, the coast south of Grom'gol (24-33, 39-50), level ~40.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mok'thardin's Enchantment: 10 feathers from Jungle Stalkers (40-41). Leave at level 40.90 (about 40 kills on Jungle Stalkers, 40-41). Spawn points: 43. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -229,48 +187,60 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 32.1,
-      "y": 29.2,
+      "x": 28,
+      "y": 45,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
     },
     {
-     "type": "accept",
+     "type": "complete",
      "questId": 572,
      "label": "Mok'thardin's Enchantment"
+    },
+    {
+     "type": "xp",
+     "level": 40,
+     "label": "Leave at level 40.90. Kill Jungle Stalker until then; skip it if you are already there.",
+     "mobId": 687,
+     "mobName": "Jungle Stalker",
+     "mobLevel": 41,
+     "extra": 81299
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=572",
-     "label": "Wowhead Classic quest 572 (reference link)"
+     "label": "Wowhead quest 572 (Mok'thardin's Enchantment)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 30
   },
   {
-   "id": "h4060:stranglethorn-vale:t584",
+   "id": "h4060:stranglethorn-vale:travel-55a914",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Bloodscalp Clan Heads"
+       "t": "Field trip 6, the basilisks on the way back (28-37, 37-43), level ~40.9:"
       }
      ]
     },
     {
      "segments": [
       {
-       "t": "Needs the earlier quest(s) 582 from the 30-40 route.",
-       "kind": "warn"
+       "t": "Cold Eye Basilisks stun with their gaze: one at a time. Leave at level 41.00 (about 40 kills on Cold Eye Basilisks and the Jungle Stalkers next to them, 39-40). Spawn points: 19. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -280,7 +250,71 @@
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 32.2,
+      "x": 32.5,
+      "y": 40,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 41,
+     "label": "Leave at level 41.00. Kill Cold Eye Basilisk until then; skip it if you are already there.",
+     "mobId": 690,
+     "mobName": "Cold Eye Basilisk",
+     "mobLevel": 40,
+     "extra": 399
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 18
+  },
+  {
+   "id": "h4060:stranglethorn-vale:t572",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, Grom'gol (level ~41.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bubbling Cauldron (32.2, 27.6): turn in Bloodscalp Clan Heads. Accept Speaking with Nezzliok. Leave Speaking with Gan'zulah for now: its trolls are 43-45."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Far Seer Mok'thardin (32.1, 29.2): turn in Mok'thardin's Enchantment. Accept Mok'thardin's Enchantment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thysta (32.5, 29.4): fly to Booty Bay."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.22,
       "y": 27.6,
       "zone": "Stranglethorn Vale",
       "exact": true
@@ -290,692 +324,18 @@
      "type": "turnin",
      "questId": 584,
      "label": "Bloodscalp Clan Heads"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=584",
-     "label": "Wowhead Classic quest 584 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a585",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Speaking with Nezzliok"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.2,
-      "y": 27.6,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 585,
      "label": "Speaking with Nezzliok"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=585",
-     "label": "Wowhead Classic quest 585 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c585",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Speaking with Nezzliok"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1434,
-      "x": 46.1,
-      "y": 32.3,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 3906,
-     "count": 1,
-     "questId": 585,
-     "objective": 1,
-     "label": "Balia'mah Trophy"
-    },
-    {
-     "type": "collect",
-     "itemId": 3907,
-     "count": 1,
-     "questId": 585,
-     "objective": 2,
-     "label": "Ziata'jai Trophy"
-    },
-    {
-     "type": "collect",
-     "itemId": 3908,
-     "count": 1,
-     "questId": 585,
-     "objective": 3,
-     "label": "Zul'Mamwe Trophy"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=585",
-     "label": "Wowhead Classic quest 585 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a586",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Speaking with Gan'zulah"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.2,
-      "y": 27.6,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 586,
-     "label": "Speaking with Gan'zulah"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=586",
-     "label": "Wowhead Classic quest 586 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c586",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Speaking with Gan'zulah"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 45.9,
-      "y": 42.4,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 586,
-     "objective": 1,
-     "label": "Skullsplitter Hunter"
-    },
-    {
-     "type": "complete",
-     "questId": 586,
-     "objective": 2,
-     "label": "Skullsplitter Headhunter"
-    },
-    {
-     "type": "complete",
-     "questId": 586,
-     "objective": 3,
-     "label": "Skullsplitter Berserker"
-    },
-    {
-     "type": "collect",
-     "itemId": 3909,
-     "count": 1,
-     "questId": 586,
-     "objective": 4,
-     "label": "Broken Armor of Ana'thek"
-    },
-    {
-     "type": "mob",
-     "name": "Skullsplitter Hunter",
-     "npcIds": [
-      669
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Skullsplitter Headhunter",
-     "npcIds": [
-      781
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Skullsplitter Berserker",
-     "npcIds": [
-      783
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Skullsplitter Hunter (level 41-42) spawns are densest around 45.9, 42.4 (9 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Skullsplitter Headhunter (level 43-44) spawns are densest around 47.9, 43.7 (6 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      669
-     ],
-     "name": "Skullsplitter Hunter",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 45.9,
-      "y": 42.4
-     },
-     "radius": 3,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      781
-     ],
-     "name": "Skullsplitter Headhunter",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 47.9,
-      "y": 43.7
-     },
-     "radius": 2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      783
-     ],
-     "name": "Skullsplitter Berserker",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 46.5,
-      "y": 44.7
-     },
-     "radius": 2.2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1059
-     ],
-     "name": "Ana'thek the Cruel",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 44.3,
-      "y": 45
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=586",
-     "label": "Wowhead Classic quest 586 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c572",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Mok'thardin's Enchantment"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 28.8,
-      "y": 45.6,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 3863,
-     "count": 1,
-     "questId": 572,
-     "objective": 1,
-     "label": "Jungle Stalker Feather"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Jungle Stalker (level 40-41) spawns are densest around 28.8, 45.6. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "general",
-     "text": "On 13 November 2026 Jungle Stalker spawns were increased.",
-     "sources": [
-      {
-       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026",
-       "label": "Blizzard Forever hotfixes through 20 Nov 2026"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      687
-     ],
-     "name": "Jungle Stalker",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 28.8,
-      "y": 45.6
-     },
-     "radius": 6.4,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=572",
-     "label": "Wowhead Classic quest 572 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t585",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Speaking with Nezzliok"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.2,
-      "y": 27.6,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 585,
-     "label": "Speaking with Nezzliok"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=585",
-     "label": "Wowhead Classic quest 585 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t586",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Speaking with Gan'zulah"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.2,
-      "y": 27.6,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 586,
-     "label": "Speaking with Gan'zulah"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=586",
-     "label": "Wowhead Classic quest 586 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a588",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Fate of Yenniku"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.2,
-      "y": 27.6,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 588,
-     "label": "The Fate of Yenniku"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=588",
-     "label": "Wowhead Classic quest 588 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t588",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Fate of Yenniku"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.3,
-      "y": 27.7,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 588,
-     "label": "The Fate of Yenniku"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=588",
-     "label": "Wowhead Classic quest 588 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a589",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Singing Crystals"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.3,
-      "y": 27.7,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 589,
-     "label": "The Singing Crystals"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=589",
-     "label": "Wowhead Classic quest 589 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t572",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Mok'thardin's Enchantment"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.1,
-      "y": 29.2,
+      "x": 32.12,
+      "y": 29.24,
       "zone": "Stranglethorn Vale",
       "exact": true
      }
@@ -984,234 +344,56 @@
      "type": "turnin",
      "questId": 572,
      "label": "Mok'thardin's Enchantment"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=572",
-     "label": "Wowhead Classic quest 572 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a571",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Mok'thardin's Enchantment"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.1,
-      "y": 29.2,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 571,
      "label": "Mok'thardin's Enchantment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1434,
+      "x": 32.54,
+      "y": 29.35,
+      "zone": "Stranglethorn Vale",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Booty Bay"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=584",
+     "label": "Wowhead quest 584 (Bloodscalp Clan Heads)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=585",
+     "label": "Wowhead quest 585 (Speaking with Nezzliok)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=572",
+     "label": "Wowhead quest 572 (Mok'thardin's Enchantment)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=571",
-     "label": "Wowhead Classic quest 571 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:c589",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: The Singing Crystals"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 43.4,
-      "y": 47.9,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
+     "label": "Wowhead quest 571 (Mok'thardin's Enchantment)"
     },
     {
-     "type": "collect",
-     "itemId": 3911,
-     "count": 1,
-     "questId": 589,
-     "objective": 1,
-     "label": "Pulsing Blue Shard"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Ironjaw Basilisk (level 43-44) spawns are densest around 43.4, 47.9. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      1551
-     ],
-     "name": "Ironjaw Basilisk",
-     "mapId": 1434,
-     "zone": "Stranglethorn Vale",
-     "center": {
-      "x": 43.4,
-      "y": 47.9
-     },
-     "radius": 1.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=589",
-     "label": "Wowhead Classic quest 589 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:t589",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Singing Crystals"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.3,
-      "y": 27.7,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 589,
-     "label": "The Singing Crystals"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=589",
-     "label": "Wowhead Classic quest 589 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:stranglethorn-vale:a591",
-   "tags": {
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Mind's Eye"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1434,
-      "x": 32.3,
-      "y": 27.7,
-      "zone": "Stranglethorn Vale",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 591,
-     "label": "The Mind's Eye"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=591",
-     "label": "Wowhead Classic quest 591 (reference link)"
-    }
-   ],
-   "verified": true
+   "verified": false,
+   "minutes": 6
   }
  ]
 }

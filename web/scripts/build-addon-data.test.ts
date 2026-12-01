@@ -484,12 +484,13 @@ describe("Lua output", () => {
   describe("load-on-demand modules", () => {
     const toc = "## Interface: 16001\n## Author: A\n## X-License: GPL-3.0-or-later\n## Version: 1.2.3\n";
     const db = { quests: {}, npcs: {}, objects: {}, items: {}, zones: {} } as unknown as QuestDb;
-    const LEVELS = [1, 1, 1, 11, 1, 12, 20, 22, 25, 27, 30, 35, 38, 40];
+    const LEVELS = [1, 1, 1, 11, 1, 12, 20, 22, 25, 27, 30, 35, 38, 40, 43, 45, 47, 49, 50];
     const data = buildAddonData(ADDON_PACKS.map((slug, i) => ({ ...guide([]), slug, minLevel: LEVELS[i]!, maxLevel: LEVELS[i + 1]! })), db, { Undead: "tirisfal-1-12" });
 
     it("puts every guide in one module, a start with its own guides, the shared ones alone", () => {
       expect([...modules(data)].map(([name, packs]) => [name, packs.length])).toEqual([
         ["Durotar", 1], ["Mulgore", 1], ["Tirisfal", 2], ["Zephras", 1], ["Barrens", 1], ["20_22", 1], ["22_25", 1], ["25_27", 1], ["27_30", 1], ["30_35", 1], ["35_38", 1], ["38_40", 1],
+        ["40_43", 1], ["43_45", 1], ["45_47", 1], ["47_49", 1], ["49_50", 1],
       ]);
     });
     it("writes a load-on-demand TOC that depends on the addon and has its version", () => {

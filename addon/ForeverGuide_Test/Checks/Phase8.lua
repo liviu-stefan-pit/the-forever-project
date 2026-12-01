@@ -227,5 +227,5 @@ add("p8.link", "The website's address", "The guide's window shows the address of
         return true, { url = safe(UI.edit.GetText, UI.edit) }
     end, { fit = function()
         local level = safe(UnitLevel, "player")
-        return horde() and T.num(level) and level >= 40
-    end, who = "a Horde character of level 40 or more" })
+        return horde() and T.num(level) and level >= 50
+    end, who = "a Horde character of level 50 or more" })

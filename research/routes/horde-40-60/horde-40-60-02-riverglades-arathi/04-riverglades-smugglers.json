@@ -1,18 +1,37 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-40-60-02-riverglades-arathi",
- "title": "Riverglades: Smuggler's Paradise",
+ "title": "Powderfuse Port and the eastern shore",
  "steps": [
   {
-   "id": "h4060:riverglades:c95288",
-   "tags": {
-    "forever": true
-   },
+   "id": "h4060:riverglades:a95288",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete: Smuggler's Paradise"
+       "t": "Town stop 7, Powderfuse Port, neutral (level ~44.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Friz Frazzlespark (77.1, 52.9): accept Smuggler's Paradise."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED! (78.5, 53.9): accept WANTED: Trapclaw. Old Rot-Chum is an elite, leave him."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Whizzbuzz (79.5, 52.7): accept Saltwater Savages, Unfriendly Competition."
       }
      ]
     }
@@ -22,102 +41,112 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 86.2,
-      "y": 36.7,
+      "x": 77.1,
+      "y": 52.9,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 268796,
-     "count": 1,
+     "type": "accept",
      "questId": 95288,
-     "objective": 1,
-     "label": "Smuggled Goods"
+     "label": "Smuggler's Paradise"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 78.49,
+      "y": 53.94,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95254,
+     "label": "WANTED: Trapclaw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 79.45,
+      "y": 52.71,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95118,
+     "label": "Saltwater Savages"
+    },
+    {
+     "type": "accept",
+     "questId": 95119,
+     "label": "Unfriendly Competition"
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Eastsea Buccaneer (level 41-42) spawns are densest around 86.2, 36.7. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      257901
-     ],
-     "name": "Eastsea Buccaneer",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 86.2,
-      "y": 36.7
-     },
-     "radius": 8.4,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      257910
-     ],
-     "name": "Eastsea Musketeer",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 86.2,
-      "y": 36.1
-     },
-     "radius": 7.8,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=95288",
+     "label": "Wowhead quest 95288 (Smuggler's Paradise)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95254",
+     "label": "Wowhead quest 95254 (WANTED: Trapclaw)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95118",
+     "label": "Wowhead quest 95118 (Saltwater Savages)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95119",
+     "label": "Wowhead quest 95119 (Unfriendly Competition)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 5
   },
   {
-   "id": "h4060:riverglades:c95119",
-   "tags": {
-    "forever": true
-   },
+   "id": "h4060:riverglades:c95118",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete: Unfriendly Competition"
+       "t": "Field trip 6, Eastwind Shore south and the beach east of the port (68-86, 48-76), level ~44.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED: Trapclaw (42), 80-86, 48-55."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Painted Hide (72.4, 61.9): accept Terrors From the Deep. A hide nailed up on the shore."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Saltwater Savages: 8 Oracles (38-39) and 8 Warriors (40-41), 68-77, 61-76."
       }
      ]
     }
@@ -127,131 +156,103 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 86.2,
-      "y": 36.7,
+      "x": 83,
+      "y": 51.5,
       "zone": "Riverglades",
       "exact": true
      }
     },
     {
      "type": "complete",
-     "questId": 95119,
-     "objective": 1,
-     "label": "Eastsea Buccaneer"
+     "questId": 95254,
+     "label": "WANTED: Trapclaw"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 72.36,
+      "y": 61.9,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95260,
+     "label": "Terrors From the Deep"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 72,
+      "y": 68,
+      "zone": "Riverglades",
+      "exact": true
+     }
     },
     {
      "type": "complete",
-     "questId": 95119,
-     "objective": 2,
-     "label": "Eastsea Musketeer"
-    },
-    {
-     "type": "mob",
-     "name": "Eastsea Buccaneer",
-     "npcIds": [
-      257901
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Eastsea Musketeer",
-     "npcIds": [
-      257910
-     ]
+     "questId": 95118,
+     "label": "Saltwater Savages"
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Eastsea Buccaneer (level 41-42) spawns are densest around 86.2, 36.7 (250 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "speed",
-     "text": "Eastsea Musketeer (level 42-43) spawns are densest around 86.2, 36.1 (225 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      257901
-     ],
-     "name": "Eastsea Buccaneer",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 86.2,
-      "y": 36.7
-     },
-     "radius": 8.4,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      257910
-     ],
-     "name": "Eastsea Musketeer",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 86.2,
-      "y": 36.1
-     },
-     "radius": 7.8,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=95254",
+     "label": "Wowhead quest 95254 (WANTED: Trapclaw)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95260",
+     "label": "Wowhead quest 95260 (Terrors From the Deep)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95118",
+     "label": "Wowhead quest 95118 (Saltwater Savages)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 35
   },
   {
-   "id": "h4060:riverglades:t95254",
-   "tags": {
-    "forever": true
-   },
+   "id": "h4060:riverglades:t95118",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: WANTED: Trapclaw"
+       "t": "Town stop 8, Powderfuse Port (level ~44.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fimbo Greasemitz (79.0, 54.2): turn in WANTED: Trapclaw."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Whizzbuzz (79.5, 52.7): turn in Saltwater Savages."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Argo Brinewhistle (80.0, 52.5): turn in Terrors From the Deep. Accept It Takes Guts."
       }
      ]
     }
@@ -261,7 +262,7 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 79,
+      "x": 79.02,
       "y": 54.2,
       "zone": "Riverglades",
       "exact": true
@@ -271,43 +272,13 @@
      "type": "turnin",
      "questId": 95254,
      "label": "WANTED: Trapclaw"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95118",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Saltwater Savages"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 79.5,
-      "y": 52.7,
+      "x": 79.45,
+      "y": 52.71,
       "zone": "Riverglades",
       "exact": true
      }
@@ -316,32 +287,80 @@
      "type": "turnin",
      "questId": 95118,
      "label": "Saltwater Savages"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 79.95,
+      "y": 52.49,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95260,
+     "label": "Terrors From the Deep"
+    },
+    {
+     "type": "accept",
+     "questId": 95261,
+     "label": "It Takes Guts"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=95254",
+     "label": "Wowhead quest 95254 (WANTED: Trapclaw)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95118",
+     "label": "Wowhead quest 95118 (Saltwater Savages)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95260",
+     "label": "Wowhead quest 95260 (Terrors From the Deep)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95261",
+     "label": "Wowhead quest 95261 (It Takes Guts)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 4
   },
   {
-   "id": "h4060:riverglades:t95119",
-   "tags": {
-    "forever": true
-   },
+   "id": "h4060:riverglades:c95119",
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Unfriendly Competition"
+       "t": "Field trip 7, the northern Eastwind Shore (79-90, 21-49), level ~44.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "It Takes Guts: 15 entrails from Shore Crawlers (39-40) on the way. The 8 mushrooms come later."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Unfriendly Competition: 10 Buccaneers (41-42), 10 Musketeers (42-43). Smuggler's Paradise: 8 Smuggled Goods from both. Leave at level 44.45 (about 40 kills on Musketeers and Buccaneers, 42-43). Spawn points: 230. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -351,8 +370,97 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 79.5,
-      "y": 52.7,
+      "x": 84,
+      "y": 45,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 86,
+      "y": 37,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95119,
+     "label": "Unfriendly Competition"
+    },
+    {
+     "type": "complete",
+     "questId": 95288,
+     "label": "Smuggler's Paradise"
+    },
+    {
+     "type": "xp",
+     "level": 44,
+     "label": "Leave at level 44.45. Kill Eastsea Musketeer until then; skip it if you are already there.",
+     "mobId": 257910,
+     "mobName": "Eastsea Musketeer",
+     "mobLevel": 43,
+     "extra": 50772
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95119",
+     "label": "Wowhead quest 95119 (Unfriendly Competition)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95288",
+     "label": "Wowhead quest 95288 (Smuggler's Paradise)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 50
+  },
+  {
+   "id": "h4060:riverglades:t95119",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 9, Powderfuse Port (level ~44.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Whizzbuzz (79.5, 52.7): turn in Unfriendly Competition. Accept Unchecked Expansion, A Blast Ye Scurvy Dogs!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Friz Frazzlespark (77.1, 52.9): turn in Smuggler's Paradise. Accept Smuggler's Special."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 79.45,
+      "y": 52.71,
       "zone": "Riverglades",
       "exact": true
      }
@@ -361,173 +469,17 @@
      "type": "turnin",
      "questId": 95119,
      "label": "Unfriendly Competition"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95120",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: WANTED: Old Rot-Chum"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 79.5,
-      "y": 52.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95120,
-     "label": "WANTED: Old Rot-Chum"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95122",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Unchecked Expansion"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 79.5,
-      "y": 52.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 95122,
      "label": "Unchecked Expansion"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95123",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: A Blast Ye Scurvy Dogs!"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 79.5,
-      "y": 52.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 95123,
      "label": "A Blast Ye Scurvy Dogs!"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95288",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Smuggler's Paradise"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -542,46 +494,6 @@
      "type": "turnin",
      "questId": 95288,
      "label": "Smuggler's Paradise"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95293",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Smuggler's Special"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 77.1,
-      "y": 52.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
@@ -590,67 +502,82 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c95123",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: A Blast Ye Scurvy Dogs!"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "collect",
-     "itemId": 268346,
-     "count": 1,
-     "questId": 95123,
-     "objective": 1,
-     "label": "Eastsea Powder Keg"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://www.wowhead.com/forever/quest=95119",
+     "label": "Wowhead quest 95119 (Unfriendly Competition)"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=95122",
+     "label": "Wowhead quest 95122 (Unchecked Expansion)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95123",
+     "label": "Wowhead quest 95123 (A Blast Ye Scurvy Dogs!)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95288",
+     "label": "Wowhead quest 95288 (Smuggler's Paradise)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95293",
+     "label": "Wowhead quest 95293 (Smuggler's Special)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 6
   },
   {
    "id": "h4060:riverglades:c95122",
-   "tags": {
-    "forever": true
-   },
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete: Unchecked Expansion"
+       "t": "Field trip 8, the Eastsea camp (76-91, 27-40), level ~44.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captain Bentcoin (91.3, 39.7): turn in Smuggler's Special."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Captain Haynes (91.2, 39.8): accept Smuggler's Bargain."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Unchecked Expansion: 8 Raiders (44-45) and 8 Bombardiers (43-44)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Blast Ye Scurvy Dogs!: 5 Powder Kegs, 78-80, 32-37."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "It Takes Guts: 8 Rotflesh Mushrooms at 73-76, 25-27, just west of the camp. Leave at level 44.69 (about 40 kills on Bombardiers and Raiders, 43-44). Spawn points: 174. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -660,142 +587,8 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 81.1,
-      "y": 34.1,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 95122,
-     "objective": 1,
-     "label": "Eastsea Raider"
-    },
-    {
-     "type": "complete",
-     "questId": 95122,
-     "objective": 2,
-     "label": "Eastsea Bombardier"
-    },
-    {
-     "type": "mob",
-     "name": "Eastsea Raider",
-     "npcIds": [
-      257915
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Eastsea Bombardier",
-     "npcIds": [
-      257916
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Eastsea Raider (level 44-45) spawns are densest around 81.1, 34.1 (183 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "speed",
-     "text": "Eastsea Bombardier (level 43-44) spawns are densest around 80.7, 33.7 (166 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      257915
-     ],
-     "name": "Eastsea Raider",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 81.1,
-      "y": 34.1
-     },
-     "radius": 9.2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      257916
-     ],
-     "name": "Eastsea Bombardier",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 80.7,
-      "y": 33.7
-     },
-     "radius": 9.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95293",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Smuggler's Special"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 91.3,
-      "y": 39.7,
+      "x": 91.26,
+      "y": 39.72,
       "zone": "Riverglades",
       "exact": true
      }
@@ -804,43 +597,13 @@
      "type": "turnin",
      "questId": 95293,
      "label": "Smuggler's Special"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95294",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Smuggler's Bargain"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 91.2,
-      "y": 39.8,
+      "x": 91.22,
+      "y": 39.78,
       "zone": "Riverglades",
       "exact": true
      }
@@ -849,32 +612,125 @@
      "type": "accept",
      "questId": 95294,
      "label": "Smuggler's Bargain"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 82,
+      "y": 34,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95122,
+     "label": "Unchecked Expansion"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 79,
+      "y": 34.5,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95123,
+     "label": "A Blast Ye Scurvy Dogs!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 74.5,
+      "y": 26,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95261,
+     "label": "It Takes Guts"
+    },
+    {
+     "type": "xp",
+     "level": 44,
+     "label": "Leave at level 44.69. Kill Eastsea Bombardier until then; skip it if you are already there.",
+     "mobId": 257916,
+     "mobName": "Eastsea Bombardier",
+     "mobLevel": 44,
+     "extra": 76836
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=95293",
+     "label": "Wowhead quest 95293 (Smuggler's Special)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95294",
+     "label": "Wowhead quest 95294 (Smuggler's Bargain)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95122",
+     "label": "Wowhead quest 95122 (Unchecked Expansion)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95123",
+     "label": "Wowhead quest 95123 (A Blast Ye Scurvy Dogs!)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95261",
+     "label": "Wowhead quest 95261 (It Takes Guts)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 50
   },
   {
    "id": "h4060:riverglades:t95122",
-   "tags": {
-    "forever": true
-   },
+   "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Unchecked Expansion"
+       "t": "Town stop 10, Powderfuse Port (level ~44.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Whizzbuzz (79.5, 52.7): turn in Unchecked Expansion, A Blast Ye Scurvy Dogs!. Accept Admiral Lamora, See Ya, Scallywags!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Friz Frazzlespark (77.1, 52.9): turn in Smuggler's Bargain. Accept Shipping and Handling. Leave I Know a Guy: it runs through Stranglethorn."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Argo Brinewhistle (80.0, 52.5): turn in It Takes Guts. Accept The Monster Surfaces."
       }
      ]
     }
@@ -884,8 +740,8 @@
      "type": "goto",
      "at": {
       "mapId": 2548,
-      "x": 79.5,
-      "y": 52.7,
+      "x": 79.45,
+      "y": 52.71,
       "zone": "Riverglades",
       "exact": true
      }
@@ -894,847 +750,22 @@
      "type": "turnin",
      "questId": 95122,
      "label": "Unchecked Expansion"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95123",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: A Blast Ye Scurvy Dogs!"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 79.5,
-      "y": 52.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "turnin",
      "questId": 95123,
      "label": "A Blast Ye Scurvy Dogs!"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95124",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Admiral Lamora"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 79.5,
-      "y": 52.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 95124,
      "label": "Admiral Lamora"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c95124",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Admiral Lamora"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 90,
-      "y": 30.3,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 95124,
-     "objective": 1,
-     "label": "Admiral Lamora"
-    },
-    {
-     "type": "collect",
-     "itemId": 268506,
-     "count": 1,
-     "questId": 95124,
-     "objective": 2,
-     "label": "Lamora's Loot"
-    },
-    {
-     "type": "mob",
-     "name": "Admiral Lamora",
-     "npcIds": [
-      257861
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Admiral Lamora (level 45) spawns are densest around 90.0, 30.3 (32 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      257861
-     ],
-     "name": "Admiral Lamora",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 90,
-      "y": 30.3
-     },
-     "radius": 2.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95165",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: See Ya, Scallywags!"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 79.5,
-      "y": 52.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 95165,
      "label": "See Ya, Scallywags!"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95165",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: See Ya, Scallywags!"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 79.5,
-      "y": 52.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95165,
-     "label": "See Ya, Scallywags!"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95124",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Admiral Lamora"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 79.5,
-      "y": 52.7,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95124,
-     "label": "Admiral Lamora"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95260",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Terrors From the Deep"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 72.4,
-      "y": 61.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95260,
-     "label": "Terrors From the Deep"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95260",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Terrors From the Deep"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 80,
-      "y": 52.5,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95260,
-     "label": "Terrors From the Deep"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95261",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: It Takes Guts"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 80,
-      "y": 52.5,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95261,
-     "label": "It Takes Guts"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c95261",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: It Takes Guts"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 69.4,
-      "y": 36.4,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 268632,
-     "count": 1,
-     "questId": 95261,
-     "objective": 1,
-     "label": "Beast Entrails"
-    },
-    {
-     "type": "collect",
-     "itemId": 268664,
-     "count": 1,
-     "questId": 95261,
-     "objective": 2,
-     "label": "Rotflesh Mushroom"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Mature Paletusk (level 38-39) spawns are densest around 69.4, 36.4. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      255851
-     ],
-     "name": "Mature Paletusk",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 69.4,
-      "y": 36.4
-     },
-     "radius": 15,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      255901
-     ],
-     "name": "Sand Crawler",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 68.8,
-      "y": 73.1
-     },
-     "radius": 12.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      256807
-     ],
-     "name": "Shore Crawler",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 86.2,
-      "y": 33.9
-     },
-     "radius": 14.4,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95261",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: It Takes Guts"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 80,
-      "y": 52.5,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95261,
-     "label": "It Takes Guts"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95267",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Monster Surfaces"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 80,
-      "y": 52.5,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95267,
-     "label": "The Monster Surfaces"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:c95267",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: The Monster Surfaces"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 74.3,
-      "y": 72.4,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 268633,
-     "count": 1,
-     "questId": 95267,
-     "objective": 1,
-     "label": "Sea Monster's Head"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Monstrous Threshadon (level 42) spawns are densest around 74.3, 72.4. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      260244
-     ],
-     "name": "Monstrous Threshadon",
-     "mapId": 2548,
-     "zone": "Riverglades",
-     "center": {
-      "x": 74.3,
-      "y": 72.4
-     },
-     "radius": 3.2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95267",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Monster Surfaces"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 80,
-      "y": 52.5,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95267,
-     "label": "The Monster Surfaces"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95294",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Smuggler's Bargain"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
@@ -1749,156 +780,299 @@
      "type": "turnin",
      "questId": 95294,
      "label": "Smuggler's Bargain"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95295",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: I Know a Guy"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 77.1,
-      "y": 52.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95295,
-     "label": "I Know a Guy"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:a95296",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Shipping and Handling"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2548,
-      "x": 77.1,
-      "y": 52.9,
-      "zone": "Riverglades",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 95296,
      "label": "Shipping and Handling"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:riverglades:t95296",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Shipping and Handling"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
-      "mapId": 1446,
-      "x": 67.6,
-      "y": 23.1,
-      "zone": "Tanaris",
+      "mapId": 2548,
+      "x": 79.95,
+      "y": 52.49,
+      "zone": "Riverglades",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 95296,
-     "label": "Shipping and Handling"
+     "questId": 95261,
+     "label": "It Takes Guts"
+    },
+    {
+     "type": "accept",
+     "questId": 95267,
+     "label": "The Monster Surfaces"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=95122",
+     "label": "Wowhead quest 95122 (Unchecked Expansion)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95123",
+     "label": "Wowhead quest 95123 (A Blast Ye Scurvy Dogs!)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95124",
+     "label": "Wowhead quest 95124 (Admiral Lamora)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95165",
+     "label": "Wowhead quest 95165 (See Ya, Scallywags!)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95294",
+     "label": "Wowhead quest 95294 (Smuggler's Bargain)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95296",
+     "label": "Wowhead quest 95296 (Shipping and Handling)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95261",
+     "label": "Wowhead quest 95261 (It Takes Guts)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95267",
+     "label": "Wowhead quest 95267 (The Monster Surfaces)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": false
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "h4060:riverglades:c95124",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 9, the ships and the sea monster, level ~44.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "See Ya, Scallywags!: plant a charge on each of the three Eastsea boats, 76-91, 27-40."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Monster Surfaces: throw the bait at 72-77, 69-75 and kill the Monstrous Threshadon (42)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Admiral Lamora (45), 89-91, 27-32, then his chest at 90.5, 29.3. Pull the guards off him first. Leave at level 44.89 (about 40 kills on Raiders, 44-45). Spawn points: 201. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 84,
+      "y": 31,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95165,
+     "label": "See Ya, Scallywags!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 74.5,
+      "y": 72,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95267,
+     "label": "The Monster Surfaces"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 90.4,
+      "y": 29.3,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95124,
+     "label": "Admiral Lamora"
+    },
+    {
+     "type": "xp",
+     "level": 44,
+     "label": "Leave at level 44.89. Kill Eastsea Raider until then; skip it if you are already there.",
+     "mobId": 257915,
+     "mobName": "Eastsea Raider",
+     "mobLevel": 45,
+     "extra": 99467
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95165",
+     "label": "Wowhead quest 95165 (See Ya, Scallywags!)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95267",
+     "label": "Wowhead quest 95267 (The Monster Surfaces)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95124",
+     "label": "Wowhead quest 95124 (Admiral Lamora)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:riverglades:t95165",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 11, Powderfuse Port (level ~44.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Whizzbuzz (79.5, 52.7): turn in See Ya, Scallywags!, Admiral Lamora."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Argo Brinewhistle (80.0, 52.5): turn in The Monster Surfaces."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Take the boat from the pier (80.6, 54.6) to Steamwheedle Port in Tanaris. The next guide starts on the other side."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 79.45,
+      "y": 52.71,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95165,
+     "label": "See Ya, Scallywags!"
+    },
+    {
+     "type": "turnin",
+     "questId": 95124,
+     "label": "Admiral Lamora"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 79.95,
+      "y": 52.49,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95267,
+     "label": "The Monster Surfaces"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2548,
+      "x": 80.6,
+      "y": 54.6,
+      "zone": "Riverglades",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95165",
+     "label": "Wowhead quest 95165 (See Ya, Scallywags!)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95124",
+     "label": "Wowhead quest 95124 (Admiral Lamora)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95267",
+     "label": "Wowhead quest 95267 (The Monster Surfaces)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
   }
  ]
 }

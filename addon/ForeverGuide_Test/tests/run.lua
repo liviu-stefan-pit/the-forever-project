@@ -1030,13 +1030,13 @@ do
     check(res("p8.cost").s == "pass" and res("p8.cost").data.more.n == 20, "phase 8: its cost")
     check(res("p8.link") == nil and #T.db.errors == 0, "phase 8: no link on this character, no errors" .. (T.db.errors[1] and ": " .. T.db.errors[1].msg or ""))
     ForeverGuideTestAccount = nil
-    client({ first = "Grommet", last = "Skullpipe", race = "Orc", level = 44 })
+    client({ first = "Grommet", last = "Skullpipe", race = "Orc", level = 54 })
     M.window = true
     C_QuestLog = { GetLogIndexForQuestID = function() end }
     T = login()
     fire("QUEST_LOG_UPDATE")
     settle()
-    check(only("p8.link"), "phase 8: level 40 and up: the address")
+    check(only("p8.link"), "phase 8: level 50 and up: the address")
     seconds(0.5)
     click("yes")
     check(res("p8.link").s == "pass" and res("p8.link").data.url:find("theforeverproject.app/guide/", 1, true) ~= nil, "phase 8: and which")

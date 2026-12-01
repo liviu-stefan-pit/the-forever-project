@@ -1,16 +1,39 @@
 {
  "schema": "project-forever/route-segment",
  "pack": "horde-40-60-03-tanaris-feralas",
- "title": "Tanaris (Gadgetzan)",
+ "title": "Steamwheedle Port and Gadgetzan",
  "steps": [
   {
-   "id": "h4060:tanaris:a1690",
-   "tags": {},
+   "id": "horde-40-60-03-tanaris-feralas:arrive",
+   "tags": {
+    "arrival": true
+   },
    "text": [
     {
      "segments": [
       {
-       "t": "Accept: Wastewander Justice"
+       "t": "You come from: Powderfuse Port in Riverglades, by the boat, level ~45."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: take the boat from the pier at Powderfuse Port (80.6, 54.6). It lands in Steamwheedle Port, Tanaris."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: Shipping and Handling and Stoley's Debt for Steamwheedle Port, On the Other Side and A Threat in Feralas for Camp Mojache, The Atal'ai Exile and Whiskey Slim's Lost Grog for the Hinterlands. Hearthstone at Grom'gol: you set it in Gadgetzan. No flight path at Gadgetzan yet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Wharfmaster Steamfizzle (67.6, 23.1) on the dock, then the whole port."
       }
      ]
     }
@@ -20,8 +43,405 @@
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 52.5,
-      "y": 28.5,
+      "x": 67.62,
+      "y": 23.15,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [],
+   "verified": false
+  },
+  {
+   "id": "h4060:tanaris:travel-6e1a1d",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Steamwheedle Port (level ~45.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wharfmaster Steamfizzle (67.6, 23.1): turn in Shipping and Handling. Accept Shipping and Handling."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tazzik (67.3, 24.0): turn in Shipping and Handling. Accept Coming to Collect."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stoley (67.1, 24.0): turn in Stoley's Debt. Accept Stoley's Shipment."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Haughty Modiste (66.6, 22.3): accept Pirate Hats Ahoy!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Security Chief Bilgewhizzle (67.1, 23.9): accept Southsea Shakedown."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wanted Poster (66.8, 22.3): accept WANTED: Andre Firebeard, WANTED: Caliph Scorpidsting."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 67.6,
+      "y": 23.15,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95296,
+     "label": "Shipping and Handling"
+    },
+    {
+     "type": "accept",
+     "questId": 95383,
+     "label": "Shipping and Handling"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 67.35,
+      "y": 23.98,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95383,
+     "label": "Shipping and Handling"
+    },
+    {
+     "type": "accept",
+     "questId": 95312,
+     "label": "Coming to Collect"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 67.11,
+      "y": 23.98,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 2872,
+     "label": "Stoley's Debt"
+    },
+    {
+     "type": "accept",
+     "questId": 2873,
+     "label": "Stoley's Shipment"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 66.56,
+      "y": 22.27,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 8365,
+     "label": "Pirate Hats Ahoy!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 67.06,
+      "y": 23.89,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 8366,
+     "label": "Southsea Shakedown"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 66.82,
+      "y": 22.29,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 2875,
+     "label": "WANTED: Andre Firebeard"
+    },
+    {
+     "type": "accept",
+     "questId": 2781,
+     "label": "WANTED: Caliph Scorpidsting"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95296",
+     "label": "Wowhead quest 95296 (Shipping and Handling)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95383",
+     "label": "Wowhead quest 95383 (Shipping and Handling)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95312",
+     "label": "Wowhead quest 95312 (Coming to Collect)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2872",
+     "label": "Wowhead quest 2872 (Stoley's Debt)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2873",
+     "label": "Wowhead quest 2873 (Stoley's Shipment)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=8365",
+     "label": "Wowhead quest 8365 (Pirate Hats Ahoy!)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=8366",
+     "label": "Wowhead quest 8366 (Southsea Shakedown)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2875",
+     "label": "Wowhead quest 2875 (WANTED: Andre Firebeard)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2781",
+     "label": "Wowhead quest 2781 (WANTED: Caliph Scorpidsting)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:tanaris:fp-gadgetzan",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Gadgetzan (level ~45.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bulkrek Ragefist (51.6, 25.4): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Innkeeper Fizzgrimble (52.5, 27.9): set your hearthstone. It stays here until 50."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.6,
+      "y": 25.44,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Gadgetzan flight path from Bulkrek Ragefist",
+     "place": "Gadgetzan"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 52.51,
+      "y": 27.91,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "home",
+     "label": "Set your hearthstone at Innkeeper Fizzgrimble",
+     "place": "Gadgetzan"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "h4060:tanaris:a992",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Gadgetzan, the quests:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senior Surveyor Fizzledowser (50.2, 27.5): accept Gadgetzan Water Survey."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Quinn (51.1, 27.9): accept Gritty Business."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fizbuz Mithril (51.7, 27.8): turn in Coming to Collect. Accept Tazzik's Dues."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chief Engineer Bilgewhizzle (52.5, 28.5): accept Wastewander Justice."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Spigot Operator Luglunket (52.5, 28.4): accept Water Pouch Bounty."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 50.21,
+      "y": 27.48,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 992,
+     "label": "Gadgetzan Water Survey"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.12,
+      "y": 27.88,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97534,
+     "label": "Gritty Business"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 51.66,
+      "y": 27.83,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95312,
+     "label": "Coming to Collect"
+    },
+    {
+     "type": "accept",
+     "questId": 95321,
+     "label": "Tazzik's Dues"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 52.46,
+      "y": 28.51,
       "zone": "Tanaris",
       "exact": true
      }
@@ -30,25 +450,24 @@
      "type": "accept",
      "questId": 1690,
      "label": "Wastewander Justice"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 52.49,
+      "y": 28.45,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 1707,
+     "label": "Water Pouch Bounty"
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Mages: Arcane Explosion AoE on the Wastewander bandit camps is the quickest way through both Wastewander Justice quests.",
-     "classes": [
-      "Mage"
-     ],
-     "sources": [
-      {
-       "url": "https://warcraft.wiki.gg/wiki/Class",
-       "label": "Warcraft Wiki: Classes"
-      }
-     ],
-     "verified": false
-    }
-   ],
    "professionHooks": [
     {
      "profession": "Cooking",
@@ -131,1038 +550,42 @@
      "verified": true
     }
    ],
-   "pins": [
-    {
-     "kind": "npc",
-     "npcId": 7824,
-     "name": "Bulkrek Ragefist",
-     "at": {
-      "mapId": 1446,
-      "zone": "Tanaris",
-      "x": 51.6,
-      "y": 25.4
-     },
-     "service": "flightPath",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1690",
-     "label": "Wowhead Classic quest 1690 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:a1707",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Water Pouch Bounty"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 52.5,
-      "y": 28.4,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 1707,
-     "label": "Water Pouch Bounty"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1707",
-     "label": "Wowhead Classic quest 1707 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:a5863",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Dunemaul Compound"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 52.8,
-      "y": 27.4,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 5863,
-     "label": "The Dunemaul Compound"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=5863",
-     "label": "Wowhead Classic quest 5863 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:a3362",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Thistleshrub Valley"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 51.6,
-      "y": 26.8,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 3362,
-     "label": "Thistleshrub Valley"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=3362",
-     "label": "Wowhead Classic quest 3362 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:a2605",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Thirsty Goblin"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 51.8,
-      "y": 28.7,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 2605,
-     "label": "The Thirsty Goblin"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2605",
-     "label": "Wowhead Classic quest 2605 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:a992",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Gadgetzan Water Survey"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 50.2,
-      "y": 27.5,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 992,
-     "label": "Gadgetzan Water Survey"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=992",
-     "label": "Wowhead Classic quest 992 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:travel-6e1a1d",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Ride east to Steamwheedle Port."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "zone",
-     "label": "Ride east to Steamwheedle Port."
-    }
-   ],
-   "conditions": [],
-   "minutes": 4,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The Steamwheedle boat to Powderfuse Port is optional travel, about a minute, and it is not tied to Consolation Prize.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB",
-       "label": "QuestieDB 95472 pre 95321; 95321 pre 95312"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "h4060:tanaris:t2872",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Stoley's Debt"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 67.1,
-      "y": 24,
-      "zone": "Tanaris",
-      "exact": true
-     }
+     "label": "Wowhead quest 992 (Gadgetzan Water Survey)"
     },
     {
-     "type": "turnin",
-     "questId": 2872,
-     "label": "Stoley's Debt"
-    }
-   ],
-   "conditions": [],
-   "professionHooks": [
-    {
-     "profession": "Cooking",
-     "itemName": "Recipe: Undermine Clam Chowder",
-     "npc": {
-      "id": 8139,
-      "name": "Jabbey",
-      "zone": "Tanaris",
-      "x": 67,
-      "y": 22,
-      "mapId": 1446
-     },
-     "note": "Jabbey at Steamwheedle Port sells Recipe: Undermine Clam Chowder; it uses the clam meat you have been saving.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/item=16767",
-       "label": "Wowhead Classic item 16767 (reference link)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=97534",
+     "label": "Wowhead quest 97534 (Gritty Business)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=2872",
-     "label": "Wowhead Classic quest 2872 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:a2873",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Stoley's Shipment"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 67.1,
-      "y": 24,
-      "zone": "Tanaris",
-      "exact": true
-     }
+     "url": "https://www.wowhead.com/forever/quest=95312",
+     "label": "Wowhead quest 95312 (Coming to Collect)"
     },
     {
-     "type": "accept",
-     "questId": 2873,
-     "label": "Stoley's Shipment"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2873",
-     "label": "Wowhead Classic quest 2873 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:a8366",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Southsea Shakedown"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 67.1,
-      "y": 23.9,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 8366,
-     "label": "Southsea Shakedown"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=8366",
-     "label": "Wowhead Classic quest 8366 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:c8366",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Southsea Shakedown"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 72,
-      "y": 45.8,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 8366,
-     "objective": 1,
-     "label": "Southsea Pirate"
-    },
-    {
-     "type": "complete",
-     "questId": 8366,
-     "objective": 2,
-     "label": "Southsea Freebooter"
-    },
-    {
-     "type": "complete",
-     "questId": 8366,
-     "objective": 3,
-     "label": "Southsea Dock Worker"
-    },
-    {
-     "type": "complete",
-     "questId": 8366,
-     "objective": 4,
-     "label": "Southsea Swashbuckler"
-    },
-    {
-     "type": "mob",
-     "name": "Southsea Pirate",
-     "npcIds": [
-      7855
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Southsea Freebooter",
-     "npcIds": [
-      7856
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Southsea Dock Worker",
-     "npcIds": [
-      7857
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Southsea Swashbuckler",
-     "npcIds": [
-      7858
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Southsea Pirate (level 44-45) spawns are densest around 72.0, 45.8 (26 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Southsea Freebooter (level 44-45) spawns are densest around 72.8, 45.3 (27 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      7855
-     ],
-     "name": "Southsea Pirate",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 72,
-      "y": 45.8
-     },
-     "radius": 2.8,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      7856
-     ],
-     "name": "Southsea Freebooter",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 72.8,
-      "y": 45.3
-     },
-     "radius": 3.1,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      7857
-     ],
-     "name": "Southsea Dock Worker",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 74.2,
-      "y": 47.5
-     },
-     "radius": 1.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      7858
-     ],
-     "name": "Southsea Swashbuckler",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 74.7,
-      "y": 45.8
-     },
-     "radius": 2.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=8366",
-     "label": "Wowhead Classic quest 8366 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:c2873",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Stoley's Shipment"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 72.2,
-      "y": 46.8,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 9244,
-     "count": 1,
-     "questId": 2873,
-     "objective": 1,
-     "label": "Stoley's Shipment"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2873",
-     "label": "Wowhead Classic quest 2873 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:t8366",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Southsea Shakedown"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 67.1,
-      "y": 23.9,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 8366,
-     "label": "Southsea Shakedown"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=8366",
-     "label": "Wowhead Classic quest 8366 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:t2873",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Stoley's Shipment"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 67.1,
-      "y": 24,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 2873,
-     "label": "Stoley's Shipment"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2873",
-     "label": "Wowhead Classic quest 2873 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:c1690",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Wastewander Justice"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 63.4,
-      "y": 29.4,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 1690,
-     "objective": 1,
-     "label": "Wastewander Bandit"
-    },
-    {
-     "type": "complete",
-     "questId": 1690,
-     "objective": 2,
-     "label": "Wastewander Thief"
-    },
-    {
-     "type": "mob",
-     "name": "Wastewander Bandit",
-     "npcIds": [
-      5618
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Wastewander Thief",
-     "npcIds": [
-      5616
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Wastewander Bandit (level 41-42) spawns are densest around 63.4, 29.4 (13 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Wastewander Thief (level 40-41) spawns are densest around 62.7, 30.1 (25 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5618
-     ],
-     "name": "Wastewander Bandit",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 63.4,
-      "y": 29.4
-     },
-     "radius": 5.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5616
-     ],
-     "name": "Wastewander Thief",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 62.7,
-      "y": 30.1
-     },
-     "radius": 6.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/forever/quest=95321",
+     "label": "Wowhead quest 95321 (Tazzik's Dues)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=1690",
-     "label": "Wowhead Classic quest 1690 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:c1707",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Water Pouch Bounty"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 61.7,
-      "y": 38.2,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 8483,
-     "count": 1,
-     "questId": 1707,
-     "objective": 1,
-     "label": "Wastewander Water Pouch"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Wastewander Rogue (level 43-44) spawns are densest around 61.7, 38.2. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5615
-     ],
-     "name": "Wastewander Rogue",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 61.7,
-      "y": 38.2
-     },
-     "radius": 3.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5616
-     ],
-     "name": "Wastewander Thief",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 62.7,
-      "y": 30.1
-     },
-     "radius": 6.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5617
-     ],
-     "name": "Wastewander Shadow Mage",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 62,
-      "y": 35.5
-     },
-     "radius": 5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "label": "Wowhead quest 1690 (Wastewander Justice)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=1707",
-     "label": "Wowhead Classic quest 1707 (reference link)"
+     "label": "Wowhead quest 1707 (Water Pouch Bounty)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 5
   },
   {
    "id": "h4060:tanaris:c992",
@@ -1171,12 +594,36 @@
     {
      "segments": [
       {
-       "t": "Complete: Gadgetzan Water Survey"
+       "t": "Field trip 1, the desert around Gadgetzan (39-60, 25-45), level ~45.0:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gritty Business: 7 pieces of Desert Debris, anywhere in 41-66, 25-45."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gadgetzan Water Survey: use the widget at the water hole below Sandsorrow Watch (39.0, 29.0). Leave at level 45.08 (about 40 kills on Scorpid Tail Lashers and Glasshide Basilisks, 43-44). Spawn points: 85. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
    ],
    "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 46,
+      "y": 30,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
     {
      "type": "goto",
      "at": {
@@ -1188,31 +635,137 @@
      }
     },
     {
-     "type": "collect",
-     "itemId": 8585,
-     "count": 1,
-     "questId": 992,
-     "objective": 1,
-     "label": "Tapped Dowsing Widget"
+     "type": "xp",
+     "level": 45,
+     "label": "Leave at level 45.08. Kill Scorpid Tail Lasher until then; skip it if you are already there.",
+     "mobId": 5423,
+     "mobName": "Scorpid Tail Lasher",
+     "mobLevel": 44,
+     "extra": 9942
     }
    ],
    "conditions": [],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=992",
-     "label": "Wowhead Classic quest 992 (reference link)"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.3",
-     "label": "QuestieDB v1.1.3 Forever (content/questie-db)"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "h4060:tanaris:c1690",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 2, the northern Wastewander camps (60-65, 23-33), level ~45.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wastewander Justice: 10 Bandits (41-42) and 10 Thieves (40-41). Water Pouch Bounty: 5 pouches from any of them."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 62.5,
+      "y": 28,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 1690,
+     "label": "Wastewander Justice"
+    },
+    {
+     "type": "complete",
+     "questId": 1707,
+     "label": "Water Pouch Bounty"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1690",
+     "label": "Wowhead quest 1690 (Wastewander Justice)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1707",
+     "label": "Wowhead quest 1707 (Water Pouch Bounty)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 20
+  },
+  {
+   "id": "h4060:tanaris:hyenas",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, the dunes south of the camps (40-61, 36-59), level ~45.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Blisterpaw Hyenas (44-45), on both sides of the road to Gadgetzan. Leave at level 45.19 (about 40 kills on Blisterpaw Hyenas, 44-45). Spawn points: 128. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 56,
+      "y": 38,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 45,
+     "label": "Leave at level 45.19. Kill Blisterpaw Hyena until then; skip it if you are already there.",
+     "mobId": 5426,
+     "mobName": "Blisterpaw Hyena",
+     "mobLevel": 45,
+     "extra": 21857
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 18
   },
   {
    "id": "h4060:tanaris:t1690",
@@ -1221,7 +774,35 @@
     {
      "segments": [
       {
-       "t": "Turn in: Wastewander Justice"
+       "t": "Town stop 3, Gadgetzan (level ~45.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chief Engineer Bilgewhizzle (52.5, 28.5): turn in Wastewander Justice. Accept More Wastewander Justice."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Spigot Operator Luglunket (52.5, 28.4): turn in Water Pouch Bounty. The repeatable one gives no XP."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Quinn (51.1, 27.9): turn in Gritty Business."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Senior Surveyor Fizzledowser (50.2, 27.5): turn in Gadgetzan Water Survey. Leave Noxious Lair Investigation for the second visit: its mobs are 47-50."
       }
      ]
     }
@@ -1231,8 +812,8 @@
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 52.5,
-      "y": 28.5,
+      "x": 52.46,
+      "y": 28.51,
       "zone": "Tanaris",
       "exact": true
      }
@@ -1241,250 +822,18 @@
      "type": "turnin",
      "questId": 1690,
      "label": "Wastewander Justice"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1690",
-     "label": "Wowhead Classic quest 1690 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:a1691",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: More Wastewander Justice"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 52.5,
-      "y": 28.5,
-      "zone": "Tanaris",
-      "exact": true
-     }
     },
     {
      "type": "accept",
      "questId": 1691,
      "label": "More Wastewander Justice"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1691",
-     "label": "Wowhead Classic quest 1691 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:c1691",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: More Wastewander Justice"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 61.7,
-      "y": 38.2,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 1691,
-     "objective": 1,
-     "label": "Wastewander Rogue"
-    },
-    {
-     "type": "complete",
-     "questId": 1691,
-     "objective": 2,
-     "label": "Wastewander Assassin"
-    },
-    {
-     "type": "complete",
-     "questId": 1691,
-     "objective": 3,
-     "label": "Wastewander Shadow Mage"
-    },
-    {
-     "type": "mob",
-     "name": "Wastewander Rogue",
-     "npcIds": [
-      5615
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Wastewander Assassin",
-     "npcIds": [
-      5623
-     ]
-    },
-    {
-     "type": "mob",
-     "name": "Wastewander Shadow Mage",
-     "npcIds": [
-      5617
-     ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Wastewander Rogue (level 43-44) spawns are densest around 61.7, 38.2 (22 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "speed",
-     "text": "Wastewander Assassin (level 44-45) spawns are densest around 60.5, 38.5 (13 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5615
-     ],
-     "name": "Wastewander Rogue",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 61.7,
-      "y": 38.2
-     },
-     "radius": 3.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5623
-     ],
-     "name": "Wastewander Assassin",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 60.5,
-      "y": 38.5
-     },
-     "radius": 4.4,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5617
-     ],
-     "name": "Wastewander Shadow Mage",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 62,
-      "y": 35.5
-     },
-     "radius": 5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1691",
-     "label": "Wowhead Classic quest 1691 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:t1707",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Water Pouch Bounty"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 52.5,
-      "y": 28.4,
+      "x": 52.49,
+      "y": 28.45,
       "zone": "Tanaris",
       "exact": true
      }
@@ -1493,101 +842,28 @@
      "type": "turnin",
      "questId": 1707,
      "label": "Water Pouch Bounty"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026",
-     "label": "Blizzard Forever hotfixes through 20 Nov 2026"
     },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1707",
-     "label": "Wowhead Classic quest 1707 (reference link)"
-    }
-   ],
-   "verified": false,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "The repeatable follow-up Water Pouch Bounty (1878) no longer gives XP; do not farm Wastewander Water Pouches for experience after this turn-in.",
-     "sources": [
-      {
-       "url": "https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-20-2026",
-       "label": "Blizzard Forever hotfixes through 20 Nov 2026"
-      }
-     ],
-     "verified": false
-    }
-   ]
-  },
-  {
-   "id": "h4060:tanaris:t1691",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: More Wastewander Justice"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 52.5,
-      "y": 28.5,
+      "x": 51.12,
+      "y": 27.88,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 1691,
-     "label": "More Wastewander Justice"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "questId": 97534,
+     "label": "Gritty Business"
     },
-    {
-     "url": "https://www.wowhead.com/classic/quest=1691",
-     "label": "Wowhead Classic quest 1691 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:t992",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Gadgetzan Water Survey"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 50.2,
-      "y": 27.5,
+      "x": 50.21,
+      "y": 27.48,
       "zone": "Tanaris",
       "exact": true
      }
@@ -1599,27 +875,61 @@
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1690",
+     "label": "Wowhead quest 1690 (Wastewander Justice)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1691",
+     "label": "Wowhead quest 1691 (More Wastewander Justice)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=1707",
+     "label": "Wowhead quest 1707 (Water Pouch Bounty)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97534",
+     "label": "Wowhead quest 97534 (Gritty Business)"
     },
     {
      "url": "https://www.wowhead.com/classic/quest=992",
-     "label": "Wowhead Classic quest 992 (reference link)"
+     "label": "Wowhead quest 992 (Gadgetzan Water Survey)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 6
   },
   {
-   "id": "h4060:tanaris:a82",
+   "id": "h4060:tanaris:c1691",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Accept: Noxious Lair Investigation"
+       "t": "Field trip 4, the southern Wastewander camps (59-65, 33-40), level ~45.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "More Wastewander Justice: 10 Shadow Mages (41-43), 8 Rogues (43-44), 6 Assassins (44-45). Leave at level 45.37 (about 40 kills on Rogues and Assassins, 43-44). Spawn points: 22. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED: Caliph Scorpidsting (46) at 61.8, 38.2. Clear his guards one by one first."
       }
      ]
     }
@@ -1629,40 +939,79 @@
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 50.2,
-      "y": 27.5,
+      "x": 62,
+      "y": 36.5,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
-     "type": "accept",
-     "questId": 82,
-     "label": "Noxious Lair Investigation"
+     "type": "complete",
+     "questId": 1691,
+     "label": "More Wastewander Justice"
+    },
+    {
+     "type": "xp",
+     "level": 45,
+     "label": "Leave at level 45.37. Kill Wastewander Rogue until then; skip it if you are already there.",
+     "mobId": 5615,
+     "mobName": "Wastewander Rogue",
+     "mobLevel": 44,
+     "extra": 44047
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1446,
+      "x": 61.8,
+      "y": 38.2,
+      "zone": "Tanaris",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 2781,
+     "label": "WANTED: Caliph Scorpidsting"
     }
    ],
    "conditions": [],
-   "minutes": 1,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=82",
-     "label": "Wowhead Classic quest 82 (reference link)"
+     "url": "https://www.wowhead.com/classic/quest=1691",
+     "label": "Wowhead quest 1691 (More Wastewander Justice)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=2781",
+     "label": "Wowhead quest 2781 (WANTED: Caliph Scorpidsting)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 45
   },
   {
-   "id": "h4060:tanaris:c82",
+   "id": "h4060:tanaris:gazers",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Complete: Noxious Lair Investigation"
+       "t": "Field trip 5, the dunes on the way south-east (36-60, 42-62), level ~45.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Glasshide Gazers (45-46). Their gaze stuns: one at a time. Leave at level 45.47 (about 40 kills on Glasshide Gazers, 45-46). Spawn points: 121. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -1672,121 +1021,61 @@
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 33.3,
-      "y": 44.4,
+      "x": 59,
+      "y": 47,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 8587,
-     "count": 1,
-     "questId": 82,
-     "objective": 1,
-     "label": "Centipaar Insect Parts"
+     "type": "xp",
+     "level": 45,
+     "label": "Leave at level 45.47. Kill Glasshide Gazer until then; skip it if you are already there.",
+     "mobId": 5420,
+     "mobName": "Glasshide Gazer",
+     "mobLevel": 46,
+     "extra": 55691
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Centipaar Wasp (level 47-48) spawns are densest around 33.3, 44.4. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5455
-     ],
-     "name": "Centipaar Wasp",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 33.3,
-      "y": 44.4
-     },
-     "radius": 4.4,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5456
-     ],
-     "name": "Centipaar Stinger",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 33.7,
-      "y": 44.7
-     },
-     "radius": 4.9,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5457
-     ],
-     "name": "Centipaar Swarmer",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 34.2,
-      "y": 44.4
-     },
-     "radius": 4.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=82",
-     "label": "Wowhead Classic quest 82 (reference link)"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "verified": true
+   "verified": false,
+   "minutes": 18
   },
   {
-   "id": "h4060:tanaris:t82",
+   "id": "h4060:tanaris:c8366",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Noxious Lair Investigation"
+       "t": "Field trip 6, Lost Rigger Cove (71-76, 43-48), level ~45.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Southsea Shakedown: 10 each of Pirates, Freebooters, Dock Workers and Swashbucklers (44-45). Pirate Hats Ahoy!: 20 hats from the same pirates."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Stoley's Shipment is in the cargo at 72.0, 47.0."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "WANTED: Andre Firebeard (45) at 73.4, 47.1. Leave at level 45.71 (about 40 kills on pirates, 44-45). Spawn points: 31. Quest drops count toward the kills; skip it if you are already there."
       }
      ]
     }
@@ -1796,305 +1085,82 @@
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 50.9,
-      "y": 27,
+      "x": 73.5,
+      "y": 46,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
-     "type": "turnin",
-     "questId": 82,
-     "label": "Noxious Lair Investigation"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "type": "complete",
+     "questId": 8366,
+     "label": "Southsea Shakedown"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=82",
-     "label": "Wowhead Classic quest 82 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:a10",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Scrimshank Redemption"
-      }
-     ]
-    }
-   ],
-   "actions": [
+     "type": "complete",
+     "questId": 8365,
+     "label": "Pirate Hats Ahoy!"
+    },
     {
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 50.2,
-      "y": 27.5,
+      "x": 72,
+      "y": 47,
       "zone": "Tanaris",
       "exact": true
      }
     },
-    {
-     "type": "accept",
-     "questId": 10,
-     "label": "The Scrimshank Redemption"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=10",
-     "label": "Wowhead Classic quest 10 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:c10",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: The Scrimshank Redemption"
-      }
-     ]
-    }
-   ],
-   "actions": [
     {
      "type": "goto",
      "at": {
       "mapId": 1446,
-      "x": 56,
-      "y": 71.2,
+      "x": 73.4,
+      "y": 47.1,
       "zone": "Tanaris",
       "exact": true
      }
     },
     {
-     "type": "collect",
-     "itemId": 8593,
-     "count": 1,
-     "questId": 10,
-     "objective": 1,
-     "label": "Scrimshank's Surveying Gear"
+     "type": "complete",
+     "questId": 2875,
+     "label": "WANTED: Andre Firebeard"
+    },
+    {
+     "type": "xp",
+     "level": 45,
+     "label": "Leave at level 45.71. Kill Southsea Swashbuckler until then; skip it if you are already there.",
+     "mobId": 7858,
+     "mobName": "Southsea Swashbuckler",
+     "mobLevel": 45,
+     "extra": 82961
     }
    ],
    "conditions": [],
-   "minutes": 8,
    "sources": [
     {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=10",
-     "label": "Wowhead Classic quest 10 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:t10",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Scrimshank Redemption"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 50.2,
-      "y": 27.5,
-      "zone": "Tanaris",
-      "exact": true
-     }
+     "url": "https://www.wowhead.com/classic/quest=8366",
+     "label": "Wowhead quest 8366 (Southsea Shakedown)"
     },
     {
-     "type": "turnin",
-     "questId": 10,
-     "label": "The Scrimshank Redemption"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
+     "url": "https://www.wowhead.com/classic/quest=8365",
+     "label": "Wowhead quest 8365 (Pirate Hats Ahoy!)"
     },
     {
-     "url": "https://www.wowhead.com/classic/quest=10",
-     "label": "Wowhead Classic quest 10 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:c2605",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: The Thirsty Goblin"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 29.4,
-      "y": 66.3,
-      "zone": "Tanaris",
-      "exact": true
-     }
+     "url": "https://www.wowhead.com/classic/quest=2875",
+     "label": "Wowhead quest 2875 (WANTED: Andre Firebeard)"
     },
     {
-     "type": "collect",
-     "itemId": 8428,
-     "count": 1,
-     "questId": 2605,
-     "objective": 1,
-     "label": "Laden Dew Gland"
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-40-50-plan.md",
+     "label": "Shared 40-50 route plan 2026-12-01 (research pass, not play-tested yet)"
     }
    ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Thistleshrub Dew Collector (level 47-48) spawns are densest around 29.4, 66.3. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      5481
-     ],
-     "name": "Thistleshrub Dew Collector",
-     "mapId": 1446,
-     "zone": "Tanaris",
-     "center": {
-      "x": 29.4,
-      "y": 66.3
-     },
-     "radius": 2.5,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": true
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2605",
-     "label": "Wowhead Classic quest 2605 (reference link)"
-    }
-   ],
-   "verified": true
-  },
-  {
-   "id": "h4060:tanaris:t2605",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Thirsty Goblin"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1446,
-      "x": 51.8,
-      "y": 28.7,
-      "zone": "Tanaris",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 2605,
-     "label": "The Thirsty Goblin"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=2605",
-     "label": "Wowhead Classic quest 2605 (reference link)"
-    }
-   ],
-   "verified": true,
-   "tips": [
-    {
-     "kind": "general",
-     "text": "Turn in The Thirsty Goblin at Marin. In Good Taste is only the talk to Sprinkle in Gadgetzan. Do not take Sprinkle's Secret Ingredient.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB",
-       "label": "QuestieDB 2605 next 2606; 2606 pre 2605 next 2641; 2641 is a violet tragan"
-      },
-      {
-       "url": "https://www.wowhead.com/classic/quest=2641",
-       "label": "Wowhead Classic quest 2641"
-      }
-     ],
-     "verified": false
-    }
-   ]
+   "verified": false,
+   "minutes": 60
   }
  ]
 }

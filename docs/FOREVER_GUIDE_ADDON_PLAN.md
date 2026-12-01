@@ -100,7 +100,10 @@ in the Valley of Trials; rects for 1411/1412/1413/1420/1421/1454/1456/1458 are u
 | `horde-20-40-04-needles` | 27–30 | 40 | 102 | 03 |
 | `horde-20-40-05-desolace` (30-35: Orgrimmar to Grom'gol) | 30–35 | 64 | 141 | 04 |
 | `horde-20-40-06-stv-arathi` | 35–38 | 74 | 116 | 05 |
-| `horde-20-40-07-swamp-riverglades` | 38–40 | 30 | 67 | 06; hands off to `horde-40-60-01-riverglades-stv` |
+| `horde-20-40-07-swamp-riverglades` | 38–40 | 30 | 67 | 06 |
+
+Added 2026-12-01: the five guides 40–50 (`horde-40-60-01` … `05`, modules `_40_43`, `_43_45`, `_45_47`, `_47_49`, `_49_50`). The hand-off
+is now `horde-40-60-06-plaguelands` at 50. The counts below are from before that.
 
 13 guides, 835 steps, 1699 tasks. Slugs are kept for old links; show the title, not the slug. A step's id prefix does
 not name its guide (`horde-20-40:*` is in all seven), so always look the guide up.
@@ -803,7 +806,7 @@ fourth time with the whole window open: tracker, list, every page, options, arro
 | **In play, worst moment, whole window open** | – | **666 KB** | 700 |
 | The same by start: Durotar / Mulgore / Tirisfal / Zephras | – | 658 / 632 / 626 / 666 | 700 |
 | A decision at that moment, whole window open | 673 (no window) | **695 KB for 2 s** (decision code 34 → 29 KB) | 700 |
-| Fallback (`ForeverGuide_All`), worst moment | 1103 KB | 998 KB, with the window 1056 KB, **over** (gates 1010, 1080) | 700 |
+| Fallback (`ForeverGuide_All`), worst moment | 1103 KB | 998 KB, with the window 1056 KB, **over** (gates 1010, 1080; with 1–50 since 2026-12-01: 1115, window 1165, gates 1130, 1180) | 700 |
 | The window | – | 59 KB: 11 code in use, 24 text, the rest frames and rows | – |
 | Unchanged update, window and list open | – | 0 bytes, nothing written, one OnUpdate (the arrow's), no timer | 0 |
 | 10 000 ticks while walking, yards in the window | – | 0 bytes | 0 |
