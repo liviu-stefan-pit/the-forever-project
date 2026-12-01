@@ -488,7 +488,8 @@ class Builder:
             subs.append(sub)
         if not subs:
             return None
-        step: dict = {"id": self.step_id(g["id"]) if g.get("id") else subs[0]["id"], "tags": {}, "text": [], "actions": [],
+        gid = subs[0]["id"] if not g.get("id") or f"{self.pack}:{g['id']}" == subs[0]["id"] else self.step_id(g["id"])
+        step: dict = {"id": gid, "tags": {}, "text": [], "actions": [],
                       "conditions": []}
         step["text"].append({"segments": [{"t": g.get("title", "")}]})
         sources, pins, tips = [], [], []
