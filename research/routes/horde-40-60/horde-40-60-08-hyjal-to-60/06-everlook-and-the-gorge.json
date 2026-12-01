@@ -1,0 +1,327 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-08-hyjal-to-60",
+ "title": "Everlook and Darkwhisper Gorge",
+ "steps": [
+  {
+   "id": "h4060:winterspring:a92859",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 23, Everlook (level ~56.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Umi Rumplesnicker (60.9, 37.6): accept Are We There, Yeti?."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Evie Whirlbrew (60.8, 37.8): accept Shroud of the Winter Wilds."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 60.88,
+      "y": 37.62,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 977,
+     "label": "Are We There, Yeti?"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 60.75,
+      "y": 37.78,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92859,
+     "label": "Shroud of the Winter Wilds"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=977",
+     "label": "Wowhead quest 977 (Are We There, Yeti?)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92859",
+     "label": "Wowhead quest 92859 (Shroud of the Winter Wilds)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:winterspring:c977",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 17, the Ice Thistle Hills (66-72, 38-45), level ~56.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Are We There, Yeti?: 2 Pristine Yeti Horns from Ice Thistle Matriarchs (56-57) and Patriarchs (57-58), 66-72, 38-45. Leave at level 56.34 (about 40 kills on Ice Thistle Matriarchs, 56-57). Spawn points: 13. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 69,
+      "y": 41,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 977,
+     "label": "Are We There, Yeti?"
+    },
+    {
+     "type": "xp",
+     "level": 56,
+     "label": "Leave at level 56.34. Kill Ice Thistle Matriarch until then; skip it if you are already there.",
+     "mobId": 7459,
+     "mobName": "Ice Thistle Matriarch",
+     "mobLevel": 57,
+     "extra": 64690
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=977",
+     "label": "Wowhead quest 977 (Are We There, Yeti?)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "h4060:winterspring:c92859",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 18, the hills around Everlook (56-70, 28-53), level ~56.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shroud of the Winter Wilds: 5 furs from Chillwind Chimaeras (55-57), 56-68, 30-53, and 5 feathers from Winterspring Owls (55-56). Leave at level 56.42 (about 40 kills on Chillwind Chimaeras, 55-57). Spawn points: 31. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 64,
+      "y": 40,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92859,
+     "label": "Shroud of the Winter Wilds"
+    },
+    {
+     "type": "xp",
+     "level": 56,
+     "label": "Leave at level 56.42. Kill Chillwind Chimaera until then; skip it if you are already there.",
+     "mobId": 7448,
+     "mobName": "Chillwind Chimaera",
+     "mobLevel": 56,
+     "extra": 79656
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92859",
+     "label": "Wowhead quest 92859 (Shroud of the Winter Wilds)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 35
+  },
+  {
+   "id": "h4060:winterspring:t92859",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 24, Everlook (level ~56.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Evie Whirlbrew (60.8, 37.8): turn in Shroud of the Winter Wilds. Keep the potion for Darkwhisper Gorge."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Umi Rumplesnicker (60.9, 37.6): turn in Are We There, Yeti?. Leave the last Yeti quest: it goes through Tanaris and Un'Goro. Repair, empty your bags and take the Potion of Winterspring Shrouding with you."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 60.75,
+      "y": 37.78,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92859,
+     "label": "Shroud of the Winter Wilds"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 60.88,
+      "y": 37.62,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 977,
+     "label": "Are We There, Yeti?"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92859",
+     "label": "Wowhead quest 92859 (Shroud of the Winter Wilds)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=977",
+     "label": "Wowhead quest 977 (Are We There, Yeti?)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:mount-hyjal:travel-e67d15",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Ride south from Everlook, past Frostwhisper Gorge (elite giants 59-60 to the east) and into Darkwhisper Gorge, 58, 77. Dismiss your pet, drink the potion before the first demons and follow the gorge south without fighting. Hederine demons 57-60 are elite, and Lady Hederine (61) stands among them. The gorge ends in the south-east of Mount Hyjal. The potion ends there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 58,
+      "y": 77,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  }
+ ]
+}

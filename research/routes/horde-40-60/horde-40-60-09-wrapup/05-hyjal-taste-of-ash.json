@@ -1,0 +1,697 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-09-wrapup",
+ "title": "Hyjal: Taste of Ash",
+ "steps": [
+  {
+   "id": "h4060:mount-hyjal:a96435",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: A Fitting End"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.6,
+      "y": 73.5,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96435,
+     "label": "A Fitting End"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t96435",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: A Fitting End"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 40.8,
+      "y": 80.2,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96435,
+     "label": "A Fitting End"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a96255",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Amalgamated Marrow"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 40.8,
+      "y": 80.2,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96255,
+     "label": "Amalgamated Marrow"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:c96255",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete: Amalgamated Marrow"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 42.7,
+      "y": 78.9,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 96255,
+     "objective": 1,
+     "label": "Awakened Fel Ash Slime"
+    },
+    {
+     "type": "mob",
+     "name": "Awakened Fel Ash Slime",
+     "npcIds": [
+      264306
+     ]
+    }
+   ],
+   "conditions": [],
+   "tips": [
+    {
+     "kind": "speed",
+     "text": "Awakened Fel Ash Slime (level 58) spawns are densest around 42.7, 78.9 (38 spawn points). Start there and loop outward.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "elite": [
+    {
+     "name": "Awakened Fel Ash Slime",
+     "groupSize": 3,
+     "tips": [
+      {
+       "kind": "elite",
+       "text": "The Awakened Fel Ash Slime splits pressure across the group. Kill adds first, then the slime, and do not stand in the puddle.",
+       "roles": [
+        "dps"
+       ],
+       "sources": [
+        {
+         "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+         "label": "github.com"
+        },
+        {
+         "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+         "label": "QuestieDB data/Forever (GPL-3.0)"
+        }
+       ],
+       "verified": false
+      },
+      {
+       "kind": "elite",
+       "text": "Tank the slime in a clear pocket and pick up any smaller slimes that spawn.",
+       "roles": [
+        "tank"
+       ],
+       "classes": [
+        "Warrior",
+        "Paladin",
+        "Druid"
+       ],
+       "sources": [
+        {
+         "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+         "label": "github.com"
+        },
+        {
+         "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+         "label": "QuestieDB data/Forever (GPL-3.0)"
+        }
+       ],
+       "verified": false
+      }
+     ],
+     "sources": [
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+       "label": "github.com"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false,
+     "npcId": 264306
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      264306
+     ],
+     "name": "Awakened Fel Ash Slime",
+     "mapId": 2482,
+     "zone": "Mount Hyjal",
+     "center": {
+      "x": 42.7,
+      "y": 78.9
+     },
+     "radius": 3.9,
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "minutes": 8,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t96255",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Amalgamated Marrow"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.6,
+      "y": 73.5,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96255,
+     "label": "Amalgamated Marrow"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a96322",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: A Revenge Now Bitter"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.6,
+      "y": 73.5,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96322,
+     "label": "A Revenge Now Bitter"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t96322",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: A Revenge Now Bitter"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.3,
+      "y": 85.7,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96322,
+     "label": "A Revenge Now Bitter"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a96321",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: The Dying God"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 36.7,
+      "y": 78.2,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96321,
+     "label": "The Dying God"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t96321",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: The Dying God"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.3,
+      "y": 85.7,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96321,
+     "label": "The Dying God"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a96131",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: An Oldstone But An Old Friend"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 48.3,
+      "y": 85.7,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96131,
+     "label": "An Oldstone But An Old Friend"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t96131",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: An Oldstone But An Old Friend"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 73.3,
+      "y": 81.9,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96131,
+     "label": "An Oldstone But An Old Friend"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a92612",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Aid from Moonglade"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 73.3,
+      "y": 81.9,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92612,
+     "label": "Aid from Moonglade"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t92612",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Aid from Moonglade"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1450,
+      "x": 56.2,
+      "y": 30.6,
+      "zone": "Moonglade",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92612,
+     "label": "Aid from Moonglade"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

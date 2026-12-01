@@ -1,6 +1,6 @@
 # ForeverGuide
 
-The Forever Project's Horde leveling guide (1-54) inside **WoW: Forever 1.60.1**. It looks at your character, proposes the guide and the step
+The Forever Project's Horde leveling guide (1-57) inside **WoW: Forever 1.60.1**. It looks at your character, proposes the guide and the step
 that fit, shows one thing to do at a time, and points an arrow at it. Part of
 [The Forever Project](https://github.com/liviu-stefan-pit/the-forever-project).
 

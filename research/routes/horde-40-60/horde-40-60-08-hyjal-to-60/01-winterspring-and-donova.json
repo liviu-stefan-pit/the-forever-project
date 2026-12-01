@@ -1,0 +1,859 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-08-hyjal-to-60",
+ "title": "Winterspring and Donova Snowden",
+ "steps": [
+  {
+   "id": "horde-40-60-08-hyjal-to-60:arrive",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: western Winterspring, in Everlook, after Felwood and the Western Plaguelands, level 54 or better."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: from anywhere, hearth to Everlook or fly there (60.5, 36.3). On foot: Felwood, the tunnel of Timbermaw Hold, the right-hand way, then the road east."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: Wild Guardians (Bloodvenom Post) and Falling to Corruption (the cauldron in Felpaw Village, Felwood). Hearthstone at Everlook. Flight paths at Everlook, Bloodvenom Post and Valormok."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Town stop 1 in Everlook (next step)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 60.9,
+      "y": 37.6,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [],
+   "verified": false
+  },
+  {
+   "id": "h4060:winterspring:a3783",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, Everlook (level ~54.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Umi Rumplesnicker (60.9, 37.6): accept Are We There, Yeti?."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gregor Greystone (61.4, 39.0): accept The Everlook Report, Duke Nicholas Zverenhoff. Both letters go to the Plaguelands later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 60.88,
+      "y": 37.62,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 3783,
+     "label": "Are We There, Yeti?"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 61.35,
+      "y": 38.97,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6029,
+     "label": "The Everlook Report"
+    },
+    {
+     "type": "accept",
+     "questId": 6030,
+     "label": "Duke Nicholas Zverenhoff"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3783",
+     "label": "Wowhead quest 3783 (Are We There, Yeti?)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6029",
+     "label": "Wowhead quest 6029 (The Everlook Report)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6030",
+     "label": "Wowhead quest 6030 (Duke Nicholas Zverenhoff)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "horde-40-60-08-hyjal-to-60:raging",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 1, the owlbeasts north of Everlook (55-61, 28-34), level ~54.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Half of Wild Guardians: 15 Raging Owlbeasts (54-56), 55-61, 28-34. Ursius (56, elite bear) walks near 61, 33: go around him. Leave at level 54.26 (about 40 kills on Raging Owlbeasts, 54-56). Spawn points: 21. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 58,
+      "y": 31,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 54,
+     "label": "Leave at level 54.26. Kill Raging Owlbeast until then; skip it if you are already there.",
+     "mobId": 7451,
+     "mobName": "Raging Owlbeast",
+     "mobLevel": 55,
+     "extra": 45411
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "h4060:winterspring:c3783",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 2, the yetis around Everlook (58-70, 32-45), level ~54.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Are We There, Yeti?: 10 Thick Yeti Furs from Ice Thistle Yetis (55-56), 58-70, 32-45. Leave the Matriarchs and Patriarchs (56-58) for later. Leave at level 54.36 (about 40 kills on Shardtooth Maulers, 54-56). Spawn points: 55. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 63,
+      "y": 38,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 3783,
+     "label": "Are We There, Yeti?"
+    },
+    {
+     "type": "xp",
+     "level": 54,
+     "label": "Leave at level 54.36. Kill Shardtooth Mauler until then; skip it if you are already there.",
+     "mobId": 7443,
+     "mobName": "Shardtooth Mauler",
+     "mobLevel": 55,
+     "extra": 61961
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3783",
+     "label": "Wowhead quest 3783 (Are We There, Yeti?)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 35
+  },
+  {
+   "id": "h4060:winterspring:t3783",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, Everlook (level ~54.4):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Umi Rumplesnicker (60.9, 37.6): turn in Are We There, Yeti?. Leave the next Yeti quest for a later visit. Ride west on the road."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 60.88,
+      "y": 37.62,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 3783,
+     "label": "Are We There, Yeti?"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=3783",
+     "label": "Wowhead quest 3783 (Are We There, Yeti?)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:winterspring:c4521",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, the road west of Everlook (33-52, 35-45), level ~54.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Wild Guardians: 15 Ragged Owlbeasts (53-55), and the Raging ones if any are missing. Leave at level 54.51 (about 40 kills on Rogue Ice Thistle yetis, 53-55). Spawn points: 31. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 43,
+      "y": 40,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4521,
+     "label": "Wild Guardians"
+    },
+    {
+     "type": "xp",
+     "level": 54,
+     "label": "Leave at level 54.51. Kill Rogue Ice Thistle until then; skip it if you are already there.",
+     "mobId": 7457,
+     "mobName": "Rogue Ice Thistle",
+     "mobLevel": 54,
+     "extra": 88601
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4521",
+     "label": "Wowhead quest 4521 (Wild Guardians)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 35
+  },
+  {
+   "id": "h4060:felwood:t5084",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, the cauldron of Felpaw Village (level ~54.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ride through Timbermaw Hold into Felwood. Deadwood furbolgs 53-55 stand around the cauldron."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Deadwood Cauldron (60.2, 5.8): turn in Falling to Corruption. Accept Mystery Goo. Ride back through the tunnel to Donova."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 64.8,
+      "y": 8.1,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 60.2,
+      "y": 5.84,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5084,
+     "label": "Falling to Corruption"
+    },
+    {
+     "type": "accept",
+     "questId": 5085,
+     "label": "Mystery Goo"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5084",
+     "label": "Wowhead quest 5084 (Falling to Corruption)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5085",
+     "label": "Wowhead quest 5085 (Mystery Goo)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "h4060:winterspring:t5085",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 4, the hot springs of Winterspring (level ~54.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Donova Snowden (31.3, 45.2): turn in Mystery Goo. Accept Toxic Horrors. Ride back into Felwood."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 31.27,
+      "y": 45.16,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5085,
+     "label": "Mystery Goo"
+    },
+    {
+     "type": "accept",
+     "questId": 5086,
+     "label": "Toxic Horrors"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5085",
+     "label": "Wowhead quest 5085 (Mystery Goo)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5086",
+     "label": "Wowhead quest 5086 (Toxic Horrors)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:winterspring:c5086",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 4, Irontree Cavern and the woods in front of it (47-53, 19-29), level ~54.6:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Toxic Horrors: 3 Toxic Horror Droplets from Toxic Horrors (53-54), 49, 26. Leave at level 54.63 (about 40 kills on Irontree Stompers, 52-53). Spawn points: 26. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 49.1,
+      "y": 26.5,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5086,
+     "label": "Toxic Horrors"
+    },
+    {
+     "type": "xp",
+     "level": 54,
+     "label": "Leave at level 54.63. Kill Irontree Stomper until then; skip it if you are already there.",
+     "mobId": 7139,
+     "mobName": "Irontree Stomper",
+     "mobLevel": 53,
+     "extra": 109806
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5086",
+     "label": "Wowhead quest 5086 (Toxic Horrors)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 35
+  },
+  {
+   "id": "h4060:winterspring:t5086",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 5, the hot springs of Winterspring (level ~54.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Donova Snowden (31.3, 45.2): turn in Toxic Horrors. Leave Winterfall Runners: it is the optional step after this one. Hearth to Everlook."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 31.27,
+      "y": 45.16,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5086,
+     "label": "Toxic Horrors"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5086",
+     "label": "Wowhead quest 5086 (Toxic Horrors)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "h4060:winterspring:t5087",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, with help: Winterfall Runners. Runners (57) walk in a group between Felwood and Winterfall Village, and one stands by the cauldron in Felpaw Village."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Donova Snowden (31.3, 45.2): accept Winterfall Runners."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Winterfall Runners: take the crate. One runner stands at 60.2, 5.8 in Felwood."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Donova Snowden (31.3, 45.2): turn in Winterfall Runners."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 31.27,
+      "y": 45.16,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5087,
+     "label": "Winterfall Runners"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 60.2,
+      "y": 5.8,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5087,
+     "label": "Winterfall Runners"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 31.27,
+      "y": 45.16,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5087,
+     "label": "Winterfall Runners"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5087",
+     "label": "Wowhead quest 5087 (Winterfall Runners)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 25
+  },
+  {
+   "id": "horde-40-60-08-hyjal-to-60:fly-bloodvenom",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 6, Everlook (level ~54.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Yugrek (60.5, 36.3): fly to Bloodvenom Post."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 60.47,
+      "y": 36.3,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Bloodvenom Post",
+     "place": "Bloodvenom Post"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:felwood:t4521",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 7, Bloodvenom Post (level ~54.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Trull Failbane (34.7, 52.8): turn in Wild Guardians. Leave the second Wild Guardians (57-58)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Brakkar (34.4, 54.0): fly to Orgrimmar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.73,
+      "y": 52.79,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4521,
+     "label": "Wild Guardians"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.44,
+      "y": 53.96,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Orgrimmar",
+     "place": "Orgrimmar"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4521",
+     "label": "Wowhead quest 4521 (Wild Guardians)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 import { GAINED_QUESTS, OLD_QUEST_STEPS, REBUILT_AT } from "../data/routeRebuild";
 import { GAINED_QUESTS_40_50, OLD_QUEST_STEPS_40_50, REBUILT_40_50_AT } from "../data/routeRebuild4050";
 import { GAINED_QUESTS_50_54, OLD_QUEST_STEPS_50_54, REBUILT_50_54_AT } from "../data/routeRebuild5054";
+import { GAINED_QUESTS_54_57, OLD_QUEST_STEPS_54_57, REBUILT_54_57_AT } from "../data/routeRebuild5457";
 import type { Guide, Profile, Step } from "../data/schema";
 import { isQuestExcluded, lookupQuest, type QuestLookup } from "../state/questAvailability";
 import { matchesFilter } from "../state/visibility";
@@ -22,6 +23,7 @@ const REBUILDS: readonly Rebuild[] = [
   { at: REBUILT_AT, gained: GAINED_QUESTS, oldSteps: OLD_QUEST_STEPS },
   { at: REBUILT_40_50_AT, gained: GAINED_QUESTS_40_50, oldSteps: OLD_QUEST_STEPS_40_50 },
   { at: REBUILT_50_54_AT, gained: GAINED_QUESTS_50_54, oldSteps: OLD_QUEST_STEPS_50_54 },
+  { at: REBUILT_54_57_AT, gained: GAINED_QUESTS_54_57, oldSteps: OLD_QUEST_STEPS_54_57 },
 ];
 
 const rebuildOf = (stepId: string): Rebuild | undefined => REBUILDS.find((r) => r.gained[stepId]);
@@ -46,7 +48,7 @@ function hasNewQuest(step: Step, profile: Profile, quests: QuestLookup, rebuild:
 }
 
 /**
- * Take back ticks from before a rebuild (1-40, 40-50, 50-54) where the step has since gained a quest the player never
+ * Take back ticks from before a rebuild (1-40, 40-50, 50-54, 54-57) where the step has since gained a quest the player never
  * saw, so hide-completed does not swallow it. Only in the guide the player is in, never behind their
  * level, and never ticks made in bulk. A tick made after the rebuild is newer, so this never undoes it.
  */

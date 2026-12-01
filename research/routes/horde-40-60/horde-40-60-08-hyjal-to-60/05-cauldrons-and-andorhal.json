@@ -1,0 +1,846 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-08-hyjal-to-60",
+ "title": "The last cauldrons and Andorhal",
+ "steps": [
+  {
+   "id": "horde-40-60-08-hyjal-to-60:bulwark-2",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 20, the Bulwark (level ~55.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mickey Levine (83.3, 72.3): turn in A Plague Upon Thee. Accept A Plague Upon Thee."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Argent Officer Garush (83.2, 68.5): accept A Cousin Abroad. The cousin is in Mount Hyjal."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shadow Priestess Vandis (83.0, 71.9): turn in Return to the Bulwark. Accept Target: Gahrron's Withering. Train your level 56 spells in Undercity before you ride out, if you have just reached 56."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.29,
+      "y": 72.34,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5901,
+     "label": "A Plague Upon Thee"
+    },
+    {
+     "type": "accept",
+     "questId": 5902,
+     "label": "A Plague Upon Thee"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.19,
+      "y": 68.45,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97319,
+     "label": "A Cousin Abroad"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.04,
+      "y": 71.91,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5234,
+     "label": "Return to the Bulwark"
+    },
+    {
+     "type": "accept",
+     "questId": 5235,
+     "label": "Target: Gahrron's Withering"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5901",
+     "label": "Wowhead quest 5901 (A Plague Upon Thee)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5902",
+     "label": "Wowhead quest 5902 (A Plague Upon Thee)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97319",
+     "label": "Wowhead quest 97319 (A Cousin Abroad)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5234",
+     "label": "Wowhead quest 5234 (Return to the Bulwark)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5235",
+     "label": "Wowhead quest 5235 (Target: Gahrron's Withering)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:western-plaguelands:t5902",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 14, Northridge Lumber Mill and the Scarlet camps (44-58, 24-42), level ~55.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Termite Barrel (48.3, 32.0): turn in A Plague Upon Thee. Accept A Plague Upon Thee. In the middle of the mill. Scarlet Lumberjacks 54-56 around it."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kirsta Deepshadow (51.9, 28.1): accept Unfinished Business."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Unfinished Business, first part: 2 Scarlet Magi (55-56) and 2 Knights (54-55) here, 47-58, 33-42; 2 Hunters (52-53) and 2 Medics (52-54) in the camp to the south-west, 40-41, 52, where you burned the tent. Leave at level 55.84 (about 40 kills on Scarlet Lumberjacks, 54-56). Spawn points: 25. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kirsta Deepshadow (51.9, 28.1): turn in Unfinished Business. Accept Unfinished Business."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Unfinished Business, second part: Huntsman Radley (56) at 57.8, 36.1 and Cavalier Durgen (57) at 55.2, 23.6. Pull their guards away first."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kirsta Deepshadow (51.9, 28.1): turn in Unfinished Business. Leave the third part: it goes into Hearthglen."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 48.34,
+      "y": 31.99,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5902,
+     "label": "A Plague Upon Thee"
+    },
+    {
+     "type": "accept",
+     "questId": 6390,
+     "label": "A Plague Upon Thee"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 51.92,
+      "y": 28.06,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6004,
+     "label": "Unfinished Business"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 50,
+      "y": 40,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6004,
+     "label": "Unfinished Business"
+    },
+    {
+     "type": "xp",
+     "level": 55,
+     "label": "Leave at level 55.84. Kill Scarlet Lumberjack until then; skip it if you are already there.",
+     "mobId": 1884,
+     "mobName": "Scarlet Lumberjack",
+     "mobLevel": 55,
+     "extra": 152058
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 51.92,
+      "y": 28.06,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6004,
+     "label": "Unfinished Business"
+    },
+    {
+     "type": "accept",
+     "questId": 6023,
+     "label": "Unfinished Business"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 57.8,
+      "y": 36.1,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 6023,
+     "label": "Unfinished Business"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 51.92,
+      "y": 28.06,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6023,
+     "label": "Unfinished Business"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5902",
+     "label": "Wowhead quest 5902 (A Plague Upon Thee)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6390",
+     "label": "Wowhead quest 6390 (A Plague Upon Thee)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6004",
+     "label": "Wowhead quest 6004 (Unfinished Business)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6023",
+     "label": "Wowhead quest 6023 (Unfinished Business)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 60
+  },
+  {
+   "id": "h4060:western-plaguelands:t5152",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 21, Sorrow Hill (level ~55.9):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Marlene Redpath (49.2, 78.6): turn in Auntie Marlene. Accept A Strange Historian."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Strange Historian: take the ring at Joseph Redpath's monument in the graveyard."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 49.17,
+      "y": 78.57,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5152,
+     "label": "Auntie Marlene"
+    },
+    {
+     "type": "accept",
+     "questId": 5153,
+     "label": "A Strange Historian"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 49.7,
+      "y": 76.76,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5153,
+     "label": "A Strange Historian"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5152",
+     "label": "Wowhead quest 5152 (Auntie Marlene)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5153",
+     "label": "Wowhead quest 5153 (A Strange Historian)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "horde-40-60-08-hyjal-to-60:gahrron",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 15, Gahrron's Withering (62-65, 56-61), level ~55.9:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The wraiths of Gahrron's Withering: Wailing Deaths (56-57) and Hungering Wraiths (56-58), 62-65, 56-61. Leave at level 56.00 (about 40 kills on Wailing Deaths, 56-57). Spawn points: 21. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Target: Gahrron's Withering: Cauldron Lord Soulwrath (58) at 62.2, 59.1, after the wraiths near him."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Scourge Cauldron (62.5, 58.5): turn in Target: Gahrron's Withering. Accept Return to the Bulwark."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 63.5,
+      "y": 58,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 56,
+     "label": "Leave at level 56.00. Kill Wailing Death until then; skip it if you are already there.",
+     "mobId": 1804,
+     "mobName": "Wailing Death",
+     "mobLevel": 57,
+     "extra": 726
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 62.18,
+      "y": 59.06,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5235,
+     "label": "Target: Gahrron's Withering"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 62.54,
+      "y": 58.47,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5235,
+     "label": "Target: Gahrron's Withering"
+    },
+    {
+     "type": "accept",
+     "questId": 5236,
+     "label": "Return to the Bulwark"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5235",
+     "label": "Wowhead quest 5235 (Target: Gahrron's Withering)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5236",
+     "label": "Wowhead quest 5236 (Return to the Bulwark)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 35
+  },
+  {
+   "id": "h4060:western-plaguelands:a5098",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 16, Andorhal (39-50, 62-74), level ~56.0:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chromie (39.5, 66.8): turn in A Strange Historian. Accept The Annals of Darrowshire, A Matter of Time. Upstairs in the inn. Elite Skeletal Warlords (56-57) walk the streets, and Araj (61, elite) stands in the middle: stay at the edges."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Matter of Time: use the displacer near the silos and kill 10 Temporal Parasites (55-57), 46-50, 62-69."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Annals of Darrowshire: search the Musty Tomes in the town hall, 43.6, 70.0. The right one has an even, unburnt look."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chromie (39.5, 66.8): turn in A Matter of Time, The Annals of Darrowshire. Accept Counting Out Time. Leave Brother Carlin."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Counting Out Time: 5 Andorhal Watches from lockboxes in the ruins, 40-46, 66-74."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Chromie (39.5, 66.8): turn in Counting Out Time."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 39.46,
+      "y": 66.76,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5153,
+     "label": "A Strange Historian"
+    },
+    {
+     "type": "accept",
+     "questId": 5154,
+     "label": "The Annals of Darrowshire"
+    },
+    {
+     "type": "accept",
+     "questId": 4971,
+     "label": "A Matter of Time"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 47.5,
+      "y": 65,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4971,
+     "label": "A Matter of Time"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 43.6,
+      "y": 69.97,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5154,
+     "label": "The Annals of Darrowshire"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 39.46,
+      "y": 66.76,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4971,
+     "label": "A Matter of Time"
+    },
+    {
+     "type": "turnin",
+     "questId": 5154,
+     "label": "The Annals of Darrowshire"
+    },
+    {
+     "type": "accept",
+     "questId": 4972,
+     "label": "Counting Out Time"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 42,
+      "y": 70,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 4972,
+     "label": "Counting Out Time"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1422,
+      "x": 39.46,
+      "y": 66.76,
+      "zone": "Western Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 4972,
+     "label": "Counting Out Time"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5153",
+     "label": "Wowhead quest 5153 (A Strange Historian)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5154",
+     "label": "Wowhead quest 5154 (The Annals of Darrowshire)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4971",
+     "label": "Wowhead quest 4971 (A Matter of Time)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4972",
+     "label": "Wowhead quest 4972 (Counting Out Time)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "horde-40-60-08-hyjal-to-60:bulwark-3",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 22, the Bulwark (level ~56.2):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Mickey Levine (83.3, 72.3): turn in A Plague Upon Thee."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Shadow Priestess Vandis (83.0, 71.9): turn in Return to the Bulwark."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Derrington (83.1, 68.9): accept Mission Accomplished!."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "High Executor Derrington (83.1, 68.9): turn in Mission Accomplished!. Hearth to Everlook."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.29,
+      "y": 72.34,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6390,
+     "label": "A Plague Upon Thee"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.04,
+      "y": 71.91,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5236,
+     "label": "Return to the Bulwark"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.13,
+      "y": 68.94,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5238,
+     "label": "Mission Accomplished!"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1420,
+      "x": 83.13,
+      "y": 68.94,
+      "zone": "Tirisfal Glades",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5238,
+     "label": "Mission Accomplished!"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6390",
+     "label": "Wowhead quest 6390 (A Plague Upon Thee)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5236",
+     "label": "Wowhead quest 5236 (Return to the Bulwark)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5238",
+     "label": "Wowhead quest 5238 (Mission Accomplished!)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  }
+ ]
+}

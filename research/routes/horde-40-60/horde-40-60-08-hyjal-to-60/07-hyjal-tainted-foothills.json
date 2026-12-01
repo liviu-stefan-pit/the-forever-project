@@ -1,0 +1,1365 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-08-hyjal-to-60",
+ "title": "Mount Hyjal: the Tainted Foothills",
+ "steps": [
+  {
+   "id": "h4060:mount-hyjal:a96830",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 25, the road into the Tainted Foothills (level ~56.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thark Gorax (79.9, 70.7): turn in A Cousin Abroad. Accept Farsight Guided. Carry it: it ends in the far west."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 79.94,
+      "y": 70.69,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97319,
+     "label": "A Cousin Abroad"
+    },
+    {
+     "type": "accept",
+     "questId": 96830,
+     "label": "Farsight Guided"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=97319",
+     "label": "Wowhead quest 97319 (A Cousin Abroad)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96830",
+     "label": "Wowhead quest 96830 (Farsight Guided)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:mount-hyjal:a95568",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 26, the cave of Ketharas (level ~56.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Loose Cog (75.3, 77.4): accept One Person's Trash. On the way. Pick up the cog."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ketharas (73.3, 81.9): accept Seeds for a New Season, Hope for Hatchlings."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 75.27,
+      "y": 77.38,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 94479,
+     "label": "One Person's Trash"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 73.34,
+      "y": 81.88,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 95568,
+     "label": "Seeds for a New Season"
+    },
+    {
+     "type": "accept",
+     "questId": 95569,
+     "label": "Hope for Hatchlings"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94479",
+     "label": "Wowhead quest 94479 (One Person's Trash)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95568",
+     "label": "Wowhead quest 95568 (Seeds for a New Season)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95569",
+     "label": "Wowhead quest 95569 (Hope for Hatchlings)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:mount-hyjal:c95569",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 19, the woods around the cave (67-83, 69-82), level ~56.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Seeds for a New Season: 10 Untainted Seeds from the ground, 72-86, 68-78."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hope for Hatchlings: 12 Hyjal Owl Eggs, 67-83, 70-82. Tainted Hyjal Owls (55) around them."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 76,
+      "y": 73,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95568,
+     "label": "Seeds for a New Season"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 75,
+      "y": 76,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95569,
+     "label": "Hope for Hatchlings"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95568",
+     "label": "Wowhead quest 95568 (Seeds for a New Season)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95569",
+     "label": "Wowhead quest 95569 (Hope for Hatchlings)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "h4060:mount-hyjal:t95568",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 27, the cave of Ketharas (level ~56.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ketharas (73.3, 81.9): turn in Seeds for a New Season, Hope for Hatchlings, One Person's Trash. Accept Violence Into Verdure, The Bounty of Nature, Woods Workshop. Ride west."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 73.34,
+      "y": 81.88,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95568,
+     "label": "Seeds for a New Season"
+    },
+    {
+     "type": "turnin",
+     "questId": 95569,
+     "label": "Hope for Hatchlings"
+    },
+    {
+     "type": "turnin",
+     "questId": 94479,
+     "label": "One Person's Trash"
+    },
+    {
+     "type": "accept",
+     "questId": 93747,
+     "label": "Violence Into Verdure"
+    },
+    {
+     "type": "accept",
+     "questId": 93759,
+     "label": "The Bounty of Nature"
+    },
+    {
+     "type": "accept",
+     "questId": 96796,
+     "label": "Woods Workshop"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95568",
+     "label": "Wowhead quest 95568 (Seeds for a New Season)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95569",
+     "label": "Wowhead quest 95569 (Hope for Hatchlings)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=94479",
+     "label": "Wowhead quest 94479 (One Person's Trash)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93747",
+     "label": "Wowhead quest 93747 (Violence Into Verdure)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93759",
+     "label": "Wowhead quest 93759 (The Bounty of Nature)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96796",
+     "label": "Wowhead quest 96796 (Woods Workshop)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:mount-hyjal:t96796",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 28, Kaylaena's workshop (level ~56.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kaylaena Springwhisper (60.1, 61.2): turn in Woods Workshop. Accept Kindling, Kinda, Premiere Parts. Ghansurok (61, elite chimaera) flies south of the workshop. Premiere Parts ends in Everlook, by the flight path."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 60.1,
+      "y": 61.18,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96796,
+     "label": "Woods Workshop"
+    },
+    {
+     "type": "accept",
+     "questId": 92594,
+     "label": "Kindling, Kinda"
+    },
+    {
+     "type": "accept",
+     "questId": 92008,
+     "label": "Premiere Parts"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=96796",
+     "label": "Wowhead quest 96796 (Woods Workshop)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92594",
+     "label": "Wowhead quest 92594 (Kindling, Kinda)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92008",
+     "label": "Wowhead quest 92008 (Premiere Parts)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "h4060:mount-hyjal:a91754",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 29, the ancients' outpost (level ~56.5):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bluebell (55.0, 82.8): take the flight path. It connects to Everlook."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hyacinth (54.0, 84.4): accept Rub Some Dirt In It, Leaves to Ligatures."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 55.01,
+      "y": 82.75,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Tainted Foothills flight path from Bluebell",
+     "place": "Tainted Foothills"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 54.05,
+      "y": 84.39,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 91754,
+     "label": "Rub Some Dirt In It"
+    },
+    {
+     "type": "accept",
+     "questId": 91755,
+     "label": "Leaves to Ligatures"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91754",
+     "label": "Wowhead quest 91754 (Rub Some Dirt In It)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91755",
+     "label": "Wowhead quest 91755 (Leaves to Ligatures)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:mount-hyjal:c91755",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 20, the fields of the foothills (54-74, 68-89), level ~56.5:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rub Some Dirt In It: 6 samples of Untainted Soil, 54-69, 80-89."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leaves to Ligatures: 12 Verdant Leaves from Tainted Shrubbery (55-56), 58-72, 68-78."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kindling, Kinda: 15 Tainted Shrubbery. Sunderbark (56, elite) walks in the middle of the field and Celastrus (57, elite) in its east: go around both."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Bounty of Nature: 2 Venison Cuts from Hyjal Stags (56-57) and 6 Scarlet Dart Tubers, 59-74, 69-82. Leave at level 56.65 (about 40 kills on Hyjal Stags and Hyjal Bears, 56-57). Spawn points: 486. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Violence Into Verdure: plant the Enchanted Seeds at the ruined ballista, catapult and flying machine, marked on your map."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bluebell (55.0, 82.8): fly to Everlook."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 58,
+      "y": 84,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91754,
+     "label": "Rub Some Dirt In It"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 62,
+      "y": 75,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91755,
+     "label": "Leaves to Ligatures"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 64,
+      "y": 73,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92594,
+     "label": "Kindling, Kinda"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 66,
+      "y": 78,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93759,
+     "label": "The Bounty of Nature"
+    },
+    {
+     "type": "xp",
+     "level": 56,
+     "label": "Leave at level 56.65. Kill Hyjal Stag until then; skip it if you are already there.",
+     "mobId": 248041,
+     "mobName": "Hyjal Stag",
+     "mobLevel": 57,
+     "extra": 122607
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 66,
+      "y": 75,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 93747,
+     "label": "Violence Into Verdure"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 55.01,
+      "y": 82.75,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to Everlook",
+     "place": "Everlook"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91754",
+     "label": "Wowhead quest 91754 (Rub Some Dirt In It)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91755",
+     "label": "Wowhead quest 91755 (Leaves to Ligatures)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92594",
+     "label": "Wowhead quest 92594 (Kindling, Kinda)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93759",
+     "label": "Wowhead quest 93759 (The Bounty of Nature)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93747",
+     "label": "Wowhead quest 93747 (Violence Into Verdure)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:mount-hyjal:t92008",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 30, Everlook, and straight back (level ~56.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nami (61.3, 36.9): turn in Premiere Parts. Accept Crate Expectations. The crate is fragile and on a timer: ride around every mob on the way to the workshop."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Yugrek (60.5, 36.3): fly to the Tainted Foothills at once."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 61.33,
+      "y": 36.92,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92008,
+     "label": "Premiere Parts"
+    },
+    {
+     "type": "accept",
+     "questId": 92009,
+     "label": "Crate Expectations"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1452,
+      "x": 60.47,
+      "y": 36.3,
+      "zone": "Winterspring",
+      "exact": true
+     }
+    },
+    {
+     "type": "fly",
+     "label": "Fly to the Tainted Foothills",
+     "place": "Tainted Foothills"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92008",
+     "label": "Wowhead quest 92008 (Premiere Parts)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92009",
+     "label": "Wowhead quest 92009 (Crate Expectations)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:mount-hyjal:t92594",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 31, Kaylaena's workshop (level ~56.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kaylaena Springwhisper (60.1, 61.2): turn in Kindling, Kinda, Crate Expectations. Leave Rubble Rummage (58-59 demons). Ride east to the cave."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 60.1,
+      "y": 61.18,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92594,
+     "label": "Kindling, Kinda"
+    },
+    {
+     "type": "turnin",
+     "questId": 92009,
+     "label": "Crate Expectations"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92594",
+     "label": "Wowhead quest 92594 (Kindling, Kinda)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92009",
+     "label": "Wowhead quest 92009 (Crate Expectations)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:mount-hyjal:t93759",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 32, the cave of Ketharas (level ~56.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ketharas (73.3, 81.9): turn in Violence Into Verdure, The Bounty of Nature. Accept Rites of Respect."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Rites of Respect: bury the remains at the shrine next to the cave."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ketharas (73.3, 81.9): turn in Rites of Respect. Accept Ancient Allies. Ride west to the outpost."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 73.34,
+      "y": 81.88,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 93747,
+     "label": "Violence Into Verdure"
+    },
+    {
+     "type": "turnin",
+     "questId": 93759,
+     "label": "The Bounty of Nature"
+    },
+    {
+     "type": "accept",
+     "questId": 95611,
+     "label": "Rites of Respect"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 73.3,
+      "y": 81.9,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 95611,
+     "label": "Rites of Respect"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 73.34,
+      "y": 81.88,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 95611,
+     "label": "Rites of Respect"
+    },
+    {
+     "type": "accept",
+     "questId": 90487,
+     "label": "Ancient Allies"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93747",
+     "label": "Wowhead quest 93747 (Violence Into Verdure)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=93759",
+     "label": "Wowhead quest 93759 (The Bounty of Nature)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95611",
+     "label": "Wowhead quest 95611 (Rites of Respect)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=90487",
+     "label": "Wowhead quest 90487 (Ancient Allies)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:mount-hyjal:t91754",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 33, the ancients' outpost (level ~56.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Hyacinth (54.0, 84.4): turn in Rub Some Dirt In It, Leaves to Ligatures. Accept Bark Bite."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Bark Bite: use the poultice on Fraxinus, a few steps west."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fraxinus (53.4, 84.3): turn in Bark Bite, Ancient Allies. Accept Fine Feathered Friend."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 54.05,
+      "y": 84.39,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91754,
+     "label": "Rub Some Dirt In It"
+    },
+    {
+     "type": "turnin",
+     "questId": 91755,
+     "label": "Leaves to Ligatures"
+    },
+    {
+     "type": "accept",
+     "questId": 91770,
+     "label": "Bark Bite"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 53.4,
+      "y": 84.33,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91770,
+     "label": "Bark Bite"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 53.4,
+      "y": 84.33,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91770,
+     "label": "Bark Bite"
+    },
+    {
+     "type": "turnin",
+     "questId": 90487,
+     "label": "Ancient Allies"
+    },
+    {
+     "type": "accept",
+     "questId": 95766,
+     "label": "Fine Feathered Friend"
+    }
+   ],
+   "conditions": [],
+   "elite": [
+    {
+     "name": "Fraxinus",
+     "groupSize": 3,
+     "tips": [
+      {
+       "kind": "elite",
+       "text": "Fraxinus on Bark Bite hits hard for a solo player. Bring two partners, clear the path, and save a defensive for the enrage window.",
+       "roles": [
+        "dps"
+       ],
+       "sources": [
+        {
+         "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+         "label": "github.com"
+        },
+        {
+         "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+         "label": "QuestieDB data/Forever (GPL-3.0)"
+        }
+       ],
+       "verified": false
+      },
+      {
+       "kind": "elite",
+       "text": "Face Fraxinus away from the group and do not turn him during the bite.",
+       "roles": [
+        "tank"
+       ],
+       "classes": [
+        "Warrior",
+        "Paladin",
+        "Druid"
+       ],
+       "sources": [
+        {
+         "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+         "label": "github.com"
+        },
+        {
+         "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+         "label": "QuestieDB data/Forever (GPL-3.0)"
+        }
+       ],
+       "verified": false
+      }
+     ],
+     "sources": [
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+       "label": "github.com"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false,
+     "npcId": 248366
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91754",
+     "label": "Wowhead quest 91754 (Rub Some Dirt In It)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91755",
+     "label": "Wowhead quest 91755 (Leaves to Ligatures)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91770",
+     "label": "Wowhead quest 91770 (Bark Bite)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=90487",
+     "label": "Wowhead quest 90487 (Ancient Allies)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=95766",
+     "label": "Wowhead quest 95766 (Fine Feathered Friend)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "h4060:mount-hyjal:t92959",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, with help: The Dying Ancients and Celastrus the Bitter, the two elite trees of the field (56 and 57)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fraxinus (53.4, 84.3): accept The Dying Ancients."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thylaen (54.8, 84.6): accept Celastrus the Bitter."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The Dying Ancients: kill Sunderbark (56, elite), 60-66, 70-82, and plant the seed. Celastrus the Bitter (57, elite): 63-69, 69-80."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Fraxinus (53.4, 84.3): turn in The Dying Ancients."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thylaen (54.8, 84.6): turn in Celastrus the Bitter."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 53.4,
+      "y": 84.33,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92959,
+     "label": "The Dying Ancients"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 54.83,
+      "y": 84.56,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 91923,
+     "label": "Celastrus the Bitter"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 63,
+      "y": 76,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 92959,
+     "label": "The Dying Ancients"
+    },
+    {
+     "type": "complete",
+     "questId": 91923,
+     "label": "Celastrus the Bitter"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 53.4,
+      "y": 84.33,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92959,
+     "label": "The Dying Ancients"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 54.83,
+      "y": 84.56,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91923,
+     "label": "Celastrus the Bitter"
+    }
+   ],
+   "conditions": [],
+   "elite": [
+    {
+     "name": "Celastrus the Bitter",
+     "groupSize": 3,
+     "tips": [
+      {
+       "kind": "elite",
+       "text": "Celastrus the Bitter is a demon elite. Clear the camp, then burn cooldowns on the pull with two other players.",
+       "roles": [
+        "dps"
+       ],
+       "sources": [
+        {
+         "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+         "label": "github.com"
+        },
+        {
+         "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+         "label": "QuestieDB data/Forever (GPL-3.0)"
+        }
+       ],
+       "verified": false
+      },
+      {
+       "kind": "elite",
+       "text": "Hold Celastrus in place and let the healer stabilize before the group commits damage.",
+       "roles": [
+        "tank"
+       ],
+       "classes": [
+        "Warrior",
+        "Paladin",
+        "Druid"
+       ],
+       "sources": [
+        {
+         "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+         "label": "github.com"
+        },
+        {
+         "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+         "label": "QuestieDB data/Forever (GPL-3.0)"
+        }
+       ],
+       "verified": false
+      }
+     ],
+     "sources": [
+      {
+       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+       "label": "github.com"
+      },
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=92959",
+     "label": "Wowhead quest 92959 (The Dying Ancients)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91923",
+     "label": "Wowhead quest 91923 (Celastrus the Bitter)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  }
+ ]
+}

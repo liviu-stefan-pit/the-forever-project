@@ -1,10 +1,10 @@
 {
  "schema": "project-forever/route-segment",
- "pack": "horde-40-60-08-hyjal-to-60",
- "title": "Hyjal: Taste of Ash",
+ "pack": "horde-40-60-09-wrapup",
+ "title": "Hyjal: Blademaster's Bonfires",
  "steps": [
   {
-   "id": "h4060:mount-hyjal:a95318",
+   "id": "h4060:mount-hyjal:a96959",
    "tags": {
     "forever": true
    },
@@ -12,7 +12,7 @@
     {
      "segments": [
       {
-       "t": "Accept: Taste of Ash"
+       "t": "Accept: Blademaster's Bonfires"
       }
      ]
     }
@@ -22,16 +22,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 48.6,
-      "y": 73.5,
+      "x": 49.3,
+      "y": 32.6,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 95318,
-     "label": "Taste of Ash"
+     "questId": 96959,
+     "label": "Blademaster's Bonfires"
     }
    ],
    "conditions": [],
@@ -49,7 +49,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:c95318",
+   "id": "h4060:mount-hyjal:t96959",
    "tags": {
     "forever": true
    },
@@ -57,7 +57,7 @@
     {
      "segments": [
       {
-       "t": "Complete: Taste of Ash"
+       "t": "Turn in: Blademaster's Bonfires"
       }
      ]
     }
@@ -67,31 +67,208 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 45.6,
-      "y": 74.8,
+      "x": 49.3,
+      "y": 32.6,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
-     "type": "complete",
-     "questId": 95318,
-     "objective": 1,
-     "label": "Ashen Acolyte"
+     "type": "turnin",
+     "questId": 96959,
+     "label": "Blademaster's Bonfires"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
     },
     {
-     "type": "mob",
-     "name": "Ashen Acolyte",
-     "npcIds": [
-      260422
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a96983",
+   "tags": {
+    "forever": true,
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Yashiro's Windwalk"
+      }
      ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 49.3,
+      "y": 32.6,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96983,
+     "label": "Yashiro's Windwalk"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t96983",
+   "tags": {
+    "forever": true,
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Yashiro's Windwalk"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 49.3,
+      "y": 32.6,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96983,
+     "label": "Yashiro's Windwalk"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a92960",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Siphoned Ephemeral Essence"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 43.8,
+      "y": 32.2,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92960,
+     "label": "Siphoned Ephemeral Essence"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:c92960",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete: Siphoned Ephemeral Essence"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 57.4,
+      "y": 37.6,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "collect",
+     "itemId": 271220,
+     "count": 1,
+     "questId": 92960,
+     "objective": 1,
+     "label": "Ephemeral Essence"
     }
    ],
    "conditions": [],
    "tips": [
     {
      "kind": "speed",
-     "text": "Ashen Acolyte (level 56-57) spawns are densest around 45.6, 74.8 (164 spawn points). Start there and loop outward.",
+     "text": "Defiling Hound (level 58-59) spawns are densest around 57.4, 37.6. Start there and loop outward.",
      "sources": [
       {
        "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
@@ -105,16 +282,16 @@
     {
      "kind": "mobArea",
      "npcIds": [
-      260422
+      249230
      ],
-     "name": "Ashen Acolyte",
+     "name": "Defiling Hound",
      "mapId": 2482,
      "zone": "Mount Hyjal",
      "center": {
-      "x": 45.6,
-      "y": 74.8
+      "x": 57.4,
+      "y": 37.6
      },
-     "radius": 6.1,
+     "radius": 8.8,
      "sources": [
       {
        "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
@@ -138,7 +315,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t95318",
+   "id": "h4060:mount-hyjal:t92960",
    "tags": {
     "forever": true
    },
@@ -146,7 +323,7 @@
     {
      "segments": [
       {
-       "t": "Turn in: Taste of Ash"
+       "t": "Turn in: Siphoned Ephemeral Essence"
       }
      ]
     }
@@ -156,16 +333,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 48.6,
-      "y": 73.5,
+      "x": 43.8,
+      "y": 32.2,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 95318,
-     "label": "Taste of Ash"
+     "questId": 92960,
+     "label": "Siphoned Ephemeral Essence"
     }
    ],
    "conditions": [],
@@ -183,15 +360,16 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a95319",
+   "id": "h4060:mount-hyjal:a96003",
    "tags": {
-    "forever": true
+    "forever": true,
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Accept: Crystalline Collection"
+       "t": "Accept: Drawing Down the Malevolent"
       }
      ]
     }
@@ -201,16 +379,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 48.6,
-      "y": 73.5,
+      "x": 43.8,
+      "y": 32.2,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 95319,
-     "label": "Crystalline Collection"
+     "questId": 96003,
+     "label": "Drawing Down the Malevolent"
     }
    ],
    "conditions": [],
@@ -228,689 +406,55 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:c95319",
+   "id": "h4060:mount-hyjal:c96003",
    "tags": {
-    "forever": true
+    "forever": true,
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Complete: Crystalline Collection"
+       "t": "Complete: Drawing Down the Malevolent"
       }
      ]
     }
    ],
    "actions": [
     {
-     "type": "collect",
-     "itemId": 274412,
-     "count": 1,
-     "questId": 95319,
-     "objective": 1,
-     "label": "Fel-Slime Crystal"
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 58.9,
+      "y": 33.1,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
     },
     {
-     "type": "collect",
-     "itemId": 268990,
-     "count": 1,
-     "questId": 95319,
+     "type": "complete",
+     "questId": 96003,
+     "objective": 1,
+     "label": "Bethra'zel"
+    },
+    {
+     "type": "complete",
+     "questId": 96003,
      "objective": 2,
-     "label": "Pristine Fel-Slime Crystal"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t95319",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Crystalline Collection"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 48.6,
-      "y": 73.5,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95319,
-     "label": "Crystalline Collection"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a95378",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Hydra's Head"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 48.6,
-      "y": 73.5,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95378,
-     "label": "The Hydra's Head"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a95379",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: A Revenge So Sweet"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 48.6,
-      "y": 73.5,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 95379,
-     "label": "A Revenge So Sweet"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:c95379",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: A Revenge So Sweet"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 49.5,
-      "y": 70.7,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 95379,
-     "objective": 1,
-     "label": "Brashann Grimdark"
+     "label": "Mazzogore"
     },
     {
      "type": "mob",
-     "name": "Brashann Grimdark",
+     "name": "Bethra'zel",
      "npcIds": [
-      260440
+      263394
      ]
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Brashann Grimdark (level 58) spawns are densest around 49.5, 70.7 (34 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      260440
-     ],
-     "name": "Brashann Grimdark",
-     "mapId": 2482,
-     "zone": "Mount Hyjal",
-     "center": {
-      "x": 49.5,
-      "y": 70.7
-     },
-     "radius": 2.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:c95378",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: The Hydra's Head"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 46.9,
-      "y": 68.7,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 273291,
-     "count": 1,
-     "questId": 95378,
-     "objective": 1,
-     "label": "Bones of Tyaeha Darkoath"
-    },
-    {
-     "type": "collect",
-     "itemId": 273292,
-     "count": 1,
-     "questId": 95378,
-     "objective": 2,
-     "label": "Bones of Dazka Shadowsleep"
-    },
-    {
-     "type": "collect",
-     "itemId": 273290,
-     "count": 1,
-     "questId": 95378,
-     "objective": 3,
-     "label": "Bones of Frezzlie Popwhiz"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Tyaeha Darkoath (level 58) spawns are densest around 46.9, 68.7. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "speed",
-     "text": "Dazka Shadowsleep (level 58) spawns are densest around 45.0, 69.5. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      260444
-     ],
-     "name": "Tyaeha Darkoath",
-     "mapId": 2482,
-     "zone": "Mount Hyjal",
-     "center": {
-      "x": 46.9,
-      "y": 68.7
-     },
-     "radius": 2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      260443
-     ],
-     "name": "Dazka Shadowsleep",
-     "mapId": 2482,
-     "zone": "Mount Hyjal",
-     "center": {
-      "x": 45,
-      "y": 69.5
-     },
-     "radius": 2.3,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      260818
-     ],
-     "name": "Frezzlie Popwhiz",
-     "mapId": 2482,
-     "zone": "Mount Hyjal",
-     "center": {
-      "x": 43.2,
-      "y": 72
-     },
-     "radius": 2.8,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t95378",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Hydra's Head"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 48.6,
-      "y": 73.5,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95378,
-     "label": "The Hydra's Head"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t95379",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: A Revenge So Sweet"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 48.6,
-      "y": 73.5,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 95379,
-     "label": "A Revenge So Sweet"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a96435",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: A Fitting End"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 48.6,
-      "y": 73.5,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 96435,
-     "label": "A Fitting End"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t96435",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: A Fitting End"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 40.8,
-      "y": 80.2,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 96435,
-     "label": "A Fitting End"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a96255",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Amalgamated Marrow"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 40.8,
-      "y": 80.2,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 96255,
-     "label": "Amalgamated Marrow"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:c96255",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Amalgamated Marrow"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 42.7,
-      "y": 78.9,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "complete",
-     "questId": 96255,
-     "objective": 1,
-     "label": "Awakened Fel Ash Slime"
     },
     {
      "type": "mob",
-     "name": "Awakened Fel Ash Slime",
+     "name": "Mazzogore",
      "npcIds": [
-      264306
+      252457
      ]
     }
    ],
@@ -918,7 +462,18 @@
    "tips": [
     {
      "kind": "speed",
-     "text": "Awakened Fel Ash Slime (level 58) spawns are densest around 42.7, 78.9 (38 spawn points). Start there and loop outward.",
+     "text": "Bethra'zel (level 60) spawns are densest around 58.9, 33.1 (6 spawn points). Start there and loop outward.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "speed",
+     "text": "Mazzogore (level 60) spawns are densest around 50.6, 38.5 (6 spawn points). Start there and loop outward.",
      "sources": [
       {
        "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
@@ -930,12 +485,12 @@
    ],
    "elite": [
     {
-     "name": "Awakened Fel Ash Slime",
+     "name": "Bethra'zel",
      "groupSize": 3,
      "tips": [
       {
        "kind": "elite",
-       "text": "The Awakened Fel Ash Slime splits pressure across the group. Kill adds first, then the slime, and do not stand in the puddle.",
+       "text": "Bethra'zel is a demon elite on Drawing Down the Malevolent. Bring two partners and interrupt the cast that fears the group.",
        "roles": [
         "dps"
        ],
@@ -953,7 +508,7 @@
       },
       {
        "kind": "elite",
-       "text": "Tank the slime in a clear pocket and pick up any smaller slimes that spawn.",
+       "text": "Face Bethra'zel away from the group and hold threat through the fear so adds do not run to the healer.",
        "roles": [
         "tank"
        ],
@@ -986,23 +541,44 @@
       }
      ],
      "verified": false,
-     "npcId": 264306
+     "npcId": 263394
     }
    ],
    "pins": [
     {
      "kind": "mobArea",
      "npcIds": [
-      264306
+      263394
      ],
-     "name": "Awakened Fel Ash Slime",
+     "name": "Bethra'zel",
      "mapId": 2482,
      "zone": "Mount Hyjal",
      "center": {
-      "x": 42.7,
-      "y": 78.9
+      "x": 58.9,
+      "y": 33.1
      },
-     "radius": 3.9,
+     "radius": 2.1,
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      252457
+     ],
+     "name": "Mazzogore",
+     "mapId": 2482,
+     "zone": "Mount Hyjal",
+     "center": {
+      "x": 50.6,
+      "y": 38.5
+     },
+     "radius": 1.5,
      "sources": [
       {
        "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
@@ -1026,15 +602,16 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t96255",
+   "id": "h4060:mount-hyjal:t96003",
    "tags": {
-    "forever": true
+    "forever": true,
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Amalgamated Marrow"
+       "t": "Turn in: Drawing Down the Malevolent"
       }
      ]
     }
@@ -1044,16 +621,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 48.6,
-      "y": 73.5,
+      "x": 43.8,
+      "y": 32.2,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 96255,
-     "label": "Amalgamated Marrow"
+     "questId": 96003,
+     "label": "Drawing Down the Malevolent"
     }
    ],
    "conditions": [],
@@ -1071,15 +648,16 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a96322",
+   "id": "h4060:mount-hyjal:a96025",
    "tags": {
-    "forever": true
+    "forever": true,
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Accept: A Revenge Now Bitter"
+       "t": "Accept: As the Crow Flies"
       }
      ]
     }
@@ -1089,16 +667,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 48.6,
-      "y": 73.5,
+      "x": 43.8,
+      "y": 32.2,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 96322,
-     "label": "A Revenge Now Bitter"
+     "questId": 96025,
+     "label": "As the Crow Flies"
     }
    ],
    "conditions": [],
@@ -1116,15 +694,16 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t96322",
+   "id": "h4060:mount-hyjal:t96025",
    "tags": {
-    "forever": true
+    "forever": true,
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: A Revenge Now Bitter"
+       "t": "Turn in: As the Crow Flies"
       }
      ]
     }
@@ -1134,16 +713,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 48.3,
-      "y": 85.7,
+      "x": 69,
+      "y": 50,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 96322,
-     "label": "A Revenge Now Bitter"
+     "questId": 96025,
+     "label": "As the Crow Flies"
     }
    ],
    "conditions": [],
@@ -1161,7 +740,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a96321",
+   "id": "h4060:mount-hyjal:a93127",
    "tags": {
     "forever": true
    },
@@ -1169,7 +748,7 @@
     {
      "segments": [
       {
-       "t": "Accept: The Dying God"
+       "t": "Accept: Summit Sentries"
       }
      ]
     }
@@ -1179,16 +758,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 36.7,
-      "y": 78.2,
+      "x": 68.8,
+      "y": 50.6,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 96321,
-     "label": "The Dying God"
+     "questId": 93127,
+     "label": "Summit Sentries"
     }
    ],
    "conditions": [],
@@ -1206,7 +785,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t96321",
+   "id": "h4060:mount-hyjal:a93547",
    "tags": {
     "forever": true
    },
@@ -1214,7 +793,7 @@
     {
      "segments": [
       {
-       "t": "Turn in: The Dying God"
+       "t": "Accept: A Thorny Solution"
       }
      ]
     }
@@ -1224,16 +803,106 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 48.3,
-      "y": 85.7,
+      "x": 68.8,
+      "y": 50.6,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93547,
+     "label": "A Thorny Solution"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a96303",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Memory Mist"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 69,
+      "y": 50,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96303,
+     "label": "Memory Mist"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t96303",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Memory Mist"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 69,
+      "y": 50,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 96321,
-     "label": "The Dying God"
+     "questId": 96303,
+     "label": "Memory Mist"
     }
    ],
    "conditions": [],
@@ -1251,7 +920,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a96131",
+   "id": "h4060:mount-hyjal:t93127",
    "tags": {
     "forever": true
    },
@@ -1259,7 +928,7 @@
     {
      "segments": [
       {
-       "t": "Accept: An Oldstone But An Old Friend"
+       "t": "Turn in: Summit Sentries"
       }
      ]
     }
@@ -1269,61 +938,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 48.3,
-      "y": 85.7,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 96131,
-     "label": "An Oldstone But An Old Friend"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t96131",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: An Oldstone But An Old Friend"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
+      "x": 68.8,
+      "y": 50.6,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 96131,
-     "label": "An Oldstone But An Old Friend"
+     "questId": 93127,
+     "label": "Summit Sentries"
     }
    ],
    "conditions": [],
@@ -1341,7 +965,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a92612",
+   "id": "h4060:mount-hyjal:t93547",
    "tags": {
     "forever": true
    },
@@ -1349,7 +973,7 @@
     {
      "segments": [
       {
-       "t": "Accept: Aid from Moonglade"
+       "t": "Turn in: A Thorny Solution"
       }
      ]
     }
@@ -1359,16 +983,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
+      "x": 68.8,
+      "y": 50.6,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
-     "type": "accept",
-     "questId": 92612,
-     "label": "Aid from Moonglade"
+     "type": "turnin",
+     "questId": 93547,
+     "label": "A Thorny Solution"
     }
    ],
    "conditions": [],
@@ -1386,7 +1010,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a95568",
+   "id": "h4060:mount-hyjal:a92017",
    "tags": {
     "forever": true
    },
@@ -1394,7 +1018,7 @@
     {
      "segments": [
       {
-       "t": "Accept: Seeds for a New Season"
+       "t": "Accept: Cleansing Winds"
       }
      ]
     }
@@ -1404,16 +1028,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
+      "x": 68.3,
+      "y": 46.7,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 95568,
-     "label": "Seeds for a New Season"
+     "questId": 92017,
+     "label": "Cleansing Winds"
     }
    ],
    "conditions": [],
@@ -1431,7 +1055,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a95569",
+   "id": "h4060:mount-hyjal:a96301",
    "tags": {
     "forever": true
    },
@@ -1439,7 +1063,7 @@
     {
      "segments": [
       {
-       "t": "Accept: Hope for Hatchlings"
+       "t": "Accept: Power Wash"
       }
      ]
     }
@@ -1449,16 +1073,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
+      "x": 68.3,
+      "y": 46.7,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 95569,
-     "label": "Hope for Hatchlings"
+     "questId": 96301,
+     "label": "Power Wash"
     }
    ],
    "conditions": [],
@@ -1476,7 +1100,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:c95568",
+   "id": "h4060:mount-hyjal:t96301",
    "tags": {
     "forever": true
    },
@@ -1484,22 +1108,153 @@
     {
      "segments": [
       {
-       "t": "Complete: Seeds for a New Season"
+       "t": "Turn in: Power Wash"
       }
      ]
     }
    ],
    "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.3,
+      "y": 46.7,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96301,
+     "label": "Power Wash"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:c92017",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete: Cleansing Winds"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.9,
+      "y": 44.5,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
     {
      "type": "collect",
-     "itemId": 260176,
+     "itemId": 274287,
      "count": 1,
-     "questId": 95568,
+     "questId": 92017,
      "objective": 1,
-     "label": "Untainted Seed"
+     "label": "Grand Hippogryph Feather"
+    },
+    {
+     "type": "collect",
+     "itemId": 274288,
+     "count": 1,
+     "questId": 92017,
+     "objective": 2,
+     "label": "Oily Chimaera Hair"
     }
    ],
    "conditions": [],
+   "tips": [
+    {
+     "kind": "speed",
+     "text": "Mountain Squallclimber (level 58-59) spawns are densest around 68.9, 44.5. Start there and loop outward.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "speed",
+     "text": "Wildbreath Chimaerok (level 58-59) spawns are densest around 57.2, 44.4. Start there and loop outward.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      249491
+     ],
+     "name": "Mountain Squallclimber",
+     "mapId": 2482,
+     "zone": "Mount Hyjal",
+     "center": {
+      "x": 68.9,
+      "y": 44.5
+     },
+     "radius": 15,
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      249490
+     ],
+     "name": "Wildbreath Chimaerok",
+     "mapId": 2482,
+     "zone": "Mount Hyjal",
+     "center": {
+      "x": 57.2,
+      "y": 44.4
+     },
+     "radius": 15,
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
    "minutes": 8,
    "sources": [
     {
@@ -1514,7 +1269,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:c95569",
+   "id": "h4060:mount-hyjal:t92017",
    "tags": {
     "forever": true
    },
@@ -1522,45 +1277,7 @@
     {
      "segments": [
       {
-       "t": "Complete: Hope for Hatchlings"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "collect",
-     "itemId": 269920,
-     "count": 1,
-     "questId": 95569,
-     "objective": 1,
-     "label": "Hyjal Owl Egg"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t95568",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Seeds for a New Season"
+       "t": "Turn in: Cleansing Winds"
       }
      ]
     }
@@ -1570,16 +1287,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
+      "x": 68.3,
+      "y": 46.7,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 95568,
-     "label": "Seeds for a New Season"
+     "questId": 92017,
+     "label": "Cleansing Winds"
     }
    ],
    "conditions": [],
@@ -1597,7 +1314,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t95569",
+   "id": "h4060:mount-hyjal:a92016",
    "tags": {
     "forever": true
    },
@@ -1605,7 +1322,7 @@
     {
      "segments": [
       {
-       "t": "Turn in: Hope for Hatchlings"
+       "t": "Accept: Rootwork"
       }
      ]
     }
@@ -1615,16 +1332,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
+      "x": 68.3,
+      "y": 46.7,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
-     "type": "turnin",
-     "questId": 95569,
-     "label": "Hope for Hatchlings"
+     "type": "accept",
+     "questId": 92016,
+     "label": "Rootwork"
     }
    ],
    "conditions": [],
@@ -1642,7 +1359,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t92612",
+   "id": "h4060:mount-hyjal:a96302",
    "tags": {
     "forever": true
    },
@@ -1650,7 +1367,7 @@
     {
      "segments": [
       {
-       "t": "Turn in: Aid from Moonglade"
+       "t": "Accept: Arch Absolution"
       }
      ]
     }
@@ -1659,17 +1376,152 @@
     {
      "type": "goto",
      "at": {
-      "mapId": 1450,
-      "x": 56.2,
-      "y": 30.6,
-      "zone": "Moonglade",
+      "mapId": 2482,
+      "x": 68.3,
+      "y": 46.7,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96302,
+     "label": "Arch Absolution"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t92016",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Rootwork"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.3,
+      "y": 46.7,
+      "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 92612,
-     "label": "Aid from Moonglade"
+     "questId": 92016,
+     "label": "Rootwork"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t96302",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Arch Absolution"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 68.3,
+      "y": 46.7,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96302,
+     "label": "Arch Absolution"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a93521",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Challenger of the Gods"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 76.9,
+      "y": 35.4,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 93521,
+     "label": "Challenger of the Gods"
     }
    ],
    "conditions": [],

@@ -19,8 +19,8 @@ end
 
 T.sessions = {
     {
-        title = "A Horde character you already have, level 12 to 53", short = "a Horde character of level 12 to 53 that you already have", minutes = 40,
-        fit = function() return horde() and level() >= 12 and level() < 54 end,
+        title = "A Horde character you already have, level 12 to 56", short = "a Horde character of level 12 to 56 that you already have", minutes = 40,
+        fit = function() return horde() and level() >= 12 and level() < 57 end,
         need = "Use an existing one, best one that knows two flight paths. Do not create one for this. Stand outdoors, near a town, with easy monsters and quest givers around.",
         steps = {
             { { "p3b.window" }, Do = "Read this window. You can drag it. The X closes it, and `/fgtest` opens it again.", See = "Can you read everything in this window?" },
@@ -122,8 +122,8 @@ T.sessions = {
         },
     },
     {
-        title = "A Horde character of level 54 or more", short = "a Horde character of level 54 or more", minutes = 2, optional = true,
-        fit = function() return horde() and level() >= 54 end,
+        title = "A Horde character of level 57 or more", short = "a Horde character of level 57 or more", minutes = 2, optional = true,
+        fit = function() return horde() and level() >= 57 end,
         need = "Use an existing one. If you have none, skip this session.",
         steps = {
             { { "p8.link" }, Do = "The guide's window shows a web address. Click it, press Ctrl+C, and paste it into your browser.", See = "Did a page of theforeverproject.app open?" },

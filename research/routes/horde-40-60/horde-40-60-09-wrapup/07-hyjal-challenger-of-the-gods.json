@@ -1,10 +1,10 @@
 {
  "schema": "project-forever/route-segment",
- "pack": "horde-40-60-08-hyjal-to-60",
- "title": "Hyjal: The Pact",
+ "pack": "horde-40-60-09-wrapup",
+ "title": "Hyjal: Challenger of the Gods",
  "steps": [
   {
-   "id": "h4060:mount-hyjal:t93773",
+   "id": "h4060:mount-hyjal:t93521",
    "tags": {
     "forever": true
    },
@@ -12,7 +12,7 @@
     {
      "segments": [
       {
-       "t": "Turn in: The Pact"
+       "t": "Turn in: Challenger of the Gods"
       }
      ]
     }
@@ -22,16 +22,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
+      "x": 68.8,
+      "y": 50.6,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 93773,
-     "label": "The Pact"
+     "questId": 93521,
+     "label": "Challenger of the Gods"
     }
    ],
    "conditions": [],
@@ -49,7 +49,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a92171",
+   "id": "h4060:mount-hyjal:a92011",
    "tags": {
     "forever": true
    },
@@ -57,7 +57,7 @@
     {
      "segments": [
       {
-       "t": "Accept: Taking to New Heights"
+       "t": "Accept: Rubble Rummage"
       }
      ]
     }
@@ -67,16 +67,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
+      "x": 60.1,
+      "y": 61.2,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 92171,
-     "label": "Taking to New Heights"
+     "questId": 92011,
+     "label": "Rubble Rummage"
     }
    ],
    "conditions": [],
@@ -94,7 +94,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a96930",
+   "id": "h4060:mount-hyjal:c92011",
    "tags": {
     "forever": true
    },
@@ -102,30 +102,39 @@
     {
      "segments": [
       {
-       "t": "Accept: The Capricious Corvid"
+       "t": "Complete: Rubble Rummage"
       }
      ]
     }
    ],
    "actions": [
     {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
+     "type": "collect",
+     "itemId": 250775,
+     "count": 1,
+     "questId": 92011,
+     "objective": 1,
+     "label": "Frayed Wire"
     },
     {
-     "type": "accept",
-     "questId": 96930,
-     "label": "The Capricious Corvid"
+     "type": "collect",
+     "itemId": 269244,
+     "count": 1,
+     "questId": 92011,
+     "objective": 2,
+     "label": "Calcified Excrement"
+    },
+    {
+     "type": "collect",
+     "itemId": 269246,
+     "count": 1,
+     "questId": 92011,
+     "objective": 3,
+     "label": "Warped Metal Scrap"
     }
    ],
    "conditions": [],
-   "minutes": 1,
+   "minutes": 8,
    "sources": [
     {
      "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
@@ -139,7 +148,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t96930",
+   "id": "h4060:mount-hyjal:t92011",
    "tags": {
     "forever": true
    },
@@ -147,7 +156,7 @@
     {
      "segments": [
       {
-       "t": "Turn in: The Capricious Corvid"
+       "t": "Turn in: Rubble Rummage"
       }
      ]
     }
@@ -157,16 +166,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 48.3,
-      "y": 85.7,
+      "x": 60.1,
+      "y": 61.2,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 96930,
-     "label": "The Capricious Corvid"
+     "questId": 92011,
+     "label": "Rubble Rummage"
     }
    ],
    "conditions": [],
@@ -184,7 +193,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a96931",
+   "id": "h4060:mount-hyjal:a92328",
    "tags": {
     "forever": true
    },
@@ -192,7 +201,7 @@
     {
      "segments": [
       {
-       "t": "Accept: Heading Up the Mountain"
+       "t": "Accept: Siegecraft"
       }
      ]
     }
@@ -202,16 +211,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 48.3,
-      "y": 85.7,
+      "x": 60.1,
+      "y": 61.2,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 96931,
-     "label": "Heading Up the Mountain"
+     "questId": 92328,
+     "label": "Siegecraft"
     }
    ],
    "conditions": [],
@@ -229,7 +238,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t92171",
+   "id": "h4060:mount-hyjal:t92328",
    "tags": {
     "forever": true
    },
@@ -237,7 +246,525 @@
     {
      "segments": [
       {
-       "t": "Turn in: Taking to New Heights"
+       "t": "Turn in: Siegecraft"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 60.1,
+      "y": 61.2,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92328,
+     "label": "Siegecraft"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a92329",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Drum Up Trouble"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 60.1,
+      "y": 61.2,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92329,
+     "label": "Drum Up Trouble"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t92329",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Drum Up Trouble"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 60.1,
+      "y": 61.2,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 92329,
+     "label": "Drum Up Trouble"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a91883",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Spear of the Skylord"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 54.3,
+      "y": 64,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 91883,
+     "label": "Spear of the Skylord"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a92147",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Highfeather Helper"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 54.5,
+      "y": 63.9,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 92147,
+     "label": "Highfeather Helper"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a96252",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Tarnished Treasures"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 54.5,
+      "y": 63.9,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96252,
+     "label": "Tarnished Treasures"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:c96252",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete: Tarnished Treasures"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "collect",
+     "itemId": 273164,
+     "count": 1,
+     "questId": 96252,
+     "objective": 1,
+     "label": "Tarnished Highfeather Bangle"
+    }
+   ],
+   "conditions": [],
+   "minutes": 8,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:c92147",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete: Highfeather Helper"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 50.9,
+      "y": 58.1,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "collect",
+     "itemId": 268997,
+     "count": 1,
+     "questId": 92147,
+     "objective": 1,
+     "label": "Wormwing Pinfeather"
+    }
+   ],
+   "conditions": [],
+   "tips": [
+    {
+     "kind": "speed",
+     "text": "Wormwing Harpy (level 57-58) spawns are densest around 50.9, 58.1. Start there and loop outward.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      249220
+     ],
+     "name": "Wormwing Harpy",
+     "mapId": 2482,
+     "zone": "Mount Hyjal",
+     "center": {
+      "x": 50.9,
+      "y": 58.1
+     },
+     "radius": 4.6,
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      249221
+     ],
+     "name": "Wormwing Windwitch",
+     "mapId": 2482,
+     "zone": "Mount Hyjal",
+     "center": {
+      "x": 50.9,
+      "y": 58.7
+     },
+     "radius": 4.8,
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    },
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      249222
+     ],
+     "name": "Wormwing Ambusher",
+     "mapId": 2482,
+     "zone": "Mount Hyjal",
+     "center": {
+      "x": 51.3,
+      "y": 58.6
+     },
+     "radius": 4.8,
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "minutes": 8,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:c91883",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete: Spear of the Skylord"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 51.3,
+      "y": 57.8,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "collect",
+     "itemId": 268998,
+     "count": 1,
+     "questId": 91883,
+     "objective": 1,
+     "label": "Omnuron's Spear"
+    }
+   ],
+   "conditions": [],
+   "tips": [
+    {
+     "kind": "speed",
+     "text": "Zarrat Wormwing (level 59) spawns are densest around 51.3, 57.8. Start there and loop outward.",
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "pins": [
+    {
+     "kind": "mobArea",
+     "npcIds": [
+      260826
+     ],
+     "name": "Zarrat Wormwing",
+     "mapId": 2482,
+     "zone": "Mount Hyjal",
+     "center": {
+      "x": 51.3,
+      "y": 57.8
+     },
+     "radius": 3.7,
+     "sources": [
+      {
+       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+       "label": "QuestieDB data/Forever (GPL-3.0)"
+      }
+     ],
+     "verified": false
+    }
+   ],
+   "minutes": 8,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t91883",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Spear of the Skylord"
       }
      ]
     }
@@ -255,8 +782,8 @@
     },
     {
      "type": "turnin",
-     "questId": 92171,
-     "label": "Taking to New Heights"
+     "questId": 91883,
+     "label": "Spear of the Skylord"
     }
    ],
    "conditions": [],
@@ -274,7 +801,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a92500",
+   "id": "h4060:mount-hyjal:t92147",
    "tags": {
     "forever": true
    },
@@ -282,7 +809,7 @@
     {
      "segments": [
       {
-       "t": "Accept: A Bit of the Sky"
+       "t": "Turn in: Highfeather Helper"
       }
      ]
     }
@@ -292,99 +819,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 54.3,
-      "y": 64,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 92500,
-     "label": "A Bit of the Sky"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:c92500",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: A Bit of the Sky"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "collect",
-     "itemId": 272974,
-     "count": 1,
-     "questId": 92500,
-     "objective": 1,
-     "label": "The Jewel of the Horizon"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t92500",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: A Bit of the Sky"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
+      "x": 54.5,
+      "y": 63.9,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 92500,
-     "label": "A Bit of the Sky"
+     "questId": 92147,
+     "label": "Highfeather Helper"
     }
    ],
    "conditions": [],
@@ -402,7 +846,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t96931",
+   "id": "h4060:mount-hyjal:t96252",
    "tags": {
     "forever": true
    },
@@ -410,7 +854,7 @@
     {
      "segments": [
       {
-       "t": "Turn in: Heading Up the Mountain"
+       "t": "Turn in: Tarnished Treasures"
       }
      ]
     }
@@ -420,16 +864,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 41.3,
-      "y": 45.3,
+      "x": 54.5,
+      "y": 63.9,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 96931,
-     "label": "Heading Up the Mountain"
+     "questId": 96252,
+     "label": "Tarnished Treasures"
     }
    ],
    "conditions": [],
@@ -447,7 +891,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a96939",
+   "id": "h4060:mount-hyjal:a96296",
    "tags": {
     "forever": true
    },
@@ -455,7 +899,7 @@
     {
      "segments": [
       {
-       "t": "Accept: The Balance of Life and Death"
+       "t": "Accept: Fetid Corruption"
       }
      ]
     }
@@ -465,16 +909,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 41.3,
-      "y": 45.3,
+      "x": 48.5,
+      "y": 56.3,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 96939,
-     "label": "The Balance of Life and Death"
+     "questId": 96296,
+     "label": "Fetid Corruption"
     }
    ],
    "conditions": [],
@@ -492,7 +936,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:a96964",
+   "id": "h4060:mount-hyjal:c96296",
    "tags": {
     "forever": true
    },
@@ -500,7 +944,7 @@
     {
      "segments": [
       {
-       "t": "Accept: A Clever Creature"
+       "t": "Complete: Fetid Corruption"
       }
      ]
     }
@@ -510,1222 +954,21 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 41.3,
-      "y": 45.3,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 96964,
-     "label": "A Clever Creature"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a96978",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Violent Venison"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 41.3,
-      "y": 45.3,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 96978,
-     "label": "Violent Venison"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t96978",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Violent Venison"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 28.7,
-      "y": 43,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 96978,
-     "label": "Violent Venison"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a93617",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Prey and Predator"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 28.7,
-      "y": 43,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 93617,
-     "label": "Prey and Predator"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t96939",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Balance of Life and Death"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 27.1,
-      "y": 50,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 96939,
-     "label": "The Balance of Life and Death"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a92317",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Stolen Life"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 27.1,
-      "y": 50,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 92317,
-     "label": "Stolen Life"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a96957",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Bone Sweet Bone"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 27.1,
-      "y": 50,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 96957,
-     "label": "Bone Sweet Bone"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t96964",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: A Clever Creature"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 60,
-      "y": 49.4,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 96964,
-     "label": "A Clever Creature"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a92335",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Ashes of the Legion Ascent"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 60,
-      "y": 49.4,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 92335,
-     "label": "Ashes of the Legion Ascent"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a96971",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: To Outfox a Demon"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 60,
-      "y": 49.4,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 96971,
-     "label": "To Outfox a Demon"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:c92335",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Ashes of the Legion Ascent"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "collect",
-     "itemId": 253239,
-     "count": 1,
-     "questId": 92335,
-     "objective": 1,
-     "label": "Azgalor's Ashes"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:c96971",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: To Outfox a Demon"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "collect",
-     "itemId": 275958,
-     "count": 1,
-     "questId": 96971,
-     "objective": 1,
-     "label": "Abandoned Supplies"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t96971",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: To Outfox a Demon"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 60,
-      "y": 49.4,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 96971,
-     "label": "To Outfox a Demon"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t92335",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Ashes of the Legion Ascent"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 92335,
-     "label": "Ashes of the Legion Ascent"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:c96957",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Bone Sweet Bone"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "collect",
-     "itemId": 275927,
-     "count": 1,
-     "questId": 96957,
-     "objective": 1,
-     "label": "Sun-Bleached Bone"
-    }
-   ],
-   "conditions": [],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:c92317",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Stolen Life"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 23.9,
-      "y": 54.5,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "collect",
-     "itemId": 272973,
-     "count": 1,
-     "questId": 92317,
-     "objective": 1,
-     "label": "Drop of Stolen Life"
-    }
-   ],
-   "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Death Wailer (level 61) spawns are densest around 23.9, 54.5. Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      249226
-     ],
-     "name": "Death Wailer",
-     "mapId": 2482,
-     "zone": "Mount Hyjal",
-     "center": {
-      "x": 23.9,
-      "y": 54.5
-     },
-     "radius": 7.7,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      249228
-     ],
-     "name": "Fleshflay Ravener",
-     "mapId": 2482,
-     "zone": "Mount Hyjal",
-     "center": {
-      "x": 23.9,
-      "y": 54.5
-     },
-     "radius": 5.9,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    },
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      249247
-     ],
-     "name": "Forgotten Soldier",
-     "mapId": 2482,
-     "zone": "Mount Hyjal",
-     "center": {
-      "x": 24.1,
-      "y": 54.9
-     },
-     "radius": 6.2,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t96957",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Bone Sweet Bone"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 27.1,
-      "y": 50,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 96957,
-     "label": "Bone Sweet Bone"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t92317",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Stolen Life"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 92317,
-     "label": "Stolen Life"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a90647",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: The Staff of the Mountain"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 90647,
-     "label": "The Staff of the Mountain"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t90647",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: The Staff of the Mountain"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 68.8,
-      "y": 50.6,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 90647,
-     "label": "The Staff of the Mountain"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a92169",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Paying Back the Pact"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 68.8,
-      "y": 50.6,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 92169,
-     "label": "Paying Back the Pact"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:t92169",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Turn in: Paying Back the Pact"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 68.8,
-      "y": 50.6,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 92169,
-     "label": "Paying Back the Pact"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a92833",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Ve'han's Fall"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 68.8,
-      "y": 50.6,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 92833,
-     "label": "Ve'han's Fall"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:c92833",
-   "tags": {
-    "forever": true,
-    "optional": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Complete: Ve'han's Fall"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 76,
-      "y": 34,
+      "x": 48.5,
+      "y": 56.3,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "complete",
-     "questId": 92833,
+     "questId": 96296,
      "objective": 1,
-     "label": "Ve'han Talongrasp"
-    },
-    {
-     "type": "mob",
-     "name": "Ve'han Talongrasp",
-     "npcIds": [
-      267182
-     ]
+     "label": "Corrupted Growth"
     }
    ],
    "conditions": [],
-   "tips": [
-    {
-     "kind": "speed",
-     "text": "Ve'han Talongrasp (level 60) spawns are densest around 76.0, 34.0 (24 spawn points). Start there and loop outward.",
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "elite": [
-    {
-     "name": "Ve'han Talongrasp",
-     "groupSize": 3,
-     "tips": [
-      {
-       "kind": "elite",
-       "text": "Ve'han Talongrasp is a named elite. Clear the ridge, then pull him with cooldowns and an interrupt ready.",
-       "roles": [
-        "dps"
-       ],
-       "sources": [
-        {
-         "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-         "label": "github.com"
-        },
-        {
-         "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-         "label": "QuestieDB data/Forever (GPL-3.0)"
-        }
-       ],
-       "verified": false
-      },
-      {
-       "kind": "elite",
-       "text": "Tank Ve'han away from the ledge and call interrupts so the group is not knocked into extra packs.",
-       "roles": [
-        "tank"
-       ],
-       "classes": [
-        "Warrior",
-        "Paladin",
-        "Druid"
-       ],
-       "sources": [
-        {
-         "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-         "label": "github.com"
-        },
-        {
-         "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-         "label": "QuestieDB data/Forever (GPL-3.0)"
-        }
-       ],
-       "verified": false
-      }
-     ],
-     "sources": [
-      {
-       "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-       "label": "github.com"
-      },
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false,
-     "npcId": 267182
-    }
-   ],
-   "pins": [
-    {
-     "kind": "mobArea",
-     "npcIds": [
-      267182
-     ],
-     "name": "Ve'han Talongrasp",
-     "mapId": 2482,
-     "zone": "Mount Hyjal",
-     "center": {
-      "x": 76,
-      "y": 34
-     },
-     "radius": 2.6,
-     "sources": [
-      {
-       "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-       "label": "QuestieDB data/Forever (GPL-3.0)"
-      }
-     ],
-     "verified": false
-    }
-   ],
-   "minutes": 8,
+   "minutes": 6,
    "sources": [
     {
      "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
@@ -1739,7 +982,142 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t92833",
+   "id": "h4060:mount-hyjal:t96296",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Fetid Corruption"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 54.5,
+      "y": 63.9,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96296,
+     "label": "Fetid Corruption"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a96145",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Past Wing and Claw"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 42.1,
+      "y": 52.1,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 96145,
+     "label": "Past Wing and Claw"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t96145",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Past Wing and Claw"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 54.5,
+      "y": 63.9,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 96145,
+     "label": "Past Wing and Claw"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a93444",
    "tags": {
     "forever": true,
     "optional": true
@@ -1748,7 +1126,7 @@
     {
      "segments": [
       {
-       "t": "Turn in: Ve'han's Fall"
+       "t": "Accept: Bait the Beast"
       }
      ]
     }
@@ -1758,61 +1136,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 68.8,
-      "y": 50.6,
-      "zone": "Mount Hyjal",
-      "exact": true
-     }
-    },
-    {
-     "type": "turnin",
-     "questId": 92833,
-     "label": "Ve'han's Fall"
-    }
-   ],
-   "conditions": [],
-   "minutes": 1,
-   "sources": [
-    {
-     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
-     "label": "github.com"
-    },
-    {
-     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
-     "label": "QuestieDB data/Forever (GPL-3.0)"
-    }
-   ],
-   "verified": false
-  },
-  {
-   "id": "h4060:mount-hyjal:a93848",
-   "tags": {
-    "forever": true
-   },
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Accept: Work Well Done"
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 2482,
-      "x": 68.8,
-      "y": 50.6,
+      "x": 68.7,
+      "y": 46.8,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "accept",
-     "questId": 93848,
-     "label": "Work Well Done"
+     "questId": 93444,
+     "label": "Bait the Beast"
     }
    ],
    "conditions": [],
@@ -1830,15 +1163,16 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t93848",
+   "id": "h4060:mount-hyjal:t93444",
    "tags": {
-    "forever": true
+    "forever": true,
+    "optional": true
    },
    "text": [
     {
      "segments": [
       {
-       "t": "Turn in: Work Well Done"
+       "t": "Turn in: Bait the Beast"
       }
      ]
     }
@@ -1848,16 +1182,16 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 73.3,
-      "y": 81.9,
+      "x": 68.7,
+      "y": 46.8,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 93848,
-     "label": "Work Well Done"
+     "questId": 93444,
+     "label": "Bait the Beast"
     }
    ],
    "conditions": [],
@@ -1875,7 +1209,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:c93617",
+   "id": "h4060:mount-hyjal:a97009",
    "tags": {
     "forever": true
    },
@@ -1883,7 +1217,7 @@
     {
      "segments": [
       {
-       "t": "Complete: Prey and Predator"
+       "t": "Accept: Maerion's Misery"
       }
      ]
     }
@@ -1893,31 +1227,71 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 34.1,
-      "y": 45.8,
+      "x": 63.3,
+      "y": 25.9,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
-     "type": "complete",
-     "questId": 93617,
-     "objective": 1,
-     "label": "Predatory Hyjal Stag"
+     "type": "accept",
+     "questId": 97009,
+     "label": "Maerion's Misery"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
     },
     {
-     "type": "mob",
-     "name": "Predatory Hyjal Stag",
-     "npcIds": [
-      256809
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:c97009",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Complete: Maerion's Misery"
+      }
      ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 57.4,
+      "y": 37.6,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "collect",
+     "itemId": 276100,
+     "count": 1,
+     "questId": 97009,
+     "objective": 1,
+     "label": "Felhound Spike"
     }
    ],
    "conditions": [],
    "tips": [
     {
      "kind": "speed",
-     "text": "Predatory Hyjal Stag (level 57-58) spawns are densest around 34.1, 45.8 (128 spawn points). Start there and loop outward.",
+     "text": "Defiling Hound (level 58-59) spawns are densest around 57.4, 37.6. Start there and loop outward.",
      "sources": [
       {
        "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
@@ -1931,16 +1305,16 @@
     {
      "kind": "mobArea",
      "npcIds": [
-      256809
+      249230
      ],
-     "name": "Predatory Hyjal Stag",
+     "name": "Defiling Hound",
      "mapId": 2482,
      "zone": "Mount Hyjal",
      "center": {
-      "x": 34.1,
-      "y": 45.8
+      "x": 57.4,
+      "y": 37.6
      },
-     "radius": 4.9,
+     "radius": 8.8,
      "sources": [
       {
        "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
@@ -1964,7 +1338,7 @@
    "verified": false
   },
   {
-   "id": "h4060:mount-hyjal:t93617",
+   "id": "h4060:mount-hyjal:t97009",
    "tags": {
     "forever": true
    },
@@ -1972,7 +1346,7 @@
     {
      "segments": [
       {
-       "t": "Turn in: Prey and Predator"
+       "t": "Turn in: Maerion's Misery"
       }
      ]
     }
@@ -1982,16 +1356,196 @@
      "type": "goto",
      "at": {
       "mapId": 2482,
-      "x": 28.7,
-      "y": 43,
+      "x": 63.3,
+      "y": 25.9,
       "zone": "Mount Hyjal",
       "exact": true
      }
     },
     {
      "type": "turnin",
-     "questId": 93617,
-     "label": "Prey and Predator"
+     "questId": 97009,
+     "label": "Maerion's Misery"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a97010",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Blind Vengeance"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 63.3,
+      "y": 25.9,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97010,
+     "label": "Blind Vengeance"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t97010",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Blind Vengeance"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 63.3,
+      "y": 25.9,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97010,
+     "label": "Blind Vengeance"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:a97001",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Accept: Sawyer's Legacy"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 2482,
+      "x": 33.3,
+      "y": 41,
+      "zone": "Mount Hyjal",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 97001,
+     "label": "Sawyer's Legacy"
+    }
+   ],
+   "conditions": [],
+   "minutes": 1,
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/project-forever/pull/5",
+     "label": "github.com"
+    },
+    {
+     "url": "https://github.com/Questie/QuestieDB/tree/master/data/Forever",
+     "label": "QuestieDB data/Forever (GPL-3.0)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "h4060:mount-hyjal:t97001",
+   "tags": {
+    "forever": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Turn in: Sawyer's Legacy"
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1458,
+      "x": 54.7,
+      "y": 38.8,
+      "zone": "Undercity",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 97001,
+     "label": "Sawyer's Legacy"
     }
    ],
    "conditions": [],

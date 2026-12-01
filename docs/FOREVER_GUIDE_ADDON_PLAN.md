@@ -103,7 +103,7 @@ in the Valley of Trials; rects for 1411/1412/1413/1420/1421/1454/1456/1458 are u
 | `horde-20-40-07-swamp-riverglades` | 38–40 | 30 | 67 | 06 |
 
 Added 2026-12-01: the five guides 40–50 (`horde-40-60-01` … `05`, modules `_40_43`, `_43_45`, `_45_47`, `_47_49`, `_49_50`). Later the same
-day the two guides 50–54 (`06`, `07`, modules `_50_52`, `_52_54`). The hand-off is now `horde-40-60-08-hyjal-to-60` at 54. The counts below are from before that.
+day the two guides 50–54 (`06`, `07`, modules `_50_52`, `_52_54`). Then the guide 54–57 (`08`, module `_54_57`). The hand-off is now `horde-40-60-09-wrapup` at 57. The counts below are from before that.
 
 13 guides, 835 steps, 1699 tasks. Slugs are kept for old links; show the title, not the slug. A step's id prefix does
 not name its guide (`horde-20-40:*` is in all seven), so always look the guide up.
@@ -647,7 +647,7 @@ ticks off what they've done. Below 40 nothing is ever handed off.
 - **Action bars** (`ForeverGuide_Train`, text, loaded by the first trainer). Out of combat, empty cursor, only spells learned in the visit, only slots with the highest rank known before; looked
   at afterwards. New spells are offered (*Put on bar*, first free slot of a visible bar), never placed unasked; a stance's bar is left alone. Option *Put new ranks on my action bars*.
 - **Memory.** A guide drops what another race or class would see when it is opened (`slim` in `Cold.lua`): 10–30 KB, which pays for most of this. 64-bit: in play with the window, counters and
-  trainer 692 of 700 KB. **Not met:** core 169 KB (165 before, with 40–50), a decision on the worst moment 721 KB for 2 s (702 before); gates 171 and 730, fallback 1260 / 1335.
+  trainer 692 of 700 KB. **Not met:** core 169 KB (165 before, with 40–50), a decision on the worst moment 721 KB for 2 s (702 before); gates 171 and 730, fallback 1260 / 1335 (1315 / 1400 with the guide 54–57: only the mode that loads every guide at once).
 - **Game test open:** `p11.*`. Nothing here has run in the client yet.
 
 ## 9. Performance plan

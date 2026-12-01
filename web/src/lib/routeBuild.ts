@@ -2,7 +2,6 @@
  * Guides from before these rules, not rebuilt yet. Take a slug out when you rebuild its pack. Never add one.
  */
 export const NOT_REBUILT: ReadonlySet<string> = new Set([
-  "horde-40-60-08-hyjal-to-60",
   "horde-40-60-09-wrapup",
 ]);
 

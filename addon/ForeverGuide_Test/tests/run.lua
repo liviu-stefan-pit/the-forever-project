@@ -1036,7 +1036,7 @@ do
     T = login()
     fire("QUEST_LOG_UPDATE")
     settle()
-    check(only("p8.link"), "phase 8: level 54 and up: the address")
+    check(only("p8.link"), "phase 8: level 57 and up: the address")
     seconds(0.5)
     click("yes")
     check(res("p8.link").s == "pass" and res("p8.link").data.url:find("theforeverproject.app/guide/", 1, true) ~= nil, "phase 8: and which")

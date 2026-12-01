@@ -1,0 +1,664 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-08-hyjal-to-60",
+ "title": "Eastern Plaguelands, west",
+ "steps": [
+  {
+   "id": "h4060:eastern-plaguelands:a5542",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 12, Tirion Fordring (level ~54.8):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Tirion Fordring (5.2, 35.6): accept Demon Dogs, Blood Tinged Skies, Carrion Grubbage. Follow the river north from the bridge. Hand all three in together later."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 5.16,
+      "y": 35.57,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5542,
+     "label": "Demon Dogs"
+    },
+    {
+     "type": "accept",
+     "questId": 5543,
+     "label": "Blood Tinged Skies"
+    },
+    {
+     "type": "accept",
+     "questId": 5544,
+     "label": "Carrion Grubbage"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5542",
+     "label": "Wowhead quest 5542 (Demon Dogs)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5543",
+     "label": "Wowhead quest 5543 (Blood Tinged Skies)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5544",
+     "label": "Wowhead quest 5544 (Carrion Grubbage)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 10
+  },
+  {
+   "id": "horde-40-60-08-hyjal-to-60:epl-west",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 7, the west of the Eastern Plaguelands (10-50, 52-74), level ~54.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Blood Tinged Skies: 30 Plaguebats (53-55), 14-49, 56-74. Stay away from the Gargantuan Plaguebat (60) that circles over 14-36, 56-66, and from the elite Fallen Heroes (58-59) on the roads."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First part of Demon Dogs: 20 Plaguehound Runts (53-54), 10-50, 52-70. Leave at level 54.95 (about 40 kills on Plaguehound Runts, 53-54). Spawn points: 51. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 25,
+      "y": 66,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5543,
+     "label": "Blood Tinged Skies"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 28,
+      "y": 62,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 54,
+     "label": "Leave at level 54.95. Kill Plaguehound Runt until then; skip it if you are already there.",
+     "mobId": 8596,
+     "mobName": "Plaguehound Runt",
+     "mobLevel": 54,
+     "extra": 165243
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5543",
+     "label": "Wowhead quest 5543 (Blood Tinged Skies)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 60
+  },
+  {
+   "id": "horde-40-60-08-hyjal-to-60:epl-grubs",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 8, the fields around the Marris Stead (14-40, 46-70), level ~55.0:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Carrion Grubbage: 15 Slabs of Carrion Worm Meat from Carrion Grubs (54-55), 14-63, 46-70. Leave at level 55.03 (about 40 kills on Carrion Grubs, 54-55). Spawn points: 91. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 32,
+      "y": 62,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5544,
+     "label": "Carrion Grubbage"
+    },
+    {
+     "type": "xp",
+     "level": 55,
+     "label": "Leave at level 55.03. Kill Carrion Grub until then; skip it if you are already there.",
+     "mobId": 8603,
+     "mobName": "Carrion Grub",
+     "mobLevel": 55,
+     "extra": 4930
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5544",
+     "label": "Wowhead quest 5544 (Carrion Grubbage)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 75
+  },
+  {
+   "id": "h4060:eastern-plaguelands:t5961",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 13, the Marris Stead (level ~55.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nathanos Blightcaller (22.2, 63.5): turn in The Champion of the Banshee Queen. Accept Un-Life's Little Annoyances."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 22.23,
+      "y": 63.51,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5961,
+     "label": "The Champion of the Banshee Queen"
+    },
+    {
+     "type": "accept",
+     "questId": 6042,
+     "label": "Un-Life's Little Annoyances"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5961",
+     "label": "Wowhead quest 5961 (The Champion of the Banshee Queen)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6042",
+     "label": "Wowhead quest 6042 (Un-Life's Little Annoyances)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:eastern-plaguelands:t5142",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 14, Darrowshire (level ~55.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pamela Redpath (31.1, 78.0): turn in Little Pamela. Accept Pamela's Doll."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pamela's Doll: the head and the two sides lie in the houses of Darrowshire. Join the three parts. Ghosts (53-55) appear when you pick them up."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Pamela Redpath (31.1, 78.0): turn in Pamela's Doll. Accept Auntie Marlene, Uncle Carlin."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 31.15,
+      "y": 77.98,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5142,
+     "label": "Little Pamela"
+    },
+    {
+     "type": "accept",
+     "questId": 5149,
+     "label": "Pamela's Doll"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 32,
+      "y": 79,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5149,
+     "label": "Pamela's Doll"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 31.15,
+      "y": 77.98,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5149,
+     "label": "Pamela's Doll"
+    },
+    {
+     "type": "accept",
+     "questId": 5152,
+     "label": "Auntie Marlene"
+    },
+    {
+     "type": "accept",
+     "questId": 5241,
+     "label": "Uncle Carlin"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5142",
+     "label": "Wowhead quest 5142 (Little Pamela)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5149",
+     "label": "Wowhead quest 5149 (Pamela's Doll)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5152",
+     "label": "Wowhead quest 5152 (Auntie Marlene)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5241",
+     "label": "Wowhead quest 5241 (Uncle Carlin)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
+  },
+  {
+   "id": "h4060:eastern-plaguelands:t6030",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 15, Light's Hope Chapel (level ~55.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Georgia (70.5, 47.6): take the flight path. From here you can fly to Undercity."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Duke Nicholas Zverenhoff (71.6, 50.1): turn in Duke Nicholas Zverenhoff."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Carlin Redpath (71.7, 50.0): turn in Uncle Carlin. Accept Defenders of Darrowshire."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Caretaker Alen (69.9, 53.7): accept Zaeldarr the Outcast."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 70.53,
+      "y": 47.55,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Light's Hope Chapel flight path from Georgia",
+     "place": "Light's Hope Chapel"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 71.63,
+      "y": 50.09,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 6030,
+     "label": "Duke Nicholas Zverenhoff"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 71.7,
+      "y": 50.04,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5241,
+     "label": "Uncle Carlin"
+    },
+    {
+     "type": "accept",
+     "questId": 5211,
+     "label": "Defenders of Darrowshire"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 69.93,
+      "y": 53.72,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6021,
+     "label": "Zaeldarr the Outcast"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6030",
+     "label": "Wowhead quest 6030 (Duke Nicholas Zverenhoff)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5241",
+     "label": "Wowhead quest 5241 (Uncle Carlin)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5211",
+     "label": "Wowhead quest 5211 (Defenders of Darrowshire)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6021",
+     "label": "Wowhead quest 6021 (Zaeldarr the Outcast)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  },
+  {
+   "id": "horde-40-60-08-hyjal-to-60:corin-east",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 9, the fields around Corin's Crossing (42-67, 44-61), level ~55.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First part of the bats: 20 Noxious Plaguebats (54-56), 42-64, 44-57. Leave at level 55.17 (about 40 kills on Noxious Plaguebats, 54-56). Spawn points: 61. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Next part of the hounds: 5 Plaguehounds (55-56), 45-67, 47-61. Stay out of the town, its dead are 56-58."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 58,
+      "y": 50,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 55,
+     "label": "Leave at level 55.17. Kill Noxious Plaguebat until then; skip it if you are already there.",
+     "mobId": 8601,
+     "mobName": "Noxious Plaguebat",
+     "mobLevel": 55,
+     "extra": 30230
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 60,
+      "y": 54,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "horde-40-60-08-hyjal-to-60:corin-hounds",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 10, the fields north and east of Corin's Crossing (45-67, 47-61), level ~55.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Living Decays (55-56) and Plaguehounds (55-56) on both sides of the road, 45-67, 47-61. Leave at level 55.24 (about 40 kills on Living Decays, 55-56). Spawn points: 22. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1423,
+      "x": 58,
+      "y": 54,
+      "zone": "Eastern Plaguelands",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 55,
+     "label": "Leave at level 55.24. Kill Living Decay until then; skip it if you are already there.",
+     "mobId": 8606,
+     "mobName": "Living Decay",
+     "mobLevel": 56,
+     "extra": 43670
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-54-57-plan.md",
+     "label": "Shared 54-57 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  }
+ ]
+}
