@@ -22,7 +22,7 @@ photographed: a small window in the game shows these same steps, one at a time, 
 - Something looks odd? Write a few words in the note line and press Enter.
 - At the end of a session click **Save** (the screen reloads), then log out. You can stop at any step and go on later.
 
-## Session 1: A Horde character you already have, level 12 to 49
+## Session 1: A Horde character you already have, level 12 to 53
 
 > About 40 minutes. Use an existing one, best one that knows two flight paths. Do not create one for this. Stand outdoors, near a town, with easy monsters and quest givers around.
 
@@ -108,7 +108,7 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 1 | Stand still outdoors in the Riverglades. Turn, without walking, until the small arrow of your character on the minimap points straight up. | Does the bronze arrow point right, with about 50 yd under it? **Yes** / **No** |
 | End | Click **Save**, then log out. | The window said *Finished*. |
 
-## Session 6 (optional): A Horde character of level 50 or more
+## Session 6 (optional): A Horde character of level 54 or more
 
 > About 2 minutes. Use an existing one. If you have none, skip this session.
 

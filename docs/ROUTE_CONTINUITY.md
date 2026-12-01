@@ -86,5 +86,6 @@ Known gaps in the guides not rebuilt yet, to fix when you get there:
 
 - `horde-20-40-04-needles` ends on "Not now" notes for later guides after its last town stop. Its class quests also
   come after it and end in Freewind Post or Ratchet, while `horde-20-40-05-desolace` starts in Orgrimmar.
-- `horde-40-60-06-plaguelands` has its arrival step (Orgrimmar, 50.6, for Felwood), but its steps are still the old ones.
-- The guides `07`, `08` and `09` start on an accept with no place or path.
+- `horde-40-60-08-hyjal-to-60` has its arrival step (Everlook, 54.2, for Mount Hyjal), but its steps are still the old ones
+  and its first mobs are 55–57.
+- The guide `09` starts on an accept with no place or path.

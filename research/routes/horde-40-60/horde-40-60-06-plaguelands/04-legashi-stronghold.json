@@ -1,0 +1,760 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-06-plaguelands",
+ "title": "Korsa and the Legashi Stronghold",
+ "steps": [
+  {
+   "id": "h4060:azshara:t5534",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 11, Kim'jael (level ~51.6):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kim'jael (53.5, 21.8): turn in Kim'jael's \"Missing\" Equipment. Ride east to Korsa."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 53.45,
+      "y": 21.82,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 5534,
+     "label": "Kim'jael's \"Missing\" Equipment"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5534",
+     "label": "Wowhead quest 5534 (Kim'jael's \"Missing\" Equipment)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 6
+  },
+  {
+   "id": "h4060:azshara:c86812",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 9, the hills around Kim'jael (48-61, 16-30), level ~51.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Transmuted Tincture: weaken a Thunderhead Skystormer (50-51) or a Mosshoof Courser (52-53), then use the tincture. 3 times. Leave at level 51.71 (about 30 kills on Thunderhead Skystormers, 50-51). Spawn points: 65. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 56,
+      "y": 23,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 86812,
+     "label": "Transmuted Tincture"
+    },
+    {
+     "type": "xp",
+     "level": 51,
+     "label": "Leave at level 51.71. Kill Thunderhead Skystormer until then; skip it if you are already there.",
+     "mobId": 6378,
+     "mobName": "Thunderhead Skystormer",
+     "mobLevel": 51,
+     "extra": 109465
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86812",
+     "label": "Wowhead quest 86812 (Transmuted Tincture)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "h4060:azshara:a86777",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 12, Korsa (level ~51.7):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Korsa (63.0, 21.4): turn in Missing Blackmaw Scouts. Accept Master Feardred."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 63.01,
+      "y": 21.43,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 86791,
+     "label": "Missing Blackmaw Scouts"
+    },
+    {
+     "type": "accept",
+     "questId": 86777,
+     "label": "Master Feardred"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86791",
+     "label": "Wowhead quest 86791 (Missing Blackmaw Scouts)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86777",
+     "label": "Wowhead quest 86777 (Master Feardred)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 4
+  },
+  {
+   "id": "h4060:azshara:c86777",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 10, the satyr ground south of Korsa (58-64, 20-26), level ~51.7:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Master Feardred: he is 53 and walks at 61-63, 23-26. Take his amulet. Leave at level 51.80 (about 40 kills on Legashi Hellcallers, 52-53). Spawn points: 15. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Korsa (63.0, 21.4): turn in Master Feardred. Accept Return to Rageroar."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 62,
+      "y": 24.5,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 86777,
+     "label": "Master Feardred"
+    },
+    {
+     "type": "xp",
+     "level": 51,
+     "label": "Leave at level 51.80. Kill Legashi Hellcaller until then; skip it if you are already there.",
+     "mobId": 6202,
+     "mobName": "Legashi Hellcaller",
+     "mobLevel": 53,
+     "extra": 123525
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 63.01,
+      "y": 21.43,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 86777,
+     "label": "Master Feardred"
+    },
+    {
+     "type": "accept",
+     "questId": 86797,
+     "label": "Return to Rageroar"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86777",
+     "label": "Wowhead quest 86777 (Master Feardred)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86797",
+     "label": "Wowhead quest 86797 (Return to Rageroar)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:azshara:c91569",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 11, the blood elves of the east (66-72, 26-31), level ~51.8:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Blue Gold: a Mana-Siphoning Wand from Blood Elf Arcanists (52-53)."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Seals of the Sin'dorei: Magister Hawkhelm at 56-58, 26-30, Lieutenant Suncrest at 66-68, 26-30, Ranger Lydrea at 69-72, 29-31, all 53. Leave at level 51.93 (about 40 kills on Blood Elf Arcanists, 52-53). Spawn points: 51. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sin'dorei Tome of Summoning (59.5, 31.2): turn in Seals of the Sin'dorei. Accept Sin'dorei Tome of Summoning. On the way back west. Leave An Explosive Gambit."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 68,
+      "y": 28,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91569,
+     "label": "Blue Gold"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 67,
+      "y": 28,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91497,
+     "label": "Seals of the Sin'dorei"
+    },
+    {
+     "type": "xp",
+     "level": 51,
+     "label": "Leave at level 51.93. Kill Blood Elf Arcanist until then; skip it if you are already there.",
+     "mobId": 246920,
+     "mobName": "Blood Elf Arcanist",
+     "mobLevel": 53,
+     "extra": 143295
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 59.53,
+      "y": 31.24,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91497,
+     "label": "Seals of the Sin'dorei"
+    },
+    {
+     "type": "accept",
+     "questId": 91538,
+     "label": "Sin'dorei Tome of Summoning"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91569",
+     "label": "Wowhead quest 91569 (Blue Gold)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91497",
+     "label": "Wowhead quest 91497 (Seals of the Sin'dorei)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91538",
+     "label": "Wowhead quest 91538 (Sin'dorei Tome of Summoning)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 55
+  },
+  {
+   "id": "h4060:azshara:c86792",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, at 52 or better: the Legashi Stronghold, satyrs 53-54, close together, and Graal's escort."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Korsa (63.0, 21.4): accept Thinning Their Forces."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Thinning Their Forces: 6 Hellraisers, 4 Soulstealers, 2 Blackguards (53-54), 62-68, 15-23."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Graal (66.6, 14.6): accept Later, Satyr. Fight your way out with Graal."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Korsa (63.0, 21.4): turn in Thinning Their Forces, Later, Satyr."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 63.01,
+      "y": 21.43,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 86792,
+     "label": "Thinning Their Forces"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 64,
+      "y": 19,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 86792,
+     "label": "Thinning Their Forces"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 66.58,
+      "y": 14.56,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 86796,
+     "label": "Later, Satyr"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 63.01,
+      "y": 21.43,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 86792,
+     "label": "Thinning Their Forces"
+    },
+    {
+     "type": "turnin",
+     "questId": 86796,
+     "label": "Later, Satyr"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86792",
+     "label": "Wowhead quest 86792 (Thinning Their Forces)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86796",
+     "label": "Wowhead quest 86796 (Later, Satyr)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 35
+  },
+  {
+   "id": "h4060:azshara:c91500",
+   "tags": {
+    "optional": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Optional, with help: Magus Rimtori (55) after you break the seals."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Sin'dorei Tome of Summoning (59.5, 31.2): accept An Explosive Gambit."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "An Explosive Gambit: break the seals at the book, kill Magus Rimtori, take her head."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Ag'tor Bloodfist (22.3, 51.5): turn in An Explosive Gambit."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 59.53,
+      "y": 31.24,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 91500,
+     "label": "An Explosive Gambit"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 59.5,
+      "y": 31.4,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 91500,
+     "label": "An Explosive Gambit"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 22.26,
+      "y": 51.48,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 91500,
+     "label": "An Explosive Gambit"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=91500",
+     "label": "Wowhead quest 91500 (An Explosive Gambit)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 15
+  },
+  {
+   "id": "h4060:azshara:t86797",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 13, Ursolan (level ~52.0):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elder Bramblesnap (41.7, 19.5): turn in Transmuted Tincture. Accept Potential Panacea."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Furze (45.3, 22.4): use the panacea on Furze."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Gatekeeper Rageroar (42.3, 20.1): turn in Return to Rageroar. Leave Timbermaw Reinforcements: Timbermaw Hold still attacks you."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Elder Bramblesnap (41.7, 19.5): turn in Potential Panacea. Ride back to Valormok."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 41.67,
+      "y": 19.54,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 86812,
+     "label": "Transmuted Tincture"
+    },
+    {
+     "type": "accept",
+     "questId": 86813,
+     "label": "Potential Panacea"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 45.3,
+      "y": 22.35,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 42.28,
+      "y": 20.13,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 86797,
+     "label": "Return to Rageroar"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1447,
+      "x": 41.67,
+      "y": 19.54,
+      "zone": "Azshara",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 86813,
+     "label": "Potential Panacea"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86812",
+     "label": "Wowhead quest 86812 (Transmuted Tincture)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86813",
+     "label": "Wowhead quest 86813 (Potential Panacea)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86797",
+     "label": "Wowhead quest 86797 (Return to Rageroar)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 12
+  }
+ ]
+}

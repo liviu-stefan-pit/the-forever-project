@@ -1,4 +1,4 @@
--- ForeverGuide: The Forever Project leveling guide in game (Horde 1-50).
+-- ForeverGuide: The Forever Project leveling guide in game (Horde 1-54).
 -- Plan: docs/FOREVER_GUIDE_ADDON_PLAN.md.
 --
 -- Core: the addon namespace, safe() / eventAllowed() helpers, saved variables

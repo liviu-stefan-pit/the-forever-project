@@ -137,7 +137,7 @@ export function AddonsPage() {
         download={<DownloadButton href={FOREVERGUIDE_ZIP_URL}>Download ForeverGuide.zip</DownloadButton>}
       >
         <p>
-          <strong>The guide inside the game.</strong> The Horde leveling guides, levels 1 to 50, without leaving WoW. It proposes the guide and
+          <strong>The guide inside the game.</strong> The Horde leveling guides, levels 1 to 54, without leaving WoW. It proposes the guide and
           the step that fit your character, shows one thing to do at a time, points an arrow at it, and ticks it when the game confirms it.
         </p>
         <ol className="list-decimal space-y-2 pl-5">
@@ -155,7 +155,7 @@ export function AddonsPage() {
           </li>
         </ol>
         <p className="rounded-sm border border-bronze-500/40 bg-canvas/40 px-3 py-2 text-sm">
-          <strong>First test build.</strong> It has been played on few characters: new characters, Skyborne and levels 36 to 50 least of all. If
+          <strong>First test build.</strong> It has been played on few characters: new characters, Skyborne and levels 36 to 54 least of all. If
           something is wrong, please{" "}
           <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className="text-bronze-400 hover:text-bronze-300">
             report it

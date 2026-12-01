@@ -102,8 +102,8 @@ in the Valley of Trials; rects for 1411/1412/1413/1420/1421/1454/1456/1458 are u
 | `horde-20-40-06-stv-arathi` | 35–38 | 74 | 116 | 05 |
 | `horde-20-40-07-swamp-riverglades` | 38–40 | 30 | 67 | 06 |
 
-Added 2026-12-01: the five guides 40–50 (`horde-40-60-01` … `05`, modules `_40_43`, `_43_45`, `_45_47`, `_47_49`, `_49_50`). The hand-off
-is now `horde-40-60-06-plaguelands` at 50. The counts below are from before that.
+Added 2026-12-01: the five guides 40–50 (`horde-40-60-01` … `05`, modules `_40_43`, `_43_45`, `_45_47`, `_47_49`, `_49_50`). Later the same
+day the two guides 50–54 (`06`, `07`, modules `_50_52`, `_52_54`). The hand-off is now `horde-40-60-08-hyjal-to-60` at 54. The counts below are from before that.
 
 13 guides, 835 steps, 1699 tasks. Slugs are kept for old links; show the title, not the slug. A step's id prefix does
 not name its guide (`horde-20-40:*` is in all seven), so always look the guide up.

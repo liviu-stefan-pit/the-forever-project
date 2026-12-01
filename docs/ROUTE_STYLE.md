@@ -1,4 +1,4 @@
-# Route style and merge points (levels 1–50)
+# Route style and merge points (levels 1–54)
 
 One solo leveling route, written the same way everywhere. Goal: fastest safe leveling. Gold and gear planning come
 later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_SCHEMA.md) and, for how one guide leads into the next,
@@ -24,6 +24,8 @@ later. Read this with [ROUTE_FILES.md](ROUTE_FILES.md), [ROUTE_SCHEMA.md](ROUTE_
 | `horde-40-60-03-tanaris-feralas` | 45, Steamwheedle Port | 47, Camp Mojache | `horde-40-60-04-hinterlands-azshara` |
 | `horde-40-60-04-hinterlands-azshara` | 47, Gadgetzan | 48.8, Revantusk Village | `horde-40-60-05-ungoro-felwood` |
 | `horde-40-60-05-ungoro-felwood` | 48.8, Kargath | 50.6, Orgrimmar | `horde-40-60-06-plaguelands` |
+| `horde-40-60-06-plaguelands` (Azshara) | 50.6, Orgrimmar | 52.1, Splintertree Post | `horde-40-60-07-hyjal-winterspring` |
+| `horde-40-60-07-hyjal-winterspring` (Felwood, Western Plaguelands) | 52.1, Splintertree Post | 54.2, Everlook | `horde-40-60-08-hyjal-to-60` |
 
 Any race may play any starting zone. From 20 on there is one line for everyone.
 

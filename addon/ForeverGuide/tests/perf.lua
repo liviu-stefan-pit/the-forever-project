@@ -225,7 +225,7 @@ do
     -- guards against it getting worse.
     -- 165 with the five guides of 40-50 (index 8.5 -> 12.2 KB); 169 with training (phase 11).
     check(coreKB < 171, "core and index under 171 KB (budget 150)")
-    check(#index.data.order == 18 and index.data.quests == nil, "the index has no quest meta")
+    check(#index.data.order == 20 and index.data.quests == nil, "the index has no quest meta")
 end
 check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded with the core")
 
@@ -233,7 +233,7 @@ check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded
 
 for _, case in ipairs({ { "Orc", 1, "Durotar" }, { "Tauren", 1, "Mulgore" }, { "Undead", 1, "Tirisfal" }, { "Skyborne", 1, "Zephras" },
     { "Orc", 13, "Barrens" }, { "Orc", 21, "20_22" }, { "Orc", 26, "25_27" }, { "Orc", 31, "30_35" }, { "Orc", 39, "38_40" }, { "Orc", 41, "40_43" },
-    { "Orc", 46, "45_47" }, { "Orc", 49, "49_50" } }) do
+    { "Orc", 46, "45_47" }, { "Orc", 49, "49_50" }, { "Orc", 51, "50_52" }, { "Orc", 53, "52_54" } }) do
     login({ race = case[1], level = case[2] })
     check(table.concat(W.loaded, " ") == case[3] and addon.Progress.route() ~= nil,
         case[1] .. " " .. case[2] .. " loads " .. case[3] .. " and no other module (" .. table.concat(W.loaded, " ") .. ")")
@@ -402,7 +402,7 @@ for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
             end
             local built, ahead = addon.Loader.list()
             local label = race .. (dungeons and " with dungeons" or "") .. ", " .. mode
-            check(addon.Progress.finished(), label .. " plays 1-50")
+            check(addon.Progress.finished(), label .. " plays 1-54")
             -- A client that cannot load on demand has to keep the builders of every guide ahead: over the
             -- budget until they are used up (plan §9). These ceilings only guard against it getting worse.
             check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1335 or 1260), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))

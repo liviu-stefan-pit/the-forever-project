@@ -1,0 +1,710 @@
+{
+ "schema": "project-forever/route-segment",
+ "pack": "horde-40-60-07-hyjal-winterspring",
+ "title": "Felwood, south and middle",
+ "steps": [
+  {
+   "id": "horde-40-60-07-hyjal-winterspring:arrive",
+   "tags": {
+    "arrival": true
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "You come from: Azshara and Orgrimmar, by wind rider to Splintertree Post in Ashenvale, level 52."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Get there: from Splintertree Post ride west on the Ashenvale road and take the road north into Felwood, up to the Emerald Sanctuary (51.2, 82.1). The furbolgs west of the border road are 48-50."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "With you: Magatha's and Jes'rimon's Payments for Jediga and Delivery to Andron Gant (Undercity), The New Springs (Winterspring) if you took it. Hearthstone at Orgrimmar. No flight path at Bloodvenom Post yet."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "First: Town stop 1 at the Emerald Sanctuary (next step)."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 51.2,
+      "y": 82.1,
+      "zone": "Felwood",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "sources": [],
+   "verified": false
+  },
+  {
+   "id": "h4060:felwood:a5155",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 1, the Emerald Sanctuary (level ~52.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Greta Mosshoof (51.2, 82.1): accept Forces of Jaedenar."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Taronn Redfeather (50.9, 81.6): accept Verifying the Corruption."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kelek Skykeeper (51.1, 81.8): accept A Sampling of Putrescence."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Grazle (50.9, 85.0): accept Timbermaw Ally."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Maybess Riverbreeze (46.8, 83.1): accept Cleansing Felwood. West of the others, by the road."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 51.21,
+      "y": 82.11,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5155,
+     "label": "Forces of Jaedenar"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 50.89,
+      "y": 81.62,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 5156,
+     "label": "Verifying the Corruption"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 51.14,
+      "y": 81.75,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 86577,
+     "label": "A Sampling of Putrescence"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 50.93,
+      "y": 85.01,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 8460,
+     "label": "Timbermaw Ally"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 46.75,
+      "y": 83.13,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4102,
+     "label": "Cleansing Felwood"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5155",
+     "label": "Wowhead quest 5155 (Forces of Jaedenar)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5156",
+     "label": "Wowhead quest 5156 (Verifying the Corruption)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86577",
+     "label": "Wowhead quest 86577 (A Sampling of Putrescence)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=8460",
+     "label": "Wowhead quest 8460 (Timbermaw Ally)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4102",
+     "label": "Wowhead quest 4102 (Cleansing Felwood)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 8
+  },
+  {
+   "id": "h4060:felwood:c8460",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 1, the Deadwood village and the woods around it (41-57, 73-94), level ~52.1:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Timbermaw Ally: 6 Deadwood Warriors (48-49), 6 Gardeners (48-49), 6 Pathfinders (49-50), 46-50, 89-94. Each kill also helps with Timbermaw Hold. Leave Overlord Ror for now."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "A Sampling of Putrescence: 8 organs from Angerclaw Bears (47-48), 41-57, 73-87, and 10 from Felpaw Wolves (47-48), 42-54, 79-89."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 48,
+      "y": 91,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 8460,
+     "label": "Timbermaw Ally"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 48,
+      "y": 83,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 86577,
+     "label": "A Sampling of Putrescence"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=8460",
+     "label": "Wowhead quest 8460 (Timbermaw Ally)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86577",
+     "label": "Wowhead quest 86577 (A Sampling of Putrescence)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 40
+  },
+  {
+   "id": "h4060:felwood:t8460",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 2, the Emerald Sanctuary (level ~52.1):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Grazle (50.9, 85.0): turn in Timbermaw Ally. Accept Speak to Nafien."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Kelek Skykeeper (51.1, 81.8): turn in A Sampling of Putrescence. Ride north."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 50.93,
+      "y": 85.01,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 8460,
+     "label": "Timbermaw Ally"
+    },
+    {
+     "type": "accept",
+     "questId": 8462,
+     "label": "Speak to Nafien"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 51.14,
+      "y": 81.75,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 86577,
+     "label": "A Sampling of Putrescence"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=8460",
+     "label": "Wowhead quest 8460 (Timbermaw Ally)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=8462",
+     "label": "Wowhead quest 8462 (Speak to Nafien)"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86577",
+     "label": "Wowhead quest 86577 (A Sampling of Putrescence)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 5
+  },
+  {
+   "id": "h4060:felwood:c5155",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 2, Jaedenar, the outer camps (34-39, 59-62), level ~52.2:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Forces of Jaedenar: 4 Hounds (50-51), 4 Guardians (50-51), 6 Adepts and 6 Cultists (51-52). Stay outside Shadow Hold. Leave at level 52.29 (about 40 kills on Jaedenar Cultists and Adepts, 51-52). Spawn points: 12. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 37,
+      "y": 61,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5155,
+     "label": "Forces of Jaedenar"
+    },
+    {
+     "type": "xp",
+     "level": 52,
+     "label": "Leave at level 52.29. Kill Jaedenar Cultist until then; skip it if you are already there.",
+     "mobId": 7112,
+     "mobName": "Jaedenar Cultist",
+     "mobLevel": 52,
+     "extra": 46759
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5155",
+     "label": "Wowhead quest 5155 (Forces of Jaedenar)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 45
+  },
+  {
+   "id": "h4060:felwood:a6162",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Town stop 3, Bloodvenom Post (level ~52.3):"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Dreka'Sur (34.8, 52.7): accept A Husband's Last Battle."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.8,
+      "y": 52.73,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 6162,
+     "label": "A Husband's Last Battle"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=6162",
+     "label": "Wowhead quest 6162 (A Husband's Last Battle)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "h4060:felwood:fp-bloodvenom",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Brakkar (34.4, 54.0): take the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Winna Hazzard (34.2, 52.3): accept Well of Corruption."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.44,
+      "y": 53.96,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the Bloodvenom Post flight path from Brakkar",
+     "place": "Bloodvenom Post"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 34.21,
+      "y": 52.34,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 4505,
+     "label": "Well of Corruption"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=4505",
+     "label": "Wowhead quest 4505 (Well of Corruption)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 3
+  },
+  {
+   "id": "horde-40-60-07-hyjal-winterspring:oozes",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 3, the oozes of the middle (39-43, 46-59), level ~52.3:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "The oozes of Bloodvenom Falls: Tainted Oozes (51-52), 39-43, 46-59, on the way north. Leave at level 52.37 (about 40 kills on Tainted Oozes, 51-52). Spawn points: 34. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 41,
+      "y": 53,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "xp",
+     "level": 52,
+     "label": "Leave at level 52.37. Kill Tainted Ooze until then; skip it if you are already there.",
+     "mobId": 7092,
+     "mobName": "Tainted Ooze",
+     "mobLevel": 52,
+     "extra": 58959
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 30
+  },
+  {
+   "id": "h4060:felwood:c5156",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Field trip 4, Shatter Scar Vale (40-45, 38-48), level ~52.4:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Statue of Malorne (42.0, 47.3): accept Stag Lord's Bauble. A statue by the road. Take the bauble."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Verifying the Corruption: 2 Entropic Beasts (51-52), 2 Entropic Horrors (51-54) in Shatter Scar Vale, 40-45, 38-42, and walk to the craters. Infernal Sentries (52-53) there are elites: go around them. Leave at level 52.41 (about 20 kills on Entropic Beasts, 51-52). Spawn points: 21. Quest drops count toward the kills; skip it if you are already there."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 42.05,
+      "y": 47.32,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "accept",
+     "questId": 86612,
+     "label": "Stag Lord's Bauble"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1448,
+      "x": 43,
+      "y": 40,
+      "zone": "Felwood",
+      "exact": true
+     }
+    },
+    {
+     "type": "complete",
+     "questId": 5156,
+     "label": "Verifying the Corruption"
+    },
+    {
+     "type": "xp",
+     "level": 52,
+     "label": "Leave at level 52.41. Kill Entropic Beast until then; skip it if you are already there.",
+     "mobId": 9878,
+     "mobName": "Entropic Beast",
+     "mobLevel": 52,
+     "extra": 66309
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/forever/quest=86612",
+     "label": "Wowhead quest 86612 (Stag Lord's Bauble)"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=5156",
+     "label": "Wowhead quest 5156 (Verifying the Corruption)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/shared-50-54-plan.md",
+     "label": "Shared 50-54 route plan 2026-12-01 (research pass, not play-tested yet)"
+    }
+   ],
+   "verified": false,
+   "minutes": 60
+  }
+ ]
+}
