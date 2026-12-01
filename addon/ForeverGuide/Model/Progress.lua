@@ -203,8 +203,21 @@ local function flightKnown(place)
     return false
 end
 
-local function proven(a)
+-- A class trainer's list was opened and closed (ForeverGuide_Train): at this stop's level or above, or nothing new had come by then.
+-- What the player bought is the player's business.
+local function visits()
+    local v = NS.char.trained
+    return v and v.n or 0
+end
+local function trained(sim)
+    local v = NS.char.trained
+    sim = floor(sim or 0)
+    return v ~= nil and ((v.level or 0) >= sim or (v.stop or 0) >= sim or (v.next or 0) > sim)
+end
+
+local function proven(a, sim)
     local k = a[1]
+    if k == "L" then return trained(sim) end
     if k == "H" then
         return NS.placeMatches(a[2], read(GetBindLocation))
     elseif k == "F" then
@@ -242,7 +255,7 @@ local function derived(t)
     -- No quest: done only when every action is proven. A trainer, a vendor or a plain
     -- waypoint is never ticked automatically.
     for _, a in ipairs(t[ACTIONS]) do
-        if not proven(a) then return "open" end
+        if not proven(a, t[SIM]) then return "open" end
     end
     return #t[ACTIONS] > 0 and "done" or "open"
 end
@@ -353,6 +366,7 @@ local function outgrown(t, lvl)
     end
     local sim = t[SIM] and floor(t[SIM])
     if not sim then return NEVER end
+    if t[ACTIONS][1] and t[ACTIONS][1][1] == "L" then return NS.char.joinedLevel and sim < NS.char.joinedLevel and ALWAYS or NEVER end
     if NS.char.joinedLevel and sim < NS.char.joinedLevel then return ALWAYS end
     return lvl >= sim + 1 and LATER or NEVER
 end
@@ -362,6 +376,7 @@ end
 -- order is free. The tasks of a step are in one piece, so the last done one answers it.
 local function isLater(i)
     local last = G.last[i]
+    if G.train[i] then return false end
     return last and G.lastDone > (last < 0 and -last or last)
 end
 
@@ -369,6 +384,9 @@ end
 local function isPassed(i)
     local last = G.last[i]
     if not last then return false end
+    -- Training is not carried away by what is done after it, only by the stop for the next training.
+    local train = G.train[i]
+    if train then return G.old[i] == ALWAYS or G.lastDone > train end
     if last < 0 then return isLater(i) end
     local o = G.old[i]
     return o == ALWAYS or (o == LATER and isLater(i))
@@ -419,29 +437,32 @@ local function countFlights()
     return n
 end
 
--- Level, hearthstone, flight paths and XP: what the tasks without quests depend on.
-local function readEnv(force)
-    local lvl, bind, flights = level(), read(GetBindLocation), countFlights()
-    local xp = G.hasXP and read(UnitXP, "player") or nil
-    if not force and lvl == G.level and bind == G.bind and xp == G.xp and flights == G.flights
-        and G.joined == NS.char.joinedLevel then
-        return
-    end
-    G.level, G.bind, G.xp, G.flights, G.joined = lvl, bind, xp, flights, NS.char.joinedLevel
-    for i, t in ipairs(G.tasks) do
-        if G.last[i] then
-            setStatus(i)
-            G.old[i] = outgrown(t, lvl)
-        end
-    end
-end
-
 local function dropStaleOverride(i)
     local t = G.tasks[i]
     local o = override(t)
     if not o or o.sig == P.signature(t) then return false end
     setOverride(t, nil)
     return true
+end
+
+-- Level, hearthstone, flight paths and XP: what the tasks without quests depend on.
+local function readEnv(force)
+    local lvl, bind, flights = level(), read(GetBindLocation), countFlights()
+    local xp = G.hasXP and read(UnitXP, "player") or nil
+    local seen = visits()
+    if not force and lvl == G.level and seen == G.visits and bind == G.bind and xp == G.xp and flights == G.flights
+        and G.joined == NS.char.joinedLevel then
+        return
+    end
+    G.visits = seen
+    G.level, G.bind, G.xp, G.flights, G.joined = lvl, bind, xp, flights, NS.char.joinedLevel
+    for i, t in ipairs(G.tasks) do
+        if G.last[i] then
+            if G.train[i] then dropStaleOverride(i) end
+            setStatus(i)
+            G.old[i] = outgrown(t, lvl)
+        end
+    end
 end
 
 local function dropStaleOverrides()
@@ -504,7 +525,7 @@ end
 
 -- Has something other than a quest changed since the last update?
 local function otherChanged()
-    return G.level ~= G.sawLevel or G.bind ~= G.sawBind or G.flights ~= G.sawFlights
+    return G.level ~= G.sawLevel or G.bind ~= G.sawBind or G.flights ~= G.sawFlights or visits() ~= G.sawVisits
         or pendingNow() ~= G.pendingSum or (G.shownXP and read(UnitXP, "player") ~= G.sawXP)
 end
 
@@ -620,7 +641,7 @@ local function refresh()
     if envDirty or wantLevel then
         local lvl = level()
         if wantLevel and lvl >= wantLevel then wantLevel = nil end
-        if lvl ~= G.sawLevel or read(GetBindLocation) ~= G.sawBind then changed = true end
+        if lvl ~= G.sawLevel or visits() ~= G.visits or read(GetBindLocation) ~= G.sawBind then changed = true end
     end
     if xpDirty and G.shownXP and read(UnitXP, "player") ~= G.sawXP then changed = true end
     if flightsDirty and countFlights() ~= G.sawFlights then changed = true end
@@ -782,6 +803,7 @@ function P.recompute(force)
             if a[1] == "X" then G.shownXP = true end
         end
     end
+    G.sawVisits = G.visits
     G.sawLevel, G.sawBind, G.sawFlights = G.level, G.bind, G.flights
     G.sawXP = G.shownXP and read(UnitXP, "player") or nil
     G.pendingSum = pendingNow()
@@ -803,7 +825,7 @@ end
 P.inner = { need = need, activate = activate, saveCursor = saveCursor, scan = scan, questOf = questOf, excluded = excluded,
     satisfied = satisfied, isTaken = isTaken, level = level, isPassed = isPassed, blockedBy = blockedBy, status = status,
     meta = meta, code = code, fresh = fresh, readEnv = readEnv, cursorIndex = cursorIndex, acceptAt = acceptAt, left = left, deferred = deferred, ask = ask,
-    aside = aside, isTravel = isTravel }
+    aside = aside, isTravel = isTravel, visits = visits }
 function P.inner.at() return G, char, passedOver, shown, dungeons end
 
 function P.onChange(fn) listeners[#listeners + 1] = fn end

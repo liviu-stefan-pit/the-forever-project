@@ -64,6 +64,26 @@ function M.row()
     return r
 end
 
+-- A counter: a box to the left of the row's words, the number to the right of them, a thin bar below. Made once, like rows.
+function M.newMeter(k)
+    local m = CreateFrame("Frame", nil, UI.frame.child)
+    local track = m:CreateTexture(nil, "BORDER")
+    track:SetPoint("BOTTOMLEFT", 22, 2)
+    track:SetPoint("BOTTOMRIGHT", -4, 2)
+    track:SetHeight(4)
+    colour(track, 0.2, 0.16, 0.12, 1)
+    m.bar = m:CreateTexture(nil, "ARTWORK")
+    m.bar:SetPoint("BOTTOMLEFT", 22, 2)
+    m.bar:SetHeight(4)
+    m.box = m:CreateTexture(nil, "ARTWORK")
+    m.box:SetPoint("TOPLEFT", 3, -4)
+    m.box:SetSize(14, 14)
+    m.count = words(m, "RIGHT")
+    m.count:SetPoint("TOPRIGHT", -4, -3)
+    UI.meters[k] = m
+    return m
+end
+
 local function edge(f, at, to, wide)
     local t = f:CreateTexture(nil, "BORDER")
     colour(t, 0.42, 0.33, 0.18, 1)
@@ -293,6 +313,7 @@ function M.show(on)
     if not on then
         if not UI.shown then return end
         UI.shown, UI.told, UI.spot, UI.card = nil, nil, nil, nil
+        if UI.goals then UI.watch(nil) end
         State.listen(nil)
         if NS.Planner then
             NS.Planner.sleep()

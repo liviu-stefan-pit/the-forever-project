@@ -108,5 +108,11 @@ end
 for _, event in ipairs({ "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "HEARTHSTONE_BOUND" }) do
     if not NS.eventAllowed(event) then poll = true end
 end
+-- The training list, not the talk (GOSSIP_SHOW): what it proves is in ForeverGuide_Train, kept as text.
+NS.Trainer = NS.lazy("trainText", "Train", 2)
+NS.on("TRAINER_SHOW", function()
+    local show = NS.Trainer.show
+    if show then show() end
+end)
 -- Not registered on purpose: GOSSIP_SHOW, QUEST_DETAIL, QUEST_PROGRESS, QUEST_COMPLETE.
 -- Opening or closing a window proves nothing.

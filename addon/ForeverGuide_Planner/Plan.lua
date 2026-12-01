@@ -23,7 +23,7 @@ function M.name(t)
 end
 
 -- What a task may be made of when its order in the group is free; and words that say it is not.
-local FREE = "ATCIHFRV"
+local FREE = "ATCIHFRVL"
 local WORDS = { "[Aa]fter", "[Tt]hen", "[Bb]efore", "[Ll]ast", "first", "[Oo]nce", "[Uu]ntil" } -- (First Aid is none)
 
 local function placeOf(G, i, first)

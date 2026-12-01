@@ -223,7 +223,8 @@ do
     check(indexKB < 20, "index under 20 KB")
     -- Over its 150 KB on a 64-bit Lua, which is what the game and CI have (plan §9): the ceiling only
     -- guards against it getting worse.
-    check(coreKB < 162, "core and index under 162 KB (budget 150)")
+    -- 165 with the five guides of 40-50 (index 8.5 -> 12.2 KB); 169 with training (phase 11).
+    check(coreKB < 171, "core and index under 171 KB (budget 150)")
     check(#index.data.order == 18 and index.data.quests == nil, "the index has no quest meta")
 end
 check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded with the core")
@@ -257,7 +258,8 @@ end
 -- Memory of every guide, alone and with the next one ----------------------------------------
 
 local LIMIT = 700
-local PLAY = 620 -- arrow and planner included, without the window (with it: the whole 700)
+local DECIDE = 730 -- for the two seconds of a decision: 702 with the guides of 40-50, 721 with counters and training
+local PLAY = 630 -- arrow and planner included, without the window (with it: the whole 700)
 local active = {}
 local function play(onGuide, opts)
     login(opts)
@@ -297,8 +299,14 @@ local function play(onGuide, opts)
         else
             for _, a in ipairs(t[7]) do
                 local q = (a[1] == "A" or a[1] == "T" or a[1] == "C") and a[2] or (a[1] == "I" and a[4]) or nil
+                if a[1] == "L" then
+                    fire("TRAINER_SHOW")
+                    fire("TRAINER_CLOSED")
+                end
                 if a[1] == "A" and not W.done[q] and not W.log[q] then
-                    W.log[q] = { objectives = {} }
+                    -- With something to count, so that the counters are there.
+                    W.log[q] = { objectives = { { text = "Boars slain: 1/8", numFulfilled = 1, numRequired = 8, finished = false },
+                        { text = "Tusks: 0/6", numFulfilled = 0, numRequired = 6, finished = false } } }
                 elseif a[1] == "T" then
                     W.log[q], W.done[q] = nil, true
                     fire("QUEST_TURNED_IN", q)
@@ -397,9 +405,9 @@ for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
             check(addon.Progress.finished(), label .. " plays 1-50")
             -- A client that cannot load on demand has to keep the builders of every guide ahead: over the
             -- budget until they are used up (plan §9). These ceilings only guard against it getting worse.
-            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1180 or 1130), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
+            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1335 or 1260), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
             if not all then
-                check(decided > peak - 20 and decided < LIMIT, string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
+                check(decided > peak - 20 and decided < DECIDE, string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
             end
             check(W.most <= 2, label .. ": never more than two guides built (" .. tostring(W.most) .. ")")
             check(#ahead == 0 and #built <= 2, label .. ": no guide left behind at the end")

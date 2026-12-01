@@ -11,6 +11,8 @@ that fit, shows one thing to do at a time, and points an arrow at it. Part of
 - The window is there when you log in. Type `/fg`, or click the minimap button, to show or hide it.
 - **Menu** has the guides, the options (size, background, lock, arrow, dungeons) and help. Right-click on the minimap button opens it too.
 - Steps tick by themselves when the game confirms them. Opening a window or talking to somebody never ticks anything.
+- Kill and collect tasks count live, with the numbers of the quest log. A training stop ticks when you opened and closed your class trainer's list; what you buy is up to you.
+- New ranks take the place of the old ones on your action bars (Menu switches it off); new abilities are offered with one click.
 - **Skip** leaves a task for later. It waits under *Behind you*.
 - The addon only suggests. It never changes your guide without a yes.
 

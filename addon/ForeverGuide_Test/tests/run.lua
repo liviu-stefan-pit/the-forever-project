@@ -197,7 +197,7 @@ local function login(extra, withoutGuide)
     for i = #T.checks, 1, -1 do
         local c = T.checks[i]
         if not c.auto and ((c.phase == "4" and not withPhase4) or (c.phase == "5" and not withPhase5)
-            or (c.phase == "6" and not withPhase6) or (c.phase == "7" and not withPhase7) or (c.phase == "8" and not withPhase8) or c.phase == "9") then table.remove(T.checks, i) end
+            or (c.phase == "6" and not withPhase6) or (c.phase == "7" and not withPhase7) or (c.phase == "8" and not withPhase8) or c.phase == "9" or c.phase == "11") then table.remove(T.checks, i) end
     end
     if extra then extra(T) end
     fire("ADDON_LOADED", "ForeverGuide_Test")

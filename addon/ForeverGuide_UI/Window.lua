@@ -11,18 +11,21 @@ if NS.UI then return end
 local State = NS.State
 
 NS.UIView = NS.lazy("viewText", "UI", 0)
+NS.UIGoals = NS.lazy("goalsText", "UI", 0)
 NS.UIPanel = NS.lazy("panelText", "UI", 0)
 NS.UIFrame = NS.lazy("frameText", "UI", 0)
 local names = {}
-for name in ("render news toast plain left say"):gmatch("%a+") do names[name] = "UIView" end
+for name in ("render plain left say"):gmatch("%a+") do names[name] = "UIView" end
+for name in ("news toast goal meter meterAll goalsOf gauge ungauge watch"):gmatch("%a+") do names[name] = "UIGoals" end
 for name in ("act hint page"):gmatch("%a+") do names[name] = "UIPanel" end
-for name in ("start show apply button window font words save put place dragStart dragStop sizeStart sizeStop miniDrag row sized fade"):gmatch("%a+") do
+for name in ("start show newMeter apply button window font words save put place dragStart dragStop sizeStart sizeStop miniDrag row sized fade"):gmatch("%a+") do
     names[name] = "UIFrame"
 end
 local UI = NS.cold("UI", names)
 NS.UI = UI
 
 UI.pool = {}                     -- the rows of the tracker
+UI.meters = {}                   -- the counters that stand in some of them (Frame.lua)
 UI.scroll, UI.far = 0, 0         -- pixels the rows are moved up, and can be
 -- frame, list, mini, edit, light: the frames, once they are there. shown: the tracker is. open: the list's page.
 -- told: the toast. seen: the change the player was told of. spot: where the yards go: { row, words, map, x, y }.
@@ -70,6 +73,25 @@ function UI.refresh()
     if queued or not UI.shown then return end
     queued = true
     State.after(0, look)
+end
+
+-- Counters (Goals.lua): UI.goals is what the task on show counts. The numbers are always the game's own, nothing is added up
+-- here, so an abandoned quest begins at 0.
+
+-- Something was killed, looted, taken or lost: looked at once, and not more than once a second.
+local looking, looked = nil, -9
+local function tally()
+    looking, looked = nil, State.read(GetTime) or 0
+    if UI.shown and UI.goals then UI.meterAll() end
+end
+function UI.counted(unit)
+    if looking or (type(unit) == "string" and unit ~= "player") then return end
+    looking = true
+    local since = (State.read(GetTime) or 0) - looked
+    State.after(since >= 1 and 0.1 or since >= 0 and 1 - since or 1, tally)
+end
+function UI.unlit()
+    if UI.goals then UI.meterAll(true) end
 end
 
 -- What the planner tells.

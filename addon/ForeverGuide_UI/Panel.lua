@@ -53,6 +53,7 @@ function pages.menu()
         { "Window size: " .. percent(db.scale, 1), "scale" },
         { "Background: " .. percent(db.opacity, 0.9), "opacity" },
         { "Fade in a fight: " .. onOff(db.fade == true), "fade" },
+        { "Put new ranks on my action bars: " .. onOff(db.ranks ~= false), "ranks", nil, "At a trainer, a higher rank takes the place of the old one." },
         { "Minimap button: " .. (db.minimap.hide == true and "hidden" or "shown"), "minimap", nil, "/fg shows and hides the window too." },
         { "Put everything back in its place", "reset", nil, "Place and size of the window, the arrow and the minimap button." },
         { "Undo the last change", "undo" },
@@ -326,6 +327,9 @@ function does.reload()
 end
 function does.noreload() NS.Loader.reloadFor = nil end
 
+function does.ranks() NS.db.ranks = NS.db.ranks == false end
+function does.notrain() NS.char.trained.hid = State.level() end
+
 function does.arrow()
     NS.db.arrow = not NS.db.arrow
     if NS.Arrow then NS.Arrow.show() end
@@ -388,8 +392,13 @@ function does.reset()
 end
 
 function M.act(word, arg)
-    if not does[word] then return end
-    does[word](arg)
+    if word == "bars" then
+        NS.Trainer.does(arg)
+    elseif does[word] then
+        does[word](arg)
+    else
+        return
+    end
     UI.refresh()
     if UI.open and word ~= "page" then M.page() end
 end

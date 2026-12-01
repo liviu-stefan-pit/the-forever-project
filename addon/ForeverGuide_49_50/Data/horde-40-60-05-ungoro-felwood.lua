@@ -193,7 +193,7 @@ NS.packs["horde-40-60-05-ungoro-felwood"] = function()
       {"h4060:un-goro-crater:t4504", 2, 3, 1446, 51.6, 25.44, {{"Y", "Ratchet"}}, "Bulkrek Ragefist (51.6, 25.4): fly to Ratchet, by way of the Crossroads.", nil, nil, 50.61},
       {"h4060:the-barrens:t4147", 1, 1, 1413, 62.45, 38.73, {{"T", 4147}}, "Liv Rizzlefix (62.5, 38.7): turn in Marvon's Workshop. Leave Zapper Fuel, it is a dungeon quest.", nil, nil, 50.63},
       {"h4060:the-barrens:t4147", 2, 3, 1413, 63.08, 37.16, {{"Y", "Orgrimmar"}}, "Bragok (63.1, 37.2): fly to Orgrimmar, by way of the Crossroads.", nil, nil, 50.63},
-      {"h4060:tanaris:fly-a91e44", 1, 1, 1454, 45.12, 63.89, {{"R"}}, "Town stop 12, Orgrimmar (level ~50.6):\nTrain your level 50 spells. The next guide starts here.", nil, nil, 50.63},
+      {"h4060:tanaris:fly-a91e44", 1, 1, 1454, 45.12, 63.89, {{"L", "Hunter:3406:Xor'juul:1454:67.24:20.2;Mage:5883:Enyo:1454:38.78:85.67;Priest:6014:X'yera:1454:36.01:87.73;Rogue:3328:Ormok:1454:43.9:54.63;Shaman:3344:Kardris Dreamseeker:1454:38.8:36.37;Warlock:3325:Mirket:1454:48.62:46.95;Warrior:3354:Sorek:1454:80.39:32.38"}}, "Town stop 12, Orgrimmar (level ~50.6):\nTrain your level 50 spells. The next guide starts here.", nil, nil, 50.63},
     },
     -- Quest id -> {level, reqLevel, name, preSingle, preGroup, exclusiveTo, breadcrumbFor}
     quests = {

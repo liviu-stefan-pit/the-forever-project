@@ -149,6 +149,29 @@ local function rowFor(t, char, dropped, before)
     return row
 end
 
+-- Phase 11: class training.
+-- A training task (L) as this character has it: the trainer of its class there, and its own words when it was split off
+-- another stop. nil: the town has none of that class. Written into the row: what the other classes need is let go.
+local function training(t, char)
+    local a = t[T.ACTIONS][1]
+    if not a or a[1] ~= "L" or not (a[2] or a[3]) then return t end
+    local id, name, map, x, y
+    if type(a[2]) == "string" and char.class then
+        id, name, map, x, y = (";" .. a[2]):match(";" .. char.class .. ":(%d+):([^:]+):(%d+):([%d%.]+):([%d%.]+)")
+        if not id and a[3] then return nil end
+        t[T.ACTIONS] = { { "L", tonumber(id), a[3] } }
+    end
+    if id then
+        t[T.MAP], t[T.X], t[T.Y] = tonumber(map), tonumber(x), tonumber(y)
+    elseif a[3] and t[T.TEXT] == "" then
+        t[T.MAP], t[T.X], t[T.Y] = nil, nil, nil
+    end
+    if a[3] and t[T.TEXT] == "" then
+        t[T.TEXT] = (name and name .. " (" .. x .. ", " .. y .. ")" or "Your class trainer") .. ": train your abilities."
+    end
+    return t
+end
+
 -- { id, title, steps, tasks = visible rows in order, raw = row -> position in the whole
 --   pack, rawIndex = "step#idx" -> position in the whole pack, dropped = step id -> its
 --   actions this character does not see (a step's done-ness still counts them) }
@@ -166,6 +189,7 @@ function Route.build(packId, char, dungeons)
             visible = matches(t[T.FILTER], char) and headVisible(pack.steps[id], dungeons)
         end
         local row = visible and rowFor(t, char, route.dropped, route.tasks[#route.tasks])
+        row = row and training(row, char)
         if row then
             route.tasks[#route.tasks + 1] = row
             route.raw[row] = i

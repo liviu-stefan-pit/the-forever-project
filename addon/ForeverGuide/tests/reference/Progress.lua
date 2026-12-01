@@ -146,8 +146,14 @@ local function flightKnown(place)
     return false
 end
 
-local function proven(a)
+local function proven(a, sim)
     local k = a[1]
+    -- Phase 11: a class trainer was visited.
+    if k == "L" then
+        local v = NS.char.trained or {}
+        sim = math.floor(sim or 0)
+        return math.max(v.level or 0, v.stop or 0) >= sim and NS.char.trained ~= nil or (v.next or 0) > sim
+    end
     if k == "H" then
         return NS.placeMatches(a[2], read(GetBindLocation))
     elseif k == "F" then
@@ -185,7 +191,7 @@ local function derived(t)
     -- No quest: done only when every action is proven. A trainer, a vendor or a plain
     -- waypoint is never ticked automatically.
     for _, a in ipairs(t[ACTIONS]) do
-        if not proven(a) then return "open" end
+        if not proven(a, t[SIM]) then return "open" end
     end
     return #t[ACTIONS] > 0 and "done" or "open"
 end
@@ -195,6 +201,7 @@ local function taskSignature(t)
     for _, a in ipairs(t[ACTIONS]) do
         local k, q = questOf(a)
         if k then parts[#parts + 1] = code(q) end
+        if a[1] == "L" then parts[#parts + 1] = "L" .. (NS.char.trained and NS.char.trained.n or 0) end
     end
     return table.concat(parts, ",")
 end
@@ -272,6 +279,7 @@ local function outgrown(t, later)
     local sim = t[SIM] and math.floor(t[SIM])
     if not sim then return false end
     if NS.char.joinedLevel and sim < NS.char.joinedLevel then return true end
+    if t[ACTIONS][1] and t[ACTIONS][1][1] == "L" then return false end
     return later and level() >= sim + 1
 end
 
@@ -281,16 +289,24 @@ end
 -- other tasks go with it.
 local function passedFlags()
     local passed, skip, nearest, several = {}, {}, nil, false
+    local train, lastDone = 9999, 0 -- the next training task; the last quest task that is done
+    for i, t in ipairs(route.tasks) do
+        if questBacked(t) and status(t) == "done" then lastDone = i end
+    end
     for i = #route.tasks, 1, -1 do
         local t = route.tasks[i]
         if not questBacked(t) then
             local later = several or (nearest ~= nil and nearest ~= t[STEP])
-            if questStep[t[STEP]] then
+            local a = t[ACTIONS][1]
+            if a and a[1] == "L" then
+                passed[i] = (outgrown(t, false) or lastDone > train) or nil
+                train = i
+            elseif questStep[t[STEP]] then
                 passed[i] = later or nil
             else
                 passed[i] = outgrown(t, later) or nil
             end
-            skip[i] = later or passed[i]
+            skip[i] = a and a[1] == "L" and passed[i] or not (a and a[1] == "L") and (later or passed[i])
         elseif status(t) == "done" then
             if nearest and nearest ~= t[STEP] then several = true end
             nearest = t[STEP]
@@ -444,6 +460,7 @@ local function snapshot()
     for name in pairs(NS.char.flights) do parts[#parts + 1] = name end
     table.sort(parts)
     parts[#parts + 1] = tostring(level())
+    parts[#parts + 1] = "L" .. (NS.char.trained and NS.char.trained.n or 0)
     parts[#parts + 1] = tostring(read(GetBindLocation))
     -- XP changes with every kill: only look at it when the shown task asks for it.
     local t = shown and route.tasks[shown]

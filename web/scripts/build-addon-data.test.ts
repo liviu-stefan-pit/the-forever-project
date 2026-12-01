@@ -11,6 +11,8 @@ import {
   ADDON_PACKS,
   alignText,
   buildAddonData,
+  classTrainers,
+  trainersAt,
   dungeonId,
   ADDON_ROOT,
   CODE_TEXTS,
@@ -54,9 +56,9 @@ describe("unbatching a town stop (tirisfal-1-12:044, Brill)", () => {
   const { head, tasks } = unbatchStep(step("tirisfal-1-12:044"), lookup, warnings);
 
   it("cuts one task per goto, keeping the site step id and a 1-based index", () => {
-    expect(tasks).toHaveLength(10);
-    expect(tasks.map((t) => t.stepId)).toEqual(Array(10).fill("tirisfal-1-12:044"));
-    expect(tasks.map((t) => t.idx)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(tasks).toHaveLength(11);
+    expect(tasks.map((t) => t.stepId)).toEqual(Array(11).fill("tirisfal-1-12:044"));
+    expect(tasks.map((t) => t.idx)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     expect(tasks.map((t) => [t.map, t.x, t.y])).toEqual([
       [1420, 61.72, 52.05],
       [1420, 60.59, 51.76],
@@ -68,6 +70,7 @@ describe("unbatching a town stop (tirisfal-1-12:044, Brill)", () => {
       [1420, 57.44, 48.85],
       [1420, 61.75, 51.44],
       [1420, 61.82, 52.83],
+      [1420, 61.82, 52.83],
     ]);
   });
 
@@ -75,7 +78,8 @@ describe("unbatching a town stop (tirisfal-1-12:044, Brill)", () => {
     expect(tasks[0]!.actions).toEqual([["H", "Brill"], ["T", 8]]);
     expect(tasks[1]!.actions).toEqual([["T", 383], ["A", 427], ["A", 99134], ["A", 99141]]);
     expect(tasks[2]!.actions).toEqual([["C", 99134, 1]]);
-    expect(tasks[9]!.actions).toEqual([["R"], ["R"]]);
+    expect(tasks[9]!.actions).toEqual([["R"]]); // First Aid
+    expect(tasks[10]!.actions).toEqual([["L", 0, 1]]); // the class trainer, a task of its own
   });
 
   it("gives each NPC its own text line and keeps the heading", () => {
@@ -96,7 +100,7 @@ describe("unbatching a town stop (tirisfal-1-12:044, Brill)", () => {
   });
 
   it("sorts stops and field objectives into kinds", () => {
-    expect(tasks.map((t) => t.kind)).toEqual(["stop", "stop", "field", "stop", "stop", "stop", "stop", "stop", "stop", "stop"]);
+    expect(tasks.map((t) => t.kind)).toEqual(["stop", "stop", "field", "stop", "stop", "stop", "stop", "stop", "stop", "stop", "stop"]);
   });
 
   it("keeps filter and simulated level on every task", () => {
@@ -131,7 +135,7 @@ describe("dependency edges inside a step", () => {
   it("objective and turn-in depend on the accept of the same quest", () => {
     const { tasks } = unbatchStep(step("tirisfal-1-12:044"), lookup, []);
     // 044.3 completes Discipline and 044.4 does Patience's objective: both accepted at 044.2 (Executor Zygand).
-    expect(tasks.map((t) => t.deps)).toEqual([[], [], [2], [2], [], [], [], [], [], []]);
+    expect(tasks.map((t) => t.deps)).toEqual([[], [], [2], [2], [], [], [], [], [], [], []]);
   });
 
   it("an accept depends on the task that turns in its QuestieDB prerequisite (pre.single and pre.group)", () => {
@@ -368,6 +372,46 @@ describe("text and action mismatch warnings", () => {
   });
 });
 
+describe("class training", () => {
+  const spots = [
+    { id: 1, cls: "Mage", name: "Far", map: 1420, x: 90, y: 90 },
+    { id: 2, cls: "Mage", name: "Near", map: 1420, x: 22, y: 20 },
+    { id: 3, cls: "Warrior", name: "Frang", map: 1420, x: 25, y: 20 },
+    { id: 4, cls: "Warrior", name: "Other map", map: 1411, x: 20, y: 20 },
+    { id: 5, cls: "Rogue", name: "City", map: 1454, x: 90, y: 90 },
+  ];
+  const trainer = (label: string) => ({ type: "trainer", label }) as Step["actions"][number];
+  const accept = (questId: number) => ({ type: "accept", questId, label: `Q${questId}` }) as Step["actions"][number];
+  const turnin = (questId: number) => ({ type: "turnin", questId, label: `Q${questId}` }) as Step["actions"][number];
+  const run = (actions: Step["actions"]) => unbatchStep(synthetic("s", ["Do it."], actions), () => undefined, [], spots).tasks;
+
+  it("comes right after its stop, with the nearest trainer of each class, and the rest moves on", () => {
+    const tasks = run([goto(20, 20), accept(1), trainer("Visit your class trainer"), goto(30, 30), turnin(1)]);
+    expect(tasks.map((t) => [t.idx, t.actions, t.deps])).toEqual([
+      [1, [["A", 1]], []],
+      [2, [["L", "Mage:2:Near:1420:22:20;Warrior:3:Frang:1420:25:20", 1]], []],
+      [3, [["T", 1]], [1]],
+    ]);
+  });
+
+  it("is before the flight of the same stop", () => {
+    expect(run([goto(20, 20), trainer("Visit your class trainer"), { type: "fly", label: "Fly to Ratchet" } as Step["actions"][number]]).map((t) => t.actions[0]![0])).toEqual(["L", "Y"]);
+  });
+
+  it("stays where the step names the trainer, and professions stay what they were", () => {
+    expect(run([goto(20, 20), trainer("Train at Frang")])[0]).toMatchObject({ idx: 1, x: 20, y: 20, actions: [["L"]], text: "Do it." });
+    expect(run([goto(20, 20), accept(1), trainer("Train First Aid at Rawrk")]).map((t) => t.actions)).toEqual([[["A", 1], ["R"]]]);
+  });
+
+  it("knows Horde class trainers only", () => {
+    const npc = (sub: string, friendly: string) => ({ name: "N", sub, friendly, services: ["trainer"], spawns: { "14": [[1, 2]] } });
+    const db = { npcs: { 7: npc("Mage Trainer", "H"), 8: npc("Mage Trainer", "A"), 9: npc("Cook", "H") }, zones: { "14": { uiMapId: 1411 } } } as never;
+    expect(classTrainers(db)).toEqual([{ id: 7, cls: "Mage", name: "N", map: 1411, x: 1, y: 2 }]);
+    expect(trainersAt({ mapId: 1454, x: 1, y: 1 }, spots)).toBe("Rogue:5:City:1454:90:90");
+    expect(trainersAt({ mapId: 1458, x: 1, y: 1 }, spots)).toBeUndefined();
+  });
+});
+
 describe("Lua output", () => {
   const guide = (steps: Step[]): Guide => ({
     slug: "tirisfal-1-12",
@@ -399,7 +443,7 @@ describe("Lua output", () => {
       '      {"tirisfal-1-12:044", 1, 1, 1420, 61.72, 52.05, {{"H", "Brill"}, {"T", 8}}, "Innkeeper Renee: set your hearthstone, turn in A Rogue\'s Deal.", nil, F[1], 6.21},\n',
     );
     expect(lua).toContain('{"tirisfal-1-12:044", 3, 2, 1420, 60.6, 52.3, {{"C", 99134, 1}}, ');
-    expect(lua.match(/^ {6}\{"tirisfal-1-12:/gm)).toHaveLength(13);
+    expect(lua.match(/^ {6}\{"tirisfal-1-12:/gm)).toHaveLength(14);
   });
 
   it("escapes strings for Lua 5.1 (no \\u escapes)", () => {

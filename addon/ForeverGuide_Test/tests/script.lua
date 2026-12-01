@@ -107,7 +107,7 @@ check(must <= 90, "under 90 minutes without the optional sessions (" .. must .. 
 
 -- Every button and command in the script exists.
 local code, commands = "", read(ROOT .. "/Window.lua") .. read(ROOT .. "/../ForeverGuide/Core.lua")
-for _, f in ipairs({ "/Window.lua", "/../ForeverGuide_UI/Frame.lua", "/../ForeverGuide_UI/Panel.lua", "/../ForeverGuide_UI/View.lua" }) do code = code .. read(ROOT .. f) end
+for _, f in ipairs({ "/Window.lua", "/../ForeverGuide_UI/Frame.lua", "/../ForeverGuide_UI/Panel.lua", "/../ForeverGuide_UI/View.lua", "/../ForeverGuide_Train/Train.lua" }) do code = code .. read(ROOT .. f) end
 for n, s in ipairs(T.sessions) do
     for k, step in ipairs(s.steps) do
         local both = step.Do .. step.See

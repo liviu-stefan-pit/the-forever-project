@@ -64,7 +64,7 @@ NS.PlannerPlan.Planner=M
 if#`8>40 `& `8=`8`1(.+) ")`:`8:sub(1,40)`1(.+) ")`-`8:sub(1,40)`)
 `"`8
 `)
-`!FREE="ATCIHFRV"
+`!FREE="ATCIHFRVL"
 `!WORDS={"[Aa]fter`PTt]hen`PBb]efore`PLl]ast","`,`POo]nce`PUu]ntil"}
 `!`$`K`,)
 `!t=G.`%i]

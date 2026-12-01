@@ -15,7 +15,7 @@ import { ROUTE_CHAINS, startOf } from "../src/lib/routeChains.ts";
 import { guideForLevel } from "../src/lib/startHere.ts";
 import { isStepDone, NO_QUEST_STEPS, skipFlagsForGuide } from "../src/state/questProgress.ts";
 import { createProfileEvaluator, type VisibilityEvaluator } from "../src/state/visibility.ts";
-import { ADDON_DIR, ADDON_PACKS, ADDON_ROOT, buildAddonData, encodeAction, HANDOFF, loadBuilt, modules, renderFiles, type AddonData } from "./build-addon-data.ts";
+import { ADDON_DIR, ADDON_PACKS, ADDON_ROOT, buildAddonData, encodeAction, HANDOFF, isClassTraining, loadBuilt, modules, renderFiles, type AddonData } from "./build-addon-data.ts";
 import { loadBuildQuestDb } from "./build-data.ts";
 
 const LUA = ["lua5.1", "lua"].find((bin) => /Lua 5\.1/.test(`${spawnSync(bin, ["-v"]).stderr ?? ""}${spawnSync(bin, ["-v"]).stdout ?? ""}`));
@@ -48,7 +48,7 @@ const visibleSteps = (g: Guide, vis: VisibilityEvaluator) => g.steps.filter((s) 
 
 /** The actions the site shows on a step, as the addon writes them. */
 function actionLines(step: Step, vis: VisibilityEvaluator): string[] {
-  return step.actions.filter((a) => vis.line(a.filter)).flatMap((a) => {
+  return step.actions.filter((a) => vis.line(a.filter) && !isClassTraining(a)).flatMap((a) => {
     const code = encodeAction(a, step);
     if (!code) return [];
     // Lua sees a list up to its first missing argument.

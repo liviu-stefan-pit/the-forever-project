@@ -180,7 +180,7 @@ local function clean(db, char)
     for _, name in ipairs({ "joinedLevel", "startLevel", "reaccept" }) do only(char, name, "number") end
     for _, name in ipairs({ "start", "detected" }) do only(char, name, "string") end
     for _, name in ipairs({ "dungeons", "sure" }) do only(char, name, "boolean") end
-    for _, name in ipairs({ "cursor", "place", "ticks", "skipped", "postponed", "catchup", "abandoned", "flights", "declined", "tracker" }) do
+    for _, name in ipairs({ "cursor", "place", "ticks", "skipped", "postponed", "catchup", "abandoned", "flights", "declined", "tracker", "trained" }) do
         only(char, name, "table")
     end
     each(char.abandoned, quest)
@@ -190,10 +190,11 @@ local function clean(db, char)
         each(v, function(_, o) return type(o) == "table" end)
         return type(k) == "string" and type(v) == "table"
     end)
+    each(char.trained, function(_, v) return quest(v) and v == v end)
     if char.catchup then
         for _, name in ipairs({ "skip", "back" }) do only(char.catchup, name, "table") end
     end
-    for _, name in ipairs({ "arrow", "lock", "fade" }) do only(db, name, "boolean") end
+    for _, name in ipairs({ "arrow", "lock", "fade", "ranks" }) do only(db, name, "boolean") end
     for _, name in ipairs({ "scale", "opacity" }) do only(db, name, "number") end
     only(db, "loader", "string")
 end
