@@ -3,6 +3,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router";
 import { router } from "./router";
+import { reloadOnStaleChunk } from "./staleChunk";
 import { startSearchWorker } from "./search/workerClient";
 import { ProfileProgressProvider } from "./state/profiles";
 // Self-hosted fonts (no third-party font requests): only the weights the UI uses.
@@ -69,6 +70,8 @@ if (import.meta.env.PROD && "serviceWorker" in navigator && window.isSecureConte
     void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch(() => undefined);
   });
 }
+
+reloadOnStaleChunk();
 
 const root = document.getElementById("root");
 if (!root) throw new Error("#root element missing");

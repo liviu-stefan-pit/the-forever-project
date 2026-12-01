@@ -39,7 +39,9 @@ function scopePath(url) {
 
 async function networkFirst(request) {
   try {
-    const res = await fetch(request);
+    // no-cache: ask the server even when the browser remembers a redirect. Until December 2026 the
+    // site answered /profile, /transfer and /guide with a permanent redirect to the front page.
+    const res = await fetch(request, { cache: "no-cache" });
     if (res.ok) (await caches.open(SHELL)).put("./index.html", res.clone());
     return res;
   } catch {

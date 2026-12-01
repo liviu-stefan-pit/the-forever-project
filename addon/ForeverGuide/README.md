@@ -25,7 +25,7 @@ when they are needed, so memory stays small.
 
 ## What it does not do
 
-No Alliance, no levels above 40 yet (it gives you the link to the site), no automatic quest accepting, nothing sent anywhere. On a client that is
+No Alliance, no automatic quest accepting, nothing sent anywhere. On a client that is
 not in English, setting your hearthstone and learning a flight path have to be ticked by hand.
 
 ## Icon and store images

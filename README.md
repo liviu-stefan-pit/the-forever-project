@@ -48,7 +48,7 @@ it into `World of Warcraft\_forever_\Interface\AddOns\`.
 | Addon | Download | What it does |
 |---|---|---|
 | **AdventureLog** | [AdventureLog.zip](https://github.com/liviu-stefan-pit/the-forever-project/releases/download/adventurelog-latest/AdventureLog.zip) | Saves your progress (completed quests, quest log, level, professions, gold, gear and more) for the site's **Profile** page, and keeps a diary of each character while you play (where you go, quests, XP, loot, kills, deaths, time) so recorded play can improve the guides. [README](addon/AdventureLog/README.md) |
-| **ForeverGuide** | [ForeverGuide.zip](https://github.com/liviu-stefan-pit/the-forever-project/releases/download/foreverguide-latest/ForeverGuide.zip) | First test build: the Horde 1-40 guide inside the game, with an arrow. Copy every folder of the zip. [README](addon/ForeverGuide/README.md) |
+| **ForeverGuide** | [ForeverGuide.zip](https://github.com/liviu-stefan-pit/the-forever-project/releases/download/foreverguide-latest/ForeverGuide.zip) | Test build: the Horde 1-60 guide inside the game, with an arrow. Copy every folder of the zip. [README](addon/ForeverGuide/README.md) |
 
 Neither addon sends anything anywhere. They write only to WoW's SavedVariables (and, for AdventureLog's
 export script, a local folder on your PC). Nothing is uploaded unless you upload it yourself.

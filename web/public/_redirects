@@ -1,5 +1,10 @@
 # App routes that stay a client-rendered shell. No catch-all: unknown paths are 404.html.
-/quest/*    /index.html   200
-/profile    /index.html   200
-/transfer   /index.html   200
-/guide      /index.html   200
+# The target is "/", never "/index.html": Cloudflare Pages answers /index.html with a 308 to the
+# front page, and drops a "/*" rule that points at it as an infinite loop.
+/quest/*    /   200
+/profile    /   200
+/profile/   /   200
+/transfer   /   200
+/transfer/  /   200
+/guide      /   200
+/guide/     /   200
