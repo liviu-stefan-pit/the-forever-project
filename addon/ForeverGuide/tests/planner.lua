@@ -908,6 +908,161 @@ return function(ROOT, tocFiles, check)
         end
     end
 
+    -- What is done in one go (Trip.lua). One percent is ten yards. Deathknell: 147, 196 and 329 yards apart.
+    local function trips()
+        local function field(rows, more)
+            local o = { quests = QUESTS, tasks = rows, log = {} }
+            for q = 1, 12 do
+                o.log[q] = { objectives = { { finished = false, numFulfilled = 0, numRequired = 5 }, { finished = false, numFulfilled = 0, numRequired = 5 } } }
+            end
+            rows[#rows + 1] = t("end", 1, 50, 50, { { "T", 1 } })
+            for k, v in pairs(more or {}) do o[k] = v end
+            login(o)
+            NS.UI = { shown = true }
+            return o
+        end
+        local function members()
+            local trip, out = L.trip(), {}
+            for k, m in ipairs(trip or {}) do out[k] = m.t[8] .. (m.open and "" or "+") end
+            return table.concat(out, " ")
+        end
+        local function extra()
+            local out = {}
+            for k, m in ipairs((L.trip() or {}).also or {}) do out[k] = m.t[8] end
+            return table.concat(out, " ")
+        end
+        local function objective(q, n)
+            W.log[q].objectives[n].finished, W.log[q].objectives[n].numFulfilled = true, 5
+            fire("QUEST_LOG_UPDATE")
+            wait(1.3)
+        end
+        local function knell(more)
+            return field({ t("k", 1, 50, 50, { { "C", 3, 1 } }), t("k", 2, 64.7, 50, { { "C", 2, 1 } }), t("k", 3, 32, 50, { { "C", 2, 2 } }) }, more)
+        end
+        local all, id, key = "k.1 k.2 k.3", nil, nil
+        for _, x in ipairs({ 20, 32, 50, 64.7, 90 }) do
+            knell({ x = x })
+            local trip = L.trip()
+            is(members(), all, "one card, wherever the player comes from (" .. x .. ")")
+            id, key = id or trip.id, key or trip.key
+            check(trip.id == id and trip.key == key and trip.others == 0, "planner: and it is the same one")
+        end
+        walk(32, 50)
+        is(at(), "k.3", "the arrow still turns to the nearest")
+        is(members(), all, "and the card stays")
+        is(P.current()[8], "k.1", "the route's own next task too")
+        objective(2, 2)
+        is(members(), "k.1 k.2 k.3+", "what is done stays on it, ticked")
+        check(L.trip().id == id and L.trip().key ~= key, "planner: it is the same card with another key")
+
+        -- Distances.
+        local function two(yards) field({ t("k", 1, 10, 50, { { "C", 2, 1 } }), t("k", 2, 10 + yards / 10, 50, { { "C", 2, 2 } }) }) return members() end
+        is(two(199.9), "k.1 k.2", "200 yards apart: together")
+        is(two(200.1), "", "more: not")
+        local function three(yards)
+            field({ t("k", 1, 10, 50, { { "C", 2, 1 } }), t("k", 2, 27.5, 50, { { "C", 2, 2 } }), t("k", 3, 10 + yards / 10, 50, { { "C", 3, 1 } }) }, { x = 10 })
+            return members()
+        end
+        is(three(349.9), all, "350 yards across: together")
+        is(three(350.1), "k.1 k.2", "more: not")
+        is(L.trip().others, 1, "the other one can be done now too")
+        local many = {}
+        for k = 1, 7 do many[k] = t("k", k, 50 + k, 50, { { "C", k + 1, 1 } }) end
+        field(many)
+        is(members(), "k.1 k.2 k.3 k.4 k.5", "five at most")
+
+        -- What separates.
+        local function middle(row, more)
+            field({ t("k", 1, 50, 50, { { "C", 2, 1 } }), row, t("k", 3, 52, 50, { { "C", 3, 1 } }) }, more)
+            return members()
+        end
+        local C = { { "C", 4, 1 } }
+        is(middle(t("k", 2, 51, 50, C)), all, "nothing separates")
+        for name, row in pairs({
+            ["a stop"] = t("k", 2, 51, 50, { { "A", 20 } }), ["a way"] = t("k", 2, 51, 50, {}), ["no place"] = t("k", 2, nil, nil, C),
+            ["an order"] = t("k", 2, 51, 50, C, { text = "Then this." }), ["the same text"] = t("k", 2, 51, 50, C, { text = "k.1" }),
+            ["an escort"] = t("k", 2, 51, 50, C, { text = "Escort her." }), ["a cave"] = t("k", 2, 51, 50, C, { text = "Inside the cave." }),
+            ["a quest that is missing"] = t("k", 2, 51, 50, { { "C", 25, 1 } }),
+        }) do
+            is(middle(row), "", name .. " separates")
+        end
+        is(middle(t("k", 2, 51, 50, { { "C", 4, 1 }, { "X", 30 } }, { kind = 2 })), "k.1 k.2", "experience is the end of it")
+        for _, flag in ipairs({ "A", "S", "E", "D", "P" }) do
+            is(middle(t("k", 2, 51, 50, C), { steps = { ["p1:k"] = { flags = flag } } }), "", "not in a step with the flag " .. flag)
+        end
+        is(middle(t("k", 2, 51, 50, C, { deps = { 1 } })), "k.1 k.3", "what needs another of it comes later")
+        local hard = {}
+        for q = 1, 30 do hard[q] = Q(q, q == 4 and 12 or 5) end
+        is(middle(t("k", 2, 51, 50, C), { quests = hard }), "k.1 k.3", "what is too hard is not on it")
+
+        -- Done, Skip and Back: the card; a row of the list: that row.
+        knell()
+        local before = NS.char.cursor
+        L.tick()
+        wait(0.3)
+        check(P.status(row("k.1")) == "done" and P.status(row("k.2")) == "done" and P.status(row("k.3")) == "done", "planner: Done ticks the card")
+        L.undo()
+        wait(0.3)
+        is(members(), all, "one Back takes it back")
+        check(next(NS.char.ticks) == nil and NS.char.cursor.step == before.step and NS.char.cursor.idx == before.idx, "planner: nothing of it is left")
+        L.skip()
+        wait(0.3)
+        is(at(), "end.1", "Skip leaves the card behind")
+        L.undo()
+        wait(0.3)
+        check(members() == all and next(NS.char.skipped) == nil, "planner: and one Back brings it back")
+        L.tick(row("k.2"), true)
+        is(members(), "k.1 k.2+ k.3", "ticked in the list: only that")
+        L.tick()
+        wait(0.3)
+        L.undo()
+        wait(0.3)
+        is(members(), "k.1 k.2+ k.3", "Back leaves what was ticked before")
+        L.tick(row("k.2"), false)
+        L.tick()
+        wait(0.3)
+        L.undo()
+        wait(0.3)
+        check(members() == all and NS.char.ticks["p1:k"][2].done == false, "planner: also what was unticked by hand")
+        L.skip()
+        L.undo()
+        NS.UI = nil
+        L.tick()
+        wait(0.3)
+        check(P.status(row("k.2")) == "open" and P.status(row("k.1")) == "done", "planner: without the window only the task itself")
+
+        -- No card.
+        knell()
+        NS.char.catchup.on, NS.char.skipped["p1:k#2"] = true, true
+        L.update()
+        is(L.trip(), nil, "none while catching up")
+        knell()
+        NS.char.reaccept = 2
+        is(L.trip(), nil, "none while a quest is to be taken again")
+
+        -- Also here.
+        local function ahead(row, more, between)
+            local list = { t("k", 1, 50, 50, { { "C", 2, 1 } }, { sim = 5 }) }
+            list[#list + 1] = between
+            list[#list + 1] = row
+            field(list, more)
+            return extra()
+        end
+        local L1 = { { "C", 5, 1 } }
+        is(ahead(t("l", 1, 70, 50, L1, { sim = 6 })), "l.1", "also here: what a later step wants")
+        is(P.current()[8] .. at(), "k.1k.1", "also here: nothing else changes")
+        for name, row in pairs({
+            ["too far"] = t("l", 1, 76, 50, L1, { sim = 5 }), ["too high"] = t("l", 1, 51, 50, L1, { sim = 6.1 }),
+            ["not taken"] = t("l", 1, 51, 50, { { "C", 25, 1 } }, { sim = 5 }), ["elites"] = t("l", 1, 51, 50, L1, { sim = 5, text = "Elites." }),
+            ["an order"] = t("l", 1, 51, 50, L1, { sim = 5, text = "After that." }), ["the same"] = t("l", 1, 51, 50, { { "C", 2, 1 } }, { sim = 5 }),
+        }) do
+            is(ahead(row), "", "also here: not " .. name)
+        end
+        is(ahead(t("l", 1, 51, 50, L1, { sim = 5 }), nil, t("m", 1, 50, 50, { { "A", 20 } })), "", "also here: not past a stop")
+        is(ahead(t("l", 1, 51, 50, L1, { sim = 5 }), nil, t("m", 1, 50, 50, { { "X", 30 } }, { kind = 2 })), "", "also here: not past experience that would be passed over")
+        is(ahead(t("l", 1, 51, 50, L1, { sim = 5 }), { steps = { ["p1:l"] = { flags = "E" } } }), "", "also here: no elites")
+    end
+
     local ok, err = xpcall(function()
         for _, compiles in ipairs({ true, false }) do
             COMPILE = compiles
@@ -917,6 +1072,7 @@ return function(ROOT, tocFiles, check)
             behind()
             windows()
             rest()
+            trips()
             if compiles then runs() end
         end
     end, debug.traceback)

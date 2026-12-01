@@ -21,6 +21,18 @@ end
 
 local function markOf(t) return t[STEP] .. "#" .. t[IDX] end
 
+-- The window shows it.
+local function shown() return NS.UI and NS.UI.shown end
+
+-- What Done and Skip are about: all that is open on the card, or only the task when there is no card.
+local function onCard(t)
+    local out = {}
+    for _, m in ipairs(shown() and L.trip() or {}) do
+        if m.open then out[#out + 1] = m.t end
+    end
+    return out[1] and out or { t }
+end
+
 local function indexOf(t)
     local G = L.at()
     for i, row in ipairs(G and G.tasks or {}) do
@@ -264,9 +276,9 @@ function M.go(x)
     return true
 end
 
--- Leaves the task on show behind; in a catch-up its whole quest, for this catch-up.
+-- Leaves what is on show behind; in a catch-up its whole quest, for this catch-up.
 function M.skip()
-    local G, _, shown, _, _, _, _, at = ready()
+    local G, _, next, _, _, _, _, at = ready()
     local t, held = L.current()
     local cu, before = NS.char.catchup, NS.char.cursor
     if not G or held then
@@ -279,10 +291,11 @@ function M.skip()
         end)
     elseif NS.char.reaccept then
         act(nil, P.skip)
-    elseif t and shown then
-        local mark = markOf(t)
-        act({ kind = "skip", mark = mark, cursor = before, travel = I.isTravel(G, indexOf(t)) }, function()
-            NS.char.skipped[mark] = true
+    elseif t and next then
+        local marks = onCard(t)
+        for k = 1, #marks do marks[k] = markOf(marks[k]) end
+        act({ kind = "skip", marks = marks, cursor = before, travel = I.isTravel(G, indexOf(t)) }, function()
+            for _, mark in ipairs(marks) do NS.char.skipped[mark] = true end
             P.recompute(true)
         end)
     elseif not P.finished() and not P.isWaiting() then
@@ -300,11 +313,20 @@ function M.stop()
     act(nil, function() cu.on, cu.pick, cu.skip = nil, nil, nil end)
 end
 
--- By hand: ticks a task (the one on show), or with false unticks it.
+local function record(t)
+    local o = NS.char.ticks[t[STEP]]
+    return type(o) == "table" and o[t[IDX]] or nil
+end
+
+-- By hand: ticks a task (none: what is on show), or with false unticks it.
 function M.tick(t, done)
-    t = t or (L.current())
-    if not t then return false end
-    act({ kind = "tick", tasks = { t }, cursor = NS.char.cursor }, P.tick, t, done ~= false)
+    local now = L.current()
+    local tasks, old = t and { t } or now and onCard(now), {}
+    if not tasks then return false end
+    for k, x in ipairs(tasks) do old[k] = record(x) or false end
+    act({ kind = "tick", tasks = tasks, old = old, cursor = NS.char.cursor }, function()
+        for _, x in ipairs(tasks) do P.tick(x, done ~= false) end
+    end)
     return true
 end
 
@@ -322,12 +344,20 @@ function M.undo()
             if cu.skip then cu.skip[c.key] = nil end
         elseif c.tasks then
             for _, t in ipairs(c.tasks) do
-                local o = NS.char.ticks[t[STEP]]
                 -- What the game proved stays open until the game changes it again.
-                P.undo(t, c.cursor, c.kind == "auto" and not (type(o) == "table" and o[t[IDX]]))
+                P.undo(t, c.cursor, c.kind == "auto" and not record(t))
+            end
+            -- What was ticked or unticked by hand before is so again.
+            for k, t in ipairs(c.old and c.tasks or {}) do
+                if c.old[k] then
+                    local steps = NS.char.ticks
+                    steps[t[STEP]] = type(steps[t[STEP]]) == "table" and steps[t[STEP]] or {}
+                    steps[t[STEP]][t[IDX]] = c.old[k]
+                    P.recompute(true)
+                end
             end
         else
-            if c.mark then NS.char.skipped[c.mark] = nil end
+            for _, mark in ipairs(c.marks or {}) do NS.char.skipped[mark] = nil end
             P.back(c.cursor)
         end
     end)
@@ -340,10 +370,8 @@ local function far(row)
     return (row.yards and (", %d yd"):format(row.yards) or "") .. (row.minutes and (", about %d min"):format(row.minutes) or "")
 end
 
--- The window shows it: no need to say it again.
-local function shown() return NS.UI and NS.UI.shown end
-
 local function say(always)
+    -- The window shows it: no need to say it again.
     if shown() and always ~= true then return end
     local t, held, why = L.current()
     if not t then

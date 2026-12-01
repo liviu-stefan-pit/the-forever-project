@@ -215,6 +215,41 @@ return function(X)
     plate("nameplate1", 10)
     ok(marked("nameplate1"), "markers: without animations")
 
+    -- A card of three: the monsters of all that is open, and a click holds for the whole card.
+    local own = tasks
+    local function f(idx, x, q, n) return { "durotar-1-12:f", idx, 2, 1411, x, 50, { { "C", q, n } }, "Kill " .. idx .. ".", nil, nil, 1 } end
+    tasks = { f(1, 50, 1, 1), f(2, 60, 12, 1), f(3, 45, 1, 2), t("e", { { "A", 3 } }, "Last.") }
+    local function log()
+        local o = {}
+        for k = 1, 2 do o[k] = { text = "Mob " .. k .. " slain", numFulfilled = 0, numRequired = 5, finished = false } end
+        return { objectives = o }
+    end
+    local mob, mob12 = 60, 62
+    begin(nil, nil, { level = 1, log = { [1] = log(), [12] = log() } })
+    ok(X.L().trip() and #X.L().trip() == 3, "markers: a card of three")
+    local ids = 0
+    for _ in pairs(NS().Marks.ids) do ids = ids + 1 end
+    ok(ids >= 2, "markers: the monsters of all quests of the card (" .. ids .. ")")
+    local one
+    for id in pairs(NS().Marks.ids) do one = id end
+    plate("nameplate1", one)
+    ok(marked("nameplate1"), "markers: one of them")
+    listed = 0
+    local from = X.UI().from
+    W().west = -100
+    X.L().update()
+    X.UI().refresh()
+    wait(1)
+    ok(X.L().current()[2] == 2 and listed == 0, "markers: the arrow turns, nothing is drawn again")
+    is(X.UI().from, from, "markers: and the card does not jump")
+    press("Kill 1.")
+    ok(not marked("nameplate1"), "markers: hidden for the card")
+    W().log[12].objectives[1].finished, W().log[12].objectives[1].numFulfilled = true, 5
+    fire("QUEST_LOG_UPDATE")
+    wait(2)
+    ok(NS().Marks.muted and not marked("nameplate1"), "markers: still hidden when one of it is done")
+    tasks = own
+
     X.clean("markers")
     for _, k in ipairs(names) do _G[k] = real[k] end
     X.guide(nil)

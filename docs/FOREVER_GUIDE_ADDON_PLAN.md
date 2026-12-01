@@ -15,7 +15,7 @@ step in route order, then returns to the route). A full **Guidebook** window com
 **Goals**
 1. One screen: the route is followed in-game, no alt-tab to the site.
 2. **One thing at a time.** The site batches a town visit into one card; the addon breaks it into single NPC
-   stops and orders them by distance from the player.
+   stops and orders them by distance from the player. In the field it is one *trip* at a time: what lies together is one card (§7.2).
 3. **Level-aware suggestions.** Out in the field, suggest the quest that fits the player's level; postpone
    quests that are too hard and bring them back later.
 4. **An arrow that is right.** Correct direction and distance on every 1–40 zone, or a clear text fallback
@@ -430,6 +430,17 @@ Rules:
 - A postponed task comes back on its own when the player reaches the level (on `PLAYER_LEVEL_UP`), shown as a
   one-line suggestion: "Arnak Grimtotem is now level-appropriate · Go". It joins the catch-up queue.
 - The route's authored order still wins between groups; the planner never pulls tasks from a later group.
+
+**One card for what is done in one go** (`ForeverGuide_Planner/Trip.lua`, text; built 2026-12-01). The exporter makes a task per `goto`; the card
+puts those of one step together again. Display only: rows, `idx`, saved progress, the cursor and the arrow do not know of it.
+- **Members:** field tasks with only objectives (and experience, as the last one), their quests taken, same map, each within 200 yd of another and
+  350 yd across at most, five at most. What is done stays, ticked; skipped, blocked and too hard is not on it. It never depends on where the player stands.
+- **Separates:** a stop, a way, an order word, the text of the task before, escort, cave next to open ground, flags A S E D P, no map rect.
+- **Also here:** at most two objectives of later steps: taken, 250 yd, one level, no stop or experience-only task before them, no elites. Only a hint.
+- **Done and Skip** mean all that is open on the card, one Back takes it back (`L.change.tasks` + `old`, `marks`). A row of the list, and the chat while the
+  window is hidden, mean one task. A proof still ticks one task, and Back takes back that one.
+- **Markers:** the union of what is open and what is also here. Drawn again when `key` changes; a click's mute holds while `id` does.
+- In the 22 guides: 59 cards, 76 screens fewer (every group was read). **Game test open:** `p13.card`.
   This keeps the authored line intact.
 
 ### 7.3 Behind you and catch-up (agreed in the mockups)
@@ -647,7 +658,7 @@ ticks off what they've done. Below 40 nothing is ever handed off.
 - **Action bars** (`ForeverGuide_Train`, text, loaded by the first trainer). Out of combat, empty cursor, only spells learned in the visit, only slots with the highest rank known before; looked
   at afterwards. New spells are offered (*Put on bar*, first free slot of a visible bar), never placed unasked; a stance's bar is left alone. Option *Put new ranks on my action bars*.
 - **Memory.** A guide drops what another race or class would see when it is opened (`slim` in `Cold.lua`): 10–30 KB, which pays for most of this. 64-bit: in play with the window, counters and
-  trainer 692 of 700 KB. **Not met:** core 169 KB (165 before, with 40–50), a decision on the worst moment 721 KB for 2 s (702 before); gates 171 and 730, fallback 1260 / 1335 (1315 / 1400 with the guide 54–57, 1445 / 1510 with 57–60: only the mode that loads every guide at once).
+  trainer 692 of 700 KB. **Not met:** core 169 KB (165 before, with 40–50), a decision on the worst moment 721 KB for 2 s (702 before); gates 171 and 730, fallback 1260 / 1335 (1315 / 1400 with the guide 54–57, 1445 / 1510 with 57–60, 1450 / 1520 with the card of §7.2: only the mode that loads every guide at once).
 - **Game test open:** `p11.*`. Nothing here has run in the client yet.
 
 ### 8.8 As built (phase 12): markers over people and monsters

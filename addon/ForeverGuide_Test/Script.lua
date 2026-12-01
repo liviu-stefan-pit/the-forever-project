@@ -88,6 +88,8 @@ T.sessions = {
                 See = "Is there a row with a number and a bar, and did both go up with each kill?" },
             { { "p12.mob" }, Do = "Stay at that task. Look above the monsters it is about, and attack one. When the task is done look again.",
                 See = "Did they have a small red arrow, also in the fight, and was it gone when the task was done?" },
+            { { "p13.card" }, Do = "Go on in the Valley until the guide shows one card with two or more things to kill or collect. Do a little of each.",
+                See = "Are they all on one card, each with its own number, and does a finished one stay with a check mark?" },
             { { "p11.train" }, Do = "At level 2 or 3 go back to the Den, to the step Train your abilities. Open your trainer's list, learn a new ability, close the list.",
                 See = "Did the step stay until you closed the list, and tick then?" },
             { { "p11.bars" }, Do = "In the guide's window click **Put on bar**. If it offers nothing, click **No**.", See = "Is the new ability on your action bar?" },

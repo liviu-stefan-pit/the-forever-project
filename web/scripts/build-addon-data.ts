@@ -1355,6 +1355,8 @@ export const CODE_TEXTS = [
   ["ForeverGuide_Nav/ArrowRare.lua", "ForeverGuide_Nav/ArrowText.lua", "arrowText"],
   ["ForeverGuide_Planner/Plan.lua", "ForeverGuide_Planner/PlanText.lua", "planText"],
   ["ForeverGuide_Planner/Rare.lua", "ForeverGuide_Planner/RareText.lua", "plannerText"],
+  ["ForeverGuide_Planner/Trip.lua", "ForeverGuide_Planner/TripText.lua", "tripText"],
+  ["ForeverGuide_UI/Card.lua", "ForeverGuide_UI/CardText.lua", "cardText"],
   ["ForeverGuide_UI/Frame.lua", "ForeverGuide_UI/FrameText.lua", "frameText"],
   ["ForeverGuide_UI/View.lua", "ForeverGuide_UI/ViewText.lua", "viewText"],
   ["ForeverGuide_Train/Train.lua", "ForeverGuide_Train/TrainText.lua", "trainText"],

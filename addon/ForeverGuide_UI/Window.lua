@@ -12,9 +12,10 @@ local State = NS.State
 
 NS.UIView = NS.lazy("viewText", "UI", 0)
 NS.UIGoals = NS.lazy("goalsText", "UI", 0)
+NS.UICard = NS.lazy("cardText", "UI", 0)
 NS.UIPanel = NS.lazy("panelText", "UI", 0)
 NS.UIFrame = NS.lazy("frameText", "UI", 0)
-local names = {}
+local names = { body = "UICard" }
 for name in ("render plain left say"):gmatch("%a+") do names[name] = "UIView" end
 for name in ("news toast goal meter meterAll goalsOf gauge ungauge watch"):gmatch("%a+") do names[name] = "UIGoals" end
 for name in ("act hint page"):gmatch("%a+") do names[name] = "UIPanel" end
@@ -28,7 +29,7 @@ UI.pool = {}                     -- the rows of the tracker
 UI.meters = {}                   -- the counters that stand in some of them (Frame.lua)
 UI.scroll, UI.far = 0, 0         -- pixels the rows are moved up, and can be
 -- frame, list, mini, edit, light: the frames, once they are there. shown: the tracker is. open: the list's page.
--- told: the toast. seen: the change the player was told of. spot: where the yards go: { row, words, map, x, y }.
+-- told: the toast. seen: the change the player was told of. spots: where the yards go: { row, words, map, x, y } each.
 
 -- A method the client may not have.
 function UI.call(o, name, ...)
@@ -57,10 +58,12 @@ end
 
 -- Where the yards are shown: asked by the arrow's own tick every 8 yards.
 function UI.moved(north, west, instance)
-    local s = UI.spot
-    local yards = s and NS.Geo.distance(north, west, instance, s[3], s[4], s[5])
-    if not yards then return end
-    s[1].text:SetFormattedText("%s  %d yd", s[2], yards)
+    local spots = UI.spots
+    for k = 1, spots and #spots or 0 do
+        local s = spots[k]
+        local yards = NS.Geo.distance(north, west, instance, s[3], s[4], s[5])
+        if yards then s[1].text:SetFormattedText("%s  %d yd", s[2], yards) end
+    end
 end
 
 -- Something changed: looked at once, in the next frame.

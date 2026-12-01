@@ -337,7 +337,7 @@ M.place()
 `+.hide=`[on
 `,on`-
 `,`*shown`'
-`*shown,`*told,`*spot,`*card=nil`T`T`T
+`*shown,`*told,`*spots,`*card=nil`T`T`T
 `S`*goals`- `*watch(nil)`.
 `S`FMarks`- `FMarks.set(nil)`.
 State.listen(nil)

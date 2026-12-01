@@ -10,7 +10,7 @@ local call, floor, max = UI.call, math.floor, math.max
 local M = {}
 NS.UIView.UI = M
 
-local GOLD, GREEN, BLUE, MUTED, BRONZE = "|cffffd24a", "|cff5dff6a", "|cff7eb3e0", "|cffc4b496", "|cffe0b85a"
+local MUTED = "|cffc4b496"
 
 -- The text's red, green, blue, and the back's when the row stands out.
 local STYLES = {
@@ -70,32 +70,6 @@ local function plain(s)
 end
 M.plain = plain
 
--- A task's text with the colours of quests, people and coordinates.
-local function coloured(t, quests, arrival)
-    local s, names = plain(t[T.TEXT]), {}
-    local first = t[T.ACTIONS][1]
-    if arrival then
-        s = ("\n" .. s):gsub("\n(%u[%a ]+:)", "\n" .. BRONZE .. "%1|r"):sub(2)
-    elseif first and (first[1] == "A" or first[1] == "T") then
-        s = s:gsub("^([^%(:\n]+)", GREEN .. "%1|r", 1)
-    end
-    for _, a in ipairs(t[T.ACTIONS]) do
-        local m = quests[a[1] == "I" and a[4] or a[1]:find("[ATC]") and a[2] or 0]
-        if m and m[3] then names[#names + 1] = m[3] end
-    end
-    table.sort(names, function(a, b) return #a > #b end)
-    local used = "|"
-    for _, name in ipairs(names) do
-        if not used:find(name, 1, true) then
-            used = used .. name .. "|"
-            -- Not in the name of the NPC, which has its colour.
-            local head, rest = s:match("^(|c.-|r)(.*)$")
-            s = (head or "") .. (rest or s):gsub(name:gsub("%p", "%%%0"), GOLD .. "%0|r")
-        end
-    end
-    return (s:gsub("%(%d+%.?%d*, ?%d+%.?%d*%)", BLUE .. "%0|r"))
-end
-
 -- A row of what was left behind.
 function M.left(row)
     return plain(row.name) .. (row.abandoned and " (abandoned)" or row.back and " (fits you now)" or "") .. MUTED .. "  " .. row.steps
@@ -106,8 +80,8 @@ end
 local HERE = { "turnin", "Hand in here: ", "here", "accept", "Take here: ", "here", "later", "Later in the guide (now is fine too): ", "small",
     "other", "Not on the route: ", "small" }
 
--- The window's rows (see fill). title, step: the two lines of the header. place: { row, words, map, x, y }, where the
--- yards go. from: another task starts at the top again.
+-- The window's rows (see fill). title, step: the two lines of the header. places: { row, words, map, x, y } each, where
+-- the yards go. from: another card starts at the top again.
 local function view()
     local L = NS.Planner
     local items = { title = "ForeverGuide", step = "Horde 1-" .. (NS.data and NS.data.top or 50) }
@@ -118,7 +92,8 @@ local function view()
     local coming, fight = P.loading()
     if fight then t = nil end -- what is shown belongs to the guide before
     local meta = NS.data.packs
-    local mark = NS.Marks and NS.Marks.set(not State.off and not held and t, route, add)
+    local trip = t and not State.off and L.trip() or nil
+    local mark = NS.Marks and NS.Marks.set(not State.off and not held and t, route, add, trip)
 
     if UI.told then
         add(UI.told[1], "card")
@@ -218,15 +193,6 @@ local function view()
             add("Choose", "button", "page", "zones")
         end
     else
-        local head = route and route.steps[t[T.STEP]]
-        local arrival = NS.Route.flag(head, "A")
-        items.from = t[T.STEP] .. t[T.IDX]
-        -- Kept while the task is shown: both are in code that would have to be compiled.
-        local card = UI.card
-        if not card or card[1] ~= t then
-            card = { t, L.name(t), t[T.MAP] and t[T.X] and NS.Arrow.place({ t[T.MAP], t[T.X], t[T.Y] }) }
-            UI.card = card
-        end
         local talk = L.talk()
         local any = not talk
         local said = {}
@@ -242,26 +208,7 @@ local function view()
             end
         end
         if not any then add("The guide wants nothing here.", "small") end
-        local learn = t[T.ACTIONS][1] and t[T.ACTIONS][1][1] == "L"
-        add((held and "Done: " or "") .. (learn and "Train your abilities" or arrival and "Go to " .. route.title or plain(card[2])), "title")
-        if held then add("Close the window or walk on, and the next task comes.", "here") end
-        local function headText(v)
-            if type(v) == "table" then v = NS.Route.text(v, NS.Route.character()) end
-            if v and not arrival then add(plain(v), "small") end
-        end
-        items.goals = not held and not arrival and UI.goalsOf(t, route and route.quests or {}, add) or nil
-        headText(head and head.heading)
-        -- Where it counts, the paragraph says how and where: it steps back behind the numbers.
-        add(coloured(t, route and route.quests or {}, arrival), items.goals and "small" or nil, mark, nil, nil, mark and NS.Marks.tip)
-        if learn then add("Open the training list and buy what you want to use. Looking is enough: this ticks when you close it.") end
-        if t[T.MAP] and t[T.X] then
-            local words = BLUE .. card[3] .. "|r"
-            -- Measured with the yards that come after it.
-            add(words .. "  00000 yd", "small")
-            items.place = { #items, words, t[T.MAP], t[T.X], t[T.Y] }
-        end
-        headText(head and head.notes)
-        if stops > 1 and not held then add(stops .. " places can be done now, this is the nearest.", "small", "page", "steps") end
+        UI.body(items, add, t, held, trip, route, mark, stops)
     end
 
     local cu = L.catchup()
@@ -378,13 +325,13 @@ function M.render()
     if items.from ~= UI.from then UI.scroll, UI.from = 0, items.from end
     UI.far = max(0, content - room)
     UI.scrollBy(0)
-    local spot = items.place
-    UI.spot = spot
-    if spot then
+    local spots = items.places
+    for _, spot in ipairs(spots or {}) do
         spot[1] = pool[spot[1]]
         say(spot[1].text, spot[2])
-        -- (A client that cannot format shows no yards here; the arrow has them.)
-        if spot[1].text.SetFormattedText then UI.moved(State.position()) else UI.spot = nil end
     end
+    -- (A client that cannot format shows no yards here; the arrow has them.)
+    UI.spots = spots and spots[1] and spots[1][1].text.SetFormattedText and spots or nil
+    if UI.spots then UI.moved(State.position()) end
     if UI.open then UI.page() end
 end

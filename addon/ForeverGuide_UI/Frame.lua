@@ -312,7 +312,7 @@ function M.show(on)
     NS.char.tracker.hide = not on
     if not on then
         if not UI.shown then return end
-        UI.shown, UI.told, UI.spot, UI.card = nil, nil, nil, nil
+        UI.shown, UI.told, UI.spots, UI.card = nil, nil, nil, nil
         if UI.goals then UI.watch(nil) end
         if NS.Marks then NS.Marks.set(nil) end
         State.listen(nil)

@@ -75,10 +75,11 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 13 | Follow the arrow to Gornek in the Den and hand the quest in. Do everything the guide names there. Keep his window open for a second after the last one. | Did the arrow stay until you closed the window, and then move on? **Yes** / **No** |
 | 14 | Follow the guide to the first task where you kill something. Look at the guide's window while you kill two of them. | Is there a row with a number and a bar, and did both go up with each kill? **Yes** / **No** |
 | 15 | Stay at that task. Look above the monsters it is about, and attack one. When the task is done look again. | Did they have a small red arrow, also in the fight, and was it gone when the task was done? **Yes** / **No** |
-| 16 | At level 2 or 3 go back to the Den, to the step Train your abilities. Open your trainer's list, learn a new ability, close the list. | Did the step stay until you closed the list, and tick then? **Yes** / **No** |
-| 17 | In the guide's window click **Put on bar**. If it offers nothing, click **No**. | Is the new ability on your action bar? **Yes** / **No** |
-| 18 | In the guide's window click **Menu**, then click the line Friendly nameplates: on. | Are the names over people as they were before? **Yes** / **No** |
-| 19 | Follow the guide until you are level 3. It takes about ten minutes. | Did every step tick by itself, at the right moment? **Yes** / **No** |
+| 16 | Go on in the Valley until the guide shows one card with two or more things to kill or collect. Do a little of each. | Are they all on one card, each with its own number, and does a finished one stay with a check mark? **Yes** / **No** |
+| 17 | At level 2 or 3 go back to the Den, to the step Train your abilities. Open your trainer's list, learn a new ability, close the list. | Did the step stay until you closed the list, and tick then? **Yes** / **No** |
+| 18 | In the guide's window click **Put on bar**. If it offers nothing, click **No**. | Is the new ability on your action bar? **Yes** / **No** |
+| 19 | In the guide's window click **Menu**, then click the line Friendly nameplates: on. | Are the names over people as they were before? **Yes** / **No** |
+| 20 | Follow the guide until you are level 3. It takes about ten minutes. | Did every step tick by itself, at the right moment? **Yes** / **No** |
 | End | Click **Save**, then log out. | The window said *Finished*. |
 
 ## Session 3: Create a new character of another Horde race
@@ -137,7 +138,7 @@ do not print or commit them, and commit nothing from the game folder. Write the 
 New checks: `addon/ForeverGuide_Test/README.md`, then a step in `Script.lua`, then `--write`.
 
 - Session 1: 1: p3b.window; 2: p3.load.calm p4.load.login p4.memory p4.update p4.load.calm p5.cost p6.cost p7.cost p8.cost; 3: p8.window; 4: p5.detect; 5: p8.move; 6: p8.size; 7: p8.scale; 8: p8.done; 9: p8.list; 10: p8.minimap; 11: p6.arrow.east; 12: p6.arrow.turn; 13: p6.arrow.arrive; 14: p6.far; 15: p7.nearest; 16: p8.talk; 17: p5.wait; 18: p8.fight; 19: p4.load.combat p3.load.combat; 20: p4.login.combat; 21: p4.frame; 22: p6.taxi p3.taxi; 23: p11.rank; 24: p6.dungeon
-- Session 2: 1: p3b.window; 2: p9.first; 3: p5.detect; 4: p5.place; 5: p4.memory p4.update p6.cost p7.cost p8.cost; 6: p8.window; 7: p7.window; 8: p12.on; 9: p12.npc; 10: p9.accept; 11: p9.abandon; 12: p9.again; 13: p7.calm; 14: p11.count; 15: p12.mob; 16: p11.train; 17: p11.bars; 18: p12.off; 19: p9.level
+- Session 2: 1: p3b.window; 2: p9.first; 3: p5.detect; 4: p5.place; 5: p4.memory p4.update p6.cost p7.cost p8.cost; 6: p8.window; 7: p7.window; 8: p12.on; 9: p12.npc; 10: p9.accept; 11: p9.abandon; 12: p9.again; 13: p7.calm; 14: p11.count; 15: p12.mob; 16: p13.card; 17: p11.train; 18: p11.bars; 19: p12.off; 20: p9.level
 - Session 3: 1: p3b.window; 2: p9.race; 3: p5.detect; 4: p4.memory p4.update p6.cost p7.cost p8.cost; 5: p8.window
 - Session 4: 1: p6.arrow.2521 p3.position.2521
 - Session 5: 1: p6.arrow.2548 p3.position.2548

@@ -110,6 +110,45 @@ return function(X)
     issecretvalue = nil
     X.clean("counters of secrets")
 
+    -- A card of what is done in one go.
+    local function f(idx, x, actions) return { "durotar-1-12:loop", idx, 2, 1411, x, 50, actions, "Kill " .. idx .. ".", nil, nil, 1 } end
+    local steps = { ["durotar-1-12:loop"] = { heading = "Graveyard and the edges of Deathknell, all in one loop:" } }
+    X.guide(function()
+        return { id = "durotar-1-12", title = "Durotar", levels = { 1, 12 }, steps = steps,
+            tasks = { f(1, 45, { { "C", 1, 1 } }), f(2, 50, { { "C", 2, 1 } }), f(3, 55, { { "C", 1, 2 } }), t("end", 1, { { "T", 1 }, { "T", 2 } }) },
+            quests = { [1] = { 1, 1, "Scorpid Trouble" }, [2] = { 1, 1, "Cactus" } } }
+    end)
+    local function loop(opts)
+        begin({ level = 1, log = {}, west = 100 })
+        take(1, { "Paw: 1/6", 1, 6 }, { "Wing: 5/6", 5, 6 })
+        take(2, { "Skeleton slain: 0/12", 0, 12 })
+    end
+    loop()
+    is(meters(), "Paw=1 / 6; Wing=5 / 6; Skeleton slain=0 / 12", "card: all counters, a quest's together")
+    ok(has("Graveyard and the edges of Deathknell") and has("Kill 1.") and has("Kill 2.") and has("Kill 3."), "card: heading and every text")
+    ok(has("Scorpid Trouble") and has("Cactus") and not has("places can be done now"), "card: the quests' names")
+    is(#X.UI().spots, 3, "card: each has its place and yards")
+    is(X.layout(), nil, "card: layout")
+    killed(2, 1, 12)
+    is(meters(), "Paw=1 / 6; Wing=5 / 6; Skeleton slain=12 / 12", "card: what is done stays, in its place")
+    ok(not has("Kill 2.") and has("Kill 3.") and #X.UI().spots == 2, "card: but its text goes")
+    killed(1, 2, 6)
+    is(meters(), "Paw=1 / 6; Wing=6 / 6; Skeleton slain=12 / 12", "card: the next one")
+    ok(X.L().current()[2] == 1, "card: the arrow is at what is left")
+    X.UI().act("done")
+    wait(1)
+    ok(at()[1] == "durotar-1-12:end", "card: Done")
+    X.UI().act("undo")
+    wait(1)
+    is(meters(), "Paw=1 / 6; Wing=6 / 6; Skeleton slain=12 / 12", "card: Back")
+    X.L().tick(X.P().route().tasks[1], true)
+    wait(1)
+    loop()
+    X.L().tick(X.P().route().tasks[1], true)
+    wait(1)
+    ok(X.UI().meters[1].box.set.SetTexture[1]:find("here") and meters():find("Paw=1 / 6", 1, true), "card: ticked by hand: the check, and the game's number")
+    X.clean("card")
+
     -- Training --------------------------------------------------------------------------------------
     local list, kind, spells, slots, cursor, filter, npcId
     local function client()

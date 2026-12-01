@@ -53,6 +53,7 @@ function M.meter(g)
     local name, got, want, done = M.goal(g)
     local m = g.meter
     if not name or not m then return end
+    done = done or g.ticked
     if g.got and got > g.got then
         if not g.lit then State.after(0.6, UI.unlit) end
         g.lit = true
@@ -113,48 +114,54 @@ function M.ungauge()
     end
 end
 
--- What the task counts, under its title: one row an objective. Returns the goals, or nil.
-function M.goalsOf(t, quests, add)
-    local out, heads = {}, {}
-    local several, only = false, nil
-    for _, a in ipairs(t[T.ACTIONS]) do
-        local k, q = P.inner.questOf(a)
-        if k == "C" then
-            if only and q ~= only then several = true end
-            only = q
-        end
-    end
-    local function goal(g)
-        local name = M.goal(g)
-        if not name then return end
+-- What the rows ({ t = task, open = }) count, one row an objective, a quest's together: into out. seen: what is there already.
+-- named: each quest's name stands over it, also when there is only one.
+function M.goalsOf(rows, quests, add, out, seen, named)
+    local list, of = {}, {}
+    local function goal(g, key, m)
+        if seen[key] or not M.goal(g) then return end
+        seen[key] = true
+        g.ticked = not m.open and P.status(m.t) == "done" or nil
         out[#out + 1] = g
-        add(name, "goal", nil, nil, nil, nil, g)
+        add((M.goal(g)), "goal", nil, nil, nil, nil, g)
     end
-    for _, a in ipairs(t[T.ACTIONS]) do
-        local k, q, n = P.inner.questOf(a)
-        if k == "C" and not heads[q .. "/" .. (n or 0)] and not heads[q .. "/0"] then
-            heads[q .. "/" .. (n or 0)] = true
-            local c = P.inner.code(q)
-            local name = quests[q] and quests[q][3] or "the quest"
-            if c % 4 >= 2 then
-                if several and not heads[q] then add(name, "head") end
-                heads[q] = true
-                local count = math.floor(c / 8) % 32
-                -- The number in the route is the game's, unless the quest has fewer objectives.
-                local from, to = n, n
-                if not n or n < 1 or n > count then from, to = 1, count end
-                for i = from, to do goal({ q = q, n = i }) end
-            elseif c % 2 == 0 and not heads[q] and not P.inner.excluded(q) then
-                heads[q] = true
-                add("Not in your quest log: take " .. name .. " first.", "small")
+    for _, m in ipairs(rows) do
+        for _, a in ipairs(m.t[T.ACTIONS]) do
+            local k, q, n = P.inner.questOf(a)
+            if k == "C" then
+                if not of[q] then
+                    of[q] = {}
+                    list[#list + 1] = q
+                end
+                table.insert(of[q], { m, n })
             end
-        elseif a[1] == "I" and not k and type(a[3]) == "number" then
-            goal({ item = a[2], want = a[3] })
-        elseif a[1] == "X" then
-            goal({ level = a[2], extra = a[3] })
         end
     end
-    return out[1] and out or nil
+    for _, q in ipairs(list) do
+        local c = P.inner.code(q)
+        local name = quests[q] and quests[q][3] or "the quest"
+        if c % 4 >= 2 then
+            if named or #list > 1 then add(name, "head") end
+            local count = math.floor(c / 8) % 32
+            for _, e in ipairs(of[q]) do
+                -- The number in the route is the game's, unless the quest has fewer objectives.
+                local from, to = e[2], e[2]
+                if not from or from < 1 or from > count then from, to = 1, count end
+                for i = from, to do goal({ q = q, n = i }, q .. "/" .. i, e[1]) end
+            end
+        elseif c % 2 == 0 and not P.inner.excluded(q) then
+            add("Not in your quest log: take " .. name .. " first.", "small")
+        end
+    end
+    for _, m in ipairs(rows) do
+        for _, a in ipairs(m.t[T.ACTIONS]) do
+            if a[1] == "I" and not a[4] and type(a[3]) == "number" then
+                goal({ item = a[2], want = a[3] }, "i" .. a[2], m)
+            elseif a[1] == "X" then
+                goal({ level = a[2], extra = a[3] }, "x" .. a[2] .. "/" .. (a[3] or 0), m)
+            end
+        end
+    end
 end
 
 -- The goals on show now, or nil: written, and listened to what can change them and to nothing else.
@@ -163,10 +170,11 @@ function M.watch(goals)
     local old = UI.goals
     UI.goals = goals
     local bits = { false, false, false, false, false }
-    for k, g in ipairs(goals or NONE) do
+    for _, g in ipairs(goals or NONE) do
         -- The same counter again: what it showed, so that a number that went up is seen.
-        local o = old and old[k]
-        if o and o.q == g.q and o.n == g.n and o.item == g.item and o.level == g.level then g.got, g.lit = o.got, o.lit end
+        for _, o in ipairs(old or NONE) do
+            if o.q == g.q and o.n == g.n and o.item == g.item and o.level == g.level then g.got, g.lit = o.got, o.lit end
+        end
         if g.q then
             bits[1], bits[2] = true, true
         elseif g.item then

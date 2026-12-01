@@ -13,8 +13,8 @@ local M = {}
 NS.MarksRare.M = M
 
 -- NPC id -> true: who gives or takes the task's quests, its trainer, and the monsters of what it completes.
-local function look(task, route)
-    local out, mobs = {}, {}
+local function look(task, route, out)
+    local mobs = {}
     for quest, ids in (route and route.mobs or ""):gmatch("(%w+):([%w,]+)") do mobs[tonumber(quest, 36)] = ids end
     for _, a in ipairs(task[T.ACTIONS]) do
         local k, q = P.inner.questOf(a)
@@ -32,7 +32,6 @@ local function look(task, route)
             end
         end
     end
-    return out
 end
 
 -- Draws again what is on screen now.
@@ -46,10 +45,14 @@ function M.redraw()
     end
 end
 
--- Another task, or none.
-function M.change(task, route)
-    Marks.task, Marks.route, Marks.muted = task, task and route, nil
-    Marks.ids = task and look(task, route) or {}
+-- Another card, or none, or something on it is done.
+function M.change(task, route, trip, id, key)
+    if id ~= Marks.id or route ~= Marks.route then Marks.muted = nil end
+    Marks.id, Marks.key, Marks.route, Marks.ids = id, key, task and route, {}
+    for _, m in ipairs(trip or (task and { { t = task, open = true } }) or {}) do
+        if m.open then look(m.t, route, Marks.ids) end
+    end
+    for _, m in ipairs(trip and trip.also or {}) do look(m.t, route, Marks.ids) end
     Marks.tip = "Click to hide or show the markers over the people and monsters of this step."
     local hear = next(Marks.ids) and true or nil
     if hear ~= Marks.hears then

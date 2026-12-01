@@ -26,6 +26,13 @@ end
 local FREE = "ATCIHFRVL"
 local WORDS = { "[Aa]fter", "[Tt]hen", "[Bb]efore", "[Ll]ast", "first", "[Oo]nce", "[Uu]ntil" } -- (First Aid is none)
 
+function M.ordered(text)
+    for k = 1, #WORDS do
+        if text:find("%f[%a]" .. WORDS[k] .. "%f[%A]") then return true end
+    end
+    return false
+end
+
 local function placeOf(G, i, first)
     local t = G.tasks[i]
     local text, actions, head = t[TEXT], t[ACTIONS], G.route.steps[t[STEP]]
@@ -33,9 +40,7 @@ local function placeOf(G, i, first)
     for k = 1, #actions do
         if not FREE:find(actions[k][1], 1, true) then return 1 end
     end
-    for k = 1, #WORDS do
-        if text:find("%f[%a]" .. WORDS[k] .. "%f[%A]") then return 1 end
-    end
+    if M.ordered(text) then return 1 end
     return i > first and G.tasks[i - 1][TEXT] == text and 2 or 0
 end
 

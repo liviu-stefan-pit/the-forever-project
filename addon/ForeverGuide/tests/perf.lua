@@ -406,7 +406,8 @@ for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
             check(addon.Progress.finished(), label .. " plays 1-60")
             -- A client that cannot load on demand has to keep the builders of every guide ahead: over the
             -- budget until they are used up (plan §9). These ceilings only guard against it getting worse.
-            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1510 or 1445), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
+            -- (Raised by 5 and 10 KB for the card of what is done in one go: Trip.lua and Card.lua, kept as text.)
+            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1520 or 1450), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
             if not all then
                 check(decided > peak - 20 and decided < DECIDE, string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
             end
@@ -872,7 +873,7 @@ do
     wait(60)
     local U, L, P = addon.UI, addon.Planner, addon.Progress
     check(U and U.shown and L.current() ~= nil, "the window is open")
-    for _, word in ipairs({ "frameText", "viewText", "panelText" }) do
+    for _, word in ipairs({ "frameText", "viewText", "panelText", "cardText", "goalsText" }) do
         check(#addon[word] < 9500, word .. " stays small (" .. #addon[word] .. ")")
     end
     local compiled, compile = 0, loadstring

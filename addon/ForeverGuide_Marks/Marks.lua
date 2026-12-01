@@ -16,7 +16,7 @@ M.ids = {}     -- NPC ids of the step
 M.shown = {}   -- unit of a nameplate -> its marker; by unit, because who it was may be unreadable when it goes
 M.free = {}    -- markers not in use
 M.made = 0
--- task, route: what ids are of. muted: the player does not want them for this task. hears: the events are registered.
+-- id, key, route: what ids are of: the card, and what is open on it. muted: the player does not want them for this card. hears: the events are registered.
 
 function M.remove(unit)
     local f = type(unit) == "string" and M.shown[unit]
@@ -50,10 +50,12 @@ function M.add(unit)
 end
 
 -- The task whose people and monsters are marked, or none. Asked at every look of the window, which takes the card with add.
--- Returns what a click on the step does, when there are any.
-function M.set(task, route, add)
-    if NS.db.marks == false or not task then task = nil end
-    if task ~= M.task or (task and route ~= M.route) then M.change(task, route) end
+-- trip: what is done in one go with it (Planner). Returns what a click on the step does, when there are any.
+function M.set(task, route, add, trip)
+    if NS.db.marks == false or not task then task, trip = nil, nil end
+    local id = trip and trip.id or task
+    local key = trip and trip.key
+    if id ~= M.id or key ~= M.key or (task and route ~= M.route) then M.change(task, route, trip, id, key) end
     if not M.hears then return end
     if add and not NS.db.platesAsked then M.card(add) end
     return "mark"
