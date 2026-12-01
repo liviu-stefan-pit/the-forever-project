@@ -60,3 +60,14 @@ The Darkshore arrival step names all four.
 - Every Forever quest (auto-tagged). 98067's owl placement mechanics (where the item is used) are unknown.
 - Xethorr's elite rank comes from the data only.
 - Druid Moonglade return: the druid flight from Nighthaven to Rut'theran is classic; not re-checked for Forever.
+
+## 6. Update after the builder change (optional steps out of the walk, no kill XP for "friendly" objective NPCs)
+
+- Added `xp 3 1988` after the grell camp (Webwood Venom needs 3) and `xp 11 2013 2500` at Gnarlpine Hold after Ursal
+  (about 33 Avenger/Pathfinder kills) as the quarter-level buffer. Exit now **12.26** (worst case, optional steps out).
+- **Builder defect, not fixed here:** the new rule skips kill XP for objective NPCs whose `friendly` field contains
+  "A". In this data the neutral beasts are "AH" (Young Nightsaber, Young Thistle Boar, Mangy Nightsaber, Thistle Boar,
+  Grell, Grellkin, Gremlin, Strigid Owl/Hunter/Screecher, Darkshore crawlers, Sickly Deer) and the Forever lashers
+  are "A". All of them are killed, so the walk now undercounts. That is why the level-10 top-off at the pools
+  shows about 6,600 XP (~80 kills) where the old walk needed none; real play should need a handful. The 3 and 10
+  top-offs are artefacts of that and can shrink once the builder only skips NPCs with services or quest roles.

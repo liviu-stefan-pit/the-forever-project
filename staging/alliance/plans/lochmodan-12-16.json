@@ -34,14 +34,15 @@
   "hearthstone": "Thelsamar, Loch Modan (Innkeeper Hearthstove)",
   "flightPaths": [
    "Ironforge",
-   "Thelsamar"
+   "Thelsamar",
+   "Stormwind"
   ],
   "carry": {
    "5639": "Dwarf priests: Desperate Prayer, High Priestess Laurena, Cathedral of Light, Stormwind (49.5, 44.6)",
    "1715": "Warlocks: The Slaughtered Lamb, Gakin the Darkbinder, Mage Quarter, Stormwind (39.2, 85.2); then Surena Caledon (1688) in Elwynn"
   },
   "path": "Thelsamar gryphon to Ironforge (Shamans walk the Algaz tunnel to Bruegs Kindleborn, then west to Ironforge); Ironforge town stop; Tinker Town, Deeprun Tram to Stormwind; off the tram in the Dwarven District (Furen Longbeard and Shoni are there); then through the city to Stormwind Keep.",
-  "notes": "Stormwind flight path is not known yet: redridge-16-20 Town stop 1 takes it. Quests ending in Stormwind that everyone has (1338, 2041) are handed in by this pack's last step in the Dwarven District."
+  "notes": "Quests ending in Stormwind that everyone has (1338, 2041) are handed in by this pack's last step, which also takes the Stormwind flight path. Class quests 5639 and 1715 are carried."
  },
  "segments": [
   {
@@ -603,7 +604,7 @@
      ]
     },
     {
-     "do": "xp 16 1194 2000",
+     "do": "xp 16 1194 1500",
      "text": "If you are not level 16.1 yet, kill Mountain Buzzards (level 15-16) in the hills east of the dig site until you are"
     },
     {
@@ -657,7 +658,7 @@
      "tip": "Bruegs is the only Shaman stop that needs the tunnel, so Shamans walk instead of flying."
     },
     {
-     "title": "Town stop 19, Ironforge (level ~16.25).",
+     "title": "Town stop 22, Ironforge (level ~16.25).",
      "group": [
       "trainer",
       {
@@ -862,7 +863,7 @@
      "text": "King Magni Bronzebeard (the High Seat): turn in Durgen's head and the Treaty of Understanding"
     },
     {
-     "title": "Town stop 20, Deeprun Tram to Stormwind (level ~16.25).",
+     "title": "Town stop 23, Deeprun Tram to Stormwind (level ~16.3).",
      "group": [
       {
        "do": "T 1338",
@@ -871,6 +872,10 @@
       {
        "do": "T 2041",
        "text": "Shoni the Shilent (Dwarven District): turn in Speak with Shoni"
+      },
+      {
+       "do": "fp 352",
+       "text": "Dungar Longdrink (Trade District, 71.3, 72.2): get the Stormwind flight path"
       }
      ],
      "lines": [

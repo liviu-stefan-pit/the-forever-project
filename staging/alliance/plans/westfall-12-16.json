@@ -33,8 +33,13 @@
   79008
  ],
  "handover": {
+  "to": "redridge-16-20",
+  "starts": [
+   "elwynn-1-12",
+   "zephras-isle-alliance"
+  ],
   "place": "Stormwind, Cathedral Square (Baros Alexston, 57.7, 47.9), after the flight from Sentinel Hill",
-  "level": "16.0",
+  "level": "16.0 (Elwynn start, worst case, after a 37-kill top-off) / 16.35 (Zephras start)",
   "hearthstone": "Sentinel Hill, Westfall (Innkeeper Heather)",
   "flightPaths": [
    "Stormwind",
@@ -77,21 +82,24 @@
      "starts": [
       "zephras-isle-alliance"
      ],
-     "from": "Stormwind Keep, after the skycutter to Dalaran and the Skyborne portal, level 14 or better.",
-     "get": "Out of Stormwind's main gate, west on the Elwynn road through Goldshire and Westbrook, over the river bridge into Westfall. Farmer Furlbrow's camp is by the road just past it (60, 19). About 8 minutes; everything on the way is grey.",
-     "with": "Journey to Sentinel Hill (Gryan Stoutmantle, Sentinel Hill). Hearthstone still in Valanaar: set it at Sentinel Hill on stop 3. Flight path: Stormwind only.",
-     "first": "Town stop 1 at Furlbrow's camp (next step), on your road to Sentinel Hill.",
+     "from": "Stormwind, after the skycutter to Dalaran and the Skyborne portal to Bolvar, level 14 or better.",
+     "get": "From Dungar Longdrink's flight master in the Trade District, out of the main gate into Elwynn, west on the road through Goldshire, over the river bridge into Westfall, then south-west along the road past the Furlbrow and Saldean farms to the Sentinel Hill tower (56.3, 47.5). About 8-10 minutes; everything on the way is grey.",
+     "with": "Journey to Sentinel Hill (Gryan Stoutmantle, Sentinel Hill). Hearthstone still in Valanaar: set it at Sentinel Hill on this stop. Flight path: Stormwind.",
+     "first": "Town stop 3 at Sentinel Hill: Gryan Stoutmantle at the top of the tower.",
      "extra": [
-      "Westfall's first quests are a little below you but still give full XP, and they open the chains that take you to 16."
+      "The farms you pass on the road hold quests for lower levels; walk past them."
      ],
      "at": [
-      60.0,
-      19.4
+      56.3,
+      47.5
      ],
      "map": 1436
     },
     {
      "title": "Town stop 1, Furlbrow's camp (level ~12).",
+     "starts": [
+      "elwynn-1-12"
+     ],
      "group": [
       "A 64",
       "A 151; A 36"
@@ -99,6 +107,9 @@
     },
     {
      "title": "Town stop 2, Saldean's Farm (level ~12).",
+     "starts": [
+      "elwynn-1-12"
+     ],
      "group": [
       "T 36; A 38; A 22",
       "A 9",
@@ -140,6 +151,19 @@
     {
      "do": "A 6181; T 6181; A 6281",
      "text": "Humans: Quartermaster Lewis (Sentinel Hill, 57.0, 47.2): accept A Swift Message. Hand it to Thor the gryphon master and accept Continue to Stormwind. It is done on the Stormwind trip later."
+    },
+    {
+     "title": "Town stop 3b, Saldean's Farm (level ~14).",
+     "starts": [
+      "zephras-isle-alliance"
+     ],
+     "group": [
+      "A 9",
+      "A 92909"
+     ],
+     "lines": [
+      "North along the road from Sentinel Hill: Farmer Saldean and Ozwin Ironsprocket want harvest golems killed, which is right at your level."
+     ]
     }
    ]
   },
@@ -150,20 +174,15 @@
    "steps": [
     {
      "title": "Field trip, the fields around Saldean's and Molsen Farm (level 12-12.5).",
+     "starts": [
+      "elwynn-1-12"
+     ],
      "group": [
       "C 22",
       "C 38.1",
       "C 38.3",
-      "C 92742.2",
       {
        "do": "C 38.4",
-       "at": [
-        45.0,
-        43.0
-       ]
-      },
-      {
-       "do": "C 92909",
        "at": [
         45.0,
         43.0
@@ -172,22 +191,43 @@
       "C 151"
      ],
      "lines": [
-      "Young Goretusks and Young Fleshrippers (10-13) roam round Saldean's Farm. The Molsen Farm well is in the farmyard west of it.",
-      "Harvest Golems (11-12) south-west of Molsen Farm drop the Okra and Ozwin's parts. Keep off the Harvest Watchers (14-15) further north for now.",
+      "Young Goretusks and Young Fleshrippers (10-13) roam round Saldean's Farm.",
+      "Harvest Golems (11-12) south-west of Molsen Farm drop the Okra. Keep off the Harvest Watchers (14-15) further north for now.",
       "Oat sacks lie in every field: click them between pulls."
      ]
     },
     {
-     "title": "Field trip, the Defias camps and the Furlbrow farmhouse (level ~12.5).",
+     "do": "C 92909",
+     "at": [
+      45.0,
+      43.0
+     ],
+     "text": "Harvest Golems (11-12) south-west of Molsen Farm, and later the Watchers, drop Ozwin's isosprings and gyrostabilizers."
+    },
+    {
+     "title": "Field trip, the Defias camps north of Molsen Farm (level ~12.5).",
      "group": [
+      "C 92742.2",
       "C 12",
+      "C 92742.1"
+     ],
+     "lines": [
+      "The Molsen Farm well is in the farmyard west of Saldean's. Defias Trappers (12-13) and Smugglers (11-12) camp in the fields north of it.",
+      "The Jansen Stead well is just west of Furlbrow's camp."
+     ]
+    },
+    {
+     "title": "Town stop, the Furlbrow farmhouse and camp (level ~13).",
+     "starts": [
+      "elwynn-1-12"
+     ],
+     "group": [
       "C 64",
-      "C 92742.1",
       "T 64",
       "T 151"
      ],
      "lines": [
-      "Defias Trappers (12-13) and Smugglers (11-12) camp in the fields north of Molsen Farm. The wardrobe is in the old Furlbrow farmhouse; the Jansen Stead well is west of Furlbrow's camp."
+      "The wardrobe is in the old Furlbrow farmhouse, guarded by Defias."
      ]
     },
     {
@@ -206,19 +246,23 @@
         45.0,
         11.0
        ]
-      },
-      {
-       "do": "C 38.2",
-       "at": [
-        45.0,
-        11.0
-       ]
       }
      ],
      "lines": [
       "Riverpaw Gnolls (11-12) camp in the hills above the coast; any Riverpaw drops paws.",
-      "Murloc Coastrunners and Minor Oracles (12-14) line the north shore: gills and eyes drop from both. Stay off the west coast (15-17)."
+      "Murloc Coastrunners and Minor Oracles (12-14) line the north shore. Stay off the west coast (15-17)."
      ]
+    },
+    {
+     "do": "C 38.2",
+     "starts": [
+      "elwynn-1-12"
+     ],
+     "at": [
+      45.0,
+      11.0
+     ],
+     "text": "The same murlocs drop the Murloc Eyes for Westfall Stew."
     },
     {
      "title": "Field trip, the Harvest Watchers (level ~13.5).",
@@ -232,17 +276,22 @@
       }
      ],
      "lines": [
-      "Harvest Watchers (14-15) stand in the fields north of Saldean's Farm. You are about 13.5 now: pull one at a time."
+      "Harvest Watchers (14-15) stand in the fields north of Saldean's Farm. Pull one at a time."
      ]
     },
     {
      "title": "Town stop 4, Saldean's Farm (level ~14).",
      "group": [
-      "T 22",
-      "T 38",
       "T 9",
       "T 92909"
      ]
+    },
+    {
+     "do": "T 22; T 38",
+     "starts": [
+      "elwynn-1-12"
+     ],
+     "text": "Salma Saldean (Westfall, 56.4, 30.5): turn in Goretusk Liver Pie and Westfall Stew."
     },
     {
      "title": "Town stop 5, Sentinel Hill (level ~14).",
@@ -675,8 +724,11 @@
      ]
     },
     {
-     "do": "xp 16 589",
-     "text": "On the way back, kill Defias Pillagers in the Dagger Hills until level 16 if you are short (worst case about 25 kills)."
+     "do": "xp 15 589 4100",
+     "starts": [
+      "elwynn-1-12"
+     ],
+     "text": "On the way back north-east, kill Defias Pillagers in the Dagger Hills: about 37 kills in the worst case, so that the hand-ins below reach 16. Stop once you are three quarters into level 15."
     },
     {
      "title": "Town stop 9, Sentinel Hill (level ~16).",

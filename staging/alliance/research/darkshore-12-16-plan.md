@@ -66,10 +66,10 @@ about 16.45. That is inside the contract (16.0+, ≤40 kills), but the 16 top-of
 
 | Fact | Value |
 |---|---|
-| Place | Stormwind City, Baros Alexston (57.7, 47.9), after the ship from Auberdine to Stormwind Harbor |
+| Place | Stormwind City, Dungar Longdrink (71.3, 72.2), after the ship to Stormwind Harbor and Baros Alexston |
 | Level | 16.5 sim (16.0 floor after the top-off) |
 | Hearthstone | Auberdine |
-| Flight paths | Rut'theran Village, Auberdine. **Not** Stormwind |
+| Flight paths | Rut'theran Village, Auberdine, Stormwind (fp 352 Dungar Longdrink, taken in Town stop 8) |
 | Carried | none. 97914 is handed in here. Rogues who did the hop handed 2260 to Renzik; 2281 Redridge Rendezvous is left for redridge-16-20's Stormwind stop |
 | Never accepted | 97926 Making Do, 951, 98013, 967, 4763, 986, 5321 |
 
@@ -87,3 +87,12 @@ redridge-16-20 or later.
 - Moonkin Stone position for 6001 (43.4, 45.8) is set by hand.
 - Where the ship lands in Stormwind Harbor and the walk to Baros Alexston.
 - Every Forever quest (98025, 98042, 97914) is auto-tagged unverified.
+
+## 6. Update after the builder change (optional steps out of the walk, no kill XP for "friendly" objective NPCs)
+
+- 97914 Expanding Horizons (req 13) moved from Town stop 2 (level 12.x in the new walk) to Town stop 3 (~14).
+- Town stop 8 in Stormwind now also takes the Stormwind flight path (fp 352), so everyone reaches redridge-16-20
+  with it; `handover.flightPaths` and `place` updated.
+- New walk (optional steps out): arrive 12.26, top-off to 15 at the tower about 4,500 XP (~36 Fanatic kills; the
+  walk no longer credits the crawler kills of Buzzbox 827, see the Teldrassil note), top-off to 16 at the Grove
+  ~440 XP (4 kills), **exit 16.46** in Stormwind. With `--optional`: 16.60.

@@ -43,7 +43,7 @@
   ]
  },
  "carry": [
-  93963,
+  79008,
   1699
  ],
  "segments": [
@@ -52,13 +52,73 @@
    "title": "Stormwind",
    "steps": [
     {
+     "do": "arrive",
+     "id": "arrive-elwynn",
+     "starts": [
+      "elwynn-1-12"
+     ],
+     "from": "You come from: Sentinel Hill in Westfall, by the flight to Stormwind, level 16 or better.",
+     "get": "Get there: Thor's gryphon at Sentinel Hill to Stormwind (Dungar Longdrink, Trade District, 71.3, 72.2). Baros Alexston in Cathedral Square (57.7, 47.9) is where the last guide ended.",
+     "with": "With you: The Defias Brotherhood for Wiley the Black in Lakeshire (21.4, 45.4); if you took it, ... and that note you found (Barrens, later). Hearthstone at Sentinel Hill. Flight paths: Stormwind and Sentinel Hill.",
+     "first": "First: Town stop 1 in Stormwind (next step): training and the city quests, then the road east to Lakeshire, where you set a new hearthstone.",
+     "at": [
+      57.7,
+      47.9
+     ],
+     "map": 1453
+    },
+    {
+     "do": "arrive",
+     "id": "arrive-zephras",
+     "starts": [
+      "zephras-isle-alliance"
+     ],
+     "from": "You come from: Sentinel Hill in Westfall, by the flight to Stormwind, level 16 or better.",
+     "get": "Get there: Thor's gryphon at Sentinel Hill to Stormwind (Dungar Longdrink, Trade District, 71.3, 72.2). Baros Alexston in Cathedral Square (57.7, 47.9) is where the last guide ended.",
+     "with": "With you: The Defias Brotherhood for Wiley the Black in Lakeshire (21.4, 45.4); if you took it, ... and that note you found (Barrens, later). Hearthstone at Sentinel Hill. Flight paths: Stormwind and Sentinel Hill.",
+     "first": "First: Town stop 1 in Stormwind (next step): training and the city quests, then the road east to Lakeshire, where you set a new hearthstone.",
+     "at": [
+      57.7,
+      47.9
+     ],
+     "map": 1453
+    },
+    {
+     "do": "arrive",
+     "id": "arrive-dunmorogh",
+     "starts": [
+      "dunmorogh-1-12"
+     ],
+     "from": "You come from: Loch Modan and Ironforge, by the Deeprun Tram, level 16 or better.",
+     "get": "Get there: Thelsamar gryphon to Ironforge, Tinker Town, the Deeprun Tram to the Dwarven District of Stormwind (Furen Longbeard, 64.6, 37.2).",
+     "with": "With you: priests carry Desperate Prayer for High Priestess Laurena (Cathedral of Light, 49.5, 44.6); warlocks carry The Slaughtered Lamb for Gakin the Darkbinder (Mage Quarter, 39.2, 85.2). Hearthstone in Thelsamar. Flight paths: Ironforge, Thelsamar and Stormwind.",
+     "first": "First: Town stop 1 in Stormwind (next step): training and the city quests, then the road east to Lakeshire, where you set a new hearthstone.",
+     "at": [
+      64.6,
+      37.2
+     ],
+     "map": 1453
+    },
+    {
+     "do": "arrive",
+     "id": "arrive-teldrassil",
+     "starts": [
+      "teldrassil-1-12"
+     ],
+     "from": "You come from: Auberdine in Darkshore, by the ship to Stormwind Harbor, level 16 or better.",
+     "get": "Get there: Auberdine's west pier, the ship to Stormwind Harbor (new in Forever), then east along the canals to Baros Alexston in Cathedral Square (57.7, 47.9).",
+     "with": "With you: nothing to hand in. Hearthstone in Auberdine. Flight paths: Rut'theran Village, Auberdine and Stormwind.",
+     "first": "First: Town stop 1 in Stormwind (next step): training and the city quests, then the road east to Lakeshire, where you set a new hearthstone.",
+     "at": [
+      57.7,
+      47.9
+     ],
+     "map": 1453
+    },
+    {
      "title": "Town stop 1, Stormwind (level ~16).",
      "id": "stormwind-stop-1",
      "group": [
-      {
-       "do": "fp 352",
-       "text": "Dungar Longdrink (Stormwind City, 71.3, 72.2): learn the Stormwind flight path if you don't have it."
-      },
       {
        "do": "trainer",
        "text": "Your class trainer in Stormwind: train level 16 spells."
@@ -112,6 +172,19 @@
     {
      "do": "A 2281",
      "tip": "Renzik sends you to Lucius in Lakeshire; his lockbox job is at Alther's Mill later in this guide."
+    },
+    {
+     "do": "T 5639",
+     "starts": [
+      "dunmorogh-1-12"
+     ]
+    },
+    {
+     "do": "T 1715; A 1688",
+     "starts": [
+      "dunmorogh-1-12"
+     ],
+     "tip": "Surena Caledon stands by the road east (Brackwell Pumpkin Patch, Elwynn): you pass her on the way to Redridge."
     }
    ]
   },
@@ -119,6 +192,13 @@
    "file": "02-road-to-lakeshire.json",
    "title": "The road to Lakeshire",
    "steps": [
+    {
+     "do": "C 1688",
+     "starts": [
+      "dunmorogh-1-12"
+     ],
+     "text": "Brackwell Pumpkin Patch, Elwynn (71, 81): kill Surena Caledon (9) for her choker."
+    },
     {
      "title": "Town stop 2, Guard Parker at Three Corners (level ~16).",
      "id": "parker-stop",
@@ -159,6 +239,13 @@
      ],
      "lines": [
       "Keep the goulash parts in mind all guide: snouts by the south shore, condors east of the lake, spider meat south-west."
+     ]
+    },
+    {
+     "do": "T 65",
+     "starts": [
+      "elwynn-1-12",
+      "zephras-isle-alliance"
      ]
     },
     {
@@ -335,6 +422,30 @@
       ]
      },
      "dungeonPart": "turnin"
+    },
+    {
+     "do": "T 1688; A 1689",
+     "starts": [
+      "dunmorogh-1-12"
+     ]
+    },
+    {
+     "do": "C 1689",
+     "starts": [
+      "dunmorogh-1-12"
+     ],
+     "at": [
+      39.2,
+      85.2
+     ],
+     "map": 1453,
+     "text": "Use the Bloodstone Choker at the summoning circle beside Gakin and defeat the voidwalker."
+    },
+    {
+     "do": "T 1689",
+     "starts": [
+      "dunmorogh-1-12"
+     ]
     },
     {
      "title": "Town stop 9, Goldshire (level ~18.3).",

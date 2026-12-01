@@ -620,9 +620,15 @@ def kill_estimate(qid: int, objective: int, plevel: int) -> int:
     if objective > len(os_):
         return 0
     o = os_[objective - 1]
-    # talk / escort credit on friendly NPCs (friendly "A" or "AH" in the data) gives no kill XP
-    npcs = [eid for kind, eid in o["src"] if kind == "npc"
-            and "A" not in str((adb.db()["npcs"].get(eid) or {}).get("friendly") or "")]
+    # talk / escort credit on a quest NPC gives no kill XP. The "friendly" field alone can't tell: neutral beasts
+    # are "AH" and some hostile Forever mobs "A". A talk target gives or ends quests, has a title, or has the
+    # placeholder level 9999.
+    def talk_target(eid: int) -> bool:
+        n = adb.db()["npcs"].get(eid) or {}
+        if not n.get("friendly"):
+            return False
+        return bool(n.get("questStarts") or n.get("questEnds") or n.get("sub") or (n.get("maxLevel") or 0) >= 100)
+    npcs = [eid for kind, eid in o["src"] if kind == "npc" and not talk_target(eid)]
     if not npcs:
         return 0
     kills = o["count"] if o["kind"] == "kill" else math.ceil(o["count"] * 1.6)
@@ -693,11 +699,16 @@ def walk(steps: list[dict], route: str, race: str, cls: str | None, enter: tuple
                 gain(adb.quest_xp_for_player(q.get("xp") or 0, q.get("level") or level, level))
             elif t == "xp":
                 target = a["level"]
+                need = (a.get("extra") or 0)
                 if level < target:
-                    xp_needed = sum(adb.xp_to_next(l) for l in range(level, target)) - xp
-                    gain(max(0, xp_needed) + (a.get("extra") or 0))
-                else:
-                    gain(a.get("extra") or 0)
+                    need += max(0, sum(adb.xp_to_next(l) for l in range(level, target)) - xp)
+                if need and a.get("mobId"):
+                    per = adb.mob_xp(level, a.get("mobLevel") or level, False) or 1
+                    kills = math.ceil(need / per)
+                    if kills > 40:
+                        issues.append(f"{st['id']}: top-off needs about {kills} kills of {a.get('mobName')} "
+                                      f"({need} XP from L{level}); ROUTE_STYLE allows ~40 — add quests or explain it in the plan note")
+                gain(need)
         levels[st["id"]] = (level, xp)
     if max_log > 20:
         issues.append(f"quest log peaks at {max_log} quests (limit 20)")
