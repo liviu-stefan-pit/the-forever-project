@@ -65,7 +65,7 @@ floor
 steps
 t[T.
 track(g,
- or 
+or 
 =="
 C.untold()
 I.at()
@@ -73,36 +73,35 @@ api("EnableAddOn")
 meta
 reason
 stepId
+nil
 last
 start
 ={}
-nil
  and
-or 
 `
 `!NS=ForeverGuideNS
 `0`3coldText `'loadstring `'`E`3compiling `"`%
 `!safe,State,Route,`?,P=`3safe,`3State,`3Route,`3`?,`3Progress
 `!`^=math.`^
 `!T=Route.T
-`!R`m
+`!R`n
 `3Cold.Route=R
 `!RACES={Scourge="Undead"}
 `#R`2(`*)
 `!D=`3data or{}
-`-_,key`${"`l","detected"}`B
+`-_,key`${"`m","detected"}`B
 `!id=`3`* `'`3`*[key]
 `0id `'D.chains `'D.chains`5`"id `%
 `%
-`)D`2s `'`*.`O `'D`2s[`*.`O]`p`n
+`)D`2s `'`*.`O `'D`2s[`*.`O]`c`k
 `%
 `#R.`*acter()
 `!`U,`OFile=`WUnitRace,"player")
 `!_,`<File=`WUnitClass,"player")
-`!`ls=`3data `'`3data`2s or{}
-`!`O=RACES[`OFile or""]`p`OFile
-`0`O `'`E`ls[`O]`'`U `'`ls[`U]`& `O=`U `%
-`!`<=type(`<File)`dstring"and(`<File:sub(1,1):upper().. `<File:sub(2):lower())`p`n
+`!`ms=`3data `'`3data`2s or{}
+`!`O=RACES[`OFile or""]`c`OFile
+`0`O `'`E`ms[`O]`'`U `'`ms[`U]`& `O=`U `%
+`!`<=type(`<File)`dstring"and(`<File:sub(1,1):upper().. `<File:sub(2):lower())`c`k
 `!`*={`O=`O,`<=`<}
 `*`2=R`2(`*)
 `)`*
@@ -132,7 +131,7 @@ ok=`1
 `%
 `(ok `"`1 `%
 `%
-if#`@==0`cnot(`*.`O`c`*.`<`c`*`2)`"`4 `%
+if#`@==0 `cnot(`*.`O `c`*.`< `c`*`2)`"`4 `%
 `-_,group`$`@`B
 `!all=`4
 `-_,term`$group`B
@@ -151,11 +150,11 @@ if#`@==0`cnot(`*.`O`c`*.`<`c`*`2)`"`4 `%
 `%
 `#R.text(text,`*)
 `0type(text)~="`N"`"text `%
-`!lines`m
+`!lines`n
 `-_,l`$text`B
-lines[#lines`X`>(l[2],`*)`'l[1]`pl[3]
+lines[#lines`X`>(l[2],`*)`'l[1]`cl[3]
 `%
-return#lines>0 `'`N.concat(lines,"\n")`p`n
+return#lines>0 `'`N.concat(lines,"\n")`c`k
 `%
 `!`#rowFor(t,`*,`=,before)
 `!`K,`@ed=`a`7],`1
@@ -172,15 +171,15 @@ kept[#kept`Xa
 else
 `!list=`=[`a`G]
 `(list `&
-list`m
+list`n
 `=[`a`G]=list
 `%
 list[#list`Xa
 `%
 `%
-if#kept==0`o(#`K>0`c`Eplaced)`"`n `%
+if#kept==0`o(#`K>0 `c`Eplaced)`"`k `%
 `(placed `&
-`FMAP],`FX],`FY]`C,`n,`n
+`FMAP],`FX],`FY]`C,`k,`k
 `0before `'`R`G==`a`G`&
 `FMAP],`FX],`FY]=`RMAP],`RX],`RY]
 `%
@@ -192,7 +191,7 @@ if#kept==0`o(#`K>0`c`Eplaced)`"`n `%
 `#R.build(`.Id,`*,`:,`.)
 `(`. `&
 `!builder=`3`.s[`.Id]
-`(builder `"`n `%
+`(builder `"`k `%
 `.=builder()
 `%
 `!`;={
@@ -215,7 +214,7 @@ visible=`>(`aFILTER],`*)`'headVisible(`..`_`5,`:)
 `)`;
 `%
 `(P `"`%
-`!C`m
+`!C`n
 `3Cold.`?=C
 `!W=`?.inner
 `!api,`h,built,used,failed=W.api,W.`h,W.built,W.used,W.failed
@@ -239,13 +238,13 @@ failed`5=`4
 `?.reloadFor=id
 `3msg("this game can`Eload guides one by one. Type /reload once, `& everything is loaded at login.")
 else
-`3msg("the data of "..(`D`'`D[1]`pid).." could `Ebe loaded. Is ForeverGuide_"
+`3msg("the data of "..(`D`'`D[1]`cid).." could `Ebe loaded. Is ForeverGuide_"
 ..(`D`'`D[6]or"?").." installed `'switched on in the AddOns list?")
 `%
 `)`1
 `%
 `#`e
-`(`3wantNotes `& `3`H`m`%
+`(`3wantNotes `& `3`H`n`%
 `%
 `#C.loadModule(id)
 `!name=`D`'`D[6]
@@ -308,7 +307,7 @@ used`5=`4
 `N.sort(`Z)
 `)inUse,`Z
 `%
-`!M`m
+`!M`n
 `3Cold.Progress=M
 `!I=P.inner
 `!STEP,`7=T.STEP,T.`7
@@ -342,12 +341,12 @@ code`8
 log`8logN=0,at`8
 seen`8read`8
 info`8link`8
-`k`8
+`l`8
 st`8old`8
-`kDone=0,
+`lDone=0,
 stamp=0,hidden=0,p`%ingSum=0,preloadAt=1,hasXP=`1,
 }
-`!`V`m
+`!`V`n
 `-`j,`K`,`;.`=`B
 `-_,a`$`K`B
 `!k,q`6
@@ -387,11 +386,11 @@ g.hasXP=`4
 `%
 g`[,g.st[i]=`Ebacked,"open"
 `%
-`!`_,`k=0,0
+`!`_,`l=0,0
 `-i=#`/,1,-1 do
 `!same=`/[i+1]`'`/[i+1][`G==`/[i][`G
-`(same `& `_,`k=`_+1,i `%
-`0g`[`& g`[=`V[`/[i][`G]and-`k`c`k `%
+`(same `& `_,`l=`_+1,i `%
+`0g`[`& g`[=`V[`/[i][`G]and-`l `c`l `%
 `0`_==PRELOAD+1 `& g.preloadAt=i `%
 `%
 `)g
@@ -399,12 +398,13 @@ g`[,g.st[i]=`Ebacked,"open"
 `#M.keepLeft(G,`I)
 `-i,t`$G.`/`B
 `0G.st[i]`dopen"`'`E`M(i)`&
-`!`hs`m
+`!`hs`n
 `-_,a`$t[`7]`B
 `!k,q`6
 `0k `& `hs[q]=`hOf(q)or{}`%
 `%
-`I[#`I`X{`.=G.id,title=G.`;.title,task=t,`+=`hs,blocked=`S(i)`'`4`c`n}
+`I[#`I`X{`.=G.id,title=G.`;.title,task=t,`+=`hs,blocked=`S(i)`'`4 `c`k,
+travel=I.isTravel(G,i)`c`k}
 if#`I>LEFT_MAX `& `N.remove(`I,1)`%
 `%
 `%
@@ -422,9 +422,9 @@ I.readEnv()
 `0t[`G==`j `&
 `!s=status(t)
 `0G`[`&
-`A,`ADone=`A+1,`ADone+((s`ddone"`p`M(i))`'1`c0)
+`A,`ADone=`A+1,`ADone+((s`ddone"`c`M(i))`'1 `c0)
 else`0s~="na"`&
-`+,`+Done=`++1,`+Done+(s`ddone"`'1`c0)
+`+,`+Done=`++1,`+Done+(s`ddone"`'1 `c0)
 `%
 `%
 `%
@@ -432,7 +432,7 @@ else`0s~="na"`&
 `)`A>0 `'`A==`ADone
 `%
 `#M.behind()
-`!out`m
+`!out`n
 `!G,_,_,shown=`f
 `(G `"out `%
 I.readEnv()
@@ -489,7 +489,7 @@ bits=`^(bits/2)
 `)s
 `%
 `#M.signature(t)
-`!parts`m
+`!parts`n
 `-_,a`$t[`7]`B
 `!k,q`6
 `0k `& parts[#parts`XcodeText(q)`%
@@ -501,7 +501,7 @@ bits=`^(bits/2)
 `0P.told==id `"`%
 P.told=id
 `!m=`3data.`.s`5
-`3msg("type /reload to go to "..(m `'m[1]`pid)..": it was `= to save memory.")
+`3msg("type /reload to go to "..(m `'m[1]`cid)..": it was `= to save memory.")
 `%
 `#M.openCursor()
 `!c=`3`*.cursor
@@ -530,15 +530,15 @@ I.saveCursor(1)
 `)`1
 `%
 `#M`2(wanted)
-`(P.ready`c`Eselect(2,`f)`2 `"`1 `%
+`(P.ready `c`Eselect(2,`f)`2 `"`1 `%
 `3`*.reaccept`C
-`3`*`2Level,`3`*.place=wanted,`n
+`3`*`2Level,`3`*.place=wanted,`k
 `Y`4)
 `)`4
 `%
 `#M.place(id,how,when)
 `(P.ready `"`1 `%
-`3`*.reaccept,`3`*`2Level`C,`n
+`3`*.reaccept,`3`*`2Level`C,`k
 `3`*.place={id,how or"level",when}
 `Y`4)
 `)`4

@@ -37,7 +37,7 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 7 | In the guide's window click **Menu**, then click Window size a few times. | Did the window change its size, with all text readable? **Yes** / **No** |
 | 8 | In the guide's window click **Done**. When the next task is there, click **Back**. | Is the first task there again? **Yes** / **No** |
 | 9 | In the guide's window click **List**. Scroll it with the mouse wheel, then click **Close**. | Could you read the steps, and did it scroll and close? **Yes** / **No** |
-| 10 | Click the round bronze button at the minimap twice. Then right-click it and look at the menu. | Did the guide go and come back, and did a menu open? **Yes** / **No** |
+| 10 | Click the round button with the F at the minimap twice. Then right-click it and look at the menu. | Did the guide go and come back, and did a menu open? **Yes** / **No** |
 | 11 | Stand still outdoors. Turn, without walking, until the small arrow of your character on the minimap points straight up. | Does the bronze arrow at the top of the screen point right, with about 50 yd under it? **Yes** / **No** |
 | 12 | Stay there. Turn right, without walking, until the small arrow on the minimap points to the right. | Does the bronze arrow point straight up now, and did it turn smoothly? **Yes** / **No** |
 | 13 | Face about 30 yards of free ground. Walk where the bronze arrow points, stop at the word Here, then walk back 20 yards. | Did a check mark and Here appear, and go away when you left? **Yes** / **No** |
@@ -49,7 +49,7 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 19 | Attack another easy monster and fight for a few seconds. | Was the fight smooth, without a stutter? **Yes** / **No** |
 | 20 | Attack an easy monster. During the fight type `/reload`. Then finish the fight and wait ten seconds. | Is the guide back, and was there no error message? **Yes** / **No** |
 | 21 | Play for about five minutes: take a quest, kill what it asks for, hand one in if you can. | Was the game smooth all the time? **Yes** / **No** |
-| 22 | Go to a flight master and fly anywhere. Leave this window open until you have landed. | Was the arrow gone in the air, and is it back now? **Yes** / **No** |
+| 22 | Go to a flight master and fly anywhere. The arrow points at a made-up spot, do not follow it. Leave this window open until you have landed. | Was the arrow gone in the air, and is it back now? **Yes** / **No** |
 | 23 | Only if a dungeon is near: walk just past its portal, wait two seconds, walk out again. Otherwise click **Skip for now**. | It goes on by itself. |
 | End | Click **Save**, then log out. | The window said *Finished* and which session comes next. |
 
@@ -112,6 +112,15 @@ photographed: a small window in the game shows these same steps, one at a time, 
 |---|---|---|
 | 1 | The guide's window shows a web address. Click it, press Ctrl+C, and paste it into your browser. | Did a page of theforeverproject.app open? **Yes** / **No** |
 | End | Click **Save**, then log out. | The window said *Finished*. |
+
+## Last: the two addons
+
+GuideWebExport is part of AdventureLog now. Claude puts the new AdventureLog into the game first; the game must be closed for that.
+
+1. On the character screen click **AddOns** and tick **AdventureLog** and **GuideWebExport**. ForeverGuide should show the round icon with the F.
+2. Log in with any character. The chat says that GuideWebExport is now part of this addon. Log out, then close the game.
+3. Delete the folder `GuideWebExport` in `Interface\AddOns`.
+4. Start the game and log in with the same character. Type `/gwe`, then `/adv`, then `/reload`. Log out.
 
 ## When you are done
 

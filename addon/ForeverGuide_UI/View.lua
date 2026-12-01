@@ -103,7 +103,7 @@ function M.left(row)
         .. (row.minutes and ("  about %d min"):format(row.minutes) or "") .. (row.guide and "  in " .. row.guide or "") .. "|r"
 end
 
-local HERE = { "turnin", "Hand in here: ", "here", "accept", "Take here: ", "here", "later", "Later in the guide: ", "small",
+local HERE = { "turnin", "Hand in here: ", "here", "accept", "Take here: ", "here", "later", "Later in the guide (now is fine too): ", "small",
     "other", "Not on the route: ", "small" }
 
 -- The window's rows (see fill). title, step: the two lines of the header. place: { row, words, map, x, y }, where the
@@ -134,7 +134,7 @@ local function view()
         add("Levels 40 and up", "title")
         add("The route from level 40 on is on the website for now. Click the line below, press Ctrl+C and paste it into your browser:")
         add("", "link")
-        add("On the website, Sync (with the addon GuideWebExport) ticks off what you have already done.", "small")
+        add("On the website, Sync (with the addon AdventureLog) ticks off what you have already done.", "small")
         add("Choose a guide to play here", "button", "page", "guides")
     end
 
@@ -298,6 +298,13 @@ local function say(text, words)
 end
 M.say = say
 
+-- The k-th (from 0) of n beside each other with 4 between them: where it starts and how wide it is. The last one ends
+-- exactly at the width.
+local function share(k, n, width)
+    local x = floor(k * (width + 4) / n)
+    return x, floor((k + 1) * (width + 4) / n) - 4 - x
+end
+
 -- Under each other; those with the same n share a line of n. Returns the height. A row: text, style, word, argument, n, tooltip.
 local function fill(items, width)
     local pool, child = UI.pool, UI.frame.child
@@ -305,7 +312,7 @@ local function fill(items, width)
     for i = 1, #items do
         local it = items[i]
         local r, n, word = pool[i] or UI.row(), it[5] or 1, it[3]
-        local w = floor((width - 4 * (n - 1)) / n)
+        local x, w = share(column, n, width)
         local inner = w - (word and 16 or 4)
         r.word, r.arg, r.tip = word, it[4], it[6]
         style(r, it[2], word)
@@ -314,8 +321,9 @@ local function fill(items, width)
         local h = it[2] == "link" and 26 or height(r.text, inner) + (word and 10 or 4)
         tall = column == 0 and h or max(tall, h)
         r:ClearAllPoints()
-        r:SetPoint("TOPLEFT", child, "TOPLEFT", column * (w + 4), -y)
-        for k = i - column, i do pool[k]:SetSize(w, tall) end
+        r:SetPoint("TOPLEFT", child, "TOPLEFT", x, -y)
+        r:SetSize(w, tall)
+        for k = i - column, i - 1 do pool[k]:SetHeight(tall) end
         r:Show()
         column = column + 1
         if column == n or not items[i + 1] or (items[i + 1][5] or 1) ~= n then
@@ -342,10 +350,10 @@ function M.render()
     f.step:SetWidth(w - 50)
     local top = height(f.title, w - 50) + height(f.step, w - 50) + 14
     f.head:SetHeight(top)
-    local each = floor((w - 36) / 5)
     for k, b in ipairs(f.bar) do
-        b:SetPoint("BOTTOMLEFT", 10 + (k - 1) * (each + 4), 8)
-        b:SetSize(each, 24)
+        local x, wide = share(k - 1, 5, w - 20)
+        b:SetPoint("BOTTOMLEFT", 10 + x, 8)
+        b:SetSize(wide, 24)
     end
     local content, room = fill(items, w - 20), h - top - 44
     local much = content > room
@@ -386,7 +394,7 @@ function M.news(what, name)
     local change = NS.Planner.change
     if change ~= UI.seen then
         UI.seen = change
-        if change then M.toast(WORDS[change.kind] or "Done.", true) end
+        if change then M.toast(change.travel and "Skipped." or WORDS[change.kind] or "Done.", true) end
     end
     if what == "later" then
         M.toast(name .. " is too hard for you now. It comes back later.")

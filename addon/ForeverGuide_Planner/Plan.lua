@@ -98,7 +98,7 @@ M.key = key
 
 -- Is the i-th task one that was left behind, and can it be done now?
 local function isBehind(G, i, c)
-    if G.st[i] ~= "open" or I.isPassed(i) or I.blockedBy(i) then return false end
+    if G.st[i] ~= "open" or I.isPassed(i) or I.blockedBy(i) or I.isTravel(G, i) then return false end
     if i < c then return true end
     local t, skipped = G.tasks[i], NS.char.skipped
     return next(skipped) ~= nil and skipped[t[STEP] .. "#" .. t[IDX]] == true
@@ -125,7 +125,7 @@ function M.nextBehind(pick)
     local skip = NS.char.catchup.skip or {}
     local c, other, at = I.cursorIndex(), nil, nil
     for _, e in ipairs(I.left) do
-        if leftOpen(e.task) then
+        if not e.travel and leftOpen(e.task) then
             local k = key(e.task)
             if k == pick then return e.task end
             if not skip[k] then other = other or e.task end

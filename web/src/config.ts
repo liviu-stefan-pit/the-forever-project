@@ -23,7 +23,6 @@ export const MAINTAINER_NAME = "Liviu-Stefan Petroaia";
 export const CONTACT_EMAIL = "contact@theforeverproject.app";
 
 /** Addon downloads: the release workflow keeps these "latest" tags pointing at the newest zip. */
-export const GUIDEWEBEXPORT_ZIP_URL = `${RELEASES_URL}/download/guidewebexport-latest/GuideWebExport.zip`;
 export const ADVENTURELOG_ZIP_URL = `${RELEASES_URL}/download/adventurelog-latest/AdventureLog.zip`;
 
 /** The Horde dashboard. `/` is the faction landing page. */

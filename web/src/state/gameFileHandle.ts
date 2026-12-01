@@ -5,7 +5,7 @@
  * GuideWebExport.lua once. The file handle is kept in IndexedDB (handles cannot go in localStorage),
  * so later visits re-read the same file with a click, or automatically while the browser still
  * grants read access. Nothing is uploaded: the file is read in the browser like the manual import.
- * Other browsers keep the manual "Import GuideWebExport.lua" upload.
+ * Other browsers keep the manual "Import sync file" upload.
  */
 
 type PermissionStateLike = "granted" | "denied" | "prompt";
@@ -26,7 +26,7 @@ interface PickerWindow {
 /** Where "Copy to Documents.bat" (in the addon folder) keeps a copy Chrome is allowed to open. */
 export const GAME_FILE_PATH_HINT = "Documents\\TheForeverProject\\GuideWebExport.lua";
 /** Where WoW itself writes the file (blocked by Chrome's picker when WoW is under Program Files). */
-export const GAME_FILE_SOURCE_HINT = "World of Warcraft\\_forever_\\WTF\\Account\\<ACCOUNT>\\SavedVariables\\GuideWebExport.lua";
+export const GAME_FILE_SOURCE_HINT = "World of Warcraft\\_forever_\\WTF\\Account\\<ACCOUNT>\\SavedVariables\\AdventureLog.lua";
 
 export function fileHandleSupported(): boolean {
   try {
@@ -95,7 +95,7 @@ export async function pickGameFile(): Promise<GameFileHandle | null> {
       startIn: "documents",
       multiple: false,
       excludeAcceptAllOption: false,
-      types: [{ description: "GuideWebExport SavedVariables", accept: { "text/plain": [".lua"] } }],
+      types: [{ description: "AdventureLog sync file", accept: { "text/plain": [".lua"] } }],
     });
     return handle ?? null;
   } catch {

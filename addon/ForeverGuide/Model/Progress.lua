@@ -374,6 +374,18 @@ local function isPassed(i)
     return o == ALWAYS or (o == LATER and isLater(i))
 end
 
+-- Only a way to somewhere: a step without quests that flies, hearths, arrives or is named "to-...". Once the route is past
+-- it, nobody goes back for it. (A step that is only text may be a job, like training.)
+local function isTravel(g, i)
+    local t, last = g.tasks[i], g.last[i]
+    local head = g.route.steps[t[STEP]]
+    if not last or last < 0 or Route.flag(head, "D") then return false end
+    for _, a in ipairs(t[ACTIONS]) do
+        if a[1] ~= "Y" and a[1] ~= "S" then return false end
+    end
+    return #t[ACTIONS] > 0 or Route.flag(head, "A") or t[STEP]:find(":to-", 1, true) ~= nil
+end
+
 -- An opened guide ----------------------------------------------------------------
 
 -- The guide, opened, or nil and why not ("wait", "reload", "failed").
@@ -791,7 +803,7 @@ end
 P.inner = { need = need, activate = activate, saveCursor = saveCursor, scan = scan, questOf = questOf, excluded = excluded,
     satisfied = satisfied, isTaken = isTaken, level = level, isPassed = isPassed, blockedBy = blockedBy, status = status,
     meta = meta, code = code, fresh = fresh, readEnv = readEnv, cursorIndex = cursorIndex, acceptAt = acceptAt, left = left, deferred = deferred, ask = ask,
-    aside = aside }
+    aside = aside, isTravel = isTravel }
 function P.inner.at() return G, char, passedOver, shown, dungeons end
 
 function P.onChange(fn) listeners[#listeners + 1] = fn end

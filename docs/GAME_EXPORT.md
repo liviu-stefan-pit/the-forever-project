@@ -1,6 +1,6 @@
-# In-game export (GuideWebExport addon)
+# In-game export (AdventureLog addon)
 
-The small **GuideWebExport** addon lets the web app fill in your progress automatically. With the
+The website sync of the **AdventureLog** addon (`WebExport.lua`; until 1.2.0 a separate addon, GuideWebExport) lets the web app fill in your progress automatically. With the
 addon installed, pressing **Sync** in the app (or just opening it) copies from the game:
 
 - completed quests (marked done on the profile, never unmarked),
@@ -14,7 +14,7 @@ It also exports the game's own map bounds (uiMap world bounds). Route coordinate
 percent (QuestieDB and research packs), so the site does not need them; they are kept for checking
 world positions (`pipeline/maps/savedvars.py`).
 
-The addon only reads game APIs. It writes nothing except its own SavedVariables file and sends
+The sync only reads game APIs. It writes nothing except its own SavedVariables file and sends
 nothing anywhere.
 
 ## 1. Install the addon (once)
@@ -22,7 +22,7 @@ nothing anywhere.
 Copy the folder
 
 ```
-<this repo>\addon\GuideWebExport
+<this repo>\addon\AdventureLog
 ```
 
 into
@@ -31,12 +31,12 @@ into
 C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\
 ```
 
-so that `...\AddOns\GuideWebExport\GuideWebExport.toc` exists. Do this yourself; the pipeline never
+so that `...\AddOns\AdventureLog\AdventureLog.toc` exists. Do this yourself; the pipeline never
 writes into the WoW folder.
 
 ## 2. Run it in game
 
-1. Start WoW Forever. On the character screen, open **AddOns** and make sure *GuideWebExport* is
+1. Start WoW Forever. On the character screen, open **AddOns** and make sure *AdventureLog* is
    ticked. If it is listed as out of date, tick *Load out of date AddOns*.
 2. Log in with the character you want to sync. The first full export runs after the first
    quest-log update (a short debounce). If that event never arrives, a fallback runs after about
@@ -44,12 +44,12 @@ writes into the WoW folder.
 3. Play. The character snapshot refreshes by itself when you turn in or accept a quest, level up,
    gain skill, gain or spend gold, change gear, or open the flight map, and once more on logout.
    You can force a full export any time with **`/gwe`**. Chat then shows something like
-   `GuideWebExport: exported 1234 maps (…), 87 completed quests, 8 skills and 12 gear slots for Name-Realm (/gwe).`
+   `AdventureLog: exported 1234 maps (…), 87 completed quests, 8 skills and 12 gear slots for Name-Realm (/gwe).`
 4. Type **`/reload`**, or log out. **WoW writes the SavedVariables file only on `/reload` or
    logout**, never while you play, so the app cannot see anything newer until you do this.
 
 The file now exists at
-`_forever_\WTF\Account\<account>\SavedVariables\GuideWebExport.lua`.
+`_forever_\WTF\Account\<account>\SavedVariables\AdventureLog.lua`.
 The file holds only the character you exported last. To sync another character, log in with it,
 repeat steps 2–4, and import again.
 
@@ -65,7 +65,7 @@ The addon still only writes SavedVariables. WoW flushes that file on `/reload` o
 continuously while playing. Type `/gwe` (it also runs shortly after login) and then `/reload` or
 log out before the app can see new quests.
 
-In desktop Chrome or Edge (File System Access API), choose `GuideWebExport.lua` once under
+In desktop Chrome or Edge (File System Access API), choose the sync file once under
 **Game sync → Choose file** on the Profile page. The browser keeps a handle to that file in the
 site's IndexedDB and reads it locally; nothing is uploaded. On startup, and when you press **Sync**
 in the top bar or **Sync now** on the Profile page, the app applies the export to the active
@@ -82,20 +82,20 @@ SavedVariables file. So the addon folder ships `Copy to Documents.bat` (runs
 
 - it walks up from the addon folder to the folder holding `WTF\Account` (or takes `-WowRoot`), and
   falls back to `Program Files (x86)\World of Warcraft\_forever_`;
-- it copies the newest `WTF\Account\*\SavedVariables\GuideWebExport.lua` to
+- it copies the newest `WTF\Account\*\SavedVariables\AdventureLog.lua` to
   `Documents\TheForeverProject\GuideWebExport.lua` (the real Documents folder, OneDrive included),
   through a temp file so the site never reads half a file;
 - it keeps running and copies again whenever the game writes a new export (checks every 2 s;
   `-Once` copies once and exits). Close the window to stop.
 
 Pick the copy once under **Game sync** (the picker opens in Documents); Sync re-reads it. Dragging
-the game's own `GuideWebExport.lua` from File Explorer onto the **Game sync** box also works and
+the game's own `AdventureLog.lua` (the account's) from File Explorer onto the **Game sync** box also works and
 gives the same remembered handle. **Open once** reads a file one time without remembering it.
 
 **Local app (`npm run dev`, `run-app.bat`, `vite preview`).** The local server reads the file itself,
 so nothing needs choosing, Program Files included. It answers `GET /api/game-sync/status` and
 `GET /api/game-sync` on localhost only and picks the newest
-`WTF\Account\*\SavedVariables\GuideWebExport.lua` under
+`WTF\Account\*\SavedVariables\AdventureLog.lua` under
 `C:\Program Files (x86)\World of Warcraft\_forever_`. Override with `wow_root` or
 `gwe_saved_variables` in `config.local.json`, or the `WOW_FOREVER_ROOT` environment variable. There is no
 file to choose on localhost (Chrome's picker would refuse Program Files anyway); use those settings to
@@ -108,7 +108,7 @@ quests where the last export had some, and it keeps the previous export (`/gwe` 
 also skips an export with no XP data whose level is below the profile's, and says to `/reload`.
 
 Firefox, Safari and mobile browsers have no File System Access API: the Sync button is hidden there
-and **Import GuideWebExport.lua** on the Profile page does the same one-off.
+and **Import sync file** on the Profile page does the same one-off.
 
 **Which character.** A profile follows one in-game character, identified by **name and realm**
 (`Profile.character`).
@@ -208,11 +208,13 @@ client's `SKILL_LINES_CHANGED` on each toggle, and that timers settle), the ques
 - *Map position looks wrong*: report the `position` block. The HereBeDragons axis convention
   would then differ on this client, and `convert` in `pipeline/maps/savedvars.py` needs a look.
 
-## Adventure log (separate addon)
+## The diary, and the old addon
 
-**AdventureLog** is a separate addon from GuideWebExport. Install and export steps for a friend
-are in `addon/AdventureLog/README.md`.
+**AdventureLog** also keeps a diary of each character, in the *character's* `SavedVariables\AdventureLog.lua`
+(`AdventureLogDB`). The sync is in the *account's* file of the same name (`GuideWebExportDB`). `export.ps1` reads and
+empties only the characters' files; everything that looks for the sync reads only the accounts' files, and also takes
+`GuideWebExport.lua`, which the old addon wrote. The copy in Documents keeps that old name, so browsers that remember
+it go on working.
 
-GuideWebExport now keeps only the current character's snapshot. Map bounds are still kept.
-
-Adventures are written under the `_forever_\Adventures` folder by `export.ps1`, not by the web app.
+While the old addon is still on, it does the export and AdventureLog's own sync waits; that logout saves the data in both
+files. Delete `AddOns\GuideWebExport` after that. See `addon/AdventureLog/README.md`.

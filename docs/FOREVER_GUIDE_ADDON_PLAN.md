@@ -32,7 +32,7 @@ step in route order, then returns to the route). A full **Guidebook** window com
 - A second route style. The site has one route now ("speedrun" is gone); the addon drops it too.
 - Writing routes in the addon. It picks among the authored ones and the order inside a stop.
 - Alliance.
-- Live sync with the website (the existing GuideWebExport addon keeps doing that; see §11).
+- Live sync with the website (the AdventureLog addon keeps doing that; see §11).
 - Editing routes in-game.
 
 ---
@@ -44,7 +44,7 @@ Three research passes (existing guide addons, the Forever client API, this repo)
 | Fact | Consequence | Source |
 |---|---|---|
 | Forever (Interface 16001, `WOW_PROJECT_ID` 18) uses the **Mainline `C_*` API**, not Classic Era. `GetQuestLogTitle`, `GetQuestsCompleted`, `IsQuestComplete`, `GetQuestLogLeaderBoard`, `SetMinResize` **do not exist**. | Use `C_QuestLog.*`, `SetResizeBounds`, `MenuUtil`. Feature-detect everything. | `addon/AdventureLog/API_REFERENCE.md`; Blizzard UI source, `forever` branch |
-| `UnitPosition("player")` → world north, world west, z, instance. `GetPlayerFacing()` → radians CCW from north, nilable. `C_Map.GetWorldPosFromMapPos` and `C_Map.GetMapWorldSize` exist. | Arrow math in world yards (§6). | API docs; `GuideWebExport.lua:82–124` already builds the same map rects as HereBeDragons |
+| `UnitPosition("player")` → world north, world west, z, instance. `GetPlayerFacing()` → radians CCW from north, nilable. `C_Map.GetWorldPosFromMapPos` and `C_Map.GetMapWorldSize` exist. | Arrow math in world yards (§6). | API docs; `WebExport.lua` (`mapBounds`) already builds the same map rects as HereBeDragons |
 | `QUEST_ACCEPTED` has **one** arg (questID). `QUEST_TURNED_IN` can arrive late **or never**. `QUEST_LOG_UPDATE` can fire every second. | Coalesce events; confirm turn-ins via `QUEST_REMOVED` + `C_QuestLog.IsQuestFlaggedCompleted`. | Questie's Forever notes |
 | Zephras Isle (2521) is a separate instance (2991) with a **real map rect**, 5562.5 x 3708.3 yd; Questie's notes said all zeros. `UnitPosition` there is untested. Darkspear Islands (zero rect per Questie) is unprobed. | Decide by testing for a zero or missing rect, never by zone name. Before release, check the Zephras arrow with a probe taken there (§6.1 check). | Probe 2026-11-29; Questie Forever notes |
 | SavedVariables can fail to restore on a cold start (reproduced by Questie on an earlier build); writes before `ADDON_LOADED` get overwritten. | Initialise in `ADDON_LOADED`; defaults merge; never trust a table to exist. | Questie `docs/saved-variables-investigation.md` |
@@ -79,7 +79,7 @@ in the Valley of Trials; rects for 1411/1412/1413/1420/1421/1454/1456/1458 are u
 | `content/questie-db/quests.json` | Per quest: `level`, `reqLevel`, `pre.single/group`, `exclusiveTo`, `breadcrumbFor`, `races`, `classes`. Drives ordering, dependencies and level gating. GPL-3.0, credited. |
 | `web/src/state/questProgress.ts` `isStepDone` | The rules for "done from quest state". Ported to Lua so the site and the addon agree. |
 | `web/src/lib/startHere.ts`, `passedSteps.ts`, `arrival.ts` | Guide for a level, steps the character has outgrown, arrival step. Ported to Lua (§7.0, §7.4). |
-| `GuideWebExport.lua` | House style: Lua 5.1, no libraries, `safe()` pcall wrapper, `eventAllowed()`, `C_Timer` coalescing, map-rect code. |
+| `AdventureLog/WebExport.lua` | House style: Lua 5.1, no libraries, `safe()` pcall wrapper, `eventAllowed()`, `C_Timer` coalescing, map-rect code. |
 | `addon/tests/mock_client.lua` + CI job "Addons: Lua checks" | Test harness; extend for the new addon. |
 | `.github/workflows/release-addons.yml` | Add `ForeverGuide` to the three hard-coded lists. |
 | `docs/DESIGN.md` tokens | Colours (bronze `#e0b85a`, done `#3d9a5a`, tip `#7eb3e0`, warn `#e0943a`). |
@@ -596,7 +596,7 @@ back). Also `## AddonCompartmentFunc` in the TOC.
 ### 8.4 Level-40 hand-off
 When the chain ends, or the character is level 40+ on first load: a card "Levels 40–60 are on the website for now"
 with the exact next guide (`https://theforeverproject.app/guide/horde-40-60-01-riverglades-stv`, from the generated
-hand-off, not hard-coded) in a selectable EditBox (WoW can't open a browser), and a reminder that GuideWebExport sync
+hand-off, not hard-coded) in a selectable EditBox (WoW can't open a browser), and a reminder that AdventureLog sync
 ticks off what they've done. Below 40 nothing is ever handed off.
 
 ### 8.5 Slash commands
@@ -908,10 +908,10 @@ grow `collectgarbage("count")`. Real milliseconds are checked in the game with `
 
 ---
 
-## 11. Relationship to the website and GuideWebExport
+## 11. Relationship to the website and AdventureLog
 
 - Same route data, same step ids, same done rules → the addon and site agree.
-- GuideWebExport stays the way to sync **to** the site. Later option (not v1): ForeverGuide writes its manual
+- AdventureLog (GuideWebExport is part of it since 1.3.0) is the way to sync **to** the site. Later option (not v1): ForeverGuide writes its manual
   ticks into its SavedVariables in the same `steps` shape the site's profile import already reads, so
   "Import" on the Profile page can pick them up.
 

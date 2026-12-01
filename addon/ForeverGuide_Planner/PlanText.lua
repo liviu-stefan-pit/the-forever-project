@@ -22,8 +22,8 @@ satisfied
  in ipairs(
 if 
 level
-name
 not 
+name
 questOf
 and 
 isBehind
@@ -50,28 +50,28 @@ shown
 ","[
 `
 `!NS=ForeverGuideNS
-`5NS.planText`#loadstring`#`8NS.compiling `& `"`)
+`5NS.planText`#loadstring`#`7NS.compiling `& `"`)
 `!L,P,T=NS.Planner,NS.Progress,NS.Route.T
 `!I=P.inner
 `!STEP,IDX,`.,TEXT=T.STEP,T.IDX,T.`.,T.TEXT
 `!`9,`3,code=I.`9,I.`3,I.code
 `!M={}
 NS.PlannerPlan.Planner=M
-`$M.`7(t)
+`$M.`8(t)
 `!line=t[TEXT]`1[^\n]*")or""
-`!`7=line`1(.-) %(")`-line
-`7=`7`1(.-):")`-`7
-if#`7>40 `& `7=`7`1(.+) ")`:`7:sub(1,40)`1(.+) ")`-`7:sub(1,40)`)
-`"`7
+`!`8=line`1(.-) %(")`-line
+`8=`8`1(.-):")`-`8
+if#`8>40 `& `8=`8`1(.+) ")`:`8:sub(1,40)`1(.+) ")`-`8:sub(1,40)`)
+`"`8
 `)
 `!FREE="ATCIHFRV"
 `!WORDS={"[Aa]fter`PTt]hen`PBb]efore`PLl]ast","`,`POo]nce`PUu]ntil"}
 `!`$`K`,)
 `!t=G.`%i]
 `!text,`/,`D=t[TEXT],t[`.],`B`2]
-`5`8t[T.X]`-`8`/[1]or(`D`#`D.flags`#`D.`0[AS]"))`& `"1 `)
+`5`7t[T.X]`-`7`/[1]or(`D`#`D.flags`#`D.`0[AS]"))`& `"1 `)
 f`-k=1,#`/`O
-`5`8FREE:find(`/[k][1],1,`L)`& `"1 `)
+`5`7FREE:find(`/[k][1],1,`L)`& `"1 `)
 `)
 f`-k=1,#WORDS`O
 `5text:find("%f[%a]".. WORDS[k].."%f[%A]")`& `"1 `)
@@ -101,7 +101,7 @@ f`-_,a`4`%i][`.])do `E=`E `-a[1]=="A"`-a[1]=="T"`)
 `!`/=t[`.]
 f`-k=1,#`/`O
 `!kind`'=`9(`/[k])
-`5kind=="C"`:`8`3(kind`')`:`*`([q]~=0 `&
+`5kind=="C"`:`7`3(kind`')`:`*`([q]~=0 `&
 `!m,`6=G.route.quests[q],G.`6
 `!`H=m`#m[1]`-nil
 `!how=`I%4>=2`#`G`#NS.State.read(`G.GetContentDifficultyQuestForPlayer,q)`-nil
@@ -110,7 +110,7 @@ how=`H and(`H-`6>=5`#4 `-`H-`6>=3`#3)`-0
 `)
 `!`D,sim=`B`2],t[T.SIM]`:math.floor(t[T.SIM])-1
 `!flags=`D`#`D.flags or""
-`5how>=3`#not(sim`#`6>=sim)`:`8`0D")`:not(how==3`#`0E"))`&
+`5how>=3`#not(sim`#`6>=sim)`:`7`0D")`:not(how==3`#`0E"))`&
 `!`>=`H`#`H-(`0E")`:4 `-2)`-`6+1
 `5sim`#sim<`> `& `>=sim `)
 `"`>>`6`#`> `-`6+1,q,m`#m[3]
@@ -121,13 +121,13 @@ how=`H and(`H-`6>=5`#4 `-`H-`6>=3`#3)`-0
 `!`$key(t)
 f`-_,a`4t[`.])do
 `!k`'=`9(a)
-`5k`#`8`3(k`')`& `"q `)
+`5k`#`7`3(k`')`& `"q `)
 `)
 `"t`2
 `)
 M.key=key
 `!`$`;(G,i,c)
-`5G.st[i]~="open"`-I.isPassed(i)`-I.blockedBy(i)`& `"`C `)
+`5G.st[i]~="open"`-I.isPassed(i)`-I.blockedBy(i)`-I.isTravel(G,i)`& `"`C `)
 `5i<c `& `"`L `)
 `!t,`+=G.`%i],`*`+
 `"next(`+)~`F`#`+[t`2.."#".. t[IDX]]==`L
@@ -137,7 +137,7 @@ M.`;=`;
 `5P.status(t)~="open"`& `"`C `)
 f`-_,a`4t[`.])do
 `!k`'=`9(a)
-`5k`#`8`3(k`')and((k~="A"`:`I%4<2)or(`*`([q]`-0)>0)`&
+`5k`#`7`3(k`')and((k~="A"`:`I%4<2)or(`*`([q]`-0)>0)`&
 `"`C
 `)
 `)
@@ -149,17 +149,17 @@ M.`<=`<
 `!skip=`*catchup.skip or{}
 `!c,`?,at`A,nil,nil
 f`-_,e`4I.left)do
-`5`<(e`@)`&
+`5`7e.travel`#`<(e`@)`&
 `!k=key(e`@)
 `5k==pick `& `"e`@ `)
-`5`8skip[k]`& `?=`? `-e`@ `)
+`5`7skip[k]`& `?=`? `-e`@ `)
 `)
 `)
 f`-i=1,#G`@s`O
 `5`;(G,i,c)`&
 `!k=key(G.`%i])
 `5k==pick `& `"G.`%i],i `)
-`5`8`?`#`8skip[k]`& `?,at=G.`%i],i `)
+`5`7`?`#`7skip[k]`& `?,at=G.`%i],i `)
 `)
 `)
 `"`?,at

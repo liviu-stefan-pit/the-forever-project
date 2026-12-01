@@ -172,7 +172,7 @@ add("p8.list", "The list", "In the guide's window click List. Scroll it with the
         return true, {}
     end)
 
-add("p8.minimap", "The minimap button", "There is a round bronze button at the minimap. Click it: the guide goes. Click it again: it comes back. " ..
+add("p8.minimap", "The minimap button", "There is a round button with the F at the minimap. Click it: the guide goes. Click it again: it comes back. " ..
     "Then right-click it and look at the menu. You can drag the button along the edge.", "Did all of that work?", nil, { measure = function(env)
         local NS, m = T.guide(), env.mem
         local UI = NS and NS.UI

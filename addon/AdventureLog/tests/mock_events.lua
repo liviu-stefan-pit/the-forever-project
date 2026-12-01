@@ -674,6 +674,32 @@ if not loadOk then
     os.exit(1)
 end
 
+-- The website sync (its behaviour: addon/tests/mock_client.lua) loads next to the diary and takes nothing from it.
+do
+    local listed = {}
+    for line in io.lines(ADDON .. "\\AdventureLog.toc") do
+        local name = line:match("^([%w_]+%.lua)%s*$")
+        if name then listed[#listed + 1] = name end
+    end
+    local want = table.concat(files, " ") .. " WebExport.lua"
+    report(table.concat(listed, " ") == want, "toc lists the tested files", table.concat(listed, " "))
+    local create, api, adv = CreateFrame, {}, SlashCmdList.ADVENTURELOG
+    for k, v in pairs(AdventureLog) do api[k] = v end
+    local globals = {}
+    for k in pairs(_G) do globals[k] = true end
+    local ok, err = pcall(function()
+        CreateFrame = function() return { RegisterEvent = function() end, SetScript = function() end } end
+        assert(loadfile(ADDON .. "\\WebExport.lua"))("AdventureLog")
+    end)
+    CreateFrame = create
+    for k, v in pairs(AdventureLog) do if api[k] ~= v then ok, err = false, "changed AdventureLog." .. k end end
+    local allowed = { GuideWebExportDB = true, SLASH_GUIDEWEBEXPORT1 = true, SLASH_GUIDEWEBEXPORT2 = true }
+    for k in pairs(_G) do if not globals[k] and not allowed[k] then ok, err = false, "new global " .. tostring(k) end end
+    report(ok, "website sync loads next to the diary", err)
+    report(SlashCmdList.ADVENTURELOG == adv and type(SlashCmdList.GUIDEWEBEXPORT) == "function" and SLASH_ADVENTURELOG1 == "/adv"
+        and SLASH_GUIDEWEBEXPORT1 == "/gwe" and SLASH_GUIDEWEBEXPORT2 == "/guidewebexport", "both slash commands")
+end
+
 -- Loot and money messages about other players must not keep their text (it names them).
 -- English client strings; the addon builds its patterns from these globals on first use.
 LOOT_ITEM_SELF = "You receive loot: %s."
@@ -1273,6 +1299,13 @@ local exportPs = ADDON .. "\\export.ps1"
 shell('powershell -NoProfile -Command "if (Test-Path -LiteralPath \'' .. root .. '\') { Remove-Item -LiteralPath \'' .. root .. '\' -Recurse -Force }; New-Item -ItemType Directory -Force -Path \'' .. svDir .. '\' | Out-Null"')
 writeAll(root .. "\\Wow.exe", "")
 
+-- The account's file of the same name is the website sync: never exported, never emptied.
+local accountDir = root .. "\\WTF\\Account\\TEST\\SavedVariables"
+local accountPath = accountDir .. "\\AdventureLog.lua"
+local accountText = "\nGuideWebExportDB = {\n\t[\"version\"] = 1,\n}\n"
+shell('powershell -NoProfile -Command "New-Item -ItemType Directory -Force -Path \'' .. accountDir .. '\' | Out-Null"')
+writeAll(accountPath, accountText)
+
 local svText = "AdventureLogDB = " .. serialize(db, 0) .. "\n"
 writeAll(svPath, svText)
 writeAll(originalPath, svText)
@@ -1296,6 +1329,7 @@ end
 local code1 = runExport(exportLog, "-AllowPurgeForTest")
 local log1 = readAll(exportLog) or ""
 report(code1 == 0, "export exit 0", "code " .. tostring(code1) .. " " .. log1)
+report(readAll(accountPath) == accountText and not log1:find("TEST\\SavedVariables", 1, true), "export leaves the account file alone")
 
 local function findFiles(patternDir, filter)
     local cmd = 'powershell -NoProfile -Command "Get-ChildItem -LiteralPath \'' .. patternDir .. '\' -Recurse -Filter \'' .. filter .. '\' -File | ForEach-Object { $_.FullName }"'

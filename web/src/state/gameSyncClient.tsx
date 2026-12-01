@@ -17,16 +17,16 @@ import { fetchServerStatus, isLocalAppHost, loadServerFile } from "./gameSyncSer
 
 const POLL_MS = 8000;
 export const GAME_FILE_REMINDER =
-  "WoW writes the SavedVariables file (GuideWebExport.lua) only on /reload or logout, so type /reload in game before you press Sync.";
+  "WoW writes the SavedVariables file only on /reload or logout, so type /reload in game before you press Sync.";
 
 export const GAME_SYNC_UNAVAILABLE =
-  "One-click sync needs desktop Chrome or Edge. Import GuideWebExport.lua on the Profile page instead.";
+  "One-click sync needs desktop Chrome or Edge. Import sync file on the Profile page instead.";
 
 export const GAME_FILE_BLOCKED =
-  "No file chosen. If Chrome said the folder contains system files (WoW under Program Files), run \"Copy to Documents.bat\" from the GuideWebExport addon folder and choose Documents\\TheForeverProject\\GuideWebExport.lua instead.";
+  "No file chosen. If Chrome said the folder contains system files (WoW under Program Files), run \"Copy to Documents.bat\" from the AdventureLog addon folder and choose Documents\\TheForeverProject\\GuideWebExport.lua instead.";
 
 export const GAME_SERVER_MISSING =
-  "The local app found no GuideWebExport.lua in the WoW folder. Install the addon, type /gwe then /reload in game, or set wow_root in config.local.json.";
+  "The local app found no sync file in the WoW folder. Install the addon, type /gwe then /reload in game, or set wow_root in config.local.json.";
 
 export const GAME_SERVER_DOWN =
   "The local app's sync server did not answer. Restart run-app.bat (or npm run dev), reload this page, then press Sync.";
@@ -44,7 +44,7 @@ export type GameSyncPhase =
   | { phase: "syncing" }
   /** This browser cannot remember a file (no File System Access API): Sync is hidden, upload still works. */
   | { phase: "unavailable" }
-  /** GuideWebExport.lua has not been chosen yet. */
+  /** The sync file has not been chosen yet. */
   | { phase: "no-file" }
   /** The browser wants a click before reading the file again. */
   | { phase: "needs-permission" }
@@ -52,7 +52,7 @@ export type GameSyncPhase =
   | { phase: "file-missing" }
   /** The chosen file could not be read or parsed. */
   | { phase: "file-error" }
-  /** The local app's endpoint looked in the WoW folder and found no GuideWebExport.lua. */
+  /** The local app's endpoint looked in the WoW folder and found no sync file. */
   | { phase: "server-missing" }
   /** On localhost, but the local app's sync endpoint did not answer. */
   | { phase: "server-down" }
@@ -64,7 +64,7 @@ export type GameSyncPhase =
   | { phase: "result"; result: GameSyncResult; exportedAtText?: string };
 
 /**
- * Where Sync reads GuideWebExport.lua from: a file the player picked or dropped in this browser
+ * Where Sync reads the sync file from: a file the player picked or dropped in this browser
  * (File System Access API, desktop Chrome / Edge), the local app's server reading the WoW folder
  * (`npm run dev`, run-app.bat; no picking at all), or nowhere (manual upload only).
  * A picked file wins over the server, so a player can point Sync at another account.
@@ -84,7 +84,7 @@ export interface GameSyncUi {
    * like a picked file (works under Program Files); without one the file is read once.
    */
   dropFile: (data: DataTransfer) => void;
-  /** Open the file picker and remember the chosen GuideWebExport.lua ("file" mode). */
+  /** Open the file picker and remember the chosen sync file ("file" mode). */
   chooseFile: () => void;
   /** Forget the remembered file ("file" mode). */
   forgetFile: () => void;
@@ -147,10 +147,10 @@ export function gameSyncStatusText(state: GameSyncPhase): string {
   if (state.phase === "idle") return "";
   if (state.phase === "syncing") return "Syncing";
   if (state.phase === "unavailable") return GAME_SYNC_UNAVAILABLE;
-  if (state.phase === "no-file") return "Choose GuideWebExport.lua once, then Sync reads it with one click.";
-  if (state.phase === "needs-permission") return "Click Sync to let the browser read GuideWebExport.lua again.";
-  if (state.phase === "file-missing") return "GuideWebExport.lua was moved or deleted. Choose it again on the Profile page.";
-  if (state.phase === "file-error") return "Could not read GuideWebExport.lua. Type /reload in game and try again.";
+  if (state.phase === "no-file") return "Choose the sync file once, then Sync reads it with one click.";
+  if (state.phase === "needs-permission") return "Click Sync to let the browser read the sync file again.";
+  if (state.phase === "file-missing") return "The sync file was moved or deleted. Choose it again on the Profile page.";
+  if (state.phase === "file-error") return "Could not read the sync file. Type /reload in game and try again.";
   if (state.phase === "server-missing") return GAME_SERVER_MISSING;
   if (state.phase === "server-down") return GAME_SERVER_DOWN;
   if (state.phase === "picker-closed") return GAME_FILE_BLOCKED;
@@ -183,7 +183,7 @@ export function gameSyncStatusText(state: GameSyncPhase): string {
         time,
       );
     }
-    return withExportTime("The GuideWebExport addon was not found. Install it, type /gwe in game, then /reload.", time);
+    return withExportTime("The AdventureLog addon was not found. Install it, type /gwe in game, then /reload.", time);
   }
 
   const marked = result.newlyMarked ?? 0;

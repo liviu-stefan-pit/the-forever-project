@@ -32,7 +32,7 @@ describe("status text for realm-aware sync", () => {
 
 describe("file-mode status text", () => {
   it("explains each hosted-site file state", () => {
-    expect(gameSyncStatusText({ phase: "no-file" })).toMatch(/Choose GuideWebExport\.lua/);
+    expect(gameSyncStatusText({ phase: "no-file" })).toMatch(/Choose the sync file/);
     expect(gameSyncStatusText({ phase: "needs-permission" })).toMatch(/Click Sync/);
     expect(gameSyncStatusText({ phase: "file-missing" })).toMatch(/moved or deleted/);
     expect(gameSyncStatusText({ phase: "file-error" })).toMatch(/Could not read/);
@@ -42,7 +42,7 @@ describe("file-mode status text", () => {
 describe("local app status text", () => {
   it("tells the player to restart the local app instead of picking a file", () => {
     expect(gameSyncStatusText({ phase: "server-down" })).toMatch(/Restart run-app\.bat/);
-    expect(gameSyncStatusText({ phase: "server-missing" })).toMatch(/found no GuideWebExport\.lua/);
+    expect(gameSyncStatusText({ phase: "server-missing" })).toMatch(/found no sync file/);
   });
 });
 

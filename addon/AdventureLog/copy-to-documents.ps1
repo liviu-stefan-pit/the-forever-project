@@ -1,4 +1,4 @@
-# Copies GuideWebExport.lua from WoW's SavedVariables folder to
+# Copies the account's AdventureLog.lua (website sync) from WoW's SavedVariables folder to
 # Documents\TheForeverProject\GuideWebExport.lua, then keeps watching and copies
 # it again after every /reload or logout. Close the window to stop.
 #
@@ -8,7 +8,7 @@
 # re-reads the same copy.
 #
 # Started by "Copy to Documents.bat" (in this folder). Windows PowerShell 5.1.
-# Reads only GuideWebExport.lua; writes only the folder in Documents.
+# Reads only that file; writes only the folder in Documents.
 #
 #   -WowRoot <path>   the _forever_ folder, if this script is not inside it
 #   -Once             copy once and exit (no watching)
@@ -21,13 +21,15 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# The copy keeps its name: browsers remember the file that was chosen on the site.
 $FileName = 'GuideWebExport.lua'
+$SourceNames = @('AdventureLog.lua', 'GuideWebExport.lua')
 
 function Write-Info([string]$Text) { Write-Host $Text }
 function Write-Warn([string]$Text) { Write-Host $Text -ForegroundColor Yellow }
 
 # The folder that holds WTF\ (normally World of Warcraft\_forever_). This script
-# lives in _forever_\Interface\AddOns\GuideWebExport, so walk up from there.
+# lives in _forever_\Interface\AddOns\AdventureLog, so walk up from there.
 function Find-WowRoot([string]$Start) {
     $dir = $Start
     while ($dir) {
@@ -44,16 +46,21 @@ function Find-WowRoot([string]$Start) {
     return $null
 }
 
-# Newest WTF\Account\<account>\SavedVariables\GuideWebExport.lua (several
-# accounts can exist; the one written last is the character played last).
+# Newest WTF\Account\<account>\SavedVariables\AdventureLog.lua (or GuideWebExport.lua,
+# from the old addon) with the export in it. Several accounts can exist; the one
+# written last is the character played last.
 function Find-Export([string]$Root) {
     $accounts = Join-Path $Root 'WTF\Account'
     $files = @(Get-ChildItem -LiteralPath $accounts -Directory -ErrorAction SilentlyContinue | ForEach-Object {
-        $f = Join-Path $_.FullName "SavedVariables\$FileName"
-        if (Test-Path -LiteralPath $f -PathType Leaf) { Get-Item -LiteralPath $f }
-    })
-    if ($files.Count -eq 0) { return $null }
-    return $files | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+        foreach ($name in $SourceNames) {
+            $f = Join-Path $_.FullName "SavedVariables\$name"
+            if (Test-Path -LiteralPath $f -PathType Leaf) { Get-Item -LiteralPath $f }
+        }
+    } | Sort-Object LastWriteTimeUtc -Descending)
+    foreach ($f in $files) {
+        if (Select-String -LiteralPath $f.FullName -Pattern 'GuideWebExportDB' -SimpleMatch -Quiet -ErrorAction SilentlyContinue) { return $f }
+    }
+    return $null
 }
 
 # Copy through a temp file in the target folder, so the site never reads a
@@ -92,7 +99,7 @@ if ($WowRoot) {
 }
 if (-not $root) {
     Write-Warn 'Could not find the WoW Forever folder (the one with WTF\Account in it).'
-    Write-Warn 'Put this addon in World of Warcraft\_forever_\Interface\AddOns\GuideWebExport, or run:'
+    Write-Warn 'Put this addon in World of Warcraft\_forever_\Interface\AddOns\AdventureLog, or run:'
     Write-Warn '  "Copy to Documents.bat" -WowRoot "C:\Program Files (x86)\World of Warcraft\_forever_"'
     exit 1
 }
@@ -115,7 +122,7 @@ while ($true) {
     $source = Find-Export $root
     if (-not $source) {
         if (-not $warnedMissing) {
-            Write-Warn "No $FileName yet. In game: tick GuideWebExport under AddOns, log in, type /gwe, then /reload."
+            Write-Warn "No export yet. In game: tick AdventureLog under AddOns, log in, type /gwe, then /reload."
             $warnedMissing = $true
         }
     } elseif ($lastCopied -ne "$($source.FullName)|$($source.LastWriteTimeUtc.Ticks)") {

@@ -165,6 +165,16 @@ function T.samplePerf(tag)
     while #list > T.CAP.perf do table.remove(list, 1) end
 end
 
+-- A new worst frame of the guide is logged with the check that was on screen. The first look only learns the old one.
+local peak
+function T.watchPeak(id)
+    local metric = Enum and Enum.AddOnProfilerMetric and Enum.AddOnProfilerMetric.PeakTime
+    local now = metric and T.call("C_AddOnProfiler.GetAddOnMetric", "ForeverGuide", metric)
+    if not num(now) then return end
+    if peak and now > peak + 1 then T.samplePerf("peak " .. tostring(id)) end
+    peak = now
+end
+
 -- Loads a load-on-demand addon and reports everything the Loader (§5.4) relies on.
 function T.loadAddon(name)
     local load = api("LoadAddOn")

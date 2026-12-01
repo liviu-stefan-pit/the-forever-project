@@ -580,7 +580,16 @@ do
         end
         real(s, fn)
     end
+    -- As on the client: not in combat at PLAYER_ENTERING_WORLD, PLAYER_REGEN_DISABLED right after it.
+    local lockdown, told = InCombatLockdown, false
+    InCombatLockdown = function() return told and lockdown() end
+    real(0, function()
+        told = true
+        fire("PLAYER_REGEN_DISABLED")
+    end)
     T = login()
+    InCombatLockdown = lockdown
+    check(T.startedInCombat, "phase 4: a fight told late is seen")
     fire("QUEST_LOG_UPDATE")
     settle()
     check(at("p4.login.combat"), "phase 4: asked again after the reload")

@@ -121,9 +121,11 @@ T.add({
             return nil, nil, "Something changed. Measuring again."
         end
         -- kb has what the client itself allocates; the garbage of our code is measured offline. Objectives
-        -- are read once a second at most, so most of the 200 calls do without.
+        -- are read once a second at most, so most of the 200 calls do without. The budget is for 20 quests; a
+        -- fuller log has more to read.
         r.quests = select(2, call("C_QuestLog.GetNumQuestLogEntries"))
-        return r.ms ~= nil and r.ms < 0.02, r
+        r.limit = 0.02 * math.max(1, (num(r.quests) and r.quests or 0) / 20)
+        return r.ms ~= nil and r.ms < r.limit, r
     end,
 })
 
@@ -198,7 +200,10 @@ local function loadModule(inCombat, hint)
         local keep = {}
         for _, b in ipairs((NS.Loader.list())) do keep[b] = true end
         NS.Loader.settle(NS.data.chains[NS.Route.character().start or ""], NS.Progress.route().id, keep)
-        return out.registered and out.built and (out.ms or 0) < 4 and (out.buildMs or 0) < 4, out
+        -- In a fight this client takes 10 ms even for an empty addon (p3.load.combat), so the Loader does that only when
+        -- the player asks for a guide: within one frame of 60 a second is enough. What is ours is buildMs.
+        out.limit = inCombat and 16.7 or 4
+        return out.registered and out.built and (out.ms or 0) < out.limit and (out.buildMs or 0) < 4, out
     end
 end
 
@@ -237,12 +242,20 @@ T.add({
     end,
 })
 
--- Was this session started in a fight? Known before the window is there.
+-- Was this session started in a fight? Known before the window is there. After a /reload the client says so only with
+-- PLAYER_REGEN_DISABLED, right after PLAYER_ENTERING_WORLD (or before it), so that is listened to for a moment.
 do
     local f = CreateFrame("Frame")
     f:RegisterEvent("PLAYER_ENTERING_WORLD")
-    f:SetScript("OnEvent", function(self)
-        self:UnregisterEvent("PLAYER_ENTERING_WORLD")
-        T.startedInCombat = T.inCombat()
+    f:RegisterEvent("PLAYER_REGEN_DISABLED")
+    f:SetScript("OnEvent", function(self, event)
+        if event == "PLAYER_REGEN_DISABLED" or T.inCombat() then T.startedInCombat = true end
+        if event == "PLAYER_ENTERING_WORLD" then
+            self:UnregisterEvent(event)
+            T.after(1, function()
+                if T.inCombat() then T.startedInCombat = true end
+                self:UnregisterAllEvents()
+            end)
+        end
     end)
 end

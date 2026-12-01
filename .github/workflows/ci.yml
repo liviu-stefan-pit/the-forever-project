@@ -144,9 +144,9 @@ jobs:
           done
           exit "$status"
 
-      # Runs GuideWebExport against a mocked WoW Forever client (with its own
+      # Runs AdventureLog's website sync against a mocked WoW Forever client (with its own
       # asserts) and checks that the committed sample export is up to date.
-      - name: GuideWebExport mock-client harness
+      - name: AdventureLog website sync mock-client harness
         run: |
           set -euo pipefail
           lua5.1 addon/tests/mock_client.lua > "$RUNNER_TEMP/GuideWebExport.sample.lua"

@@ -147,7 +147,9 @@ T.add({
         if not m.card then
             if State.pending and not State.seen then return nil, nil, "Waiting for the guide." end
             if not talking then return nil, nil, "Waiting for you to talk to somebody." end
-            if State.pending then return "info", { why = "a real suggestion is open" } end
+            if State.pending then
+                return nil, nil, "Answer the red card in the guide's window first, then talk again."
+            end
             if not S.check then return "info", { why = "not installed" } end
             m.card, m.shown = { kind = "test", key = "test", rank = 0, text = "a test of the recorder." }, nil
             State.pending, State.seen = m.card, nil

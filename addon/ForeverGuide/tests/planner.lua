@@ -503,6 +503,21 @@ return function(ROOT, tocFiles, check)
         local r = L.behind(9)[2]
         check(r.task[8] == "a.1" and r.yards and math.abs(r.yards) < 1 and r.minutes == 2, "planner: with distance and minutes")
 
+        -- Travel the player is past is nothing to go back for; a job without a quest is.
+        login({ quests = QUESTS, tasks = { t("fly", 1, 90, 90, { { "Y", "Tarren Mill" } }), t("to-x", 1, 90, 90, {}),
+            t("train", 1, 80, 80, {}), t("a", 1, 50, 50, { { "A", 1 } }), t("b", 1, 10, 10, { { "A", 2 } }) } })
+        for _ = 1, 3 do
+            L.skip()
+            check((L.change.travel or false) == (at() ~= "a.1"), "planner: a skip of travel is told apart")
+        end
+        accept(1)
+        is(at(), "b.1", "past the travel")
+        is(keys((L.behind(9))), "train.1/1", "travel is not behind you, training is")
+        L.go(L.behind(9)[1])
+        is(at(), "train.1", "nor does the catch-up lead there")
+        L.skip()
+        is(at(), "b.1", "and it ends without it")
+
         -- Catch-up: the picked one, then the others in route order, then back.
         local function skipped()
             login({ quests = QUESTS, tasks = { t("a", 1, 50, 50, { { "A", 1 } }), t("b", 1, 10, 10, { { "A", 2 } }), t("c", 1, 20, 20, { { "A", 3 } }),

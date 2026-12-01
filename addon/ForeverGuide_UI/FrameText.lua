@@ -211,7 +211,7 @@ b`>31,31)
 `(b`[8)
 `!icon=b`$ARTWORK")
 icon`.
-icon:`W(`9\\media\\minimap")
+icon:`W(`9\\media\\icon")
 `(b,"RegisterForClicks`RLeftButtonUp`RRightButtonUp")
 `(b,`<
 b`#OnClick",`"(_,which)`]safe(`)act,which=="RightButton"and"menu"or"toggle")`-)

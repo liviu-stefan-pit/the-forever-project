@@ -1,4 +1,4 @@
--- GuideWebExport: dumps uiMap bounds (computed exactly like HereBeDragons-2.0)
+-- AdventureLog, website sync (was the addon GuideWebExport): dumps uiMap bounds (computed exactly like HereBeDragons-2.0)
 -- and a progress snapshot of the current character into SavedVariables, for
 -- the local "Horde Guide Web" app and pipeline (pipeline/maps/savedvars.py).
 --
@@ -9,7 +9,8 @@
 --
 -- Usage: /gwe  (also runs once automatically after the first quest-log
 -- update following login), then /reload or log out so the client writes
--- WTF/.../SavedVariables/GuideWebExport.lua.
+-- WTF/Account/<account>/SavedVariables/AdventureLog.lua (the account's file, not the
+-- diary of the character, which has the same name one folder deeper).
 -- The character snapshot also refreshes on its own when you turn in a quest,
 -- level up, gain skill, gold or change gear, and on logout.
 --
@@ -21,7 +22,6 @@
 -- Lua 5.1, WoW Forever 1.60.1 (Interface 16001). Read-only use of game APIs,
 -- every API call wrapped in pcall. No dependencies.
 
-local ADDON_NAME = ...
 local MAX_MAP_ID = 2500
 -- `version` stays 1: the map/bounds format read by pipeline/maps/savedvars.py is unchanged.
 local DB_VERSION = 1
@@ -33,9 +33,9 @@ GuideWebExportDB = GuideWebExportDB or {}
 local function msg(text)
     local frame = DEFAULT_CHAT_FRAME
     if frame and frame.AddMessage then
-        frame:AddMessage("|cffd4a017GuideWebExport:|r " .. tostring(text))
+        frame:AddMessage("|cffd4a017AdventureLog:|r " .. tostring(text))
     else
-        print("GuideWebExport: " .. tostring(text))
+        print("AdventureLog: " .. tostring(text))
     end
 end
 
@@ -1027,9 +1027,23 @@ end
 -- Set below: starts the quest scan once a full export has stored a snapshot.
 local afterFullExport
 
+-- The old addon of the same name writes the same table. It loads after this one, so while it
+-- is on it does the export, and the logout saves its data in this addon's file too.
+local toldOld = false
+local function oldAddonLoaded()
+    local check = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+    if not safe(check, "GuideWebExport") then return false end
+    if not toldOld then
+        toldOld = true
+        msg("GuideWebExport is now part of this addon. Log out once, then delete the folder AddOns\\GuideWebExport.")
+    end
+    return true
+end
+
 SLASH_GUIDEWEBEXPORT1 = "/gwe"
 SLASH_GUIDEWEBEXPORT2 = "/guidewebexport"
 SlashCmdList["GUIDEWEBEXPORT"] = function()
+    if oldAddonLoaded() then return end
     local ok, err = pcall(run, "/gwe")
     if not ok then msg("export failed: " .. tostring(err)) end
     afterFullExport()
@@ -1137,6 +1151,7 @@ for _, ev in ipairs(EVENTS) do
     if eventAllowed(ev) then frame:RegisterEvent(ev) end
 end
 frame:SetScript("OnEvent", function(_, event, arg1)
+    if oldAddonLoaded() then return end
     if event == "PLAYER_ENTERING_WORLD" then
         enteredWorld = true
         loggedIn = true

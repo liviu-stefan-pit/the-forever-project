@@ -14,12 +14,12 @@ The project has no accounts, no ads, no tracking cookies, and does not sell or s
 
 There are no accounts and no server-side database. Your characters, ticks and settings are stored only in
 your browser (localStorage) on this device; clearing site data removes them, and Export/Import on the
-Profile page moves them. Files you upload (such as GuideWebExport.lua) are read in your browser and never
+Profile page moves them. Files you upload (such as the sync file) are read in your browser and never
 sent anywhere. The site asks the browser to keep this storage persistent so it is not cleared automatically;
 the browser decides (Firefox may ask you). This storage is needed for the features you use, so the site asks
 for no cookie consent; the project never sees what is stored.
 
-In desktop Chrome and Edge you can instead choose GuideWebExport.lua once for one-click Sync. The browser
+In desktop Chrome and Edge you can instead choose the sync file once for one-click Sync. The browser
 then keeps a reference to that file in this site's IndexedDB and reads it locally when you sync; the file
 itself is still never uploaded. **Forget** under Game sync removes the reference.
 
@@ -38,16 +38,16 @@ Anything you post in a GitHub issue is public.
 
 ## The addons
 
-GuideWebExport and AdventureLog write only to WoW's SavedVariables / a local folder on your PC; nothing is
+AdventureLog and ForeverGuide write only to WoW's SavedVariables / a local folder on your PC; nothing is
 uploaded unless you upload it yourself.
 
-- **GuideWebExport** reads game APIs and saves a snapshot of the character you are playing to
-  `WTF\Account\<account>\SavedVariables\GuideWebExport.lua`: name, realm, character GUID, race, class,
+- **AdventureLog, website sync** (until version 1.2.0 a separate addon, GuideWebExport) reads game APIs and saves a snapshot of the character you are playing to
+  `WTF\Account\<account>\SavedVariables\AdventureLog.lua`: name, realm, character GUID, race, class,
   level and XP, completed quests and the quest log, skills and professions, gold, equipped gear, bags,
   reputation, known flight points, hearthstone location, known spells, durability, pet and current
-  position, plus the game's map bounds. See [addon/GuideWebExport/README.md](addon/GuideWebExport/README.md).
+  position, plus the game's map bounds. See [addon/AdventureLog/README.md](addon/AdventureLog/README.md).
   When you load it on the site, it is read in your browser only.
-- **AdventureLog** keeps a diary of one character (where you go and when, quests, experience, loot, gold,
+- **AdventureLog, diary**: installing the addon for the website sync also turns the diary on. It keeps a diary of one character (where you go and when, quests, experience, loot, gold,
   kills, deaths, time) in its SavedVariables. Loot and money messages about other players are not kept. Its
   export script copies the diary into `World of Warcraft\_forever_\Adventures\<Character> - adventure\` and a
   zip next to it. See [addon/AdventureLog/README.md](addon/AdventureLog/README.md).

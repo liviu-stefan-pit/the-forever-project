@@ -4,7 +4,7 @@ Copyright (C) 2026 The Forever Project contributors.
 
 ## Licence
 
-The Forever Project's code, route text and in-game addons (GuideWebExport, AdventureLog) are free software:
+The Forever Project's code, route text and in-game addons (AdventureLog, ForeverGuide) are free software:
 you can redistribute them and/or modify them under the terms of the **GNU General Public License as
 published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
 version** (GPL-3.0-or-later). The full licence text is in [LICENSE](LICENSE).

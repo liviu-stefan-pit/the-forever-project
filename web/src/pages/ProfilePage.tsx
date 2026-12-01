@@ -45,7 +45,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 const inputCls =
   "min-h-touch w-full rounded-sm border border-stroke bg-canvas/60 px-3 py-2 text-sm text-ink placeholder:text-muted/60 focus:border-bronze-500";
 
-/** One-line label for a character in a GuideWebExport.lua preview. */
+/** One-line label for a character in a sync file preview. */
 export function luaCharacterLabel(ch: GameExportCharacter): string {
   const name = ch.name ?? ch.key;
   const raceCls = ch.race || ch.cls ? ` · ${ch.race ?? "?"} ${ch.cls ?? "?"}` : "";
@@ -132,14 +132,14 @@ export function ProfilePage() {
         const parsed = parseGuideWebExport(text);
         if (parsed.characters.length === 0) {
           setLuaChars(null);
-          setFormError("No character table found in GuideWebExport.lua.");
+          setFormError("No character table found in that file. Choose GuideWebExport.lua in Documents\\TheForeverProject, not the diary of a character.");
           return;
         }
         setLuaChars(parsed.characters);
         setLuaPick(0);
         setFormError(null);
       } catch (err) {
-        setFormError(err instanceof Error ? err.message : "Could not parse GuideWebExport.lua.");
+        setFormError(err instanceof Error ? err.message : "Could not parse the sync file.");
       }
     });
   };
@@ -416,9 +416,9 @@ export function ProfilePage() {
 
       <section className="wow-frame p-5">
         <h2 className="font-display text-lg font-bold text-bronze-400">Import</h2>
-        <p className="mt-1 text-sm text-bronze-300/70">JSON profile, or a GuideWebExport.lua SavedVariables dump from the game.</p>
+        <p className="mt-1 text-sm text-bronze-300/70">JSON profile, or the sync file the AdventureLog addon writes.</p>
         <p className="mt-1 text-sm text-muted">
-          No GuideWebExport yet?{" "}
+          No sync file yet? It comes from the AdventureLog addon.{" "}
           <Link to="/addons" className="text-bronze-400 hover:text-bronze-300">
             Download the addon
           </Link>
@@ -426,7 +426,7 @@ export function ProfilePage() {
           Documents\TheForeverProject\GuideWebExport.lua here. The file is read in your browser only.
         </p>
         <p className="mt-3 hidden rounded-sm border border-bronze-500/40 bg-frame/60 px-3 py-2 text-sm text-ink touch:block" data-testid="phone-import-note">
-          <strong>On your phone?</strong> GuideWebExport.lua is on the PC you play on. Sync there, then open the Profile page on the PC and
+          <strong>On your phone?</strong> The sync file is on the PC you play on. Sync there, then open the Profile page on the PC and
           scan its <strong>Open on your phone</strong> QR code with this phone.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -442,7 +442,7 @@ export function ProfilePage() {
             onClick={() => luaInput.current?.click()}
             className="rounded-sm border border-bronze-500/60 bg-frame px-3 py-2 text-sm text-ink hover:border-bronze-400"
           >
-            Import GuideWebExport.lua
+            Import sync file
           </button>
           <input ref={jsonInput} type="file" accept="application/json,.json" className="hidden" onChange={onJsonFile} />
           <input ref={luaInput} type="file" accept=".lua,text/plain" className="hidden" onChange={onLuaFile} />

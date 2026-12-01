@@ -122,12 +122,12 @@ local function groups()
     end
     for _, e in ipairs(I.left) do
         local t = e.task
-        if P.status(t) == "open" and (NS.char.postponed[L.key(t)] or 0) == 0 then add(t, L.leftOpen(t), e) end
+        if not e.travel and P.status(t) == "open" and (NS.char.postponed[L.key(t)] or 0) == 0 then add(t, L.leftOpen(t), e) end
     end
     local skipped = NS.char.skipped
     for i, t in ipairs(G and G.tasks or {}) do
         if (i < c or skipped[markOf(t)]) and G.st[i] == "open" and not I.isPassed(i) and not I.deferred(i)
-            and t ~= P.current() then
+            and not I.isTravel(G, i) and t ~= P.current() then
             add(t, L.isBehind(G, i, c))
         end
     end
@@ -281,7 +281,7 @@ function M.skip()
         act(nil, P.skip)
     elseif t and shown then
         local mark = markOf(t)
-        act({ kind = "skip", mark = mark, cursor = before }, function()
+        act({ kind = "skip", mark = mark, cursor = before, travel = I.isTravel(G, indexOf(t)) }, function()
             NS.char.skipped[mark] = true
             P.recompute(true)
         end)

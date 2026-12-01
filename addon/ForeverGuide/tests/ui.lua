@@ -316,7 +316,7 @@ return function(ROOT, tocFiles, check)
             if #b.text.text_ * 6.5 > b.w then return "button " .. k .. " is too narrow" end
             last = p[1] + b.w
         end
-        if last > w then return "the buttons are wider than the window" end
+        if last ~= w - 10 then return "the buttons do not end where the rows end" end
         return nil
     end
     local function listLayout()
@@ -909,7 +909,7 @@ return function(ROOT, tocFiles, check)
         fire("GOSSIP_SHOW")
         wait(0.2)
         ok(has("Not on the route: Something Else"), "at a quest giver: what is not on the route")
-        ok(has("Take here:") or has("Hand in here:") or has("Later in the guide:"), "and what is")
+        ok(has("Take here:") or has("Hand in here:") or has("Later in the guide (now is fine too):"), "and what is")
         is(layout(), nil, "at a quest giver: layout")
         W.talking = nil
         fire("GOSSIP_CLOSED")

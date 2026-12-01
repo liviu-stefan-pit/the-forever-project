@@ -10,7 +10,7 @@
  * Needs Chrome or Edge (or set CHROME_PATH) and ffmpeg with libwebp on PATH. No npm packages:
  * drives headless Chrome over the DevTools protocol with Node's built-in WebSocket.
  *
- *   node web/scripts/render-addon-icons.mjs [AdventureLog|GuideWebExport ...] [--stills]
+ *   node web/scripts/render-addon-icons.mjs [AdventureLog|ForeverGuide ...] [--stills]
  *   (--stills skips the animated exports, for quick iteration on a design)
  */
 import { spawn, spawnSync } from "node:child_process";
@@ -20,7 +20,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const ADDONS = ["AdventureLog", "GuideWebExport"];
+const ADDONS = ["AdventureLog", "ForeverGuide"];
 const LOOP_SECONDS = 6; // every animation in the masters divides this
 const FPS = 25;
 const STILL_SIZES = [400, 256, 128, 64];

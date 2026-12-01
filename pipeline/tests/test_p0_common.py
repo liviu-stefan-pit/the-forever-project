@@ -74,7 +74,7 @@ class PathsTest(unittest.TestCase):
         self.assertEqual(p.questiedb_toc.name, "QuestieDB_Forever.toc")
         # OS-agnostic: compare against the same Path join paths.py does (no hard-coded separators).
         self.assertEqual(p.gwe_saved_variables.parent.parent.parent.name, "Account")
-        self.assertEqual(p.gwe_saved_variables.name, "GuideWebExport.lua")
+        self.assertEqual(p.gwe_saved_variables.name, "AdventureLog.lua")
         # No third-party guide addon inputs exist any more.
         self.assertFalse(any("guide" in k and k != "gwe_saved_variables" for k in paths.PATH_KEYS))
         self.assertEqual(p.build_dir, p.project_root / "data" / "build")

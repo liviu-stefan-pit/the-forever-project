@@ -2,7 +2,7 @@
 
 <img src="branding/icon-128.png" alt="AdventureLog icon: an open journal with a quill tracing a route, and a red recording light" width="96" height="96">
 
-AdventureLog is a World of Warcraft Forever addon. It keeps a diary of one character while you play. A friend can install this folder by itself; the rest of the guide project is not required.
+AdventureLog is a World of Warcraft Forever addon. It keeps a diary of each character while you play, and saves your progress so the guide site can tick off what you have done (`/gwe`). A friend can install this folder by itself; the rest of the guide project is not required.
 
 It is part of [The Forever Project](https://github.com/liviu-stefan-pit/the-forever-project).
 
@@ -43,6 +43,7 @@ This addon is for **WoW Forever 1.60.1** only.
 | `/adv pause` | Stops recording |
 | `/adv resume` | Starts recording again |
 | `/adv probe` | Prints how many API checks passed |
+| `/gwe` (or `/guidewebexport`) | Saves your progress for the guide site; then `/reload` |
 
 ## Export
 
@@ -70,6 +71,84 @@ Running the exporter twice does not duplicate sessions.
 ## Optional: play, then export
 
 **Play with AdventureLog.bat**, in the same addon folder, starts the game. After the game closes, it runs the same export.
+
+## Sync with the guide site
+
+1. Log in with your character. The addon exports once by itself shortly after login, and refreshes the
+   snapshot when you accept or turn in a quest, level up, gain skill, gain or spend gold, change gear, open
+   the flight map, and on logout.
+2. To export right now, type **`/gwe`** (or `/guidewebexport`). Chat confirms what was exported.
+3. Type **`/reload`** or log out. **WoW only writes the file on `/reload` or logout**, never while you play.
+
+The file is written to:
+
+```
+World of Warcraft\_forever_\WTF\Account\<account>\SavedVariables\AdventureLog.lua
+```
+
+It holds the character you exported most recently.
+
+After login the addon also checks every quest id one by one (a few seconds, spread over frames so the
+game doesn't stutter) and adds any completed quest the game's quest list left out. Completed quests from
+earlier exports are kept, so the list never shrinks.
+
+### Copy the file to Documents
+
+WoW is usually installed under Program Files, and Chrome and Edge refuse to open files there for a website
+("contains system files"). Double-click **`Copy to Documents.bat`** in the addon folder and leave its
+window open while you play. It copies the export to
+
+```
+Documents\TheForeverProject\GuideWebExport.lua
+```
+
+and copies it again after every `/reload` or logout. Close the window to stop. It only reads
+that file and only writes that one folder in Documents.
+
+The first time, Windows may warn about a file from the internet: choose **More info**, then **Run anyway**.
+Or, before unzipping, right-click `AdventureLog.zip`, open **Properties** and tick **Unblock**.
+
+If the addon is not inside the WoW folder, pass the folder that holds `WTF`:
+`"Copy to Documents.bat" -WowRoot "D:\Games\World of Warcraft\_forever_"`.
+
+### Upload on the site
+
+Open the guide site's **Profile** page and upload or import `GuideWebExport.lua` (the copy in
+`Documents\TheForeverProject`). The site reads the file in
+your browser and marks your completed quests on the matching profile. It also shows your level, skills,
+gold, gear and current quest log. Uploading never unticks a step.
+
+In desktop Chrome or Edge you can choose the file once under **Game sync** on the Profile page; after that
+the **Sync** button re-reads it with one click. See
+[docs/GAME_EXPORT.md](https://github.com/liviu-stefan-pit/the-forever-project/blob/main/docs/GAME_EXPORT.md).
+
+### What the sync holds (privacy)
+
+The addon only reads game information and writes it to its own SavedVariables file. It sends nothing
+anywhere; nothing leaves your PC unless you upload the file yourself.
+
+For the character you are playing, the file contains:
+
+- name, realm, character GUID, race, class, faction and level
+- XP, rested XP and whether you are dead or a ghost
+- completed quest ids and your current quest log with objective progress
+- skills and professions with their ranks
+- gold (in copper)
+- equipped gear, bag contents (item ids and counts) and gear durability
+- reputations
+- known flight points, your hearthstone location and your current position
+- known spell ids, riding skill and mount
+- your pet's family, level and name, if you have one
+
+It also stores the game version and the map bounds of each zone, which the project uses to check
+coordinates.
+
+### Coming from GuideWebExport
+
+GuideWebExport is part of AdventureLog since 1.3.0. Install AdventureLog, log in and out once with both addons on (this
+carries your data over), then delete the folder `AddOns\GuideWebExport`. Start `Copy to Documents.bat` from the
+AdventureLog folder from now on; the copy has the same name, so the site still finds it. If you chose the game's own file on the site, choose the new one once. Older data stays in
+`SavedVariables\GuideWebExport.lua` until you delete it.
 
 ## Timestamps
 

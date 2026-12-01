@@ -5,7 +5,6 @@
  *   addon/ForeverGuide/media/arrow.tga   points straight up
  *   addon/ForeverGuide/media/here.tga    check mark, shown on arrival
  * and, in colour, for the window:
- *   addon/ForeverGuide/media/minimap.tga  the arrow in a bronze ring
  *   addon/ForeverGuide/media/grip.tga     the corner that resizes it (16×16)
  *   addon/ForeverGuide/media/box.tga      an empty check box (16×16)
  *
@@ -128,13 +127,6 @@ function picture(paint, size) {
 
 const BRONZE = [0xe0, 0xb8, 0x5a];
 const DARK = [0x1c, 0x15, 0x0f];
-function minimap(x, y) {
-  const r = Math.hypot(x - 0.5, y - 0.5);
-  if (r > 0.49) return null;
-  if (r > 0.45) return DARK;
-  if (r > 0.38) return BRONZE;
-  return inside(INNER, (x - 0.5) / 0.66 + 0.5, (y - 0.48) / 0.66 + 0.5) ? [0xff, 0xe9, 0xa3] : DARK;
-}
 /** Three lines across the lower right corner. */
 function grip(x, y) {
   const d = x + y - 1;
@@ -154,7 +146,7 @@ function main() {
     writeFileSync(out, render(shape));
     console.log(`[arrow] wrote ${out}`);
   }
-  for (const [name, paint, size] of [["minimap", minimap, 64], ["grip", grip, 16], ["box", box, 16]]) {
+  for (const [name, paint, size] of [["grip", grip, 16], ["box", box, 16]]) {
     const out = join(repo, `addon/ForeverGuide/media/${name}.tga`);
     writeFileSync(out, picture(paint, size));
     console.log(`[arrow] wrote ${out}`);

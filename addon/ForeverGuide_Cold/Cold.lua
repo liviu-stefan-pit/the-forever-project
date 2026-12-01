@@ -385,7 +385,8 @@ function M.keepLeft(G, left)
                 local k, q = questOf(a)
                 if k then metas[q] = metaOf(q) or {} end
             end
-            left[#left + 1] = { pack = G.id, title = G.route.title, task = t, quests = metas, blocked = blockedBy(i) and true or nil }
+            left[#left + 1] = { pack = G.id, title = G.route.title, task = t, quests = metas, blocked = blockedBy(i) and true or nil,
+                travel = I.isTravel(G, i) or nil }
             if #left > LEFT_MAX then table.remove(left, 1) end
         end
     end

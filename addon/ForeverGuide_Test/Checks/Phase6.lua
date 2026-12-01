@@ -238,15 +238,16 @@ T.add({
 
 T.add({
     id = "p6.taxi", phase = "6", title = "The arrow during a flight",
-    text = "Go to any flight master and take any flight. Leave this window open until you have landed.",
-    ask = "Was the arrow gone during the flight, with a place and numbers in its stead, and is it back now?",
+    text = "Go to any flight master and take any flight. The arrow points at a made-up spot: where it points does not matter, do not " ..
+        "follow it. Leave this window open until you have landed.",
+    ask = "Was the arrow gone during the flight, and is it back now?",
     fit = function()
         local l = safe(UnitLevel, "player")
         return num(l) and l >= 6
     end, who = "a character of level 6 or more that knows two flight paths",
     start = borrow, stop = giveBack,
     measure = function(env)
-        local A, why = aim(env, "Test", function(NS) return place(NS, 300, 300) end)
+        local A, why = aim(env, "Made-up spot", function(NS) return place(NS, 300, 300) end)
         if not A then return nil, nil, why end
         local m, state = env.mem, A.text()
         if safe(UnitOnTaxi, "player") == true then

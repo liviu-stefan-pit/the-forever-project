@@ -1,4 +1,4 @@
--- Offline harness: runs GuideWebExport.lua against a mocked WoW Forever 1.60.1
+-- Offline harness: runs AdventureLog/WebExport.lua against a mocked WoW Forever 1.60.1
 -- client (no real game), fires the events it listens to, and prints the
 -- resulting GuideWebExportDB in the same layout WoW writes SavedVariables.
 --
@@ -8,7 +8,7 @@
 -- are the same numbers the Forever client uses for those Barrens quests.
 
 local here = (arg and arg[0] or ""):match("^(.*)[/\\]") or "."
-local ADDON = here .. "/../GuideWebExport/GuideWebExport.lua"
+local ADDON = here .. "/../AdventureLog/WebExport.lua"
 
 local NOW = 1795219200 -- fixed clock so the output is reproducible
 function time() return NOW end
@@ -376,7 +376,21 @@ end
 SlashCmdList = {}
 
 local chunk = assert(loadfile(ADDON))
-chunk("GuideWebExport", {})
+chunk("AdventureLog", {})
+
+-- The old addon is still on: it does the export, this one only says so, once.
+do
+    local old = C_AddOns
+    C_AddOns = { IsAddOnLoaded = function(name) return name == "GuideWebExport" end }
+    local lines = #chat
+    for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "QUEST_LOG_UPDATE", "PLAYER_MONEY", "PLAYER_LOGOUT" }) do fire(event) end
+    SlashCmdList.GUIDEWEBEXPORT("")
+    flushTimers()
+    assert(next(GuideWebExportDB) == nil, "exported next to the old addon")
+    assert(#chat == lines + 1 and chat[#chat]:find("delete the folder", 1, true), "the old addon is not named once")
+    chat[#chat] = nil
+    C_AddOns = old
+end
 
 fire("PLAYER_ENTERING_WORLD")
 fire("QUEST_LOG_UPDATE")

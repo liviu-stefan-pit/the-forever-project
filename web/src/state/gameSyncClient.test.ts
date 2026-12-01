@@ -37,7 +37,7 @@ describe("gameSyncApplyIsCurrent", () => {
 describe("gameSyncStatusText", () => {
   it("names each outcome", () => {
     expect(gameSyncStatusText({ phase: "syncing" })).toBe("Syncing");
-    expect(gameSyncStatusText({ phase: "unavailable" })).toMatch(/Import GuideWebExport\.lua on the Profile page/);
+    expect(gameSyncStatusText({ phase: "unavailable" })).toMatch(/Import sync file on the Profile page/);
     expect(gameSyncStatusText({ phase: "result", result: { ok: false, reason: "no-profile" } })).toBe("No active profile");
     expect(
       gameSyncStatusText({
@@ -46,7 +46,7 @@ describe("gameSyncStatusText", () => {
       }),
     ).toBe("This profile is Grom; export has Thrall. Pick the character under Game sync on the Profile page.");
     expect(gameSyncStatusText({ phase: "result", result: { ok: false, reason: "empty" } })).toBe("No completed quests in the export");
-    expect(gameSyncStatusText({ phase: "result", result: { ok: false, reason: "missing" } })).toBe("The GuideWebExport addon was not found. Install it, type /gwe in game, then /reload.");
+    expect(gameSyncStatusText({ phase: "result", result: { ok: false, reason: "missing" } })).toBe("The AdventureLog addon was not found. Install it, type /gwe in game, then /reload.");
     expect(gameSyncStatusText(ok({ newlyMarked: 0 }))).toBe("Up to date");
     expect(gameSyncStatusText(ok({ newlyMarked: 1 }))).toBe("Marked 1 quest");
     expect(gameSyncStatusText(ok({ newlyMarked: 3 }))).toBe("Marked 3 quests");

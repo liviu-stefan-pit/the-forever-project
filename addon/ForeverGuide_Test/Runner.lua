@@ -219,6 +219,7 @@ function T.tick()
     local c = T.current
     if not c then return end
     besideTick()
+    pcall(T.watchPeak, c.id)
     if not T.isHere(c) then
         T.hint = c.go or "You are not in the right place yet."
     elseif c.measure and not T.measured then

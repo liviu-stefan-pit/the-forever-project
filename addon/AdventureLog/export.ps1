@@ -352,7 +352,8 @@ function Get-SavedVariableFiles {
     $account = Join-Path $Root 'WTF\Account'
     if (-not (Test-Path -LiteralPath $account)) { return @() }
     return @(Get-ChildItem -LiteralPath $account -Filter 'AdventureLog.lua' -Recurse -File -ErrorAction SilentlyContinue |
-        Where-Object { $_.Directory.Name -eq 'SavedVariables' })
+        # <account>\<realm>\<character>\SavedVariables only: <account>\SavedVariables\AdventureLog.lua is the website sync.
+        Where-Object { $_.Directory.Name -eq 'SavedVariables' -and $_.Directory.Parent.Parent.Parent.Parent.FullName -eq (Get-Item -LiteralPath $account).FullName })
 }
 
 function Write-Readme {
