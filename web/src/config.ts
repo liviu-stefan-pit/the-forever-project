@@ -24,6 +24,7 @@ export const CONTACT_EMAIL = "contact@theforeverproject.app";
 
 /** Addon downloads: the release workflow keeps these "latest" tags pointing at the newest zip. */
 export const ADVENTURELOG_ZIP_URL = `${RELEASES_URL}/download/adventurelog-latest/AdventureLog.zip`;
+export const FOREVERGUIDE_ZIP_URL = `${RELEASES_URL}/download/foreverguide-latest/ForeverGuide.zip`;
 
 /** The Horde dashboard. `/` is the faction landing page. */
 export const HORDE_HOME = "/horde";

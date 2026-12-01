@@ -143,13 +143,6 @@ For the character you are playing, the file contains:
 It also stores the game version and the map bounds of each zone, which the project uses to check
 coordinates.
 
-### Coming from GuideWebExport
-
-GuideWebExport is part of AdventureLog since 1.3.0. Install AdventureLog, log in and out once with both addons on (this
-carries your data over), then delete the folder `AddOns\GuideWebExport`. Start `Copy to Documents.bat` from the
-AdventureLog folder from now on; the copy has the same name, so the site still finds it. If you chose the game's own file on the site, choose the new one once. Older data stays in
-`SavedVariables\GuideWebExport.lua` until you delete it.
-
 ## Timestamps
 
 Each event can carry these time fields:

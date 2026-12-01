@@ -59,7 +59,7 @@ export const STATIC_PAGES: readonly SeoPage[] = [
   {
     path: "/addons",
     title: "Addons · The Forever Project",
-    description: "The optional WoW Forever addon AdventureLog syncs your quest progress to the guide and records your play sessions.",
+    description: "WoW Forever addons: ForeverGuide shows the Horde 1-40 leveling guide in game; AdventureLog syncs your quest progress to the site.",
   },
   {
     path: "/horde",

@@ -41,7 +41,7 @@ Anything you post in a GitHub issue is public.
 AdventureLog and ForeverGuide write only to WoW's SavedVariables / a local folder on your PC; nothing is
 uploaded unless you upload it yourself.
 
-- **AdventureLog, website sync** (until version 1.2.0 a separate addon, GuideWebExport) reads game APIs and saves a snapshot of the character you are playing to
+- **AdventureLog, website sync** reads game APIs and saves a snapshot of the character you are playing to
   `WTF\Account\<account>\SavedVariables\AdventureLog.lua`: name, realm, character GUID, race, class,
   level and XP, completed quests and the quest log, skills and professions, gold, equipped gear, bags,
   reputation, known flight points, hearthstone location, known spells, durability, pet and current

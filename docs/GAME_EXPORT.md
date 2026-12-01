@@ -1,6 +1,6 @@
 # In-game export (AdventureLog addon)
 
-The website sync of the **AdventureLog** addon (`WebExport.lua`; until 1.2.0 a separate addon, GuideWebExport) lets the web app fill in your progress automatically. With the
+The website sync of the **AdventureLog** addon (`WebExport.lua`) lets the web app fill in your progress automatically. With the
 addon installed, pressing **Sync** in the app (or just opening it) copies from the game:
 
 - completed quests (marked done on the profile, never unmarked),
@@ -208,13 +208,9 @@ client's `SKILL_LINES_CHANGED` on each toggle, and that timers settle), the ques
 - *Map position looks wrong*: report the `position` block. The HereBeDragons axis convention
   would then differ on this client, and `convert` in `pipeline/maps/savedvars.py` needs a look.
 
-## The diary, and the old addon
+## The diary
 
 **AdventureLog** also keeps a diary of each character, in the *character's* `SavedVariables\AdventureLog.lua`
 (`AdventureLogDB`). The sync is in the *account's* file of the same name (`GuideWebExportDB`). `export.ps1` reads and
-empties only the characters' files; everything that looks for the sync reads only the accounts' files, and also takes
-`GuideWebExport.lua`, which the old addon wrote. The copy in Documents keeps that old name, so browsers that remember
-it go on working.
-
-While the old addon is still on, it does the export and AdventureLog's own sync waits; that logout saves the data in both
-files. Delete `AddOns\GuideWebExport` after that. See `addon/AdventureLog/README.md`.
+empties only the characters' files; everything that looks for the sync reads only the accounts' files. See
+`addon/AdventureLog/README.md`.

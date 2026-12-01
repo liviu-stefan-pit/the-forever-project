@@ -911,7 +911,7 @@ grow `collectgarbage("count")`. Real milliseconds are checked in the game with `
 ## 11. Relationship to the website and AdventureLog
 
 - Same route data, same step ids, same done rules → the addon and site agree.
-- AdventureLog (GuideWebExport is part of it since 1.3.0) is the way to sync **to** the site. Later option (not v1): ForeverGuide writes its manual
+- AdventureLog is the way to sync **to** the site. Later option (not v1): ForeverGuide writes its manual
   ticks into its SavedVariables in the same `steps` shape the site's profile import already reads, so
   "Import" on the Profile page can pick them up.
 
@@ -967,7 +967,7 @@ Nothing is copied, pasted or photographed. The recorder writes results to SavedV
 | **9. Perf pass + polish** ✅ | Adversarial review and stress test (`tests/chaos.lua`), fixes, README | Built 2026-11-30 in the coordinating session, game test open. Core 158 of 150 KB and the fallback stay over budget; the profile on a real client at 5, 15, 25 and 35 is part of the game tests | Opus 5.5 |
 | **9b. Game test script** ✅ | `ForeverGuide_Test/Script.lua` drives the window and makes `FOREVER_GUIDE_INGAME_TESTS.md` (`tests/script.lua --write`) | Built 2026-11-30: 6 sessions, about 70 minutes, 2 new characters; rules, buttons, commands, dry run of every session and the document are checked in CI (in Lua, not Vitest) | Opus 5.5 |
 | **9c. Live link** ✅ | `npm run addon:link` / `addon:unlink` (`web/scripts/addon-link.ts`) | Built 2026-11-30, tested on a temporary folder. With the link there is no `ForeverGuide_All`: if `LoadAddOn` fails in the game, unlink and use `addon:install` | Opus 5.5 |
-| **10. Release** ✅ | `release-addons.yml`: ForeverGuide as a group of folders with `ForeverGuide_All`, never the test addons, refused while the version is 0.0.x, and an error when the data changed since the last release and the version did not. README row | Prepared 2026-11-30, the workflow itself has not run. **To release**, after the game tests and the user's yes: set `## Version: 0.1.0` in every `ForeverGuide*.toc` (the exporter copies it into the modules), add the download to `AddonsPage.tsx` and the README row, merge to main | Opus 5.5 |
+| **10. Release** ✅ | `release-addons.yml`: ForeverGuide as a group of folders with `ForeverGuide_All`, never the test addons, refused while the version is 0.0.x, and an error when the data changed since the last release and the version did not. README row | Prepared 2026-11-30. 0.1.0 is the first public test build (decided 2026-12-01, before the game tests were finished): session 1 was played on a Troll Hunter 30 without Lua errors; new characters, Skyborne, Riverglades (36+) and the level-40 hand-off were not tried in the game. Later releases: raise `## Version:` in every `ForeverGuide*.toc` (the exporter copies it into the modules) | Opus 5.5 |
 | Later | Guidebook window, site sync of ticks, 40–60 guides as they are rebuilt, Alliance | — | |
 
 ### 13.1 The game test script (phase 9b, its own session, after phase 9 and before phase 10)

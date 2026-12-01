@@ -1,5 +1,4 @@
-"""Read the website sync of AdventureLog: ``WTF/Account/*/SavedVariables/AdventureLog.lua``
-(or ``GuideWebExport.lua``, from the old addon of that name)."""
+"""Read the website sync of AdventureLog: ``WTF/Account/*/SavedVariables/AdventureLog.lua``."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -38,16 +37,15 @@ class ExportData:
 
 
 def find_saved_variables(wow_root: Path, preferred: Path | None = None) -> list[Path]:
-    """Existing files with an export, AdventureLog.lua before GuideWebExport.lua; the preferred one (configured account) first."""
+    """Existing files with an export; the preferred one (configured account) first."""
     found: list[Path] = []
     if preferred is not None and preferred.is_file():
         found.append(preferred)
     acct = wow_root / "WTF" / "Account"
     if acct.is_dir():
-        for name in ("AdventureLog.lua", "GuideWebExport.lua"):
-            for p in sorted(acct.glob(f"*/SavedVariables/{name}")):
-                if p not in found and "GuideWebExportDB" in p.read_text(encoding="utf-8", errors="replace"):
-                    found.append(p)
+        for p in sorted(acct.glob("*/SavedVariables/AdventureLog.lua")):
+            if p not in found and "GuideWebExportDB" in p.read_text(encoding="utf-8", errors="replace"):
+                found.append(p)
     return found
 
 

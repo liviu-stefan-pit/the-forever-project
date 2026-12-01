@@ -113,15 +113,6 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 1 | The guide's window shows a web address. Click it, press Ctrl+C, and paste it into your browser. | Did a page of theforeverproject.app open? **Yes** / **No** |
 | End | Click **Save**, then log out. | The window said *Finished*. |
 
-## Last: the two addons
-
-GuideWebExport is part of AdventureLog now. Claude puts the new AdventureLog into the game first; the game must be closed for that.
-
-1. On the character screen click **AddOns** and tick **AdventureLog** and **GuideWebExport**. ForeverGuide should show the round icon with the F.
-2. Log in with any character. The chat says that GuideWebExport is now part of this addon. Log out, then close the game.
-3. Delete the folder `GuideWebExport` in `Interface\AddOns`.
-4. Start the game and log in with the same character. Type `/gwe`, then `/adv`, then `/reload`. Log out.
-
 ## When you are done
 
 1. Click **Save** on the last character and log out of the game normally.

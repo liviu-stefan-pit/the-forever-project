@@ -378,19 +378,6 @@ SlashCmdList = {}
 local chunk = assert(loadfile(ADDON))
 chunk("AdventureLog", {})
 
--- The old addon is still on: it does the export, this one only says so, once.
-do
-    local old = C_AddOns
-    C_AddOns = { IsAddOnLoaded = function(name) return name == "GuideWebExport" end }
-    local lines = #chat
-    for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "QUEST_LOG_UPDATE", "PLAYER_MONEY", "PLAYER_LOGOUT" }) do fire(event) end
-    SlashCmdList.GUIDEWEBEXPORT("")
-    flushTimers()
-    assert(next(GuideWebExportDB) == nil, "exported next to the old addon")
-    assert(#chat == lines + 1 and chat[#chat]:find("delete the folder", 1, true), "the old addon is not named once")
-    chat[#chat] = nil
-    C_AddOns = old
-end
 
 fire("PLAYER_ENTERING_WORLD")
 fire("QUEST_LOG_UPDATE")

@@ -28,17 +28,17 @@ describe("About page", () => {
 });
 
 describe("Addons page", () => {
-  it("links the release download and all versions, and keeps the old anchor", () => {
+  it("links the release downloads and all versions", () => {
     const h = render(createElement(AddonsPage));
-    expect(h).not.toContain("GuideWebExport.zip");
-    expect(h).toContain('id="guidewebexport"');
+    expect(h).not.toContain("Coming from");
+    expect(h).toContain("https://github.com/liviu-stefan-pit/the-forever-project/releases/download/foreverguide-latest/ForeverGuide.zip");
     expect(h).toContain("https://github.com/liviu-stefan-pit/the-forever-project/releases/download/adventurelog-latest/AdventureLog.zip");
     expect(h).toContain('href="https://github.com/liviu-stefan-pit/the-forever-project/releases"');
     expect(h).toContain("1.60.x only");
   });
-  it("shows the addon's animated icon with a PNG fallback and alt text", () => {
+  it("shows each addon's animated icon with a PNG fallback and alt text", () => {
     const h = render(createElement(AddonsPage));
-    for (const id of ["adventurelog"]) {
+    for (const id of ["foreverguide", "adventurelog"]) {
       expect(h).toContain(`srcSet="/addons/${id}.svg"`);
       expect(h).toMatch(new RegExp(`<img src="/addons/${id}-128.png" alt="[^"]+ icon: [^"]+"`));
       expect(existsSync(resolve(__dirname, `../../public/addons/${id}.svg`))).toBe(true);

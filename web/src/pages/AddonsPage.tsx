@@ -1,9 +1,9 @@
-/** `/addons`: download the in-game addon (AdventureLog) from GitHub Releases. */
+/** `/addons`: download the in-game addons (ForeverGuide, AdventureLog) from GitHub Releases. */
 import { useState, type ReactNode } from "react";
 import { copyText } from "../lib/clipboard";
 import { Link } from "react-router";
 import { Icon } from "../components/ui/Icon";
-import { ADVENTURELOG_ZIP_URL, RELEASES_URL } from "../config";
+import { ADVENTURELOG_ZIP_URL, FOREVERGUIDE_ZIP_URL, ISSUES_URL, RELEASES_URL } from "../config";
 
 const CODE = "break-all rounded-sm border border-stroke bg-canvas/60 px-1 py-px font-mono text-xs text-bronze-300";
 
@@ -78,7 +78,7 @@ function Addon({
   );
 }
 
-/** Phones only: the addon installs on the gaming PC, so offer to send this page there instead. */
+/** Phones only: the addons install on the gaming PC, so offer to send this page there instead. */
 function PhoneNotice() {
   const [copied, setCopied] = useState(false);
   const url = typeof window !== "undefined" ? window.location.href : "";
@@ -99,7 +99,7 @@ function PhoneNotice() {
   return (
     <div className="hidden space-y-3 rounded-sm border border-bronze-500/50 bg-frame/70 p-4 text-sm text-ink touch:block" data-testid="addons-phone-notice">
       <p>
-        <strong>The addon installs on the PC you play on</strong>, not on your phone. Open this page on that PC to download it.
+        <strong>The addons install on the PC you play on</strong>, not on your phone. Open this page on that PC to download them.
       </p>
       <button
         type="button"
@@ -119,15 +119,55 @@ export function AddonsPage() {
       <header className="space-y-2">
         <h1 className="font-display text-3xl font-bold text-bronze-400">Addons</h1>
         <p className="text-sm text-muted">
-          A small, optional addon for <strong className="text-ink">WoW Forever 1.60.x only</strong>. Like the routes, it is{" "}
+          Small, optional addons for <strong className="text-ink">WoW Forever 1.60.x only</strong>. Like the routes, they are{" "}
           <Link to="/about#experimental" className="text-bronze-400 hover:text-bronze-300">
             experimental
           </Link>
-          . It is open source; the zip comes from the project&apos;s GitHub Releases.
+          . They are open source; the zips come from the project&apos;s GitHub Releases.
         </p>
       </header>
 
       <PhoneNotice />
+
+      <Addon
+        id="foreverguide"
+        name="ForeverGuide"
+        tag="Test build"
+        iconAlt="ForeverGuide icon: the guide site's F inside two sync arrows"
+        download={<DownloadButton href={FOREVERGUIDE_ZIP_URL}>Download ForeverGuide.zip</DownloadButton>}
+      >
+        <p>
+          <strong>The guide inside the game.</strong> The Horde leveling guides, levels 1 to 40, without leaving WoW. It proposes the guide and
+          the step that fit your character, shows one thing to do at a time, points an arrow at it, and ticks it when the game confirms it.
+        </p>
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>
+            Close the game. Unzip <strong>every</strong> <Code>ForeverGuide</Code> folder of the zip into{" "}
+            <Code>World of Warcraft\_forever_\Interface\AddOns\</Code>, so that <Code>AddOns\ForeverGuide\ForeverGuide.toc</Code> exists. They
+            belong together: most load only when needed.
+          </li>
+          <li>
+            On the character screen open <strong>AddOns</strong> and tick <strong>ForeverGuide</strong>. Leave{" "}
+            <strong>ForeverGuide data: all guides</strong> off.
+          </li>
+          <li>
+            Log in. The window opens by itself; <Code>/fg</Code> or the minimap button shows and hides it.
+          </li>
+        </ol>
+        <p className="rounded-sm border border-bronze-500/40 bg-canvas/40 px-3 py-2 text-sm">
+          <strong>First test build.</strong> It has been played on few characters: new characters, Skyborne and levels 36 to 40 least of all. If
+          something is wrong, please{" "}
+          <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className="text-bronze-400 hover:text-bronze-300">
+            report it
+          </a>{" "}
+          with your race, class, level and the step you were on.
+        </p>
+        <p>
+          <strong>Not yet:</strong> Alliance, and levels above 40 (it gives you the link to this site). On a client that is not in English, setting
+          your hearthstone and learning a flight path have to be ticked by hand. It does not tick steps on this site; AdventureLog does. It
+          sends nothing anywhere.
+        </p>
+      </Addon>
 
       <Addon
         id="adventurelog"
@@ -136,7 +176,6 @@ export function AddonsPage() {
         iconAlt="AdventureLog icon: an open journal with a quill tracing a route"
         download={<DownloadButton href={ADVENTURELOG_ZIP_URL}>Download AdventureLog.zip</DownloadButton>}
       >
-        <span id="guidewebexport" className="block scroll-mt-20" />
         <p>
           <strong>Sync with the guide.</strong> Saves your character&apos;s progress (completed quests, quest log, level, professions, gold, gear) so the site can tick the quests
           you have already done.
@@ -167,11 +206,6 @@ export function AddonsPage() {
           Files, Chrome and Edge refuse that folder (&ldquo;contains system files&rdquo;). Windows may ask before running the .bat the first
           time: choose <strong>More info</strong>, then <strong>Run anyway</strong>, or right-click the downloaded zip, open{" "}
           <strong>Properties</strong> and tick <strong>Unblock</strong> before unzipping.
-        </p>
-        <p className="rounded-sm border border-bronze-500/40 bg-canvas/40 px-3 py-2 text-sm">
-          <strong>Coming from GuideWebExport?</strong> It is part of AdventureLog now. Install AdventureLog, log in and out once with both,
-          then delete the folder <Code>AddOns\GuideWebExport</Code>. If you use Copy to Documents.bat, start the one in the AdventureLog
-          folder: the copy keeps its name, so this site still finds it. If you chose the game&apos;s own file instead, choose the new one once.
         </p>
         <p>
           <strong>Diary.</strong> It also keeps a diary of each character while you play: where you go, quests,

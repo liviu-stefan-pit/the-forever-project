@@ -1,4 +1,4 @@
--- AdventureLog, website sync (was the addon GuideWebExport): dumps uiMap bounds (computed exactly like HereBeDragons-2.0)
+-- AdventureLog, website sync: dumps uiMap bounds (computed exactly like HereBeDragons-2.0)
 -- and a progress snapshot of the current character into SavedVariables, for
 -- the local "Horde Guide Web" app and pipeline (pipeline/maps/savedvars.py).
 --
@@ -1027,23 +1027,9 @@ end
 -- Set below: starts the quest scan once a full export has stored a snapshot.
 local afterFullExport
 
--- The old addon of the same name writes the same table. It loads after this one, so while it
--- is on it does the export, and the logout saves its data in this addon's file too.
-local toldOld = false
-local function oldAddonLoaded()
-    local check = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
-    if not safe(check, "GuideWebExport") then return false end
-    if not toldOld then
-        toldOld = true
-        msg("GuideWebExport is now part of this addon. Log out once, then delete the folder AddOns\\GuideWebExport.")
-    end
-    return true
-end
-
 SLASH_GUIDEWEBEXPORT1 = "/gwe"
 SLASH_GUIDEWEBEXPORT2 = "/guidewebexport"
 SlashCmdList["GUIDEWEBEXPORT"] = function()
-    if oldAddonLoaded() then return end
     local ok, err = pcall(run, "/gwe")
     if not ok then msg("export failed: " .. tostring(err)) end
     afterFullExport()
@@ -1151,7 +1137,6 @@ for _, ev in ipairs(EVENTS) do
     if eventAllowed(ev) then frame:RegisterEvent(ev) end
 end
 frame:SetScript("OnEvent", function(_, event, arg1)
-    if oldAddonLoaded() then return end
     if event == "PLAYER_ENTERING_WORLD" then
         enteredWorld = true
         loggedIn = true

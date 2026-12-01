@@ -5,7 +5,6 @@
 | Component | Supported |
 |---|---|
 | The website (latest `main` and the live site) | Yes |
-| GuideWebExport (now part of AdventureLog) | No |
 | AdventureLog, latest release | Yes |
 | Older addon releases and old commits | No, please update first |
 

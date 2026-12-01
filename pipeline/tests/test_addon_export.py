@@ -193,11 +193,10 @@ class AddonTest(unittest.TestCase):
             for d in (sv, diary):
                 d.mkdir(parents=True)
             (diary / "AdventureLog.lua").write_text("AdventureLogDB = {}", encoding="utf-8")
-            old, new = sv / "GuideWebExport.lua", sv / "AdventureLog.lua"
-            old.write_text("GuideWebExportDB = {}", encoding="utf-8")
-            self.assertEqual(savedvars.find_saved_variables(Path(td)), [old])
-            new.write_text("GuideWebExportDB = {}", encoding="utf-8")
-            self.assertEqual(savedvars.find_saved_variables(Path(td)), [new, old])
+            self.assertEqual(savedvars.find_saved_variables(Path(td)), [])
+            file = sv / "AdventureLog.lua"
+            file.write_text("GuideWebExportDB = {}", encoding="utf-8")
+            self.assertEqual(savedvars.find_saved_variables(Path(td)), [file])
 
     def _run(self, mode: str) -> savedvars.ExportData:
         with tempfile.TemporaryDirectory() as td:

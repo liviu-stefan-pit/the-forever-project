@@ -21,9 +21,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-# The copy keeps its name: browsers remember the file that was chosen on the site.
 $FileName = 'GuideWebExport.lua'
-$SourceNames = @('AdventureLog.lua', 'GuideWebExport.lua')
 
 function Write-Info([string]$Text) { Write-Host $Text }
 function Write-Warn([string]$Text) { Write-Host $Text -ForegroundColor Yellow }
@@ -46,16 +44,13 @@ function Find-WowRoot([string]$Start) {
     return $null
 }
 
-# Newest WTF\Account\<account>\SavedVariables\AdventureLog.lua (or GuideWebExport.lua,
-# from the old addon) with the export in it. Several accounts can exist; the one
-# written last is the character played last.
+# Newest WTF\Account\<account>\SavedVariables\AdventureLog.lua with the export in it.
+# Several accounts can exist; the one written last is the character played last.
 function Find-Export([string]$Root) {
     $accounts = Join-Path $Root 'WTF\Account'
     $files = @(Get-ChildItem -LiteralPath $accounts -Directory -ErrorAction SilentlyContinue | ForEach-Object {
-        foreach ($name in $SourceNames) {
-            $f = Join-Path $_.FullName "SavedVariables\$name"
-            if (Test-Path -LiteralPath $f -PathType Leaf) { Get-Item -LiteralPath $f }
-        }
+        $f = Join-Path $_.FullName 'SavedVariables\AdventureLog.lua'
+        if (Test-Path -LiteralPath $f -PathType Leaf) { Get-Item -LiteralPath $f }
     } | Sort-Object LastWriteTimeUtc -Descending)
     foreach ($f in $files) {
         if (Select-String -LiteralPath $f.FullName -Pattern 'GuideWebExportDB' -SimpleMatch -Quiet -ErrorAction SilentlyContinue) { return $f }
