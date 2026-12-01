@@ -91,8 +91,14 @@ function installDom() {
     unobserve() {}
     disconnect() {}
   }
+  observed.clear();
   class IntersectionObserver {
-    observe() {}
+    constructor(cb: (entries: unknown[]) => void) {
+      ioFire = cb;
+    }
+    observe(node: unknown) {
+      observed.add(node);
+    }
     unobserve() {}
     disconnect() {}
   }
@@ -123,12 +129,18 @@ const block = (id: string, stepId: string): SectionBlock => ({ id, section: unde
 let setSlug: ((slug: string) => void) | null = null;
 let setLayoutKey: ((key: string) => void) | null = null;
 let setCurrentId: ((id: string) => void) | null = null;
+/** Alpha blocks the list no longer draws, as when a tick hides a zone's last step. */
+let setGone: ((ids: string[]) => void) | null = null;
+let ioFire: ((entries: unknown[]) => void) | null = null;
+const observed = new Set<unknown>();
 let setTick: ((fn: (n: number) => number) => void) | null = null;
 
 function Probe() {
   const [slug, set] = useState("alpha");
   const [layoutKey, setLk] = useState("route");
   const [overrideCurrent, setOverride] = useState<string | undefined>(undefined);
+  const [gone, setGoneIds] = useState<string[]>([]);
+  setGone = setGoneIds;
   const [, setBump] = useState(0);
   setSlug = set;
   setLayoutKey = setLk;
@@ -155,7 +167,7 @@ function Probe() {
     null,
     createElement("h1", null, title),
     ...blocks.map((b, i) =>
-      progressive.isMounted(i)
+      gone.includes(b.id) ? null : progressive.isMounted(i)
         ? createElement("section", { key: b.id, ref: (el: HTMLDivElement | null) => progressive.setMeasureNode(b.id, el) }, b.id)
         : createElement(
             "div",
@@ -273,5 +285,38 @@ describe("useProgressiveSections layoutKey", () => {
     expect(text).toContain("placeholder");
     expect(text).not.toContain("alpha-0");
     expect(text).not.toContain("alpha-1");
+  });
+});
+
+describe("useProgressiveSections hidden blocks", () => {
+  it("keeps the other sections in place when a block stops being drawn, then forgets it", async () => {
+    const { host, root } = renderProbe();
+    await act(async () => {
+      root.render(createElement(Probe));
+    });
+    await mountAllAlphaSections();
+    await act(async () => {
+      ioFire!([...observed].map((target) => ({ target, isIntersecting: true })));
+    });
+    await act(async () => {
+      setGone!(["alpha-1"]);
+    });
+    expect(textOf(host as never)).toContain("alpha-0");
+    expect(textOf(host as never)).toContain("alpha-2");
+    expect(textOf(host as never)).not.toContain("alpha-1");
+    // Past the grace period it is no longer near: coming back, it starts as a placeholder.
+    await act(async () => {
+      setCurrentId!("alpha:1");
+      await new Promise((r) => setTimeout(r, 350));
+    });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 350));
+    });
+    await act(async () => {
+      setGone!([]);
+    });
+    expect(textOf(host as never)).toContain("placeholder");
+    expect(textOf(host as never)).toContain("alpha-0");
+    await act(async () => root.unmount());
   });
 });

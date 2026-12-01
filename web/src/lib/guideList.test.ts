@@ -72,11 +72,11 @@ describe("blockIndexForStep", () => {
 
 describe("estimateSectionHeight", () => {
   it("uses a measured height when one exists", () => {
-    expect(estimateSectionHeight(10, true, 800)).toBe(800);
+    expect(estimateSectionHeight(10, "full", 800)).toBe(800);
   });
   it("estimates from typical card height otherwise", () => {
-    expect(estimateSectionHeight(3, true)).toBeGreaterThan(3 * TYPICAL_CARD_PX);
-    expect(estimateSectionHeight(3, false)).toBe(28 + 3 * TYPICAL_CARD_PX);
+    expect(estimateSectionHeight(3, "full")).toBeGreaterThan(3 * TYPICAL_CARD_PX);
+    expect(estimateSectionHeight(3, "title")).toBe(28 + 3 * TYPICAL_CARD_PX);
   });
 });
 

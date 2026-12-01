@@ -7,6 +7,7 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { SectionBlock } from "../../lib/grouping";
+import type { SectionHeader } from "../../lib/sectionLayout";
 import {
   applyScrollCorrection,
   blockIndexForStep,
@@ -56,12 +57,14 @@ export function useProgressiveSections(opts: {
   pinnedStepId?: string;
   allStepIds: readonly string[];
   visibleIn: (block: SectionBlock) => number;
+  /** Header a section gets; defaults to the map header when it has a zone. */
+  headerIn?: (block: SectionBlock) => SectionHeader;
 }): {
   isMounted: (index: number) => boolean;
   placeholderHeight: (block: SectionBlock) => number;
   setMeasureNode: (id: string, el: HTMLDivElement | null) => void;
 } {
-  const { slug, layoutKey, blocks, order, currentId, pinnedStepId, allStepIds, visibleIn } = opts;
+  const { slug, layoutKey, blocks, order, currentId, pinnedStepId, allStepIds, visibleIn, headerIn } = opts;
   const topVisibleIdRef = useRef<string | undefined>(undefined);
   const placeholderIdRef = useRef<string | undefined>(undefined);
   const userMoved = useRef(false);
@@ -114,6 +117,9 @@ export function useProgressiveSections(opts: {
     const nextBlocks = blocksRef.current;
     const pinned = pinnedIndexes();
     const anchor = viewportAnchorRef.current ?? blockIndexForStep(nextBlocks, currentIdRef.current);
+    // A block that is no longer drawn never reports leaving the viewport, so forget it here:
+    // it would hold one of the mounted places.
+    for (const i of nearRef.current) if (!nodeRefs.current.has(nextBlocks[i]?.id ?? "")) nearRef.current.delete(i);
     const result = computeMountedWindow({
       blockCount: nextBlocks.length,
       near: nearRef.current,
@@ -415,8 +421,11 @@ export function useProgressiveSections(opts: {
   const isMounted = useCallback((index: number) => mounted.has(index), [mounted]);
 
   const placeholderHeight = useCallback(
-    (block: SectionBlock) => estimateSectionHeight(visibleIn(block), !!block.section, heightsRef.current.get(block.id)),
-    [visibleIn],
+    (block: SectionBlock) => {
+      const header = block.section ? (headerIn?.(block) ?? "full") : "title";
+      return estimateSectionHeight(visibleIn(block), header, heightsRef.current.get(block.id));
+    },
+    [visibleIn, headerIn],
   );
 
   const setMeasureNode = useCallback((id: string, el: HTMLDivElement | null) => {

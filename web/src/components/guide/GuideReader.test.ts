@@ -24,12 +24,13 @@ describe("stepIsShown", () => {
 });
 
 describe("stepIsRouted", () => {
-  it("keeps a revealed step for another class out of navigation and the map", () => {
-    expect(stepIsRouted({ visible: false, reason: "filter" }, { revealed: true, deepLinked: true })).toBe(false);
+  it("keeps a step for another class out of navigation and the map", () => {
+    expect(stepIsRouted({ visible: false, reason: "filter" }, { deepLinked: true })).toBe(false);
   });
 
-  it("routes revealed steps hidden for other reasons", () => {
-    expect(stepIsRouted({ visible: false, reason: "optional" }, { revealed: true, deepLinked: false })).toBe(true);
-    expect(stepIsRouted({ visible: true }, { revealed: false, deepLinked: false })).toBe(true);
+  it("routes a hidden step only when a link opened it", () => {
+    expect(stepIsRouted({ visible: false, reason: "optional" }, { deepLinked: false })).toBe(false);
+    expect(stepIsRouted({ visible: false, reason: "dungeons" }, { deepLinked: true })).toBe(true);
+    expect(stepIsRouted({ visible: true }, { deepLinked: false })).toBe(true);
   });
 });

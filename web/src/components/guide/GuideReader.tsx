@@ -3,12 +3,14 @@
  * keyboard navigation, `?step=<id>` deep links and the mobile bottom bar.
  */
 import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useNavigate, useSearchParams } from "react-router";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { dataOf, useGuide, useQuestSteps } from "../../data/hooks";
 import type { QuestMap, ZoneMap } from "../../data/loader";
 import type { Guide, GuideIndex, Insights, RouteStyle, Step, StepSim, Stop } from "../../data/schema";
 import { arrivalStep } from "../../lib/arrival";
 import { successorSlug, guideName } from "../../lib/nextGuide";
+import { nearMissRowsByStep } from "../../lib/nearMiss";
+import { hiddenSummary, isRevealable, layoutSections, type HiddenSummary } from "../../lib/sectionLayout";
 import { splitBySection } from "../../lib/grouping";
 import { type TipContext } from "../../lib/stepExtras";
 import { sectionStepPoints } from "../../lib/stepPoints";
@@ -30,13 +32,15 @@ import { CatchUpPanel } from "./CatchUpPanel";
 import { GUIDE_COMPLETE_ID, GuideCompleteCard } from "./GuideCompleteCard";
 import { GuideHeader } from "./GuideHeader";
 import { MobileGuideBar, SidePanel } from "./SidePanel";
-import { ZoneSection } from "./ZoneSection";
+import { hiddenReasonText, questIdsInGuide, ZoneSection } from "./ZoneSection";
 import { useProgressiveSections } from "./useProgressiveSections";
 import {
+  applyScrollCorrection,
   guideAtEnd,
   isUserScrollIntent,
   mapAnchorAcrossVisibility,
   pickCurrentStepId,
+  readTopVisibleStepId,
   scrollColumnToEnd,
   takeScrollRequest,
   wantsStartAtTop,
@@ -46,6 +50,9 @@ import { countsInProgress } from "../../state/stepRequirement";
 import { useRecomputedSim } from "../../lib/xp/useRecomputedSim";
 
 type ScrollMode = "center" | "nearest" | "end";
+
+/** A continued zone sits a step gap below the block above it, not a zone gap. */
+const CONTINUES = "!mt-3";
 
 const EMPTY_ADDED: readonly number[] = [];
 
@@ -61,13 +68,12 @@ export function stepIsShown(
   return visibility.visible || opts.revealed || opts.deepLinked;
 }
 
-/** Shown and part of the player's route: a revealed step for another character is read-only. */
+/** Shown and part of the player's route: steps the header switch reveals are only there to read. */
 export function stepIsRouted(
   visibility: StepVisibility,
-  opts: { revealed: boolean; deepLinked: boolean },
+  opts: { deepLinked: boolean },
 ): boolean {
-  if (!visibility.visible && visibility.reason === "filter") return false;
-  return stepIsShown(visibility, opts);
+  return stepIsShown(visibility, { revealed: false, deepLinked: opts.deepLinked });
 }
 
 function prefersReducedMotion() {
@@ -129,7 +135,7 @@ export function GuideReader({
   const paramStep = params.get("step") ?? undefined;
   const questParam = params.get("quest");
   const drawerQuestId = questParam && Number.isFinite(Number(questParam)) ? Number(questParam) : undefined;
-  const [revealed, setRevealed] = useState<ReadonlySet<string>>(() => new Set());
+  const [showHidden, setShowHidden] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const scrollReq = useRef<{ id: string; mode: ScrollMode } | null>(null);
   const [scrollTick, setScrollTick] = useState(0);
@@ -178,28 +184,25 @@ export function GuideReader({
   );
 
   // Reset reveals when the list rules change, not on every tick.
-  useEffect(() => setRevealed(new Set()), [rulesKey, slug]);
+  useEffect(() => setShowHidden(false), [rulesKey, slug]);
 
   const storedCurrent = useCurrentStepId(slug);
   const cursorStep = storedCurrent && stepById.has(storedCurrent) ? storedCurrent : undefined;
   const deepStep = !ignoreDeepStep && paramStep && stepById.has(paramStep) ? paramStep : undefined;
 
   const isShown = useCallback(
-    (s: Step) => stepIsShown(vis.step(s), { revealed: revealed.has(s.id), deepLinked: s.id === deepStep }),
+    (s: Step) => {
+      const v = vis.step(s);
+      return stepIsShown(v, { revealed: showHidden && isRevealable(v.reason), deepLinked: s.id === deepStep });
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [vis, hiddenSig, revealed, deepStep],
+    [vis, hiddenSig, showHidden, deepStep],
   );
-  // Grouping ignores the session reveal so a shown run stays one group and can be hidden again.
-  const isGrouped = useCallback(
-    (s: Step) => stepIsShown(vis.step(s), { revealed: false, deepLinked: s.id === deepStep }),
+  // Navigation, the map and the step counter skip revealed steps.
+  const isRouted = useCallback(
+    (s: Step) => stepIsRouted(vis.step(s), { deepLinked: s.id === deepStep }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [vis, hiddenSig, deepStep],
-  );
-  // Navigation, the map and the step counter skip revealed steps meant for another character.
-  const isRouted = useCallback(
-    (s: Step) => stepIsRouted(vis.step(s), { revealed: revealed.has(s.id), deepLinked: s.id === deepStep }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [vis, hiddenSig, revealed, deepStep],
   );
   const order = useMemo(() => guide.steps.filter(isRouted).map((s) => s.id), [guide, isRouted]);
 
@@ -221,7 +224,19 @@ export function GuideReader({
   const allGrey = order.length === 0 && guide.steps.some((s) => vis.step(s).reason === "grey");
   const atEnd = allGrey || guideAtEnd(completion?.done, completion?.total, order, isDone, shouldSkip);
   const visibleInBlock = useCallback((block: (typeof blocks)[number]) => block.steps.filter(isShown).length, [isShown]);
+  const addedQuests = progressProfile?.addedQuests ?? EMPTY_ADDED;
+  const nearMisses = insights?.nearMisses[slug];
+  // Steps that carry a "More quests nearby" quest the player added: their zone stays even when empty.
+  const keep = useMemo(
+    () => new Set(nearMissRowsByStep(nearMisses ?? [], addedQuests, questIdsInGuide(guide.steps)).keys()),
+    [nearMisses, addedQuests, guide],
+  );
+  const layout = useMemo(() => layoutSections(blocks, { isShown, currentId, keep }), [blocks, isShown, currentId, keep]);
+  const hidden = useMemo(() => hiddenSummary(guide.steps, vis), [guide, vis, hiddenSig]); // eslint-disable-line react-hooks/exhaustive-deps
+  const headerIn = useCallback((block: (typeof blocks)[number]) => layout[blocks.indexOf(block)]?.header ?? "full", [blocks, layout]);
+  // All blocks, hidden ones too: the hook works by index, and a tick can hide a block.
   const progressive = useProgressiveSections({
+    headerIn,
     slug,
     layoutKey: rulesKey,
     blocks,
@@ -232,8 +247,39 @@ export function GuideReader({
     visibleIn: visibleInBlock,
   });
 
+  // A zone header growing, shrinking or leaving moves the cards below it. Browser scroll anchoring
+  // does not reliably hold them, so note where the cards are before the commit and put one back after.
+  const selectedId = useRef<string | undefined>(undefined);
+  const headerSig = layout.map((l) => l.header + (l.shown ? "" : "-")).join();
+  const headerSigRef = useRef(headerSig);
+  // Show / Hide and option changes redraw the whole list on purpose: leave the scroll alone there.
+  const listSig = `${rulesKey}|${showHidden}`;
+  const listSigRef = useRef(listSig);
+  const heldCards = useRef<{ id: string; top: number }[]>([]);
+  if (headerSigRef.current !== headerSig && listSigRef.current === listSig && typeof document !== "undefined") {
+    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar-h")) || 0;
+    heldCards.current = [...new Set([selectedId.current, currentId, readTopVisibleStepId(bar)])].flatMap((id) => {
+      const box = id ? document.getElementById(`step-${id}`)?.getBoundingClientRect() : undefined;
+      return id && box && box.bottom > bar && box.top < window.innerHeight ? [{ id, top: box.top }] : [];
+    });
+  }
+  useLayoutEffect(() => {
+    headerSigRef.current = headerSig;
+    listSigRef.current = listSig;
+    const held = heldCards.current;
+    heldCards.current = [];
+    for (const { id, top } of held) {
+      const card = document.getElementById(`step-${id}`);
+      if (!card) continue;
+      const delta = applyScrollCorrection(window.scrollY, top, card.getBoundingClientRect().top, { anchorInView: true });
+      if (delta !== undefined) window.scrollBy(0, delta);
+      return;
+    }
+  }, [headerSig, listSig]);
+
   const select = useCallback(
     (id: string, mode: ScrollMode | null) => {
+      selectedId.current = id;
       progress.setCurrent({ guide: slug, step: id });
       if (mode) {
         userMoved.current = false;
@@ -480,17 +526,7 @@ export function GuideReader({
     },
     [order, select],
   );
-  const onReveal = useCallback((ids: string[]) => setRevealed((r) => new Set([...r, ...ids])), []);
-  const onHide = useCallback((ids: string[]) => {
-    setRevealed((r) => {
-      if (!ids.some((id) => r.has(id))) return r;
-      const next = new Set(r);
-      for (const id of ids) next.delete(id);
-      return next;
-    });
-  }, []);
   const questName = useCallback((id: number) => quests?.get(id)?.name, [quests]);
-  const addedQuests = progressProfile?.addedQuests ?? EMPTY_ADDED;
   const onToggleNearMiss = useCallback(
     (questId: number) => {
       if (!engine) return;
@@ -513,13 +549,9 @@ export function GuideReader({
   // Stats. Header ratio includes steps hidden only because Hide done is on.
   const visibleSteps = useMemo(() => guide.steps.filter((s) => vis.step(s).visible), [guide, vis, hiddenSig]); // eslint-disable-line react-hooks/exhaustive-deps
   const countsStep = useCallback((s: Step) => countsInProgress(progress.requirement(s, quests)), [progress, quests]);
-  const sectionPositions = useMemo(
-    () => blocks.map((_, i) => ({ index: i + 1, total: blocks.length })),
-    [blocks],
-  );
 
   // Right panel: the current step's section.
-  const panelBlock = blocks.find((b) => b.steps.some((s) => s.id === currentId)) ?? blocks[0];
+  const panelBlock = blocks.find((b) => b.steps.some((s) => s.id === currentId)) ?? blocks.find((_, i) => layout[i]!.shown);
   const panelDoneStops = useMemo(() => {
     const set = new Set<number>();
     for (const stop of panelBlock?.section?.stops ?? []) {
@@ -621,6 +653,10 @@ export function GuideReader({
             hideGrey={engine ? (progressProfile?.options.hideGrey !== false) : undefined}
             onHideGrey={engine ? (hide) => setHide({ hideGrey: hide }) : undefined}
             hasLevel={!!progressProfile?.level}
+            hidden={hidden}
+            dungeonsOn={tipCtx.dungeons}
+            showHidden={showHidden}
+            onShowHidden={setShowHidden}
             onMarkUpToHere={
               currentStep
                 ? () => {
@@ -631,14 +667,18 @@ export function GuideReader({
             }
           />
           <CatchUpPanel slug={guide.slug} steps={guide.steps} visibleSteps={visibleSteps} quests={quests} />
+          {!atEnd && !layout.some((l) => l.shown) && (
+            <NothingShown hidden={hidden} dungeonsOn={tipCtx.dungeons} onShow={() => setShowHidden(true)} />
+          )}
           {blocks.map((b, i) =>
-            progressive.isMounted(i) ? (
-              <div key={b.id} ref={(el) => progressive.setMeasureNode(b.id, el)}>
+            !layout[i]!.shown ? null : progressive.isMounted(i) ? (
+              <div key={b.id} ref={(el) => progressive.setMeasureNode(b.id, el)} className={layout[i]!.header === "none" ? CONTINUES : undefined}>
                 <ZoneSection
                   guide={guide}
                   simByStep={simByStep}
                   block={b}
-                  position={sectionPositions[i]!}
+                  position={layout[i]!.position}
+                  header={layout[i]!.header}
                   zones={zones}
                   vis={vis}
                   isShown={isShown}
@@ -650,12 +690,8 @@ export function GuideReader({
                   onSelect={onSelect}
                   onJump={onJump}
                   onStopSelect={onStopSelect}
-                  onReveal={onReveal}
-                  onHide={onHide}
-                  revealed={revealed}
-                  groupVisible={isGrouped}
                   quests={quests}
-                  nearMisses={insights?.nearMisses[guide.slug]}
+                  nearMisses={nearMisses}
                   addedQuests={addedQuests}
                   hasProfile={!!active}
                   onToggleNearMiss={onToggleNearMiss}
@@ -674,6 +710,7 @@ export function GuideReader({
                 ref={(el) => progressive.setMeasureNode(b.id, el)}
                 id={`section-${b.id}`}
                 aria-hidden="true"
+                className={layout[i]!.header === "none" ? CONTINUES : undefined}
                 data-section-placeholder={b.id}
                 data-section-first-step={b.steps.find((s) => order.includes(s.id))?.id ?? b.steps[0]?.id}
                 style={{
@@ -714,6 +751,29 @@ export function GuideReader({
       {drawerQuestId != null && (
         <QuestDrawer questId={drawerQuestId} quests={quests} zones={zones} onClose={closeQuestDrawer} />
       )}
+    </div>
+  );
+}
+
+/** A guide with no step on this character's route, e.g. the dungeon guide with dungeons off. */
+function NothingShown({ hidden, dungeonsOn, onShow }: { hidden: HiddenSummary; dungeonsOn: boolean; onShow: () => void }) {
+  const why = hidden.reasons.map((r) => hiddenReasonText(r.reason, dungeonsOn)).join(", ");
+  const btn = "inline-flex min-h-touch items-center rounded-sm border border-bronze-500/60 px-3 text-xs text-ink hover:border-bronze-400 hover:text-bronze-300";
+  return (
+    <div role="note" data-testid="nothing-shown" className="wow-frame space-y-3 px-4 py-4 text-sm text-muted">
+      <p>No step in this guide is on your route{why ? `: ${why}` : ""}.</p>
+      <div className="flex flex-wrap gap-2">
+        {hidden.count > 0 && (
+          <button type="button" onClick={onShow} className={btn}>
+            Show hidden steps
+          </button>
+        )}
+        {!dungeonsOn && hidden.reasons.some((r) => r.reason === "dungeons") && (
+          <Link to="/profile" className={btn}>
+            Turn dungeons on in Profile
+          </Link>
+        )}
+      </div>
     </div>
   );
 }

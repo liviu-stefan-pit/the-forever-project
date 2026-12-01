@@ -6,10 +6,12 @@ export const TYPICAL_CARD_PX = 160;
 /** Map header + title row in a zone section, when we have no measured height yet. */
 const SECTION_MAP_HEADER_PX = 220;
 const SECTION_TITLE_ONLY_PX = 28;
+const SECTION_SLIM_HEADER_PX = 60;
 
-export function estimateSectionHeight(visibleCount: number, hasMap: boolean, measured?: number): number {
+export function estimateSectionHeight(visibleCount: number, header: "full" | "slim" | "title" | "none", measured?: number): number {
   if (measured && measured > 0) return measured;
-  return (hasMap ? SECTION_MAP_HEADER_PX : SECTION_TITLE_ONLY_PX) + Math.max(visibleCount, 0) * TYPICAL_CARD_PX;
+  const headerPx = { full: SECTION_MAP_HEADER_PX, slim: SECTION_SLIM_HEADER_PX, title: SECTION_TITLE_ONLY_PX, none: 0 }[header];
+  return headerPx + Math.max(visibleCount, 0) * TYPICAL_CARD_PX;
 }
 
 /**
