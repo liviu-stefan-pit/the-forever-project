@@ -41,7 +41,9 @@ local function placeOf(G, i, first)
         if not FREE:find(actions[k][1], 1, true) then return 1 end
     end
     if M.ordered(text) then return 1 end
-    return i > first and G.tasks[i - 1][TEXT] == text and 2 or 0
+    if i > first and G.tasks[i - 1][TEXT] == text then return 2 end
+    -- The people of a town are written as a walk: one after the other. What is done in the field is free.
+    return t[T.KIND] == 1 and 3 or 0
 end
 
 -- A new group: the step of the task the route is at. Its first and last task, how free each is (order), and whether

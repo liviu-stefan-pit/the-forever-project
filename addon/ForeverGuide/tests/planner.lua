@@ -82,8 +82,9 @@ return function(ROOT, tocFiles, check)
         more = more or {}
         local kind = more.kind
         if not kind then
-            kind = 3
-            for _, a in ipairs(actions) do kind = (a[1] == "C" and kind ~= 1) and 2 or 1 end
+            -- In the field unless a case says "stop": there the order is free, which is what most cases here are about.
+            -- The people of a town, who are taken as they are written, have cases of their own (written()).
+            kind = actions[1] and 2 or 3
         end
         return { "p1:" .. step, idx, kind, 1411, x, y, actions, more.text or (step .. "." .. idx), more.deps, more.filter, more.sim }
     end
@@ -255,6 +256,47 @@ return function(ROOT, tocFiles, check)
         } }
         for k, v in pairs(more or {}) do o[k] = v end
         return o
+    end
+
+    -- The people of a town: as they are written, until the player picks one or asks for the nearest.
+    local function written()
+        local function stop(idx, x, q, more)
+            more = more or {}
+            more.kind = 1
+            return t("town", idx, x, 50, { { "A", q } }, more)
+        end
+        local function walk()
+            return town({ x = 69, tasks = { stop(1, 50, 1), stop(2, 60, 2), stop(3, 70, 3), stop(4, 52, 4),
+                t("field", 1, 80, 80, { { "C", 1 } }), t("field", 2, 68, 52, { { "C", 2 } }), t("end", 1, 50, 50, { { "A", 6 } }) } })
+        end
+        login(walk())
+        is(at(), "town.1", "in a town the first one written comes first, however near another is")
+        is(target(), "town.1", "and the arrow points at it")
+        local _, _, _, _, _, n = L.at()
+        is(n, 1, "one of them can be done now, not four")
+        accept(1)
+        is(at(), "town.2", "then the second")
+        L.nearest()
+        is(at(), "town.3", "asked for the nearest: the nearest of all that can be done")
+        stand(52, 50)
+        P.recompute(true)
+        is(at(), "town.3", "it stays, also when the player walks away")
+        accept(3)
+        is(at(), "town.2", "it is done: the written order again")
+        L.go(row("town.4"))
+        is(at(), "town.4", "one the player picked")
+        accept(4)
+        is(at(), "town.2", "and back to the written order after it")
+        accept(2)
+        is(at(), "field.2", "in the field the nearest, as before")
+        -- One that cannot be done yet does not hold up those after it.
+        local quests = {}
+        for k, v in pairs(QUESTS) do quests[k] = v end
+        quests[1] = Q(1, 8, 7)
+        local o = walk()
+        o.quests = quests
+        login(o)
+        is(at(), "town.2", "a stop whose quest needs a higher level is passed over")
     end
 
     local function stops()
@@ -1058,7 +1100,7 @@ return function(ROOT, tocFiles, check)
         }) do
             is(ahead(row), "", "also here: not " .. name)
         end
-        is(ahead(t("l", 1, 51, 50, L1, { sim = 5 }), nil, t("m", 1, 50, 50, { { "A", 20 } })), "", "also here: not past a stop")
+        is(ahead(t("l", 1, 51, 50, L1, { sim = 5 }), nil, t("m", 1, 50, 50, { { "A", 20 } }, { kind = 1 })), "", "also here: not past a stop")
         is(ahead(t("l", 1, 51, 50, L1, { sim = 5 }), nil, t("m", 1, 50, 50, { { "X", 30 } }, { kind = 2 })), "", "also here: not past experience that would be passed over")
         is(ahead(t("l", 1, 51, 50, L1, { sim = 5 }), { steps = { ["p1:l"] = { flags = "E" } } }), "", "also here: no elites")
     end
@@ -1067,6 +1109,7 @@ return function(ROOT, tocFiles, check)
         for _, compiles in ipairs({ true, false }) do
             COMPILE = compiles
             io.write("INFO planner, text ", compiles and "compiled\n" or "not compiled\n")
+            written()
             stops()
             levels()
             behind()

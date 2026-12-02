@@ -26,13 +26,13 @@ NS.packs["durotar-1-12"] = function()
     {{"r:Orc"}, {"r:Troll"}},
   }
   local D = {{1}, {2}, {3}, {3, 4}, {1, 2}, {5}, {5, 6}, {7}, {8}, {4}, {10}, {11}, {11, 12}}
-  local A = {{{"L", "Hunter:3154:Jen'shan:1411:42.84:69.33;Mage:5884:Mai'ah:1411:42.51:69.04;Priest:3707:Ken'jai:1411:42.36:68.81;Rogue:3155:Rwag:1411:41.28:68;Shaman:3157:Shikrik:1411:42.39:69;Warlock:3156:Nartok:1411:40.65:68.52;Warrior:3153:Frang:1411:42.89:69.44", 1}}, {{"L", "Hunter:3171:Thotar:1411:51.85:43.49;Priest:3706:Tai'jin:1411:54.26:42.93;Rogue:3170:Kaplak:1411:51.98:43.69;Shaman:3173:Swart:1411:54.42:42.59;Warlock:3172:Dhugru Gorelust:1411:54.38:41.2;Warrior:3169:Tarshaw Jaggedscar:1411:54.19:42.47", 1}}} -- action lists of more than one task
+  local A = {{{"L", "Hunter:3154:Jen'shan:1411:42.84:69.33;Mage:5884:Mai'ah:1411:42.51:69.04;Priest:3707:Ken'jai:1411:42.36:68.81;Rogue:3155:Rwag:1411:41.28:68;Shaman:3157:Shikrik:1411:42.39:69;Warlock:3156:Nartok:1411:40.65:68.52;Warrior:3153:Frang:1411:42.89:69.44", 1}}, {{"L", "Hunter:3154:Jen'shan:1411:42.84:69.33;Mage:5880:Un'Thuwa:1411:56.31:75.11;Priest:3707:Ken'jai:1411:42.36:68.81;Rogue:3155:Rwag:1411:41.28:68;Shaman:3157:Shikrik:1411:42.39:69;Warlock:3156:Nartok:1411:40.65:68.52;Warrior:3153:Frang:1411:42.89:69.44", 1}}, {{"L", "Hunter:3171:Thotar:1411:51.85:43.49;Priest:3706:Tai'jin:1411:54.26:42.93;Rogue:3170:Kaplak:1411:51.98:43.69;Shaman:3173:Swart:1411:54.42:42.59;Warlock:3172:Dhugru Gorelust:1411:54.38:41.2;Warrior:3169:Tarshaw Jaggedscar:1411:54.19:42.47", 1}}} -- action lists of more than one task
   return {
     id = "durotar-1-12", title = "Durotar", levels = {1, 12},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n10176a4641 n3143t4641a788a97279t788a789a2383a3065a3087a3082a3088a3083a3089a3084a3085a98576a3086a3090a98575t789t804 n3159t97279 n9796a4402t4402 n3153t2383t3065 n3154t3087t3082 n3155t3088t3083 n3157t3089t3084 n3707t3085a5649 n5884t98576t3086 n3156t3090t98575 n3145a792t792a794t1499t794a805 n5765a1485t1485a1499 n3287a790t790a804 n11378a5441t5441a6394t6394 n5887a1516t1516a1517t1518 o654925a96652 n5891t1517a1518 n6786a2161t96876 n3188t805a808a826a823t808t826t97225 n3304a818a97225t818t99123 n3194a817a96821t817 n7953a97223t97223 n3140a786t786 n266881a96873t96873 n275811a99123 n265809t96652a96604t96604a96655a97903 n6928t2161 n3139t96821a784a837t784t830a831a825t825t837 n3142t823a806a99048t99049a99051t806a828t99051a99052t99052 n3191t96655a96825a815t815t96825 n3147a791t791 n266940a96822t96822 n3706t5649a5648t5648a5654 n275657t99048a99049 n5943t97903 n3293a834t834a835t835t97281a97282t97282 n3193a816t816 n3336a840 n3041a1505 n3063a1505 n3169a1505 n3354a1505 n3294a1506 n3170a1859 n3171a6062t6062a6083t6083a6082t6082a6081 n3208t828a827t827a829 n268701a97246 n3189a813t813 n3368t97246a97249 n3348a97242t97242 n3347a97275 n11046t97275 n268682t97249 n268684a97326t97326 n3230t831 n4949a5726t5726a5727t5727 n5811t96877 n3352t6081 n5875t1506a1501t1501a1504t1504 n6446t1859 n3216t829a809a5761t832 n6018t5654 n3190a812t812 n5810t1505 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
-    mobs = " lw:2e2 lx:2es,4d ly:2j5 m0:2e5 159:2e5 475:858 m2:2gf 164:2e6 mq:2e7,1,1,1,1,1,x,2f,25k 22ph:5pwh,1 22kv:2gn 4cw:9la ls:2ew,1,1r lz:2en,1,8,1,1r,20o,1 230n:5r76 mp:2ep,5uph my:2h1,1,1 n9:2ef,1,1,1 n7:2el,1 24ff:5wpa,1 232a:2ey,1,5nhl mo:2ee,3d me:2gz 4oe:2e3 4oz:2eb 4oy:2eu 24fg:5wpe ml:2ev,2r,205 mz:2gr,1,1,1,1 4f2:2gt,1 4f3:2hc 15s:4do ",
+    mobs = " lw:2e2 lx:;2es,4d ly:;2j5 m0:2e5 159:;2e5 475:858 m2:;2gf 164:;2e6 mq:;2e7,1,1,1,1,1,x,2f,25k 22ph:5pwh,1 22kv:2gn 4cw:9la ls:2ew,1,1r lz:;2en,1,8,1,1r,20o,1 230n:;5r76 mp:;2ep,5uph my:2h2,1;2h1 n9:2ef,1,1,1 n7:2el,1 24ff:;5wpa,1 232a:;2ey,1,5nhl mo:;2ee,3d me:;2gz 4oe:2e3 4oz:2eb 4oy:2eu 24fg:;5wpe ml:;2ev,2r,205 mz:;2gr,1,1,1,1 4f2:;2gt,1 4f3:2hc 15s:4do ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["durotar-1-12:001"] = {heading = "Town stop 1, the Den (level 1):"},
@@ -47,6 +47,7 @@ NS.packs["durotar-1-12"] = function()
       ["durotar-1-12:052"] = {heading = "East coast trip, level ~5.4, north of y 78 (further south are tigers and the Echo Isles trolls):", notes = "⚡ Level 6 gate: before you leave, kill crawlers and Makrura until you're at most 600 XP short of 6 (0-11 extra kills). Vornal's 630 XP dings you, and the Kolkar west of town are 6-8."},
       ["durotar-1-12:053"] = {notes = "Kolkar Crag, west of Sen'jin (46-50, 76-82), level 6:"},
       ["durotar-1-12:escort-99123"] = {flags = "P"},
+      ["durotar-1-12:058"] = {heading = "Town stop 2, Sen'jin (level ~6.2):"},
       ["durotar-1-12:turnin-99123"] = {flags = "P"},
       ["durotar-1-12:061"] = {heading = "Town stop 1, Razor Hill (level ~6.7). Take everything here before going out:", notes = "Train your level 6 spells."},
       ["durotar-1-12:076"] = {heading = "Tiragarde Keep trip, south-east of town (56-61, 51-60), level ~7, mobs 5-8:", notes = "⚡ Level 8 gate: before you leave, kill Sailors and Marines until you're at most 2,100 XP short of 8 (0-15 extra kills). The hand-ins give 2,365, and Orgnil's A Missing Hand needs 8."},
@@ -84,6 +85,7 @@ NS.packs["durotar-1-12"] = function()
     tasks = {
       {"durotar-1-12:001", 1, 1, 1411, 43.29, 68.53, {{"A", 4641}}, "Kaltunk (in front of the Den, 43.3, 68.5): accept Your Place In The World.", nil, nil, 1.1},
       {"durotar-1-12:001", 2, 1, 1411, 42.06, 68.33, {{"T", 4641}, {"A", 788}, {"A", 97279}}, "Gornek (inside the Den, 42.1, 68.3): turn it in, accept Cutting Teeth and Wayward Weapons.", D[1], nil, 1.1},
+      {"durotar-1-12:001", 3, 1, 1411, 42.06, 68.33, A[1], "", nil, nil, 1.1},
       {"durotar-1-12:005", 1, 2, 1411, 44.5, 65, {{"C", 788}}, "Cutting Teeth: kill 10 Mottled Boars.", nil, nil, 2.19},
       {"durotar-1-12:005", 2, 2, 1411, 44.6, 64.6, {{"C", 97279}}, "Wayward Weapons: loot 6 Abandoned Training Weapons lying on the ground between the boars.", nil, nil, 2.19},
       {"durotar-1-12:006", 1, 1, 1411, 40.47, 68, {{"T", 97279}}, "Kzan Thornslash (west side of the Den, 40.5, 68.0): turn in Wayward Weapons.", nil, nil, 2.57},
@@ -152,6 +154,7 @@ NS.packs["durotar-1-12"] = function()
       {"durotar-1-12:041", 3, 1, 1411, 55.96, 73.93, {{"A", 817}, {"A", 96821}}, "Vel'rin Fang (56.0, 73.9): accept Practical Prey and Legging It.", nil, nil, 5.38},
       {"durotar-1-12:041", 4, 1, 1411, 55.28, 75.49, {{"A", 97223}}, "Xar'Ti (by the raptor pens, 55.3, 75.5): accept Bloodtalon Matriarch.", nil, nil, 5.38},
       {"durotar-1-12:041", 5, 1, 1411, 54.44, 74.35, {{"A", 786}}, "Lar Prowltusk (outside the west gate, 54.4, 74.4): accept Thwarting Kolkar Aggression.", nil, nil, 5.38},
+      {"durotar-1-12:041", 6, 1, 1411, 54.44, 74.35, A[2], "", nil, nil, 5.38},
       {"durotar-1-12:050", 1, 1, 1411, 56.69, 73.74, {{"A", 96873}}, "Enchanters only (optional, 530 XP, no detour): Pa'zula (56.7, 73.7): accept A Pain in the Neck. The Hexed Pendants drop from the Echo Isles trolls; you'll be there later.", nil, nil, 5.38},
       {"durotar-1-12:052", 1, 2, 1411, 62.8, 72.5, {{"C", 818, 1}}, "A Solvent Spirit: 8 Crawler Mucus from the Pygmy Surf Crawlers (5-6) on the beach, 60-64, 68-76, and 4 Intact Makrura Eyes from the Makrura Clackers and Shellhides (6-7). Start with the crawlers.", nil, nil, 5.79},
       {"durotar-1-12:052", 2, 2, 1411, 61, 70, {{"C", 818, 2}, {"X", 5, 2200}}, "A Solvent Spirit: 8 Crawler Mucus from the Pygmy Surf Crawlers (5-6) on the beach, 60-64, 68-76, and 4 Intact Makrura Eyes from the Makrura Clackers and Shellhides (6-7). Start with the crawlers.", nil, nil, 5.79},
@@ -160,7 +163,8 @@ NS.packs["durotar-1-12"] = function()
       {"durotar-1-12:053", 3, 2, 1411, 47.66, 77.34, {{"C", 786, 2}}, "Thwarting Kolkar Aggression: click the 3 Attack Plans: Valley of Trials (49.8, 81.3), Sen'jin Village (47.7, 77.3) and Orgrimmar (46.2, 78.9). Pull the Kolkar Drudges (6-7) and Outrunners (7-8) one at a time on the way.", nil, nil, 6.01},
       {"durotar-1-12:053", 4, 2, 1411, 46.23, 78.94, {{"C", 786, 3}}, "Thwarting Kolkar Aggression: click the 3 Attack Plans: Valley of Trials (49.8, 81.3), Sen'jin Village (47.7, 77.3) and Orgrimmar (46.2, 78.9). Pull the Kolkar Drudges (6-7) and Outrunners (7-8) one at a time on the way.", nil, nil, 6.01},
       {"durotar-1-12:escort-99123", 1, 1, 1411, 46.3, 78.64, {{"A", 99123}, {"C", 99123}}, "Optional escort (700 XP, about 4 minutes, Kolkar 6-8 on the way): Lost in the Shadows. Pal'juh is held at 46.3, 78.6, next to the Orgrimmar plan. Clear the huts around the spot before you start it.", nil, nil, 6.01},
-      {"durotar-1-12:058", 1, 1, 1411, 54.44, 74.35, {{"T", 786}}, "Town stop 2, Sen'jin (level ~6.2):\nLar Prowltusk (outside the west gate, 54.4, 74.4): turn in Thwarting Kolkar Aggression. Then take the main road north.", nil, nil, 6.2},
+      {"durotar-1-12:058", 1, 1, 1411, 54.44, 74.35, {{"T", 786}}, "Lar Prowltusk (outside the west gate, 54.4, 74.4): turn in Thwarting Kolkar Aggression. Then take the main road north.", nil, nil, 6.2},
+      {"durotar-1-12:058", 2, 1, 1411, 54.44, 74.35, A[2], "", nil, nil, 6.2},
       {"durotar-1-12:turnin-99123", 1, 1, 1411, 55.94, 74.39, {{"T", 99123}}, "Optional, only if you did the escort: Master Vornal (55.9, 74.4): turn in Lost in the Shadows.", nil, nil, 6.2},
       {"durotar-1-12:059", 1, 2, 1411, 52.3, 57.5, {{"C", 96821, 1}, {"C", 96821, 2}}, "North along the road to Razor Hill, the Ridgeshade spider field (50-54, 49-60), level ~6.2:\nLegging It: kill 6 Ridgeshade Creepers and 6 Ridgeshade Lurkers (5-6).\nWalk around the Ukorsbane spiders: they're level 8 elites. Their quest is an option on the way back south.", nil, nil, 6.45},
       {"durotar-1-12:157", 1, 1, 1411, 52.02, 47.3, {{"T", 96652}, {"A", 96604}, {"C", 96604}, {"T", 96604}, {"A", 96655}}, "Brakk's campfire, just south of Razor Hill (52.0, 47.3): turn in The Adventurer, accept The Great Outdoors. Sit at the campfire until you get Boosted Rest, then turn it in.\nBrakk: accept Camping 101: Cooking. It's done the moment you talk to Cook Torka in Razor Hill.", nil, nil, 6.68},
@@ -171,7 +175,7 @@ NS.packs["durotar-1-12"] = function()
       {"durotar-1-12:061", 5, 1, 1411, 49.88, 40.39, {{"A", 791}}, "Furl Scornbrow (up the watchtower, 49.9, 40.4): accept Carry Your Weight.", nil, nil, 7.02},
       {"durotar-1-12:061", 6, 1, 1411, 53.95, 42.59, {{"A", 96822}}, "Turroc (54.0, 42.6): accept For Honor.", nil, nil, 7.02},
       {"durotar-1-12:061", 7, 1, 1411, 54.17, 41.93, {{"R"}}, "Rawrk (54.2, 41.9): train First Aid. Besides the bandages, it opens a 270 XP quest from Brakk on your next trip south.", nil, nil, 7.02},
-      {"durotar-1-12:061", 8, 1, 1411, 54.17, 41.93, A[2], "", nil, nil, 7.02},
+      {"durotar-1-12:061", 8, 1, 1411, 54.17, 41.93, A[3], "", nil, nil, 7.02},
       {"durotar-1-12:159", 1, 1, 1411, 54.26, 42.93, {{"T", 5649}, {"A", 5648}}, "Troll Priest: Tai'jin (54.3, 42.9): turn in In Favor of Spirituality, accept Garments of Spirituality. Grunt Kor'ja is just south of town (53.1, 46.5): cast Lesser Heal (Rank 2) and Power Word: Fortitude on her, then turn it in.", nil, F[9], 7.02},
       {"durotar-1-12:159", 2, 2, 1411, 53.1, 46.46, {{"C", 5648}}, "Troll Priest: Tai'jin (54.3, 42.9): turn in In Favor of Spirituality, accept Garments of Spirituality. Grunt Kor'ja is just south of town (53.1, 46.5): cast Lesser Heal (Rank 2) and Power Word: Fortitude on her, then turn it in.", D[1], F[9], 7.02},
       {"durotar-1-12:159", 3, 1, 1411, 54.26, 42.93, {{"T", 5648}}, "Troll Priest: Tai'jin (54.3, 42.9): turn in In Favor of Spirituality, accept Garments of Spirituality. Grunt Kor'ja is just south of town (53.1, 46.5): cast Lesser Heal (Rank 2) and Power Word: Fortitude on her, then turn it in.", D[5], F[9], 7.02},
@@ -185,7 +189,7 @@ NS.packs["durotar-1-12"] = function()
       {"durotar-1-12:079", 2, 1, 1411, 49.88, 40.39, {{"T", 791}}, "Furl Scornbrow: turn in Carry Your Weight.", nil, nil, 8.05},
       {"durotar-1-12:079", 3, 1, 1411, 53.95, 42.59, {{"T", 96822}}, "Turroc: turn in For Honor.", nil, nil, 8.05},
       {"durotar-1-12:079", 4, 1, 1411, 52.24, 43.15, {{"A", 99048}}, "Orgnil Soulscar: accept A Missing Hand (needs level 8: hand the others in first, they take you there).", nil, nil, 8.05},
-      {"durotar-1-12:079", 5, 1, 1411, 52.24, 43.15, A[2], "", nil, nil, 8.05},
+      {"durotar-1-12:079", 5, 1, 1411, 52.24, 43.15, A[3], "", nil, nil, 8.05},
       {"durotar-1-12:086", 1, 1, 1411, 58.6, 45.6, {{"T", 99048}, {"A", 99049}}, "Heglan Shadeeye (58.6, 45.6): turn in A Missing Hand, accept Threat from Below. Its three items lie next to him: Abandoned Dagger (58.9, 44.4), Strange Debris (60.1, 42.5), Weapon Piece (60.1, 44.8).", nil, nil, 8.06},
       {"durotar-1-12:086", 2, 2, 1411, 58.9, 44.4, {{"C", 99049, 1}}, "Heglan Shadeeye (58.6, 45.6): turn in A Missing Hand, accept Threat from Below. Its three items lie next to him: Abandoned Dagger (58.9, 44.4), Strange Debris (60.1, 42.5), Weapon Piece (60.1, 44.8).", D[1], nil, 8.06},
       {"durotar-1-12:086", 3, 2, 1411, 60.1, 42.5, {{"C", 99049, 2}}, "Heglan Shadeeye (58.6, 45.6): turn in A Missing Hand, accept Threat from Below. Its three items lie next to him: Abandoned Dagger (58.9, 44.4), Strange Debris (60.1, 42.5), Weapon Piece (60.1, 44.8).", D[1], nil, 8.06},
@@ -194,6 +198,7 @@ NS.packs["durotar-1-12"] = function()
       {"durotar-1-12:087", 1, 1, 1411, 51.95, 43.5, {{"T", 825}}, "Gar'Thok: turn in From The Wreckage.....", nil, nil, 8.27},
       {"durotar-1-12:087", 2, 1, 1411, 52.24, 43.15, {{"T", 99049}, {"A", 99051}}, "Orgnil Soulscar: turn in Threat from Below, accept the next Threat from Below (9 Naga Spinefins from the Spitelash naga on the north-east coast: northern trip).", nil, nil, 8.27},
       {"durotar-1-12:087", 3, 1, 1411, 52.02, 47.3, {{"A", 97903}}, "Brakk's campfire on the road south (52.0, 47.3): accept Camping 101: First Aid (you trained it at stop 1). It's handed in at your next stop in town.", nil, nil, 8.27},
+      {"durotar-1-12:087", 4, 1, 1411, 52.02, 47.3, A[3], "", nil, nil, 8.27},
       {"durotar-1-12:accept-96876", 1, 1, 1411, 50.84, 53.14, {{"A", 96876}}, "Optional elite (880 XP, 2-3 minutes): the Ukorsbane spiders (level 8 elite, 49-51, 52-57), just west of the road south. One drops Ukor's Lost Pack: accept it from the item. Only if your class handles an elite of its own level; pull one away from the others.", nil, nil, 8.27},
       {"durotar-1-12:094", 1, 1, 1411, 52.06, 68.31, {{"T", 96876}}, "Optional, only if you have the pack: Ukor (52.1, 68.3, on the road south): turn in Ukor's Lost Pack.", nil, nil, 8.27},
       {"durotar-1-12:100", 1, 2, 1411, 68.81, 71.78, {{"C", 97223}}, "Bloodtalon Matriarch (level 9, 68.8, 71.8): kill her for the Bloodtalon Matriarch Eggs.", nil, nil, 8.35},
@@ -207,10 +212,12 @@ NS.packs["durotar-1-12"] = function()
       {"durotar-1-12:105", 1, 1, 1411, 55.95, 74.72, {{"T", 808}, {"T", 826}, {"T", 97225}}, "Master Gadrin: turn in Minshina's Skull, Zalazane and Forgotten Loa Idols.", nil, nil, 9.29},
       {"durotar-1-12:105", 2, 1, 1411, 55.96, 73.93, {{"T", 817}}, "Vel'rin Fang: turn in Practical Prey.", nil, nil, 9.29},
       {"durotar-1-12:105", 3, 1, 1411, 55.28, 75.49, {{"T", 97223}}, "Xar'Ti: turn in Bloodtalon Matriarch.", nil, nil, 9.29},
+      {"durotar-1-12:105", 4, 1, 1411, 55.28, 75.49, {{"L", "Hunter:3154:Jen'shan:1411:42.84:69.33;Mage:5880:Un'Thuwa:1411:56.31:75.11;Priest:3707:Ken'jai:1411:42.36:68.81;Shaman:3157:Shikrik:1411:42.39:69;Warrior:3153:Frang:1411:42.89:69.44", 1}}, "", nil, nil, 9.29},
       {"durotar-1-12:104", 1, 1, 1411, 56.69, 73.74, {{"T", 96873}}, "Enchanters only (optional): Pa'zula: turn in A Pain in the Neck.", nil, nil, 9.29},
       {"durotar-1-12:107", 1, 3, nil, nil, nil, {{"S"}}, "Hearth to Razor Hill.", nil, nil, 9.29},
       {"durotar-1-12:108", 1, 1, 1411, 51.11, 42.45, {{"T", 815}}, "Cook Torka (51.1, 42.5): turn in Break a Few Eggs.", nil, nil, 9.44},
       {"durotar-1-12:108", 2, 1, 1411, 54.17, 41.93, {{"T", 97903}}, "Rawrk (54.2, 41.9): turn in Camping 101: First Aid.", nil, nil, 9.44},
+      {"durotar-1-12:108", 3, 1, 1411, 54.17, 41.93, A[3], "", nil, nil, 9.44},
       {"durotar-1-12:089", 1, 2, 1411, 47, 49.5, {{"C", 96825}}, "This Fruit Could Bite Back: 8 Prickly Pear Fruit from the cactus patches at 44-49, 48-51.", nil, nil, 9.63},
       {"durotar-1-12:089", 2, 2, 1411, 47.5, 49, {{"C", 837, 1}, {"C", 837, 2}}, "Encroachment: 4 Razormane Quilboars and 4 Razormane Scouts (same patches, 45-50, 47-51), then 4 Razormane Dustrunners and 4 Razormane Battleguards further west (39-45, 38-42).", nil, nil, 9.63},
       {"durotar-1-12:089", 3, 2, 1411, 42.4, 40.2, {{"C", 837, 3}, {"C", 837, 4}}, "Encroachment: 4 Razormane Quilboars and 4 Razormane Scouts (same patches, 45-50, 47-51), then 4 Razormane Dustrunners and 4 Razormane Battleguards further west (39-45, 38-42).", nil, nil, 9.63},
@@ -232,7 +239,7 @@ NS.packs["durotar-1-12"] = function()
       {"durotar-1-12:091", 2, 1, 1411, 51.11, 42.45, {{"T", 96825}}, "Cook Torka: turn in This Fruit Could Bite Back.", nil, nil, 11.08},
       {"durotar-1-12:091", 3, 1, 1411, 52.24, 43.15, {{"T", 806}, {"A", 828}, {"T", 99051}}, "Orgnil Soulscar: turn in Dark Storms, accept Margoz. Turn in Threat from Below.", nil, nil, 11.08},
       {"durotar-1-12:091", 4, 1, 1411, 50.84, 43.59, {{"A", 840}}, "Takrin Pathseeker (50.8, 43.6): accept Conscript of the Horde (needs 10). It's your ticket to the Barrens at the very end: carry it.", nil, nil, 11.08},
-      {"durotar-1-12:091", 5, 1, 1411, 50.84, 43.59, A[2], "", nil, nil, 11.08},
+      {"durotar-1-12:091", 5, 1, 1411, 50.84, 43.59, A[3], "", nil, nil, 11.08},
       {"durotar-1-12:class10-1505", 1, 1, 1411, 54.19, 42.47, {{"A", 1505}}, "Warrior: Tarshaw Jaggedscar (54.2, 42.5): accept Veteran Uzzek. Uzzek stands at Far Watch Post, the first camp across the bridge into the Barrens: you hand it in on your way out.", nil, F[17], 11.08},
       {"durotar-1-12:class10-1506", 1, 1, 1411, 54.37, 41.29, {{"A", 1506}}, "Warlock: Ophek (54.4, 41.3): accept Gan'rul's Summons. Gan'rul Bloodeye is in the Cleft of Shadow in Orgrimmar (48.3, 45.3): you hand it in during the Orgrimmar visit.", nil, F[15], 11.08},
       {"durotar-1-12:class10-1859", 1, 1, 1411, 51.98, 43.69, {{"A", 1859}}, "Orc Rogue: Kaplak (52.0, 43.7): accept Therzok. Therzok is in the Cleft of Shadow in Orgrimmar (42.7, 53.6): you hand it in during the Orgrimmar visit.", nil, F[5], 11.08},

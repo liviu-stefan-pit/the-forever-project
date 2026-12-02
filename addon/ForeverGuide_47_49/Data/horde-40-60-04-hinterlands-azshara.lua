@@ -12,7 +12,7 @@ NS.packs["horde-40-60-04-hinterlands-azshara"] = function()
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n7724a82a10t10a110t113a32 n7876a3362t3362 n11758a5863t5863 n7564a2605t2605a2606 o142071a2741t2741 n7771a3161t3161 n5955a1560 n6015t1560 n5594t82t110a113 n7583t2606a2641 n7882t97530 n8579t3520a3527 n7010t32t7732 n4485t2976 n7311t3002a7068 n2425t6522a6521t6521 n5598t1429a1444 n14740a7815t7815 n14731a7840t7840 n14737a7839t7839 n14741a7828a7829a7830t7828t7829t7830a7849t7849 n14739a7844t7844 n14738a7841t7841 n270780a98203t98203 n7780a2742 o142127t2742 o142702a2933 n2216t2933a2934t2934 n14736a7850a7845t7847t7850 n14757t7845a7846t7846a7847 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
-    mobs = " 2a:47j,1,1,1,1,1 4iv:480,2,52k 2396:47z,1,1,1,1 20d:489 2le:48d,5 61h:29d 61i:21v 61g:299,1 61w:3g2,1 61s:bdo 613:1xl 61t:22r,1,1,1 23rv:5sxg 29i:22m 61y:8c2 ",
+    mobs = " 2a:;47j,1,1,1,1,1 4iv:480,2,52k 2396:;47z,1,1,1,1 20d:;489 2le:48d,5 61h:29d 61i:;21v 61g:299,1 61w:3g2,1 61s:;bdo 613:1xl 61t:22r,1,1,1 23rv:;5sxg 29i:;22m 61y:;8c2 ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-40-60-04-hinterlands-azshara:arrive"] = {flags = "A"},
@@ -21,10 +21,12 @@ NS.packs["horde-40-60-04-hinterlands-azshara"] = function()
       ["h4060:tanaris:t1560"] = {heading = "Optional escort, if Tooga walks by (29-32, 61-74):", flags = "P"},
       ["h4060:tanaris:t82"] = {heading = "Town stop 2, Gadgetzan (level ~47.6):"},
       ["h4060:tanaris:t3161"] = {heading = "On the way south-east, the Broken Pillar:"},
+      ["h4060:tanaris:a3520"] = {heading = "Town stop 3, Steamwheedle Port (level ~47.9):"},
       ["h4060:tanaris:a3520+dungeons:zulfarrak:turnin:3520"] = {flags = "D", dungeon = "zulfarrak", part = "turnin"},
       ["h4060:tanaris:a3520+dungeons:zulfarrak:accept:3527"] = {flags = "D", dungeon = "zulfarrak", part = "pickup"},
       ["h4060:tanaris:t10"] = {heading = "Town stop 4, Gadgetzan (level ~47.9):"},
       ["h4060:orgrimmar:t2976"] = {heading = "Town stop 5, Orgrimmar (level ~47.9):"},
+      ["h4060:feralas:fly-2a22b8"] = {heading = "Town stop 6, Undercity (level ~48.1):"},
       ["h4060:feralas:fly-2a22b8+dungeons:maraudon:accept:7068"] = {flags = "D", dungeon = "maraudon", part = "pickup"},
       ["h4060:feralas:fly-2a22b8+dungeons:razorfen-downs:turnin:6522"] = {flags = "D", dungeon = "razorfen-downs", part = "turnin"},
       ["h4060:feralas:fly-2a22b8+dungeons:razorfen-downs:accept:6521"] = {flags = "D", dungeon = "razorfen-downs", part = "pickup"},
@@ -40,6 +42,7 @@ NS.packs["horde-40-60-04-hinterlands-azshara"] = function()
       ["h4060:the-hinterlands:t2933"] = {heading = "Optional, far west, with a trip to Tarren Mill in between:", flags = "P"},
       ["h4060:the-hinterlands:t2934"] = {heading = "Optional: Tarren Mill, first with the bottle, then with the venom sac.", flags = "P"},
       ["h4060:the-hinterlands:t7849"] = {heading = "Optional, with a group: Jintha'Alor, the troll city (58-68, 65-87), elites 47-51.", flags = "PE"},
+      ["h4060:the-hinterlands:t7815"] = {heading = "Town stop 9, Revantusk Village (level ~48.8):"},
     },
     -- {stepId, idx, kind (1 stop, 2 field, 3 travel), map, x, y, actions, text, deps, filter, sim, gotoFilter}
     -- A text with filters is a list of {line, filter, what the others read instead}.
@@ -67,7 +70,7 @@ NS.packs["horde-40-60-04-hinterlands-azshara"] = function()
       {"h4060:tanaris:t3161", 1, 2, 1446, 53, 44, {{"C", 3161}}, "Gahz'ridian: the last ornaments lie at 52-55, 40-50, on your way.", nil, nil, 47.77},
       {"h4060:tanaris:t3161", 2, 1, 1446, 52.71, 45.92, {{"T", 3161}}, "Marvon Rivetseeker (52.7, 45.9): turn in Gahz'ridian.", D[2], nil, 47.77},
       {"h4060:tanaris:c10", 1, 2, 1446, 55.96, 71.17, {{"C", 10}, {"X", 47, 111333}}, "Field trip 4, south-east: the Hazzali hive (51-58, 64-76), level ~47.8:\nThe Scrimshank Redemption: the gear lies at 56.0, 71.2 in the hive. Workers and Wasps 47-48, Tunnelers 48-49. Leave at level 47.86 (about 40 kills on Hazzali Wasps and Workers, 47-48). Spawn points: 42. Quest drops count toward the kills; skip it if you are already there.", nil, nil, 47.86},
-      {"h4060:tanaris:a3520", 1, 1, 1446, 67.06, 23.89, {{"T", 97530}}, "Town stop 3, Steamwheedle Port (level ~47.9):\nSecurity Chief Bilgewhizzle (67.1, 23.9): turn in Dunemaul Dues. You ride by here on the way from the hive to Gadgetzan.", nil, nil, 47.89},
+      {"h4060:tanaris:a3520", 1, 1, 1446, 67.06, 23.89, {{"T", 97530}}, "Security Chief Bilgewhizzle (67.1, 23.9): turn in Dunemaul Dues. You ride by here on the way from the hive to Gadgetzan.", nil, nil, 47.89},
       {"h4060:tanaris:a3520+dungeons:zulfarrak:turnin:3520", 1, 1, 1446, 67, 22.4, {{"T", 3520}}, "Turn in Screecher Spirits to Yeh'kinya (Tanaris)"},
       {"h4060:tanaris:a3520+dungeons:zulfarrak:accept:3527", 1, 1, 1446, 67, 22.4, {{"A", 3527}}, "Accept The Prophecy of Mosh'aru from Yeh'kinya in Tanaris (level 40+, quest level 47)"},
       {"h4060:tanaris:t10", 1, 1, 1446, 50.21, 27.48, {{"T", 10}, {"A", 110}}, "Senior Surveyor Fizzledowser (50.2, 27.5): turn in The Scrimshank Redemption. Accept Insect Part Analysis.", nil, nil, 47.94},
@@ -77,7 +80,9 @@ NS.packs["horde-40-60-04-hinterlands-azshara"] = function()
       {"h4060:orgrimmar:t2976", 1, 1, 1454, 56.26, 46.68, {{"T", 32}, {"T", 7732}}, "Zilzibin Drumlore (56.3, 46.7): turn in Rise of the Silithid, Zukk'ash Report.", nil, nil, 48.06},
       {"h4060:orgrimmar:t2976", 2, 1, 1454, 75.23, 34.24, {{"T", 2976}}, "Belgrom Rockmaul (75.2, 34.2): turn in A Grim Discovery.", nil, nil, 48.06},
       {"h4060:orgrimmar:t2976", 3, 1, 1454, 39.16, 86.27, {{"T", 3002}}, "Uthel'nay (39.2, 86.3): turn in The Gordunni Orb. Train your spells. Then take the zeppelin to Tirisfal and walk into Undercity. Your hearthstone stays in Gadgetzan.", nil, nil, 48.06},
-      {"h4060:feralas:fly-2a22b8", 1, 3, 1458, 63.25, 48.56, {{"Y", "Tarren Mill"}}, "Town stop 6, Undercity (level ~48.1):\nMichael Garrett (63.3, 48.6): fly to Tarren Mill. Ride east past Durnholde and take the pass north into the Hinterlands. Stay south of Aerie Peak (Alliance).", nil, nil, 48.06},
+      {"h4060:orgrimmar:t2976", 4, 1, 1454, 39.16, 86.27, {{"L", "Hunter:3406:Xor'juul:1454:67.24:20.2;Mage:7311:Uthel'nay:1454:39.16:86.27;Priest:6014:X'yera:1454:36.01:87.73;Rogue:3328:Ormok:1454:43.9:54.63;Shaman:3403:Sian'tsu:1454:37.84:36.45;Warlock:3325:Mirket:1454:48.62:46.95;Warrior:3354:Sorek:1454:80.39:32.38", 1}}, "", nil, nil, 48.06},
+      {"h4060:feralas:fly-2a22b8", 1, 1, 1458, 63.25, 48.56, {{"L", "Mage:4566:Kaelystia Hatebringer:1458:85.02:14.02;Paladin:260093:Garen Largo:1458:47.53:14.99;Priest:4608:Father Lazarus:1458:47.57:18.9;Rogue:4582:Carolyn Ward:1458:83.86:72.07;Warlock:4563:Kaal Soulreaper:1458:86.21:15.93;Warrior:4595:Baltus Fowler:1458:47.4:17.29", 1}}, "", nil, nil, 48.06},
+      {"h4060:feralas:fly-2a22b8", 2, 3, 1458, 63.25, 48.56, {{"Y", "Tarren Mill"}}, "Michael Garrett (63.3, 48.6): fly to Tarren Mill. Ride east past Durnholde and take the pass north into the Hinterlands. Stay south of Aerie Peak (Alliance).", nil, nil, 48.06},
       {"h4060:feralas:fly-2a22b8+dungeons:maraudon:accept:7068", 1, 1, 1454, 39.2, 86.3, {{"A", 7068}}, "Accept Shadowshard Fragments from Uthel'nay in Orgrimmar (level 38+, quest level 42)"},
       {"h4060:feralas:fly-2a22b8+dungeons:razorfen-downs:turnin:6522", 1, 1, 1458, 56.2, 92.2, {{"T", 6522}}, "Turn in An Unholy Alliance to Varimathras (Undercity)"},
       {"h4060:feralas:fly-2a22b8+dungeons:razorfen-downs:accept:6521", 1, 1, 1458, 56.2, 92.2, {{"A", 6521}}, "Accept An Unholy Alliance from Varimathras in Undercity (level 28+, quest level 36)"},
@@ -124,7 +129,7 @@ NS.packs["horde-40-60-04-hinterlands-azshara"] = function()
       {"h4060:the-hinterlands:t7849", 6, 1, 1425, 59.69, 77.84, {{"T", 7846}, {"A", 7847}}, "Elder Torntusk (59.7, 77.8): turn in Recover the Key!. Accept Return to Primal Torntusk.", D[8], nil, 48.78},
       {"h4060:the-hinterlands:t7849", 7, 1, 1425, 78.2, 81.18, {{"T", 7847}, {"T", 7850}}, "Primal Torntusk (78.2, 81.2): turn in Return to Primal Torntusk, Dark Vessels.", D[9], nil, 48.78},
       {"h4060:the-hinterlands:t7849", 8, 1, 1425, 79.16, 79.53, {{"T", 7849}}, "Huntsman Markhor (79.2, 79.5): turn in Separation Anxiety.", D[4], nil, 48.78},
-      {"h4060:the-hinterlands:t7815", 1, 3, 1425, 81.7, 81.76, {{"Y", "Kargath"}}, "Town stop 9, Revantusk Village (level ~48.8):\nGorkas (81.7, 81.8): fly to Kargath, by way of Hammerfall. The next guide starts there.", nil, nil, 48.78},
+      {"h4060:the-hinterlands:t7815", 1, 3, 1425, 81.7, 81.76, {{"Y", "Kargath"}}, "Gorkas (81.7, 81.8): fly to Kargath, by way of Hammerfall. The next guide starts there.", nil, nil, 48.78},
     },
     -- Quest id -> {level, reqLevel, name, preSingle, preGroup, exclusiveTo, breadcrumbFor}
     quests = {

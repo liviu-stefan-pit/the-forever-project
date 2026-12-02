@@ -28,7 +28,7 @@ NS.packs["barrens-12-20"] = function()
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n3337t840a842 n3521t809 n3338a844t842t844a845t845a903t903a881t881a905t905a3261 n3429a871a5041t871t5041a872t872 n3464a869t869a3281t3281 n3390a1492t1358a848t848a853 n7161a97253t97253 n3391a887t887a890t892a888t888t895 o3972a895 n3453t1492t890a892a896t896 n3448a870t870a877t877a880t880 n3449a867t867a875t875a876t876 n3389a855a850t855t850a851t851a852t852 n3682a95494a95507t95494t95507 n3432a4921t4921a95774a899t899t95774 n4949a5726t5726a5727t5727a5728t5728a5729t5730 n3216a5761t5761t5729a5730 n266484a92421t92421 n2425a5725t5725 n11834t5722a5724 n2055t97288a97289t97290a97291t97291a97292t97292 n271613t97289a97290 n7825t95204 n3419t853 n3483a6361t6364 n3615t6361a6362t6365a6384 n8359t6362a6363 n2995t6363a6364 n3489a6365t6386 n6929t6384a6385 n3310t6385a6386 n3442a894t902 n3446a865t865a1491t1491 n3292t819a821t821 n3387t3261a882t882a907t907a913t913 n3430a878t878a5052t5052 o4141t894a900t900a901t901a902 n3439a858t858 n5767a1486t1486 n5768a1487 n3665a959 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
-    mobs = " ng:2i4,1,1 o7:2ip,2,1 nh:2i2,54,14 o8:2iq,3,4p o5:2ie,1,1,1,1zt on:2lx,1 ov:2ob nr:2iw,1,1,1,3b,1,1,1 nm:2ma p3:2n5 o3:2j0,1,1,1,1,4s ob:2j2 21om:2i1,4v oh:2oj 4ez:8qe,1 o1:2ig,1,1zt 3sp:88c nn:2mb og:2o5,4ezm no:2mc mt:2hy,1,1,1,2,1,1,1,4p,1,9,1c,1tf,11 21we:5r9s oe:2ik,1,2 oz:2ii,1,1,1,1,1 oc:2nw p1:2of nu:2np ow:2j7,3,4o2 oi:2ih 15b:2t0,13g,jf,6 p7:2hy,1,1 pd:2i7,2,4v ",
+    mobs = " ng:;2i4,1,1 o7:2ip,2,1 nh:;2i2,54,14 o8:2iq,3;2ni o5:;2ie,1,1,1,1zt on:2lx,1 ov:;2ob nr:;2iw,1,1,1,3b,1,1,1 nm:;2ma p3:;2n5 o3:;2j0,1,1,1,1,4s ob:;2j2 21om:;2i1,4v oh:;2oj 4ez:8qe,1 o1:;2ig,1,1zt 3sp:88c nn:;2mb og:;2o5,4ezm no:;2mc mt:;2hy,1,1,1,2,1,1,1,4p,1,9,1c,1tf,11 21we:;5r9s oe:2ik,1,2 oz:;2ii,1,1,1,1,1 oc:;2nw p1:;2of nu:;2np ow:;2j7,3,4o2 oi:;2ih 15b:2t0,13g,jf,6 p7:;2hy,1,1 pd:;2i7,2,4v ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["barrens-12-20:117"] = {flags = "A"},
@@ -147,6 +147,7 @@ NS.packs["barrens-12-20"] = function()
       ["barrens-12-20:135+dungeons:wailing-caverns:turnin:1491"] = {flags = "D", dungeon = "wailing-caverns", part = "turnin"},
       ["barrens-12-20:135+dungeons:wailing-caverns:turnin:1491+Tauren"] = {flags = "D", dungeon = "wailing-caverns", part = "turnin"},
       ["barrens-12-20:105"] = {flags = "D", dungeon = "wailing-caverns"},
+      ["barrens-12-20:123"] = {heading = "Town stop 14, Camp Taurajo (level 19.4):"},
       ["horde-20-40:turnin-913"] = {notes = "Back to the same plain: a Thunderhawk Hatchling (18-20) at 46.8, 51.0 for the wings. Kill until 19.7 here (about 30)."},
     },
     -- {stepId, idx, kind (1 stop, 2 field, 3 travel), map, x, y, actions, text, deps, filter, sim, gotoFilter}
@@ -372,7 +373,7 @@ NS.packs["barrens-12-20"] = function()
       {"barrens-12-20:135+dungeons:wailing-caverns:turnin:1491", 1, 1, 1413, 62.4, 37.6, A[37], "Turn in Smart Drinks to Mebok Mizzyrix (Ratchet).", nil, F[15]},
       {"barrens-12-20:135+dungeons:wailing-caverns:turnin:1491+Tauren", 1, 1, 1413, 62.4, 37.6, A[37], "Turn in Smart Drinks to Mebok Mizzyrix (Ratchet).", nil, F[13]},
       {"barrens-12-20:105", 1, 1, 1413, 45.99, 35.66, {{"T", 1486}}, "Wailing Caverns: after the run, with 20 Deviate Hides.\nNalpak (46.0, 35.7): turn in Deviate Hides."},
-      {"barrens-12-20:123", 1, 1, 1413, 44.86, 59.14, {{"T", 882}, {"A", 907}}, "Town stop 14, Camp Taurajo (level 19.4):\nJorn Skyseer (44.9, 59.1): turn in Ishamuhale. Accept Enraged Thunder Lizards.", nil, nil, 19.44},
+      {"barrens-12-20:123", 1, 1, 1413, 44.86, 59.14, {{"T", 882}, {"A", 907}}, "Jorn Skyseer (44.9, 59.1): turn in Ishamuhale. Accept Enraged Thunder Lizards.", nil, nil, 19.44},
       {"horde-20-40:turnin-913", 1, 2, 1413, 48.92, 51.37, {{"C", 907, 1}}, "Trip 11: Stormsnouts (18-19) at 47-49, 48-55 for 3 Thunder Lizard Blood (level 19.4).", nil, nil, 19.79},
       {"horde-20-40:turnin-913", 2, 1, 1413, 44.86, 59.14, {{"T", 907}, {"A", 913}}, "Jorn Skyseer (44.9, 59.1): turn in Enraged Thunder Lizards. Accept Cry of the Thunderhawk.", D[5], nil, 19.79},
       {"horde-20-40:turnin-913", 3, 2, 1413, 46.8, 51, {{"C", 913, 1}, {"X", 19, 14910}}, "Jorn Skyseer (44.9, 59.1): turn in Cry of the Thunderhawk.", D[1], nil, 19.79},

@@ -277,7 +277,7 @@ return function(ROOT, tocFiles, check)
     local function bar(text) return click(button(text, UI.frame.bar)) end
     local function line(text) return click(button(text, UI.list and UI.list.rows)) end
     local function menu(text)
-        bar("Menu")
+        click(UI.frame.gear)
         -- The menu is longer than the list.
         for _ = 1, 3 do
             local b = button(text, UI.list.rows)
@@ -462,11 +462,9 @@ return function(ROOT, tocFiles, check)
         -- Hidden, they are said in the chat.
         login({ level = 14 })
         press("Follow this")
-        bar("Menu")
-        click(button("x", { UI.frame.x or select(1, (function()
-            for _, r in ipairs(W.all) do if r.word == "hide" and r.text and r.text.text_ == "x" then return r end end
-        end)()) }))
-        ok(not UI.shown and not UI.frame.shown and not UI.list.shown, "x hides the window and the list")
+        click(UI.frame.gear)
+        bar("Hide")
+        ok(not UI.shown and not UI.frame.shown and not UI.list.shown, "Hide hides the window and the list")
         W.level = 24
         fire("PLAYER_LEVEL_UP", 24)
         wait(3)
@@ -488,7 +486,7 @@ return function(ROOT, tocFiles, check)
         press("Yes")
         wait(2)
         ok(NS.char.dungeons == true and not button("Yes"), "Yes: its steps are shown")
-        bar("Menu")
+        click(UI.frame.gear)
         line("Dungeon steps: on")
         ok(NS.char.dungeons == false, "and the menu takes them out again")
         clean("offers")
@@ -514,12 +512,13 @@ return function(ROOT, tocFiles, check)
         local list, all = L.behind(3)
         ok(has("Behind you") and all >= #list, "Behind you is there (" .. all .. ")")
         local shown = 0
-        for _, r in ipairs(rows()) do if r.word == "go" then shown = shown + 1 end end
+        -- (Rows of the step itself go somewhere too: theirs is a task, not a row of what was left behind.)
+        for _, r in ipairs(rows()) do if r.word == "go" and r.arg.key then shown = shown + 1 end end
         is(shown, #list, "three at most")
         is(has("older"), all > 3, "older ones are counted")
         is(layout(), nil, "Behind you: layout")
         local r
-        for _, x in ipairs(rows()) do r = r or x.word == "go" and x end
+        for _, x in ipairs(rows()) do r = r or x.word == "go" and x.arg.key and x end
         click(r)
         ok(NS.char.catchup.on and has("Catching up") and button("Stop catching up") and button("Skip quest"), "a row of it: catch-up")
         is(layout(), nil, "catch-up: layout")
@@ -609,20 +608,20 @@ return function(ROOT, tocFiles, check)
         end
         local n = 0
         for _, text in ipairs({ "What should I play now?", "Choose a guide", "Choose a starting zone", "Start at a level", "Dungeon steps", "Behind you", "Put off",
-            "What to do at", "Show the nearest", "Arrow: ", "Move the arrow", "Lock the window", "Window size", "Background", "Fade in a fight", "Minimap button", "Put everything",
+            "What to do at", "Show the nearest", "Why this task", "Arrow: ", "Move the arrow", "Lock the window", "Window size", "Background", "Fade in a fight", "Minimap button", "Put everything",
             "Undo the last", "Say the current", "Say memory", "Measure speed", "Chat commands", "Hide the guide" }) do
             if menu(text) then n = n + 1 else ok(false, "the menu has " .. text) end
             if not UI.shown then UI.show(true) end
             wait(0.1)
         end
-        is(n, 23, "every line of the menu can be clicked")
+        is(n, 24, "every line of the menu can be clicked")
         clean("menu")
     end
 
     -- Every command of the chat has a button that does the same.
     local function commands()
         login({ level = 1 }, { tracker = { known = true } })
-        local WORD = { help = "help", menu = "menu", reset = "reset", status = "status", done = "Done", undo = "Back", skip = "Skip", next = "next", list = "List",
+        local WORD = { help = "help", menu = "menu", reset = "reset", status = "status", done = "Done", undo = "Back", skip = "Skip", next = "next", why = "why", list = "List",
             behind = "behind", go = "go", stop = "stop", here = "here", start = "zones", level = "levels", dungeons = "dungeons", suggest = "suggest", guide = "guides",
             perf = "perf" }
         for _, c in ipairs(NS.Commands.list()) do
@@ -734,7 +733,7 @@ return function(ROOT, tocFiles, check)
         NS.db.scale = 1.2
         local saved = copy(NS.char.tracker.at)
         reload()
-        ok(UI.frame.w == 420 and UI.frame.h == 300 and UI.frame.scale == 1.2 and not UI.mini.shown, "after a reload: size, scale, minimap button")
+        ok(UI.frame.w == 420 and UI.frame.h <= 300 and UI.frame.scale == 1.2 and not UI.mini.shown, "after a reload: size (as high as its words, at most), scale, minimap button")
         local p = UI.frame.points[saved[1]]
         ok(p and p[3] == saved[3] and p[4] == saved[4], "and place")
         ok(NS.Arrow.frame.points.CENTER and NS.Arrow.frame.points.CENTER[3] == 12, "and the arrow's")
@@ -772,7 +771,7 @@ return function(ROOT, tocFiles, check)
         clean("minimap")
         login({ menuUtil = true })
         UI.mini.scripts.OnClick(UI.mini, "RightButton")
-        ok(W.menu and #W.menu == 26 and UI.open == nil, "right click: the client's own menu where there is one")
+        ok(W.menu and #W.menu == 27 and UI.open == nil, "right click: the client's own menu where there is one")
         for _, it in ipairs(W.menu) do
             if it[1]:find("^Lock") then it[2]() end
         end
@@ -792,7 +791,7 @@ return function(ROOT, tocFiles, check)
             is(layout(), nil, "saved nonsense " .. i .. ": layout")
         end
         login({}, nil, nil)
-        ok(UI.shown and UI.frame.w == 310 and UI.frame.h == 400 and UI.frame.points.TOPLEFT[4] == -150, "nothing saved: the defaults")
+        ok(UI.shown and UI.frame.w == 310 and UI.frame.h <= 400 and UI.frame.points.TOPLEFT[4] == -150, "nothing saved: the defaults")
     end
 
     local function missing()
@@ -820,7 +819,7 @@ return function(ROOT, tocFiles, check)
             ok(L.current() == t, name .. ": its buttons too")
             if name ~= "no text height" then is(layout(), nil, name .. ": layout") end
             bar("List")
-            bar("Menu")
+            click(UI.frame.gear)
             for _, word in ipairs({ "scale", "opacity", "lock", "fade", "minimap", "movearrow", "reset", "arrow", "arrow", "menu" }) do UI.act(word) end
             local b = UI.frame.bar[1]
             b.scripts.OnEnter(b)
@@ -1042,14 +1041,19 @@ return function(ROOT, tocFiles, check)
                 W.level = math.floor(t[11])
                 fire("PLAYER_LEVEL_UP", W.level)
             end
-            if button("Got it") then
-                press("Got it")
-            elseif button("OK") then
-                press("OK")
-            elseif button("No") then
-                press("No")
-            elseif button("Go on with the next guide") then
-                press("Go on with the next guide")
+            -- The whole word: a row of the step may begin with the same letters ("Novice Elreth ...").
+            local function whole(text)
+                local b = button(text)
+                return b and bare(b.text.text_) == text and b
+            end
+            if whole("Got it") then
+                click(whole("Got it"))
+            elseif whole("OK") then
+                click(whole("OK"))
+            elseif whole("No") then
+                click(whole("No"))
+            elseif whole("Go on with the next guide") then
+                click(whole("Go on with the next guide"))
             elseif t == last and t then
                 bar("Done")
             elseif t then

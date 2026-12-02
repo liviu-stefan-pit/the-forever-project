@@ -12,20 +12,39 @@ end
 local M = {}
 NS.MarksRare.M = M
 
--- NPC id -> true: who gives or takes the task's quests, its trainer, and the monsters of what it completes.
-local function look(task, route, out)
-    local mobs = {}
-    for quest, ids in (route and route.mobs or ""):gmatch("(%w+):([%w,]+)") do mobs[tonumber(quest, 36)] = ids end
+-- A quest's monsters in the route's text, "killed;dropping" (ids packed, see mobsOf in web/scripts/build-addon-data.ts).
+local DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"
+local function mobsOf(route, q)
+    local key = ""
+    repeat
+        local d = q % 36
+        key, q = DIGITS:sub(d + 1, d + 1) .. key, (q - d) / 36
+    until q == 0
+    return (route and route.mobs or ""):match(" " .. key .. ":([%w,;]+)") or ""
+end
+
+-- NPC id -> true: who gives or takes the task's quests and its trainer; or { quest, 1 killed for it or 2 drops for it,
+-- ... }: the monsters of what it completes, marked while that is not done (Marks.wanted). quests: quest -> true, those.
+local function look(task, route, out, quests)
     for _, a in ipairs(task[T.ACTIONS]) do
         local k, q = P.inner.questOf(a)
         if a[1] == "L" then
             if type(a[2]) == "number" then out[a[2]] = true end
         elseif k == "C" then
-            local id = 0
-            for more in (mobs[q] or ""):gmatch("%w+") do
-                id = id + tonumber(more, 36)
-                out[id] = true
+            local kills, drops = mobsOf(route, q):match("^([^;]*);?(.*)$")
+            for what, ids in ipairs({ kills, drops }) do
+                local id = 0
+                for more in ids:gmatch("%w+") do
+                    id = id + tonumber(more, 36)
+                    local of = out[id]
+                    if of == nil then
+                        of = {}
+                        out[id] = of
+                    end
+                    if of ~= true then of[#of + 1], of[#of + 2] = q, what end
+                end
             end
+            quests[q] = true
         elseif k == "A" or k == "T" then
             for id, what in (route and route.npcs or ""):gmatch(" n(%d+)([at%d]+)") do
                 if (what .. "."):find(k:lower() .. q .. "%D") then out[tonumber(id)] = true end
@@ -45,14 +64,46 @@ function M.redraw()
     end
 end
 
+-- What is left of a quest in the log: { kill = a kill is, item = something else is, all = the words of every kill
+-- objective, [k] = those of one that is left }, in small letters. nil when the client does not say: then all are marked.
+local function leftOf(q)
+    local list = C_QuestLog and State.read(C_QuestLog.GetQuestObjectives, q)
+    if type(list) ~= "table" or not list[1] then return nil end
+    local left = { kill = false, item = false, all = "" }
+    for _, o in ipairs(list) do
+        if type(o) ~= "table" or NS.isSecret(o.finished) or NS.isSecret(o.text) or NS.isSecret(o.type) then return nil end
+        local got, want = o.numFulfilled, o.numRequired
+        if NS.isSecret(got) or NS.isSecret(want) then return nil end
+        local done = o.finished == true or (type(want) == "number" and want > 0 and type(got) == "number" and got >= want)
+        local words = type(o.text) == "string" and o.text:lower() or ""
+        if o.type == "item" or o.type == "object" then
+            left.item = left.item or not done
+        else
+            left.all = left.all .. "\n" .. words
+            if not done then
+                left.kill = true
+                left[#left + 1] = words
+            end
+        end
+    end
+    return left
+end
+
 -- Another card, or none, or something on it is done.
 function M.change(task, route, trip, id, key)
     if id ~= Marks.id or route ~= Marks.route then Marks.muted = nil end
-    Marks.id, Marks.key, Marks.route, Marks.ids = id, key, task and route, {}
+    local quests = {}
+    Marks.id, Marks.key, Marks.route, Marks.ids, Marks.left = id, key, task and route, {}, {}
     for _, m in ipairs(trip or (task and { { t = task, open = true } }) or {}) do
-        if m.open then look(m.t, route, Marks.ids) end
+        if m.open then look(m.t, route, Marks.ids, quests) end
     end
-    for _, m in ipairs(trip and trip.also or {}) do look(m.t, route, Marks.ids) end
+    for _, m in ipairs(trip and trip.also or {}) do look(m.t, route, Marks.ids, quests) end
+    Marks.quests = {}
+    for q in pairs(quests) do
+        Marks.quests[#Marks.quests + 1] = q
+        Marks.left[q] = leftOf(q)
+    end
+    Marks.bits = Marks.state()
     Marks.tip = "Click to hide or show the markers over the people and monsters of this step."
     local hear = next(Marks.ids) and true or nil
     if hear ~= Marks.hears then

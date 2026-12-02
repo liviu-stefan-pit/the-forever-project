@@ -5,6 +5,7 @@
 local NS = ForeverGuideNS
 if NS.Marks or not C_NamePlate then return end
 local read = NS.State.read
+local floor = math.floor
 
 NS.MarksRare = NS.lazy("marksText", "Marks", 0)
 local rare = {}
@@ -12,7 +13,9 @@ for name in ("change redraw mute frame card plates turn"):gmatch("%a+") do rare[
 local M = NS.cold("M", rare)
 NS.Marks = M
 
-M.ids = {}     -- NPC ids of the step
+M.ids = {}     -- NPC ids of the step -> true, or { quest, 1 or 2, ... }: a monster of these quests (MarksRare.lua)
+M.left = {}    -- quest -> what is left of it (MarksRare.lua); none: not known, so its monsters are marked
+M.quests = {}  -- those quests, a list
 M.shown = {}   -- unit of a nameplate -> its marker; by unit, because who it was may be unreadable when it goes
 M.free = {}    -- markers not in use
 M.made = 0
@@ -26,12 +29,43 @@ function M.remove(unit)
     M.free[#M.free + 1] = f
 end
 
+-- Which objectives of the card's quests are finished, as one number: the monsters of a finished one lose their marker.
+function M.state()
+    local code, n = NS.Progress.inner.code, 0
+    for k = 1, #M.quests do n = n + floor(code(M.quests[k]) / 4) end
+    return n
+end
+
+-- Is a monster of these quests still wanted? One that is killed for a quest: while an objective that names it is open,
+-- and when none names it while any kill is open. One that drops something: while anything else is open.
+local function wanted(unit, of)
+    local name
+    for k = 1, #of, 2 do
+        local left = M.left[of[k]]
+        if not left then return true end
+        if of[k + 1] == 2 then
+            if left.item then return true end
+        elseif left.kill then
+            if name == nil then
+                name = read(UnitName, unit)
+                name = type(name) == "string" and name ~= "" and name:lower() or false
+            end
+            if not name or not left.all:find(name, 1, true) then return true end
+            for i = 1, #left do
+                if left[i]:find(name, 1, true) then return true end
+            end
+        end
+    end
+    return false
+end
+
 function M.add(unit)
     if NS.isSecret(unit) or type(unit) ~= "string" then return end
     M.remove(unit)
     local guid = read(UnitGUID, unit)
     local kind, id = (type(guid) == "string" and guid or ""):match("^(%a+)%-%d+%-%d+%-%d+%-%d+%-(%d+)%-")
-    if (kind ~= "Creature" and kind ~= "Vehicle") or not M.ids[tonumber(id)] or M.muted then return end
+    local of = (kind == "Creature" or kind == "Vehicle") and M.ids[tonumber(id)]
+    if not of or M.muted or (of ~= true and not wanted(unit, of)) then return end
     if read(IsInInstance) ~= false or read(UnitIsDead, unit) == true then return end
     local plate = read(C_NamePlate.GetNamePlateForUnit, unit)
     if type(plate) ~= "table" or not plate.GetObjectType then return end
@@ -55,7 +89,9 @@ function M.set(task, route, add, trip)
     if NS.db.marks == false or not task then task, trip = nil, nil end
     local id = trip and trip.id or task
     local key = trip and trip.key
-    if id ~= M.id or key ~= M.key or (task and route ~= M.route) then M.change(task, route, trip, id, key) end
+    if id ~= M.id or key ~= M.key or (task and route ~= M.route) or (M.quests[1] and M.state() ~= M.bits) then
+        M.change(task, route, trip, id, key)
+    end
     if not M.hears then return end
     if add and not NS.db.platesAsked then M.card(add) end
     return "mark"

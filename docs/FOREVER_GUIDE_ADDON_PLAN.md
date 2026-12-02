@@ -536,6 +536,11 @@ exists `/fg next`, `list`, `behind`, `go`, `stop` or `here` does. Progress stays
 | Hear | `L.listen(fn)` | fn(what, name): "task", "list", "talk", "later", "back", "caughtup" |
 
 - **A group** is one site step of the built data: that is where `compact-steps.ts` already merged the stops of a hub.
+- **Town stops in written order** (since 0.3): the people of a town (kind 1, a stop) are taken one after the other as the route writes
+  them, the first that can be done now; the route's lines are a walk, and by distance the arrow jumped between them. What is done in the
+  field (kind 2) stays nearest-first. "Show the nearest task" (`L.nearest()`, `/fg next`) and a click on a row of the step (`L.go`) free
+  the order until that task is done. `/fg why` says for every task of the step what it waits for, how its order is decided and how far
+  it is. In 1–60 runs 32–39 of about 2000 tasks come out of authored order (before: 128–146 of 800 in 1–40).
 - **Free order** only where it is proven: a task with a place whose actions are all quests, hearthstone, flight path, trainer or vendor, whose line
   has none of *after, then, before, last, first, once, until*, not an arrival step and not `tags.ordered` (exported as flag S). Anything else keeps its place:
   what is before it comes first, what is after it waits. Of tasks that share one line the later waits for the earlier. A quest whose required level
@@ -618,6 +623,17 @@ ticks off what they've done. Below 40 nothing is ever handed off.
 ### 8.5 Slash commands
 `/fg` toggle · `/fg list` · `/fg reset` (position) · `/fg suggest` · `/fg guide <name>` · `/fg dungeons on|off` ·
 `/fg perf` (memory + timing) · `/fg start <zone>|auto` · `/fg level <level>` (start at your level).
+
+### 8.5a The tracker's look since 0.3
+Drawn as the game's own quest tracker, not as a window: no background and no edges unless the player sets one (Background in the
+menu, 0% by default), a yellow title with a thin line under it, a gear at its right end (the menu, `media/gear.tga`, own art), and a click
+on the header folds the rows away (`tracker.fold`). Counters are written as the game writes them, `- 3/8 Name`, light grey, darker when
+done. The five words at the bottom (Back, Done, Skip, List, Hide) have a back only when the window has one. The window is as high as
+its words, at most the height the player gave it; without a background clicks between the words go through to the game. Under the
+task on show, "Then, in this step" lists what else the step asks for, in its order; a click on a line does that one now. A stop's
+heading is cut to its place ("Town stop 3, Deathknell (level ~3.4)"), and quests a line does not name are named under it
+("Accept: …", "Turn in: …"). Markers leave the monsters of an objective that is finished (`Marks.left`). A trainer visit where nothing
+on the list can be paid for is no visit: the stop stays open and the window says what is missing.
 
 ### 8.6 As built (phase 8)
 **The "Tracker v2" mockup is not in the repo.** §7.3, §8.1 to §8.5 and the colours of `docs/DESIGN.md` were the spec; nothing here claims to match the mockup.

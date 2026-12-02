@@ -239,24 +239,27 @@ local function look(v)
         return
     end
     if known(v.npc) then v.class = true end
-    local level, nextLevel = State.level() or 0, nil
+    local level, nextLevel, cheap = State.level() or 0, nil, nil
     for i = 1, count do
         local name, what, _, need, sub = safe(GetTrainerServiceInfo, i)
         if plain(name, "string") and plain(what, "string") and what ~= "header" then
             if rankOf(sub) and v.class == nil then v.class = true end
             need = plain(need, "number")
             if need and need > level and (not nextLevel or need < nextLevel) then nextLevel = need end
+            -- What can be learned now, and what the cheapest of it costs.
+            local cost = what == "available" and plain(safe(GetTrainerServiceCost, i), "number")
+            if cost and cost > 0 and (not cheap or cost < cheap) then cheap = cost end
         end
     end
     -- The list may be empty already when it closes: what was seen stays. A list that hides what cannot be learned yet knows no next.
-    if count > 0 then v.next = nextLevel end
+    if count > 0 then v.next, v.cheap = nextLevel, cheap end
     if read(GetTrainerServiceTypeFilter, "unavailable") == false then v.next = nil end
 end
 
 -- The list is open.
 function M.show()
     local all = book()
-    local v = { npc = npc(), before = all and { all = all, best = highest(all) } or nil }
+    local v = { npc = npc(), before = all and { all = all, best = highest(all) } or nil, money = plain(read(GetMoney), "number") }
     NS.visit = v
     look(v)
     v.closed = function()
@@ -286,6 +289,15 @@ function M.closed()
     if not v then return false end -- the client says it twice
     look(v)
     if not v.class then return false end
+    -- New abilities, not one of them can be paid for, and nothing was bought: that was no training. The stop stays open,
+    -- and the window says what is missing (M.card).
+    local money = plain(read(GetMoney), "number")
+    if v.cheap and money and money == v.money and money < v.cheap then
+        NS.short = v.cheap
+        if NS.UI then NS.UI.refresh() end
+        return false
+    end
+    NS.short = nil
     local P, char = NS.Progress, NS.char
     local old = type(char.trained) == "table" and char.trained or {}
     local stop = old.stop
@@ -304,9 +316,24 @@ M.learned = learned
 
 -- The window ----------------------------------------------------------------------------------------
 
+-- Copper as the game writes money: "1g 20s 5c".
+local function coins(c)
+    local g, s = math.floor(c / 10000), math.floor(c / 100) % 100
+    return (g > 0 and g .. "g " or "") .. ((g > 0 or s > 0) and s .. "s " or "") .. c % 100 .. "c"
+end
+
 -- What was learned at the trainer: what is on the bars now, and what could be.
 function M.card(add, t)
     local N = NS.learned
+    if NS.short then
+        local have = plain(read(GetMoney), "number") or 0
+        if have >= NS.short then
+            add("You can pay for new abilities now: back to your trainer.", "here")
+        else
+            add("Your trainer has new abilities, but the cheapest costs " .. coins(NS.short) .. " and you have " .. coins(have)
+                .. ". Sell what you do not need at a merchant, then come back.", "card")
+        end
+    end
     if N then
         local names = {}
         for name in pairs(N.names) do names[#names + 1] = name end

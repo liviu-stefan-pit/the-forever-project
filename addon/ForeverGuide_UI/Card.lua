@@ -47,6 +47,26 @@ local function short(heading)
     return s, #s < #(heading:gsub("[%s:%.]+$", ""))
 end
 
+-- What a heading says of the place: "Town stop 3, Deathknell (level ~3.4). Hand in, then take the quests for the next
+-- trip:" is "Town stop 3, Deathknell (level ~3.4)". What to hand in and take is said by name, at each of its people.
+local function place(heading)
+    if not heading:find("^Town stop") then return heading end
+    return heading:match("^(.-%))[%.:]") or heading:match("^(.-)[%.:]%s") or heading
+end
+
+-- The quests a task hands in and takes that its words do not name ("accept the next part"): by name.
+local function unnamed(t, quests, add)
+    local text = t[T.TEXT]:lower()
+    for _, verb in ipairs({ "T", "A" }) do
+        local names = {}
+        for _, a in ipairs(t[T.ACTIONS]) do
+            local m = a[1] == verb and quests[a[2]]
+            if m and m[3] and not text:find(m[3]:lower(), 1, true) then names[#names + 1] = GOLD .. m[3] .. "|r" end
+        end
+        if names[1] then add((verb == "T" and "Turn in: " or "Accept: ") .. table.concat(names, ", ")) end
+    end
+end
+
 -- trip: what else is done in one go (the planner's). mark: what a click on the text does. stops: how many tasks can
 -- be done now.
 function M.body(items, add, t, held, trip, route, mark, stops)
@@ -65,8 +85,9 @@ function M.body(items, add, t, held, trip, route, mark, stops)
         if type(v) == "table" then v = NS.Route.text(v, NS.Route.character()) end
         return v and plain(v)
     end
-    local function small(v)
+    local function small(v, cut)
         v = not arrival and say(v)
+        if v and cut then v = place(v) end
         if v then add(v, "small") end
     end
     local learn = t[T.ACTIONS][1] and t[T.ACTIONS][1][1] == "L"
@@ -88,7 +109,7 @@ function M.body(items, add, t, held, trip, route, mark, stops)
         UI.goalsOf(trip.also, quests, add, goals, seen, true)
     end
     items.goals = goals[1] and goals or nil
-    if cut then small(heading) end
+    if cut then small(heading, true) end
     items.places = {}
     local said = {}
     for _, m in ipairs(rows) do
@@ -96,7 +117,10 @@ function M.body(items, add, t, held, trip, route, mark, stops)
         if m.open then
             -- Where it counts, the paragraph says how and where: it steps back behind the numbers.
             local words = coloured(x, quests, arrival)
-            if not said[words] then add(words, counted and "small" or nil, mark, nil, nil, mark and NS.Marks.tip) end
+            if not said[words] then
+                add(words, counted and "small" or nil, mark, nil, nil, mark and NS.Marks.tip)
+                unnamed(x, quests, add)
+            end
             said[words] = true
             if learn then add("Open the training list and buy what you want to use. Looking is enough: this ticks when you close it.") end
             if x[T.MAP] and x[T.X] then
@@ -109,6 +133,25 @@ function M.body(items, add, t, held, trip, route, mark, stops)
         end
     end
     small(head and head.notes)
+    -- What else the step asks for, in its order: the site shows a step as one card, and so does this.
+    local G, shown, first, last = NS.Planner.at()
+    if G and shown and not held and not arrival and G.tasks[shown][T.STEP] == t[T.STEP] then
+        local on, more = {}, 0
+        for _, m in ipairs(rows) do on[m.t] = true end
+        for i = first, last do
+            local x, st = NS.Planner.row(i)
+            if x and not on[x] and (st == "can" or st == "open" or st == "blocked" or st == "later") and x[T.ACTIONS][1] then
+                more = more + 1
+                if more == 1 then add("Then, in this step", "head") end
+                if more <= 5 then
+                    local line = x[T.ACTIONS][1][1] == "L" and "Train your abilities" or plain(x[T.TEXT]):match("^[^\n]*")
+                    if #line > 96 then line = line:sub(1, 96):match("^(.+) ") .. " ..." end
+                    add(line, "row", "go", x, nil, "Do this one now.")
+                end
+            end
+        end
+        if more > 5 then add("+" .. more - 5 .. " more", "row", "page", "steps") end
+    end
     if many then
         if trip.others > 0 then
             add(trip.others .. (trip.others == 1 and " more place" or " more places") .. " can be done now.", "small", "page", "steps")

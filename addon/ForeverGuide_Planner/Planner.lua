@@ -1,8 +1,9 @@
 -- ForeverGuide planner (plan §7.1 to §7.3, §7.5): which task next.
 --
 -- Progress knows what is done and where the player is in the route (the cursor, and the next task of it). The planner
--- stands on top: inside the group of that task it shows the nearest one that can be done now, puts off what is too
--- hard, and leads back to what was skipped. It looks again when Progress changed or the player moved 8 yards (the
+-- stands on top: inside the group of that task it shows the people of a town in the order they are written and, of what
+-- is done in the field, the nearest that can be done now; it puts off what is too hard, and leads back to what was
+-- skipped. The player may ask for the nearest of all of them (L.nearest) or pick one (L.go): then the order is free. It looks again when Progress changed or the player moved 8 yards (the
 -- arrow's tick, so it sleeps while the arrow is hidden), never on a timer, and makes no garbage when nothing changed.
 --
 -- It does nothing before start(). For the UI: current(), count(), row(i), rows(from, to, out), behind(), catchup(), postponed(), talk(), last(), go(), skip(), stop(),
@@ -25,14 +26,15 @@ NS.PlannerRare = NS.lazy("plannerText", "Planner", 0)
 NS.PlannerTrip = NS.lazy("tripText", "Planner", 0)
 local names = { trip = "PlannerTrip" }
 for name in ("name ordered prepare hard returns nextBehind key isBehind leftOpen"):gmatch("%a+") do names[name] = "PlannerPlan" end
-for name in ("count row rows behind catchup postponed talk go skip stop tick undo command"):gmatch("%a+") do names[name] = "PlannerRare" end
+for name in ("count row rows behind catchup postponed talk go skip stop tick undo command nearest"):gmatch("%a+") do names[name] = "PlannerRare" end
 local L = NS.cold("Planner", names)
 NS.Planner = L
 
 local G, shown                  -- Progress's active guide and the index of its next task
 local guide, step               -- the group: its guide (as opened) and step id ...
 local first, last = 1, 0        -- ... and its first and last task
-local order = {}                -- task - first + 1 -> 0 free, 1 in its place, 2 after the task before it
+local order = {}                -- task - first + 1 -> 0 free, 1 in its place, 2 after the task before it, 3 a stop in a
+                                -- town: in its place until the player picks one or asks for the nearest
 local was = {}                  -- ... -> status at the last look
 local cand, n = {}, 0           -- the tasks that can be done now
 local at                        -- index of the planned task, nil when it is not one of the group
@@ -117,9 +119,14 @@ local function gather()
     local c, off = I.cursorIndex(), false
     if c > shown then c = shown end
     n = 0
+    -- What the player picked is done or gone: back to the written order.
+    local pick = L.pick
+    if pick and not (pick >= first and pick <= last and pendingTask(pick, c)) then L.pick, pick = nil, nil end
+    local loose = pick ~= nil or L.near == true
     for i = first, last do
         if pendingTask(i, c) then
             local how = order[i - first + 1]
+            if how == 3 then how = loose and 0 or 1 end
             if how == 1 and n > 0 then break end
             if able(i, c) and not (how == 2 and pendingTask(i - 1, c)) then
                 local need, q, name
@@ -149,7 +156,8 @@ local function choose(north, west, instance)
         if i == at then mine = yards end
         if not best or yards < far then best, far = i, yards end
     end
-    if mine and (mine == huge or mine - far <= STAY) then return at end
+    -- One whose distance nobody knows does not hold the arrow when another is known to be near.
+    if mine and (far == huge or (mine ~= huge and mine - far <= STAY)) then return at end
     return best
 end
 
@@ -321,8 +329,11 @@ function update()
     end
     watchForeign(row ~= nil and not i)
     if not row then
+        if L.near then at = nil end
         at = choose(State.position())
         row = G.tasks[at]
+        -- Asked for the nearest: it stays until it is done.
+        if L.near then L.pick = at end
     end
     put(row)
     tell("list")

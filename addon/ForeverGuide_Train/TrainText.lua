@@ -5,366 +5,386 @@ function
 then return
 and 
 end
-if not 
 then
-return 
+if not 
 ,"number")
-N.spells
 plain(
+return 
+N.spells
 ","button","bars
 .learned
 Trainer
 ranks
-State.after(
-name
 or 
 if 
-type(
-false
-slot
+State.after(
+name
 NS.
- from the spellbook."
+false
+type(
+slot
+ the 
  in ipairs(
 GetCursorInfo)
 [T.ACTIONS][1]
+add("
+safe(
 N.waits
 GetActionInfo
-safe(
+read(
+not 
 )=="table"
 ,"string")
-add("
 char.trained
-not 
 nextLevel
+refresh()
 true
- the 
+what
 PickupSpell
 level
+cheap
 .closed
+ abilities
 before
 canPlace()
 look(
-read(
 spellIn(
-what
 [1]
 ("PLAYER_REGEN_ENABLED",
 api(C_Spell,"
 State
 Enum.SpellBookSpellBank
-refresh()
 route
 visit
 bars
+=nil
 N.done
 Not now
 kind
 v.class
-,"boolean")
-=nil
-GetActionBarToggles)
-Progress
 =="
 table
-from
  and
-number
 ","
+number
+nil
 `
 `!NS=ForeverGuideNS
-`3`7trainText `$loadstring `$`C`7compiling `# `%
-`!`S,T=`7`S,`7Route.T
-`!read,safe=`S.read,`7safe
-`!M=`7`.
-`!`" `+v,`[)
-`&`7isSecret(v)`$`4v)==`[ `# v `%
+`1`4trainText `$loadstring `$`A`4compiling `# `%
+`!`U,T=`4`U,`4Route.T
+`!read,safe=`U.read,`4safe
+`!M=`4`.
+`!`" `)v,`])
+`'`4isSecret(v)`$`6v)==`] `# v `%
 `%
-`!`" api(space,`1)
-`!fn=`4space`?`$space[`1]
-`(`4fn)`b`""`$fn `2nil
+`!`" api(space,`3)
+`!fn=`6space`B`$space[`3]
+`*`6fn)`_`""`$fn `0`e
 `%
-`!`" rankOf(text)`(to`f((`+text`@or""):match("%d+"))`%
+`!`" rankOf(text)`*to`d((`)text`Cor""):match("%d+"))`%
 `!`" book()
 `!B=C_SpellBook
 `!lines,line,item=api(B,"GetNumSpellBookSkillLines"),api(B,"GetSpellBookSkillLineInfo"),api(B,"GetSpellBookItemInfo")
-`3not(lines `$line `$item)`# nil `%
-`!bank=Enum `$`T `$`T.Player `20
+`1not(lines `$line `$item)`# `e `%
+`!bank=Enum `$`V `$`V.Player `00
 `!out,any={},`5
-f`2k=1,`+`>lines)`)`20 do
-`!l=`Mline,k)
-`!`d=`4l`?`$`+l.itemIndexOffset`)
-f`2i=`d `$`d+1 `21,`d `$`d+(`+l.numSpellBookItems`)`20)`20 do
-`!s=`Mitem,i,bank)
-`!id=`4s`?and(`+s.spellID`)`2`+s.actionID`))
-`!`1=id `$`+s.`1`@
-`3`1 `$`C`+s.isOffSpec`]`'
-out[id]={`1,rankOf(s.subName)`2rankOf(`M`RGetSpellSubtext"),id)),`+s.isPassive`]}
-any=`E
+f`0k=1,`)`=lines)`(`00 do
+`!l=`@line,k)
+`!from=`6l`B`$`)l.itemIndexOffset`(
+f`0i=from `$from+1 `01,from `$from+(`)l.numSpellBookItems`(`00)`00 do
+`!s=`@item,i,bank)
+`!id=`6s`Band(`)s.spellID`(`0`)s.actionID`()
+`!`3=id `$`)s.`3`C
+`1`3 `$`A`)s.isOffSpec,"boolean")`&
+out[id]={`3,rankOf(s.subName)`0rankOf(`@`TGetSpellSubtext"),id)),`)s.isPassive,"boolean")}
+any=`G
 `%
 `%
 `%
-`(any `$out `2nil
+`*any `$out `0`e
 `%
 `!`" highest(all)
 `!out={}
-f`2id,s in pairs(all)do
-`!o=out[s`P]
-`&o or(s[2]`20)>(o[2]`20)`' out[s`P]={id,s[2],s[3]}`%
+f`0id,s in pairs(all)do
+`!o=out[s`R]
+`'o or(s[2]`00)>(o[2]`00)`& out[s`R]={id,s[2],s[3]}`%
 `%
-`(out
+`*out
 `%
-`!`" `N`6)
-`!`[,id=`>`=,`6)
-`3`7isSecret(`[)`2`7isSecret(id)`# `5 `%
-`3`[=`^ `# nil `%
-`(`[`bspell"`$`4id)`b`f"`$id `2`5
+`!`" `Q`7)
+`!`],id=`=`?,`7)
+`1`4isSecret(`])`0`4isSecret(id)`# `5 `%
+`1`]=`Z `# `e `%
+`*`]`_spell"`$`6id)`_`d"`$id `0`5
 `%
-`!`" `K
-`(`4`=)`b`""`$`4PlaceAction)`b`""`$`4ClearCursor)`b`""
-and(`R`G")`2`4`G)`b`"")`$`C`S.combat()
-and(`4`:~="`""`2`>`:=`^)
+`!`" `O
+`*`6`?)`_`""`$`6PlaceAction)`_`""`$`6ClearCursor)`_`""
+and(`T`I")`0`6`I)`_`"")`$`A`U.combat()
+and(`6`:~="`""`0`=`:=`Z)
 `%
-`!`" put(`6,id)
-`>`R`G")`2`G,id)
-`3`4`:`b`""`$`>`:=`^ `# `5 `%
-`>PlaceAction,`6)
-`>ClearCursor)
-`(`N`6)==id
+`!`" put(`7,id)
+`=`T`I")`0`I,id)
+`1`6`:`_`""`$`=`:=`Z `# `5 `%
+`=PlaceAction,`7)
+`=ClearCursor)
+`*`Q`7)==id
 `%
 `!BARS={{61,72},{49,60},{25,36},{37,48}}
 `!`" emptySlot()
-`!`" `L`d,to)
-f`2`6=`d,to do
-`!`[=`>`=,`6)
-`3`[=`^ `# `6 `%
+`!`" `Pfrom,to)
+f`0`7=from,to do
+`!`]=`=`?,`7)
+`1`]=`Z `# `7 `%
 `%
 `%
-`!page,bonus=`+`>GetActionBarPage)`)`21,`+`>GetBonusBarOffset)`)`20
-`!`6=bonus==0 `$page==1 `$`L1,12)`2nil
-`&`6 `$`4`_`b`""`'
-`!shown={`>`_}
-f`2k,bar`9BARS)do
-`&`6`e(`+shown[k]`]`2shown[k]==1)`' `6=`Lbar`P,bar[2])`%
+`!page,bonus=`)`=GetActionBarPage)`(`01,`)`=GetBonusBarOffset)`(`00
+`!`7=bonus==0 `$page==1 `$`P1,12)`0`e
+`'`7 `$`6GetActionBarToggles)`_`""`&
+`!shown={`=GetActionBarToggles)}
+f`0k,bar`9BARS)do
+`'`7`b(`)shown[k],"boolean")`0shown[k]==1)`& `7=`Pbar`R,bar[2])`%
 `%
 `%
-`(`6
+`*`7
 `%
-`!`" `U
-`3`7UI `$`7UI.shown `'
-`7UI.`U
+`!`" `F
+`1`4UI `$`4UI.shown `&
+`4UI.`F
 `%
 `%
-`" M.`X(force)
+`" M.`Y(force)
 `!N=NS`-
-`&N `# `%
-`3`S.combat()`'
-`&`< `'
-`<=`"()
-`7off`Q`<)
-`<`^
-`00.2,`"()`3`7`..`X `' `7`..`X(force)`% `%)
+`'N `# `%
+`1`U.combat()`&
+`'`> `&
+`>=`"()
+`4off`S`>)
+`>`Z
+`20.2,`"()`1`4`..`Y `& `4`..`Y(force)`% `%)
 `%
-`7on`Q`<)
+`4on`S`>)
 `%
-`(`U
+`*`F
 `%
-`3force `2`7db.`/~=`5 `'
+`1force `0`4db.`/~=`5 `&
 `!left={}
-f`2_,r`9N.`/)do
+f`0_,r`9N.`/)do
 `!open=`5
-f`2`6=1,180 do
-`3`N`6)==r[2]`'
-`3`K`$put(`6,r`P)`'
-`Y[#`Y+1]={`6,r[2],r`P}
-N.`1s[r[3]]=`E
+f`0`7=1,180 do
+`1`Q`7)==r[2]`&
+`1`O`$put(`7,r`R)`&
+`[[#`[+1]={`7,r[2],r`R}
+N.`3s[r[3]]=`G
 else
-open=`E
+open=`G
 `%
 `%
 `%
-`3open `' left[#left+1]=r `%
+`1open `& left[#left+1]=r `%
 `%
 N.`/=left
 `%
-`U
+`F
 `%
-`!`" learned(`J)
+`!`" learned(`N)
 `!now=book()
-`&now `2`C`J `# `%
-`!best,old=highest(now),`J.best
-`!N=NS`- or{done={},`1s={},`/={},spells={}}
+`'now `0`A`N `# `%
+`!best,old=highest(now),`N.best
+`!N=NS`- or{done={},`3s={},`/={},spells={}}
 `!on={}
-f`2`6=1,180 do
-`!id=`4`=)`b`""`$`N`6)
-`3id `' on[id]=`E `%
+f`0`7=1,180 do
+`!id=`6`?)`_`""`$`Q`7)
+`1id `& on[id]=`G `%
 `%
 `!any=`5
-f`2`1,s in pairs(best)do
-`!o=old[`1]
-`&s[3]`$`C`J.all[s`P]`'
-`3o `$s[2]`$o[2]`$s[2]>o[2]`'
-`!words=`1 .." (rank ".. s[2]..")"
-`3on[o`P]`' N.`/[#N.`/+1],any={s`P,o`P,words},`E `%
-else`&o `$`Con[s`P]`'
-`*[#`*+1],any={s`P,`1},`E
+f`0`3,s in pairs(best)do
+`!o=old[`3]
+`'s[3]`$`A`N.all[s`R]`&
+`1o `$s[2]`$o[2]`$s[2]>o[2]`&
+`!words=`3 .." (rank ".. s[2]..")"
+`1on[o`R]`& N.`/[#N.`/+1],any={s`R,o`R,words},`G `%
+else`'o `$`Aon[s`R]`&
+`+[#`++1],any={s`R,`3},`G
 `%
 `%
 `%
-`&any `# `%
-`c.sort(`*,`"(a,b)`(a[2]<b[2]`%)
-`c.sort(N.`/,`"(a,b)`(a[3]<b[3]`%)
+`'any `# `%
+`a.sort(`+,`"(a,b)`*a[2]<b[2]`%)
+`a.sort(N.`/,`"(a,b)`*a[3]<b[3]`%)
 NS`-=N
-M.`X()
+M.`Y()
 `%
 `" M.undo()
 `!N=NS`-
-`&N `# `5 `%
-`&`K`# `5 `%
-`!ok=`E
-f`2k=#`Y,1,-1 do
-`!d=`Y[k]
-`3`Nd`P)==d[3]`$`Cput(d`P,d[2])`' ok=`5 `%
-`3ok `' `Y[k]`^ `%
+`'N `# `5 `%
+`'`O`# `5 `%
+`!ok=`G
+f`0k=#`[,1,-1 do
+`!d=`[[k]
+`1`Qd`R)==d[3]`$`Aput(d`R,d[2])`& ok=`5 `%
+`1ok `& `[[k]`Z `%
 `%
-`3ok `' N.`1s={}`%
-`(ok
+`1ok `& N.`3s={}`%
+`*ok
 `%
 `" M.place(spell)
 `!N=NS`-
-`&`K`#"`Z: finish`Ffight `$let go of `O is on`Fcursor. Or drag it`8`%
-`!`6=emptySlot()
-`&`6 `#"There is no free place on`F`X you see."`%
-`&put(`6,spell`P)`#"The game does `Callow it. Drag it`8`%
-`(M.drop(spell)
+`'`O`#"`\: finish`8fight `$let go of `H is on`8cursor. Or drag it from`8spellbook."`%
+`!`7=emptySlot()
+`'`7 `#"There is no free place on`8`Y you see."`%
+`'put(`7,spell`R)`#"The game does `Aallow it. Drag it from`8spellbook."`%
+`*M.drop(spell)
 `%
 `" M.drop(spell)
 `!N=NS`-
-f`2k=N`e#`* `20,1,-1 do
-`3`*[k]==spell `' `c.remove(`*,k)`%
+f`0k=N`b#`+ `00,1,-1 do
+`1`+[k]==spell `& `a.remove(`+,k)`%
 `%
 `%
 `!`" npc()
-`!id=`+`MUnitGUID,"npc")`@
-`(id `$to`f((id:match("^%a+%-%d+%-%d+%-%d+%-%d+%-(%d+)")))
+`!id=`)`@UnitGUID,"npc")`C
+`*id `$to`d((id:match("^%a+%-%d+%-%d+%-%d+%-%d+%-(%d+)")))
 `%
 `!`" known(id)
-`!`V=`7`a.`V()
-f`2_,t`9id `$`V `$`V.tasks or{})do
+`!`W=`4Progress.`W()
+f`0_,t`9id `$`W `$`W.tasks or{})do
 `!a=t`;
-`3a `$a`P`bL"`$a[2]==id `# `E `%
+`1a `$a`R`_L"`$a[2]==id `# `G `%
 `%
-`(`5
+`*`5
 `%
-`!`" `Lv)
-`&v `# `%
-`!count,`[=`+`MGetNum`.Services)`)`20,`+`Mapi(C_`.,"Get`.Type"))`)
-if(`[ `$`[~=0)`2`MIsTradeskill`.)==`E `'
-`\=`5
+`!`" `Pv)
+`'v `# `%
+`!count,`]=`)`@GetNum`.Services)`(`00,`)`@api(C_`.,"Get`.Type"))`(
+if(`] `$`]~=0)`0`@IsTradeskill`.)==`G `&
+`^=`5
 return
 `%
-`3known(v.npc)`' `\=`E `%
-`!`H,`D=`S.`H()`20,nil
-f`2i=1,count do
-`!`1,`O,_,need,sub=`>Get`.ServiceInfo,i)
-`3`+`1`@`$`+`O`@`$`O~="header"`'
-`3rankOf(sub)`$`\=`^ `' `\=`E `%
-need=`+need`)
-`3need `$need>`H`e(`C`D `2need<`D)`' `D=need `%
+`1known(v.npc)`& `^=`G `%
+`!`J,`E,`K=`U.`J()`00,`e,`e
+f`0i=1,count do
+`!`3,`H,_,need,sub=`=Get`.ServiceInfo,i)
+`1`)`3`C`$`)`H`C`$`H~="header"`&
+`1rankOf(sub)`$`^=`Z `& `^=`G `%
+need=`)need`(
+`1need `$need>`J`b(`A`E `0need<`E)`& `E=need `%
+`!cost=`H`_available"`$`)`=Get`.ServiceCost,i)`(
+`1cost `$cost>0`b(`A`K `0cost<`K)`& `K=cost `%
 `%
 `%
-`3count>0 `' v.next=`D `%
-`3`MGet`.ServiceTypeFilter,"unavailable")==`5 `' v.next`^ `%
+`1count>0 `& v.next,v.`K=`E,`K `%
+`1`@Get`.ServiceTypeFilter,"unavailable")==`5 `& v.next`Z `%
 `%
 `" M.show()
 `!all=book()
-`!v={npc=npc(),`J=all`e{all=all,best=highest(all)}`2nil}
-`7`W=v
-`Lv)
-v`I=`"()
-`7off("TRAINER_CLOSED",v`I)
-`3`7`W==v `$`7`.`I()`'
-`7`a.markEnv()
-`00.2,`7`a.recompute)
+`!v={npc=npc(),`N=all`b{all=all,best=highest(all)}`0`e,money=`)`@GetMoney)`(}
+`4`X=v
+`Pv)
+v`L=`"()
+`4off("TRAINER_CLOSED",v`L)
+`1`4`X==v `$`4`.`L()`&
+`4Progress.markEnv()
+`20.2,`4Progress.recompute)
 `%
 `%
-`&`7on("TRAINER_CLOSED",v`I)`'
+`'`4on("TRAINER_CLOSED",v`L)`&
 `!`" there()
-`3`7`W~=v `# `%
-`3`MUnitExists,"npc")==`E `# `01,there)`%
-v`I()
+`1`4`X~=v `# `%
+`1`@UnitExists,"npc")==`G `# `21,there)`%
+v`L()
 `%
-`01,there)
+`21,there)
 `%
-`00.3,`"()`3`7`W==v `' `7`..`L)`% `%)
+`20.3,`"()`1`4`X==v `& `4`..`P)`% `%)
 `%
-`" M.`L)`L`7`W)`%
-`" M`I()
-`!v=`7`W
-`7`W`^
-`&v `# `5 `%
-`Lv)
-`&`\ `# `5 `%
-`!P,char=`7`a,`7char
-`!old=`4`B`?`$`B or{}
+`" M.`P)`P`4`X)`%
+`" M`L()
+`!v=`4`X
+`4`X`Z
+`'v `# `5 `%
+`Pv)
+`'`^ `# `5 `%
+`!money=`)`@GetMoney)`(
+`1v.`K `$money `$money==v.money `$money<v.`K `&
+`4short=v.`K
+`1`4UI `& `4UI.`F`%
+`*`5
+`%
+`4short`Z
+`!P,char=`4Progress,`4char
+`!old=`6`D`B`$`D or{}
 `!stop=old.stop
-`!now=`7Planner `$`C`7Planner.asleep `$`7Planner.current()`2P.current()
-`!`V=P.`V()
-f`2_,t`9now `$`V `$`V.tasks or{})do
+`!now=`4Planner `$`A`4Planner.asleep `$`4Planner.current()`0P.current()
+`!`W=P.`W()
+f`0_,t`9now `$`W `$`W.tasks or{})do
 `!a=t`;
-`3a `$a`P`bL"`$t[T.STEP]==now[T.STEP]`' stop=math.max(stop `20,math.floor(t[T.SIM]`20))`%
+`1a `$a`R`_L"`$t[T.STEP]==now[T.STEP]`& stop=math.max(stop `00,math.floor(t[T.SIM]`00))`%
 `%
-`B={`H=`S.`H(),stop=stop,next=v.next,n=(old.n `20)+1}
-`3v.`J `' `00.4,`"()`3`7`.`- `' `7`.`-(v.`J)`% `%)`%
-`(`E
+`D={`J=`U.`J(),stop=stop,next=v.next,n=(old.n `00)+1}
+`1v.`N `& `20.4,`"()`1`4`.`- `& `4`.`-(v.`N)`% `%)`%
+`*`G
 `%
 M`-=learned
+`!`" coins(c)
+`!g,s=math.floor(c/10000),math.floor(c/100)%100
+return(g>0 `$g .."g "or"")..((g>0 `0s>0)`$s .."s "or"").. c%100 .."c"
+`%
 `" M.card(add,t)
 `!N=NS`-
-`3N `'
-`!`1s={}
-f`2`1 in pairs(N.`1s)do `1s[#`1s+1]=`1 `%
-`c.sort(`1s)
-`3`1s`P`'
-`AOn your action `X now: ".. `c.concat(`1s,", "),"here")
-`APut`Fold `/ back`,`g`/back",2)
-`AOK`,`g`/ok",2)
-`%
-f`2_,r`9N.`/)do
-add(r[3]..(`<`e" goes on your `X after`Ffight."or" is new. Your `X still have`Fold one."),"card")
-`%
-`3N.`/`P`$`C`< `'
-`AUpdate my `X`,`g`/up",2)
-`A`Z`,`g`/no",2)
-`%
-f`2k=1,math.min(3,#`*)do
-`ANew: ".. `*[k][2],"title")
-`APut on bar`,",{`*[k],`E},2,"On`Ffirst free place of`F`X you see.")
-`A`Z`,",{`*[k]},2)
-`%
-if#`*>3 `' `A+"..#`*-3 .." more new abilities`gsmall")`%
-`%
-`!v,`H=`7`B,`S.`H()
-`3v `$v.next `$`H `$`H>=v.next `$v.hid~=`H `$t `$not(t`;`$t`;`P`bL")`'
-`AYour trainer has abilities that are new since your last `W.`gsmall")
-`A`Z`gbutton`gnotrain")
+`1`4short `&
+`!have=`)`@GetMoney)`(`00
+`1have>=`4short `&
+`<You can pay f`0new`M now: back to your trainer.`chere")
+else
+`<Your trainer has new`M, but`8`Kest costs ".. coins(`4short).." `$you have ".. coins(have)
+..". Sell `H you do `Aneed at a merchant, `& come back.`ccard")
 `%
 `%
-`" M.does(`O)
-`!N,say=NS`-,nil
-`&N `# `%
-`3`4`O`?`'
-`3`O[2]`' say=M.place(`O`P)else M.drop(`O`P)`%
-else`3`O`b`/back"`'
-`&M.undo()`' say="`Z: finish`Ffight `$let go of `O is on`Fcursor."`%
-else`3`O`b`/ok"`'
-N.`1s,`Y={},{}
-else`3`O`b`/up"`'
-M.`X(`E)
-`3N.`/`P`$`C`< `' say="The game does `Callow it now. You can drag them`8`%
+`1N `&
+`!`3s={}
+f`0`3 in pairs(N.`3s)do `3s[#`3s+1]=`3 `%
+`a.sort(`3s)
+`1`3s`R`&
+`<On your action `Y now: ".. `a.concat(`3s,", "),"here")
+`<Put`8old `/ back`,`c`/back",2)
+`<OK`,`c`/ok",2)
+`%
+f`0_,r`9N.`/)do
+add(r[3]..(`>`b" goes on your `Y after`8fight."or" is new. Your `Y still have`8old one."),"card")
+`%
+`1N.`/`R`$`A`> `&
+`<Update my `Y`,`c`/up",2)
+`<`\`,`c`/no",2)
+`%
+f`0k=1,math.min(3,#`+)do
+`<New: ".. `+[k][2],"title")
+`<Put on bar`,",{`+[k],`G},2,"On`8first free place of`8`Y you see.")
+`<`\`,",{`+[k]},2)
+`%
+if#`+>3 `& `<+"..#`+-3 .." more new`M`csmall")`%
+`%
+`!v,`J=`4`D,`U.`J()
+`1v `$v.next `$`J `$`J>=v.next `$v.hid~=`J `$t `$not(t`;`$t`;`R`_L")`&
+`<Your trainer has`M that are new since your last `X.`csmall")
+`<`\`cbutton`cnotrain")
+`%
+`%
+`" M.does(`H)
+`!N,say=NS`-,`e
+`'N `# `%
+`1`6`H`B`&
+`1`H[2]`& say=M.place(`H`R)else M.drop(`H`R)`%
+else`1`H`_`/back"`&
+`'M.undo()`& say="`\: finish`8fight `$let go of `H is on`8cursor."`%
+else`1`H`_`/ok"`&
+N.`3s,`[={},{}
+else`1`H`_`/up"`&
+M.`Y(`G)
+`1N.`/`R`$`A`> `& say="The game does `Aallow it now. You can drag them from`8spellbook."`%
 else
 N.`/={}
 `%
-`3say `' `7UI.toast(say)`%
-`&N.`/`P`$`C`*`P`$`Cnext(N.`1s)`' NS`-`^ `%
+`1say `& `4UI.toast(say)`%
+`'N.`/`R`$`A`+`R`$`Anext(N.`3s)`& NS`-`Z `%
 `%
 ]==]

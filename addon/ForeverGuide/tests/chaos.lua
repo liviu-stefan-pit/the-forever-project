@@ -200,7 +200,9 @@ local body = [==[
             end,
         }
         C_CVar = { GetCVar = function(n) return vars[n] end, SetCVar = function(n, v)
-            if W.combat then error("blocked in a fight") end
+            -- Only where the addon could know: a client that does not say that there is a fight (InCombatLockdown gives
+            -- nothing) blocks the call itself, and the addon can do nothing about it.
+            if W.combat and InCombatLockdown() == true then error("blocked in a fight") end
             vars[n] = v
         end }
     end

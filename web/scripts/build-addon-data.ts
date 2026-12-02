@@ -151,8 +151,10 @@ export interface QuestMeta {
   /** Who gives it and who takes it: "n" + NPC id or "o" + object id. Not in the quest's row: see `npcsOf`. */
   givers?: string[];
   enders?: string[];
-  /** Who is killed or drops something for it. Not in the quest's row: see `mobsOf`. */
+  /** Who is killed for it. Not in the quest's row: see `mobsOf`. */
   mobs?: number[];
+  /** Who drops what it asks for. */
+  drops?: number[];
 }
 
 export interface AddonData {
@@ -657,7 +659,18 @@ function joinLines(lines: readonly FilteredLine[]): AddonText | undefined {
 /** The step's lines on its tasks, each line with its own filter. */
 function stepText(step: Step, segs: readonly Segment[], quests: QuestLookup, warnings: string[]): { texts: AddonText[]; heading?: AddonText; notes?: AddonText } {
   const lines = textLines(step);
-  if (step.tags?.arrival || segs.length <= 1) return { texts: segs.map(() => joinLines(lines) ?? "") };
+  if (step.tags?.arrival || segs.length <= 1) {
+    // One place, but the first line is the stop's heading ("Town stop 6, Deathknell (level ~5.4). Last stop here:") and a
+    // later one names who is there: the heading stands apart, as in a step of several places, so that the task is called
+    // after its NPC and not after the stop.
+    const keys = !step.tags?.arrival && segs.length === 1 ? keysOf(segs[0]!, quests) : [];
+    const first = lines[0];
+    if (first && !first.f && /^Town stop\b/.test(first.t) && lines.length > 1 && keys.length && !lineMatches(first.t, keys)
+      && lines.slice(1).some((l) => lineMatches(l.t, keys))) {
+      return { texts: [joinLines(lines.slice(1)) ?? ""], heading: first.t };
+    }
+    return { texts: segs.map(() => joinLines(lines) ?? "") };
+  }
   // Alternative first lines, one per start ("Fly there." / "Walk the road east."), are one heading.
   let lead = 0;
   while (lead < lines.length && lines[lead]!.f) lead++;
@@ -713,7 +726,7 @@ export function unbatchStep(step: Step, quests: QuestLookup, warnings: string[],
     if (typeof sim === "number") t.sim = round2(sim);
     return t;
   });
-  return { head: stepHead(step, text.heading, text.notes), tasks: splitTraining(tasks, segs, trainers) };
+  return { head: stepHead(step, text.heading, text.notes), tasks: townTraining(step, splitTraining(tasks, segs, trainers), trainers) };
 }
 
 /**
@@ -757,6 +770,31 @@ function splitTraining(tasks: readonly AddonTask[], segs: readonly Segment[], tr
   return out.map((t, i) => ({ ...t, idx: i + 1, deps: t.deps.map((d) => at.get(d)!) }));
 }
 
+/**
+ * A town stop the route did not write a training for, in a town that has class trainers: a training task of its own at
+ * its end (before a flight or the hearthstone). The route's training steps are written for the levels its own walker has
+ * there; a class with more quests, or a player who could not pay last time, has new abilities at other stops. The addon
+ * shows the task only to a class with a trainer there, and only while that trainer has something new (Progress: trained).
+ */
+function townTraining(step: Step, tasks: AddonTask[], trainers: readonly TrainerSpot[]): AddonTask[] {
+  if (tasks.some((t) => t.actions.some((a) => a[0] === "L"))) return tasks;
+  const first = step.text[0]?.segments.map((x) => x.t).join("") ?? "";
+  if (!/^Town stop\b/.test(first) || step.tags?.arrival || step.tags?.optional || step.filter?.any.length || step.classes?.length) return tasks;
+  const last = [...tasks].reverse().find((t) => t.map != null);
+  const spots = last ? trainersAt({ mapId: last.map!, x: last.x!, y: last.y! }, trainers) : undefined;
+  if (!last || !spots) return tasks;
+  const train: AddonTask = { ...last, kind: "stop", actions: [["L", spots, 1]], text: "", deps: [] };
+  delete train.actionFilters;
+  delete train.gotoFilter;
+  const end = tasks[tasks.length - 1]!;
+  const out = end.actions.some((a) => a[0] === "Y" || a[0] === "S") ? [...tasks.slice(0, -1), train, end] : [...tasks, train];
+  const at = new Map<number, number>();
+  out.forEach((t, i) => {
+    if (t !== train) at.set(t.idx, i + 1);
+  });
+  return out.map((t, i) => ({ ...t, idx: i + 1, deps: t.deps.map((d) => at.get(d)!) }));
+}
+
 export function packFromGuide(guide: Guide, quests: QuestLookup, warnings: string[], trainers: readonly TrainerSpot[] = []): AddonPack {
   if (guide.filter?.any.length) throw new Error(`${guide.slug}: a filter on the whole guide has no encoding in the addon`);
   const steps: Record<string, StepHead> = {};
@@ -796,8 +834,10 @@ export function questMeta(id: number, q: DbQuest | undefined, items: QuestDb["it
   if (givers.length) m.givers = givers;
   if (enders.length) m.enders = enders;
   const mobs = new Set((q.objectives?.creatures ?? []).map((c) => c.id));
-  for (const it of q.objectives?.items ?? []) for (const id of (items[String(it.id)]?.npcDrops ?? []).slice(0, 8)) mobs.add(id);
+  const drops = new Set<number>();
+  for (const it of q.objectives?.items ?? []) for (const id of (items[String(it.id)]?.npcDrops ?? []).slice(0, 8)) drops.add(id);
   if (mobs.size) m.mobs = [...mobs].sort((a, b) => a - b);
+  if (drops.size) m.drops = [...drops].sort((a, b) => a - b);
   return m;
 }
 
@@ -819,17 +859,20 @@ export function npcsOf(pack: AddonPack, quests: readonly QuestMeta[]): string | 
 }
 
 /**
- * Which monsters the quests of this guide are about, as one text: " ow:2f2 ox:2es,4d " is quest and ids in base 36, ids
- * ascending and each as what it is more than the one before. For the markers over them. All of a quest together: our
- * objective numbers and the game's need not agree.
+ * Which monsters the quests of this guide are about, as one text: " ow:2f2 ox:2es,4d;1a " is quest and ids in base 36,
+ * ids ascending and each as what it is more than the one before. Before the ";" those that are killed for it, after it
+ * those that drop what it asks for. For the markers over them, which go when the kills or the items are done. Not by
+ * objective: our objective numbers and the game's need not agree.
  */
 export function mobsOf(pack: AddonPack, quests: readonly QuestMeta[]): string | undefined {
   const byId = new Map(quests.map((q) => [q.id, q]));
   const out = new Map<number, string>();
   for (const t of pack.tasks) {
     for (const a of t.actions) {
-      const mobs = a[0] === "C" ? byId.get(a[1] as number)?.mobs : undefined;
-      if (mobs) out.set(a[1] as number, mobs.map((id, i) => (id - (mobs[i - 1] ?? 0)).toString(36)).join(","));
+      const q = a[0] === "C" ? byId.get(a[1] as number) : undefined;
+      if (!q?.mobs && !q?.drops) continue;
+      const packed = (ids: number[] = []) => ids.map((id, i) => (id - (ids[i - 1] ?? 0)).toString(36)).join(",");
+      out.set(a[1] as number, packed(q.mobs) + (q.drops ? `;${packed(q.drops)}` : ""));
     }
   }
   return out.size ? ` ${[...out].map(([q, ids]) => `${q.toString(36)}:${ids}`).join(" ")} ` : undefined;

@@ -6,13 +6,13 @@ NS.packs["horde-40-60-03-tanaris-feralas"] = function()
   -- + all of them, ! not. classes = only these.
   local F = {}
   local D = {{1}, {4}, {1, 2}, {1, 3, 6}, {2, 6}, {2}, {3}, {5}, {6}, {8}, {8, 9}}
-  local A = {{}} -- action lists of more than one task
+  local A = {{}, {{"L", "Druid:8142:Jannos Lighthoof:1444:75.99:42.28", 1}}} -- action lists of more than one task
   return {
     id = "horde-40-60-03-tanaris-feralas", title = "Tanaris, Dustwallow & Feralas", levels = {45, 47},
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n260405t95296a95383 n260857t95383a95312t95321 n7881t2872a2873t2873a2874 n15165a8365t8365 n7882a8366t8366t2875a97530 o142122a2875a2781 o150075a2875a2781 n8579a3520 n7724a992t992 n11756a97534t97534 n220984t95312a95321 n7407a1690a2768t1690a1691t1691t2781 n7408a1707t1707 n7876a2865 n7804a3042 n4452t1117a1118 n4453a2770 n4502a1168t1168 n4501a1169t1169a1170t1171 n4500a1166t1166t1170a1171 n270723a98205a98215t98205t98215 n270727a98231t98231 o577959a92914 n253471t92914a96010t96010a96018t96018a93016t93016a93394 n254656t93394 n254578a93341t93341a93362a93594t93362 n254674t93594 n8115t95033 n7777t2981a2975t2975t2978a2980a2979t2980t2979a3002 n8021a2987t2987 n4544a2973t2973a2974t2974a2976 n7875a2862t2862a2863t2863a2902t2903a7730a7731t7730t7731a7732 n7854a2822t2822 o142195t2902a2903 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
-    mobs = " 1ay:4c0,2 1bf:4bz,1,1,1,5,1om,26 1az:4bz,2,6 259:61z 6ge:627,1,1,1 6gd:627,1,1,1,p,8w 27v:62z 21jt:5la1 23rx:3c3,1 wh:3c3,1 wg:3c8,1,2 23s7:3c3,1,5,2 201e:5gfa,1,5 2an:419,3,5 27i:41t,2,2,1,1,3 2al:42m,23j 2am:5yl,1,1 27j:422 2as:41e,2,4 2ar:41j 26e:430,1,2,1f,1xi 2ps:6n8 5yq:41o,1,1,1,79i 5yr:bb9 ",
+    mobs = " 1ay:4c0,2 1bf:;4bz,1,1,1,5,1om,26 1az:4bz,2,6 259:;61z 6ge:627,1,1,1 6gd:;627,1,1,1,p,8w 27v:;62z 21jt:5la1 23rx:3c3,1 wh:;3c3,1 wg:3c8,1,2 23s7:;3c3,1,5,2 201e:5gfa,1,5 2an:419,3,5 27i:;41t,2,2,1,1,3 2al:;42m,23j 2am:;5yl,1,1 27j:422 2as:41e,2,4 2ar:;41j 26e:;430,1,2,1f,1xi 2ps:6n8 5yq:;41o,1,1,1,79i 5yr:;bb9 ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-40-60-03-tanaris-feralas:arrive"] = {flags = "A"},
@@ -28,6 +28,7 @@ NS.packs["horde-40-60-03-tanaris-feralas"] = function()
       ["h4060:tanaris:c1691"] = {heading = "Field trip 4, the southern Wastewander camps (59-65, 33-40), level ~45.3:"},
       ["h4060:tanaris:c8366"] = {heading = "Field trip 6, Lost Rigger Cove (71-76, 43-48), level ~45.5:"},
       ["h4060:tanaris:t8366"] = {heading = "Town stop 4, Steamwheedle Port (level ~45.7):"},
+      ["h4060:tanaris:t1691"] = {heading = "Town stop 5, Gadgetzan (level ~45.9):"},
       ["horde-20-40:turnin-1117"] = {flags = "P"},
       ["h4060:tanaris:fly-f0a185+dungeons:zulfarrak:accept:2770"] = {flags = "D", dungeon = "zulfarrak", part = "pickup"},
       ["h4060:tanaris:fly-f0a185+prep:zulfarrak"] = {flags = "D", dungeon = "zulfarrak", part = "prep"},
@@ -90,7 +91,7 @@ NS.packs["horde-40-60-03-tanaris-feralas"] = function()
       {"h4060:tanaris:t8366", 3, 1, 1446, 67.11, 23.98, {{"T", 2873}, {"A", 2874}}, "Stoley (67.1, 24.0): turn in Stoley's Shipment. Accept Deliver to MacKinley. It goes to Booty Bay, two guides on: keep it.", nil, nil, 45.87},
       {"h4060:tanaris:t8366", 4, 2, 1446, 67.3, 24, {{"C", 95321}}, "Tazzik's Dues: talk to Tazzik (67.3, 24.0) and beat him (40).", nil, nil, 45.87},
       {"h4060:tanaris:t8366", 5, 1, 1446, 67.35, 23.98, {{"T", 95321}}, "Tazzik (67.3, 24.0): turn in Tazzik's Dues. Leave Consolation Prize, it goes back to Riverglades.", D[2], nil, 45.87},
-      {"h4060:tanaris:t1691", 1, 1, 1446, 52.46, 28.51, {{"T", 1691}, {"T", 2781}}, "Town stop 5, Gadgetzan (level ~45.9):\nChief Engineer Bilgewhizzle (52.5, 28.5): turn in More Wastewander Justice, WANTED: Caliph Scorpidsting.", nil, nil, 45.94},
+      {"h4060:tanaris:t1691", 1, 1, 1446, 52.46, 28.51, {{"T", 1691}, {"T", 2781}}, "Chief Engineer Bilgewhizzle (52.5, 28.5): turn in More Wastewander Justice, WANTED: Caliph Scorpidsting.", nil, nil, 45.94},
       {"horde-20-40:turnin-1117", 1, 1, 1441, 77.79, 77.27, {{"T", 1117}, {"A", 1118}}, "Optional, with Rumors for Kravel, in the Shimmering Flats north of Gadgetzan:\nKravel Koalbeard (77.8, 77.3): turn in Rumors for Kravel. Accept Back to Booty Bay.", nil, nil, 45.94},
       {"h4060:tanaris:fly-f0a185", 1, 3, 1446, 51.6, 25.44, {{"Y", "Brackenwall Village"}}, "Bulkrek Ragefist (51.6, 25.4): fly to Brackenwall Village.", nil, nil, 45.94},
       {"h4060:tanaris:fly-f0a185+dungeons:zulfarrak:accept:2770", 1, 1, 1441, 78.1, 77.1, {{"A", 2770}}, "Accept Gahz'rilla from Wizzle Brassbolts in Thousand Needles (level 40+, quest level 50)"},
@@ -135,6 +136,7 @@ NS.packs["horde-40-60-03-tanaris-feralas"] = function()
       {"h4060:feralas:fp-mojache", 5, 1, 1444, 75.94, 42.74, {{"A", 2973}}, "Krueg Skullsplitter (75.9, 42.7): accept A New Cloak's Sheen.", nil, nil, 46.27},
       {"h4060:feralas:fp-mojache", 6, 1, 1444, 74.91, 42.46, {{"A", 2862}}, "Hadoken Swiftstrider (74.9, 42.5): accept War on the Woodpaw.", nil, nil, 46.27},
       {"h4060:feralas:fp-mojache", 7, 1, 1444, 74.43, 42.91, {{"A", 2822}}, "Jangdor Swiftstrider (74.4, 42.9): accept The Mark of Quality.", nil, nil, 46.27},
+      {"h4060:feralas:fp-mojache", 8, 1, 1444, 74.43, 42.91, A[2], "", nil, nil, 46.27},
       {"h4060:feralas:c2975", 1, 2, 1444, 77.5, 31, {{"C", 2975}}, "The Ogres of Feralas: 10 Ogres (40-41), 10 Ogre-Magi (41-42), 5 Brutes (42-43).", nil, nil, 46.3},
       {"h4060:feralas:c2975", 2, 1, 1444, 78, 32, {{"C", 2987}, {"A", 2978}}, "Gordunni Cobalt: use the shovel on 12 blue-glowing mounds, 75-81, 29-35.", nil, nil, 46.3},
       {"h4060:feralas:c2975", 3, 3, 1444, 74.52, 27.9, A[1], "A scroll lies behind the cauldron (74.5, 27.9): use it and accept The Gordunni Scroll.", nil, nil, 46.3},
@@ -144,10 +146,12 @@ NS.packs["horde-40-60-03-tanaris-feralas"] = function()
       {"h4060:feralas:t2862", 2, 1, 1444, 75.8, 43.58, {{"T", 2975}, {"T", 2978}, {"A", 2980}, {"A", 2979}}, "Rok Orhan (75.8, 43.6): turn in The Ogres of Feralas, The Gordunni Scroll. Accept The Ogres of Feralas, Dark Ceremony.", nil, nil, 46.45},
       {"h4060:feralas:t2862", 3, 1, 1444, 75.7, 44.31, {{"T", 2987}}, "Orwin Gizzmick (75.7, 44.3): turn in Gordunni Cobalt.", nil, nil, 46.45},
       {"h4060:feralas:t2862", 4, 1, 1444, 75.94, 42.74, {{"T", 2973}, {"A", 2974}}, "Krueg Skullsplitter (75.9, 42.7): turn in A New Cloak's Sheen. Accept A Grim Discovery.", nil, nil, 46.45},
+      {"h4060:feralas:t2862", 5, 1, 1444, 75.94, 42.74, A[2], "", nil, nil, 46.45},
       {"h4060:feralas:c2863", 1, 2, 1444, 68, 43, {{"C", 2974}}, "A Grim Discovery: 20 horns from Grimtotem (41-44), 66-70, 38-48.", nil, nil, 46.5},
       {"h4060:feralas:c2863", 2, 2, 1444, 71, 55, {{"C", 2863}}, "Alpha Strike, a one hour timer: 5 Woodpaw Alphas (43-44), 65-75, 52-57. Do it last and go straight back.", nil, nil, 46.5},
       {"h4060:feralas:t2863", 1, 1, 1444, 74.91, 42.46, {{"T", 2863}, {"A", 2902}}, "Hadoken Swiftstrider (74.9, 42.5): turn in Alpha Strike. Accept Woodpaw Investigation.", nil, nil, 46.55},
       {"h4060:feralas:t2863", 2, 1, 1444, 75.94, 42.74, {{"T", 2974}, {"A", 2976}}, "Krueg Skullsplitter (75.9, 42.7): turn in A Grim Discovery. Accept A Grim Discovery. It goes to Orgrimmar, in the next guide.", nil, nil, 46.55},
+      {"h4060:feralas:t2863", 3, 1, 1444, 75.94, 42.74, A[2], "", nil, nil, 46.55},
       {"h4060:feralas:t2902", 1, 1, 1444, 71.63, 55.92, {{"T", 2902}, {"A", 2903}}, "Woodpaw Battle Map (71.6, 55.9): turn in Woodpaw Investigation. Accept The Battle Plans. In the gnoll camp, on the way south-west.", nil, nil, 46.57},
       {"h4060:feralas:c2980", 1, 2, 1444, 60.5, 66, {{"C", 2980}, {"C", 2979}}, "The Ogres of Feralas: 10 Shaman (44-45), 10 Warlocks and 5 Maulers (43-44), 58-64, 55-73. Dark Ceremony: the orb from a Mage-Lord (45-46), 58-62, 68-73.", nil, nil, 46.73},
       {"h4060:feralas:c2980", 2, 2, 1444, 54, 57.5, {{"C", 2822}, {"X", 46, 89606}}, "The Mark of Quality: 10 Thick Yeti Hides from Feral Scars (43-46) in the cave, 51-56, 56-60. Leave at level 46.73 (about 40 kills on Battlemasters and Shaman, 45-46). Spawn points: 16. Quest drops count toward the kills; skip it if you are already there.", nil, nil, 46.73},
@@ -157,10 +161,12 @@ NS.packs["horde-40-60-03-tanaris-feralas"] = function()
       {"h4060:feralas:t2980", 1, 1, 1444, 74.91, 42.46, {{"T", 2903}, {"A", 7730}, {"A", 7731}}, "Hadoken Swiftstrider (74.9, 42.5): turn in The Battle Plans. Accept Zukk'ash Infestation, Stinglasher.", nil, nil, 47.02},
       {"h4060:feralas:t2980", 2, 1, 1444, 75.8, 43.58, {{"T", 2980}, {"T", 2979}, {"A", 3002}}, "Rok Orhan (75.8, 43.6): turn in The Ogres of Feralas, Dark Ceremony. Accept The Gordunni Orb. It goes to Orgrimmar with the horns.", nil, nil, 47.02},
       {"h4060:feralas:t2980", 3, 1, 1444, 74.43, 42.91, {{"T", 2822}}, "Jangdor Swiftstrider (74.4, 42.9): turn in The Mark of Quality. Leave Improved Quality: the Rage Scar cave is far away.", nil, nil, 47.02},
+      {"h4060:feralas:t2980", 4, 1, 1444, 74.43, 42.91, A[2], "", nil, nil, 47.02},
       {"h4060:feralas:c7730", 1, 2, 1444, 75.5, 62.5, {{"C", 7730}}, "Zukk'ash Infestation: 20 carapaces from Workers, Wasps (44-45), Stingers and Tunnelers (45-46).", nil, nil, 47.14},
       {"h4060:feralas:c7730", 2, 2, 1444, 75.6, 60.9, {{"C", 7731}, {"X", 47, 18476}}, "Stinglasher (47), at the bottom of the eastern ramp, 75.6, 60.9. Leave at level 47.14 (about 40 kills on Tunnelers and Stingers, 45-46). Spawn points: 29. Quest drops count toward the kills; skip it if you are already there.", nil, nil, 47.14},
       {"h4060:feralas:t7730", 1, 1, 1444, 74.91, 42.46, {{"T", 7730}, {"T", 7731}, {"A", 7732}}, "Hadoken Swiftstrider (74.9, 42.5): turn in Zukk'ash Infestation, Stinglasher. Accept Zukk'ash Report.", nil, nil, 47.21},
-      {"h4060:feralas:t7730", 2, 3, 1444, 75.45, 44.36, {{"Y", "Gadgetzan"}}, "Shyn (75.4, 44.4): fly to Gadgetzan. The next guide starts there.", nil, nil, 47.21},
+      {"h4060:feralas:t7730", 2, 1, 1444, 75.45, 44.36, A[2], "", nil, nil, 47.21},
+      {"h4060:feralas:t7730", 3, 3, 1444, 75.45, 44.36, {{"Y", "Gadgetzan"}}, "Shyn (75.4, 44.4): fly to Gadgetzan. The next guide starts there.", nil, nil, 47.21},
     },
     -- Quest id -> {level, reqLevel, name, preSingle, preGroup, exclusiveTo, breadcrumbFor}
     quests = {

@@ -48,7 +48,7 @@ function M.goal(g)
     return name, got > want and want or got, want, got >= want
 end
 
--- Writes a meter. lit: its number has just gone up, so its bar is bright for a moment.
+-- Writes a meter. lit: its number has just gone up, so it is bright for a moment.
 function M.meter(g)
     local name, got, want, done = M.goal(g)
     local m = g.meter
@@ -59,20 +59,15 @@ function M.meter(g)
         g.lit = true
     end
     g.got = got
-    local r, gr, b = 0.88, 0.72, 0.35
-    if done then r, gr, b = 0.36, 0.75, 0.45 end
-    if g.lit then r, gr, b = r * 0.5 + 0.5, gr * 0.5 + 0.5, b * 0.5 + 0.5 end
+    -- As the game's quest tracker: light grey, darker when it is done, white for the moment its number went up.
+    local c = done and 0.55 or g.lit and 1 or 0.82
     if g.name ~= name then
         g.name = name
         g.text:SetText(name)
     end
-    m.count:SetText(g.q and want == 1 and (done and "done" or "") or got .. " / " .. want)
-    call(m.count, "SetTextColor", r, gr, b)
-    call(g.text, "SetTextColor", done and 0.62 or 0.95, done and 0.78 or 0.92, done and 0.64 or 0.84)
-    m.box:SetTexture("Interface\\AddOns\\ForeverGuide\\media\\" .. (done and "here" or "box"));
-    (m.bar.SetColorTexture or m.bar.SetTexture)(m.bar, r, gr, b, 1)
-    m.bar:SetWidth(math.max(1, m.wide * got / want));
-    (got > 0 and m.bar.Show or m.bar.Hide)(m.bar)
+    m.count:SetText(g.q and want == 1 and "-" or "- " .. got .. "/" .. want)
+    call(m.count, "SetTextColor", c, c, c)
+    call(g.text, "SetTextColor", c, c, c)
 end
 
 -- dim: the moment of those that were bright is over.
@@ -85,22 +80,21 @@ function M.meterAll(dim)
     end
 end
 
--- The words of a row that counts make room for the box, the number and the bar.
+-- The words of a row that counts make room for the number before them.
 function M.gauge(r, g, k, width)
     local m = UI.meters[k] or UI.newMeter(k)
     local _, _, want = M.goal(g)
-    local number = want and (want > 1 or not g.q) and #(want .. " / " .. want) * 8 + 4 or 40
+    local number = want and (want > 1 or not g.q) and #(want .. "/" .. want) * 7 + 14 or 10
     g.meter, g.text, g.name = m, r.text, nil
     m.row = r
     m:SetParent(r)
     m:ClearAllPoints()
     m:SetAllPoints(r)
-    m.wide = width - 26
     m.count:SetWidth(number)
     call(r.text, "ClearAllPoints")
-    r.text:SetPoint("TOPLEFT", r, "TOPLEFT", 22, -3)
+    r.text:SetPoint("TOPLEFT", r, "TOPLEFT", 10 + number, -3)
     m:Show()
-    return width - 30 - number
+    return width - 14 - number
 end
 function M.ungauge()
     for _, m in ipairs(UI.meters) do

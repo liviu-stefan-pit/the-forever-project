@@ -12,10 +12,11 @@ NS.packs["horde-40-60-05-ungoro-felwood"] = function()
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n2491t580 n2501t2874 n2498t1118 n1443t1444 o173265a4449t4449 o179827a7728a7729 n14627a7723a7724a7727t7723t7724t7727 n8479a3441t3441a3442t3442a3443t3443a3452t3452a3453t3453a3454a3462 n9544a4136t4136 n9536a4123t4123 n9084a3906t3906a3907t3907 o164867a4081 n9078a4134a7201t7201t4134 n9081a3981 n9020t3981a3982t3982 n9077t4081t4082 o164868a4082 n14626t7728t7729 o149047t3454 n8509t3462a3463t3463 o149502a3481t3481 n14624a7722t7722 n7583t2641a2661 n7564t2661 n7876a4504t2864t2865t4504 n4453a2770t2770 n7804t3042 n7407t2768 n8579t3527 n9619a4290t4290a4291t4291a87492t87492a4289t4289a4301t4301 o161505a3844 o161504t3844a3845 n9618a4243 n9270a3881t3881 n9271a3883t3883 n9998a4503t4503 n8737t3845 n9118a4145t4145a4147 n9623t4243 n10302a974t974a980 o174682a4501 n9272a3882t3882 n9997a4492t4501 n9999t4492 n8496t4147 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
-    mobs = " 3fl:4i7 35d:6uy,1,1 5yk:4iq 5yj:4im 2nm:4ii,2,1,1,1 5yp:4ic,2 2nn:4i7,1,3,1,2,1x7,4n,1q 5yo:4i8,23q 5yn:76u 2nw:4is,1,1,1z1 3b7:7gz 3h3:72i,1,1,1,1,1 3h4:511,1,1,8 375:50t,1,1,1 3h1:72m,1 2zu:50l,1,1,1,21u,1,1 3b5:50x,1,2,51t1 3bh:7fa ",
+    mobs = " 3fl:4i7 35d:6uy,1,1 5yk:4iq 5yj:4im 2nm:;4ii,2,1,1,1 5yp:4ic,2 2nn:;4i7,1,3,1,2,1x7,4n,1q 5yo:;4i8,23q 5yn:76u 2nw:;4is,1,1,1z1 3b7:;7gz 3h3:;72i,1,1,1,1,1 3h4:;511,1,1,8 375:50t,1,1,1 3h1:72m,1 2zu:;50l,1,1,1,21u,1,1 3b5:;50x,1,2,51t1 3bh:;7fa ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-40-60-05-ungoro-felwood:arrive"] = {flags = "A"},
+      ["horde-40-60-05-ungoro-felwood:kargath"] = {heading = "Town stop 1, Kargath (level ~48.8):"},
       ["h4060:stranglethorn-vale:t580"] = {heading = "Town stop 2, Booty Bay (level ~48.8):"},
       ["horde-20-40:turnin-1118"] = {flags = "P"},
       ["h4060:swamp-of-sorrows:t1444"] = {heading = "Town stop 3, Stonard (level ~48.8):"},
@@ -57,6 +58,7 @@ NS.packs["horde-40-60-05-ungoro-felwood"] = function()
       ["h4060:un-goro-crater:a4504+dungeons:zulfarrak:turnin:2768"] = {flags = "D", dungeon = "zulfarrak", part = "turnin"},
       ["h4060:un-goro-crater:a4504+dungeons:zulfarrak:turnin:3527"] = {flags = "D", dungeon = "zulfarrak", part = "turnin"},
       ["h4060:un-goro-crater:a4504+dungeons:zulfarrak:turnin:2770"] = {flags = "D", dungeon = "zulfarrak", part = "turnin"},
+      ["h4060:un-goro-crater:a4289"] = {heading = "Town stop 7, the camp at the south-east entrance (level ~49.7):"},
       ["h4060:un-goro-crater:c4290"] = {heading = "Field trip 7, the south-east (58-72, 48-82), level ~49.7:"},
       ["h4060:un-goro-crater:c4291"] = {heading = "Field trip 8, the ravasaur ground again (58-70, 60-82), level ~49.9:"},
       ["h4060:un-goro-crater:fp-marshals"] = {heading = "Town stop 8, Marshal's Refuge (level ~50.0):"},
@@ -75,13 +77,15 @@ NS.packs["horde-40-60-05-ungoro-felwood"] = function()
     -- A text with filters is a list of {line, filter, what the others read instead}.
     tasks = {
       {"horde-40-60-05-ungoro-felwood:arrive", 1, 3, 1418, 3.99, 44.78, A[1], "You come from: Revantusk Village in the Hinterlands, level ~49.\nGet there: fly from Revantusk Village to Kargath, by way of Hammerfall.\nWith you: Whiskey Slim's Lost Grog and Deliver to MacKinley for Booty Bay (Back to Booty Bay too, if you took it), Return to Fel'Zerul for Stonard, Sprinkle's Secret Ingredient for Gadgetzan. Hearthstone at Gadgetzan: you use it after the Searing Gorge. No flight path at Thorium Point yet.\nFirst: Gorrik (4.0, 44.8), the flight master in Kargath: first a round by air to Booty Bay and Stonard.", nil, nil, 48.78},
-      {"horde-40-60-05-ungoro-felwood:kargath", 1, 3, 1418, 3.99, 44.78, {{"Y", "Booty Bay"}}, "Town stop 1, Kargath (level ~48.8):\nGorrik (4.0, 44.8): fly to Booty Bay.", nil, nil, 48.78},
+      {"horde-40-60-05-ungoro-felwood:kargath", 1, 3, 1418, 3.99, 44.78, {{"Y", "Booty Bay"}}, "Gorrik (4.0, 44.8): fly to Booty Bay.", nil, nil, 48.78},
       {"h4060:stranglethorn-vale:t580", 1, 1, 1434, 27.14, 77.45, {{"T", 580}}, "Whiskey Slim (27.1, 77.5): turn in Whiskey Slim's Lost Grog.", nil, nil, 48.84},
       {"h4060:stranglethorn-vale:t580", 2, 1, 1434, 27.78, 77.07, {{"T", 2874}}, "\"Sea Wolf\" MacKinley (27.8, 77.1): turn in Deliver to MacKinley.", nil, nil, 48.84},
-      {"h4060:stranglethorn-vale:t580", 3, 3, 1434, 26.87, 77.1, {{"Y", "Stonard"}}, "Gringer (26.9, 77.1): fly to Stonard.", nil, nil, 48.84},
+      {"h4060:stranglethorn-vale:t580", 3, 1, 1434, 26.87, 77.1, {{"L", "Rogue:1411:Ian Strom:1434:26.82:77.15", 1}}, "", nil, nil, 48.84},
+      {"h4060:stranglethorn-vale:t580", 4, 3, 1434, 26.87, 77.1, {{"Y", "Stonard"}}, "Gringer (26.9, 77.1): fly to Stonard.", nil, nil, 48.84},
       {"horde-20-40:turnin-1118", 1, 1, 1434, 27.12, 77.21, {{"T", 1118}}, "Optional, with Back to Booty Bay, before you fly on:\nCrank Fizzlebub (27.1, 77.2): turn in Back to Booty Bay.", nil, nil, 48.84},
       {"h4060:swamp-of-sorrows:t1444", 1, 1, 1435, 47.93, 54.78, {{"T", 1444}}, "Fel'zerul (47.9, 54.8): turn in Return to Fel'Zerul. Leave The Temple of Atal'Hakkar, it is a dungeon quest.", nil, nil, 48.87},
-      {"h4060:swamp-of-sorrows:t1444", 2, 3, 1435, 46.07, 54.83, {{"Y", "Kargath"}}, "Breyk (46.1, 54.8): fly to Kargath. Ride south-west out of the Badlands through the pass at 1, 62.", nil, nil, 48.87},
+      {"h4060:swamp-of-sorrows:t1444", 2, 1, 1435, 46.07, 54.83, {{"L", "Hunter:987:Ogromm:1435:47.26:53.43;Shaman:986:Haromm:1435:48.19:57.94;Warlock:988:Kartosh:1435:48.65:55.64;Warrior:985:Malosh:1435:44.89:57.62", 1}}, "", nil, nil, 48.87},
+      {"h4060:swamp-of-sorrows:t1444", 3, 3, 1435, 46.07, 54.83, {{"Y", "Kargath"}}, "Breyk (46.1, 54.8): fly to Kargath. Ride south-west out of the Badlands through the pass at 1, 62.", nil, nil, 48.87},
       {"h4060:searing-gorge:a4449", 1, 1, 1427, 65.59, 62.17, {{"A", 4449}}, "Wooden Outhouse (65.6, 62.2): accept Caught!. Knock on the outhouse. It stands in the east of the gorge.", nil, nil, 48.87},
       {"h4060:searing-gorge:t4449", 1, 2, 1427, 66, 48, {{"C", 4449}}, "Caught!: 8 Dark Iron Geologists (43-44), 63-69, 33-62, and 15 Silk Cloth from any dwarf.", nil, nil, 48.91},
       {"h4060:searing-gorge:t4449", 2, 1, 1427, 65.59, 62.17, {{"T", 4449}}, "Wooden Outhouse (65.6, 62.2): turn in Caught!. Leave Ledger from Tanaris: its pieces lie in three other zones.", D[1], nil, 48.91},
@@ -148,7 +152,7 @@ NS.packs["horde-40-60-05-ungoro-felwood"] = function()
       {"h4060:un-goro-crater:a4504+dungeons:zulfarrak:turnin:2768", 1, 1, 1446, 52.5, 28.5, {{"T", 2768}}, "Turn in Divino-matic Rod to Chief Engineer Bilgewhizzle (Tanaris). Reward choices include Masons Fraternity Ring, Engineer's Guild Headpiece"},
       {"h4060:un-goro-crater:a4504+dungeons:zulfarrak:turnin:3527", 1, 1, 1446, 67, 22.4, {{"T", 3527}}, "Turn in The Prophecy of Mosh'aru to Yeh'kinya (Tanaris)"},
       {"h4060:un-goro-crater:a4504+dungeons:zulfarrak:turnin:2770", 1, 1, 1441, 78.1, 77.1, {{"T", 2770}}, "Turn in Gahz'rilla to Wizzle Brassbolts (Thousand Needles). Reward choices include Carrot on a Stick"},
-      {"h4060:un-goro-crater:a4289", 1, 1, 1449, 71.64, 75.96, {{"A", 4290}}, "Town stop 7, the camp at the south-east entrance (level ~49.7):\nTorwa Pathfinder (71.6, 76.0): accept The Fare of Lar'korwi.", nil, nil, 49.74},
+      {"h4060:un-goro-crater:a4289", 1, 1, 1449, 71.64, 75.96, {{"A", 4290}}, "Torwa Pathfinder (71.6, 76.0): accept The Fare of Lar'korwi.", nil, nil, 49.74},
       {"h4060:un-goro-crater:c4290", 1, 2, 1449, 68.7, 56.7, {{"C", 4290}, {"X", 49, 116749}}, "The Fare of Lar'korwi: take a piece from the carcass at 68.7, 56.7. Hunters there are 49-50. Leave at level 49.83 (about 40 kills on Ravasaur Hunters, 49-50). Spawn points: 19. Quest drops count toward the kills; skip it if you are already there.", nil, nil, 49.87},
       {"h4060:un-goro-crater:c4290", 2, 1, 1449, 63.02, 68.6, {{"A", 3844}}, "A Wrecked Raft (63.0, 68.6): accept It's a Secret to Everybody. A wrecked raft in the pond.", nil, nil, 49.87},
       {"h4060:un-goro-crater:c4290", 3, 1, 1449, 63.11, 69.06, {{"T", 3844}, {"A", 3845}}, "A Small Pack (63.1, 69.1): turn in It's a Secret to Everybody. Accept It's a Secret to Everybody. Under water next to it.", D[11], nil, 49.87},

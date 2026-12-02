@@ -64,28 +64,18 @@ function M.row()
     return r
 end
 
--- A counter: a box to the left of the row's words, the number to the right of them, a thin bar below. Made once, like rows.
+-- A counter, as the game's own quest tracker writes one: "- 3/8" to the left of the row's words. Made once, like rows.
 function M.newMeter(k)
     local m = CreateFrame("Frame", nil, UI.frame.child)
-    local track = m:CreateTexture(nil, "BORDER")
-    track:SetPoint("BOTTOMLEFT", 22, 2)
-    track:SetPoint("BOTTOMRIGHT", -4, 2)
-    track:SetHeight(4)
-    colour(track, 0.2, 0.16, 0.12, 1)
-    m.bar = m:CreateTexture(nil, "ARTWORK")
-    m.bar:SetPoint("BOTTOMLEFT", 22, 2)
-    m.bar:SetHeight(4)
-    m.box = m:CreateTexture(nil, "ARTWORK")
-    m.box:SetPoint("TOPLEFT", 3, -4)
-    m.box:SetSize(14, 14)
-    m.count = words(m, "RIGHT")
-    m.count:SetPoint("TOPRIGHT", -4, -3)
+    m.count = words(m, "LEFT")
+    m.count:SetPoint("TOPLEFT", 8, -3)
     UI.meters[k] = m
     return m
 end
 
 local function edge(f, at, to, wide)
     local t = f:CreateTexture(nil, "BORDER")
+    f.edges[#f.edges + 1] = t
     colour(t, 0.42, 0.33, 0.18, 1)
     t:SetPoint(at)
     t:SetPoint(to)
@@ -98,6 +88,7 @@ function M.window(name)
     f.back = f:CreateTexture(nil, "BACKGROUND")
     f.back:SetAllPoints()
     colour(f.back, 0.07, 0.05, 0.04, 1)
+    f.edges = {}
     edge(f, "TOPLEFT", "TOPRIGHT", true)
     edge(f, "BOTTOMLEFT", "BOTTOMRIGHT", true)
     edge(f, "TOPLEFT", "BOTTOMLEFT")
@@ -118,25 +109,35 @@ local function tracker()
     -- Saved by us: the client's own memory of moved frames would fight it.
     call(f, "SetDontSavePosition", true)
 
-    local head = CreateFrame("Frame", nil, f)
+    -- The header, as the game's own quest tracker has one: a title, a thin line under it, and a button at its right end,
+    -- which is the menu here. A click on it folds the rows away, dragging moves the window.
+    local head = CreateFrame("Button", nil, f)
     head:SetPoint("TOPLEFT")
     head:SetPoint("TOPRIGHT")
-    local back = head:CreateTexture(nil, "BACKGROUND")
-    back:SetAllPoints()
-    colour(back, 0.36, 0.08, 0.08, 0.9)
+    local line = head:CreateTexture(nil, "ARTWORK")
+    line:SetPoint("BOTTOMLEFT", 8, 0)
+    line:SetPoint("BOTTOMRIGHT", -8, 0)
+    line:SetHeight(1)
+    colour(line, 0.62, 0.5, 0.2, 0.7)
+    head:SetScript("OnClick", run("fold"))
     call(head, "RegisterForDrag", "LeftButton")
     head:SetScript("OnDragStart", run("dragStart"))
     head:SetScript("OnDragStop", run("dragStop"))
     f.head = head
     f.title = words(head)
     f.title:SetPoint("TOPLEFT", 10, -6)
-    call(f.title, "SetTextColor", 1, 0.91, 0.64)
+    call(f.title, "SetTextColor", 1, 0.82, 0)
     f.step = words(head)
     f.step:SetPoint("TOPLEFT", f.title, "BOTTOMLEFT", 0, -2)
-    call(f.step, "SetTextColor", 0.77, 0.71, 0.59)
-    local x = button(head, "x", "hide", "Hide the guide. /fg or the minimap button brings it back.")
-    x:SetSize(24, 20)
-    x:SetPoint("TOPRIGHT", -8, -5)
+    call(f.step, "SetTextColor", 0.7, 0.7, 0.7)
+    local gear = button(head, nil, "page", "Menu: guides, options and help.", "menu")
+    gear:SetSize(18, 18)
+    gear:SetPoint("TOPRIGHT", -8, -5)
+    f.gear = gear
+    local cog = gear:CreateTexture(nil, "ARTWORK")
+    cog:SetAllPoints()
+    cog:SetTexture("Interface\\AddOns\\ForeverGuide\\media\\gear")
+    call(cog, "SetVertexColor", 1, 0.82, 0)
 
     local body = CreateFrame("ScrollFrame", nil, f)
     f.body, f.child = body, CreateFrame("Frame", nil, body)
@@ -151,14 +152,14 @@ local function tracker()
     more:Hide()
     f.more = more
 
-    -- Five buttons over the whole width, whatever it is.
-    local bar = {
-        button(f, "Back", "undo", "Takes the last change back."),
-        button(f, "Done", "done", "Ticks this task by hand."),
-        button(f, "Skip", "skip", "Leaves this task for later. It waits under Behind you."),
-        button(f, "List", "page", "The whole guide, step by step.", "steps"),
-        (button(f, "Menu", "page", "Guides, options and help.", "menu")),
-    }
+    -- Five words over the whole width, whatever it is. They have a back only when the window has one.
+    local bar = {}
+    for k, b in ipairs({ { "Back", "undo", "Takes the last change back." }, { "Done", "done", "Ticks this task by hand." },
+        { "Skip", "skip", "Leaves this task for later. It waits under Behind you." }, { "List", "page", "The whole guide, step by step.", "steps" },
+        { "Hide", "hide", "Hide the guide. /fg or the minimap button brings it back." } }) do
+        local one, back = button(f, b[1], b[2], b[3], b[4])
+        one.back, bar[k] = back, one
+    end
     f.bar = bar
 
     local grip = CreateFrame("Button", nil, f)
@@ -227,6 +228,8 @@ function M.dragStop()
 end
 function M.sizeStart()
     local f = UI.frame
+    UI.sizing = true
+    f:SetSize(UI.size())
     f:SetScript("OnSizeChanged", run("sized"))
     call(f, "StartSizing", "BOTTOMRIGHT")
 end
@@ -239,11 +242,18 @@ function M.sized()
 end
 function M.sizeStop()
     local f = UI.frame
+    UI.sizing = nil
     call(f, "StopMovingOrSizing")
     f:SetScript("OnSizeChanged", nil)
     M.sized()
     M.save(f, "at")
     f:SetSize(UI.size())
+end
+
+-- A click on the header: only the header stays, or everything is back.
+function M.fold()
+    NS.char.tracker.fold = not NS.char.tracker.fold or nil
+    UI.refresh()
 end
 
 -- Fades in a fight, when the player wants that. The client may say a moment after the event that this is one.
@@ -276,8 +286,16 @@ function M.apply()
         frame:ClearAllPoints()
         frame:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 20, -150)
     end
-    call(frame.back, "SetAlpha", num(db.opacity, 0, 1, 0.9))
-    call(frame, "EnableMouse", free)
+    -- Without a background it is no window: words on the screen, as the game's quest tracker, and what is between
+    -- them belongs to the game (a click there goes through).
+    local opacity = num(db.opacity, 0, 1, 0)
+    call(frame.back, "SetAlpha", opacity)
+    for _, e in ipairs(frame.edges) do call(e, "SetAlpha", opacity) end
+    for _, b in ipairs(frame.bar) do
+        call(b.back, "SetAlpha", opacity > 0 and 1 or 0)
+        call(b.text, "SetTextColor", opacity > 0 and 0.95 or 0.7, opacity > 0 and 0.92 or 0.7, opacity > 0 and 0.84 or 0.7)
+    end
+    call(frame, "EnableMouse", free and opacity > 0)
     call(frame.head, "EnableMouse", free);
     (free and frame.grip.Show or frame.grip.Hide)(frame.grip)
     fading(db.fade == true and UI.shown == true)

@@ -46,7 +46,8 @@ function pages.menu()
         { "Behind you", "page", "behind", "What you skipped." },
         { "Put off until later", "page", "later", "What was too hard, and when it comes back." },
         { "What to do at this person?", "here", nil, "Talk to somebody first." },
-        { "Show the nearest task", "next" },
+        { "Show the nearest task", "next", nil, "Of all that can be done now in this step." },
+        { "Why this task? (chat)", "command", "why" },
         { "Arrow: " .. onOff(db.arrow), "arrow" },
         { "Mark NPCs: " .. onOff(db.marks ~= false), "marks", nil, "A small marker over the people and monsters of the step. Where the game draws a nameplate, not in dungeons." },
         NS.Marks and NS.Marks.plates() ~= nil and { "Friendly nameplates: " .. onOff(NS.Marks.plates()), "plates", not NS.Marks.plates(), "The game's setting. The markers over people need it." }
@@ -54,7 +55,7 @@ function pages.menu()
         { UI.arrowFree and "Drag the arrow, then click here" or "Move the arrow", "movearrow" },
         { "Lock the window: " .. (db.lock and "yes" or "no"), "lock", nil, "Locked, it cannot be moved or resized." },
         { "Window size: " .. percent(db.scale, 1), "scale" },
-        { "Background: " .. percent(db.opacity, 0.9), "opacity" },
+        { "Background: " .. percent(db.opacity, 0), "opacity", nil, "0%: no window behind the words." },
         { "Fade in a fight: " .. onOff(db.fade == true), "fade" },
         { "Put new ranks on my action bars: " .. onOff(db.ranks ~= false), "ranks", nil, "At a trainer, a higher rank takes the place of the old one." },
         { "Minimap button: " .. (db.minimap.hide == true and "hidden" or "shown"), "minimap", nil, "/fg shows and hides the window too." },
@@ -295,6 +296,7 @@ function does.next()
     open()
     NS.db.arrow = true
     if NS.Planner then NS.Planner.start() end
+    if ready(NS.Planner) then NS.Planner.nearest() end
     if NS.Arrow then NS.Arrow.show() end
     close()
 end
@@ -369,8 +371,8 @@ function does.scale()
     UI.apply()
 end
 function does.opacity()
-    local to = math.floor(num(NS.db.opacity, 0, 1, 0.9) * 10 + 0.5) - 2
-    NS.db.opacity = to < 0 and 1 or to / 10
+    local to = math.floor(num(NS.db.opacity, 0, 1, 0) * 10 + 0.5) + 2
+    NS.db.opacity = to > 10 and 0 or to / 10
     UI.apply()
 end
 function does.fade()

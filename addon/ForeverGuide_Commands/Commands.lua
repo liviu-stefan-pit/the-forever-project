@@ -128,7 +128,7 @@ add("skip", function()
     showCurrent()
 end, "leave the current task behind")
 
-for _, c in ipairs({ { "next", "the nearest task that can be done now, and the arrow to it" }, { "list", "the stops of this step" },
+for _, c in ipairs({ { "next", "the nearest task that can be done now, and the arrow to it" }, { "list", "the stops of this step" }, { "why", "why the guide shows this task: every task of the step, its order and distance" },
     { "behind", "what you skipped or put off" }, { "go", "<number of /fg behind>: catch up, starting there" },
     { "stop", "end the catch-up" }, { "here", "what to do at whoever you talk to" } }) do
     add(c[1], function(rest)

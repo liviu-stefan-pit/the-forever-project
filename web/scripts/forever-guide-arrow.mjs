@@ -8,6 +8,7 @@
  * and, in colour, for the window:
  *   addon/ForeverGuide/media/grip.tga     the corner that resizes it (16×16)
  *   addon/ForeverGuide/media/box.tga      an empty check box (16×16)
+ *   addon/ForeverGuide/media/gear.tga     the menu button of the tracker's header (32×32, white: tinted in game)
  *
  * The addon tints it with SetVertexColor and turns it with Texture:SetRotation. Deterministic output: the
  * same bytes on every run, so the file only changes when this script does.
@@ -147,6 +148,16 @@ function box(x, y) {
   return d > 0.46 ? null : d > 0.36 ? BRONZE : DARK;
 }
 
+/** A cog wheel: eight teeth around a ring. */
+function gear(x, y) {
+  const dx = x - 0.5;
+  const dy = y - 0.5;
+  const r = Math.hypot(dx, dy);
+  const turn = ((Math.atan2(dy, dx) / (Math.PI * 2)) * 8 + 8) % 1;
+  const outer = turn < 0.5 ? 0.47 : 0.36;
+  return r <= outer && r >= 0.15 ? [255, 255, 255] : null;
+}
+
 function main() {
   for (const [name, shape] of [["arrow", INNER], ["here", CHECK], ["mark", MARK]]) {
     const out = join(repo, `addon/ForeverGuide/media/${name}.tga`);
@@ -154,7 +165,7 @@ function main() {
     writeFileSync(out, render(shape));
     console.log(`[arrow] wrote ${out}`);
   }
-  for (const [name, paint, size] of [["grip", grip, 16], ["box", box, 16]]) {
+  for (const [name, paint, size] of [["grip", grip, 16], ["box", box, 16], ["gear", gear, 32]]) {
     const out = join(repo, `addon/ForeverGuide/media/${name}.tga`);
     writeFileSync(out, picture(paint, size));
     console.log(`[arrow] wrote ${out}`);

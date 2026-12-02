@@ -276,6 +276,12 @@ function M.go(x)
     return true
 end
 
+-- The nearest task of the step that can be done now, whatever the order they are written in. It stays until it is done.
+function M.nearest()
+    act(nil, function() L.near = true end)
+    L.near = nil
+end
+
 -- Leaves what is on show behind; in a catch-up its whole quest, for this catch-up.
 function M.skip()
     local G, _, next, _, _, _, _, at = ready()
@@ -383,9 +389,34 @@ local function say(always)
     if why ~= "catchup" and n > 1 then NS.msg("  " .. n .. " stops of this step can be done now; this one is the nearest.") end
 end
 
+-- Why this task: every task of the step, what it waits for, how its order is decided and how far it is.
+local function why()
+    local G, _, _, first, last = ready()
+    local _, _, _, _, _, _, _, order = L.at()
+    local north, west, instance = State.position()
+    for i = first, G and last or 0 do
+        local t, st, x = M.row(i)
+        local yards = Geo.distance(north, west, instance, t[T.MAP], t[T.X], t[T.Y])
+        local how = order[i - first + 1]
+        NS.msg(("  %d. %s%s, %s, %s: %s"):format(t[IDX],
+            ({ now = "shown now", can = "can be done now", na = "not needed", passed = "no longer needed", blocked = "needs a quest first", open = "waits its turn" })[st] or st,
+            st == "later" and " (level " .. x .. ")" or st == "blocked" and " (" .. questName(x) .. ")" or "",
+            how == 0 and "nearest first" or how == 3 and "written order (town)" or how == 2 and "after the one before" or "keeps its place",
+            yards and ("%d yd"):format(yards) or "distance unknown", L.name(t)))
+    end
+    if L.pick then NS.msg("  You picked a task or asked for the nearest: until it is done the order is free.") end
+end
+
 local commands = {}
 
-function commands.next() say(true) end
+function commands.next()
+    M.nearest()
+    say(true)
+end
+function commands.why()
+    say(true)
+    why()
+end
 
 function commands.behind(rest)
     local rows, all = M.behind(tonumber(rest) or 10)

@@ -13,8 +13,8 @@ command
 name
 start
 NS.
-State.
  and 
+State.
 route
 return
 rest
@@ -28,6 +28,7 @@ elseif
  level
 :lower()
 planned(
+guide
  current task
 reconfigure()
 char.
@@ -48,6 +49,7 @@ the
 : install 
 behind
 data.
+order
 for 
 .")
  skipped
@@ -55,180 +57,181 @@ for
 and
 not 
  is 
+task
 `
 `!NS=`(NS
-`C`-`*sText`/loadstring`/`V`-compiling `#`'
+`D`-`*sText`.loadstring`.`X`-compiling `#`'
 `!P,State=`-Progress,`-State
 `!T=`-Route.T
-`!`*s,order={},{}
-`!`" add(`+,fn,`I)
-`)`*s[`+]`Jn order[#order+1]=`+ `'
-`*s[`+]={fn=fn,`I=`I}
+`!`*s,`R={},{}
+`!`" add(`+,fn,`J)
+`)`*s[`+]`Kn `R[#`R+1]=`+ `'
+`*s[`+]={fn=fn,`J=`J}
 `'
 `!`" showHelp()
-`$"version`3`-addonVersion()..". `G:")
-`Q_,`+`Eorder)do
+`$"version`3`-addonVersion()..". `H:")
+`S_,`+`F`R)do
 `!c=`*s[`+]
-`Cc.`I`&n `$" `K`3`+ .." -`3c.`I)`'
+`Dc.`J`&n `$" `L`3`+ .." -`3c.`J)`'
 `'
 `'
-`4`I",showHelp,"this list")
-`" `-`G.list()
-`!out={{"/fg","shows`/hides`& `6"}}
-`Q_,`+`Eorder)do
+`4`J",showHelp,"this list")
+`" `-`H.list()
+`!out={{"/fg","shows`.hides`& `6"}}
+`S_,`+`F`R)do
 `!c=`*s[`+]
-`Cc.`I`&n out[#out+1]={"/fg`3`+,c.`I}`'
+`Dc.`J`&n out[#out+1]={"/fg`3`+,c.`J}`'
 `'
 `1 out
 `'
 `!`" `6(`8)
-`!`Jre=`-UI`/`-UI.began
+`!`Kre=`-UI`.`-UI.began
 `-openUI(true)
-`)`-UI `#`$"`J `6`F`N`(`5`( `6 in`&`7`'
-if`&re`D`V`-UI.shown`D`8~="toggle"`Jn `-UI.act(`8)`'
+`)`-UI `#`$"`K `6`G`O`(`5`( `6 in`&`7`'
+if`&re`E`X`-UI.shown`E`8~="toggle"`Kn `-UI.act(`8)`'
 `'
-`" `-`G.run(input)
-`!text=type(input)=="string"`U input or""
+`" `-`H.run(input)
+`!text=type(input)=="string"`W input or""
 `!`+,`2=text:match("^%s*(%S*)%s*(.-)%s*$")
 `+=(`+ or"")`;
 `!c=`*s[`+]
-`C`+==""`#`6("toggle")`'
+`D`+==""`#`6("toggle")`'
 `)c`&n
-`$"unknown `* '".. `+ .."'`R
+`$"unknown `* '".. `+ .."'`T
 `1 showHelp()
 `'
 c.fn(`2 or"")
 `'
 `!`" `%(always)
-`C`-UI`/`-UI.shown`/always~=true `#`'
+`D`-UI`.`-UI.shown`.always~=true `#`'
 `!`0,t=P.`0(),P.current()
 `!id,why=P.loading()
-`!s=`-`.suggestion()
-`C`-`.off`/s`&n
+`!s=`-`/suggestion()
+`D`-`/off`.s`&n
 `$s.text)
 `1
-`9`-`.off`&n
-`$`-`.off=="none"`U"`Jre`Wno `0 for`& Alliance yet."
-or"`J `0 `'s at`:`3`-`Ptop .."`T`3P.h`UoffURL()..".`K guide to choose one of`& guides here`R
+`9`-`/off`&n
+`$`-`/off=="none"`W"`Kre`Yno `0 for`& Alliance yet."
+or"`K `0 `'s at`:`3`-`Qtop .."`V`3P.h`WoffURL()..".`L `= to choose one of`& `=s here`T
 `1
-else`)`@`&n
-`$"waiting for`& quest log`R
+else`)`A`&n
+`$"waiting for`& quest log`T
 `9id`&n
-`.showTask=true
-`$"loading`3`-`Ppacks[id][1]..(why `U" when`& fight`Wover."or"`R)
+`/showTask=true
+`$"loading`3`-`Qpacks[id][1]..(why `W" when`& fight`Yover."or"`T)
 `1
-`9P.isWaiting()`Jn
-`$`0`M`Wfinished, but`& next guide`W`Vloaded. Type /reload`R
+`9P.isWaiting()`Kn
+`$`0`N`Yfinished, but`& next `=`Y`Xloaded. Type /reload`T
 else`)`0`&n
-`$"no `0 `Qthis character (Horde only). Choose a `,ing zone with`K `, <zone>`R
+`$"no `0 `Sthis character (Horde only). Choose a `,ing zone with`L `, <zone>`T
 `9t`&n
-`$`0`M:`3t[T.TEXT])
-`9P.finished()`Jn
-`!`B=`-`Ppacks[`0.id]
-`$"`J `0 to`: "..(`B`/`B[3]or"?").."`Wfinished`T`3P.h`UoffURL())
+`$`0`N:`3t[T.TEXT])
+`9P.finished()`Kn
+`!`C=`-`Qpacks[`0.id]
+`$"`K `0 to`: "..(`C`.`C[3]or"?").."`Yfinished`V`3P.h`WoffURL())
 else
-`$"everything left in`3`0`M needs a quest you`S`R
+`$"everything left in`3`0`N needs a quest you`U`T
 `'
-`!n=`0 `U#P.`O()or 0
-`Cn>0`&n `$n .."`S `O you`R`'
-`Cs`&n `$"`Jre`Wa suggestion:`K suggest`R`'
+`!n=`0 `W#P.`P()or 0
+`Dn>0`&n `$n .."`U `P you`T`'
+`Ds`&n `$"`Kre`Ya suggestion:`L suggest`T`'
 `'
-`-`G.status=`%
+`-`H.status=`%
 `!`" `<`+,`2)
-`!L=`-`A
-`)L`D`VL.`,ed`D`V`@ or(`+=="undo"`U `VL.change)`#false `'
+`!L=`-`B
+`)L`E`XL.`,ed`E`X`A or(`+=="undo"`W `XL.change)`#false `'
 L.`*(`+,`2)
 `1 true
 `'
-`4menu",`"()`6("menu")`',"guides`/options")
-`4reset",`"()`6("reset")`',"`6, arrow`/minimap button back in`&ir places")
-`4status",`"()`%(true)`',"`J`=")
+`4menu",`"()`6("menu")`',"`=s`.options")
+`4reset",`"()`6("reset")`',"`6, arrow`.minimap button back in`&ir places")
+`4status",`"()`%(true)`',"`K`>")
 `4done",`"()
-`C`<"done")`#`'
+`D`<"done")`#`'
 `!t=P.current()
-`Ct`&n
-`.`BDone={task=t,cursor=`-`?cursor}
+`Dt`&n
+`/`CDone={`Z=t,cursor=`-`@cursor}
 P.tick(t,true)
 `'
 `%()
-`',"tick`&`= by h`U")
+`',"tick`&`> by h`W")
 `4undo",`"()
-`C`<"undo")`#`'
-`!`B=`.`BDone
-`)`B `#`$"nothing to undo`R`'
-P.undo(`B.task,`B.cursor)
-`.`BDone=nil
+`D`<"undo")`#`'
+`!`C=`/`CDone
+`)`C `#`$"nothing to undo`T`'
+P.undo(`C.`Z,`C.cursor)
+`/`CDone=nil
 `%()
-`',"take back`& `B`K done")
+`',"take back`& `C`L done")
 `4skip",`"()
-`C`<"skip")`#`'
+`D`<"skip")`#`'
 P.skip()
 `%()
-`',"leave`&`= `O")
-`Q_,c`E{{"next","`J nea`2 task that can be done now, `U`& arrow to it"},{"list","`J stops of this step"},
-{"`O","what you`S`Dput off"},{"go","<number of`K `O>: catch up, `,ing`&re"},
+`',"leave`&`> `P")
+`S_,c`F{{"next","`K nea`2 `Z that can be done now, `W`& arrow to it"},{"list","`K stops of this step"},{"why","why`& `= shows this `Z: every `Z of`& step, its `R`.distance"},
+{"`P","what you`U`Eput off"},{"go","<number of`L `P>: catch up, `,ing`&re"},
 {"stop","`'`& catch-up"},{"here","what to do at whoever you talk to"}})do
 add(c[1],`"(`2)
-`)`@ `#`%()`'
-`)`-`A`&n `-Loader.part("`A")`'
-`C`-`A`&n `-`A.`,()`'
-`)`<c[1],`2)`Jn `$"a part`F (`( planner)`N`(`5it in`&`7`'
+`)`A `#`%()`'
+`)`-`B`&n `-Loader.part("`B")`'
+`D`-`B`&n `-`B.`,()`'
+`)`<c[1],`2)`Kn `$"a part`G (`( planner)`O`(`5it in`&`7`'
 `',c[2])
 `'
-`!`" `>
-`C`@`&n
+`!`" `?
+`D`A`&n
 P.configure()
-`-`.guide,`-`.before,`-`.o`Jrs=nil,nil,nil
+`-`/`=,`-`/before,`-`/o`Krs=nil,nil,nil
 P.recompute(true)
 `'
 `'
 `!`" `,Named(`8)
-`Qid`L`-data`/`-`Pchains or{})do
-`C`8~=""`U id:sub(1,#`8)==`8 `#id `'
+`Sid`M`-data`.`-`Qchains or{})do
+`D`8~=""`W id:sub(1,#`8)==`8 `#id `'
 `'
 `1 nil
 `'
 `4`,",`"(`2)
 `!`8=`2`;
 `!id=`,Named(`8)
-`C`8=="auto"`Jn
-`-`?`,,`-`?detected,`-`?sure=nil,nil,nil
+`D`8=="auto"`Kn
+`-`@`,,`-`@detected,`-`@sure=nil,nil,nil
 `!S=`-Suggest
-`C`@`/`-`Pmarkers`/S.`,`&n `-`?detected=(S.`,((S.evidence())))`'
+`D`A`.`-`Qmarkers`.S.`,`&n `-`@detected=(S.`,((S.evidence())))`'
 `9id`&n
-`-`?`,=id
+`-`@`,=id
 else
 `!`+s={}
-`Q`,`L`-data`/`-`Pchains or{})do `+s[#`+s+1]=`,:match("^%a+")`'
+`S`,`M`-data`.`-`Qchains or{})do `+s[#`+s+1]=`,:match("^%a+")`'
 table.sort(`+s)
-`1 `$"/fg `,`3table.concat(`+s,"|").."|auto. To `, at a`::`K`: 8`R
+`1 `$"/fg `,`3table.concat(`+s,"|").."|auto. To `, at a`::`L`: 8`T
 `'
-`>
+`?
 `%()
-`',"your `,ing zone: durotar, mulgore, tirisfal, zephras`Dauto")
+`',"your `,ing zone: durotar, mulgore, tirisfal, zephras`Eauto")
 `4level",`"(`2)
 `!wanted=tonumber(`2)
-`)wanted `#`$"/fg`: <level>, `Qexample`K`: 8`R`'
+`)wanted `#`$"/fg`: <level>, `Sexample`L`: 8`T`'
 P.`,(wanted)
 `%()
 `',"`, at a`:")
-`4`H",`"(`2)
+`4`I",`"(`2)
 `!`8=`2`;
-`C`8~="on"`U `8~="off"`Jn
-`1 `$"dungeon steps are "..(`-`?`H `U"on"or"off")..".`K `H on|off`R
+`D`8~="on"`W `8~="off"`Kn
+`1 `$"dungeon steps are "..(`-`@`I `W"on"or"off")..".`L `I on|off`T
 `'
-`-`?`H=`8=="on"
-`>
+`-`@`I=`8=="on"
+`?
 `%()
-`',"on`Doff: dungeon quests in`& `0")
-`Q`+,`I`L{suggest="what to play next; yes`Dno answers",guide="choose a guide by `+`Dnumber"})do
+`',"on`Eoff: dungeon quests in`& `0")
+`S`+,`J`M{suggest="what to play next; yes`Eno answers",`=="choose a `= by `+`Enumber"})do
 add(`+,`"(`2)
-`)`-Suggest.`* `#`$"a part`F (`( suggestions)`N`(`5it in`&`7`'
-`C`-`.ask("`*",`+,`2`;)`Jn `%()`'
-`',`I)
+`)`-Suggest.`* `#`$"a part`G (`( suggestions)`O`(`5it in`&`7`'
+`D`-`/ask("`*",`+,`2`;)`Kn `%()`'
+`',`J)
 `'
 `4perf",`"(`2)
 `)`-Perf`&n `-Loader.part("Perf")`'
-`C`-Perf`&n `-Perf.`*(`2`;)`'
-`',"memory`/loaded guides; on`Doff: also times")
+`D`-Perf`&n `-Perf.`*(`2`;)`'
+`',"memory`.loaded `=s; on`Eoff: also times")
 ]==]

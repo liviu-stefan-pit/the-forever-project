@@ -14,7 +14,7 @@ NS.packs["silverpine-11-15"] = function()
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n1938a421t421a422t422a423t423a424t424t481a482 n2121a477t478a481t482a479t479 n1952a428a437t449a3221t437a438t439a440 n1937t445a447t3221t429a430a1359t91920a91921 n6389a6321 n2226t6321a6323 n1950t428a429t435a449a425t425 n1978a435 n1951t430a91920t91921 o1593t438a439 o1627t477a478 n4556t6323a6322 n4551t6322 n7683a97891 n11044t97891 n2055t447 n5204t1359a1358 n266484a92421 n2425a5725 n1499t440 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
-    mobs = " bp:1d5 bx:1d1,1,4d,83w 1yxc:3j,95,1p,km,4f,lt,3,1 c5:1j3 bt:1ir br:1df,3 bs:1is cf:1de,2,1,g,87f,1,51zu db:1h4,2,1 ",
+    mobs = " bp:1d5 bx:;1d1,1,4d,83w 1yxc:;3j,95,1p,km,4f,lt,3,1 c5:;1j3 bt:;1ir br:;1df,3 bs:;1is cf:;1de,2,1,g,87f,1,51zu db:;1h4,2,1 ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["silverpine-11-15:arrive"] = {flags = "A"},
@@ -86,6 +86,7 @@ NS.packs["silverpine-11-15"] = function()
       {"silverpine-11-15:accept-1358", 2, 1, 1458, 46.6, 74.1, {{"T", 97891}}, "Alessandro Luca (58.6, 54.7): accept Prompt Potion Runner. It is timed, so run straight to Doctor Martin Felben in the Apothecarium (46.6, 74.1) and turn it in.", D[1], nil, 15.14},
       {"silverpine-11-15:accept-1358", 3, 1, 1458, 48.8, 69.3, {{"T", 447}}, "Master Apothecary Faranell (48.8, 69.3): turn in A Recipe For Death. Leave the next one, its journal is inside Pyrewood.", nil, nil, 15.14},
       {"silverpine-11-15:accept-1358", 4, 1, 1458, 50.1, 68, {{"T", 1359}, {"A", 1358}}, "Apothecary Zinge (50.1, 68.0): turn in Zinge's Delivery, accept Sample for Helbrim. Carry it to Apothecary Helbrim at the Crossroads.", nil, nil, 15.14},
+      {"silverpine-11-15:accept-1358", 5, 1, 1458, 50.1, 68, {{"L", "Mage:4566:Kaelystia Hatebringer:1458:85.02:14.02;Paladin:260093:Garen Largo:1458:47.53:14.99;Priest:4608:Father Lazarus:1458:47.57:18.9;Rogue:4582:Carolyn Ward:1458:83.86:72.07;Warlock:4563:Kaal Soulreaper:1458:86.21:15.93;Warrior:4595:Baltus Fowler:1458:47.4:17.29", 1}}, "", nil, nil, 15.14},
       {"silverpine-11-15:accept-1358+dungeons:forever:ruins-of-lordaeron:accept:92421+Undead", 1, 1, 1458, 58.08, 89.51, {{"A", 92421}}, "[Forever] Accept Light's Justice `92421` from Morbin Lightbane (Undercity): Collect 25 Intact Limbs within The Ruins of Lordaeron for Morbin Lightbane in the Undercity.", nil, F[1]},
       {"silverpine-11-15:w2-451-3", 1, 1, nil, nil, nil, {{"L"}}, "Still in the Undercity: train your level 14 spells (and 12, if you skipped them), repair and sell. The Barrens have no class trainers until Orgrimmar or Thunder Bluff.", nil, nil, 15.14},
       {"silverpine-11-15:w2-451-3+dungeons:ragefire-chasm:accept:5725+Undead", 1, 1, 1458, 56.2, 92.2, {{"A", 5725}}, "Accept The Power to Destroy... from Varimathras in Undercity (level 9+, quest level 16). Bring Spells of Shadow and Incantations from the Nether out of Ragefire Chasm.", nil, F[1]},

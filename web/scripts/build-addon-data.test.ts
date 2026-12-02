@@ -488,8 +488,9 @@ describe("Lua output", () => {
       questMeta(3, { objectives: { objects: [{ id: 5 }] } } as never, items),
     ];
     expect(mobsOf(pack, [questMeta(1, { objectives: { creatures: [{ id: 3281 }, { id: 3124 }] } } as never)])).toBe(" 1:2es,4d ");
-    // Eight a looted item, each once; a quest only taken here and one without monsters have none.
-    expect(mobsOf(pack, meta)).toBe(" 1:7,1,1,1,1,1,1,1 ");
+    // Who is killed, then eight a looted item, each once; a quest only taken here and one without monsters have none.
+    expect(mobsOf(pack, meta)).toBe(" 1:7;7,1,1,1,1,1,1,1 ");
+    expect(mobsOf(pack, [questMeta(1, { objectives: { items: [{ id: 50 }] } } as never, { 50: { id: 50, npcDrops: [40, 38] } })])).toBe(" 1:;12,2 ");
     expect(mobsOf(pack, [])).toBeUndefined();
   });
 

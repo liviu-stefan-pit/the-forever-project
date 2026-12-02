@@ -805,7 +805,12 @@ do
         for _, f in ipairs(frames) do if f.scripts.OnUpdate then return f.scripts.OnUpdate, f end end
     end
     local _, _, _, _, _, cands = L.at()
-    check(L.current() ~= nil and cands >= 5, "a town stop with " .. cands .. " stops to choose from")
+    check(L.current() ~= nil and cands == 1, "a town stop: its people one after the other (" .. cands .. " to choose from)")
+    -- Asked for the nearest, every look compares all of them: that is what the ticks below cost.
+    L.nearest()
+    wait(1)
+    _, _, _, _, _, cands = L.at()
+    check(L.current() ~= nil and cands >= 5, "asked for the nearest: " .. cands .. " stops to choose from")
     local updates = 0
     for _, f in ipairs(frames) do if f.scripts.OnUpdate then updates = updates + 1 end end
     check(updates == 1 and timers == 0, "one OnUpdate, the arrow's, and no timer")

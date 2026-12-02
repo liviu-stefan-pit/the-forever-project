@@ -782,13 +782,13 @@ const WALKER_RACE: Record<string, string> = { orc: "Orc", tauren: "Tauren", unde
 const WALKER_CLASS = "Warrior";
 
 /** The step as one character plays it: without the actions of quests they can't take. Undefined when they skip it. */
-export function stepForWalker(step: Step, race: string, quests: SimTables["quests"], start?: string): Step | undefined {
+export function stepForWalker(step: Step, race: string, quests: SimTables["quests"], start?: string, cls: string = WALKER_CLASS): Step | undefined {
   if (step.tags?.optional) return undefined;
-  if (step.classes?.length && !step.classes.includes(WALKER_CLASS)) return undefined;
+  if (step.classes?.length && !(step.classes as readonly string[]).includes(cls)) return undefined;
   if (step.filter?.any.length) {
     const ok = step.filter.any.some((group) =>
       group.every((t) => {
-        const hit = (t.race === undefined || t.race === race) && (t.cls === undefined || t.cls === WALKER_CLASS) && (t.start === undefined || start === undefined || t.start === start);
+        const hit = (t.race === undefined || t.race === race) && (t.cls === undefined || t.cls === cls) && (t.start === undefined || start === undefined || t.start === start);
         return t.not ? !hit : hit;
       }),
     );
@@ -796,7 +796,7 @@ export function stepForWalker(step: Step, race: string, quests: SimTables["quest
   }
   const locked = (id: number) => {
     const q = quests.get(id);
-    return maskExcludes(q?.races, RACE_MASK[race]) || maskExcludes(q?.classes, CLASS_MASK[WALKER_CLASS]);
+    return maskExcludes(q?.races, RACE_MASK[race]) || maskExcludes(q?.classes, CLASS_MASK[cls]);
   };
   const actions = step.actions.filter((a) => !("questId" in a && typeof a.questId === "number" && locked(a.questId)));
   return actions.length === step.actions.length ? step : { ...step, actions };
@@ -872,7 +872,7 @@ export function simulateGuides(
   guidesIn: readonly Guide[],
   tables: SimTables,
   now = new Date().toISOString(),
-  live?: { xpMods?: XpMods; xpRested?: number; dungeons?: boolean },
+  live?: { xpMods?: XpMods; xpRested?: number; dungeons?: boolean; /** Walk the chains as this class (default: Warrior). */ walkerClass?: string },
 ): SimulateGuidesResult {
   const guides = new Map(guidesIn.filter((g) => g.subgroup !== "Dungeons").map((g) => [g.slug, g]));
   const chainWalks: { chain: LevelingChain; mode: RouteStyle; walk: WalkResult; everyone: WalkResult }[] = [];
@@ -892,7 +892,7 @@ export function simulateGuides(
       const race = WALKER_RACE[chain.id];
       const own = race
         ? items.flatMap((it) => {
-            const step = stepForWalker(it.step, race, tables.quests, chain.packs[0]);
+            const step = stepForWalker(it.step, race, tables.quests, chain.packs[0], live?.walkerClass);
             return step ? [{ ...it, step }] : [];
           })
         : items;

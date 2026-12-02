@@ -23,7 +23,7 @@ NS.packs["mulgore-1-12"] = function()
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n2980a747t747a750a3091a3092a3093a3094t750a780t780 n2981a752t753a755t757t781a763a96659 n2991t752a753 n3059t3091 n3061t3092 n3062t3093 n3060t3094 n2982t755a757a95805 o660739t95805 n3209a3376t3376 n5888a1519t1519a1520t1521 n5891t1520a1521 n6775a1656 n265810t96659a96605t96605a96661a97931 n2993t763a745a767t745a746t99101a99080t746t99080a99082 n6747t1656 n3054t767a771t771a772 n2985a743t743 n2947a761t761 n3055a766t766 n3065a96130t96130 n277182a99411t99411 n3222a99079t99081a99101 n3067t96661 n2948a748t748a754t754a756t756a758t758a759t759a760t760 n3063a99108t99108 n275789t99079a99081 n2988a749t751a764a765t764t765t98424a98427t98427 o2908t749a751 n2984t772a773 n272203a98430 n5939t97931 n205729a76156t76156a76160t76160a76240t76240 n3233a833t833 n2994t773a775 n3052a861 n3057t775t98430a776t99082t776 n3441t861a860 n2987a744t744 n5769a886 n11833a5723a5722 n3050a768t768a769t769 n269068a97485t97485 n3338t860 n3448t886 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
-    mobs = " kr:2a3 ku:2a9 l1:2a0,1 lo:2a2,c 2ls:6lm 24h0:89t ks:2a3,1,1,1,1,1,30,4w,1,1,5ops la:2a4,1,1,1,1,9,1,1,1s,x,5ouq lf:9gi kp:29x,1,1 24pf:5xuq l0:2a7,24 l5:2ah,1,1 kn:2aa,1 226a:5r7y l8:2aq,1 24g8:2af,1,5uhr l9:2cr l3:2a8 n5:2hs nx:2r2 ko:2ac,1 lk:2cy 23y3:5u0d ",
+    mobs = " kr:;2a3 ku:;2a9 l1:;2a0,1 lo:;2a2,c 2ls:;6lm 24h0:89t ks:;2a3,1,1,1,1,1,30,4w,1,1,5ops la:;2a4,1,1,1,1,9,1,1,1s,x,5ouq lf:;9gi kp:29x,1,1 24pf:5xuq l0:;2a7,24 l5:;2ah,1,1 kn:;2aa,1 226a:;5r7y l8:2aq,1 24g8:2af,1;5ws7 l9:;2cr l3:;2a8 n5:2hs nx:;2r2 ko:;2ac,1 lk:;2cy 23y3:;5u0d ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["mulgore-1-12:001"] = {heading = "Town stop 1 (level 1). Take both quests before going out:"},
@@ -39,6 +39,7 @@ NS.packs["mulgore-1-12"] = function()
       ["mulgore-1-12:080"] = {heading = "Bael'dun Digsite (south): kill Bael'dun Diggers (7-8) and Appraisers (8-9) for 5 Prospector's Picks.", notes = "Level check: leave the digsite at 8. Tauren are there already; everyone else needs about 15 more dwarves."},
       ["mulgore-1-12:059"] = {heading = "Town stop 3, Bloodhoof Village (level ~8.8). Hand in everything:", notes = "Train your level 8 spells."},
       ["mulgore-1-12:w2-76156-1"] = {heading = "Tauren, Thunder Bluff hop: from the well walk on north-west and take the lift up."},
+      ["mulgore-1-12:095"] = {heading = "Town stop 4, Bloodhoof Village, Tauren and Undead (level ~9.5). Sell, repair, buy food and drink for the mine."},
       ["mulgore-1-12:complete-765"] = {heading = "North trip (level 9.2-9.7), Venture Co. Mine: kill Workers and Supervisors (8-10) until you ding 10. About 25 for Tauren, 35 for Undead, 60 for Orc, Troll and Skyborne, who do no Galak and no water wells."},
       ["mulgore-1-12:104"] = {notes = "Level check: 10.4 (3,000 XP into 10) after the hand-in. That is about 10 more Interlopers for Tauren and 15 for everyone else (about 95 XP each): they are the safest quilboar in the zone."},
       ["mulgore-1-12:hearth-bloodhoof-exit"] = {notes = "Train your level 10 spells."},
@@ -56,6 +57,7 @@ NS.packs["mulgore-1-12"] = function()
     tasks = {
       {"mulgore-1-12:001", 1, 1, 1412, 44.47, 77.5, {{"A", 747}}, "Grull Hawkwind: accept The Hunt Begins.", nil, nil, 1},
       {"mulgore-1-12:001", 2, 1, 1412, 43.89, 76.66, {{"A", 752}}, "Chief Hawkwind: accept A Humble Task.", nil, nil, 1},
+      {"mulgore-1-12:001", 3, 1, 1412, 43.89, 76.66, A[1], "", nil, nil, 1},
       {"mulgore-1-12:003", 1, 2, 1412, 47.5, 81.5, {{"C", 747, 1}, {"C", 747, 2}}, "Plains south-east of camp: kill Plainstriders for 7 Plainstrider Meat and 7 Plainstrider Feathers on the way to the well.", nil, nil, 1.48},
       {"mulgore-1-12:003", 2, 1, 1412, 48.77, 80.92, {{"T", 752}, {"A", 753}}, "Greatmother Hawkwind (at the well): turn in A Humble Task, accept the next A Humble Task.", nil, nil, 1.48},
       {"mulgore-1-12:003", 3, 2, 1412, 49, 81.1, {{"C", 753, 1}}, "Take a Water Pitcher from the well right next to her.", D[1], nil, 1.48},
@@ -89,6 +91,7 @@ NS.packs["mulgore-1-12"] = function()
       {"mulgore-1-12:020", 2, 2, 1412, 61, 78, {{"C", 3376, 1}}, "Brambleblade Ravine, Break Sharptusk!: Chief Sharptusk Thornmantle is at the back with guards. Pull the guards to the entrance one at a time, drink to full, then take the chief's head.", nil, nil, 4.3},
       {"mulgore-1-12:026", 1, 1, 1412, 44.18, 77.03, {{"T", 3376}}, "Brave Windfeather: turn in Break Sharptusk!", nil, nil, 4.83},
       {"mulgore-1-12:026", 2, 1, 1412, 44.47, 77.5, {{"T", 780}}, "Grull Hawkwind: turn in The Battleboars.", nil, nil, 4.83},
+      {"mulgore-1-12:026", 3, 1, 1412, 44.47, 77.5, A[1], "", nil, nil, 4.83},
       {"mulgore-1-12:121", 1, 1, 1412, 44.35, 76.77, {{"T", 1519}, {"A", 1520}}, "Shaman: Seer Ravenfeather: turn in Call of Earth, accept the next Call of Earth.", nil, F[6], 4.83},
       {"mulgore-1-12:121", 2, 1, 1412, 51.99, 80.4, {{"T", 1520}, {"A", 1521}}, "Kodo Rock (east, by the battleboars): drink the Earth Sapta, turn in Call of Earth to the Minor Manifestation of Earth, accept the last Call of Earth.", D[2], F[6], 4.83},
       {"mulgore-1-12:121", 3, 1, 1412, 44.35, 76.77, {{"T", 1521}}, "Seer Ravenfeather: turn in Call of Earth. This gives you your earth totem.", D[1], F[6], 4.83},
@@ -105,6 +108,7 @@ NS.packs["mulgore-1-12"] = function()
       {"mulgore-1-12:031", 9, 1, 1412, 46.68, 63.83, {{"A", 99079}}, "Brave Wildrunner (next to Baine): accept Longwalker Malah.", nil, nil, 5.44},
       {"mulgore-1-12:031", 10, 1, 1412, 44.92, 61.67, {{"R"}, {"T", 96661}}, "Pyall Silentstride: learn Cooking, turn in Camping 101: Cooking.", nil, nil, 5.44},
       {"mulgore-1-12:031", 11, 1, 1412, 46.08, 63.96, {{"R"}}, "Vira Younghoof: learn First Aid.", nil, nil, 5.44},
+      {"mulgore-1-12:031", 12, 1, 1412, 46.08, 63.96, A[3], "", nil, nil, 5.44},
       {"mulgore-1-12:accept-748", 1, 1, 1412, 47.52, 63.58, {{"A", 748}}, "Tauren: Mull Thunderhorn (47.5, 63.6): accept Poison Water. It starts the water-well chain (5,300 XP), and its first part is on the next trip.", nil, F[7], 5.44},
       {"mulgore-1-12:042", 1, 1, 1412, 48.35, 63.74, {{"A", 99108}}, "Krang Stonehoof (warrior trainer, east side): accept Sparring Match. Beat 3 Novice Warriors in the ring next to him (or duel players), then turn it in.", nil, nil, 5.53},
       {"mulgore-1-12:042", 2, 2, 1412, 48.7, 63.7, {{"C", 99108, 1}}, "Krang Stonehoof (warrior trainer, east side): accept Sparring Match. Beat 3 Novice Warriors in the ring next to him (or duel players), then turn it in.", D[2], nil, 5.53},
@@ -154,7 +158,7 @@ NS.packs["mulgore-1-12"] = function()
       {"mulgore-1-12:w2-76156-2", 1, 2, 1412, 57.5, 48.8, {{"C", 76156, 1}}, "Tauren, same camp: loot 5 Seaforium Mining Charges from the carts of Blasting Supplies (57.5, 48.8 · 58.4, 47.8 · 59.5, 49.0 · 60.2, 50.0). Leave 59.2, 46.9 and 59.9, 46.1 for the next visit if they are too deep in the cave.", nil, F[7], 9.2},
       {"mulgore-1-12:094", 1, 2, 1412, 64, 61.6, {{"C", 99080, 1}, {"C", 99080, 2}}, "Tauren and Undead, Galak camp (south-east, at the zone edge): kill 6 Galak Centaurs (8-9) and 4 Galak Outrunners (9-10), and take the head of Herak the Pillager (11, west side of the camp). Then west to Bloodhoof.", nil, F[5], 9.36},
       {"mulgore-1-12:094", 2, 2, 1412, 60.3, 61, {{"C", 99080, 3}}, "Tauren and Undead, Galak camp (south-east, at the zone edge): kill 6 Galak Centaurs (8-9) and 4 Galak Outrunners (9-10), and take the head of Herak the Pillager (11, west side of the camp). Then west to Bloodhoof.", nil, F[5], 9.36},
-      {"mulgore-1-12:095", 1, 1, 1412, 46.67, 63.38, {{"T", 99080}, {"A", 99082}}, "Town stop 4, Bloodhoof Village, Tauren and Undead (level ~9.5). Sell, repair, buy food and drink for the mine.\nBaine Bloodhoof (46.7, 63.4): turn in Drive Them Out, accept The High Chieftain.", nil, F[5], 9.49},
+      {"mulgore-1-12:095", 1, 1, 1412, 46.67, 63.38, {{"T", 99080}, {"A", 99082}}, "Baine Bloodhoof (46.7, 63.4): turn in Drive Them Out, accept The High Chieftain.", nil, F[5], 9.49},
       {"mulgore-1-12:turnin-758", 1, 1, 1412, 47.52, 63.58, {{"T", 758}, {"A", 759}}, "Tauren: Mull Thunderhorn: turn in Thunderhorn Cleansing, accept Wildmane Totem.", nil, F[7], 9.6},
       {"mulgore-1-12:complete-765", 1, 2, 1412, 59.1, 47.3, {{"X", 10}}, "At 10, not before: Supervisor Fizsprocket (12) is at the top of the mine area (61.2, 49.3). Clear around him, take Fizsprocket's Clipboard, and use the Mulgore Expansion Plans he drops to start Fizsprocket's Notes.", nil, nil, 10.01},
       {"mulgore-1-12:complete-765", 2, 1, 1412, 61.19, 49.32, {{"C", 765, 1}, {"A", 98424}}, "At 10, not before: Supervisor Fizsprocket (12) is at the top of the mine area (61.2, 49.3). Clear around him, take Fizsprocket's Clipboard, and use the Mulgore Expansion Plans he drops to start Fizsprocket's Notes.", nil, nil, 10.01},

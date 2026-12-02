@@ -119,6 +119,21 @@ local function mapBounds(mapID)
     return out
 end
 
+-- The maps of the last export, when it was made by this build of the game: they do not change until the next one, and
+-- reading 2500 of them again is the slowest frame of a login. nil when there are none to keep.
+local function keptMaps(db, build)
+    local was = db.build
+    if build == nil or type(was) ~= "table" or was.build ~= build or type(db.maps) ~= "table" then return nil end
+    local count, withBounds = 0, 0
+    for _, entry in pairs(db.maps) do
+        if type(entry) ~= "table" then return nil end
+        count = count + 1
+        if entry.width then withBounds = withBounds + 1 end
+    end
+    if count == 0 then return nil end
+    return db.maps, count, withBounds
+end
+
 local function exportMaps()
     local maps, count, withBounds = {}, 0, 0
     if not (C_Map and C_Map.GetMapInfo) then return maps, 0, 0 end
@@ -195,7 +210,7 @@ local turnedIn = {}
 -- 98000, so the scan always goes past 120000 and past the highest id seen.
 local SCAN_MIN_MAX = 120000
 local SCAN_MARGIN = 20000
-local SCAN_SLICE = 2500
+local SCAN_SLICE = 1000
 local scan = { state = "idle", found = {}, max = 0, at = nil }
 
 local function completedWithSession()
@@ -947,10 +962,13 @@ local function run(reason)
     local ok, count, withBounds, stored = pcall(function()
         local db = GuideWebExportDB
         local version, build, buildDate, toc = safe(GetBuildInfo)
+        -- /gwe reads them again, whatever is there.
+        local maps, mapCount, bounded
+        if reason ~= "/gwe" then maps, mapCount, bounded = keptMaps(db, build) end
         db.build = { version = version, build = build, date = buildDate, toc = toc }
         db.projectID = WOW_PROJECT_ID
 
-        local maps, mapCount, bounded = exportMaps()
+        if not maps then maps, mapCount, bounded = exportMaps() end
         db.maps = maps
         db.mapCount = mapCount
 

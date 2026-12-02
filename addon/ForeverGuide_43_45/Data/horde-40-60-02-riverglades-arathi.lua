@@ -12,7 +12,7 @@ NS.packs["horde-40-60-02-riverglades-arathi"] = function()
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n263190a95033t95992 n256710a94727t95418a95420a94972t94972 n258031a96105t96105t95882 n260931t94727a95417a95602t95601t95602a95427t95427a95418 n261208t95417a95601 o645164a95992 o707249a95882 n255829t95420a95424a95425t95424t95425a95428t94556a94668t95063t95433 n259988a95183 n263440a95183t95183 n256728a95163t95163 n258048a94556 n257062t94668a94669t94669a94670t94670a94739t94739a94962t94962a94964t94964a94733t94737a94965t94965a95063 n257058t94733a94734t94734a94737 n256418t95428a94744t95278a94968t94968 n258570t94744a94745a94748a95431t94745t94748a94768t94768a95278a94975t94975 n260993t95431a95432t95432a95433 n262399a95792a95934t95792t95934 n256657t94973a94974t94974 o131474a2278t2278a2280 n2817t2418 n2785t709 n255897a95288t95288a95293t95294a95296 o628948a95254 n259961a95118a95119t95118t95119a95122a95123t95122t95123a95124a95165t95165t95124 o629761a95260 n259962t95254 n260231t95260a95261t95261a95267t95267 n260390t95293 n260391a95294 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
-    mobs = " 225l:5n6b 21rl:5lxr,cq 21mr:5i83 222g:5n84 21ze:5ks3,4 21mo:5ld4,ep 21mp:5ld9 213t:5i57,2,2 213w:5ine 214g:5i7l 21mx:5i7v 21ww:5mix,4 21hy:5ksr 21e6:5hga,p3 21e7:5izx,9 21iw:5izx,9 21ea:5j0b,1 21i5:5hez,1e,p6,5u,10i,5b,2n,bx 21ib:5kt0 21ec:5iyt ",
+    mobs = " 225l:;5n6b 21rl:5lxr,cq 21mr:;5i83 222g:;5n84 21ze:;5ks3,4 21mo:5ld4,ep 21mp:;5ld9 213t:5i57,2,2 213w:5ine 214g:;5i7l 21mx:;5i7v 21ww:5mix,4 21hy:;5ksr 21e6:5hga,p3 21e7:5izx,9 21iw:;5izx,9 21ea:5j0b,1 21i5:;5hez,1e,p6,5u,10i,5b,2n,bx 21ib:;5kt0 21ec:5iyt ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-40-60-02-riverglades-arathi:arrive"] = {flags = "A"},
@@ -25,6 +25,7 @@ NS.packs["horde-40-60-02-riverglades-arathi"] = function()
       ["h4060:riverglades:t95424"] = {heading = "Town stop 4, Bolder'ok (level ~43.8):"},
       ["h4060:riverglades:t94556"] = {heading = "Optional escort:", flags = "P"},
       ["h4060:riverglades:t94670"] = {heading = "Optional, with a group: Bloodmaster's Ring, about 20,000 XP. Six fights in a row, the deposit is 1 gold.", flags = "P"},
+      ["h4060:riverglades:t95428"] = {heading = "Town stop 5, Rog'mar (level ~43.9):"},
       ["h4060:riverglades:c94745"] = {heading = "Field trip 4, Twilight's Shroud (27-33, 37-49), level ~43.9:"},
       ["h4060:riverglades:t94768"] = {heading = "Optional, with a group: the two elites (46) of Twilight's Shroud. The way into Krol'dok Stronghold.", flags = "PE"},
       ["h4060:riverglades:c95792"] = {heading = "Field trip 5, the Cinderscale ridge in the south-west (28-32, 67-75), level ~44.1:"},
@@ -103,7 +104,7 @@ NS.packs["horde-40-60-02-riverglades-arathi"] = function()
       {"h4060:riverglades:t94670", 11, 1, 2548, 65.58, 21.45, {{"T", 94737}, {"A", 94965}}, "Jezap Jinglesprocket (65.6, 21.4): turn in A Treat for a Friend. Accept Bloodmaster's Ring.", D[15], nil, 43.89},
       {"h4060:riverglades:t94670", 12, 1, 2548, 65.58, 21.45, {{"T", 94965}, {"A", 95063}}, "Jezap Jinglesprocket (65.6, 21.4): turn in Bloodmaster's Ring. Accept Bloodmaster's Ring.", D[16], nil, 43.89},
       {"h4060:riverglades:t94670", 13, 1, 2548, 64.25, 15.72, {{"T", 95063}}, "Clugfist (64.2, 15.7): turn in Bloodmaster's Ring.", D[17], nil, 43.89},
-      {"h4060:riverglades:t95428", 1, 1, 2548, 59.37, 45.6, {{"T", 95428}, {"A", 94744}}, "Town stop 5, Rog'mar (level ~43.9):\nKrom'rosh (59.4, 45.6): turn in Clugfist's Decree. Accept The Wayward Warrior. Ride west.", nil, nil, 43.89},
+      {"h4060:riverglades:t95428", 1, 1, 2548, 59.37, 45.6, {{"T", 95428}, {"A", 94744}}, "Krom'rosh (59.4, 45.6): turn in Clugfist's Decree. Accept The Wayward Warrior. Ride west.", nil, nil, 43.89},
       {"h4060:riverglades:c94745", 1, 1, 2548, 33.47, 37.93, {{"T", 94744}, {"A", 94745}, {"A", 94748}, {"A", 95431}}, "Da'grosh (33.5, 37.9): turn in The Wayward Warrior. Accept Carving a Path, Break Their Chains, Rumblings of Discontent.", nil, nil, 44.14},
       {"h4060:riverglades:c94745", 2, 2, 2548, 30, 43, {{"C", 94745}, {"C", 94748}}, "Carving a Path: 8 Fanatics, 8 Corrupters (42-43) and 8 Champions (43-44). Break Their Chains: free 5 Rog'mar Scouts in the same camps.", D[6], nil, 44.14},
       {"h4060:riverglades:c94745", 3, 1, 2548, 27.66, 36.54, {{"T", 95431}, {"A", 95432}}, "Crag'rog (27.7, 36.5): turn in Rumblings of Discontent. Accept Rise Up!. He is in the cave north-west of the camps.", D[6], nil, 44.14},

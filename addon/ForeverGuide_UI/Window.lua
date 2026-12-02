@@ -19,7 +19,7 @@ local names = { body = "UICard" }
 for name in ("render plain left say"):gmatch("%a+") do names[name] = "UIView" end
 for name in ("news toast goal meter meterAll goalsOf gauge ungauge watch"):gmatch("%a+") do names[name] = "UIGoals" end
 for name in ("act hint page"):gmatch("%a+") do names[name] = "UIPanel" end
-for name in ("start show newMeter apply button window font words save put place dragStart dragStop sizeStart sizeStop miniDrag row sized fade"):gmatch("%a+") do
+for name in ("start show newMeter apply button window font words save put place dragStart dragStop sizeStart sizeStop miniDrag row sized fade fold"):gmatch("%a+") do
     names[name] = "UIFrame"
 end
 local UI = NS.cold("UI", names)

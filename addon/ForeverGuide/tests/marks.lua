@@ -250,6 +250,32 @@ return function(X)
     ok(NS().Marks.muted and not marked("nameplate1"), "markers: still hidden when one of it is done")
     tasks = own
 
+    -- Two kinds of monster for one quest: those of a finished objective lose their marker.
+    tasks = { t("g", { { "C", 1 } }, "Kill both.", 2), t("e", { { "A", 3 } }, "Last.") }
+    local nameOf = UnitName
+    UnitName = function(u)
+        if units[u] then return units[u].name end
+        return nameOf and nameOf(u)
+    end
+    begin(nil, nil, { level = 1, log = { [1] = { objectives = {
+        { text = "0/5 Mottled Boar slain", type = "monster", numFulfilled = 0, numRequired = 5, finished = false },
+        { text = "0/3 Scorpid Worker slain", type = "monster", numFulfilled = 0, numRequired = 3, finished = false },
+    } } } })
+    plate("nameplate1", 60, { name = "Mottled Boar" })
+    plate("nameplate2", 61, { name = "Scorpid Worker" })
+    ok(marked("nameplate1") and marked("nameplate2"), "markers: both kinds while both are open")
+    local two = W().log[1].objectives
+    two[1].finished, two[1].numFulfilled = true, 5
+    fire("QUEST_LOG_UPDATE")
+    wait(2)
+    ok(not marked("nameplate1") and marked("nameplate2"), "markers: not over what is done")
+    plate("nameplate3", 60, { name = "Mottled Boar" })
+    ok(not marked("nameplate3"), "markers: and no new one over it")
+    plate("nameplate4", 61, { name = "Elder Scorpid" })
+    ok(marked("nameplate4"), "markers: one that no objective names, while a kill is open")
+    UnitName = nameOf
+    tasks = own
+
     X.clean("markers")
     for _, k in ipairs(names) do _G[k] = real[k] end
     X.guide(nil)

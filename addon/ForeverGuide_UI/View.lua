@@ -14,9 +14,9 @@ local MUTED = "|cffc4b496"
 
 -- The text's red, green, blue, and the back's when the row stands out.
 local STYLES = {
-    title = { 1, 0.91, 0.64 }, text = { 0.95, 0.92, 0.84 }, small = { 0.77, 0.71, 0.59 }, head = { 0.88, 0.72, 0.35 },
+    title = { 1, 0.82, 0 }, text = { 0.92, 0.92, 0.92 }, small = { 0.7, 0.7, 0.7 }, head = { 1, 0.82, 0 },
     here = { 0.36, 1, 0.42, 0.08, 0.2, 0.1 }, card = { 1, 0.91, 0.64, 0.3, 0.07, 0.07 }, link = { 0.49, 0.7, 0.88 },
-    goal = { 0.95, 0.92, 0.84 }, button = { 0.95, 0.92, 0.84, 0.24, 0.16, 0.06 }, row = { 0.95, 0.92, 0.84, 0.15, 0.11, 0.08 },
+    goal = { 0.82, 0.82, 0.82 }, button = { 0.95, 0.92, 0.84, 0.24, 0.16, 0.06 }, row = { 0.82, 0.82, 0.82 },
 }
 
 local function colour(t, r, g, b, a) (t.SetColorTexture or t.SetTexture)(t, r, g, b, a) end
@@ -45,7 +45,7 @@ local function style(r, style, word)
     call(r.text, "SetTextColor", s[1], s[2], s[3])
     call(r.text, "SetJustifyH", style == "button" and "CENTER" or "LEFT")
     call(r, "EnableMouse", word ~= nil or r.tip ~= nil)
-    colour(r.back, s[4] or 0, s[5] or 0, s[6] or 0, s[4] and 0.95 or 0)
+    colour(r.back, s[4] or 0, s[5] or 0, s[6] or 0, s[4] and 0.8 or 0)
     if style == "link" then
         if not UI.edit then link() end
         local edit = UI.edit
@@ -151,7 +151,7 @@ local function view()
         add("Got it", "button", "known")
     end
 
-    if NS.learned or (NS.char.trained and NS.char.trained.next) then NS.Trainer.card(add, t) end
+    if NS.learned or NS.short or (NS.char.trained and NS.char.trained.next) then NS.Trainer.card(add, t) end
 
     local stops = 0
     if route then
@@ -277,7 +277,7 @@ local function fill(items, width)
         end
         r.text:SetWidth(inner)
         say(r.text, it[1])
-        local h = it[2] == "link" and 26 or height(r.text, inner) + (it[7] and 16 or word and 10 or 4)
+        local h = it[2] == "link" and 26 or height(r.text, inner) + (it[7] and 6 or word and it[2] ~= "row" and 10 or 4)
         tall = column == 0 and h or max(tall, h)
         r:ClearAllPoints()
         r:SetPoint("TOPLEFT", child, "TOPLEFT", x, -y)
@@ -314,14 +314,20 @@ function M.render()
         b:SetPoint("BOTTOMLEFT", 10 + x, 8)
         b:SetSize(wide, 24)
     end
-    local content, room = fill(items, w - 20), h - top - 44
+    -- Folded: the header alone. Else as high as what it says, and not higher than the player made it.
+    local fold = NS.char.tracker.fold == true
+    if fold then items, items.goals, items.places, items.from = { from = items.from }, nil, nil, items.from end
+    local content, most = fill(items, w - 20), h - top - 44
     if items.goals or UI.goals then UI.watch(items.goals) end
-    local much = content > room
-    if much then room = room - 20 end
+    local much = content > most
+    local room = much and most - 20 or UI.sizing and most or max(20, content)
     f.child:SetSize(w - 20, max(1, content))
     f.body:SetPoint("TOPLEFT", 10, -top - 4)
-    f.body:SetSize(w - 20, room);
-    (much and f.more.Show or f.more.Hide)(f.more)
+    f.body:SetSize(w - 20, room)
+    if not UI.sizing then f:SetHeight(fold and top + 2 or top + 44 + room + (much and 20 or 0)) end
+    for _, b in ipairs(f.bar) do (fold and b.Hide or b.Show)(b) end;
+    (fold and f.body.Hide or f.body.Show)(f.body);
+    (much and not fold and f.more.Show or f.more.Hide)(f.more)
     if items.from ~= UI.from then UI.scroll, UI.from = 0, items.from end
     UI.far = max(0, content - room)
     UI.scrollBy(0)

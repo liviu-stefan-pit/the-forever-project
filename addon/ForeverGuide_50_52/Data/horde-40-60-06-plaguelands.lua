@@ -20,7 +20,7 @@ NS.packs["horde-40-60-06-plaguelands"] = function()
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n4485a3504 n8659a91735t3541a3563 n11548a5535a5536t5535t5536 n3621a91488t91488a91608t91608a91610t91610 n8576t3504a3505t91500 n8587t91735a3517t3517a3518a3541a3542a3561t3565t91538a91547a92346 n247473a91568a91569t91568t91569a91685t91685 n8379t3561a3565t8234a8235t8235a8236a8251t8251a8252t8252a8253t8253 n235903a86746a86752t86746 n236573t86752a86791t86797 n235909a86799 n235906t86799a86804t86927a86812t86812a86813t86813 n8420a3601t3601a5534t5534 o151286t3505 n247449a91497t91497a91538a91500 o506307t86804a86925t86925a86926t86926a86927 n236770t86791a86777t86777a86797a86792t86792t86796 n237007a86796 n5770t92346a92343 n264074t96774 n4046t3518a3562 n13697a7044 n3978t2280 n7311t7068a8250 n13716t7044 n3326t91547a8419 n3032a8410 n13417a8410 n461a8419 n4563a8419 n5172a8419 n7572a8423t8423a8424t8424 n6986t2283a2284 n14470a8420t8419a8421t8420t8421a8422t8422 n3039a8151 n3352a8151 n4205a8151 n5116a8151 n5516a8151 n331a8250 n3047a8250 n4567a8250 n7312a8250 n3045a8254 n5489a8254 n6018a8254 n11406a8254 n918a8233 n3328a8233 n4163a8233 n4583a8233 n5165a8233 n5167a8233 o148512t3373 n8405t8151a8153t8153a8231t8231a8232t8232t8254a8255t8255a8256t8256a8257 n6768t8233a8234t8236 n8395t8250 n10922t8257 n6176t8410 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
-    mobs = " 49r:4pw,1 49s:4q5,1,1 1ylc:6rb,1,1 1yoo:524c 1ynk:5ay6 2pd:4s6,1 1uxm:4s8,1,1 1v2l:4s8,1,1,4xzd,7,2,5lh 49q:4s3,1,1ax,1 1uyh:52hc 1ynl:5aiw,2q0,72s 1yll:5akv,f,7,4ik 1uyw:52rn,7,2 1ylo:6ma 1yqt:5bc4 ",
+    mobs = " 49r:4pw,1 49s:4q5,1,1 1ylc:;6rb,1,1 1yoo:;524c 1ynk:;5ay6 2pd:4s6,1 1uxm:4s8,1,1 1v2l:;4s8,1,1,4xzd,7,2,5lh 49q:;4s3,1,1ax,1 1uyh:;52hc 1ynl:;5aiw,2q0,72s 1yll:;5akv,f,7,4ik 1uyw:52rn,7,2 1ylo:;6ma 1yqt:;5bc4 ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-40-60-06-plaguelands:arrive"] = {flags = "A"},
@@ -42,6 +42,7 @@ NS.packs["horde-40-60-06-plaguelands"] = function()
       ["h4060:azshara:t86797"] = {heading = "Town stop 13, Ursolan (level ~52.0):"},
       ["h4060:azshara:t91569"] = {heading = "Town stop 14, Valormok (level ~52.0):"},
       ["h4060:azshara:c91685"] = {heading = "Optional, with help: Ley of the Land. Celegosa is an elite dragon (54).", flags = "PE"},
+      ["h4060:azshara:t92346"] = {heading = "Town stop 15, Thunder Bluff, Elder Rise (level ~52.1):"},
       ["h4060:azshara:t92346+dungeons:forever:blackmaw-hold:accept:92343"] = {flags = "D", dungeon = "blackmaw-hold", part = "pickup"},
       ["h4060:azshara:t92346+prep:maraudon"] = {flags = "D", dungeon = "maraudon", part = "prep"},
       ["h4060:azshara:t92346+dungeons:forever:the-drowned-city:turnin:96774"] = {flags = "D", dungeon = "the-drowned-city", part = "turnin"},
@@ -109,7 +110,8 @@ NS.packs["horde-40-60-06-plaguelands"] = function()
       {"h4060:azshara:a3504", 1, 1, 1454, 54.1, 68.4, {{"H", "Orgrimmar"}}, "Innkeeper Gryshka (54.1, 68.4): set your hearthstone here. You come back twice.", nil, nil, 50.63},
       {"h4060:azshara:a3504", 2, 1, 1454, 75.23, 34.24, {{"A", 3504}}, "Belgrom Rockmaul (75.2, 34.2): accept Betrayed. Valley of Honor.", nil, nil, 50.63},
       {"h4060:azshara:a3504", 3, 1, 1454, 55.52, 34.08, {{"A", 91735}}, "Jes'rimon (55.5, 34.1): accept Remote Contact.", nil, nil, 50.63},
-      {"h4060:azshara:a3504", 4, 3, 1454, 45.12, 63.89, A[2], "Doras (45.1, 63.9): fly to Splintertree Post. Ride east on the road into Azshara.", nil, nil, 50.63},
+      {"h4060:azshara:a3504", 4, 1, 1454, 45.12, 63.89, {{"L", "Hunter:3406:Xor'juul:1454:67.24:20.2;Mage:5883:Enyo:1454:38.78:85.67;Priest:6014:X'yera:1454:36.01:87.73;Rogue:3328:Ormok:1454:43.9:54.63;Shaman:3344:Kardris Dreamseeker:1454:38.8:36.37;Warlock:3325:Mirket:1454:48.62:46.95;Warrior:3354:Sorek:1454:80.39:32.38", 1}}, "", nil, nil, 50.63},
+      {"h4060:azshara:a3504", 5, 3, 1454, 45.12, 63.89, A[2], "Doras (45.1, 63.9): fly to Splintertree Post. Ride east on the road into Azshara.", nil, nil, 50.63},
       {"h4060:azshara:a5535", 1, 1, 1447, 11.37, 78.17, {{"A", 5535}, {"A", 5536}}, "Town stop 2, Loh'atu at the border (level ~50.6):\nLoh'atu (11.4, 78.2): accept Spiritual Unrest, A Land Filled with Hatred.", nil, nil, 50.63},
       {"h4060:azshara:c5535", 1, 2, 1447, 16.5, 70.5, {{"C", 5535}}, "Spiritual Unrest: 6 Highborne Apparitions (45-46), 6 Highborne Lichlings (46-47), 15-18, 67-73.", nil, nil, 50.66},
       {"h4060:azshara:c5535", 2, 2, 1447, 20, 62, {{"C", 5536}}, "A Land Filled with Hatred: 6 Haldarr Satyr (45-46), 2 Tricksters (45-47), 2 Felsworn (46-47), 19-21, 60-64.", nil, nil, 50.66},
@@ -176,7 +178,8 @@ NS.packs["horde-40-60-06-plaguelands"] = function()
       {"h4060:azshara:c91685", 1, 1, 1447, 22.53, 51.84, {{"A", 91685}}, "Izvi Gildfizz (22.5, 51.8): accept Ley of the Land.", nil, nil, 52.06},
       {"h4060:azshara:c91685", 2, 2, 1447, 40.5, 80, {{"C", 91685}}, "Ley of the Land: use the wand on the Leyline Rift in Lake Mennar, 39-42, 77-83, and kill Celegosa.", D[1], nil, 52.06},
       {"h4060:azshara:c91685", 3, 1, 1447, 22.53, 51.84, {{"T", 91685}}, "Izvi Gildfizz (22.5, 51.8): turn in Ley of the Land.", D[2], nil, 52.06},
-      {"h4060:azshara:t92346", 1, 1, 1456, 75.65, 31.61, {{"T", 92346}}, "Town stop 15, Thunder Bluff, Elder Rise (level ~52.1):\nNara Wildmane (75.7, 31.6): turn in Beneath Nordrassil. What follows is a dungeon quest.", nil, nil, 52.07},
+      {"h4060:azshara:t92346", 1, 1, 1456, 75.65, 31.61, {{"T", 92346}}, "Nara Wildmane (75.7, 31.6): turn in Beneath Nordrassil. What follows is a dungeon quest.", nil, nil, 52.07},
+      {"h4060:azshara:t92346", 2, 1, 1456, 75.65, 31.61, {{"L", "Druid:3036:Kym Wildmane:1456:77.15:29.82;Hunter:3040:Urek Thunderhorn:1456:59.13:86.87;Mage:3049:Thurston Xane:1456:25.18:20.96;Paladin:246344:Alodan the Hopeful:1456:25.36:14.64;Priest:3046:Father Cobb:1456:25.64:20.7;Shaman:3031:Tigor Skychaser:1456:23.64:18.79;Warrior:3043:Ker Ragetotem:1456:57.58:85.5", 1}}, "", nil, nil, 52.07},
       {"h4060:azshara:t92346+dungeons:forever:blackmaw-hold:accept:92343", 1, 1, 1456, 75.65, 31.61, {{"A", 92343}}, "[Forever] Accept Get to the Roots of It `92343` from Nara Wildmane (Thunder Bluff): Gather 10 Nordrassil Root Caps inside Blackmaw Hold for Nara Wildmane in Thunder Bluff."},
       {"h4060:azshara:t92346+prep:maraudon", 1, 3, nil, nil, nil, A[1], "Prep for Maraudon: repair and sell; set hearth to Shadowprey Village; bring food, water, healing potions, nature resist if you have it for Princess. Five-player. Run once, both wings (orange/purple outer then inner Princess). Do not reset for more shadowshards. At most five dungeon entries/resets per hour. Keys: Scepter of Celebras. Horde pickups are Shadowprey Village, the Maraudon cave mouth, Kormek's Hut, and the south Desolace Pariah."},
       {"h4060:azshara:t92346+dungeons:forever:the-drowned-city:turnin:96774", 1, 1, 1412, 32.5, 20.66, {{"T", 96774}}, "[Forever] Turn in Ancient Gurubashi Idol `96774` to Mazu'kon (Mulgore)"},
