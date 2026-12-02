@@ -33,6 +33,44 @@ local function words(parent, justify)
 end
 M.words = words
 
+-- A thin border around a frame, made once: four lines of one colour.
+local SIDES = { { "TOPLEFT", "TOPRIGHT", true }, { "BOTTOMLEFT", "BOTTOMRIGHT", true }, { "TOPLEFT", "BOTTOMLEFT" }, { "TOPRIGHT", "BOTTOMRIGHT" } }
+local function edges(f, r, g, b, a)
+    if not f.edges then
+        f.edges = {}
+        for k, p in ipairs(SIDES) do
+            local t = f:CreateTexture(nil, "BORDER")
+            t:SetPoint(p[1])
+            t:SetPoint(p[2])
+            if p[3] then t:SetHeight(1) else t:SetWidth(1) end
+            f.edges[k] = t
+        end
+    end
+    for _, t in ipairs(f.edges) do
+        colour(t, r, g, b, a or 1)
+        t:Show()
+    end
+end
+M.edges = edges
+
+-- The edge of a button or a card: one texture under its back, which lets one pixel of it show round. on: shown.
+local function rim(f, on)
+    if not f.rim and not on then return end
+    if not f.rim then
+        f.rim = f:CreateTexture(nil, "BACKGROUND", nil, -8)
+        f.rim:SetAllPoints()
+        colour(f.rim, 0.55, 0.43, 0.22, 0.9)
+        local back = f.back
+        if back then
+            back:ClearAllPoints()
+            back:SetPoint("TOPLEFT", 1, -1)
+            back:SetPoint("BOTTOMRIGHT", -1, 1)
+        end
+    end
+    (on and f.rim.Show or f.rim.Hide)(f.rim)
+end
+M.rim = rim
+
 local function hover(b)
     b:SetScript("OnEnter", UI.enter)
     b:SetScript("OnLeave", UI.leave)
@@ -43,11 +81,16 @@ local function button(parent, text, word, tip, arg)
     local b = CreateFrame("Button", nil, parent)
     local back = b:CreateTexture(nil, "BACKGROUND")
     back:SetAllPoints()
+    b.back = back
     if text then
-        colour(back, 0.24, 0.16, 0.06, 0.95)
         b.text = words(b, "CENTER")
         b.text:SetPoint("CENTER")
         b.text:SetText(text)
+        -- A button that says something looks like one: a dark pill with a bronze edge. Rows (made with "") have none.
+        if text ~= "" then
+            colour(back, 0.16, 0.11, 0.07, 1)
+            rim(b, true)
+        end
     end
     b.word, b.tip, b.arg = word, tip, arg
     b:SetScript("OnClick", UI.clicked)
@@ -60,6 +103,11 @@ M.button = button
 function M.row()
     local r, back = button(UI.frame.child, "")
     r.back = back
+    -- The sign before a quest's name (View.lua shows it).
+    r.sign = r:CreateTexture(nil, "ARTWORK")
+    r.sign:SetSize(16, 16)
+    r.sign:SetPoint("TOPLEFT", 2, -1)
+    r.sign:Hide()
     UI.pool[#UI.pool + 1] = r
     return r
 end
@@ -69,30 +117,41 @@ function M.newMeter(k)
     local m = CreateFrame("Frame", nil, UI.frame.child)
     m.count = words(m, "LEFT")
     m.count:SetPoint("TOPLEFT", 8, -3)
+    -- Under the words, how far it is: a thin bar (Goals.lua sets how long).
+    m.track = m:CreateTexture(nil, "ARTWORK")
+    colour(m.track, 0.24, 0.18, 0.11, 1)
+    m.track:SetHeight(3)
+    m.fill = m:CreateTexture(nil, "OVERLAY")
+    m.fill:SetHeight(3)
+    m.fill:SetPoint("TOPLEFT", m.track, "TOPLEFT")
     UI.meters[k] = m
     return m
 end
 
-local function edge(f, at, to, wide)
-    local t = f:CreateTexture(nil, "BORDER")
-    f.edges[#f.edges + 1] = t
-    colour(t, 0.42, 0.33, 0.18, 1)
-    t:SetPoint(at)
-    t:SetPoint(to)
-    if wide then t:SetHeight(1) else t:SetWidth(1) end
+-- The back of a card of rows (View.lua places and colours it): a frame under the rows, a border, and a rail at its left.
+function M.panel(k)
+    local child = UI.frame.child
+    local p = CreateFrame("Frame", nil, child)
+    call(p, "SetFrameLevel", call(child, "GetFrameLevel") or 1)
+    p.back = p:CreateTexture(nil, "BACKGROUND")
+    p.back:SetAllPoints()
+    rim(p, true)
+    p.rail = p:CreateTexture(nil, "ARTWORK")
+    p.rail:SetPoint("TOPLEFT", 1, -1)
+    p.rail:SetPoint("BOTTOMLEFT", 1, 1)
+    p.rail:SetWidth(3)
+    UI.panels[k] = p
+    return p
 end
+
 function M.window(name)
     local f = CreateFrame("Frame", name, UIParent)
     f:Hide()
     call(f, "SetClampedToScreen", true)
     f.back = f:CreateTexture(nil, "BACKGROUND")
     f.back:SetAllPoints()
-    colour(f.back, 0.07, 0.05, 0.04, 1)
-    f.edges = {}
-    edge(f, "TOPLEFT", "TOPRIGHT", true)
-    edge(f, "BOTTOMLEFT", "BOTTOMRIGHT", true)
-    edge(f, "TOPLEFT", "BOTTOMLEFT")
-    edge(f, "TOPRIGHT", "BOTTOMRIGHT")
+    colour(f.back, 0.07, 0.05, 0.04, 0.96)
+    edges(f, 0.42, 0.33, 0.18, 1)
     return f
 end
 
@@ -109,35 +168,60 @@ local function tracker()
     -- Saved by us: the client's own memory of moved frames would fight it.
     call(f, "SetDontSavePosition", true)
 
-    -- The header, as the game's own quest tracker has one: a title, a thin line under it, and a button at its right end,
-    -- which is the menu here. A click on it folds the rows away, dragging moves the window.
+    -- The header, as the game's own quest tracker has one: a title, a thin line under it, and at its right end Skip, List
+    -- and the button that folds the rows away. A click on it folds too, a right click is the menu, dragging moves the window.
     local head = CreateFrame("Button", nil, f)
     head:SetPoint("TOPLEFT")
     head:SetPoint("TOPRIGHT")
-    local line = head:CreateTexture(nil, "ARTWORK")
-    line:SetPoint("BOTTOMLEFT", 8, 0)
-    line:SetPoint("BOTTOMRIGHT", -8, 0)
-    line:SetHeight(1)
-    colour(line, 0.62, 0.5, 0.2, 0.7)
-    head:SetScript("OnClick", run("fold"))
+    -- The header is a card of its own, with or without the window's background: dark, a bronze edge, a horde rail, and
+    -- at its foot a bar of how far into the guide this step is.
+    head.back = head:CreateTexture(nil, "BACKGROUND")
+    head.back:SetAllPoints()
+    colour(head.back, 0.09, 0.065, 0.05, 0.94)
+    edges(head, 0.42, 0.33, 0.18, 1)
+    local rail = head:CreateTexture(nil, "ARTWORK")
+    rail:SetPoint("TOPLEFT", 1, -1)
+    rail:SetPoint("BOTTOMLEFT", 1, 1)
+    rail:SetWidth(3)
+    colour(rail, 0.77, 0.24, 0.2, 1)
+    head.rail = rail
+    f.track = head:CreateTexture(nil, "ARTWORK")
+    f.track:SetPoint("BOTTOMLEFT", 12, 6)
+    f.track:SetPoint("BOTTOMRIGHT", -10, 6)
+    f.track:SetHeight(3)
+    colour(f.track, 0.24, 0.18, 0.11, 1)
+    f.done = head:CreateTexture(nil, "OVERLAY")
+    f.done:SetPoint("TOPLEFT", f.track, "TOPLEFT")
+    f.done:SetHeight(3)
+    colour(f.done, 0.88, 0.72, 0.35, 1)
+    call(head, "RegisterForClicks", "LeftButtonUp", "RightButtonUp")
+    head:SetScript("OnClick", function(_, which) NS.safe(UI.act, which == "RightButton" and "menu" or "fold") end)
+    head.tip = "Drag: move the guide\nRight click: menu and options"
+    hover(head)
     call(head, "RegisterForDrag", "LeftButton")
     head:SetScript("OnDragStart", run("dragStart"))
     head:SetScript("OnDragStop", run("dragStop"))
     f.head = head
     f.title = words(head)
-    f.title:SetPoint("TOPLEFT", 10, -6)
+    f.title:SetPoint("TOPLEFT", 12, -7)
     call(f.title, "SetTextColor", 1, 0.82, 0)
     f.step = words(head)
     f.step:SetPoint("TOPLEFT", f.title, "BOTTOMLEFT", 0, -2)
-    call(f.step, "SetTextColor", 0.7, 0.7, 0.7)
-    local gear = button(head, nil, "page", "Menu: guides, options and help.", "menu")
-    gear:SetSize(18, 18)
-    gear:SetPoint("TOPRIGHT", -8, -5)
-    f.gear = gear
-    local cog = gear:CreateTexture(nil, "ARTWORK")
-    cog:SetAllPoints()
-    cog:SetTexture("Interface\\AddOns\\ForeverGuide\\media\\gear")
-    call(cog, "SetVertexColor", 1, 0.82, 0)
+    call(f.step, "SetTextColor", 0.77, 0.71, 0.59)
+    local fold, under = button(head, "-", "fold", "Fold the guide away, or open it again.")
+    fold:SetSize(16, 18)
+    fold:SetPoint("TOPRIGHT", -8, -4)
+    fold.back, f.fold = under, fold
+    -- The two things done all the time. Everything else is in the menu (a right click on the header) and its options.
+    local bar = {}
+    for k, b in ipairs({ { "Skip", "skip", "Leaves this task for later. It waits under Behind you.", nil, 34, -64 },
+        { "List", "page", "The whole guide, step by step.", "steps", 32, -28 } }) do
+        local one, back = button(head, b[1], b[2], b[3], b[4])
+        one:SetSize(b[5], 18)
+        one:SetPoint("TOPRIGHT", b[6], -4)
+        one.back, bar[k] = back, one
+    end
+    f.bar = bar
 
     local body = CreateFrame("ScrollFrame", nil, f)
     f.body, f.child = body, CreateFrame("Frame", nil, body)
@@ -145,22 +229,12 @@ local function tracker()
     call(body, "EnableMouseWheel", true)
     body:SetScript("OnMouseWheel", function(_, delta) UI.scrollBy(-40 * delta) end)
     local more = button(f, "", nil, "The mouse wheel scrolls too.")
-    more:SetPoint("BOTTOMLEFT", 10, 36)
-    more:SetPoint("BOTTOMRIGHT", -10, 36)
+    more:SetPoint("BOTTOMLEFT", 10, 6)
+    more:SetPoint("BOTTOMRIGHT", -10, 6)
     more:SetHeight(18)
     more:SetScript("OnClick", function() UI.scrollBy(UI.scroll < UI.far and 150 or -UI.far) end)
     more:Hide()
     f.more = more
-
-    -- Five words over the whole width, whatever it is. They have a back only when the window has one.
-    local bar = {}
-    for k, b in ipairs({ { "Back", "undo", "Takes the last change back." }, { "Done", "done", "Ticks this task by hand." },
-        { "Skip", "skip", "Leaves this task for later. It waits under Behind you." }, { "List", "page", "The whole guide, step by step.", "steps" },
-        { "Hide", "hide", "Hide the guide. /fg or the minimap button brings it back." } }) do
-        local one, back = button(f, b[1], b[2], b[3], b[4])
-        one.back, bar[k] = back, one
-    end
-    f.bar = bar
 
     local grip = CreateFrame("Button", nil, f)
     grip:SetSize(10, 10)
@@ -226,31 +300,34 @@ function M.dragStop()
     call(UI.frame, "StopMovingOrSizing")
     M.save(UI.frame, "at")
 end
+-- The window is as high as its words, so its height is kept while only its width is drawn: nothing jumps.
 function M.sizeStart()
     local f = UI.frame
-    UI.sizing = true
-    f:SetSize(UI.size())
+    UI.sizing = floor(f:GetHeight() + 0.5)
     f:SetScript("OnSizeChanged", run("sized"))
     call(f, "StartSizing", "BOTTOMRIGHT")
 end
 -- While it is drawn bigger or smaller, and at the end.
 function M.sized()
     local s, f = NS.char.tracker, UI.frame
-    s.w, s.h = floor(f:GetWidth() + 0.5), floor(f:GetHeight() + 0.5)
+    local h = floor(f:GetHeight() + 0.5)
+    s.w = floor(f:GetWidth() + 0.5)
+    -- How high it may be is what the player drew, once the height was drawn at all.
+    if UI.sizing == true or (UI.sizing and math.abs(h - UI.sizing) > 2) then s.h, UI.sizing = h, true end
     s.w, s.h = UI.size()
     UI.refresh()
 end
 function M.sizeStop()
     local f = UI.frame
-    UI.sizing = nil
     call(f, "StopMovingOrSizing")
     f:SetScript("OnSizeChanged", nil)
     M.sized()
+    UI.sizing = nil
     M.save(f, "at")
-    f:SetSize(UI.size())
+    f:SetWidth((UI.size()))
 end
 
--- A click on the header: only the header stays, or everything is back.
+-- A click on the header or its last button: only the header stays, or everything is back.
 function M.fold()
     NS.char.tracker.fold = not NS.char.tracker.fold or nil
     UI.refresh()
@@ -286,15 +363,16 @@ function M.apply()
         frame:ClearAllPoints()
         frame:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 20, -150)
     end
-    -- Without a background it is no window: words on the screen, as the game's quest tracker, and what is between
-    -- them belongs to the game (a click there goes through).
+    -- Without a background it is no window: its cards on the screen, and what is between them belongs to the game (a
+    -- click there goes through).
     local opacity = num(db.opacity, 0, 1, 0)
     call(frame.back, "SetAlpha", opacity)
     for _, e in ipairs(frame.edges) do call(e, "SetAlpha", opacity) end
-    for _, b in ipairs(frame.bar) do
-        call(b.back, "SetAlpha", opacity > 0 and 1 or 0)
-        call(b.text, "SetTextColor", opacity > 0 and 0.95 or 0.7, opacity > 0 and 0.92 or 0.7, opacity > 0 and 0.84 or 0.7)
-    end
+    -- The header too: without a background only its words and the line of how far, as the game's tracker.
+    local head = frame.head
+    call(head.back, "SetAlpha", opacity > 0 and 1 or 0)
+    call(head.rail, "SetAlpha", opacity > 0 and 1 or 0)
+    for _, e in ipairs(head.edges) do call(e, "SetAlpha", opacity > 0 and 1 or 0) end
     call(frame, "EnableMouse", free and opacity > 0)
     call(frame.head, "EnableMouse", free);
     (free and frame.grip.Show or frame.grip.Hide)(frame.grip)
@@ -378,10 +456,25 @@ function M.show(on)
     end
 end
 
+-- The page under the game's Options > AddOns, where the client has them: empty until it is looked at (Panel.lua fills it).
+local function settings()
+    local S = Settings
+    if type(S) ~= "table" or type(S.RegisterCanvasLayoutCategory) ~= "function" or type(S.RegisterAddOnCategory) ~= "function" then return end
+    local f = CreateFrame("Frame")
+    f:Hide()
+    f:SetScript("OnShow", function() NS.safe(UI.options) end)
+    local ok, category = pcall(S.RegisterCanvasLayoutCategory, f, "ForeverGuide")
+    if ok and category then
+        pcall(S.RegisterAddOnCategory, category)
+        UI.canvas, UI.category = f, category
+    end
+end
+
 -- At login (Events.lua), or by the player.
 function M.start()
     if UI.began then return end
     UI.began = true
+    settings()
     NS.Progress.onChange(UI.refresh)
     mini()
     M.apply()

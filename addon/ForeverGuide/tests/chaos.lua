@@ -115,7 +115,7 @@ local body = [==[
         function() for i = 1, 25 do W.log[900000 + i] = { objectives = objectives(1) } end fire("QUEST_LOG_UPDATE") end, -- a full log
         function() for i = 1, 25 do W.log[900000 + i] = nil end fire("QUEST_LOG_UPDATE") end,
         function() local list = UI and UI.frame and rows() or {} if #list > 0 then click(pick(list)) end end,
-        function() if UI and UI.frame then click(pick(UI.frame.bar)) end end,
+        function() if UI and UI.frame then click(pick({ UI.frame.bar[1], UI.frame.bar[2], UI.frame.fold, UI.frame.head })) end end,
         function() if UI and UI.list and UI.list.shown then click(pick(UI.list.rows)) end end,
         function() SlashCmdList.FOREVERGUIDE(pick({ "", "done", "skip", "undo", "suggest", "suggest yes", "suggest no", "level 12", "level x", "start auto", "start durotar",
             "guide barrens", "guide ?", "dungeons on", "dungeons off", "status", "help", "perf", "list", "nonsense", "start " .. ("x"):rep(300), "guide %d%s[(" })) end,

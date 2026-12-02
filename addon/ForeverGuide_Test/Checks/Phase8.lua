@@ -135,7 +135,7 @@ add("p8.size", "Resizing the window", "Drag the lower right corner of the guide'
         return not m.bad, { w = w, h = h, bad = m.bad }
     end)
 
-add("p8.scale", "Bigger and smaller letters", "In the guide's window click Menu, then click Window size a few times.",
+add("p8.scale", "Bigger and smaller letters", "Right-click the header of the guide's window, click Options, then click Window size a few times.",
     "Did the window get bigger and smaller, with all text readable?", function(NS, UI, m)
         m.scale = m.scale or NS.db.scale
         m.bad = m.bad or cutOff(UI)
@@ -144,7 +144,7 @@ add("p8.scale", "Bigger and smaller letters", "In the guide's window click Menu,
         return not m.bad, { scale = NS.db.scale, bad = m.bad }
     end)
 
-add("p8.done", "Done and Back", "In the guide's window click Done. The next task comes. Then click Back.", "Was the first task there again?", function(NS, _, m)
+add("p8.done", "Done and Back", "Type /fg done. The next task comes. Then type /fg undo.", "Was the first task there again?", function(NS, _, m)
     local L = NS.Planner
     local t = L and L.current()
     if not t and not m.first then return "info", { why = "no task now" } end
@@ -161,7 +161,7 @@ end, { stop = function(env)
     giveBack(env)
 end })
 
-add("p8.list", "The list", "In the guide's window click List. Scroll it with the mouse wheel and with Up and Down. Close it with Close or Esc.",
+add("p8.list", "The list", "In the guide's window click List. Scroll it with the mouse wheel and with Up and Down. Close it with the x at its top right, or Esc.",
     "Could you read the steps, and did it scroll and close?", function(_, UI, m)
         if UI.open == "steps" then
             m.at = m.at or UI.offset
@@ -197,12 +197,12 @@ add("p8.talk", "The window at a quest giver", "Talk to somebody who has a quest 
         return true, { npc = m.talk.npc, accept = #m.talk.accept, turnin = #m.talk.turnin, later = #m.talk.later, other = #m.talk.other, first = m.rows }
     end)
 
-add("p8.fight", "The window in a fight", "Fight an easy monster. Click List and Menu in the guide's window during the fight.",
+add("p8.fight", "The window in a fight", "Fight an easy monster. During the fight click List in the guide's window, then right-click its header for the menu.",
     "Did the window keep working, without a message that something was blocked?", function(_, UI, m)
         if T.inCombat() then
             m.fought = true
             m.open = m.open or UI.open
-            return nil, nil, m.open and "Now finish the fight." or "Click List or Menu now."
+            return nil, nil, m.open and "Now finish the fight." or "Click List, or right-click the header, now."
         end
         if not m.fought then return nil, nil, "Waiting for a fight." end
         return true, { open = m.open }

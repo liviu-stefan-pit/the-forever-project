@@ -1406,6 +1406,7 @@ export const CODE_TEXTS = [
   ["ForeverGuide_UI/Goals.lua", "ForeverGuide_UI/GoalsText.lua", "goalsText"],
   ["ForeverGuide_Marks/MarksRare.lua", "ForeverGuide_Marks/MarksText.lua", "marksText"],
   ["ForeverGuide_UI/Panel.lua", "ForeverGuide_UI/PanelText.lua", "panelText"],
+  ["ForeverGuide_UI/List.lua", "ForeverGuide_UI/ListText.lua", "listText"],
 ] as const;
 
 /** Every generated file, by its path under addon/. */

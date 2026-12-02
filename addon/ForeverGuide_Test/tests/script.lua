@@ -107,7 +107,7 @@ check(must <= 90, "under 90 minutes without the optional sessions (" .. must .. 
 
 -- Every button and command in the script exists.
 local code, commands = "", read(ROOT .. "/Window.lua") .. read(ROOT .. "/../ForeverGuide/Core.lua")
-for _, f in ipairs({ "/Window.lua", "/../ForeverGuide_UI/Frame.lua", "/../ForeverGuide_UI/Panel.lua", "/../ForeverGuide_UI/View.lua", "/../ForeverGuide_Train/Train.lua" }) do code = code .. read(ROOT .. f) end
+for _, f in ipairs({ "/Window.lua", "/../ForeverGuide_UI/Frame.lua", "/../ForeverGuide_UI/Panel.lua", "/../ForeverGuide_UI/List.lua", "/../ForeverGuide_UI/View.lua", "/../ForeverGuide_Train/Train.lua" }) do code = code .. read(ROOT .. f) end
 for n, s in ipairs(T.sessions) do
     for k, step in ipairs(s.steps) do
         local both = step.Do .. step.See
@@ -115,7 +115,7 @@ for n, s in ipairs(T.sessions) do
         for c in both:gmatch("`(.-)`") do check(c == "/reload" or commands:find('"' .. c .. '"', 1, true), "command " .. c .. " exists") end
     end
 end
-check(code:find('"Window size: "', 1, true), "the menu has Window size")
+check(code:find('"Window size"', 1, true), "the menu has Window size")
 
 -- Dry run: every session as a character that fits, every check answered -------------------------
 

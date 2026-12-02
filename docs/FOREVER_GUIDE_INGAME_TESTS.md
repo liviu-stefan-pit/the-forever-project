@@ -34,9 +34,9 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 4 | Read the last chat line of the test. It names the starting zone you played and the guide that fits you. | Are the starting zone and the guide right for this character? **Yes** / **No** |
 | 5 | Drag the red bar at the top of the guide's window to another place. | Did it go where you put it? **Yes** / **No** |
 | 6 | Drag the lower right corner of the guide's window: first as small as it gets, then bigger. | Did the text always fit, with no line over another? **Yes** / **No** |
-| 7 | In the guide's window click **Menu**, then click Window size a few times. | Did the window change its size, with all text readable? **Yes** / **No** |
-| 8 | In the guide's window click **Done**. When the next task is there, click **Back**. | Is the first task there again? **Yes** / **No** |
-| 9 | In the guide's window click **List**. Scroll it with the mouse wheel, then click **Close**. | Could you read the steps, and did it scroll and close? **Yes** / **No** |
+| 7 | Right-click the header of the guide's window, click **Options**, then click Window size a few times. | Did the window change its size, with all text readable? **Yes** / **No** |
+| 8 | Type /fg done in chat. When the next task is there, type /fg undo. | Is the first task there again? **Yes** / **No** |
+| 9 | In the guide's window click **List**. Scroll it with the mouse wheel, then click the **x** at its top right. | Could you read the steps, and did it scroll and close? **Yes** / **No** |
 | 10 | Click the round button with the F at the minimap twice. Then right-click it and look at the menu. | Did the guide go and come back, and did a menu open? **Yes** / **No** |
 | 11 | Stand still outdoors. Turn, without walking, until the small arrow of your character on the minimap points straight up. | Does the bronze arrow at the top of the screen point right, with about 50 yd under it? **Yes** / **No** |
 | 12 | Stay there. Turn right, without walking, until the small arrow on the minimap points to the right. | Does the bronze arrow point straight up now, and did it turn smoothly? **Yes** / **No** |
@@ -45,7 +45,7 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 15 | Walk or ride about 60 yards in any direction. | Does the arrow point at a place your guide would send you to now? **Yes** / **No** |
 | 16 | Talk to somebody who has a quest for you or takes one. Look at the guide's window. Then close theirs. | Did the guide's window say what to take or hand in there? **Yes** / **No** |
 | 17 | Talk to any innkeeper, vendor or quest giver. Keep the window open for three seconds, then close it. | It goes on by itself. |
-| 18 | Attack an easy monster. During the fight click **List** and **Menu** in the guide's window. | Did the window work, without a message that something was blocked? **Yes** / **No** |
+| 18 | Attack an easy monster. During the fight click **List** in the guide's window, then right-click its header for the menu. | Did the window work, without a message that something was blocked? **Yes** / **No** |
 | 19 | Attack another easy monster and fight for a few seconds. | Was the fight smooth, without a stutter? **Yes** / **No** |
 | 20 | Attack an easy monster. During the fight type `/reload`. Then finish the fight and wait ten seconds. | Is the guide back, and was there no error message? **Yes** / **No** |
 | 21 | Play for about five minutes: take a quest, kill what it asks for, hand one in if you can. | Was the game smooth all the time? **Yes** / **No** |
@@ -67,7 +67,7 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 5 | Stand still and wait. | It goes on by itself after a few seconds. |
 | 6 | Read the guide's window again. | Is it clear what to do next, without knowing the addon? **Yes** / **No** |
 | 7 | Follow the arrow to Kaltunk, right in front of you. Talk to him, read, and close his window. Do not accept anything. | Did the guide stay on the same task? **Yes** / **No** |
-| 8 | In the guide's window click **Menu**. If it says Friendly nameplates: off, click that line. Then look at the people around you. | Are there names or bars over the people around you? **Yes** / **No** |
+| 8 | Right-click the header of the guide's window and click **Options**. If Friendly nameplates says Off, click that line. Then look at the people around you. | Are there names or bars over the people around you? **Yes** / **No** |
 | 9 | Go near Kaltunk and look above him. In the guide's window click the paragraph that tells you what to do, then click it again. | Was a small gold arrow floating over him, gone with the first click and back with the second? **Yes** / **No** |
 | 10 | Talk to Kaltunk again and accept his quest, Your Place In The World. Close his window. | Did the guide go on to the next task by itself? **Yes** / **No** |
 | 11 | Open your quest log with L, select Your Place In The World and abandon it. Wait until this window goes on (up to a minute and a half). | Does the guide tell you again to take that quest? **Yes** / **No** |
@@ -78,7 +78,7 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 16 | Go on in the Valley until the guide shows one card with two or more things to kill or collect. Do a little of each. | Are they all on one card, each with its own number, and does a finished one stay with a check mark? **Yes** / **No** |
 | 17 | At level 2 or 3 go back to the Den, to the step Train your abilities. Open your trainer's list, learn a new ability, close the list. | Did the step stay until you closed the list, and tick then? **Yes** / **No** |
 | 18 | In the guide's window click **Put on bar**. If it offers nothing, click **No**. | Is the new ability on your action bar? **Yes** / **No** |
-| 19 | In the guide's window click **Menu**, then click the line Friendly nameplates: on. | Are the names over people as they were before? **Yes** / **No** |
+| 19 | Right-click the header of the guide's window, click **Options**, then click the line Friendly nameplates (it says On). | Are the names over people as they were before? **Yes** / **No** |
 | 20 | Follow the guide until you are level 3. It takes about ten minutes. | Did every step tick by itself, at the right moment? **Yes** / **No** |
 | End | Click **Save**, then log out. | The window said *Finished*. |
 

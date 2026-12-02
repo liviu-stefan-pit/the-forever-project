@@ -3,246 +3,263 @@ ForeverGuideNS.goalsText = [==[
 local 
 then return end
  in ipairs(
-function M.
- then
-want
-level
  and 
-plainly(State.read(
+function
+then
+want
+ or 
+level
 name
+plainly(State.read(
 end
-or 
+ClearAllPoints
 if not 
-change
 number
+,"SetTextColor",
+change
+for _,
 goal
 if 
-plainly(
+.meter
 .text
-ClearAllPoints
-".. 
+:SetPoint("
+count
+plainly(
+M.toast(
+done
+got
  waits under Behind you
 bits[
-got
-toast
-meter
 return
-t[T.ACTIONS]
-UI.
+".. 
+not P.inner.excluded(
 %s*%d+%s
+:SetWidth(math.max(1
+UI.hears
+[T.ACTIONS]
 true
-count
 item
-"SetTextColor",c,c,
-then
-not 
+and
 State
 false
 g.lit
-done
+or 
+not 
+TOPLEFT",
 list
-function
-and 
-P.inner.
- .."
-)do
-,"player"),"
-=="
-GetItemCount
-NS.
-from
+UI.
+call
+of[q]
+type(
 `
 `!NS=ForeverGuideNS
-`1`R`0sText`(loadstring`(`D`Rcompiling `"
-`!UI,P,`E,T=`RUI,`RProgress,`R`E,`RRoute.T
-`!call,NONE=`=call,{}
+`4NS.`3sText`$loadstring`$`MNS.compiling `"
+`!UI,P,`I,T=NS.UI,NS.Progress,NS.`I,NS.Route.T
+`!`Q,NONE=`P`Q,{}
 `!M={}
-`RUIGoals.UI=M
-`!`J `2v,kind)
-`-`RisSecret(v)`Ktype(v)==kind`% `; v `+
-`+
-`$`0(g)
-`!`8,`&,`*
-`1g.q`%
-`!`I=C_QuestLog`(`E.read(C_QuestLog.GetQuestObjectives,g.q)
-`!o=type(`I)`Ptable"`K`I[g.n]
-`1type(o)~="table"`"
-`8,`&,`*=`2o.numFulfilled,"`/")`,0,`2o.numRequired,"`/")`,0,`2o`3,"string")
-`!`H=`2o.finished,"boolean")or(`&>0`(`8>=`&)
-`-`* `"
-`*=`*:gsub("^`>*/`>*",""):gsub("%s*:?`>*/`>*$","")
-`1`&<1`% `&=1 `+
-`1`H`% `8=`& `+
-`; `*,`8>`&`(`& `,`8,`&,`H
-else`1g.`A`%
-`!`As=C_Item `,NONE
-`8=`)`As.`Q `,`Q,g.`A),"`/")
-`*=`)`As.GetItemNameByID `,GetItemInfo,g.`A),"string")or"Items to collect"
-`&=g.`&
+NS.UIGoals.UI=M
+`!`% `9v,kind)
+`.NS.isSecret(v)`H `Sv)==kind `& `? v `,
+`,
+`% M.`3(g)
+`!`<,`',`*
+`4g.q `&
+`!`O=C_QuestLog`$`I.read(C_QuestLog.GetQuestObjectives,g.q)
+`!o=`S`O)=="table"`H `O[g.n]
+`4`So)~="table"`"
+`<,`',`*=`9o.numFulfilled,"`/")`L0,`9o.numRequired,"`/")`L0,`9o`6,"string")
+`!`;=`9o.finished,"boolean")or(`'>0`$`<>=`')
+`.`* `"
+`*=`*:gsub("^`B*/`B*",""):gsub("%s*:?`B*/`B*$","")
+`4`'<1 `& `'=1 `,
+`4`; `& `<=`' `,
+`? `*,`<>`'`$`'`(`<,`',`;
+else`4g.`G `&
+`!`Gs=C_Item`(NONE
+`<=`+`Gs.GetItemCount`(GetItemCount,g.`G),"`/")
+`*=`+`Gs.GetItemNameByID`(GetItemInfo,g.`G),"string")or"Items to collect"
+`'=g.`'
 else
-`!`',xp,most=`E.`'(),`)UnitXP`O`/"),`)UnitXPMax`O`/")
-`-`' `,`Dxp `"
-`1`'>g.`'`% `;"Level `5g.`',1,1,`? `+
-`1`'==g.`'`%
-`8,`&,`*=xp,g.extra `,0,"XP into `' `5g.`'
-`1`&==0`% `;"Level `5g.`',1,1,`? `+
+`!`),xp,most=`I.`)(),`+UnitXP,"player"),"`/"),`+UnitXPMax,"player"),"`/")
+`.`)`(`Mxp `"
+`4`)>g.`) `& `?"Level `@g.`),1,1,`F `,
+`4`)==g.`) `&
+`<,`',`*=xp,g.extra`(0,"XP into `) `@g.`)
+`4`'==0 `& `?"Level `@g.`),1,1,`F `,
 else
-`8,`&,`*=xp,most,"XP to `' `5`'+1 ..(`'+1<g.`' and" of `5g.`' or"")
-`+
-`+
-`-`8 `,`D`& `,`&<1 `"
-`; `*,`8>`&`(`& `,`8,`&,`8>=`&
-`+
-`$`:(g)
-`!`*,`8,`&,`H=M.`0(g)
-`!m=g.`:
-`-`* `,`Dm `"
-`H=`H `,g.ticked
-`1g.`8`(`8>g.`8`%
-`-`G`% `E.after(0.6,`=unlit)`+
-`G=`?
-`+
-g.`8=`8
-`!c=`H`(0.55 `,`G`(1 `,0.82
-`1g.`*~=`*`%
+`<,`',`*=xp,most,"XP to `) `@`)+1 ..(`)+1<g.`) `H" of `@g.`) or"")
+`,
+`,
+`.`<`(`M`'`(`'<1 `"
+`? `*,`<>`'`$`'`(`<,`',`<>=`'
+`,
+`% M`5(g)
+`!`*,`<,`',`;=M.`3(g)
+`!m=g`5
+`.`*`(`Mm `"
+`;=`;`(g.ticked
+`4g.`<`$`<>g.`< `&
+`.`K `& `I.after(0.6,`Punlit)`,
+`K=`F
+`,
+g.`<=`<
+`4g.`*~=`* `&
 g.`*=`*
-g`3:SetText(`*)
-`+
-m.`@:SetText(g.q`(`&==1 and"-"or"- `5`8`M/`5`&)
-call(m.`@,`Bc)
-call(g`3,`Bc)
-`+
-`$`:All(dim)
-f`,_,g`#`=`0s`N
-`-dim `,`G`%
-`1dim`% `G=nil `+
-M.`:(g)
-`+
-`+
-`+
-`$gauge(r,g,k,width)
-`!m=`=`:s[k]`,`=newMeter(k)
-`!_,_,`&=M.`0(g)
-`!`/=`& and(`&>1 `,`Dg.q)and#(`&`M/`5`&)*7+14 `,10
-g.`:,g`3,g.`*=m,r`3,nil
+g`6:SetText(`*)
+`,
+m.`8:SetText(g.q`$`'==1 `H(`; `H"Done"or"-")`L`< .."/`@`')
+`4`; `&
+`Q(m.`8`00.36,0.75,0.45)
+`Q(g`6`00.62,0.57,0.48)
+else
+`!lit=`K`$1`(0
+`Q(m.`8`0lit>0`$1`(0.88,lit>0`$1`(0.72,lit>0`$1`(0.35)
+`Q(g`6`00.95,0.92,0.84)
+`,
+`!share=`'>0`$math.min(1,`</`')`L0
+m.fill`C,math.floor((m.span`(0)*share+0.5)))
+`!fill=m.fill;
+(fill.SetColorTexture`(fill.SetTexture)(fill,`;`$0.36`(0.88,`;`$0.75`(0.72,`;`$0.45`(0.35,share>0`$1`(0)
+`,
+`% M`5All(dim)
+`2g`#`P`3s)do
+`.dim`(`K `&
+`4dim `& `K=nil `,
+M`5(g)
+`,
+`,
+`,
+`% M.gauge(r,g,k,width,off)
+`!m=UI`5s[k]`L`PnewMeter(k)
+`!_,_,`'=M.`3(g)
+`!`/=`' `H(`'>1`(`Mg.q)`H#(`' .."/`@`')*7+8`(30
+g`5,g`6,g.`*=m,r`6,nil
 m.row=r
 m:SetParent(r)
-m:`4()
+m:`-()
 m:SetAllPoints(r)
-m.`@:SetWidth(`/)
-call(r`3,"`4")
-r`3:SetPoint("TOPLEFT",r,"TOPLEFT",10+`/,-3)
+m.`8:SetWidth(`/)
+m.`8:`-()
+m.`8`7`N8+off,-3)
+`Q(r`6,"`-")
+r`6`7`Nr,"`N10+`/+off,-3)
+m.span=width-18-`/-off
+m.track:`-()
+m.track`7BOTTOMLEFT",r,"BOTTOMLEFT",10+`/+off,2)
+m.track`C,m.span))
 m:Show()
-`; width-14-`/
-`+
-`$ungauge()
-f`,_,m`#`=`:s`N
+`? width-14-`/-off
+`,
+`% M.ungauge()
+`2m`#UI`5s)do
 `!r=m.row
 m:Hide()
-`1r`%
+`4r `&
 m.row=nil
-r`3:`4()
-r`3:SetPoint("CENTER")
-`+
-`+
-`+
-`$`0sOf(rows,quests,add,out,seen,`*d)
-`!`I,of={},{}
-`!`J `0(g,key,m)
-`1seen[key]`,`DM.`0(g)`"
-seen[key]=`?
-g.ticked=`Dm.open`(P.status(m.t)`P`H"`,nil
+r`6:`-()
+r`6`7CENTER")
+`,
+`,
+`,
+`% M.`3sOf(rows,quests,add,out,seen,`*d)
+`!`O,of={},{}
+`!`% `3(g,key,m)
+`4seen[key]`L`MM.`3(g)`"
+seen[key]=`F
+g.ticked=`Mm.open`$P.status(m.t)=="`;"`Lnil
 out[#out+1]=g
-add((M.`0(g)),"`0",nil,nil,nil,nil,g)
-`+
-f`,_,m`#rows`N
-f`,_,a`#m.`<`N
-`!k,q,n=`LquestOf(a)
-`1k`PC"`C
-`-of[q]`C
-of[q]={}
-`I[#`I+1]=q
-`+
-table.insert(of[q],{m,n})
-`+
-`+
-`+
-f`,_,q`#`I`N
-`!c=`Lcode(q)
-`!`*=quests[q]`Kquests[q][3]or"the quest"
-`1c%4>=2`%
-`1`*d or#`I>1`% add(`*,"head")`+
-`!`@=math.floor(c/8)%32
-f`,_,e`#of[q]`N
-`!`S,to=e[2],e[2]
-`-`S `,`S<1 `,`S>`@`% `S,to=1,`@ `+
-f`,i=`S,to do `0({q=q,n=i},q`M/`5i,e[1])`+
-`+
-else`1c%2==0`(`D`Lexcluded(q)`C
-add("Not in your quest log: take `5`*`M first.","small")
-`+
-`+
-f`,_,m`#rows`N
-f`,_,a`#m.`<`N
-`1a[1]`PI"`K`Da[4]`Ktype(a[3])`P`/"`C
-`0({`A=a[2],`&=a[3]},"i`5a[2],m)
-else`1a[1]`PX"`C
-`0({`'=a[2],extra=a[3]},"x`5a[2].."/"..(a[3]`,0),m)
-`+
-`+
-`+
-`+
+add((M.`3(g)),"`3",nil,nil,nil,nil,g)
+`,
+`2m`#rows)do
+`2a`#m.t`E)do
+`!k,q,n=P.inner.questOf(a)
+`4k=="C"`&
+`.`R`&
+`R={}
+`O[#`O+1]=q
+`,
+table.insert(`R,{m,n})
+`,
+`,
+`,
+`2q`#`O)do
+`!c=P.inner.code(q)
+`!`*=quests[q]`H quests[q][3]or"the quest"
+`!own=`S`*d)=="`%"
+`4own `H(c%4>=2 or(c%2==0`$`Aq)))`& `*d(q,`R[1][1])`,
+`4c%4>=2 `&
+`.own `H(`*d or#`O>1)`& add(`*,"head")`,
+`!`8=math.floor(c/8)%32
+`2e`#`R)do
+`!from,to=e[2],e[2]
+`.from`(from<1`(from>`8 `& from,to=1,`8 `,
+f`Li=from,to do `3({q=q,n=i},q .."/`@i,e[1])`,
+`,
+else`4c%2==0`$`Aq)`&
+add("Not in your quest log: take `@`* .." first.","small")
+`,
+`,
+`2m`#rows)do
+`2a`#m.t`E)do
+`4a[1]=="I"`H `Ma[4]`H `Sa[3])=="`/"`&
+`3({`G=a[2],`'=a[3]},"i`@a[2],m)
+else`4a[1]=="X"`&
+`3({`)=a[2],extra=a[3]},"x`@a[2].."/"..(a[3]`L0),m)
+`,
+`,
+`,
+`,
 `!EVENTS={"QUEST_LOG_UPDATE","UNIT_QUEST_LOG_CHANGED","BAG_UPDATE_DELAYED","PLAYER_XP_UPDATE","PLAYER_LEVEL_UP"}
-`$watch(`0s)
-`!old=`=`0s
-`=`0s=`0s
-`!bits={`F,`F,`F,`F,`F}
-f`,_,g`#`0s `,NONE`N
-f`,_,o`#old `,NONE`N
-`1o.q==g.q`(o.n==g.n`(o.`A==g.`A`(o.`'==g.`'`% g.`8,`G=o.`8,o.lit `+
-`+
-`1g.q`%
-`71],`72]=`?,`?
-else`1g.`A`%
-`73]=`?
+`% M.watch(`3s)
+`!old=`P`3s
+`P`3s=`3s
+`!bits={`J,`J,`J,`J,`J}
+`2g`#`3s`(NONE)do
+`2o`#old`(NONE)do
+`4o.q==g.q`$o.n==g.n`$o.`G==g.`G`$o.`)==g.`) `& g.`<,`K=o.`<,o.lit `,
+`,
+`4g.q `&
+`>1],`>2]=`F,`F
+else`4g.`G `&
+`>3]=`F
 else
-`74],`75]=`?,`?
-`+
-M.`:(g)
-`+
-`=hears=`=hears or{}
-f`,k,event`#EVENTS`N
-`1`7k]~=(`=hears[k]`,`F)`C
-`=hears[k]=`7k];
-(`7k]`K`Ron `,`Roff)(event,`=`@ed)
-`+
-`+
-`+
-`$`9(text,undo)
-`!`9={text,undo}
-`=told=`9
-`=refresh()
-`E.after(undo`(5 `,8,`J()
-`1`=told~=`9 `"
-`=told=nil
-`=refresh()
-`+)
-`+
-`!WORDS={skip="Skipped. It`6.",go="Moved there.",catchup="Catching up.",skipquest="Left f`,later."}
-`$news(what,`*)
-`!`.=`RPlanner.`.
-`1`.~=`=seen`%
-`=seen=`.
-`!first=`.`(`..kind`Pauto"`K`..tasks[1]
-`!a=first`(firs`<[1]
-`1`.`% M.`9(a`(a[1]`PL"and"Trainer visited."`,`..travel and"Skipped."`,WORDS[`..kind]or"Done.",`?)`+
-`+
-`1what`Plater"`C
-M.`9(`*`M is too hard f`,you now. It comes back later.")
-else`1what`Pback"`C
-M.`9(`*`M fits your `' now. It`6.")
-else`1what`Pcaughtup"`C
-M.`9("All caught up. Back on the route.")
-`+
-`+
+`>4],`>5]=`F,`F
+`,
+M`5(g)
+`,
+`D=`D or{}
+f`Lk,event`#EVENTS)do
+`4`>k]~=(`D[k]`L`J)`&
+`D[k]=`>k];
+(`>k]`H NS.on`(NS.off)(event,`P`8ed)
+`,
+`,
+`,
+`% `:text,undo)
+`!toast={text,undo}
+`Ptold=toast
+`Prefresh()
+`I.after(undo`$5`(8,`%()
+`4`Ptold~=toast `"
+`Ptold=nil
+`Prefresh()
+`,)
+`,
+`!WORDS={skip="Skipped. It`=.",go="Moved there.",catchup="Catching up.",skipquest="Left f`Llater."}
+`% M.news(what,`*)
+`!`1=NS.Planner.`1
+`4`1~=`Pseen `&
+`Pseen=`1
+`!first=`1`$`1.kind=="auto"`H `1.tasks[1]
+`!a=first`$first`E[1]
+`4`1 `& `:a`$a[1]=="L"`H"Trainer visited."`L`1.travel `H"Skipped."`LWORDS[`1.kind]or"Done.",`F)`,
+`,
+`4what=="later"`&
+`:`* .." is too hard f`Lyou now. It comes back later.")
+else`4what=="back"`&
+`:`* .." fits your `) now. It`=.")
+else`4what=="caughtup"`&
+`:"All caught up. Back on the route.")
+`,
+`,
 ]==]

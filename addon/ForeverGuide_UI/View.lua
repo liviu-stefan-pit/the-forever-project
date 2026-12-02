@@ -10,34 +10,29 @@ local call, floor, max = UI.call, math.floor, math.max
 local M = {}
 NS.UIView.UI = M
 
-local MUTED = "|cffc4b496"
-
--- The text's red, green, blue, and the back's when the row stands out.
+-- The text's red, green, blue, and the back's when the row stands out. The colours are the website's (docs/DESIGN.md):
+-- parchment ink, muted, bronze, gold for names, tip blue.
 local STYLES = {
-    title = { 1, 0.82, 0 }, text = { 0.92, 0.92, 0.92 }, small = { 0.7, 0.7, 0.7 }, head = { 1, 0.82, 0 },
-    here = { 0.36, 1, 0.42, 0.08, 0.2, 0.1 }, card = { 1, 0.91, 0.64, 0.3, 0.07, 0.07 }, link = { 0.49, 0.7, 0.88 },
-    goal = { 0.82, 0.82, 0.82 }, button = { 0.95, 0.92, 0.84, 0.24, 0.16, 0.06 }, row = { 0.82, 0.82, 0.82 },
+    title = { 1, 0.82, 0 }, quest = { 1, 0.82, 0 }, line = { 0.77, 0.71, 0.59 }, text = { 0.95, 0.92, 0.84 }, small = { 0.77, 0.71, 0.59 },
+    head = { 1, 0.82, 0 }, here = { 0.36, 1, 0.42 }, card = { 1, 0.91, 0.64 }, link = { 0.49, 0.7, 0.88 }, lead = { 0.49, 0.7, 0.88 },
+    goal = { 0.95, 0.92, 0.84 }, button = { 0.95, 0.92, 0.84, 0.16, 0.11, 0.07 }, row = { 0.95, 0.92, 0.84 }, where = { 0.49, 0.7, 0.88 },
 }
 
-local function colour(t, r, g, b, a) (t.SetColorTexture or t.SetTexture)(t, r, g, b, a) end
+-- The cards rows are grouped in: back, edge and rail. now: the task. step: the rest of the step, in order. tip: a note
+-- of the route. alert: what the guide says or asks. here: what this person wants. side: behind you, later.
+local CARDS = {
+    now = { { 0.09, 0.065, 0.05, 0.94 }, { 0.42, 0.33, 0.18 }, { 0.77, 0.24, 0.2 } },
+    step = { { 0.07, 0.055, 0.045, 0.88 }, { 0.3, 0.24, 0.14 }, { 0.42, 0.33, 0.18 } },
+    tip = { { 0.05, 0.08, 0.11, 0.92 }, { 0.2, 0.32, 0.42 }, { 0.49, 0.7, 0.88 } },
+    alert = { { 0.2, 0.06, 0.05, 0.94 }, { 0.6, 0.22, 0.18 }, { 0.88, 0.72, 0.35 } },
+    here = { { 0.05, 0.12, 0.07, 0.92 }, { 0.2, 0.42, 0.26 }, { 0.36, 0.75, 0.45 } },
+    side = { { 0.07, 0.055, 0.045, 0.88 }, { 0.3, 0.24, 0.14 }, { 0.88, 0.58, 0.23 } },
+}
+-- The pages of the list that change with the guide (List.lua).
+local LIVE = { steps = true, behind = true, later = true, guides = true }
+local PAD, INSET = 6, 12 -- air at the top and foot of a card, and how far in its rows begin
 
--- The line with the website's address: to be selected and copied, not to be changed.
-local function link()
-    local edit = CreateFrame("EditBox", nil, UI.frame)
-    UI.edit = edit
-    call(edit, "SetAutoFocus", false)
-    UI.font(edit)
-    local back = edit:CreateTexture(nil, "BACKGROUND")
-    back:SetAllPoints()
-    colour(back, 0.15, 0.2, 0.26, 1)
-    local all = function(e) call(e, "HighlightText") end
-    edit:SetScript("OnTextChanged", function(e)
-        if e:GetText() ~= e.url then e:SetText(e.url) end
-    end)
-    edit:SetScript("OnEscapePressed", function(e) e:ClearFocus() end)
-    edit:SetScript("OnEditFocusGained", all)
-    edit:SetScript("OnMouseUp", all)
-end
+local function colour(t, r, g, b, a) (t.SetColorTexture or t.SetTexture)(t, r, g, b, a) end
 
 -- How a row looks. word: a click does something.
 local function style(r, style, word)
@@ -45,9 +40,24 @@ local function style(r, style, word)
     call(r.text, "SetTextColor", s[1], s[2], s[3])
     call(r.text, "SetJustifyH", style == "button" and "CENTER" or "LEFT")
     call(r, "EnableMouse", word ~= nil or r.tip ~= nil)
-    colour(r.back, s[4] or 0, s[5] or 0, s[6] or 0, s[4] and 0.8 or 0)
+    colour(r.back, s[4] or 0, s[5] or 0, s[6] or 0, s[4] and 0.95 or 0)
+    -- Only a button has an edge; a row was one before, perhaps.
+    UI.rim(r, style == "button")
+    -- A heading as the game's objective tracker writes one: gold, a thin line under it.
+    if style == "head" then
+        if not r.rule then
+            r.rule = r:CreateTexture(nil, "ARTWORK")
+            r.rule:SetPoint("BOTTOMLEFT", 0, 0)
+            r.rule:SetPoint("BOTTOMRIGHT", 0, 0)
+            r.rule:SetHeight(1)
+        end
+        colour(r.rule, 0.88, 0.72, 0.35, 0.55)
+        r.rule:Show()
+    elseif r.rule then
+        r.rule:Hide()
+    end
     if style == "link" then
-        if not UI.edit then link() end
+        if not UI.edit then UI.link() end
         local edit = UI.edit
         edit.url = P.handoffURL()
         edit:SetParent(r)
@@ -70,13 +80,6 @@ local function plain(s)
 end
 M.plain = plain
 
--- A row of what was left behind.
-function M.left(row)
-    return plain(row.name) .. (row.abandoned and " (abandoned)" or row.back and " (fits you now)" or "") .. MUTED .. "  " .. row.steps
-        .. (row.steps == 1 and " step" or " steps") .. (row.yards and ("  %d yd"):format(row.yards) or "")
-        .. (row.minutes and ("  about %d min"):format(row.minutes) or "") .. (row.guide and "  in " .. row.guide or "") .. "|r"
-end
-
 local HERE = { "turnin", "Hand in here: ", "here", "accept", "Take here: ", "here", "later", "Later in the guide (now is fine too): ", "small",
     "other", "Not on the route: ", "small" }
 
@@ -85,7 +88,8 @@ local HERE = { "turnin", "Hand in here: ", "here", "accept", "Take here: ", "her
 local function view()
     local L = NS.Planner
     local items = { title = "ForeverGuide", step = "Horde 1-" .. (NS.data and NS.data.top or 50) }
-    local function add(text, style, word, arg, n, tip, g) items[#items + 1] = { text, style or "text", word, arg, n, tip, g } end
+    -- items.group: the card the rows added now go in (CARDS).
+    local function add(text, style, word, arg, n, tip, g, sign) items[#items + 1] = { text, style or "text", word, arg, n, tip, g, sign, items.group } end
     local route, s = P.route(), State.suggestion()
     local t, held, why
     if L then t, held, why = L.current() end
@@ -93,29 +97,38 @@ local function view()
     if fight then t = nil end -- what is shown belongs to the guide before
     local meta = NS.data.packs
     local trip = t and not State.off and L.trip() or nil
+    items.group = "alert"
     local mark = NS.Marks and NS.Marks.set(not State.off and not held and t, route, add, trip)
+    items.group = nil
 
     if UI.told then
+        items.group = "alert"
         add(UI.told[1], "card")
         if UI.told[2] and L and L.change then add("Undo", "button", "undo") end
+        items.group = nil
     end
     local away = NS.Loader.reloadFor
     if away then
+        items.group = "alert"
         add((meta[away] and meta[away][1] or "That guide") .. " was put away to save memory. Reload the screen to open it.", "card")
         add("Reload", "button", "reload", nil, 2)
         add("Not now", "button", "noreload", nil, 2)
+        items.group = nil
     end
 
     local function handoff()
+        items.group = "now"
         add("Level " .. NS.data.top, "title")
         add("The route ends here. The website: click the line below, press Ctrl+C and paste it into your browser:")
         add("", "link")
         add("On the website, Sync (with the addon AdventureLog) ticks off what you have already done.", "small")
         add("Choose a guide to play here", "button", "page", "guides")
+        items.group = nil
     end
 
     -- The suggestion: what it says, and what can be answered.
     if s and State.seen and not State.off then
+        items.group = "alert"
         add(upper(plain(s.text):gsub(" %-> ", ": ")), "card")
         -- The arrival step itself is the card below.
         for _, line in ipairs(not (s.kind == "next" and t and s.task == t) and s.lines or {}) do add(plain(line)) end
@@ -132,7 +145,9 @@ local function view()
         else
             add("OK", "button", "yes")
         end
+        items.group = nil
     end
+    items.group = "now"
 
     if State.off == "none" then
         add("No route yet", "title")
@@ -146,12 +161,16 @@ local function view()
         add("ForeverGuide is not installed completely. Install it again, or tick every ForeverGuide line in the AddOns list of the character screen.")
         return items
     end
+    items.group = nil
     if not NS.char.tracker.known then
+        items.group = "tip"
         add("Follow the arrow and do what is written here. It moves on by itself.", "card")
         add("Got it", "button", "known")
     end
 
+    items.group = "alert"
     if NS.learned or NS.short or (NS.char.trained and NS.char.trained.next) then NS.Trainer.card(add, t) end
+    items.group = nil
 
     local stops = 0
     if route then
@@ -164,8 +183,10 @@ local function view()
             if t and last == t[T.STEP] then here = steps end
         end
         items.step = here and ("Step %d / %d"):format(here, steps) or steps .. " steps"
+        items.done = here and steps > 0 and (here - 1) / steps or nil
     end
 
+    items.group = "now"
     if not t then
         if coming then
             add("One moment", "title")
@@ -193,6 +214,7 @@ local function view()
             add("Choose", "button", "page", "zones")
         end
     else
+        items.group = "here"
         local talk = L.talk()
         local any = not talk
         local said = {}
@@ -208,20 +230,22 @@ local function view()
             end
         end
         if not any then add("The guide wants nothing here.", "small") end
+        items.group = nil
         UI.body(items, add, t, held, trip, route, mark, stops)
     end
 
+    items.group = "side"
     local cu = L.catchup()
     if cu then
         add("Catching up", "head")
-        for k = 1, math.min(4, #cu) do add(M.left(cu[k]), "row", "go", cu[k], nil, "Go there now.") end
+        for k = 1, math.min(4, #cu) do add(UI.left(cu[k]), "row", "go", cu[k], nil, "Go there now.") end
         if #cu > 4 then add("+" .. #cu - 4 .. " more", "row", "page", "behind") end
         if t then add("Skip quest", "button", "skip", nil, 2) end
         add("Stop catching up", "button", "stop", nil, t and 2 or 1)
     elseif route then
         local rows, all = L.behind(3)
         if all > 0 then add("Behind you", "head") end
-        for _, row in ipairs(rows) do add(M.left(row), "row", "go", row, nil, "Go back for it, then for the rest you skipped.") end
+        for _, row in ipairs(rows) do add(UI.left(row), "row", "go", row, nil, "Go back for it, then for the rest you skipped.") end
         if all > #rows then add("+" .. all - #rows .. " older", "row", "page", "behind") end
     end
     local later = L.postponed()
@@ -259,25 +283,74 @@ local function share(k, n, width)
     return x, floor((k + 1) * (width + 4) / n) - 4 - x
 end
 
--- Under each other; those with the same n share a line of n. Returns the height. A row: text, style, word, argument, n, tooltip.
+-- Under each other; those with the same n share a line of n. Returns the height. A row: text, style, word, argument, n, tooltip,
+-- counter, sign (the picture before a quest's name, or "in": only as far in as a name is).
 local function fill(items, width)
-    local pool, child = UI.pool, UI.frame.child
-    local y, column, tall, meters = 0, 0, 0, 0
+    local pool, child, panels = UI.pool, UI.frame.child, UI.panels
+    local y, column, tall, meters, used, gap = 0, 0, 0, 0, 0, 4
+    local card, top
+    -- Background 0% (the default): no backs at all, words on the screen as the game's own tracker. The cards still
+    -- keep their rows together.
+    local clear = UI.num(NS.db.opacity, 0, 1, 0) == 0
     if UI.meters[1] then UI.ungauge() end
+    -- A card ends: its back goes under its rows, and there is air before the next.
+    local function shut()
+        if not card then return end
+        if clear then
+            y, card, gap = y - gap + PAD + 6, nil, 4
+            return
+        end
+        used = used + 1
+        local p, c = panels[used] or UI.panel(used), CARDS[card]
+        y = y - gap + PAD
+        p:ClearAllPoints()
+        p:SetPoint("TOPLEFT", child, "TOPLEFT", 0, -top)
+        p:SetSize(width, y - top)
+        colour(p.back, c[1][1], c[1][2], c[1][3], c[1][4])
+        colour(p.rim, c[2][1], c[2][2], c[2][3], 1)
+        colour(p.rail, c[3][1], c[3][2], c[3][3], 1)
+        p:Show()
+        y, card, gap = y + 6, nil, 4
+    end
     for i = 1, #items do
         local it = items[i]
         local r, n, word = pool[i] or UI.row(), it[5] or 1, it[3]
-        local x, w = share(column, n, width)
-        local inner = w - (word and 16 or 4)
+        if column == 0 and it[9] ~= card then
+            shut()
+            if it[9] and CARDS[it[9]] then card, top, gap = it[9], y, 2 end
+            if card then y = y + PAD end
+        end
+        local x, w = share(column, n, card and width - INSET - 6 or width)
+        if card then x = x + INSET end
+        local inner, sign = w - (word and 16 or 4), it[8]
+        local tight = it[2] == "row" or it[2] == "quest" or it[2] == "small"
         r.word, r.arg, r.tip = word, it[4], it[6]
         style(r, it[2], word)
         if it[7] then
             meters = meters + 1
-            inner = UI.gauge(r, it[7], meters, w)
+            inner = UI.gauge(r, it[7], meters, w, sign and 14 or 0)
+        elseif sign then
+            inner = w - 26
+            r.text:ClearAllPoints()
+            r.text:SetPoint("TOPLEFT", r, "TOPLEFT", 22, -2)
+            r.inset = true
+        elseif r.inset then
+            r.inset = nil
+            r.text:ClearAllPoints()
+            r.text:SetPoint("CENTER")
         end
+        if sign and sign ~= "in" then
+            r.sign:SetTexture("Interface\\AddOns\\ForeverGuide\\media\\" .. sign)
+            r.sign:Show()
+        else
+            r.sign:Hide()
+        end
+        -- A little air over each quest, but not at the top of its card.
+        if it[2] == "quest" and column == 0 and y > (card and top + PAD or 0) then y = y + 4 end
         r.text:SetWidth(inner)
         say(r.text, it[1])
-        local h = it[2] == "link" and 26 or height(r.text, inner) + (it[7] and 6 or word and it[2] ~= "row" and 10 or 4)
+        local h = it[2] == "link" and 26 or height(r.text, inner) + (it[7] and 10 or (it[2] == "button" or it[2] == "head") and 10 or word and not tight and 10 or 4)
+        if it[2] == "quest" and h < 18 then h = 18 end
         tall = column == 0 and h or max(tall, h)
         r:ClearAllPoints()
         r:SetPoint("TOPLEFT", child, "TOPLEFT", x, -y)
@@ -286,9 +359,11 @@ local function fill(items, width)
         r:Show()
         column = column + 1
         if column == n or not items[i + 1] or (items[i + 1][5] or 1) ~= n then
-            y, column = y + tall + 4, 0
+            y, column = y + tall + gap, 0
         end
     end
+    shut()
+    for i = used + 1, #panels do panels[i]:Hide() end
     for i = #items + 1, #pool do
         local r = pool[i]
         r.word, r.arg, r.tip = nil, nil, nil
@@ -305,26 +380,27 @@ function M.render()
     local w, h = UI.size()
     say(f.title, items.title)
     say(f.step, items.step)
-    f.title:SetWidth(w - 50)
-    f.step:SetWidth(w - 50)
-    local top = height(f.title, w - 50) + height(f.step, w - 50) + 14
+    -- How far into the guide: the bar at the header's foot.
+    local done = items.done or 0
+    f.done:SetWidth(math.max(1, floor((w - 22) * done + 0.5)));
+    (done > 0 and f.done.Show or f.done.Hide)(f.done)
+    -- Beside the title: Skip, List and the fold button.
+    f.title:SetWidth(w - 112)
+    f.step:SetWidth(w - 112)
+    local top = height(f.title, w - 112) + height(f.step, w - 112) + 22
     f.head:SetHeight(top)
-    for k, b in ipairs(f.bar) do
-        local x, wide = share(k - 1, 5, w - 20)
-        b:SetPoint("BOTTOMLEFT", 10 + x, 8)
-        b:SetSize(wide, 24)
-    end
     -- Folded: the header alone. Else as high as what it says, and not higher than the player made it.
     local fold = NS.char.tracker.fold == true
     if fold then items, items.goals, items.places, items.from = { from = items.from }, nil, nil, items.from end
-    local content, most = fill(items, w - 20), h - top - 44
+    say(f.fold.text, fold and "+" or "-")
+    local content, most = fill(items, w - 20), h - top - 12
     if items.goals or UI.goals then UI.watch(items.goals) end
     local much = content > most
     local room = much and most - 20 or UI.sizing and most or max(20, content)
     f.child:SetSize(w - 20, max(1, content))
     f.body:SetPoint("TOPLEFT", 10, -top - 4)
     f.body:SetSize(w - 20, room)
-    if not UI.sizing then f:SetHeight(fold and top + 2 or top + 44 + room + (much and 20 or 0)) end
+    if not UI.sizing then f:SetHeight(fold and top + 2 or top + 12 + room + (much and 20 or 0)) end
     for _, b in ipairs(f.bar) do (fold and b.Hide or b.Show)(b) end;
     (fold and f.body.Hide or f.body.Show)(f.body);
     (much and not fold and f.more.Show or f.more.Hide)(f.more)
@@ -339,5 +415,6 @@ function M.render()
     -- (A client that cannot format shows no yards here; the arrow has them.)
     UI.spots = spots and spots[1] and spots[1][1].text.SetFormattedText and spots or nil
     if UI.spots then UI.moved(State.position()) end
-    if UI.open then UI.page() end
+    -- The list again only where it follows the guide: a menu stays as it is, and its code is not compiled for nothing.
+    if LIVE[UI.open] then UI.page() end
 end

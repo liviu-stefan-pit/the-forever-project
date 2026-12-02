@@ -14,12 +14,14 @@ NS.UIView = NS.lazy("viewText", "UI", 0)
 NS.UIGoals = NS.lazy("goalsText", "UI", 0)
 NS.UICard = NS.lazy("cardText", "UI", 0)
 NS.UIPanel = NS.lazy("panelText", "UI", 0)
+NS.UIList = NS.lazy("listText", "UI", 0)
 NS.UIFrame = NS.lazy("frameText", "UI", 0)
-local names = { body = "UICard" }
-for name in ("render plain left say"):gmatch("%a+") do names[name] = "UIView" end
+local names = { body = "UICard", link = "UICard", left = "UICard" }
+for name in ("render plain say"):gmatch("%a+") do names[name] = "UIView" end
 for name in ("news toast goal meter meterAll goalsOf gauge ungauge watch"):gmatch("%a+") do names[name] = "UIGoals" end
-for name in ("act hint page"):gmatch("%a+") do names[name] = "UIPanel" end
-for name in ("start show newMeter apply button window font words save put place dragStart dragStop sizeStart sizeStop miniDrag row sized fade fold"):gmatch("%a+") do
+for name in ("act options"):gmatch("%a+") do names[name] = "UIPanel" end
+for name in ("hint page lines"):gmatch("%a+") do names[name] = "UIList" end
+for name in ("start show newMeter apply button window font words save put place dragStart dragStop sizeStart sizeStop miniDrag row sized fade fold edges panel rim"):gmatch("%a+") do
     names[name] = "UIFrame"
 end
 local UI = NS.cold("UI", names)
@@ -27,6 +29,7 @@ NS.UI = UI
 
 UI.pool = {}                     -- the rows of the tracker
 UI.meters = {}                   -- the counters that stand in some of them (Frame.lua)
+UI.panels = {}                   -- the backs of the cards the rows are grouped in (Frame.lua)
 UI.scroll, UI.far = 0, 0         -- pixels the rows are moved up, and can be
 -- frame, list, mini, edit, light: the frames, once they are there. shown: the tracker is. open: the list's page.
 -- told: the toast. seen: the change the player was told of. spots: where the yards go: { row, words, map, x, y } each.
@@ -117,7 +120,10 @@ function UI.enter(button)
         light:Show()
     end
     if not tip or not GameTooltip then return end
-    call(GameTooltip, "SetOwner", button, "ANCHOR_RIGHT")
+    -- On the side with room: next to a list on the right of the screen it would run off the edge.
+    local right, wide = call(button, "GetRight"), call(UIParent, "GetWidth")
+    local left = type(right) == "number" and type(wide) == "number" and right > wide * 0.6
+    call(GameTooltip, "SetOwner", button, left and "ANCHOR_LEFT" or "ANCHOR_RIGHT")
     call(GameTooltip, "SetText", (tip == "mini" or type(tip) == "table") and UI.hint(tip) or tip, 0.95, 0.92, 0.84, 1, true)
     call(GameTooltip, "Show")
 end

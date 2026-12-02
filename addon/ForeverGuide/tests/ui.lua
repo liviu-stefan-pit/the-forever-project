@@ -141,6 +141,15 @@ return function(ROOT, tocFiles, check)
             W.menu = {}
             fn(owner, { CreateTitle = function() end, CreateButton = function(_, text, f) W.menu[#W.menu + 1] = { text, f } end })
         end } or nil
+        Settings = W.settings and {
+            RegisterCanvasLayoutCategory = function(f, name)
+                W.canvas, W.category = f, name
+                return { GetID = function() return 7 end }
+            end,
+            RegisterAddOnCategory = function() W.registered = true end,
+            OpenToCategory = function(id) W.opened = id end,
+        } or nil
+        IsShiftKeyDown = function() return W.shift == true end
         CreateFrame = function(kind, name, parent, template)
             assert(template == nil, "no template of the client")
             local f = region(kind, name, parent)
@@ -262,9 +271,14 @@ return function(ROOT, tocFiles, check)
         return table.concat(out, "\n")
     end
     local function has(text) return screen():find(text, 1, true) ~= nil end
+    -- What a line says, with what stands at its right in the list: "Arrow: on", "Window size: 100%".
+    local function label(b)
+        local v = b.value and b.value.shown and b.word ~= "page" and bare(b.value.text_)
+        return bare(b.text.text_) .. (v and v ~= "" and ": " .. v:lower() or "")
+    end
     local function button(text, list)
         for _, b in ipairs(list or rows()) do
-            if b.shown and bare(b.text.text_):sub(1, #text) == text and b.word then return b end
+            if b.shown and label(b):sub(1, #text) == text and b.word then return b end
         end
     end
     local function click(b)
@@ -276,13 +290,30 @@ return function(ROOT, tocFiles, check)
     local function press(text) return click(button(text)) end
     local function bar(text) return click(button(text, UI.frame.bar)) end
     local function line(text) return click(button(text, UI.list and UI.list.rows)) end
+    -- What /fg done does.
+    local function tick()
+        NS.UI.act("done")
+        wait(0.05)
+    end
+    local function undo()
+        NS.UI.act("undo")
+        wait(0.05)
+    end
+    -- A right click on the header.
+    local function gear()
+        local head = UI.frame.head
+        head.scripts.OnClick(head, "RightButton")
+        wait(0.05)
+    end
+    -- A line of the menu, or of its options, which are longer than the list.
     local function menu(text)
-        click(UI.frame.gear)
-        -- The menu is longer than the list.
-        for _ = 1, 3 do
-            local b = button(text, UI.list.rows)
+        gear()
+        local b = button(text, UI.list.rows)
+        if b then return click(b) end
+        for _, page in ipairs({ "options", "more" }) do
+            NS.UI.act("page", page)
+            b = button(text, UI.list.rows)
             if b then return click(b) end
-            NS.UI.act("scroll", 14)
         end
         return false
     end
@@ -312,20 +343,22 @@ return function(ROOT, tocFiles, check)
         local top, body = f.head.h, f.body
         if f.title:GetStringHeight() + f.step:GetStringHeight() + 8 > top then return "the header is cut off" end
         if f.title.w > w - 42 then return "the title runs into the x" end
-        local bottom = f.more.shown and 54 or 32
+        local bottom = f.more.shown and 26 or 6
         if -body.points.TOPLEFT[2] < top then return "the rows begin in the header" end
         if h - (-body.points.TOPLEFT[2]) - body.h < bottom then return "the rows run into the buttons" end
         if body.h < 20 then return "no room for the rows: " .. body.h end
         if y + tall > body.h and not f.more.shown then return "what is below cannot be reached" end
         if UI.far < y + tall - body.h then return "the end cannot be scrolled to" end
-        local last = 0
+        -- The header's buttons: after the title, beside each other, before the one that folds.
+        local edge = 10 + f.title.w
         for k, b in ipairs(f.bar) do
-            local p = b.points.BOTTOMLEFT
-            if p[1] < last then return "button " .. k .. " overlaps" end
+            local left = w + b.points.TOPRIGHT[1] - b.w
+            if left < edge then return "button " .. k .. " overlaps" end
             if #b.text.text_ * 6.5 > b.w then return "button " .. k .. " is too narrow" end
-            last = p[1] + b.w
+            edge = left + b.w
         end
-        if last ~= w - 10 then return "the buttons do not end where the rows end" end
+        if edge > w + f.fold.points.TOPRIGHT[1] - f.fold.w then return "the buttons run into the one that folds" end
+        if #f.bar ~= 2 then return "the header has " .. #f.bar .. " buttons" end
         return nil
     end
     local function listLayout()
@@ -354,7 +387,7 @@ return function(ROOT, tocFiles, check)
         ok(NS.Arrow.frame and NS.Arrow.frame.shown and NS.db.arrow, "with the arrow")
         ok(has("Follow the arrow") and button("Got it") ~= nil, "it says in one line what to do")
         local t = L.current()
-        ok(t and screen():find(bare(t[8]):match("^[^\n]*"):sub(1, 20), 1, true), "and what the first task is")
+        ok(t and has("Accept from " .. L.name(t)), "and what the first task is")
         is(UI.frame.title.text_, "Durotar  1-12", "guide and levels in the header")
         ok(UI.frame.step.text_:match("^Step 1 / %d+$"), "and the step (" .. UI.frame.step.text_ .. ")")
         ok(has("Thousand Needles") and screen():find("%d+ yd"), "zone, coordinates and distance")
@@ -462,8 +495,7 @@ return function(ROOT, tocFiles, check)
         -- Hidden, they are said in the chat.
         login({ level = 14 })
         press("Follow this")
-        click(UI.frame.gear)
-        bar("Hide")
+        menu("Hide the guide")
         ok(not UI.shown and not UI.frame.shown and not UI.list.shown, "Hide hides the window and the list")
         W.level = 24
         fire("PLAYER_LEVEL_UP", 24)
@@ -486,8 +518,7 @@ return function(ROOT, tocFiles, check)
         press("Yes")
         wait(2)
         ok(NS.char.dungeons == true and not button("Yes"), "Yes: its steps are shown")
-        click(UI.frame.gear)
-        line("Dungeon steps: on")
+        menu("Dungeon steps: on")
         ok(NS.char.dungeons == false, "and the menu takes them out again")
         clean("offers")
     end
@@ -495,15 +526,15 @@ return function(ROOT, tocFiles, check)
     local function buttons()
         login({ level = 1 }, { tracker = { known = true } })
         local first = L.current()
-        bar("Done")
+        tick()
         ok(L.current() ~= first and toast("Done") and has("Done."), "Done: ticked, said")
         ok(press("Undo") and L.current() == first, "Undo in the line takes it back")
-        bar("Done")
+        tick()
         wait(6)
         ok(not has("Done.\n") and button("Undo") == nil, "the line goes after five seconds")
-        bar("Back")
+        undo()
         is(L.current(), first, "Back takes it back too")
-        bar("Back")
+        undo()
         ok(toast("nothing to take back"), "nothing left to take back is said")
         bar("Skip")
         ok(L.current() ~= first and toast("Skipped"), "Skip: left behind, said")
@@ -596,7 +627,7 @@ return function(ROOT, tocFiles, check)
         clean("list")
 
         -- Every page, at every offset, and every line of the menu.
-        for _, page in ipairs({ "menu", "guides", "zones", "levels", "behind", "later", "help", "steps" }) do
+        for _, page in ipairs({ "menu", "options", "more", "guides", "zones", "levels", "behind", "later", "help", "steps" }) do
             UI.act("page", page)
             local bad
             for _ = 1, 12 do
@@ -609,19 +640,25 @@ return function(ROOT, tocFiles, check)
         local n = 0
         for _, text in ipairs({ "What should I play now?", "Choose a guide", "Choose a starting zone", "Start at a level", "Dungeon steps", "Behind you", "Put off",
             "What to do at", "Show the nearest", "Why this task", "Arrow: ", "Move the arrow", "Lock the window", "Window size", "Background", "Fade in a fight", "Minimap button", "Put everything",
-            "Undo the last", "Say the current", "Say memory", "Measure speed", "Chat commands", "Hide the guide" }) do
+            "Undo the last", "Say the current", "Say memory", "Measure speed", "Chat commands", "Hide the guide", "More" }) do
             if menu(text) then n = n + 1 else ok(false, "the menu has " .. text) end
             if not UI.shown then UI.show(true) end
             wait(0.1)
         end
-        is(n, 24, "every line of the menu can be clicked")
+        is(n, 25, "every line of the menu and its options can be clicked")
+        UI.act("page", "menu")
+        ok(UI.list.h < 10 * 30 and not UI.list.foot[1].shown and not UI.list.back.shown, "the menu: as high as its lines, no foot, no way back")
+        UI.act("page", "options")
+        ok(button("Arrow: o", UI.list.rows) and button("Window size: ", UI.list.rows) and label(button("Window size", UI.list.rows)):find("%d+%%$") and UI.list.back.shown, "options: on, off and values at the right")
+        UI.act("page", "steps")
+        ok(UI.list.foot[1].shown and UI.list.foot[3].shown and not UI.list.back.shown, "the guide: a foot to scroll and come back")
         clean("menu")
     end
 
     -- Every command of the chat has a button that does the same.
     local function commands()
         login({ level = 1 }, { tracker = { known = true } })
-        local WORD = { help = "help", menu = "menu", reset = "reset", status = "status", done = "Done", undo = "Back", skip = "Skip", next = "next", why = "why", list = "List",
+        local WORD = { help = "help", menu = "menu", reset = "reset", status = "status", done = "the box", undo = "menu", skip = "Skip", next = "next", why = "why", list = "List",
             behind = "behind", go = "go", stop = "stop", here = "here", start = "zones", level = "levels", dungeons = "dungeons", suggest = "suggest", guide = "guides",
             perf = "perf" }
         for _, c in ipairs(NS.Commands.list()) do
@@ -683,11 +720,11 @@ return function(ROOT, tocFiles, check)
         a.scripts.OnDragStop(a)
         is(NS.char.tracker.arrow[4], 34, "and is saved")
         ok(menu("Drag the arrow") and a.set.EnableMouse[1] == false, "done: clicks go through it again")
-        menu("Lock the window: no")
+        menu("Lock the window: off")
         ok(NS.db.lock == true and UI.frame.head.set.EnableMouse[1] == false and not UI.frame.grip.shown, "lock: clicks go through, no grip")
         UI.frame.head.scripts.OnDragStart(UI.frame.head)
         is(UI.frame.set.StartMoving, nil, "and it does not move")
-        menu("Lock the window: yes")
+        menu("Lock the window: on")
         UI.frame.head.scripts.OnDragStart(UI.frame.head)
         ok(UI.frame.set.StartMoving, "unlocked: it moves")
         UI.frame.points = { TOPRIGHT = { UIParent, "TOPRIGHT", -40, -60 } }
@@ -716,7 +753,7 @@ return function(ROOT, tocFiles, check)
         is(UI.frame.set.SetAlpha[1], 1, "and comes back")
         menu("Fade in a fight: on")
         ok(not listens("PLAYER_REGEN_DISABLED"), "off: the event is let go")
-        menu("Minimap button: shown")
+        menu("Minimap button: on")
         ok(NS.db.minimap.hide and not UI.mini.shown, "minimap button hidden")
         -- Resizing.
         local g = UI.frame.grip
@@ -771,12 +808,36 @@ return function(ROOT, tocFiles, check)
         clean("minimap")
         login({ menuUtil = true })
         UI.mini.scripts.OnClick(UI.mini, "RightButton")
-        ok(W.menu and #W.menu == 27 and UI.open == nil, "right click: the client's own menu where there is one")
-        for _, it in ipairs(W.menu) do
-            if it[1]:find("^Lock") then it[2]() end
-        end
-        is(NS.db.lock, true, "its lines work")
+        ok(W.menu == nil and UI.open == "menu", "right click: our menu, also where the client has one of its own")
+        ok(line("Hide the guide") and not UI.shown, "its lines work")
         clean("menu of the client")
+        -- The game's Options > AddOns.
+        login({ settings = true }, { tracker = { known = true } })
+        ok(W.canvas and W.registered and W.category == "ForeverGuide" and not W.canvas.rows, "the game's options have our page, empty until it is looked at")
+        ok(menu("Options") and W.opened == nil and UI.list.shown and UI.open == "options", "Options in the menu: the list's page, as every menu")
+        local back = UI.list.back
+        ok(back.shown and click(back) and UI.open == "menu" and not back.shown, "its header goes back to the menu")
+        ok(click(UI.list.close) and not UI.list.shown, "and closes")
+        W.canvas.scripts.OnShow(W.canvas)
+        wait(0.1)
+        local lock
+        for _, slot in ipairs(W.canvas.rows) do
+            local c = slot.check or slot.push
+            if c.word == "lock" then lock = c end
+        end
+        ok(lock and click(lock) and NS.db.lock == true, "and its lines work")
+        clean("options of the game")
+        -- A quest of the rows: ticked by hand with Shift only.
+        local t, quest = L.current(), nil
+        for _, r in ipairs(rows()) do
+            if r.word == "entry" and r.arg == t then quest = quest or r end
+        end
+        ok(quest and quest.sign.shown and click(quest) and L.current() == t, "a click on a quest ticks nothing")
+        W.shift = true
+        click(quest)
+        W.shift = nil
+        ok(L.current() ~= t, "with Shift it is ticked by hand")
+        clean("quest rows")
     end
 
     local function nonsense()
@@ -814,12 +875,12 @@ return function(ROOT, tocFiles, check)
             login(c, { tracker = { known = true } })
             ok(UI and UI.shown and L and L.current() ~= nil, name .. ": the window works")
             local t = L.current()
-            bar("Done")
-            bar("Back")
+            tick()
+            undo()
             ok(L.current() == t, name .. ": its buttons too")
             if name ~= "no text height" then is(layout(), nil, name .. ": layout") end
             bar("List")
-            click(UI.frame.gear)
+            gear()
             for _, word in ipairs({ "scale", "opacity", "lock", "fade", "minimap", "movearrow", "reset", "arrow", "arrow", "menu" }) do UI.act(word) end
             local b = UI.frame.bar[1]
             b.scripts.OnEnter(b)
@@ -887,7 +948,7 @@ return function(ROOT, tocFiles, check)
         is(compiled, 0, "open and nothing changed: nothing is written")
         is(#W.timers, 0, "and no timer runs")
         -- A burst is written once.
-        bar("Back")
+        undo()
         wait(10)
         compiled = 0
         UI.refresh()
@@ -979,7 +1040,7 @@ return function(ROOT, tocFiles, check)
         wait(2)
         ok(P.finished() and has("The route ends here") and UI.edit.shown, "the end of the route: the hand-off")
         is(layout(), nil, "the end: layout")
-        bar("Done")
+        tick()
         ok(toast("no task"), "Done says there is nothing")
         clean("end")
     end
@@ -1055,7 +1116,7 @@ return function(ROOT, tocFiles, check)
             elseif whole("Go on with the next guide") then
                 click(whole("Go on with the next guide"))
             elseif t == last and t then
-                bar("Done")
+                tick()
             elseif t then
                 for _, a in ipairs(t[7]) do
                     local q = (a[1] == "A" or a[1] == "T" or a[1] == "C") and a[2] or a[1] == "I" and a[4] or nil

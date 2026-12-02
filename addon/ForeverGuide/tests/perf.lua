@@ -895,7 +895,7 @@ do
     wait(60)
     local U, L, P = addon.UI, addon.Planner, addon.Progress
     check(U and U.shown and L.current() ~= nil, "the window is open")
-    for _, word in ipairs({ "frameText", "viewText", "panelText", "cardText", "goalsText" }) do
+    for _, word in ipairs({ "frameText", "viewText", "panelText", "listText", "cardText", "goalsText" }) do
         check(#addon[word] < 9500, word .. " stays small (" .. #addon[word] .. ")")
     end
     local compiled, compile = 0, loadstring

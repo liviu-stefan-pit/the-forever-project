@@ -626,9 +626,11 @@ ticks off what they've done. Below 40 nothing is ever handed off.
 
 ### 8.5a The tracker's look since 0.3
 Drawn as the game's own quest tracker, not as a window: no background and no edges unless the player sets one (Background in the
-menu, 0% by default), a yellow title with a thin line under it, a gear at its right end (the menu, `media/gear.tga`, own art), and a click
-on the header folds the rows away (`tracker.fold`). Counters are written as the game writes them, `- 3/8 Name`, light grey, darker when
-done. The five words at the bottom (Back, Done, Skip, List, Hide) have a back only when the window has one. The window is as high as
+options, 0% by default), a yellow title with a thin line under it, and at its right end Skip, List and the button that folds the rows
+away (`tracker.fold`, a click on the header does it too). A right click on the header is the menu: seven things that are done, of
+which Options is the page with everything that is set once (arrow, markers, window, where to start, help). Counters are written as the game writes them, `- 3/8 Name`, light grey, darker when
+done. The header's buttons have a back only when the window has one. Done is the box before the task's title, Back is "Undo" in the line
+that says what changed and in the menu, Hide is in the menu (and `/fg`, and the minimap button). The window is as high as
 its words, at most the height the player gave it; without a background clicks between the words go through to the game. Under the
 task on show, "Then, in this step" lists what else the step asks for, in its order; a click on a line does that one now. A stop's
 heading is cut to its place ("Town stop 3, Deathknell (level ~3.4)"), and quests a line does not name are named under it

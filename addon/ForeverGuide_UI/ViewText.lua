@@ -1,375 +1,450 @@
 -- Generated from View.lua by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.
 ForeverGuideNS.viewText = [==[
 local 
+items.group=
 ","button","
-add("
  and 
  then
-function
+add("
 items
+function 
 end
+,0.
 ForeverGuide
  or 
-","title")
- in ipairs(
 if 
+","title")
+:SetPoint("
  the 
+return
 route
-return 
-,nil,
-edit:SetScript("
-guide
-","
-not 
 text
-:gsub("
-UI.
-edit
+,nil,
+ in ipairs(
+:ClearAllPoints()
+TOPLEFT",
+it[2]=="
+not 
 here
-row
+UI.
+","
+column
+guide
+:gsub("
+then
+},{0.
+card
+r.rule
 title
 for 
-,0.
 State.
-column
+:SetHeight(
 steps
-and
-word
-NS.
-then
-:SetSize(w
-line
- ".. 
- .." 
-later
-spots
 style
 width
+and 
+NS.
+word
+line
+colour(
+:SetWidth(
+later
+[1]
+:SetSize(
+=true
+spots
+nil
+"alert"
+:Hide()
+:Show()
 Reload
 content
+done
+edit
+sign
 add(
-:SetHeight(
-:SetPoint("
-link
-"):format(
-:SetWidth(
+ .." 
+={0.
+floor
+".. 
 Choose
 f.body
+fold
+link
 meters
+panels
 pool
-[1]
-call(
-floor
-height(
-meta[
-or"")
-plain
+small"
+={{0.
  is 
-:SetText(
-TOPLEFT",
-from
-page
-s.kind=="
- you 
-nil
- to 
+button
 or 
- in
+it[
+.from
+[2]
+and
+=="
 `
-`!NS=`)NS
-`-`DviewText`$loadstring`$`5`Dcompiling`% `0`(
-`!UI,P,State,T=`DUI,`DProgress,`DState,`DRoute.T
-`!call,`\,max=`8call,math.`\,math.max
+`!NS=`+NS
+`-`LviewText`$loadstring`$`9`Lcompiling`% `1 `)
+`!UI,P,State,T=`LUI,`LProgress,`LState,`LRoute.T
+`!call,`c,max=`;call,math.`c,math.max
 `!M={}
-`DUIView.UI=M
-`!MUTED="|cffc4b496"
+`LUIView.UI=M
 `!STYLES={
-`<={1`>82,0},`6={0.92`>92`>92},small={0.7`>7`>7},head={1`>82,0},
-`:={0.36,1`>42`>08`>2`>1},card={1`>91`>64`>3`>07`>07},`S={0.49`>7`>88},
-goal={0.82`>82`>82},button={0.95`>92`>84`>24`>16`>06},`;={0.82`>82`>82},
+`D={1`*82,0},quest={1`*82,0},`N`b77`*71`*59},`3`b95`*92`*84},small`b77`*71`*59},
+head={1`*82,0},`:`b36,1`*42},`B={1`*91`*64},`h`b49`*7`*88},lead`b49`*7`*88},
+goal`b95`*92`*84},`o`b95`*92`*84`*16`*11`*07},row`b95`*92`*84},w`:`b49`*7`*88},
 }
-`!`& colour(t,r,g,b,a)(t.SetColorTexture`*t.SetTexture)(t,r,g,b,a)`(
-`!`& `S()
-`!`9=CreateFrame("EditBox"`1`8frame)
-`8`9=`9
-`[`9,"SetAutoFocus",false)
-`8font(`9)
-`!back=`9:CreateTexture(`i,"BACKGROUND")
-back:SetAllPoints()
-colour(back`>15`>2`>26,1)
-`!all=`&(e)`[e,"HighlightText")`(
-`2OnTextChanged",`&(e)
-`-e:GetText()~=e.url`% e`ce.url)`(
-`()
-`2OnEscapePressed",`&(e)e:ClearFocus()`()
-`2OnEditFocusGained",all)
-`2OnMouseUp",all)
-`(
-`!`& `L(r,`L,`C)
-`!s=STYLES[`L]
-`[r.`6,"SetTextColor",s`Z,s[2],s[3])
-`[r.`6,"SetJustifyH",`L=="button"`B"CENTER"or"LEFT")
-`[r,"EnableMouse",`C~=`i`*r.tip~=`i)
-colour(r.back,s[4]`k0,s[5]`k0,s[6]`k0,s[4]`B 0.8`*0)
-`-`L=="`S"`E
-`-`5`8`9`% `S()`(
-`!`9=`8`9
-`9.url=P.h`BoffURL()
-`9:SetParent(r)
-`9:SetAllPoints(r)
-`9`c`9.url)
-`[`9,"SetCursorPosition",0)
-`9:Show()
-r.`S=true
-else`-r.`S`%
-r.`S=`i
-`8`9:Hide()
-`(
-`(
-`!`& upper(s)return(s`7^%l",string.upper))`(
-`!`& `a(s)
-return(s`7\226\134\146`4>")`7\226\154\161%s*`4")
-`7`$catalog verified:false`4")`7Catalog has no role tips%. `4"))
-`(
-M.`a=`a
-`& M.left(`;)
-`0`a(`;.name)..(`;.ab`Boned `B" (ab`Boned)"`k`;.back `B" (fits`hnow)"`_.. MUTED`I`H`;.`A
-..(`;.`A==1 `B" step"or" `A")..(`;.yards `B("  %d yd`T`;.yards)`_
-..(`;.minutes `B("  about %d min`T`;.minutes)`_..(`;.`3 `B" `l`H`;.`3 `_.."|r"
-`(
-`!HERE={"turnin`4H`B`l `:: `4`:`4accept`4Take `:: `4`:`4`J`4Later`l`.`3 (now`bfine too): `4small",
-"other`4Not on`.`/: `4small"}
-`!`& view()
-`!L=`DPlanner
-`!`'={`<="`)",step="Horde 1-"..(`Ddata`$`Ddata.top`*50)}
-`!`& `P`6,`L,`C,arg,n,tip,g)`'[#`'+1]={`6,`L or"`6",`C,arg,n,tip,g}`(
-`!`/,s=P.`/(),`?suggestion()
+`!CARDS={
+now`m09`*065`*05`*94`A42`*33`*18`A77`*24`*2}},
+step`m07`*055`*045`*88`A3`*24`*14`A42`*33`*18}},
+tip`m05`*08`*11`*92`A2`*32`*42`A49`*7`*88}},
+alert`m2`*06`*05`*94`A6`*22`*18`A88`*72`*35}},
+`:`m05`*12`*07`*92`A2`*42`*26`A36`*75`*45}},
+side`m07`*055`*045`*88`A3`*24`*14`A88`*58`*23}},
+}
+`!LIVE={`H`T,behind`T,`Q`T,`>s`T}
+`!PAD,INSET=6,12
+`!`(`Ot,r,g,b,a)(t.SetColorTexture`,t.SetTexture)(t,r,g,b,a)`)
+`!`(`I(r,`I,`M)
+`!s=STYLES[`I]
+call(r.`3,"SetTextColor",s`R,s`s,s[3])
+call(r.`3,"SetJustifyH",`I`u`o"`t"CENTER"or"LEFT")
+call(r,"EnableMouse",`M~=`V`,r.tip~=`V)
+`Or.back,s[4]`p0,s[5]`p0,s[6]`p0,s[4]`K0.95`,0)
+`;rim(r,`I`u`o")
+`-`I`uhead"`@
+`-`9`C`%
+`C=r:CreateTexture(`V,"ARTWORK")
+`C`/BOTTOMLEFT",0,0)
+`C`/BOTTOMRIGHT",0,0)
+`C`G1)
+`)
+`O`C`*88`*72`*35`*55)
+`C`Y
+else`-`C`%
+`C`X
+`)
+`-`I`u`h"`@
+`-`9`;`]`% `;`h()`)
+`!`]=`;`]
+`].url=P.h`toffURL()
+`]:SetParent(r)
+`]:SetAllPoints(r)
+`]:SetText(`].url)
+call(`],"SetCursorPosition",0)
+`]`Y
+r.`h`T
+else`-r.`h`%
+r.`h=`V
+`;`]`X
+`)
+`)
+`!`(upper(s)`1(s`?^%l",string.upper))`)
+`!`(plain(s)
+`1(s`?\226\134\146`<>")`?\226\154\161%s*`<")
+`?`$catalog verified:false`<")`?Catalog has no role tips%. `<"))
+`)
+M.plain=plain
+`!HERE={"turnin`<H`Kin `:: `<`:`<accept`<Take `:: `<`:`<`Q`<Later in`0`> (now`nfine too): `<`l,
+"other`<Not on`0`2: `<`l}
+`!`(view()
+`!L=`LPlanner
+`!`'={`D="`+",step="Horde 1-"..(`Ldata`$`Ldata.top`,50)}
+`!`(`_`3,`I,`M,arg,n,tip,g,`^)`'[#`'+1]={`3,`I or"`3",`M,arg,n,tip,g,`^,`'.group}`)
+`!`2,s=P.`2(),`Fsuggestion()
 `!t,held,why
-`-L`% t,held,why=L.current()`(
+`-L`% t,held,why=L.current()`)
 `!coming,fight=P.loading()
-`-fight`% t=`i `(
-`!meta=`Ddata.packs
-`!trip=t`$`5`?off`$L.trip()`k`i
-`!mark=`DMarks`$`DMarks.set(`5`?off`$`5held`$t,`/,add,trip)
-`-`8told`%
-`P`8told`Z,"card")
-`-`8told[2]`B L`$L.change`% `#Undo`"undo")`(
-`(
-`!away=`DLoader.reloadFor
+`-fight`% t=`V `)
+`!meta=`Ldata.packs
+`!trip=t`$`9`Foff`$L.trip()`p`V
+`"`W
+`!mark=`LMarks`$`LMarks.set(`9`Foff`$`9held`$t,`2,add,trip)
+`"`V
+`-`;told`%
+`"`W
+`_`;told`R,"`B")
+`-`;told`s`KL`$L.change`% `&Undo`#undo")`)
+`"`V
+`)
+`!away=`LLoader.reloadFor
 `-away`%
-`P(`^away]`B `^away]`Zor"That `3").." was put away`jsave memory. `N`.screen`jopen it.`4card")
-`#`N`"reload"`12)
-`#Not now`"noreload"`12)
-`(
-`!`& h`Boff()
-`#Level`H`Ddata.top,"`<")
-`#The `/ `(s `:. The website: click`.`G below, press Ctrl+C`$paste it`lto your b`;ser:")
-`#`4`S")
-`#On`.website, Sync (with`.addon AdventureLog) ticks off what`hhave already done.`4small")
-`#`V a `3`jplay `:`"`f`4`3s")
-`(
-`-s`$`?seen`$`5`?off`%
-`Pupper(`a(s.`6)`7 %-> `4: ")),"card")
-`=_,`G`,not(`gnext"`B t`$s.task==t)`B s.`Gs or{})do `P`a(`G))`(
-`-s.url`% `#`4`S")`(
-`!moves=s.act`$s.act.`3
-`-`gfirst"`k`gguess"`E
-`#Follow this`"yes"`1moves`$3`*2)
-`-moves`% `#Not now`"no"`13)`(
-`#`V another`"`f`4`3s",moves`$3`*2)
+`"`W
+`_(meta[away]`Kmeta[away]`Ror"That `>").." was put away to save memory. `Z`0screen to open it.`<`B")
+`&`Z`#reload"`42)
+`&Not now`#noreload"`42)
+`"`V
+`)
+`!`(h`toff()
+`""now"
+`&Level `d`Ldata.top,"`D")
+`&The `2 `)s `:. The website: click`0`N below, press Ctrl+C`$paste it into your browser:")
+`&`<`h")
+`&On`0website, Sync (with`0addon AdventureLog) ticks off what you have already `\.`<`l)
+`&`e a `> to play `:`#page`<`>s")
+`"`V
+`)
+`-s`$`Fseen`$`9`Foff`%
+`"`W
+`_upper(plain(s.`3)`? %-> `<: ")),"`B")
+`E_,`N`5not(s.kind`unext"`Kt`$s.task==t)`Ks.`Ns or{})do `_plain(`N))`)
+`-s.url`% `&`<`h")`)
+`!moves=s.act`$s.act.`>
+`-s.kind`ufirst"`ps.kind`uguess"`@
+`&Follow this`#yes"`4moves`$3`,2)
+`-moves`% `&Not now`#no"`43)`)
+`&`e another`#page`<`>s",moves`$3`,2)
 else`-s.act`%
-`#Yes`"yes"`1s.choose`$3`*2)
-`#No`"no"`1s.choose`$3`*2)
-`-s.choose`% `#`V another`"`f`4`3s",3)`(
+`&Yes`#yes"`4s.choose`$3`,2)
+`&No`#no"`4s.choose`$3`,2)
+`-s.choose`% `&`e another`#page`<`>s",3)`)
 else
-`#OK`"yes")
-`(
-`(
-`-`?off=="none"`E
-`#No `/ yet`+
-`#`) has a `/ for`.Horde only. T`:`bnone for`.Alliance yet.")
-`0`'
-else`-`?off`%
-h`Boff()
-`0`'
-else`-`5L`%
-`#A part`bmissing`+
-`#`)`b`5installed completely. Install it again,`*tick every `) `G`l`.AddOns list of`.character screen.")
-`0`'
-`(
-`-`5`Dchar.tracker.known`%
-`#Follow`.ar`;`$do what`bwritten `:. It moves on by itself.`4card")
-`#Got it`"known")
-`(
-`-`Dlearned`*`Dshort or(`Dchar.trained`$`Dchar.trained.next)`E `DTrainer.card(add,t)`(
+`&OK`#yes")
+`)
+`"`V
+`)
+`""now"
+`-`Foff`unone"`@
+`&No `2 yet`.
+`&`+ has a `2 for`0Horde only. T`:`nnone for`0Alliance yet.")
+`1 `'
+else`-`Foff`%
+h`toff()
+`1 `'
+else`-`9L`%
+`&A part`nmissing`.
+`&`+`n`9installed completely. Install it again,`,tick every `+ `N in`0AddOns list of`0character screen.")
+`1 `'
+`)
+`"`V
+`-`9`Lchar.tracker.known`%
+`""tip"
+`&Follow`0arrow`$do what`nwritten `:. It moves on by itself.`<`B")
+`&Got it`#known")
+`)
+`"`W
+`-`Llearned`,`Lshort or(`Lchar.trained`$`Lchar.trained.next)`@ `LTrainer.`B(add,t)`)
+`"`V
 `!stops=0
-`-`/`%
+`-`2`%
 `!G,shown,_,_,_,n=L.at()
-`-G`$shown`$why~="catchup"`E stops=n `(
-`'.`<=`/.`<`I`H`^`/.id][2].."-".. `^`/.id][3]
-`!`A,`:,last=0`1`i
-`=_,`;`,`/.tasks)do
-`-`;[T.STEP]~=last`% `A,last=`A+1,`;[T.STEP]`(
-`-t`$last==t[T.STEP]`E `:=`A `(
-`(
-`'.step=`: `B("Step %d / %d`T`:,`A)`k`A`I`A"
-`(
-`-`5t`%
+`-G`$shown`$why~="catchup"`@ stops=n `)
+`'.`D=`2.`D`a `dmeta[`2.id]`s.."-`dmeta[`2.id][3]
+`!`H,`:,last=0`4`V
+`E_,row`5`2.tasks)do
+`-row[T.STEP]~=last`% `H,last=`H+1,row[T.STEP]`)
+`-t`$last==t[T.STEP]`@ `:=`H `)
+`)
+`'.step=`: `t("Step %d / %d"):format(`:,`H)`p`H`a`H"
+`'.`\=`:`$`H>0 `t(`:-1)/`H`,`V
+`)
+`""now"
+`-`9t`%
 `-coming`%
-`#One moment`+
-`Pfight`$`^coming]`Z.." opens when`.fight`bover."or"Opening`H`^coming]`Z..".")
-else`-`5P.ready`%
-`#One moment`+
-`#Reading your quests.")
-else`-P.isWaiting()`E
-`P`/.`<`Iis done`+
-`#`N`.screen`jopen`.next `3.")
-`#`N`"reload")
-else`-P.finished()`E
-h`Boff()
-else`-`/`%
-`#Nothing left`jdo `:`+
-`#What`bleft`l`H`/.`<`Ineeds a quest`hskipped. Catch up below,`*go on.")
-`#Go on with`.next `3`"skip")
-else`-next(`DLoader.inner.failed)`E
-`#A `3`bmissing`+
-`#Its part of `) could `5be opened. `N`.screen once. If that does `5help,`lstall `) again.")
-`#`N`"reload")
+`&One moment`.
+`_fight`$meta[coming]`R.." opens when`0fight`nover."or"Opening `dmeta[coming]`R..".")
+else`-`9P.ready`%
+`&One moment`.
+`&Reading your quests.")
+else`-P.isWaiting()`@
+`_`2.`D`ais `\`.
+`&`Z`0screen to open`0next `>.")
+`&`Z`#reload")
+else`-P.finished()`@
+h`toff()
+else`-`2`%
+`&Nothing left to do `:`.
+`&What`nleft in `d`2.`D`aneeds a quest you skipped. Catch up below,`,go on.")
+`&Go on with`0next `>`#skip")
+else`-next(`LLoader.inner.failed)`@
+`&A `>`nmissing`.
+`&Its part of `+ could `9be opened. `Z`0screen once. If that does `9help, install `+ again.")
+`&`Z`#reload")
 else
-`#W`: did`hstart?`+
-`#`V your starting zone,`$the `3 begins.")
-`#`V`"`f`4zones")
-`(
+`&W`: did you start?`.
+`&`e your starting zone,`$the `> begins.")
+`&`e`#page`<zones")
+`)
 else
+`""`:"
 `!talk=L.talk()
-`!any=`5talk
+`!any=`9talk
 `!said={}
-`=k=1,talk `B#HERE`*0,3 do
+`Ek=1,talk `t#HERE`,0,3 do
 `!list={}
-`=_,name`,talk[HERE[k]])do
-`-`5said[name]`E list[#list+1],said[name]=name,true `(
-`(
+`E_,name`5talk[HERE[k]])do
+`-`9said[name]`@ list[#list+1],said[name]=name,true `)
+`)
 if#list>0`%
-any=true
-`PHERE[k+1].. table.concat(list,", "),HERE[k+2])
-`(
-`(
-`-`5any`% `#The `3 wants nothing `:.`4small")`(
-`8body(`',add,t,held,trip,`/,mark,stops)
-`(
+any`T
+`_HERE[k+1].. table.concat(list,", "),HERE[k+2])
+`)
+`)
+`-`9any`% `&The `> wants nothing `:.`<`l)`)
+`"`V
+`;body(`',add,t,held,trip,`2,mark,stops)
+`)
+`""side"
 `!cu=L.catchup()
 `-cu`%
-`#Catching up`4head")
-`=k=1,math.min(4,#cu)do `PM.left(cu[k]),"`;`4go",cu[k]`1"Go t`: now.")`(
-if#cu>4`% `#+"..#cu-4`Imore`4`;`4`f`4behind")`(
-`-t`% `#Skip quest`"skip"`12)`(
-`#Stop catching up`"stop"`1t`$2`*1)
-else`-`/`%
-`!`;s,all=L.behind(3)
-`-all>0`% `#Behind you`4head")`(
-`=_,`;`,`;s)do `PM.left(`;),"`;`4go",`;`1"Go back `=it,`% for`.rest`hskipped.")`(
-`-all>#`;s`% `#+".. all-#`;s`Iolder`4`;`4`f`4behind")`(
-`(
-`!`J=L.postponed()
-`-`J`Z`E
-`#Later, at level`H`J`Z.level ..":`H`J`Z.name ..(`J[2]`B"`$"..#`J-1`Imore"`_,
-"`;`4`f`4`J"`1"Too hard `=you now. It comes back by itself. Click`jsee them,`*to do one now.")
-`(
-`0`'
-`(
-`!`& `]`6,`M)
-`!h=`Dsafe(`6.GetStringHeight,`6)
-`-type(h)=="number"`B h>0`% `0`\(h)+1 `(
-`!`Gs=0
-`=`G`l((`6.said `_.."\n"):gmatch("(.-)\n")do
-`G=`G`7|c%x%x%x%x%x%x%x%x`4")`7|r`4")
-`Gs=`Gs+max(1,`\((#`G*8+`M-1)/`M))
-`(
-`0`Gs*16
-`(
-`!`& say(`6,`Cs)
-`6.said=`Cs
-`6`c`Cs)
-`(
+`&Catching up`<head")
+`Ek=1,math.min(4,#cu)do `_`;left(cu[k]),"row`<go",cu[k]`4"Go t`: now.")`)
+if#cu>4`% `&+"..#cu-4`amore`<row`<page`<behind")`)
+`-t`% `&Skip quest`#skip"`42)`)
+`&Stop catching up`#stop"`4t`$2`,1)
+else`-`2`%
+`!rows,all=L.behind(3)
+`-all>0`% `&Behind you`<head")`)
+`E_,row`5rows)do `_`;left(row),"row`<go",row`4"Go back `Eit,`% for`0rest you skipped.")`)
+`-all>#rows`% `&+`dall-#rows`aolder`<row`<page`<behind")`)
+`)
+`!`Q=L.postponed()
+`-`Q`R`@
+`&Later, at level `d`Q`R.level ..": `d`Q`R.name ..(`Q`s`t"`$"..#`Q-1`amore"or""),
+"row`<page`<`Q"`4"Too hard `Eyou now. It comes back by itself. Click to see them,`,to do one now.")
+`)
+`1 `'
+`)
+`!`(height(`3,`J)
+`!h=`Lsafe(`3.GetStringHeight,`3)
+`-type(h)`unumber"`Kh>0`% `1 `c(h)+1 `)
+`!`Ns=0
+`E`N in((`3.said or"").."\n"):gmatch("(.-)\n")do
+`N=`N`?|c%x%x%x%x%x%x%x%x`<")`?|r`<")
+`Ns=`Ns+max(1,`c((#`N*8+`J-1)/`J))
+`)
+`1 `Ns*16
+`)
+`!`(say(`3,`Ms)
+`3.said=`Ms
+`3:SetText(`Ms)
+`)
 M.say=say
-`!`& share(k,n,`M)
-`!x=`\(k*(`M+4)/n)
-`0x,`\((k+1)*(`M+4)/n)-4-x
-`(
-`!`& fill(`',`M)
-`!`Y,child=`8`Y,`8frame.child
-`!y,`@,tall,`X=0,0,0,0
-`-`8`X`Z`E `8ungauge()`(
-`=i=1,#`' do
+`!`(share(k,n,`J)
+`!x=`c(k*(`J+4)/n)
+`1 x,`c((k+1)*(`J+4)/n)-4-x
+`)
+`!`(fill(`',`J)
+`!`k,child,`j=`;`k,`;frame.child,`;`j
+`!y,`=,tall,`i,used,gap=0,0,0,0,0,4
+`!`B,top
+`!clear=`;num(`Ldb.opacity,0,1,0)==0
+`-`;`i`R`@ `;ungauge()`)
+`!`(shut()
+`-`9`B`% `1 `)
+`-clear`%
+y,`B,gap=y-gap+PAD+6`44
+`1
+`)
+used=used+1
+`!p,c=`j[used]`p`;panel(used),CARDS[`B]
+y=y-gap+PAD
+p`6
+p`/`7child,"`70,-top)
+p`S`J,y-top)
+`Op.back,c`R`R,c`R`s,c`R[3],c`R[4])
+`Op.rim,c`s`R,c`s`s,c`s[3],1)
+`Op.rail,c[3]`R,c[3]`s,c[3][3],1)
+p`Y
+y,`B,gap=y+6`44
+`)
+`Ei=1,#`' do
 `!it=`'[i]
-`!r,n,`C=`Y[i]`k`8`;(),it[5]`k1,it[3]
-`!x,w=share(`@,n,`M)
-`!inner=w-(`C`$16`*4)
-r.`C,r.arg,r.tip=`C,it[4],it[6]
-`L(r,it[2],`C)
-`-it[7]`E
-`X=`X+1
-inner=`8gauge(r,it[7],`X,w)
-`(
-r.`6`Uinner)
-say(r.`6,it`Z)
-`!h=it[2]=="`S"`B 26`*`]r.`6,inner)+(it[7]`B 6`*`C`$it[2]~="`;"`B 10`*4)
-tall=`@==0`$h`*max(tall,h)
-r:ClearAllPoints()
-r`R`dchild,"`dx,-y)
-r`F,tall)
-`=k=i-`@,i-1 do `Y[k]`Qtall)`(
-r:Show()
-`@=`@+1
-`-`@==n`*`5`'[i+1]or(`'[i+1][5]`k1)~=n`%
-y,`@=y+tall+4,0
-`(
-`(
-`=i=#`'+1,#`Y do
-`!r=`Y[i]
-r.`C,r.arg,r.tip=`i`1`i
-r:Hide()
-`(
-`0y
-`(
-`& M.r`(er()
-`-`DPlanner`$`DPlanner.change~=`8seen`% `8news()`(
-`!`',f,`Y=view(),`8frame,`8`Y
-`!w,h=`8size()
-say(f.`<,`'.`<)
+`!r,n,`M=`k[i]`p`;row(),`q5]`p1,`q3]
+`-`===0`$`q9]~=`B`%
+shut()
+`-`q9]`KCARDS[`q9]]`@ `B,top,gap=`q9],y,2 `)
+`-`B`% y=y+PAD `)
+`)
+`!x,w=share(`=,n,`B`$`J-INSET-6`,`J)
+`-`B`% x=x+INSET `)
+`!inner,`^=w-(`M`$16`,4),`q8]
+`!tight=`8row"`p`8quest"`p`8`l
+r.`M,r.arg,r.tip=`M,`q4],`q6]
+`I(r,`q2],`M)
+`-`q7]`@
+`i=`i+1
+inner=`;gauge(r,`q7],`i,w,`^`$14`,0)
+else`-`^`%
+inner=w-26
+r.`3`6
+r.`3`/`7r,"`722,-2)
+r.inset`T
+else`-r.inset`%
+r.inset=`V
+r.`3`6
+r.`3`/CENTER")
+`)
+`-`^`$`^~="in"`@
+r.`^:SetTexture("Interface\\AddOns\\`+\\media\\`d`^)
+r.`^`Y
+else
+r.`^`X
+`)
+`-`8quest"`K`===0`$y>(`B`$top+PAD`,0)`@ y=y+4 `)
+r.`3`Pinner)
+say(r.`3,it`R)
+`!h=`8`h"`K26`,height(r.`3,inner)+(`q7]`K10 or(`8`o"`p`8head")`K10`,`M`$`9tight`$10`,4)
+`-`8quest"`Kh<18`% h=18 `)
+tall=`===0`$h`,max(tall,h)
+r`6
+r`/`7child,"`7x,-y)
+r`Sw,tall)
+`Ek=i-`=,i-1 do `k[k]`Gtall)`)
+r`Y
+`==`=+1
+`-`===n`,`9`'[i+1]or(`'[i+1][5]`p1)~=n`%
+y,`==y+tall+gap,0
+`)
+`)
+shut()
+`Ei=used+1,#`j do `j[i]`X`)
+`Ei=#`'+1,#`k do
+`!r=`k[i]
+r.`M,r.arg,r.tip=`V`4`V
+r`X
+`)
+`1 y
+`)
+`(M.r`)er()
+`-`LPlanner`$`LPlanner.change~=`;seen`% `;news()`)
+`!`',f,`k=view(),`;frame,`;`k
+`!w,h=`;size()
+say(f.`D,`'.`D)
 say(f.step,`'.step)
-f.`<`Uw-50)
-f.step`Uw-50)
-`!top=`]f.`<,w-50)+`]f.step,w-50)+14
-f.head`Qtop)
-`=k,b`,f.bar)do
-`!x,wide=share(k-1,5,w-20)
-b`RBOTTOMLEFT",10+x,8)
-b`Fide,24)
-`(
-`!fold=`Dchar.tracker.fold==true
-`-fold`% `',`'.goals,`'.places,`'.`e={`e=`'.`e}`1`i,`'.`e `(
-`!`O,most=fill(`',w-20),h-top-44
-`-`'.goals`*`8goals`% `8watch(`'.goals)`(
-`!much=`O>most
-`!room=much`$most-20`*`8sizing`$most`*max(20,`O)
-f.child`F-20,max(1,`O))
-`W`R`d10,-top-4)
-`W`F-20,room)
-`-`5`8sizing`% f`Qfold`$top+2`*top+44+room+(much`$20`*0))`(
-`=_,b`,f.bar)do(fold`$b.Hide`*b.Show)(b)`(;
-(fold`$`W.Hide`*`W.Show)(`W);
-(much`$`5fold`$f.more.Show`*f.more.Hide)(f.more)
-`-`'.`e~=`8`e`% `8scroll,`8`e=0,`'.`e `(
-`8far=max(0,`O-room)
-`8scrollBy(0)
-`!`K=`'.places
-`=_,spot`,`K or{})do
-spot`Z=`Y[spot`Z]
-say(spot`Z.`6,spot[2])
-`(
-`8`K=`K`$`K`Z`B `K`Z`Z.`6.SetFormattedText`$`K`*`i
-`-`8`K`% `8moved(`?position())`(
-`-`8open`% `8`f()`(
-`(
+`!`\=`'.`\`,0
+f.`\`Pmath.max(1,`c((w-22)*`\+0.5)));
+(`\>0`$f.`\.Show`,f.`\.Hide)(f.`\)
+f.`D`Pw-112)
+f.step`Pw-112)
+`!top=height(f.`D,w-112)+height(f.step,w-112)+22
+f.head`Gtop)
+`!`g=`Lchar.tracker.`g=`T
+`-`g`% `',`'.goals,`'.places,`'`r={from=`'`r}`4`V,`'`r `)
+say(f.`g.`3,`g `t"+"or"-")
+`!`[,most=fill(`',w-20),h-top-12
+`-`'.goals`,`;goals`% `;watch(`'.goals)`)
+`!much=`[>most
+`!room=much`$most-20`,`;sizing`$most`,max(20,`[)
+f.child`Sw-20,max(1,`[))
+`f`/`710,-top-4)
+`f`Sw-20,room)
+`-`9`;sizing`% f`G`g`$top+2`,top+12+room+(much`$20`,0))`)
+`E_,b`5f.bar)do(`g`$b.Hide`,b.Show)(b)`);
+(`g`$`f.Hide`,`f.Show)(`f);
+(much`$`9`g`$f.more.Show`,f.more.Hide)(f.more)
+`-`'`r~=`;from`% `;scroll,`;from=0,`'`r `)
+`;far=max(0,`[-room)
+`;scrollBy(0)
+`!`U=`'.places
+`E_,spot`5`U or{})do
+spot`R=`k[spot`R]
+say(spot`R.`3,spot`s)
+`)
+`;`U=`U`$`U`R`K`U`R`R.`3.SetFormattedText`$`U`,`V
+`-`;`U`% `;moved(`Fposition())`)
+`-LIVE[`;open]`@ `;page()`)
+`)
 ]==]

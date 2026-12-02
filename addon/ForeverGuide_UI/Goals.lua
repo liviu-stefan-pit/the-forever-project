@@ -59,15 +59,25 @@ function M.meter(g)
         g.lit = true
     end
     g.got = got
-    -- As the game's quest tracker: light grey, darker when it is done, white for the moment its number went up.
-    local c = done and 0.55 or g.lit and 1 or 0.82
     if g.name ~= name then
         g.name = name
         g.text:SetText(name)
     end
-    m.count:SetText(g.q and want == 1 and "-" or "- " .. got .. "/" .. want)
-    call(m.count, "SetTextColor", c, c, c)
-    call(g.text, "SetTextColor", c, c, c)
+    -- The number bronze, white for the moment it went up, green when it is enough; the words muted once done. Under
+    -- them a bar fills as the number does.
+    m.count:SetText(g.q and want == 1 and (done and "Done" or "-") or got .. "/" .. want)
+    if done then
+        call(m.count, "SetTextColor", 0.36, 0.75, 0.45)
+        call(g.text, "SetTextColor", 0.62, 0.57, 0.48)
+    else
+        local lit = g.lit and 1 or 0
+        call(m.count, "SetTextColor", lit > 0 and 1 or 0.88, lit > 0 and 1 or 0.72, lit > 0 and 1 or 0.35)
+        call(g.text, "SetTextColor", 0.95, 0.92, 0.84)
+    end
+    local share = want > 0 and math.min(1, got / want) or 0
+    m.fill:SetWidth(math.max(1, math.floor((m.span or 0) * share + 0.5)))
+    local fill = m.fill;
+    (fill.SetColorTexture or fill.SetTexture)(fill, done and 0.36 or 0.88, done and 0.75 or 0.72, done and 0.45 or 0.35, share > 0 and 1 or 0)
 end
 
 -- dim: the moment of those that were bright is over.
@@ -81,20 +91,26 @@ function M.meterAll(dim)
 end
 
 -- The words of a row that counts make room for the number before them.
-function M.gauge(r, g, k, width)
+function M.gauge(r, g, k, width, off)
     local m = UI.meters[k] or UI.newMeter(k)
     local _, _, want = M.goal(g)
-    local number = want and (want > 1 or not g.q) and #(want .. "/" .. want) * 7 + 14 or 10
+    local number = want and (want > 1 or not g.q) and #(want .. "/" .. want) * 7 + 8 or 30
     g.meter, g.text, g.name = m, r.text, nil
     m.row = r
     m:SetParent(r)
     m:ClearAllPoints()
     m:SetAllPoints(r)
     m.count:SetWidth(number)
+    m.count:ClearAllPoints()
+    m.count:SetPoint("TOPLEFT", 8 + off, -3)
     call(r.text, "ClearAllPoints")
-    r.text:SetPoint("TOPLEFT", r, "TOPLEFT", 10 + number, -3)
+    r.text:SetPoint("TOPLEFT", r, "TOPLEFT", 10 + number + off, -3)
+    m.span = width - 18 - number - off
+    m.track:ClearAllPoints()
+    m.track:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 10 + number + off, 2)
+    m.track:SetWidth(math.max(1, m.span))
     m:Show()
-    return width - 14 - number
+    return width - 14 - number - off
 end
 function M.ungauge()
     for _, m in ipairs(UI.meters) do
@@ -109,7 +125,7 @@ function M.ungauge()
 end
 
 -- What the rows ({ t = task, open = }) count, one row an objective, a quest's together: into out. seen: what is there already.
--- named: each quest's name stands over it, also when there is only one.
+-- named: each quest's name stands over it, also when there is only one; a function writes that line itself.
 function M.goalsOf(rows, quests, add, out, seen, named)
     local list, of = {}, {}
     local function goal(g, key, m)
@@ -134,8 +150,10 @@ function M.goalsOf(rows, quests, add, out, seen, named)
     for _, q in ipairs(list) do
         local c = P.inner.code(q)
         local name = quests[q] and quests[q][3] or "the quest"
+        local own = type(named) == "function"
+        if own and (c % 4 >= 2 or (c % 2 == 0 and not P.inner.excluded(q))) then named(q, of[q][1][1]) end
         if c % 4 >= 2 then
-            if named or #list > 1 then add(name, "head") end
+            if not own and (named or #list > 1) then add(name, "head") end
             local count = math.floor(c / 8) % 32
             for _, e in ipairs(of[q]) do
                 -- The number in the route is the game's, unless the quest has fewer objectives.
