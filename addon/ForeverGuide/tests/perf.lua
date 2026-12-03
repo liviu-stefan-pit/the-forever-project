@@ -794,7 +794,8 @@ do
     local L, P = addon.Planner, addon.Progress
     local plannerKB = kb() - before
     info("the planner: %.1f KB (code in use and text)", plannerKB)
-    check(plannerKB < 46, "the planner stays under 46 KB")
+    -- 50: the shortest walk (Plan.lua solve, plan §7.1, §7.2) added about 4 KB to the 44 the planner stood at.
+    check(plannerKB < 50, "the planner stays under 50 KB")
     wait(60)
     check(L.current() == nil and timers == 0, "it does nothing before it is started")
     local told = {}
@@ -805,7 +806,8 @@ do
         for _, f in ipairs(frames) do if f.scripts.OnUpdate then return f.scripts.OnUpdate, f end end
     end
     local _, _, _, _, _, cands = L.at()
-    check(L.current() ~= nil and cands == 1, "a town stop: its people one after the other (" .. cands .. " to choose from)")
+    local walk = select(10, L.at())
+    check(L.current() ~= nil and walk ~= nil and walk[1] ~= nil, "a town stop: one person at a time, the start of the shortest walk (" .. cands .. " people)")
     -- Asked for the nearest, every look compares all of them: that is what the ticks below cost.
     L.nearest()
     wait(1)

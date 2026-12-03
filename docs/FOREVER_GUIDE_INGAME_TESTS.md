@@ -42,7 +42,7 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 12 | Stay there. Turn right, without walking, until the small arrow on the minimap points to the right. | Does the bronze arrow point straight up now, and did it turn smoothly? **Yes** / **No** |
 | 13 | Face about 30 yards of free ground. Walk where the bronze arrow points, stop at the word Here, then walk back 20 yards. | Did a check mark and Here appear, and go away when you left? **Yes** / **No** |
 | 14 | Read the text at the top of the screen, where the arrow was. | Does it send you to a zone on the other continent, without an arrow? **Yes** / **No** |
-| 15 | Walk or ride about 60 yards in any direction. | Does the arrow point at a place your guide would send you to now? **Yes** / **No** |
+| 15 | Walk or ride about 60 yards in any direction. | Does the arrow point at one place your guide would send you to now, the start of the shortest walk from here? **Yes** / **No** |
 | 16 | Talk to somebody who has a quest for you or takes one. Look at the guide's window. Then close theirs. | Did the guide's window say what to take or hand in there? **Yes** / **No** |
 | 17 | Talk to any innkeeper, vendor or quest giver. Keep the window open for three seconds, then close it. | It goes on by itself. |
 | 18 | Attack an easy monster. During the fight click **List** in the guide's window, then right-click its header for the menu. | Did the window work, without a message that something was blocked? **Yes** / **No** |
@@ -75,7 +75,7 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 13 | Follow the arrow to Gornek in the Den and hand the quest in. Do everything the guide names there. Keep his window open for a second after the last one. | Did the arrow stay until you closed the window, and then move on? **Yes** / **No** |
 | 14 | Follow the guide to the first task where you kill something. Look at the guide's window while you kill two of them. | Is there a row with a number and a bar, and did both go up with each kill? **Yes** / **No** |
 | 15 | Stay at that task. Look above the monsters it is about, and attack one. When the task is done look again. | Did they have a small red arrow, also in the fight, and was it gone when the task was done? **Yes** / **No** |
-| 16 | Go on in the Valley until the guide shows one card with two or more things to kill or collect. Do a little of each. | Are they all on one card, each with its own number, and does a finished one stay with a check mark? **Yes** / **No** |
+| 16 | Go on in the Valley until the guide shows one place with two or more things to kill or collect. Do a little of each. | Are they on one card, each with its own number, and does the card stay until every number is full? **Yes** / **No** |
 | 17 | At level 2 or 3 go back to the Den, to the step Train your abilities. Open your trainer's list, learn a new ability, close the list. | Did the step stay until you closed the list, and tick then? **Yes** / **No** |
 | 18 | In the guide's window click **Put on bar**. If it offers nothing, click **No**. | Is the new ability on your action bar? **Yes** / **No** |
 | 19 | Right-click the header of the guide's window, click **Options**, then click the line Friendly nameplates (it says On). | Are the names over people as they were before? **Yes** / **No** |

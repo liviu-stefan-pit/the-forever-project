@@ -15,7 +15,7 @@ step in route order, then returns to the route). A full **Guidebook** window com
 **Goals**
 1. One screen: the route is followed in-game, no alt-tab to the site.
 2. **One thing at a time.** The site batches a town visit into one card; the addon breaks it into single NPC
-   stops and orders them by distance from the player. In the field it is one *trip* at a time: what lies together is one card (§7.2).
+   stops and walks them in the shortest order. In the field it is one *place* at a time: what lies together is one card (§7.2).
 3. **Level-aware suggestions.** Out in the field, suggest the quest that fits the player's level; postpone
    quests that are too hard and bring them back later.
 4. **An arrow that is right.** Correct direction and distance on every 1–40 zone, or a clear text fallback
@@ -411,12 +411,22 @@ the current **group** to show next. A group is: one batched site step, or a run 
 steps in the same hub (`mergedIds`).
 
 ### 7.1 In town (stops)
-1. Candidates = open tasks in the group whose dependencies are done.
-2. Pick the **nearest** candidate to the player (squared world distance, no sqrt).
-3. Re-evaluate only when the player has moved > 8 yd or a quest event happened (not on a timer while
-   standing still). Add hysteresis: switch target only if another candidate is closer by > 15 yd, so the
-   arrow doesn't flip between two NPCs standing side by side.
-4. When the group is empty, the cursor moves to the next group.
+As built (2026-12-03): **the shortest walk, one person at a time** (`Planner.lua` gather/choose, `Plan.lua` solve, text).
+1. Candidates = open tasks of the group that can be done now (dependencies done, required level reached, not too hard). Tasks that
+   wait only for one of them (a dependency, "after the task before it") join the walk after it.
+2. **Places:** a stop is a place of its own. The walk goes through all of them and ends where the route goes on: the first later
+   task that hands in one of their quests, else the next task with a place. It is exact (Held–Karp, backwards from that end) for up
+   to 7 places; with more, or a place that cannot be measured (no map rect, another world), it is the nearest one, as before.
+3. **What comes first:** dependencies; a task whose line repeats the one before (order 2); a breadcrumb's hand-in before the quest it
+   leads to; and at one person (< 5 yd) the hand-in before the accept. Anchored tasks (order 1: an arrival, a strict step, an order
+   word, no place) keep their place and end the walk.
+4. **Which place now:** of the places that may be first, the one with the least `yards to it × 1.05 + rest of the walk from it`
+   (of two as long, the nearer). Looked at again only when the player moved 8 yd (the arrow's tick) or Progress changed, never on
+   a timer. The one on show stays until another is better by 15 yd. The walk itself is made again (text compiled) only when the
+   set changed: a task done, opened, or its quest taken; not at every look.
+5. The card says what to do at this person, and below it "Then" the rest of the walk, numbered. `/fg why` prints the walk.
+   "Show the nearest" (`L.nearest`, `/fg next`) and a click on a row (`L.go`) still free the order until that task is done.
+6. When the group is empty, the cursor moves to the next group. The planner never pulls tasks from a later group.
 
 ### 7.2 In the field (objectives)
 Each `field` task belongs to a quest with a known level. Difficulty per quest:
@@ -424,24 +434,29 @@ Each `field` task belongs to a quest with a known level. Difficulty per quest:
 - otherwise: `questLevel − playerLevel` with the client's own colour rule (≥ 5 impossible, ≥ 3 very hard).
 
 Rules:
-- **Suggest** the nearest field task that is not too hard.
-- **Too hard** (impossible, or very hard and not marked as a group quest the route intends): the task is
-  **postponed**. It shows in the list as "Later · needs level N" and does **not** count as skipped.
+- **Suggest** the place where the shortest walk starts (§7.1): field tasks are places of the same walk as the stops of the group.
+- **Too hard** (as built: red, unless the step is a dungeon or elite step; orange when alone, so a party of 2+ may do orange;
+  in both the route's own sim level wins): the task is **postponed**. Any task with a quest objective two levels above the player is
+  looked at, not only field tasks. It shows in the list as "Later · needs level N" and does **not** count as skipped.
 - A postponed task comes back on its own when the player reaches the level (on `PLAYER_LEVEL_UP`), shown as a
   one-line suggestion: "Arnak Grimtotem is now level-appropriate · Go". It joins the catch-up queue.
 - The route's authored order still wins between groups; the planner never pulls tasks from a later group.
 
-**One card for what is done in one go** (`ForeverGuide_Planner/Trip.lua`, text; built 2026-12-01). The exporter makes a task per `goto`; the card
-puts those of one step together again. Display only: rows, `idx`, saved progress, the cursor and the arrow do not know of it.
-- **Members:** field tasks with only objectives (and experience, as the last one), their quests taken, same map, each within 200 yd of another and
-  350 yd across at most, five at most. What is done stays, ticked; skipped, blocked and too hard is not on it. It never depends on where the player stands.
-- **Separates:** a stop, a way, an order word, the text of the task before, escort, cave next to open ground, flags A S E D P, no map rect.
-- **Also here:** at most two objectives of later steps: taken, 250 yd, one level, no stop or experience-only task before them, no elites. Only a hint.
-- **Done and Skip** mean all that is open on the card, one Back takes it back (`L.change.tasks` + `old`, `marks`). A row of the list, and the chat while the
-  window is hidden, mean one task. A proof still ticks one task, and Back takes back that one.
-- **Markers:** the union of what is open and what is also here. Drawn again when `key` changes; a click's mute holds while `id` does.
-- In the 22 guides: 59 cards, 76 screens fewer (every group was read). **Game test open:** `p13.card`.
-  This keeps the authored line intact.
+**One place, one loop** (`Plan.lua` solve, `Trip.lua` the card; built 2026-12-03, before: one card per trip of a step).
+- **A place** is one task, or field tasks whose monsters overlap: only objectives (and what is used or killed for them), their
+  quests taken, the same side (cave or open ground), within 250 yd of each other, five at most, and reach(a) + reach(b) ≥ their
+  distance. Reach is 75 yd around the goto, or how far the guide's **areas** go.
+- **Areas** (`areas = " quest.0:x,y,r; … "` in each guide, tenths of a map percent; `build-addon-data.ts` `areasOf`): the
+  step's own `mobArea` pin for one of the quest's monsters, else the QuestieDB spawns of its monsters, droppers (eight) and objects
+  within 10 % of the goto: their centre and the radius that holds four in five, 2–15 %. Objective 0 only: QuestieDB's order of
+  objectives is not the game's. Only steps with two field tasks or more on a map, and only areas that reach past 3 % of the goto,
+  are written: about 7 KB for the 22 guides.
+- **The loop** is the walk of §7.1 over the places of the step and ends at the hand-in town. One place is on show at a time; it is
+  done when its counters are done (every task of it), not when the player walks past. A task is never split.
+- **The card** shows the place: its tasks, what is done stays ticked; "Also here" (at most two objectives of later steps) is a hint
+  on the card only. Done and Skip mean the open tasks of the place, one Back takes it back.
+- **One target:** arrow, markers and card read the same place (`L.at()`'s 10th value); markers no longer mark "also here".
+  **Game test open:** `p7.nearest`, `p13.card`.
 
 ### 7.3 Behind you and catch-up (agreed in the mockups)
 - **Skipped** = not done, not postponed, and before the cursor.
@@ -536,11 +551,11 @@ exists `/fg next`, `list`, `behind`, `go`, `stop` or `here` does. Progress stays
 | Hear | `L.listen(fn)` | fn(what, name): "task", "list", "talk", "later", "back", "caughtup" |
 
 - **A group** is one site step of the built data: that is where `compact-steps.ts` already merged the stops of a hub.
-- **Town stops in written order** (since 0.3): the people of a town (kind 1, a stop) are taken one after the other as the route writes
-  them, the first that can be done now; the route's lines are a walk, and by distance the arrow jumped between them. What is done in the
-  field (kind 2) stays nearest-first. "Show the nearest task" (`L.nearest()`, `/fg next`) and a click on a row of the step (`L.go`) free
-  the order until that task is done. `/fg why` says for every task of the step what it waits for, how its order is decided and how far
-  it is. In 1–60 runs 32–39 of about 2000 tasks come out of authored order (before: 128–146 of 800 in 1–40).
+- **The shortest walk** (2026-12-03, replaces "town stops in written order" of 0.3): stops and field places of a group are walked in
+  the shortest order (§7.1, §7.2), with hysteresis, so the arrow no longer jumps between people by distance alone. "Show the nearest
+  task" (`L.nearest()`, `/fg next`) and a click on a row of the step (`L.go`) free the order until that task is done. `/fg why` says
+  for every task what it waits for, how its order is decided, how far it is, and the walk. In 1–60 runs 293–309 of about 2100 rounds
+  come out of authored order (written order: 32–39), which is the point: the route's lines are not always the shortest walk.
 - **Free order** only where it is proven: a task with a place whose actions are all quests, hearthstone, flight path, trainer or vendor, whose line
   has none of *after, then, before, last, first, once, until*, not an arrival step and not `tags.ordered` (exported as flag S). Anything else keeps its place:
   what is before it comes first, what is after it waits. Of tasks that share one line the later waits for the earlier. A quest whose required level
@@ -963,6 +978,10 @@ and 4. Every later phase records its own in its PR.
    spread over frames if ever larger.
 9. **Combat.** No protected calls; the UI keeps working in combat but skips layout recomputes until
    `PLAYER_REGEN_ENABLED` if any frame size would change.
+
+**Readings of the walk (2026-12-03).** The planner is 48 KB when loaded (was 44; gate 46 → 50): the walk is about 3 KB
+of text (`PlanText` 3.2 → 6.4 KB) and 1 KB of code in use. Guide data on disk 1104 KB with the areas (was 1098; gate 1100 → 1110). An unchanged update and 10 000 arrow ticks still make no garbage; a kill that finishes nothing plans
+nothing.
 
 **Perf gate in CI** (`tests/perf.lua`, mock client, counts not clocks, so it cannot flake): allocations per unchanged update, client
 calls per update, tasks touched per quest change, modules loaded per character, memory after GC for each of the 13

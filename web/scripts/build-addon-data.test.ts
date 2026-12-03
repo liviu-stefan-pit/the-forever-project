@@ -21,6 +21,7 @@ import {
   unpackText,
   encodeFilter,
   mobsOf,
+  areasOf,
   npcsOf,
   questMeta,
   generatedText,
@@ -492,6 +493,30 @@ describe("Lua output", () => {
     expect(mobsOf(pack, meta)).toBe(" 1:7;7,1,1,1,1,1,1,1 ");
     expect(mobsOf(pack, [questMeta(1, { objectives: { items: [{ id: 50 }] } } as never, { 50: { id: 50, npcDrops: [40, 38] } })])).toBe(" 1:;12,2 ");
     expect(mobsOf(pack, [])).toBeUndefined();
+  });
+
+  it("writes where the monsters of field tasks are, around each goto, with the route's own pins first", () => {
+    const task = (stepId: string, kind: "field" | "stop", x: number, q: number) =>
+      ({ stepId, idx: 1, kind, map: 1411, x, y: 50, actions: [["C", q]], text: "", deps: [] }) as never;
+    const pack = { id: "p", title: "P", levels: [1, 2], steps: {}, notes: {}, tasks: [task("s:1", "field", 47, 1), task("s:1", "field", 20, 2), task("s:3", "stop", 50, 3), task("s:4", "field", 50, 3)] } as never;
+    const db = {
+      zones: { 14: { uiMapId: 1411 } },
+      quests: { 1: { objectives: { creatures: [{ id: 7 }] } }, 2: { objectives: { items: [{ id: 50 }] } }, 3: { objectives: { creatures: [{ id: 7 }] } } },
+      // Three spawns around 50,50 and one far away; the item's dropper has only two near 20,50.
+      npcs: { 7: { id: 7, spawns: { 14: [[49, 50], [51, 50], [50, 52], [90, 90]] } }, 8: { id: 8, spawns: { 14: [[20, 50], [21, 50]] } } },
+      objects: {},
+      items: { 50: { id: 50, npcDrops: [8] } },
+    } as never;
+    // Centre 50, 50.67; four in five within 1.67 percent, held at the smallest radius, 2. The field task alone in its
+    // step (quest 3) merges with nothing: it has none.
+    const close = { ...(pack as { tasks: unknown[] }), tasks: [task("s:1", "field", 50, 1), task("s:1", "field", 20, 2)] } as never;
+    // An area within three percent of its goto tells the planner nothing new.
+    expect(areasOf(close, { steps: [] }, db)).toBeUndefined();
+    expect(areasOf(pack, { steps: [] }, db)).toBe(" 1.0:500,507,20; ");
+    const pin = { kind: "mobArea", npcIds: [8], name: "Camp", mapId: 1411, zone: "Durotar", center: { x: 22, y: 51 }, radius: 4 };
+    expect(areasOf(pack, { steps: [{ id: "s:1", pins: [pin] }] } as never, db)).toBe(" 1.0:500,507,20; 2.0:220,510,40; ");
+    const far = { ...(pack as { tasks: unknown[] }), tasks: [task("s:1", "field", 80, 1), task("s:1", "field", 80, 3)] } as never;
+    expect(areasOf(far, { steps: [] }, db)).toBeUndefined();
   });
 
   it("marks elites and a strict order, and shares action lists that come up again", () => {

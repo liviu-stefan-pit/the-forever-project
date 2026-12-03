@@ -13,6 +13,8 @@ NS.packs["horde-40-60-04-hinterlands-azshara"] = function()
     npcs = " n7724a82a10t10a110t113a32 n7876a3362t3362 n11758a5863t5863 n7564a2605t2605a2606 o142071a2741t2741 n7771a3161t3161 n5955a1560 n6015t1560 n5594t82t110a113 n7583t2606a2641 n7882t97530 n8579t3520a3527 n7010t32t7732 n4485t2976 n7311t3002a7068 n2425t6522a6521t6521 n5598t1429a1444 n14740a7815t7815 n14731a7840t7840 n14737a7839t7839 n14741a7828a7829a7830t7828t7829t7830a7849t7849 n14739a7844t7844 n14738a7841t7841 n270780a98203t98203 n7780a2742 o142127t2742 o142702a2933 n2216t2933a2934t2934 n14736a7850a7845t7847t7850 n14757t7845a7846t7846a7847 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
     mobs = " 2a:;47j,1,1,1,1,1 4iv:480,2,52k 2396:;47z,1,1,1,1 20d:;489 2le:48d,5 61h:29d 61i:;21v 61g:299,1 61w:3g2,1 61s:;bdo 613:1xl 61t:22r,1,1,1 23rv:;5sxg 29i:;22m 61y:;8c2 ",
+    -- Quest.objective: where its monsters are, x,y,radius in tenths of a map percent.
+    areas = " 2605.0:293,659,29; 3362.0:293,655,28; 7815.0:811,601,79; 7828.0:639,529,75; 7829.0:580,499,76; 7830.0:590,496,79; 7841.0:314,476,42; 7844.0:693,467,36; ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-40-60-04-hinterlands-azshara:arrive"] = {flags = "A"},

@@ -248,7 +248,7 @@ need(M[q][7])
 `%
 slim(`-,`*)
 `!`A={
-id=`-Id,title=`-.title,`Q=`-.`Q,`,=`-.`, or{},npcs=`-.npcs,mobs=`-.mobs,
+id=`-Id,title=`-.title,`Q=`-.`Q,`,=`-.`, or{},npcs=`-.npcs,mobs=`-.mobs,areas=`-.areas,
 `/`:`d`:`B`:
 }
 `!`/,`d=`A.`/,`A.`d

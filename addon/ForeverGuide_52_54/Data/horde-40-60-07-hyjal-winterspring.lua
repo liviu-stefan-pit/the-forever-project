@@ -13,6 +13,8 @@ NS.packs["horde-40-60-07-hyjal-winterspring"] = function()
     npcs = " n10922a5155t5155 n10921a5156t5156 n10920a86577t86577 n11554a8460t8460a8462 n9529a4102t4102 n9620a6162t6162 n3144a95283t96334 n4791t95283a95284 n260383t95284a95285t95285a96332a96334t96332 n9996a4505t86612t4505 o661778a86612 n15395t8462a8461t8461 n11555a87346t87346 n10880a5093 n6522t3542a3564 n10837t5093a5096t5096a5228a5098t5098 n10839a5405t5405 n10778a5021t5050a5051t5051 o175894t5021a5023 n11055t5228a5229t5230a5231t5232 n10781t5023a5049 n8403t5049a5050 n3520a5050 o176361t5229a5230 o177289t5231a5232 n10739a4984t4984a4985t4985a4987 o175924a5060t5060 n11022a5341 n5770t4987 n8587t3562t3563t3564 n10306a4521 n9298a5082t980t5082t5083a5084 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
     mobs = " 6j0:5ip,1,1 1usx:;6ws,1,1,1,1,1 3z7:5hk,1,2,a 3z8:7me,1 35y:;5h8,1,3 6j1:5is,1,1 1vea:;7au 4r6:;7aw 419:;8jn 41b:;8jp 3ug:1eh 3uh:1eg 3xm:8eu,1,1,1 3x6:5qo,1,1 ",
+    -- Quest.objective: where its monsters are, x,y,radius in tenths of a map percent.
+    areas = " 86577.0:482,818,74; ",
     -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.
     steps = {
       ["horde-40-60-07-hyjal-winterspring:arrive"] = {flags = "A"},

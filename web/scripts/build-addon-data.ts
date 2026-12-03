@@ -29,7 +29,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { Action, Filter, Guide, QuestInfo, Step, Tip } from "../../contracts/schema.ts";
+import type { Action, Filter, Guide, Pin, QuestInfo, Step, Tip } from "../../contracts/schema.ts";
 import { buildData, buildQuests, loadBuildQuestDb, type QuestDb } from "./build-data.ts";
 import { FLIGHT_PATH_ALIASES } from "../src/data/flightPathAliases.ts";
 import { isRebuilt } from "../src/lib/routeBuild.ts";
@@ -137,6 +137,8 @@ export interface AddonPack {
   steps: Record<string, StepHead>;
   notes: Record<string, StepNotes>;
   tasks: AddonTask[];
+  /** Where the field tasks' monsters are: see `areasOf`. */
+  areas?: string;
 }
 
 export interface QuestMeta {
@@ -878,6 +880,80 @@ export function mobsOf(pack: AddonPack, quests: readonly QuestMeta[]): string | 
   return out.size ? ` ${[...out].map(([q, ids]) => `${q.toString(36)}:${ids}`).join(" ")} ` : undefined;
 }
 
+/** How far around a field task's goto its monsters and things are looked for, and the bounds of an area, in map percent. */
+export const AREA_SEARCH = 10;
+const AREA_MIN = 2;
+const AREA_MAX = 15;
+const AREA_NEAR = 3;
+
+/**
+ * Where the monsters and things of the field tasks' quests are, around each task's goto, as one text:
+ * " 818.0:612,700,40;… " is quest, objective (0: any of the quest's; QuestieDB's order of objectives is not the game's, so
+ * no other number is written), and areas of x, y and radius in tenths of a map percent. Keyed by quest, not by row: a
+ * guide drops rows that another race or class would see. The planner merges field tasks whose areas overlap into one
+ * place (plan §7.2). A hand-placed `mobArea` pin of the step for one of the quest's monsters wins over the spawns:
+ * those are the points within AREA_SEARCH of the goto, their centre and the distance that holds four in five of them.
+ * Only a step with two field tasks or more on one map can merge anything, and only an area that reaches past AREA_NEAR
+ * percent of the goto tells more than the planner's guess, so only those are written.
+ */
+export function areasOf(pack: AddonPack, guide: Pick<Guide, "steps">, db: Pick<QuestDb, "quests" | "npcs" | "objects" | "items" | "zones">): string | undefined {
+  const pins = new Map<string, Pin[]>();
+  for (const s of guide.steps) if (s.pins?.length) pins.set(s.id, s.pins);
+  const mapOf = (zone: string) => db.zones[zone]?.uiMapId;
+  const out = new Map<number, Set<string>>();
+  const field = (t: AddonTask) => t.kind === "field" && t.map != null && t.x != null && t.y != null && t.actions.some((a) => a[0] === "C");
+  const many = new Map<string, number>();
+  for (const t of pack.tasks) if (field(t)) many.set(`${t.stepId} ${t.map}`, (many.get(`${t.stepId} ${t.map}`) ?? 0) + 1);
+  for (const t of pack.tasks) {
+    if (!field(t) || many.get(`${t.stepId} ${t.map}`)! < 2) continue;
+    for (const a of t.actions) {
+      if (a[0] !== "C") continue;
+      const q = a[1] as number;
+      const row = db.quests[String(q)];
+      const mobs = new Set<number>((row?.objectives?.creatures ?? []).map((c) => c.id));
+      for (const it of row?.objectives?.items ?? []) for (const id of (db.items[String(it.id)]?.npcDrops ?? []).slice(0, 8)) mobs.add(id);
+      let area: [number, number, number] | undefined;
+      for (const p of pins.get(t.stepId) ?? []) {
+        if (p.kind !== "mobArea" || p.mapId !== t.map || !p.npcIds.some((id) => mobs.has(id))) continue;
+        if (p.center && p.radius) area = [p.center.x, p.center.y, p.radius];
+        else if (p.polygon && p.polygon.length >= 3) {
+          const cx = p.polygon.reduce((s, v) => s + v.x, 0) / p.polygon.length;
+          const cy = p.polygon.reduce((s, v) => s + v.y, 0) / p.polygon.length;
+          area = [cx, cy, Math.max(...p.polygon.map((v) => Math.hypot(v.x - cx, v.y - cy)))];
+        }
+        if (area) break;
+      }
+      if (!area) {
+        const points: [number, number][] = [];
+        const take = (spawns: Record<string, number[][]> | undefined) => {
+          for (const [zone, list] of Object.entries(spawns ?? {})) {
+            if (mapOf(zone) !== t.map) continue;
+            for (const [x, y] of list) {
+              if (x !== undefined && y !== undefined && x >= 0 && y >= 0 && Math.hypot(x - t.x!, y - t.y!) <= AREA_SEARCH) points.push([x, y]);
+            }
+          }
+        };
+        for (const id of [...mobs].sort((x, y) => x - y)) take(db.npcs[String(id)]?.spawns);
+        for (const o of row?.objectives?.objects ?? []) take(db.objects[String(o.id)]?.spawns);
+        if (points.length >= 3) {
+          const cx = points.reduce((s, p) => s + p[0], 0) / points.length;
+          const cy = points.reduce((s, p) => s + p[1], 0) / points.length;
+          const d = points.map((p) => Math.hypot(p[0] - cx, p[1] - cy)).sort((x, y) => x - y);
+          area = [cx, cy, d[Math.min(d.length - 1, Math.floor(d.length * 0.8))]!];
+        }
+      }
+      if (!area) continue;
+      const r = Math.min(AREA_MAX, Math.max(AREA_MIN, area[2]));
+      // What reaches no further than the planner's own guess around a goto (75 yards) tells it nothing.
+      if (Math.hypot(area[0] - t.x!, area[1] - t.y!) + r <= AREA_NEAR) continue;
+      const text = [area[0], area[1], r].map((v) => Math.round(v * 10)).join(",");
+      out.set(q, (out.get(q) ?? new Set()).add(text));
+    }
+  }
+  if (!out.size) return undefined;
+  return ` ${[...out].sort((a, b) => a[0] - b[0]).map(([q, list]) => `${q}.0:${[...list].join(";")};`).join(" ")} `;
+}
+
 /** Quest facts for the unbatcher from the DB rows and the site's QuestInfo (giver and objective names). */
 export function questLookup(db: QuestDb, infos: readonly QuestInfo[]): QuestLookup {
   const byId = new Map(infos.map((q) => [q.id, q]));
@@ -976,6 +1052,10 @@ export function buildAddonData(guides: readonly Guide[], db: QuestDb, starts: Re
   const lookup = questLookup(db, buildQuests(db, questIds));
   const trainers = classTrainers(db);
   const packs = ADDON_PACKS.map((id) => packFromGuide(bySlug.get(id)!, lookup, warnings, trainers));
+  for (const p of packs) {
+    const areas = areasOf(p, bySlug.get(p.id)!, db);
+    if (areas) p.areas = areas;
+  }
   const quests = taskQuestIds(packs).map((id) => questMeta(id, db.quests[String(id)], db.items));
   for (const q of quests) if (!q.name) warnings.push(`quest: ${q.id} is not in the quest DB`);
   const dungeons: Record<string, DungeonMeta> = {};
@@ -1200,6 +1280,10 @@ export function packLua(pack: AddonPack, quests: readonly QuestMeta[] = []): str
   if (mobs) {
     L.push("    -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.");
     L.push(`    mobs = ${luaString(mobs)},`);
+  }
+  if (pack.areas) {
+    L.push("    -- Quest.objective: where its monsters are, x,y,radius in tenths of a map percent.");
+    L.push(`    areas = ${luaString(pack.areas)},`);
   }
   L.push("    -- flags: A arrival, B hidden when dungeons are on, D dungeon, O open-world alternative, P optional, E elites, S strict order.");
   L.push("    steps = {");

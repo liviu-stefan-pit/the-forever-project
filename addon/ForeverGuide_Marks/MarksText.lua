@@ -40,15 +40,14 @@ waits
 want
 f:SetScript("
 ","
-)do
 task
 Marks
 =="
+)do
 kills,drops
 nil
 and 
  in pairs(
- look(
 .read(
 C_QuestLog
 f.icon
@@ -57,16 +56,17 @@ o.text
 o.type
 ):match("
 :gmatch("
+tonumber(
 `
 `"NS=`5NS
-`0`:`<`K `4`<marksText`+loadstring`+`:`<compiling `#`%
-`"`K,`9,P,T=`<`K,`<`9,`<Progress,`<Route.T
+`0`:`<`J `4`<marksText`+loadstring`+`:`<compiling `#`%
+`"`J,`9,P,T=`<`J,`<`9,`<Progress,`<Route.T
 `"call=`$(o,`/,...)
 `"fn=o`+o[`/]
 `0fn `#fn(o,...)`%
 `%
 `"M={}
-`<`KRare.M=M
+`<`JRare.M=M
 `"DIGITS="0123456789abcdefghijklmnopqrstuvwxyz"
 `"`$ mobsOf(`,,q)
 `"key=""
@@ -74,19 +74,19 @@ repeat
 `"d=q%36
 key,q=DIGITS:sub(d+1,d+1).. key,(q-d)/36
 until q==0
-re`;(`,`+`,.mobs or""`X ".. key ..":([%w,;]+)")or""
+re`;(`,`+`,.mobs or""`W ".. key ..":([%w,;]+)")or""
 `%
-`"`$`Q`J,`,,out,`.)
-f`4_,a`'`J[T.ACTIONS]`I
+`"`$ look(`I,`,,out,`.)
+f`4_,a`'`I[T.ACTIONS]`L
 `"k,q=P.inner.questOf(a)
-`0a[1]`LL"`-
+`0a[1]`KL"`-
 `0`1a[2]`6`- out[a[2]]`8 `%
-else`0k`LC"`-
-`"`M=mobsOf(`,,q`X^([^;]*);?(.*)$")
-f`4what,ids`'{`M}`I
+else`0k`KC"`-
+`"`M=mobsOf(`,,q`W^([^;]*);?(.*)$")
+f`4what,ids`'{`M}`L
 `"id=0
-f`4more in ids`Y%w+"`I
-id=id+tonumber(more,36)
+f`4more in ids`X%w+"`L
+id=id+`Ymore,36)
 `"of=out[id]
 `0of==`N `-
 of={}
@@ -96,33 +96,33 @@ out[id]=of
 `%
 `%
 `.[q]`8
-else`0k`LA"`4k`LT"`-
-f`4id,what in(`,`+`,.npcs or"")`Y n(%d+)([at%d]+)"`I
-if(what .."."):find(k:lower().. q .."%D")`- out[tonumber(id)]`8 `%
+else`0k`KA"`4k`KT"`-
+f`4id,what in(`,`+`,.npcs or"")`X n(%d+)([at%d]+)"`L
+if(what .."."):find(k:lower().. q .."%D")`- out[`Yid)]`8 `%
 `%
 `%
 `%
 `%
 `$ `A()
-f`4unit`P`!shown`I `!remove(unit)`%
+f`4unit`P`!shown`L `!remove(unit)`%
 `0`:`!hears `#`%
-`"`D=`9`RC_NamePlate.GetNamePlates)
-f`4_,`*`'`1`D)=`7`O`D or{}`I
+`"`D=`9`QC_NamePlate.GetNamePlates)
+f`4_,`*`'`1`D)=`7`O`D or{}`L
 if`&`*)`4`1`*)~`7`#`%
 `!add(`*.`/PlateUnitToken)
 `%
 `%
 `"`$ `2Of(q)
-`"`D=`S`+`9`R`S.GetQuestObjectives,q)
+`"`D=`R`+`9`Q`R.GetQuestObjectives,q)
 `0`1`D)~`7`4`:`D[1]`#`N `%
 `"`2={kill=`B,item=`B,all=""}
-f`4_,o`'`D`I
-`0`1o)~`7or`&`U)or`&`V)or`&`W)`#`N `%
+f`4_,o`'`D`L
+`0`1o)~`7or`&`T)or`&`U)or`&`V)`#`N `%
 `"got,`F=o.numFulfilled,o.numRequired
 if`&got)or`&`F)`#`N `%
-`"done=`U=`8 or(`1`F`6`O`F>0`+`1got`6`Ogot>=`F)
-`"words=`1`V)`Lstring"`O`V:lower()or""
-`0`W`Litem"`4`W`Lobject"`-
+`"done=`T=`8 or(`1`F`6`O`F>0`+`1got`6`Ogot>=`F)
+`"words=`1`U)`Kstring"`O`U:lower()or""
+`0`V`Kitem"`4`V`Kobject"`-
 `2.item=`2.item `4`:done
 else
 `2.all=`2.all .."\n".. words
@@ -134,16 +134,15 @@ else
 `%
 re`; `2
 `%
-`$ M.change(`J,`,,trip,id,key)
+`$ M.change(`I,`,,trip,id,key)
 `0id~=`!id `4`,~=`!`, `- `!muted=`N `%
 `"`.={}
-`!id,`!key,`!`,,`!ids,`!`2=id,key,`J`+`,,{},{}
-f`4_,m`'trip or(`J and{{t=`J,open`8}})or{}`I
-`0m.open `-`Qm.t,`,,`!ids,`.)`%
+`!id,`!key,`!`,,`!ids,`!`2=id,key,`I`+`,,{},{}
+f`4_,m`'trip or(`I and{{t=`I,open`8}})or{}`L
+`0m.open `- look(m.t,`,,`!ids,`.)`%
 `%
-f`4_,m`'trip`+trip.also or{}`I`Qm.t,`,,`!ids,`.)`%
 `!`.={}
-f`4q`P`.`I
+f`4q`P`.`L
 `!`.[#`!`.+1]=q
 `!`2[q]=`2Of(q)
 `%
@@ -175,9 +174,9 @@ add("Not now`Hbutton`H`*s",`B,2)
 f:Hide()
 f:SetSize(20,20)
 `(f,"EnableMouse",`B)
-`T=f:CreateTexture(`N,"OVERLAY")
-`T:SetAllPoints()
-`T:SetTexture("Interface\\AddOns\\`5\\media\\mark")
+`S=f:CreateTexture(`N,"OVERLAY")
+`S:SetAllPoints()
+`S:SetTexture("Interface\\AddOns\\`5\\media\\mark")
 `"fade,`C=`(f`)Group"),`(f`)Group")
 `"a,b=`(fade`)`HAlpha"),`(`C`)`HTranslation")
 `(a,"SetFromAlpha",0)
@@ -199,9 +198,9 @@ re`; f
 `%
 `"`$ `?
 `"get=`@`+`@.GetCVar `4GetCVar
-f`4_,`/`'{"`/`*ShowFri`%lyNpcs`H`/`*ShowFri`%lyNPCs`H`/`*ShowFri`%s"}`I
-`"v=`9`Rget,`/)
-`0`1v)`Lstring"`#`/,v `%
+f`4_,`/`'{"`/`*ShowFri`%lyNpcs`H`/`*ShowFri`%lyNPCs`H`/`*ShowFri`%s"}`L
+`"v=`9`Qget,`/)
+`0`1v)`Kstring"`#`/,v `%
 `%
 `%
 `$ M.`*s()
@@ -225,10 +224,10 @@ re`;
 `%
 `"db,to=`<db,"1"
 `0`:on `-
-`0v`L0"`#`%
+`0v`K0"`#`%
 to=db.`*Was or"0"
 db.`*Was=`N
-else`0v`L0"`-
+else`0v`K0"`-
 db.`*Was=v
 else
 re`;

@@ -1,9 +1,9 @@
 -- ForeverGuide planner (plan §7.1 to §7.3, §7.5): which task next.
 --
 -- Progress knows what is done and where the player is in the route (the cursor, and the next task of it). The planner
--- stands on top: inside the group of that task it shows the people of a town in the order they are written and, of what
--- is done in the field, the nearest that can be done now; it puts off what is too hard, and leads back to what was
--- skipped. The player may ask for the nearest of all of them (L.nearest) or pick one (L.go): then the order is free. It looks again when Progress changed or the player moved 8 yards (the
+-- stands on top: inside the group of that task it walks the shortest way through what can be done now (the people of a
+-- town one by one, what lies together in the field as one place, ending where its quests are handed in); it puts off
+-- what is too hard, and leads back to what was skipped. The player may ask for the nearest of all of them (L.nearest) or pick one (L.go): then the order is free. It looks again when Progress changed or the player moved 8 yards (the
 -- arrow's tick, so it sleeps while the arrow is hidden), never on a timer, and makes no garbage when nothing changed.
 --
 -- It does nothing before start(). For the UI: current(), count(), row(i), rows(from, to, out), behind(), catchup(), postponed(), talk(), last(), go(), skip(), stop(),
@@ -25,7 +25,7 @@ NS.PlannerPlan = NS.lazy("planText", "Planner", 0)
 NS.PlannerRare = NS.lazy("plannerText", "Planner", 0)
 NS.PlannerTrip = NS.lazy("tripText", "Planner", 0)
 local names = { trip = "PlannerTrip" }
-for name in ("name ordered prepare hard returns nextBehind key isBehind leftOpen"):gmatch("%a+") do names[name] = "PlannerPlan" end
+for name in ("name ordered prepare hard returns nextBehind key isBehind leftOpen solve"):gmatch("%a+") do names[name] = "PlannerPlan" end
 for name in ("count row rows behind catchup postponed talk go skip stop tick undo command nearest"):gmatch("%a+") do names[name] = "PlannerRare" end
 local L = NS.cold("Planner", names)
 NS.Planner = L
@@ -33,10 +33,12 @@ NS.Planner = L
 local G, shown                  -- Progress's active guide and the index of its next task
 local guide, step               -- the group: its guide (as opened) and step id ...
 local first, last = 1, 0        -- ... and its first and last task
-local order = {}                -- task - first + 1 -> 0 free, 1 in its place, 2 after the task before it, 3 a stop in a
-                                -- town: in its place until the player picks one or asks for the nearest
+local order = {}                -- task - first + 1 -> 0 free (in the walk), 1 in its place, 2 after the task before it
 local was = {}                  -- ... -> status at the last look
 local cand, n = {}, 0           -- the tasks that can be done now
+local wait, nw = {}, 0          -- ... and those that wait only for one of them (in the walk, after it)
+local units, wkey, cur          -- the walk (Plan.lua solve): places { task indexes, rest = yards of the best walk from
+                                -- it, seq = the places after it, free = it can be first }; its key; the place on show
 local at                        -- index of the planned task, nil when it is not one of the group
 local now                       -- the task on show (a row)
 local held, armed, gone         -- it is done, but the player is still talking (§7.5); ... but walked off
@@ -89,7 +91,7 @@ local function able(i, c)
     if deps then
         for j = i - 1, first, -1 do
             for k = 1, #deps do
-                if G.tasks[j][IDX] == deps[k] and pendingTask(j, c) then return false end
+                if G.tasks[j][IDX] == deps[k] and pendingTask(j, c) then return false, j end
             end
         end
     end
@@ -102,7 +104,7 @@ local function able(i, c)
     return true
 end
 
--- Is it worth a closer look (Plan.lua) whether this field task is too hard? Two levels above the player.
+-- Is it worth a closer look (Plan.lua) whether this task is too hard? Two levels above the player.
 local function steep(t)
     local actions, quests = t[ACTIONS], G.route.quests
     for k = 1, #actions do
@@ -114,50 +116,63 @@ end
 
 -- Plan --------------------------------------------------------------------------------------
 
--- The tasks of the group that can be done now. True when one was put off.
+-- The tasks of the group that can be done now. True when one was put off; and what the walk is made of (a digit a task:
+-- can be done, and its quest is taken, for what lies together is only what was taken; or waits).
 local function gather()
-    local c, off = I.cursorIndex(), false
+    local c, off, key = I.cursorIndex(), false, 0
     if c > shown then c = shown end
-    n = 0
-    -- What the player picked is done or gone: back to the written order.
+    n, nw = 0, 0
+    -- What the player picked is done or gone: back to the walk.
     local pick = L.pick
     if pick and not (pick >= first and pick <= last and pendingTask(pick, c)) then L.pick, pick = nil, nil end
-    local loose = pick ~= nil or L.near == true
     for i = first, last do
         if pendingTask(i, c) then
             local how = order[i - first + 1]
-            if how == 3 then how = loose and 0 or 1 end
             if how == 1 and n > 0 then break end
-            if able(i, c) and not (how == 2 and pendingTask(i - 1, c)) then
+            local ok, on = able(i, c)
+            if ok and how == 2 and pendingTask(i - 1, c) then ok, on = false, i - 1 end
+            if not ok and on and how ~= 1 then
+                nw = nw + 1
+                wait[nw], key = i, key + 3 * 4 ^ (i - first)
+            elseif ok then
                 local need, q, name
-                if G.tasks[i][T.KIND] == 2 and steep(G.tasks[i]) then need, q, name = L.hard(G, G.tasks[i]) end
+                if steep(G.tasks[i]) then need, q, name = L.hard(G, G.tasks[i]) end
                 if need then
                     NS.char.postponed[q], off = need, true
                     tell("later", name or q)
                 else
                     n = n + 1
-                    cand[n] = i
+                    local a = G.tasks[i][ACTIONS][1]
+                    local q = a and select(2, questOf(a))
+                    cand[n], key = i, key + (q and code(q) % 4 >= 2 and 2 or 1) * 4 ^ (i - first)
                 end
                 if how == 1 then break end
             end
         end
     end
-    return off
+    return off, key
 end
 
--- The nearest of them. The one on show stays until another is a good deal nearer.
+-- Where to go now: the place the shortest walk through all of them starts at (without a walk, or asked for the nearest:
+-- the nearest). The one on show stays until another is a good deal better.
 local function choose(north, west, instance)
-    local best, far, mine = nil, huge, nil
-    for k = 1, n do
-        local i = cand[k]
-        if i == L.pick then return i end
+    local best, far, mine, mu, list = nil, huge, nil, nil, not L.near and units
+    cur = nil
+    for k = 1, list and #list or n do
+        local u = list and list[k]
+        local i = u and u[1] or cand[k]
         local t = G.tasks[i]
         local yards = north and distance(north, west, instance, t[MAP], t[X], t[Y]) or huge
-        if i == at then mine = yards end
-        if not best or yards < far then best, far = i, yards end
+        -- The whole walk from here; of two as long, the one that starts nearer.
+        if u and yards ~= huge then yards = yards * 1.05 + u.rest end
+        if i == L.pick then yards = -1 elseif u and not u.free then yards = nil end
+        if yards then
+            if i == at then mine, mu = yards, u end
+            if not best or yards < far then best, far, cur = i, yards, u end
+        end
     end
     -- One whose distance nobody knows does not hold the arrow when another is known to be near.
-    if mine and (far == huge or (mine ~= huge and mine - far <= STAY)) then return at end
+    if far >= 0 and mine and (far == huge or (mine ~= huge and mine - far <= STAY)) then best, cur = at, mu end
     return best
 end
 
@@ -270,7 +285,7 @@ local function group()
     local id = G.tasks[shown][STEP]
     if guide ~= G or step ~= id then
         first, last, L.people = L.prepare(G, shown, guide, first, last, order)
-        guide, step, at, L.pick = G, id, nil, nil
+        guide, step, at, L.pick, wkey, units = G, id, nil, nil, nil, nil
     end
 end
 
@@ -297,7 +312,7 @@ function update()
     if not G or not shown then
         if G then ticks() end
         n, at, first, last = 0, nil, 1, 0
-        guide, step = nil, nil
+        guide, step, units, cur, wkey = nil, nil, nil, nil, nil
         local row, i
         if G and NS.char.catchup.on then row, i = L.nextBehind(NS.char.catchup.pick) end
         watchForeign(row ~= nil and not i)
@@ -309,14 +324,21 @@ function update()
     ticks()
     group()
     if next(NS.char.postponed) ~= nil and L.returns(G) then later() end
-    local off = gather()
+    local off, key = gather()
     for i = first, last do was[i - first + 1] = G.st[i] end
     cursor = NS.char.cursor
     if off then
         later()
         if n == 0 and now then return end -- the route goes on in the next frame
     end
-    if NS.char.reaccept or n == 0 then n, cand[1] = 1, shown end
+    if NS.char.reaccept or n == 0 then n, cand[1], nw, key = 1, shown, 0, nil end
+    -- The walk is made again when what it is made of changed: not at every look.
+    local instance = select(3, State.position())
+    if NS.char.catchup.on then key = nil end
+    if key ~= wkey then
+        wkey = instance and key
+        units = wkey and L.solve(G, first, last, cand, n, wait, nw, order) or nil
+    end
     watchTalk(L.people and #listeners > 0)
     local cu, row, i = NS.char.catchup, nil, nil
     if cu.on then
@@ -342,7 +364,7 @@ L.update, L.tell, L.pending, L.able = update, tell, pendingTask, able
 
 -- The player moved 8 yards: is another task of the group nearer now?
 local function moved(north, west, instance)
-    if n < 2 or not at or held then return end
+    if (n < 2 and not units) or not at or held then return end
     local i = choose(north, west, instance)
     if i ~= at then
         at = i
@@ -358,7 +380,7 @@ function L.current()
 end
 
 -- For Rare.lua, Trip.lua and the tests.
-function L.at() return G, shown, first, last, cand, n, at, order, held end
+function L.at() return G, shown, first, last, cand, n, at, order, held, cur end
 
 -- The window is hidden: nothing is planned, nothing is listened to, until start().
 function L.sleep()

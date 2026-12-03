@@ -97,7 +97,6 @@ function M.change(task, route, trip, id, key)
     for _, m in ipairs(trip or (task and { { t = task, open = true } }) or {}) do
         if m.open then look(m.t, route, Marks.ids, quests) end
     end
-    for _, m in ipairs(trip and trip.also or {}) do look(m.t, route, Marks.ids, quests) end
     Marks.quests = {}
     for q in pairs(quests) do
         Marks.quests[#Marks.quests + 1] = q

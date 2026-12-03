@@ -5,7 +5,7 @@ return function(ROOT, tocFiles, check)
     local W, NS, P, L
     local real, GLOBALS = {}, { "CreateFrame", "UnitPosition", "GetPlayerFacing", "UnitOnTaxi", "IsInInstance", "UnitIsDeadOrGhost",
         "C_Map", "CreateVector2D", "C_Timer", "UnitRace", "UnitClass", "UnitLevel", "UnitXP", "C_QuestLog", "InCombatLockdown", "UnitExists",
-        "UnitGUID", "C_PlayerInfo", "C_GossipInfo", "GetTime", "GetBindLocation", "DEFAULT_CHAT_FRAME", "loadstring", "UnitFactionGroup", "C_TaxiMap" }
+        "UnitGUID", "C_PlayerInfo", "C_GossipInfo", "GetTime", "GetBindLocation", "DEFAULT_CHAT_FRAME", "loadstring", "UnitFactionGroup", "C_TaxiMap", "GetNumGroupMembers" }
     for _, k in ipairs(GLOBALS) do real[k] = _G[k] end
     local loadAddOn, compile = C_AddOns.LoadAddOn, loadstring
     local COMPILE = true
@@ -83,7 +83,7 @@ return function(ROOT, tocFiles, check)
         local kind = more.kind
         if not kind then
             -- In the field unless a case says "stop": there the order is free, which is what most cases here are about.
-            -- The people of a town, who are taken as they are written, have cases of their own (written()).
+            -- The people of a town have cases of their own (streets()).
             kind = actions[1] and 2 or 3
         end
         return { "p1:" .. step, idx, kind, 1411, x, y, actions, more.text or (step .. "." .. idx), more.deps, more.filter, more.sim }
@@ -128,6 +128,7 @@ return function(ROOT, tocFiles, check)
         }
         C_PlayerInfo = W.difficulty and { GetContentDifficultyQuestForPlayer = function(q) return W.difficulty[q] end } or nil
         C_TaxiMap = nil
+        GetNumGroupMembers = function() return W.party or 0 end
         C_GossipInfo = { GetAvailableQuests = function() return W.gossip or {} end }
         loadstring = COMPILE and compile or nil
     end
@@ -143,7 +144,7 @@ return function(ROOT, tocFiles, check)
             NS.data = { starts = { Orc = "p1" }, chains = { p1 = { "p1", "p2" } }, handoff = "handoff",
                 packs = { p1 = { "One", 1, 10, "p2", 100, "p1" }, p2 = { "Two", 10, 20, "handoff", 100, "p2" } } }
             local builders = {
-                p1 = function() return { title = "One", steps = W.steps, tasks = W.tasks, quests = W.quests, npcs = W.npcs } end,
+                p1 = function() return { title = "One", steps = W.steps, tasks = W.tasks, quests = W.quests, npcs = W.npcs, areas = W.areas } end,
                 p2 = function()
                     local rows = {}
                     for k = 1, 10 do
@@ -258,50 +259,70 @@ return function(ROOT, tocFiles, check)
         return o
     end
 
-    -- The people of a town: as they are written, until the player picks one or asks for the nearest.
-    local function written()
-        local function stop(idx, x, q, more)
-            more = more or {}
-            more.kind = 1
-            return t("town", idx, x, 50, { { "A", q } }, more)
+    -- The people of a town: the shortest walk through all of them, one at a time (plan §7.1).
+    local function streets()
+        local function stop(step, idx, x, actions)
+            return t(step, idx, x, 50, actions, { kind = 1 })
         end
-        local function walk()
-            return town({ x = 69, tasks = { stop(1, 50, 1), stop(2, 60, 2), stop(3, 70, 3), stop(4, 52, 4),
-                t("field", 1, 80, 80, { { "C", 1 } }), t("field", 2, 68, 52, { { "C", 2 } }), t("end", 1, 50, 50, { { "A", 6 } }) } })
+        local function seq()
+            local cur, out = select(10, L.at()), {}
+            for _, p in ipairs(cur and cur.seq or {}) do out[#out + 1] = P.route().tasks[p[1]][8] end
+            return table.concat(out, " ")
         end
-        login(walk())
-        is(at(), "town.1", "in a town the first one written comes first, however near another is")
-        is(target(), "town.1", "and the arrow points at it")
+        -- Written: 60, 52, 40.2 (takes 8), 40 (hands in 7); the next group at 70. The player at 50.
+        local function street()
+            return town({ log = { [7] = { ready = true, objectives = {} } }, tasks = {
+                stop("town", 1, 60, { { "A", 1 } }), stop("town", 2, 52, { { "A", 2 } }), stop("town", 3, 40.2, { { "A", 8 } }),
+                stop("town", 4, 40, { { "T", 7 } }), stop("out", 1, 70, { { "A", 9 } }) } })
+        end
+        login(street())
+        is(at(), "town.4", "the walk starts where it is shortest: neither the first written nor the nearest")
+        is(target(), "town.4", "and the arrow points at it")
         local _, _, _, _, _, n = L.at()
-        is(n, 1, "one of them can be done now, not four")
-        accept(1)
-        is(at(), "town.2", "then the second")
+        is(n, 4, "all four can be done now")
+        is(seq(), "town.3 town.2 town.1", "then the rest of the walk, one person after the other, towards the next place")
+        turnin(7)
+        is(at(), "town.3", "at one person, the hand-in comes before what is taken")
         L.nearest()
-        is(at(), "town.3", "asked for the nearest: the nearest of all that can be done")
-        stand(52, 50)
-        P.recompute(true)
-        is(at(), "town.3", "it stays, also when the player walks away")
-        accept(3)
-        is(at(), "town.2", "it is done: the written order again")
-        L.go(row("town.4"))
-        is(at(), "town.4", "one the player picked")
-        accept(4)
-        is(at(), "town.2", "and back to the written order after it")
+        is(at(), "town.2", "asked for the nearest: the nearest of all that can be done")
         accept(2)
-        is(at(), "field.2", "in the field the nearest, as before")
-        -- One that cannot be done yet does not hold up those after it.
-        local quests = {}
-        for k, v in pairs(QUESTS) do quests[k] = v end
-        quests[1] = Q(1, 8, 7)
-        local o = walk()
-        o.quests = quests
+        is(at(), "town.3", "it is done: the walk again")
+        L.go(row("town.1"))
+        is(at(), "town.1", "one the player picked")
+        accept(1)
+        is(at(), "town.3", "and back to the walk after it")
+        accept(8)
+        is(at(), "out.1", "when the town is done, the next group")
+        -- A stop whose quest needs a higher level is not in the walk.
+        local o = street()
+        o.quests = {}
+        for k, v in pairs(QUESTS) do o.quests[k] = v end
+        o.quests[2] = Q(2, 8, 7)
         login(o)
-        is(at(), "town.2", "a stop whose quest needs a higher level is passed over")
+        check(at() == "town.4" and state("town.2") ~= "can", "planner: a stop whose quest needs a higher level is passed over")
+        -- A breadcrumb is handed in before the quest it leads to is taken, however near that one is.
+        local crumbs = {}
+        for k, v in pairs(QUESTS) do crumbs[k] = v end
+        crumbs[11] = { 5, 1, "Q11", nil, nil, nil, 12 }
+        login(town({ x = 45, quests = crumbs, log = { [11] = { ready = true, objectives = {} } }, tasks = {
+            stop("b", 1, 40, { { "A", 12 } }), stop("b", 2, 60, { { "T", 11 } }), stop("out", 1, 70, { { "A", 9 } }) } }))
+        is(at(), "b.2", "a breadcrumb's hand-in comes first")
+        turnin(11)
+        is(at(), "b.1", "then the quest it leads to")
+        -- Two walks of about the same length: the arrow does not flip between them.
+        login(town({ tasks = { stop("s", 1, 40, { { "A", 1 } }), stop("s", 2, 60, { { "A", 2 } }), t("out", 1, 50, 70, { { "A", 9 } }, { kind = 1 }) } }))
+        is(at(), "s.1", "of two walks as long, one")
+        walk(50.6, 50)
+        is(at(), "s.1", "a few yards do not turn the arrow")
+        walk(53, 50)
+        is(at(), "s.2", "a walk that is a good deal shorter does")
+        walk(52, 50)
+        is(at(), "s.2", "and it does not flip back")
     end
 
     local function stops()
         login(town({ x = 69 }))
-        is(at(), "town.3", "the nearest stop of the group comes first")
+        is(at(), "town.3", "the walk starts at the end of the street the player is at")
         is(target(), "town.3", "and the arrow points at it")
         local _, held, why = L.current()
         check(not held and why == "group", "planner: it says that it is not the next one of the route")
@@ -315,21 +336,17 @@ return function(ROOT, tocFiles, check)
         accept(4)
         is(at(), "town.1", "and the last one")
         accept(1)
-        is(at(), "field.2", "when the group is empty the cursor moves to the next one; in the field too the nearest")
+        is(at(), "field.1", "when the group is empty the cursor moves to the next one; in the field the loop that ends at the hand-in")
         check(heard("task") and heard("list"), "planner: listeners hear it")
 
         login(town({ x = 80, y = 80 }))
-        is(at(), "town.3", "a task of a later group is never shown, however near")
+        check(at():find("^town") ~= nil, "planner: a task of a later group is never shown, however near")
 
         -- Movement: 8 yards, 15 yards of hysteresis.
         login(town({}))
         is(at(), "town.1", "standing at the first")
-        walk(51.5, 50)
-        is(at(), "town.1", "another one that is 10 yards nearer does not turn the arrow")
         walk(52.5, 50)
-        is(at(), "town.4", "one that is more than 15 yards nearer does")
-        walk(50.5, 50)
-        is(at(), "town.4", "and it does not flip back")
+        is(at(), "town.1", "a walk that is only a little shorter from another one does not turn the arrow")
         walk(69, 50)
         is(at(), "town.3", "walking on, the next one")
         NS.Arrow.onMove("test", 8, function() end)
@@ -520,7 +537,7 @@ return function(ROOT, tocFiles, check)
         is(state("town.3"), "skipped", "also after a relog")
         check(L.undo() == false, "planner: nothing to undo after it")
         accept(1, 2, 4)
-        is(at(), "field.2", "the group is left without it")
+        is(at(), "field.1", "the group is left without it")
         is(next(ForeverGuideCharDB.skipped), nil, "the cursor is past it: no mark is kept")
         is(keys((L.behind())), "Q3/1", "and it stays behind you")
 
@@ -950,8 +967,9 @@ return function(ROOT, tocFiles, check)
         end
     end
 
-    -- What is done in one go (Trip.lua). One percent is ten yards. Deathknell: 147, 196 and 329 yards apart.
-    local function trips()
+    -- The field (plan §7.2): one loop over the places of what is open, each place what lies together, one at a time, ending
+    -- where the quests are handed in. One percent is ten yards.
+    local function loop()
         local function field(rows, more)
             local o = { quests = QUESTS, tasks = rows, log = {} }
             for q = 1, 12 do
@@ -978,67 +996,96 @@ return function(ROOT, tocFiles, check)
             fire("QUEST_LOG_UPDATE")
             wait(1.3)
         end
-        local function knell(more)
-            return field({ t("k", 1, 50, 50, { { "C", 3, 1 } }), t("k", 2, 64.7, 50, { { "C", 2, 1 } }), t("k", 3, 32, 50, { { "C", 2, 2 } }) }, more)
+        local function places()
+            local cur, out = select(10, L.at()), {}
+            for _, p in ipairs(cur and { cur, unpack(cur.seq) } or {}) do
+                local names = {}
+                for _, i in ipairs(p) do names[#names + 1] = P.route().tasks[i][8] end
+                out[#out + 1] = table.concat(names, "+")
+            end
+            return table.concat(out, " ")
         end
-        local all, id, key = "k.1 k.2 k.3", nil, nil
-        for _, x in ipairs({ 20, 32, 50, 64.7, 90 }) do
-            knell({ x = x })
-            local trip = L.trip()
-            is(members(), all, "one card, wherever the player comes from (" .. x .. ")")
-            id, key = id or trip.id, key or trip.key
-            check(trip.id == id and trip.key == key and trip.others == 0, "planner: and it is the same one")
-        end
-        walk(32, 50)
-        is(at(), "k.3", "the arrow still turns to the nearest")
-        is(members(), all, "and the card stays")
-        is(P.current()[8], "k.1", "the route's own next task too")
-        objective(2, 2)
-        is(members(), "k.1 k.2 k.3+", "what is done stays on it, ticked")
-        check(L.trip().id == id and L.trip().key ~= key, "planner: it is the same card with another key")
 
-        -- Distances.
-        local function two(yards) field({ t("k", 1, 10, 50, { { "C", 2, 1 } }), t("k", 2, 10 + yards / 10, 50, { { "C", 2, 2 } }) }) return members() end
-        is(two(199.9), "k.1 k.2", "200 yards apart: together")
-        is(two(200.1), "", "more: not")
-        local function three(yards)
-            field({ t("k", 1, 10, 50, { { "C", 2, 1 } }), t("k", 2, 27.5, 50, { { "C", 2, 2 } }), t("k", 3, 10 + yards / 10, 50, { { "C", 3, 1 } }) }, { x = 10 })
+        -- A camp of two (60 yards apart: one place), one east and one west; the hand-in in the north-east. The player in the
+        -- camp's west. The nearest first would be the camp; the shortest loop goes west first.
+        local function camps(more)
+            return field({ t("f", 1, 50, 50, { { "C", 3, 1 } }), t("f", 2, 56, 50, { { "C", 2, 1 } }), t("f", 3, 80, 50, { { "C", 4, 1 } }),
+                t("f", 4, 20, 50, { { "C", 5, 1 } }), t("back", 1, 85, 20, { { "T", 3 }, { "T", 2 } }, { kind = 1 }) }, more)
+        end
+        camps({ x = 45 })
+        is(places(), "f.4 f.1+f.2 f.3", "places in the order of the shortest loop that ends at the hand-in")
+        is(at(), "f.4", "the first of them is on show")
+        is(target(), "f.4", "and the arrow points at it")
+        walk(20, 50)
+        walk(25, 50)
+        is(at(), "f.4", "a place is not done when the player walks past it")
+        objective(5, 1)
+        is(at(), "f.1", "it is done when its counters are")
+        is(members(), "f.1 f.2", "what lies together is one card")
+        local id = L.trip().id
+        objective(3, 1)
+        is(at(), "f.2", "the place stays until all of its counters are done")
+        check(members() == "f.1+ f.2" and L.trip().id == id, "planner: what is done stays on the card, ticked; it is the same card")
+        objective(2, 1)
+        is(at(), "f.3", "then the last place")
+        objective(4, 1)
+        is(at(), "back.1", "and the hand-in")
+
+        -- Areas from the guide: 170 yards apart, but the monsters of one reach 120 yards around it.
+        local function apart(areas)
+            field({ t("k", 1, 50, 50, { { "C", 3, 1 } }), t("k", 2, 67, 50, { { "C", 2, 1 } }) }, { areas = areas })
             return members()
         end
-        is(three(349.9), all, "350 yards across: together")
-        is(three(350.1), "k.1 k.2", "more: not")
-        is(L.trip().others, 1, "the other one can be done now too")
+        is(apart(nil), "", "two places without the guide's areas")
+        is(apart(" 2.1:670,500,120;"), "k.1 k.2", "one where their monsters overlap")
+        is(apart(" 2.0:670,500,120;"), "k.1 k.2", "an area of the whole quest counts for each objective")
+        is(apart(" 2.2:670,500,120;"), "", "an area of another objective does not")
         local many = {}
         for k = 1, 7 do many[k] = t("k", k, 50 + k, 50, { { "C", k + 1, 1 } }) end
         field(many)
         is(members(), "k.1 k.2 k.3 k.4 k.5", "five at most")
 
-        -- What separates.
+        -- What does not share a place.
         local function middle(row, more)
             field({ t("k", 1, 50, 50, { { "C", 2, 1 } }), row, t("k", 3, 52, 50, { { "C", 3, 1 } }) }, more)
             return members()
         end
         local C = { { "C", 4, 1 } }
-        is(middle(t("k", 2, 51, 50, C)), all, "nothing separates")
+        is(middle(t("k", 2, 51, 50, C)), "k.1 k.2 k.3", "nothing separates")
         for name, row in pairs({
-            ["a stop"] = t("k", 2, 51, 50, { { "A", 20 } }), ["a way"] = t("k", 2, 51, 50, {}), ["no place"] = t("k", 2, nil, nil, C),
-            ["an order"] = t("k", 2, 51, 50, C, { text = "Then this." }), ["the same text"] = t("k", 2, 51, 50, C, { text = "k.1" }),
+            ["a stop"] = t("k", 2, 51, 50, { { "A", 20 } }), ["the same text"] = t("k", 2, 51, 50, C, { text = "k.1" }),
             ["an escort"] = t("k", 2, 51, 50, C, { text = "Escort her." }), ["a cave"] = t("k", 2, 51, 50, C, { text = "Inside the cave." }),
-            ["a quest that is missing"] = t("k", 2, 51, 50, { { "C", 25, 1 } }),
+            ["a quest that is missing"] = t("k", 2, 51, 50, { { "C", 25, 1 } }), ["what needs another of it"] = t("k", 2, 51, 50, C, { deps = { 1 } }),
         }) do
-            is(middle(row), "", name .. " separates")
+            is(middle(row), "k.1 k.3", name .. " is a place of its own")
         end
-        is(middle(t("k", 2, 51, 50, { { "C", 4, 1 }, { "X", 30 } }, { kind = 2 })), "k.1 k.2", "experience is the end of it")
+        for name, row in pairs({
+            ["a way"] = t("k", 2, 51, 50, {}), ["no place"] = t("k", 2, nil, nil, C), ["an order"] = t("k", 2, 51, 50, C, { text = "Then this." }),
+            ["experience"] = t("k", 2, 51, 50, { { "C", 4, 1 }, { "X", 30 } }, { kind = 2 }),
+        }) do
+            is(middle(row), "", name .. " keeps its place in the route: what comes after it waits")
+        end
         for _, flag in ipairs({ "A", "S", "E", "D", "P" }) do
             is(middle(t("k", 2, 51, 50, C), { steps = { ["p1:k"] = { flags = flag } } }), "", "not in a step with the flag " .. flag)
         end
-        is(middle(t("k", 2, 51, 50, C, { deps = { 1 } })), "k.1 k.3", "what needs another of it comes later")
-        local hard = {}
-        for q = 1, 30 do hard[q] = Q(q, q == 4 and 12 or 5) end
-        is(middle(t("k", 2, 51, 50, C), { quests = hard }), "k.1 k.3", "what is too hard is not on it")
+
+        -- Too hard (the player is 5): orange (8) waits alone, not with somebody; red (10) waits either way.
+        local function hard(level, party)
+            local quests = {}
+            for q = 1, 30 do quests[q] = Q(q, q == 4 and level or 5) end
+            return middle(t("k", 2, 51, 50, C), { quests = quests, party = party })
+        end
+        is(hard(8), "k.1 k.3", "an orange quest is put off when the player is alone")
+        is(state("k.2"), "later:6", "and says when it comes back")
+        is(hard(8, 2), "k.1 k.2 k.3", "with somebody it is not")
+        is(hard(10, 2), "k.1 k.3", "a red one is, with somebody too")
+        is(hard(10), "k.1 k.3", "and alone")
 
         -- Done, Skip and Back: the card; a row of the list: that row.
-        knell()
+        local all = "k.1 k.2 k.3"
+        local function camp() return field({ t("k", 1, 50, 50, { { "C", 3, 1 } }), t("k", 2, 54, 50, { { "C", 2, 1 } }), t("k", 3, 52, 52, { { "C", 2, 2 } }) }) end
+        camp()
+        is(members(), all, "a camp of three is one place")
         local before = NS.char.cursor
         L.tick()
         wait(0.3)
@@ -1055,34 +1102,23 @@ return function(ROOT, tocFiles, check)
         check(members() == all and next(NS.char.skipped) == nil, "planner: and one Back brings it back")
         L.tick(row("k.2"), true)
         is(members(), "k.1 k.2+ k.3", "ticked in the list: only that")
-        L.tick()
-        wait(0.3)
-        L.undo()
-        wait(0.3)
-        is(members(), "k.1 k.2+ k.3", "Back leaves what was ticked before")
         L.tick(row("k.2"), false)
-        L.tick()
-        wait(0.3)
-        L.undo()
-        wait(0.3)
-        check(members() == all and NS.char.ticks["p1:k"][2].done == false, "planner: also what was unticked by hand")
-        L.skip()
-        L.undo()
+        is(members(), all, "and back")
         NS.UI = nil
         L.tick()
         wait(0.3)
         check(P.status(row("k.2")) == "open" and P.status(row("k.1")) == "done", "planner: without the window only the task itself")
 
         -- No card.
-        knell()
+        camp()
         NS.char.catchup.on, NS.char.skipped["p1:k#2"] = true, true
         L.update()
         is(L.trip(), nil, "none while catching up")
-        knell()
+        camp()
         NS.char.reaccept = 2
         is(L.trip(), nil, "none while a quest is to be taken again")
 
-        -- Also here.
+        -- Also here: a hint on the card, not a place.
         local function ahead(row, more, between)
             local list = { t("k", 1, 50, 50, { { "C", 2, 1 } }, { sim = 5 }) }
             list[#list + 1] = between
@@ -1101,7 +1137,6 @@ return function(ROOT, tocFiles, check)
             is(ahead(row), "", "also here: not " .. name)
         end
         is(ahead(t("l", 1, 51, 50, L1, { sim = 5 }), nil, t("m", 1, 50, 50, { { "A", 20 } }, { kind = 1 })), "", "also here: not past a stop")
-        is(ahead(t("l", 1, 51, 50, L1, { sim = 5 }), nil, t("m", 1, 50, 50, { { "X", 30 } }, { kind = 2 })), "", "also here: not past experience that would be passed over")
         is(ahead(t("l", 1, 51, 50, L1, { sim = 5 }), { steps = { ["p1:l"] = { flags = "E" } } }), "", "also here: no elites")
     end
 
@@ -1109,13 +1144,13 @@ return function(ROOT, tocFiles, check)
         for _, compiles in ipairs({ true, false }) do
             COMPILE = compiles
             io.write("INFO planner, text ", compiles and "compiled\n" or "not compiled\n")
-            written()
+            streets()
             stops()
             levels()
             behind()
             windows()
             rest()
-            trips()
+            loop()
             if compiles then runs() end
         end
     end, debug.traceback)

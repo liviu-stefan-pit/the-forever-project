@@ -211,7 +211,7 @@ function M.body(items, add, t, held, trip, route, mark, stops)
         -- What is counted first, a quest's numbers together under its name; what is done on this trip stays, darker.
         UI.goalsOf(rows, quests, sub, goals, seen, function(q, m)
             counted[m.t] = true
-            add(label(quests[q]), "quest", m.open and "entry" or nil, m.open and m.t or nil, nil, m.open and tipOf(m.t) or nil, nil, "q-todo")
+            add(label(quests[q] or { nil, nil, tostring(q) }), "quest", m.open and "entry" or nil, m.open and m.t or nil, nil, m.open and tipOf(m.t) or nil, nil, "q-todo")
         end)
         for _, m in ipairs(rows) do
             local x = m.t
@@ -257,30 +257,26 @@ function M.body(items, add, t, held, trip, route, mark, stops)
     -- The route's notes ("from now on keep every ...") only when the player wants them (Options: Route tips).
     if NS.db.tips == true then small(head and head.notes, nil, "text") end
     items.group = "step"
-    -- What else the step asks for, in its order: the site shows a step as one card, and so does this.
-    local G, shown, first, last = NS.Planner.at()
+    -- What else the step asks for: first the rest of the walk, place by place, then what waits, in the route's order.
+    local G, shown, first, last, _, _, _, _, _, cur = NS.Planner.at()
     if G and shown and not held and not arrival and G.tasks[shown][T.STEP] == t[T.STEP] then
-        local on, more = {}, 0
+        local on, more, list = {}, 0, {}
         for _, m in ipairs(rows) do on[m.t] = true end
-        for i = first, last do
-            local x, st = NS.Planner.row(i)
+        for _, p in ipairs(cur and cur.seq or {}) do list[#list + 1] = p[1] end
+        for i = first, last do list[#list + 1] = i end
+        for _, i in ipairs(list) do
+            local x, st, level = NS.Planner.row(i)
             if x and not on[x] and (st == "can" or st == "open" or st == "blocked" or st == "later") and x[T.ACTIONS][1] then
+                on[x] = true
                 more = more + 1
-                if more == 1 then add("Next in this step", "head") end
+                if more == 1 then add(cur and "Then" or "Next in this step", "head") end
                 if more <= 5 then
-                    local line, sign = M.brief(x, quests, st)
-                    add(more .. ". " .. line, "row", "go", x, nil, plain(x[T.TEXT]) .. "\nClick: do this one now.", nil, sign)
+                    local line, sign = M.brief(x, quests, st, level)
+                    add(more + 1 .. ". " .. line, "row", "go", x, nil, plain(x[T.TEXT]) .. "\nClick: do this one now.", nil, sign)
                 end
             end
         end
         if more > 5 then add("+" .. more - 5 .. " more", "row", "page", "steps") end
-    end
-    if many then
-        if trip.others > 0 then
-            add(trip.others .. (trip.others == 1 and " more place" or " more places") .. " in this step can be done now.", "small", "page", "steps")
-        end
-    elseif stops > 1 and not held then
-        add("Nearest first: " .. stops .. " places in this step are open now.", "small", "page", "steps")
     end
     items.group = nil
 end
@@ -288,10 +284,10 @@ end
 local VERB = { A = "Take ", T = "Hand in ", C = "" }
 -- A task of the step in a line: what it is about (its quests by name and colour, or its own first words), and where.
 -- st: the planner's word for it. Returns the line and the sign before it.
-function M.brief(x, quests, st)
+function M.brief(x, quests, st, level)
     local acts = x[T.ACTIONS]
     local text = plain(x[T.TEXT]):match("^[^\n]*")
-    local note = st == "blocked" and MUTED .. "  needs a quest first|r" or st == "later" and MUTED .. "  later|r" or ""
+    local note = st == "blocked" and MUTED .. "  needs a quest first|r" or st == "later" and MUTED .. "  later, at level " .. (level or "?") .. "|r" or ""
     if acts[1][1] == "L" then return "Train your abilities" .. note, "q-go" end
     local names, sign, verb, seen = {}, nil, nil, {}
     for _, a in ipairs(acts) do

@@ -366,6 +366,8 @@ function M.undo()
             for _, mark in ipairs(c.marks or {}) do NS.char.skipped[mark] = nil end
             P.back(c.cursor)
         end
+        -- What was on show is again, whatever the walk says.
+        L.pick = c.tasks and c.tasks[1] and indexOf(c.tasks[1]) or nil
     end)
     return true
 end
@@ -386,7 +388,7 @@ local function say(always)
     end
     NS.msg((held and "done: " or why == "catchup" and "catching up: " or "") .. t[TEXT])
     local _, _, _, _, _, _, n = ready()
-    if why ~= "catchup" and n > 1 then NS.msg("  " .. n .. " stops of this step can be done now; this one is the nearest.") end
+    if why ~= "catchup" and n > 1 then NS.msg("  " .. n .. " stops of this step can be done now; this one starts the shortest walk.") end
 end
 
 -- Why this task: every task of the step, what it waits for, how its order is decided and how far it is.
@@ -401,8 +403,18 @@ local function why()
         NS.msg(("  %d. %s%s, %s, %s: %s"):format(t[IDX],
             ({ now = "shown now", can = "can be done now", na = "not needed", passed = "no longer needed", blocked = "needs a quest first", open = "waits its turn" })[st] or st,
             st == "later" and " (level " .. x .. ")" or st == "blocked" and " (" .. questName(x) .. ")" or "",
-            how == 0 and "nearest first" or how == 3 and "written order (town)" or how == 2 and "after the one before" or "keeps its place",
+            how == 0 and "in the walk" or how == 2 and "after the one before" or "keeps its place",
             yards and ("%d yd"):format(yards) or "distance unknown", L.name(t)))
+    end
+    local cur = select(10, L.at())
+    if cur then
+        local out = {}
+        for k, p in ipairs({ cur, unpack(cur.seq) }) do
+            local names = {}
+            for _, i in ipairs(p) do names[#names + 1] = G.tasks[i][IDX] end
+            out[k] = table.concat(names, "+")
+        end
+        NS.msg(("  The shortest walk: %s, %d yd from the first place to where it goes on."):format(table.concat(out, " > "), cur.rest))
     end
     if L.pick then NS.msg("  You picked a task or asked for the nearest: until it is done the order is free.") end
 end
