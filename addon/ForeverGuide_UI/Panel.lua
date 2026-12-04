@@ -237,6 +237,12 @@ function does.plates(on)
     NS.Marks.turn(on)
     if on and State.combat() then UI.toast("The nameplates come when the fight is over.") end
 end
+function does.enemyplates(on)
+    NS.db.enemyPlatesAsked = true
+    if not NS.Marks then return end
+    NS.Marks.turn(on, "enemies")
+    if on and State.combat() then UI.toast("The nameplates come when the fight is over.") end
+end
 function does.minimap()
     NS.db.minimap.hide = NS.db.minimap.hide ~= true
     UI.place()

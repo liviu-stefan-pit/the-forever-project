@@ -8,15 +8,17 @@ return
 :CreateTexture(nil,"
  the
 ","page","
-",nil,"
+,nil,"
 TOPLEFT",
 UI.offset
  in ipairs(
 end
 ,"command","
 ForeverGuide
+The markers over 
 SetText
  or 
+plates
 ,0.
 level
 TOPRIGHT",
@@ -25,44 +27,43 @@ guide
 steps
 :SetSize(
 colour(
-=UI.button(f,
+","
 pages
 shown
-","
 .title
 :SetWidth(
-:ClearAllPoints()
-skipped
-out
 name
-plates
+:ClearAllPoints()
+=UI.button(f
+options
+skipped
 and
+out
 :SetHeight(
+NS.
 later
 UISpecialFrames
 word
-NS.
-options
 scrolls
+ game's 
 ".. 
 .",db.
 ="menu",
 back
 behind
+false
 r.text
+true
 |cffc4b496
- markers over people need
 UI.
 for 
-true
+."},
 then 
-false
 planner()
 right
-arrow
  window
-"},
 ,r.arg,r.tip
+enemies
 f.count
 r.rail
 r.rule
@@ -72,321 +73,312 @@ r.value
 BOTTOMLEFT"
 if type(
 under
-nil,
 "Choose a 
 ,"The mouse wheel 
 ROWS
  button
-:gsub("
-COLOURS
-Planner
-WIDTH
-blocked
-minimap
- you
-1]or{"Nothing is
-={0.
-ARTWORK")
-if 
+,nil
  in 
+"},
 or 
-The 
 `
 `!NS=`/NS
-`y`JlistText`$loadstring`$not `Jcompiling`'n `% `-
-`!UI,P,State,T=`JUI,`JProgress,`JState,`JR`Be.T
-`!call,num=`Ucall,`Unum
+if `IlistText`$loadstring`$not `Icompiling`'n `% `-
+`!UI,P,State,T=`IUI,`IProgress,`IState,`IR`Ge.T
+`!call,num=`Xcall,`Xnum
 `!M={}
-`JUIList.UI=M
-`!`m,`r,TALL=14,340,30
-`!TITLES={`7="`|`6",menu="Menu",`6s=`k`6",zones="Your starting zone",`3s="Start at a `3",
-`Q="Behind`u",`G="Put off until `G",help="Chat comm`Es",`K="Options",more="More"}
-`!`#`Z
-`ynot `J`q`'n `JLoader.part("`q")`-
-`% `J`q
+`IUIList.UI=M
+`!`m,WIDTH,TALL=14,340,30
+`!TITLES={`9="The `8",menu="Menu",`8s=`k`8",zones="Your starting zone",`5s="Start at a `5",
+`S="Behind you",`J="Put off until `J",help="Chat comm`Fs",`D="Options",more="More"}
+`!`#`\
+if not `IPlanner`'n `ILoader.part("Planner")`-
+`% `IPlanner
 `-
 `!`#short(s,n)
-s=`Uplain(s)`o\n`= ")
-`!`<=s`o|c%x%x%x%x%x%x%x%x`=")`o|r`=")
-if#`<<=n`'n `% s `-
-s=`<:sub(1,n-3)
-s=s:match("^(.+)%s%S*$")`{s
-`% s`o[\128-\255]+$`=").."..."
+s=`Xplain(s):gsub("\n`< ")
+`!`>=s:gsub("|c%x%x%x%x%x%x%x%x`<"):gsub("|r`<")
+if#`><=n`'n `% s `-
+s=`>:sub(1,n-3)
+s=s:match("^(.+)%s%S*$")`rs
+`% s:gsub("[\128-\255]+$`<").."..."
 `-
 `!`#percent(v,default)`% math.floor(num(v,0,2,default)*100+0.5).."%"`-
-`!`;={}
-`#`;.menu()
+`!`=={}
+`#`=.menu()
 `%{
-{"What should I play now?`=suggest`^
-{`k`6`(`6s`^
-{"Behind`u`(`Q`=What`u `A.`^
-{"Put off until `G`(`G`=What was too hard,`$when it comes `P.`^
-{"Undo`' last change`=undo`^
-{"More`(more`=Where to start, help with this`e, chat comm`Es.`^
-{"Options`(`K`=Arrow, markers`$the`]. They are in`' game's Options too, `i AddOns.`^
-{"Hide`' `6`=hide`)/fg or`' `t`n brings it `P.`^
+{"What should I play now?`<suggest`q
+{`k`8`(`8s`q
+{"Behind you`(`S`<What you `E`Z
+{"Put off until `J`(`J`<What was too hard,`$when it comes `R`Z
+{"Undo`' last change`<undo`q
+{"More`(more`<Where to start, help with this`f, chat comm`Fs`Z
+{"Options`(`D`<Arrow, markers`$the`^. They are in`'`NOptions too, `j AddOns`Z
+{"Hide`' `8`<hide"`)/fg or`' minimap`n brings it `R`Z
 }
 `-
-`#`;.`K()
-`!db=`Jdb
-`!`D=`JMarks`$`JMarks.`D()
+`#`=.`D()
+`!db=`Idb
+`!`3,`a=`IMarks`$`IMarks.`3(),`IMarks`$`IMarks.`3("`a")
 `%{
-{"Arrow`=`\`)`|`\ that points to`'`e`N`\`$`W`1`Y},
-{"Mark NPCs`=marks`)A small marker over`' people`$monsters of`' step. Where`' game draws a `Cplate, not`zdungeons`Nmarks~=`Y},
-`D~=nil `E{"Fri`-ly `C`D`=`D",not `D,"`|game's setting. The`T it.",`D`$`W`1`Y}
-or{"Fri`-ly `C`D: see`' game's `K",`j`j"The`T`'m.`^
-{"Lock`'`]`=lock`)Locked, it cannot be moved`1resized`Nlock==`W},
-{"Fade`za fight`=fade`)`|`6 is faint while`u fight`Nfade==`W},
-{"Minimap`n`=`t`)/fg shows`$hides`'`] too`N`t.hide~=`W},
-{"Dungeon `7`=dungeons`)Dungeon quests in`' `6.",`Jchar.dungeons==`W},
-{"R`Be tips`=tips`)Notes of`' r`Be `i`'`e, such as what to keep `Va `G quest`Ntips==`W},
-{"Put new ranks on my action bars`=ranks`)At a trainer, a higher rank takes`' place of`' old one`Nranks~=`Y},
-{"Measure speed`=measure`)F`{/fg perf: what`' `6 costs.",`JPerf`$`JPerf.on`$`W`1`Y},
-{"Window size`=scale`)A click makes it bigger, after 140% it starts at 80% again.",percent(db.scale,1)},
-{"Background`=opacity`)0%: no`] `Q`' `Is.",percent(db.opacity,0)},
-{"Put everything `P`zits place`=reset`)Place`$size of`'`],`' `\`$the `t`n.`^
+{"Arrow`<arrow"`)The arrow that points to`'`f`Parrow`$`V`2`T},
+{"Mark NPCs`<marks"`)A small marker over`' people`$monsters of`' step. Where`' game draws a `Aplate, not`pdungeons`Pmarks~=`T},
+`3~=nil `F{"Fri`-ly `A`3`<`3",not `3,"The`Nsetting. `0people need it.",`3`$`V`2`T}
+or{"Fri`-ly `A`3: see`'`N`D"`o`)`0people need`'m`Z
+`a~=nil `F{"Enemy `A`3`<enemy`3",not `a,"The`Nsetting (V). `0monsters need it.",`a`$`V`2`T}
+or{"Enemy `A`3: see`'`N`D"`o`)`0monsters need`'m (V)`Z
+{"Lock`'`^`<lock"`)Locked, it cannot be moved`2resized`Plock==`V},
+{"Fade`pa fight`<fade"`)The `8 is faint while you fight`Pfade==`V},
+{"Minimap`n`<minimap"`)/fg shows`$hides`'`^ too`Pminimap.hide~=`V},
+{"Dungeon `9`<dungeons"`)Dungeon quests in`' `8.",`Ichar.dungeons==`V},
+{"R`Ge tips`<tips"`)Notes of`' r`Ge `j`'`f, such as what to keep `Ya `J quest`Ptips==`V},
+{"Put new ranks on my action bars`<ranks"`)At a trainer, a higher rank takes`' place of`' old one`Pranks~=`T},
+{"Measure speed`<measure"`)F`r/fg perf: what`' `8 costs.",`IPerf`$`IPerf.on`$`V`2`T},
+{"Window size`<scale"`)A click makes it bigger, after 140% it starts at 80% again.",percent(db.scale,1)},
+{"Background`<opacity"`)0%: no`^ `S`' `Ls.",percent(db.opacity,0)},
+{"Put everything `R`pits place`<reset"`)Place`$size of`'`^,`' arrow`$the minimap`n`Z
 }
 `-
-`#`;.more()
+`#`=.more()
 `%{
-{`kstarting zone`(zones`^
-{"Start at a `3`(`3s`^
-{`U`\Free `E"Drag`' `\,`'n click here"or"Move`' `\`=move`\`^
-{"What to do at this person?`=here`)Talk to somebody first.`^
-{"Show`' nearest`e`=next`)Of all that can be done now`zthis step.`^
-{"Why this`e? (chat)"`.why`^
-{"Say`' current`e`zchat"`.status`^
-{"Say memory`$speed`zchat"`.perf`^
-{"Chat comm`Es`(help`^
+{`kstarting zone`(zones`q
+{"Start at a `5`(`5s`q
+{`XarrowFree `F"Drag`' arrow,`'n click here"or"Move`' arrow`<movearrow`q
+{"What to do at this person?`<here"`)Talk to somebody first`Z
+{"Show`' nearest`f`<next"`)Of all that can be done now`pthis step`Z
+{"Why this`f? (chat)"`.why`q
+{"Say`' current`f`pchat"`.status`q
+{"Say memory`$speed`pchat"`.perf`q
+{"Chat comm`Fs`(help`q
 }
 `-
-`#`;.`6s()
-`!`B={}
-`Vk,o`,State.ask("`K"`f
-`B[k]={o`> .."  `Mo.`3s[1].."-`Mo.`3s[2]..(o.current `E"  (you are here)"`{o.best `E"  (fits`u)"or""),
-"`6",o.`6}
+`#`=.`8s()
+`!`G={}
+`Yk,o`,State.ask("`D"`g
+`G[k]={o`? .."  `Oo.`5s[1].."-`Oo.`5s[2]..(o.current `F"  (you are here)"`ro.best `F"  (fits you)"or""),
+"`8",o.`8}
 `-
-`% `B
+`% `G
 `-
-`#`;.zones()
-`!`B={{"Let `/ find `B"`.start auto"}}
-`V_,id`,`Jdata.order)do
-`y`Jdata.chains[id]`X`B[#`B+1]={`Jdata.packs[id][1]`.start `Mid:match("^%a+")}`-
+`#`=.zones()
+`!`G={{"Let `/ find `G"`.start auto"}}
+`Y_,id`,`Idata.order)do
+if `Idata.chains[id]`[`G[#`G+1]={`Idata.packs[id][1]`.start `Oid:match("^%a+")}`-
 `-
-`% `B
+`% `G
 `-
-`#`;.`3s()
-`!`B={}
-`V`3=1,(`Jdata.top`140)-1 do `B[`3]={"Level `M`3`.`3 `M`3}`-
-`% `B
+`#`=.`5s()
+`!`G={}
+`Y`5=1,(`Idata.top`240)-1 do `G[`5]={"Level `O`5`.`5 `O`5}`-
+`% `G
 `-
-`#`;.`Q()
-`!L,`B=`Z,{}
-`Vk,row`,L`$L.`Q(40`f
-`B[k]={`Uleft(row),"go",row,"Go `P `Vit,`'n for`' rest`u `A."}
+`#`=.`S()
+`!L,`G=`\,{}
+`Yk,row`,L`$L.`S(40`g
+`G[k]={`Xleft(row),"go",row,"Go `R `Yit,`'n for`' rest you `E."}
 `-
-`B[1]=`B[`v `Q`u."}
-`% `B
+`G[1]=`G[1]or{"Nothing is `S you."}
+`% `G
 `-
-`#`;.`G()
-`!L,`B=`Z,{}
-`Vk,p`,L`$L.postponed(`f
-`B[k]={"Level `Mp.`3 ..": `Mp.`C,"go",p.quest,"It comes `P by itself. Click to do it now anyway."}
+`#`=.`J()
+`!L,`G=`\,{}
+`Yk,p`,L`$L.postponed(`g
+`G[k]={"Level `Op.`5 ..": `Op.`A,"go",p.quest,"It comes `R by itself. Click to do it now anyway."}
 `-
-`B[1]=`B[`v put off."}
-`% `B
+`G[1]=`G[1]or{"Nothing is put off."}
+`% `G
 `-
-`#`;.help()
-`!`B={}
-`Vk,c`,`JComm`Es.list`$`JComm`Es.list(`f
-`B[k]={c[1].."  `S`Mc[2].."|r",`j`jc[1].."\n`Mc[2]}
+`#`=.help()
+`!`G={}
+`Yk,c`,`IComm`Fs.list`$`IComm`Fs.list(`g
+`G[k]={c[1].."  `W`Oc[2].."|r"`o`o,c[1].."\n`Oc[2]}
 `-
-`% `B
+`% `G
 `-
-`!STATES={now="now",can="can be done now",done="done",na="not needed",passed="no longer needed",`A="`A",
-`s="needs a quest first",open=""}
-`!`p={now={1`291`264},can`w95`292`284},open`w95`292`284},done`w55`262`25},
-`A`w62`257`248},`s`w62`257`248},`G`w62`257`248},na`w5`246`24},passed`w5`246`24}}
-`!WORDS={now="|cfff2604f",can="|cffe0b85a",done="|cff5dbf73",`A="|cffe0943a",`s="|cffe0943a",`G="|cff7eb3e0"}
-`!PARENT={`K`Omore`O`6s`O`Q`O`G`Ozones="more",`3s="more",help="more"}
+`!STATES={now="now",can="can be done now",done="done",na="not needed",passed="no longer needed",`E="`E",
+blocked="needs a quest first",open=""}
+`!COLOURS={now={1`491`464},can={0.95`492`484},open={0.95`492`484},done={0.55`462`45},
+`E={0.62`457`448},blocked={0.62`457`448},`J={0.62`457`448},na={0.5`446`44},passed={0.5`446`44}}
+`!WORDS={now="|cfff2604f",can="|cffe0b85a",done="|cff5dbf73",`E="|cffe0943a",blocked="|cffe0943a",`J="|cff7eb3e0"}
+`!PARENT={`D`Qmore`Q`8s`Q`S`Q`J`Qzones="more",`5s="more",help="more"}
 `!HEAD,FOOT,VALUE=34,34,74
-`!`#`9t,r,g,b,a)(t.SetColorTexture`1t.`0ure)(t,r,g,b,a)`-
-`!`#`<(o,on)(on`$o.Show`1o.Hide)(o)`-
-`!`#corner(f,text,`I,tip)
-`!b`:text,`I,tip)
-b`820,20)
+`!`#`;t,r,g,b,a)(t.SetColorTexture`2t.`1ure)(t,r,g,b,a)`-
+`!`#`>(o,on)(on`$o.Show`2o.Hide)(o)`-
+`!`#corner(f,text,`L,tip)
+`!b`C,text,`L,tip)
+b`:20,20)
 `% b
 `-
 `!`#make()
-`!f=`Uwindow("`/List")
-`5f,"SetFrameStrata`=HIGH")
-`5f,"EnableMouse",`W)
-`5f,"EnableMouseWheel",`W)
-f`8`r,HEAD+`m*TALL+FOOT)
-f:SetScale(`Jdb.scale)
-f:SetScript("OnMouseWheel",function(_,delta)`Jsafe(`Uact,"scroll",-3*delta)`-)
-f:SetScript("OnHide",function()`Uopen=nil `-)
-`!b`E=f`&BORDER")
-b`E`"`*1,-1)
-b`E`"`4-1,-1)
-b`E`FHEAD-2)
-`9b`E`211`208`206,1)
-`!rail=f`&`x
+`!f=`Xwindow("`/List")
+`7f,"SetFrameStrata`<HIGH")
+`7f,"EnableMouse",`V)
+`7f,"EnableMouseWheel",`V)
+f`:WIDTH,HEAD+`m*TALL+FOOT)
+f:SetScale(`Idb.scale)
+f:SetScript("OnMouseWheel",function(_,delta)`Isafe(`Xact,"scroll",-3*delta)`-)
+f:SetScript("OnHide",function()`Xopen=nil `-)
+`!b`F=f`&BORDER")
+b`F`"`*1,-1)
+b`F`"`6-1,-1)
+b`F`HHEAD-2)
+`;b`F`411`408`406,1)
+`!rail=f`&ARTWORK")
 rail`"`*1,-1)
-rail`83,HEAD-2)
-`9rail`277`224`22,1)
-`!`i=f`&`x
-`i`"`*1,1-HEAD)
-`i`"`4-1,1-HEAD)
-`i`F1)
-`9`i`242`233`218,1)
-f.`P=corner(f,"<`(Back")
-f.`P`"`*9,-7)
-f.close=corner(f,"x`=close`=Close (Esc)")
-f.close`"`4-8,-7)
-f`>=`U`Is(f)
-`5f`>,"SetWordWrap",`Y)
-`5f`>,"`0Color",1`282,0)
-`a=`U`Is(f,"RIGHT")
-`a`"`4-34,-11)
-`a`?84)
-`5`a,"`0Color"`277`271`259)
+rail`:3,HEAD-2)
+`;rail`477`424`42,1)
+`!`j=f`&ARTWORK")
+`j`"`*1,1-HEAD)
+`j`"`6-1,1-HEAD)
+`j`H1)
+`;`j`442`433`418,1)
+f.`R=corner(f,"<`(Back")
+f.`R`"`*9,-7)
+f.close=corner(f,"x`<close`<Close (Esc)")
+f.close`"`6-8,-7)
+f`?=`X`Ls(f)
+`7f`?,"SetWordWrap",`T)
+`7f`?,"`1Color",1`482,0)
+`b=`X`Ls(f,"RIGHT")
+`b`"`6-34,-11)
+`b`@84)
+`7`b,"`1Color"`477`471`459)
 f.rows={}
-`Vk=1,`m do
+`Yk=1,`m do
 `!y= -HEAD-2-(k-1)*TALL
-`!r,`P`:"")
+`!r,`R`C,"")
 r`"`*4,y)
-r`8`r-8,TALL-1)
-r.`P=`P
-`5`R,"SetJustifyH`=LEFT")
-`d=`U`Is(r,"RIGHT")
-`d`"RIGHT",-8,0)
-`d`?VALUE)
-`5`d,"SetWordWrap",`Y)
-`b=r`&`x
-`b`"TOPLEFT")
-`b`"`g)
-`b`?3)
-`9`b`277`224`22,1)
-`c=r`&BORDER")
-`c`"`g,8,-1)
-`c`"BOTTOMRIGHT",-8,-1)
-`c`F1)
-`9`c`218`214`209,1)
-`!c,box`:`j"tick")
+r`:WIDTH-8,TALL-1)
+r.`R=`R
+`7`U,"SetJustifyH`<LEFT")
+`e=`X`Ls(r,"RIGHT")
+`e`"RIGHT",-8,0)
+`e`@VALUE)
+`7`e,"SetWordWrap",`T)
+`c=r`&ARTWORK")
+`c`"TOPLEFT")
+`c`"`h)
+`c`@3)
+`;`c`477`424`42,1)
+`d=r`&BORDER")
+`d`"`h,8,-1)
+`d`"BOTTOMRIGHT",-8,-1)
+`d`H1)
+`;`d`418`414`409,1)
+`!c,box`C`)tick")
 c`"`*14,y-7)
-c`816,16)
-`5c,"SetFrameLevel",(`5r,"GetFrameLevel")`{1)+2)
-`9box`205`204`203,1)
-`Urim(c,`W)
+c`:16,16)
+`7c,"SetFrameLevel",(`7r,"GetFrameLevel")`r1)+2)
+`;box`405`404`403,1)
+`Xrim(c,`V)
 `!mark=c`&OVERLAY")
 mark`"`*-2,2)
 mark`"BOTTOMRIGHT",2,-2)
-mark:`0ure("Interface\\AddOns\\`/\\media\\here")
+mark:`1ure("Interface\\AddOns\\`/\\media\\here")
 r.check,r.mark,f.rows[k]=c,mark,r
 `-
 f.foot={}
 `!x=10
-`V_,b`,{{"Up`=scroll",-`m,52`l`L too.`^{"Down`=scroll",`m,60`l`L too.`^
-{"Where I am`(`7",96,"Back to`'`e`u are on."}})do
-`!e`:b[1],b[2],b[5],b[3])
-e`8b[4],22)
-e`"`g,x,7)
+`Y_,b`,{{"Up`<scroll",-`m,52`l`M too`Z{"Down`<scroll",`m,60`l`M too`Z
+{"Where I am`(`9",96,"Back to`'`f you are on."}})do
+`!e`C,b[1],b[2],b[5],b[3])
+e`:b[4],22)
+e`"`h,x,7)
 x=x+b[4]+6
 f.foot[#f.foot+1]=e
 `-
-`h`H)=="table"`X`H[#`H+1]="`/List"`-
-`Ulist=f
+`i`K)=="table"`[`K[#`K+1]="`/List"`-
+`Xlist=f
 `% f
 `-
 `!`#anchor(f)
-f`@
-`!`[,wide=`5`Uframe,"GetRight"),`5UIParent,"GetWidth")
-`h`[)=="number"`E type(wide)=="number"`E wide/`Jdb.scale-`[<`r+10`'n
-f`"`4`Uframe,"`*-6,0)
+f`B
+`!`],wide=`7`Xframe,"GetRight"),`7UIParent,"GetWidth")
+`i`])=="number"`F type(wide)=="number"`F wide/`Idb.scale-`]<WIDTH+10`'n
+f`"`6`Xframe,"`*-6,0)
 else
-f`"`*`Uframe,"`46,0)
+f`"`*`Xframe,"`66,0)
 `-
 `-
 `!`#value(it)
 `!v=it[5]
-`yv==`W`'n `%"|cff5dbf73On|r"`-
-`yv==`Y`'n `%"`SOff|r"`-
-`hv)=="string"`X`%"|cffe0b85a`Mv .."|r"`-
-`yit[2]=="page"`X`%"`S>|r"`-
+if v==`V`'n `%"|cff5dbf73On|r"`-
+if v==`T`'n `%"`WOff|r"`-
+`iv)=="string"`[`%"|cffe0b85a`Ov .."|r"`-
+if it[2]=="page"`[`%"`W>|r"`-
 `%""
 `-
-`#M.page(`C)
-`!f,L=`Ulist`1make(),`Z
-`!`7=(`C`1`Uopen)=="`7"
-`y`C`'n
-`Uopen,`+=`C,0
-`y`7`$L`'n
+`#M.page(`A)
+`!f,L=`Xlist`2make(),`\
+`!`9=(`A`2`Xopen)=="`9"
+if `A`'n
+`Xopen,`+=`A,0
+if `9`$L`'n
 `!_,at=L.at()
-`+=(L.listPlace(at)`{1)-4
+`+=(L.listPlace(at)`r1)-4
 `-
 anchor(f)
 f:Show()
-`5f,"Raise")
+`7f,"Raise")
 `-
-`C=`Uopen
-`!list=not `7`$`;[`C]()`{nil
-`!n=list `E#list`1L`$L.listCount()`{0
+`A=`Xopen
+`!list=not `9`$`=[`A]()`rnil
+`!n=list `F#list`2L`$L.listCount()`r0
 `+=math.max(0,math.min(`+,n-`m))
 `!to=math.min(`m,n-`+)
-`!got=`7`$to>0`$L.listRows(`++1,`++to,{})
-`ygot`$not got[to*3-2]`Xto=0 `-
-`!up=PARENT[`C]
-f.`P.arg=up
-`<(f.`P,up~=nil)
-f`>`@
-f`>`"`*up`$36`114,-11)
-f`>`?`r-(up`$36`114)-122)
-f`>:`0(`7`$P.r`Be()`E P.r`Be()`>`1TITLES[`C])
-`!`L=n>`m
-`a:`0(`L `E("%d-%d of %d"):format(`++1,`++to,n)or"")
-`Vk=1,`m do
-`!r,tint=f.rows[k],`p.can
-`!c,st,`[=r.check,`j""
-r.`I`_,c.arg=`j`j`jnil
-`<(r,k<=to)
-`<(c,k<=to`$`7)
-`yk<=to`$`7`'n
+`!got=`9`$to>0`$L.listRows(`++1,`++to,{})
+if got`$not got[to*3-2]`[to=0 `-
+`!up=PARENT[`A]
+f.`R.arg=up
+`>(f.`R,up~=nil)
+f`?`B
+f`?`"`*up`$36`214,-11)
+f`?`@WIDTH-(up`$36`214)-122)
+f`?:`1(`9`$P.r`Ge()`F P.r`Ge()`?`2TITLES[`A])
+`!`M=n>`m
+`b:`1(`M `F("%d-%d of %d"):format(`++1,`++to,n)or"")
+`Yk=1,`m do
+`!r,tint=f.rows[k],COLOURS.can
+`!c,st,`]=r.check`)"
+r.`L`_,c.arg=nil`o`o`o
+`>(r,k<=to)
+`>(c,k<=to`$`9)
+if k<=to`$`9`'n
 `!t,x
 t,st,x=got[k*3-2],got[k*3-1],got[k*3]
-`!`I=st=="`G"`E"`3 `Mx`1STATES[st]
-`!m=st=="`s"`E P.inner.meta(x)
-`ym`$m[3]`X`I="needs `Mm[3]`-
-`R:`0(short(t[T.TEXT],72-#`I)..(`I~=""`E"  "..(WORDS[st]or"`S").. `I .."|r"or""))
-r.`I`_="go",t,t
+`!`L=st=="`J"`F"`5 `Ox`2STATES[st]
+`!m=st=="blocked"`F P.inner.meta(x)
+if m`$m[3]`[`L="needs `Om[3]`-
+`U:`1(short(t[T.TEXT],72-#`L)..(`L~=""`F"  "..(WORDS[st]or"`W").. `L .."|r"or""))
+r.`L`_="go",t,t
 c.arg=t
-`<(r.mark,st=="done")
-tint=`p[st]`{tint
-else`yk<=to`'n
+`>(r.mark,st=="done")
+tint=COLOURS[st]`rtint
+elseif k<=to`'n
 `!it=list[`++k]
-`[=value(it)
-`R:`0(short(it[1],`[~=""`E 60`176))
-r.`I`_=it[2],it[3],it[4]
-`ynot(it[2]`{it[4])`Xtint=`p.`A `-
+`]=value(it)
+`U:`1(short(it[1],`]~=""`F 60`276))
+r.`L`_=it[2],it[3],it[4]
+if not(it[2]`rit[4])`[tint=COLOURS.`E `-
 `-
-`d:`0(`[)
-`!left=`7`$38`114
-`R`@
-`R`"LEFT",left,0)
-`R`?`r-8-left-(`[~=""`E VALUE+12`110))
-`5`R,"`0Color",tint[1],tint[2],tint[3])
-`9r.`P`23`208`207,st=="now"`E 0.6`10)
-`<(`b,st=="now")
-`<(`c,k<to)
+`e:`1(`])
+`!left=`9`$38`214
+`U`B
+`U`"LEFT",left,0)
+`U`@WIDTH-8-left-(`]~=""`F VALUE+12`210))
+`7`U,"`1Color",tint[1],tint[2],tint[3])
+`;r.`R`43`408`407,st=="now"`F 0.6`20)
+`>(`c,st=="now")
+`>(`d,k<to)
 `-
-`Vk,b`,f.foot)do `<(b,`L `E(k<3`1`7))`-
-f`FHEAD+2+math.max(1,to)*TALL+(`L`$FOOT`16))
+`Yk,b`,f.foot)do `>(b,`M `F(k<3`2`9))`-
+f`HHEAD+2+math.max(1,to)*TALL+(`M`$FOOT`26))
 `-
-`#M.lines(`C)`% `;[`C]()`-
+`#M.lines(`A)`% `=[`A]()`-
 `#M.hint(t)
-`ht)=="table"`X`% `Uplain(t[T.TEXT]).."\nClick: go`'re. `|box: tick`1untick it by h`E."`-
-`!L=`J`q
-`!t=L`$`U`<`$L.current()
-`%"`/"..(t `E"\n`M`Uplain(L.`C(t))or"").."\nLeft click: show`1hide`' `6\nRight click: menu\nDrag: move this`n"
+`it)=="table"`[`% `Xplain(t[T.TEXT]).."\nClick: go`'re. The box: tick`2untick it by h`F."`-
+`!L=`IPlanner
+`!t=L`$`X`>`$L.current()
+`%"`/"..(t `F"\n`O`Xplain(L.`A(t))or"").."\nLeft click: show`2hide`' `8\nRight click: menu\nDrag: move this`n"
 `-
 ]==]

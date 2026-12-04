@@ -6,67 +6,64 @@ then return
 function
 end
  NS.isSecret(
+ and 
  in ipairs(
 call(
 ,"CreateAnimation
-plate
- and 
-route
 then
-quests
+route
+plates
 name
-if 
+","button","
+if not 
+ForeverGuide
+quests
+ in pairs(
+=true
 type(
 left
-("PLAYER_REGEN_ENABLED",
 or 
-ForeverGuide
+("PLAYER_REGEN_ENABLED",
+setting(kind)
+want
+if 
+ small marker over the
+NS.
 )=="number"
 ="table"
-=true
 State
-not 
-turn
-NS.
+false
+ draws it only with
+return
 ,"SetDuration",0.
- over the people
-setting()
+add("
+are off.","card
 C_CVar
 M.redraw
-false
 float
 list
-waits
-want
-f:SetScript("
-","
-task
-Marks
-=="
-)do
-kills,drops
 nil
+waits
+)do
+f:SetScript("
 and 
- in pairs(
-.read(
-C_QuestLog
-f.icon
-o.finished
-o.text
-o.type
-):match("
-:gmatch("
-tonumber(
+=="
+db[was]
+enemies
+Marks
+not 
+ or
+kind
 `
-`"NS=`5NS
-`0`:`<`J `4`<marksText`+loadstring`+`:`<compiling `#`%
-`"`J,`9,P,T=`<`J,`<`9,`<Progress,`<Route.T
-`"call=`$(o,`/,...)
-`"fn=o`+o[`/]
-`0fn `#fn(o,...)`%
+`"NS=`1NS
+`0`=`S `7`=marksText`'loadstring`'`T`=compiling `#`%
+`"`S,`@,P,T=`=`S,`=`@,`=Progress,`=Route.T
+`"call=`$(o,`.,...)
+`"fn=o`'o[`.]
+`;fn `#fn(o,...)`%
 `%
 `"M={}
-`<`JRare.M=M
+`=`SRare.M=M
 `"DIGITS="0123456789abcdefghijklmnopqrstuvwxyz"
 `"`$ mobsOf(`,,q)
 `"key=""
@@ -74,165 +71,180 @@ repeat
 `"d=q%36
 key,q=DIGITS:sub(d+1,d+1).. key,(q-d)/36
 until q==0
-re`;(`,`+`,.mobs or""`W ".. key ..":([%w,;]+)")or""
+`C(`,`'`,.mobs`U""):match(" ".. key ..":([%w,;]+)")or""
 `%
-`"`$ look(`I,`,,out,`.)
-f`4_,a`'`I[T.ACTIONS]`L
+`"`$ look(task,`,,out,`2)
+f`7_,a`(task[T.ACTIONS]`M
 `"k,q=P.inner.questOf(a)
-`0a[1]`KL"`-
-`0`1a[2]`6`- out[a[2]]`8 `%
-else`0k`KC"`-
-`"`M=mobsOf(`,,q`W^([^;]*);?(.*)$")
-f`4what,ids`'{`M}`L
+`;a[1]`PL"`+
+`;`5a[2]`>`+ out[a[2]]`4 `%
+else`;k`PC"`+
+`"kills,drops=mobsOf(`,,q):match("^([^;]*);?(.*)$")
+f`7what,ids`({kills,drops}`M
 `"id=0
-f`4more in ids`X%w+"`L
-id=id+`Ymore,36)
+f`7more in ids:gmatch("%w+"`M
+id=id+tonumber(more,36)
 `"of=out[id]
-`0of==`N `-
+`;of==`K `+
 of={}
 out[id]=of
 `%
-`0of~`8 `- of[#of+1],of[#of+2]=q,what `%
+`;of~`4 `+ of[#of+1],of[#of+2]=q,what `%
 `%
 `%
-`.[q]`8
-else`0k`KA"`4k`KT"`-
-f`4id,what in(`,`+`,.npcs or"")`X n(%d+)([at%d]+)"`L
-if(what .."."):find(k:lower().. q .."%D")`- out[`Yid)]`8 `%
+`2[q]`4
+else`;k`PA"`7k`PT"`+
+f`7id,what in(`,`'`,.npcs`U""):gmatch(" n(%d+)([at%d]+)"`M
+if(what .."."):find(k:lower().. q .."%D")`+ out[tonumber(id)]`4 `%
 `%
 `%
 `%
 `%
-`$ `A()
-f`4unit`P`!shown`L `!remove(unit)`%
-`0`:`!hears `#`%
-`"`D=`9`QC_NamePlate.GetNamePlates)
-f`4_,`*`'`1`D)=`7`O`D or{}`L
-if`&`*)`4`1`*)~`7`#`%
-`!add(`*.`/PlateUnitToken)
+`$ `H()
+f`7unit`3`!shown`M `!remove(unit)`%
+`0`!hears `#`%
+`"`J=`@.read(C_NamePlate.GetNamePlates)
+f`7_,plate`(`5`J)=`?`O`J`U{}`M
+if`&plate)`7`5plate)~`?`#`%
+`!add(plate.`.PlateUnitToken)
 `%
 `%
-`"`$ `2Of(q)
-`"`D=`R`+`9`Q`R.GetQuestObjectives,q)
-`0`1`D)~`7`4`:`D[1]`#`N `%
-`"`2={kill=`B,item=`B,all=""}
-f`4_,o`'`D`L
-`0`1o)~`7or`&`T)or`&`U)or`&`V)`#`N `%
-`"got,`F=o.numFulfilled,o.numRequired
-if`&got)or`&`F)`#`N `%
-`"done=`T=`8 or(`1`F`6`O`F>0`+`1got`6`Ogot>=`F)
-`"words=`1`U)`Kstring"`O`U:lower()or""
-`0`V`Kitem"`4`V`Kobject"`-
-`2.item=`2.item `4`:done
+`"`$ `6Of(q)
+`"`J=C_QuestLog`'`@.read(C_QuestLog.GetQuestObjectives,q)
+`;`5`J)~`?`7`T`J[1]`#`K `%
+`"`6={kill=`A,item=`A,all=""}
+f`7_,o`(`J`M
+`;`5o)~`?or`&o.finished)or`&o.text)or`&o.type)`#`K `%
+`"got,`:=o.numFulfilled,o.numRequired
+if`&got)or`&`:)`#`K `%
+`"done=o.finished=`4`U(`5`:`>`O`:>0`'`5got`>`Ogot>=`:)
+`"words=`5o.text)`Pstring"`Oo.text:lower()or""
+`;o.type`Pitem"`7o.type`Pobject"`+
+`6.item=`6.item `7`Tdone
 else
-`2.all=`2.all .."\n".. words
-`0`:done `-
-`2.kill`8
-`2[#`2+1]=words
+`6.all=`6.all .."\n".. words
+`0done `+
+`6.kill`4
+`6[#`6+1]=words
 `%
 `%
 `%
-re`; `2
+`C `6
 `%
-`$ M.change(`I,`,,trip,id,key)
-`0id~=`!id `4`,~=`!`, `- `!muted=`N `%
-`"`.={}
-`!id,`!key,`!`,,`!ids,`!`2=id,key,`I`+`,,{},{}
-f`4_,m`'trip or(`I and{{t=`I,open`8}})or{}`L
-`0m.open `- look(m.t,`,,`!ids,`.)`%
+`$ M.change(task,`,,trip,id,key)
+`;id~=`!id `7`,~=`!`, `+ `!muted=`K `%
+`"`2={}
+`!id,`!key,`!`,,`!ids,`!`6=id,key,task`'`,,{},{}
+f`7_,m`(trip`U(task and{{t=task,open`4}})or{}`M
+`;m.open `+ look(m.t,`,,`!ids,`2)`%
 `%
-`!`.={}
-f`4q`P`.`L
-`!`.[#`!`.+1]=q
-`!`2[q]=`2Of(q)
+`!mobs=`K
+f`7_,of`3`!ids`M
+`;of~`4 `+ `!mobs`4 `%
+`%
+`!`2={}
+f`7q`3`2`M
+`!`2[#`!`2+1]=q
+`!`6[q]=`6Of(q)
 `%
 `!bits=`!state()
-`!tip="Click to hide `4show the markers`>`+monsters of this step."
-`"hear=next(`!ids)`Otrue `4`N
-`0hear~=`!hears `-
+`!tip="Click to hide `7show the markers over the people`'monsters of this step."
+`"hear=next(`!ids)`Otrue `7`K
+`;hear~=`!hears `+
 `!hears=hear
-`"`;=hear`+`<on `4`<off
-`;("NAME_PLATE_UNIT_ADDED",`!add)
-`;("NAME_PLATE_UNIT_REMOVED",`!remove)
+`"turn=hear`'`=on `7`=off
+turn("NAME_PLATE_UNIT_ADDED",`!add)
+turn("NAME_PLATE_UNIT_REMOVED",`!remove)
 `%
-`<safe(`A)
+`=safe(`H)
 `%
 `$ M.mute()
-`!muted=`:`!muted
-`A()
+`!muted=`T`!muted
+`H()
 `%
 `$ M.card(add)
-`0M.`*s()~=`B `#`%
-add("`5 can put a small marker`> a step is about. The game draws it only with fri`%ly `/`*s,`+they are off.`Hcard")
-add("Turn on`Hbutton`H`*s",true,2)
-add("Not now`Hbutton`H`*s",`B,2)
+`0`=db.`-Asked`'M.`-()==`A `+
+`E`1 can put a`< people a step is about. The game`B fri`%ly `.`-,`'they `F")
+`ETurn on`/`-",true,2)
+`ENot now`/`-",`A,2)
+else`;`!mobs`'`T`=db.enemyPlatesAsked`'M.`-("`R")==`A `+
+`E`1 can put a`< monsters this step needs. The game`B enemy `.`- (V),`'they `F")
+`ETurn on`/enemy`-",true,2)
+`ENot now`/enemy`-",`A,2)
+`%
 `%
 `$ M.frame()
-`0`!made>=40 `#`%
+`;`!made>=40 `#`%
 `!made=`!made+1
-`"f=CreateFrame("Frame",`N,UIParent)
+`"f=CreateFrame("Frame",`K,UIParent)
 f:Hide()
 f:SetSize(20,20)
-`(f,"EnableMouse",`B)
-`S=f:CreateTexture(`N,"OVERLAY")
-`S:SetAllPoints()
-`S:SetTexture("Interface\\AddOns\\`5\\media\\mark")
-`"fade,`C=`(f`)Group"),`(f`)Group")
-`"a,b=`(fade`)`HAlpha"),`(`C`)`HTranslation")
-`(a,"SetFromAlpha",0)
-`(a,"SetToAlpha",1)
-`(a`=3)
-`(b,"SetOffset",0,5)
-`(b`=7)
-`(b,"SetSmoothing`HIN_OUT")
-`(`C,"SetLooping`HBOUNCE")
-`GOnShow",`$()
-`(fade,"Play")
-`(`C,"Play")
+`)f,"EnableMouse",`A)
+f.icon=f:CreateTexture(`K,"OVERLAY")
+f.icon:SetAllPoints()
+f.icon:SetTexture("Interface\\AddOns\\`1\\media\\mark")
+`"fade,`I=`)f`*Group"),`)f`*Group")
+`"a,b=`)fade`*","Alpha"),`)`I`*","Translation")
+`)a,"SetFromAlpha",0)
+`)a,"SetToAlpha",1)
+`)a`D3)
+`)b,"SetOffset",0,5)
+`)b`D7)
+`)b,"SetSmoothing","IN_OUT")
+`)`I,"SetLooping","BOUNCE")
+`NOnShow",`$()
+`)fade,"Play")
+`)`I,"Play")
 `%)
-`GOnHide",`$()
-`(fade,"Stop")
-`(`C,"Stop")
+`NOnHide",`$()
+`)fade,"Stop")
+`)`I,"Stop")
 `%)
-re`; f
+`C f
 `%
-`"`$ `?
-`"get=`@`+`@.GetCVar `4GetCVar
-f`4_,`/`'{"`/`*ShowFri`%lyNpcs`H`/`*ShowFri`%lyNPCs`H`/`*ShowFri`%s"}`L
-`"v=`9`Qget,`/)
-`0`1v)`Kstring"`#`/,v `%
+`"NAMES={fri`%s={"`.plateShowFri`%lyNpcs","`.plateShowFri`%lyNPCs","`.plateShowFri`%s"},`R={"`.plateShowEnemies"}}
+`"`$ `9
+`"get=`G`'`G.GetCVar `7GetCVar
+f`7_,`.`(NAMES[`V`U"fri`%s"]`M
+`"v=`@.read(get,`.)
+`;`5v)`Pstring"`#`.,v `%
 `%
 `%
-`$ M.`*s()
-`"`/,v=`?
-`0`/ `#v~="0"`%
+`$ M.`-(`V)
+`"`.,v=`9
+`;`. `#v~="0"`%
 `%
-`$ M.`;(on)
-`"`/,v=`?
-`0`:`/ `#`%
-`0`9.combat()`-
-`!`F=on
-`0`:`!`E `-
-`!`E=`$()
-`<off`3`!`E)
-`!`E=`N
-`9.after(0,`$()`!`;(`!`F)`%)
+`$ M.turn(on,`V)
+`"`.,v=`9
+`0`. `#`%
+`;`@.combat()`+
+`!`:=`!`:`U{}
+`!`:[`V`U"fri`%s"]=on
+`0`!`L `+
+`!`L=`$()
+`=off`8`!`L)
+`!`L=`K
+`@.after(0,`$()
+`"`:=`!`:`U{}
+`!`:=`K
+f`7k,to`3`:`M `!turn(to,k~="fri`%s"`Ok `7`K)`%
+`%)
 `%
-`<on`3`!`E)
+`=on`8`!`L)
 `%
-re`;
+`C
 `%
-`"db,to=`<db,"1"
-`0`:on `-
-`0v`K0"`#`%
-to=db.`*Was or"0"
-db.`*Was=`N
-else`0v`K0"`-
-db.`*Was=v
+`"db,to,was=`=db,"1",`V`P`R"and"enemyPlateWas"or"plateWas"
+`0on `+
+`;v`P0"`#`%
+to=`Qor"0"
+`Q=`K
+else`;v`P0"`+
+`Q=v
 else
-re`;
+`C
 `%
-`<safe(`@`+`@.SetCVar `4SetCVar,`/,to)
-`0`<UI `- `<UI.refresh()`%
+`=safe(`G`'`G.SetCVar `7SetCVar,`.,to)
+`;`=UI `+ `=UI.refresh()`%
 `%
 ]==]

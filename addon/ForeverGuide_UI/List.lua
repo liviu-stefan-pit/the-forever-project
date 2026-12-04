@@ -49,12 +49,14 @@ end
 
 function pages.options()
     local db = NS.db
-    local plates = NS.Marks and NS.Marks.plates()
+    local plates, enemies = NS.Marks and NS.Marks.plates(), NS.Marks and NS.Marks.plates("enemies")
     return {
         { "Arrow", "arrow", nil, "The arrow that points to the task.", db.arrow and true or false },
         { "Mark NPCs", "marks", nil, "A small marker over the people and monsters of the step. Where the game draws a nameplate, not in dungeons.", db.marks ~= false },
         plates ~= nil and { "Friendly nameplates", "plates", not plates, "The game's setting. The markers over people need it.", plates and true or false }
             or { "Friendly nameplates: see the game's options", nil, nil, "The markers over people need them." },
+        enemies ~= nil and { "Enemy nameplates", "enemyplates", not enemies, "The game's setting (V). The markers over monsters need it.", enemies and true or false }
+            or { "Enemy nameplates: see the game's options", nil, nil, "The markers over monsters need them (V)." },
         { "Lock the window", "lock", nil, "Locked, it cannot be moved or resized.", db.lock == true },
         { "Fade in a fight", "fade", nil, "The guide is faint while you fight.", db.fade == true },
         { "Minimap button", "minimap", nil, "/fg shows and hides the window too.", db.minimap.hide ~= true },

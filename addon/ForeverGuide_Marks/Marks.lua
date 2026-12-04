@@ -19,6 +19,7 @@ M.quests = {}  -- those quests, a list
 M.shown = {}   -- unit of a nameplate -> its marker; by unit, because who it was may be unreadable when it goes
 M.free = {}    -- markers not in use
 M.made = 0
+-- mobs: the step has monsters (MarksRare.lua). want: what the nameplate settings are to be after the fight.
 -- id, key, route: what ids are of: the card, and what is open on it. muted: the player does not want them for this card. hears: the events are registered.
 
 function M.remove(unit)
@@ -93,6 +94,6 @@ function M.set(task, route, add, trip)
         M.change(task, route, trip, id, key)
     end
     if not M.hears then return end
-    if add and not NS.db.platesAsked then M.card(add) end
+    if add and (not NS.db.platesAsked or M.mobs and not NS.db.enemyPlatesAsked) then M.card(add) end
     return "mark"
 end

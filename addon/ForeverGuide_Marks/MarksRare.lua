@@ -97,6 +97,10 @@ function M.change(task, route, trip, id, key)
     for _, m in ipairs(trip or (task and { { t = task, open = true } }) or {}) do
         if m.open then look(m.t, route, Marks.ids, quests) end
     end
+    Marks.mobs = nil
+    for _, of in pairs(Marks.ids) do
+        if of ~= true then Marks.mobs = true end
+    end
     Marks.quests = {}
     for q in pairs(quests) do
         Marks.quests[#Marks.quests + 1] = q
@@ -120,12 +124,17 @@ function M.mute()
     M.redraw()
 end
 
--- Asks once about the nameplates.
+-- Asks once about the friendly nameplates, and once about the enemy ones when the step has monsters. One at a time.
 function M.card(add)
-    if M.plates() ~= false then return end
-    add("ForeverGuide can put a small marker over the people a step is about. The game draws it only with friendly nameplates, and they are off.", "card")
-    add("Turn on", "button", "plates", true, 2)
-    add("Not now", "button", "plates", false, 2)
+    if not NS.db.platesAsked and M.plates() == false then
+        add("ForeverGuide can put a small marker over the people a step is about. The game draws it only with friendly nameplates, and they are off.", "card")
+        add("Turn on", "button", "plates", true, 2)
+        add("Not now", "button", "plates", false, 2)
+    elseif Marks.mobs and not NS.db.enemyPlatesAsked and M.plates("enemies") == false then
+        add("ForeverGuide can put a small marker over the monsters this step needs. The game draws it only with enemy nameplates (V), and they are off.", "card")
+        add("Turn on", "button", "enemyplates", true, 2)
+        add("Not now", "button", "enemyplates", false, 2)
+    end
 end
 
 -- A marker. It fades in and floats up and down by the client's own animations. nil: there are enough.
@@ -159,44 +168,50 @@ function M.frame()
     return f
 end
 
--- The game's setting for friendly nameplates: its name and what it is. The first this client has.
-local function setting()
+-- The game's setting for friendly nameplates, or with "enemies" for enemy ones: its name and what it is. The first this client has.
+local NAMES = { friends = { "nameplateShowFriendlyNpcs", "nameplateShowFriendlyNPCs", "nameplateShowFriends" }, enemies = { "nameplateShowEnemies" } }
+local function setting(kind)
     local get = C_CVar and C_CVar.GetCVar or GetCVar
-    for _, name in ipairs({ "nameplateShowFriendlyNpcs", "nameplateShowFriendlyNPCs", "nameplateShowFriends" }) do
+    for _, name in ipairs(NAMES[kind or "friends"]) do
         local v = State.read(get, name)
         if type(v) == "string" then return name, v end
     end
 end
 
--- Whether it is on; nil when this client has none we know.
-function M.plates()
-    local name, v = setting()
+-- Whether it is on; nil when this client has none we know. kind: nil (friendly) or "enemies".
+function M.plates(kind)
+    local name, v = setting(kind)
     if name then return v ~= "0" end
 end
 
 -- Switches it. Not in a fight, where the client does not allow it: then afterwards. Off puts back what was there before.
-function M.turn(on)
-    local name, v = setting()
+function M.turn(on, kind)
+    local name, v = setting(kind)
     if not name then return end
     if State.combat() then
-        Marks.want = on
+        Marks.want = Marks.want or {}
+        Marks.want[kind or "friends"] = on
         if not Marks.waits then
             Marks.waits = function()
                 NS.off("PLAYER_REGEN_ENABLED", Marks.waits)
                 Marks.waits = nil
-                State.after(0, function() Marks.turn(Marks.want) end)
+                State.after(0, function()
+                    local want = Marks.want or {}
+                    Marks.want = nil
+                    for k, to in pairs(want) do Marks.turn(to, k ~= "friends" and k or nil) end
+                end)
             end
             NS.on("PLAYER_REGEN_ENABLED", Marks.waits)
         end
         return
     end
-    local db, to = NS.db, "1"
+    local db, to, was = NS.db, "1", kind == "enemies" and "enemyPlateWas" or "plateWas"
     if not on then
         if v == "0" then return end
-        to = db.plateWas or "0"
-        db.plateWas = nil
+        to = db[was] or "0"
+        db[was] = nil
     elseif v == "0" then
-        db.plateWas = v
+        db[was] = v
     else
         return
     end
