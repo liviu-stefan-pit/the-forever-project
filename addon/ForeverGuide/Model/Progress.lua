@@ -310,6 +310,30 @@ local function turninAt(q)
     return i > 0 and i or nil
 end
 
+local cursorIndex, aside
+
+-- An objective task of quest q before task i that the route has left open behind it (skipped, or behind the cursor):
+-- what comes after it for q cannot be done. Asked only for a quest in the log that is not ready.
+local function objectiveLeft(q, i)
+    local k = G.slot[q]
+    local e = k and floor(G.info[k] / 1048576) or 0
+    local c
+    while e > 0 do
+        local j = G.link[e] % 1024
+        if j < i and G.st[j] == "open" then
+            for _, a in ipairs(G.tasks[j][ACTIONS]) do
+                local kind, id, n = questOf(a)
+                if kind == "C" and id == q and not satisfied(kind, id, n) then
+                    c = c or cursorIndex() or 1
+                    if j < c or aside(j) then return true end
+                end
+            end
+        end
+        e = (G.link[e] - j) / 1024
+    end
+    return false
+end
+
 -- The quest that was left behind and keeps this open task from being done, or nil.
 local function blockedBy(i)
     local postponed = NS.char.postponed
@@ -338,6 +362,8 @@ local function blockedBy(i)
             elseif not inLog(code(q)) then
                 local at = acceptAt(q)
                 if at and at < i then return q end
+            elseif k == "T" and not isReadyCode(code(q)) and floor(code(q) / 8) % 32 > 0 and objectiveLeft(q, i) then
+                return q
             end
         end
     end
@@ -355,7 +381,7 @@ local function deferred(i)
 end
 
 -- The route goes on without this task: skipped by hand, or put off.
-local function aside(i)
+function aside(i)
     local t, skipped = G.tasks[i], NS.char.skipped
     return next(skipped) ~= nil and skipped[t[STEP] .. "#" .. t[IDX]] == true or deferred(i) ~= nil
 end
@@ -683,7 +709,7 @@ local function saveCursor(i)
     }
 end
 
-local function cursorIndex()
+function cursorIndex()
     local c = NS.char.cursor
     if not c then return nil end
     if c.finished then return #G.tasks + 1 end

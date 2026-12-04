@@ -367,7 +367,7 @@ return function(ROOT, tocFiles, check, widget, mode)
     check(not NS.Progress.finished(), "progress: blocked is not finished")
     accept(1)
     accept(2)
-    is(at(), "d.1", "taking skipped quests later does not move the cursor back")
+    is(ForeverGuideCharDB.cursor.step, "p1:d", "taking skipped quests later does not move the cursor back")
     local names = {}
     for _, b in ipairs(NS.Progress.behind()) do names[#names + 1] = b.task[8] end
     is(table.concat(names, " "), "b.2 b.1", "their objectives are behind you, newest first")
