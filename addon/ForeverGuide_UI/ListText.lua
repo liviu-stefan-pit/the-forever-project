@@ -63,7 +63,7 @@ arrow
  window
 "},
 ,r.arg,r.tip
-.count
+f.count
 r.rail
 r.rule
 r.value
@@ -86,22 +86,23 @@ minimap
  you
 1]or{"Nothing is
 ={0.
+ARTWORK")
 if 
  in 
-The 
 or 
+The 
 `
 `!NS=`/NS
-`x`JlistText`$loadstring`$not `Jcompiling`'n `% `-
+`y`JlistText`$loadstring`$not `Jcompiling`'n `% `-
 `!UI,P,State,T=`JUI,`JProgress,`JState,`JR`Be.T
 `!call,num=`Ucall,`Unum
 `!M={}
 `JUIList.UI=M
 `!`m,`r,TALL=14,340,30
-`!TITLES={`7="`z`6",menu="Menu",`6s=`k`6",zones="Your starting zone",`3s="Start at a `3",
+`!TITLES={`7="`|`6",menu="Menu",`6s=`k`6",zones="Your starting zone",`3s="Start at a `3",
 `Q="Behind`u",`G="Put off until `G",help="Chat comm`Es",`K="Options",more="More"}
 `!`#`Z
-`xnot `J`q`'n `JLoader.part("`q")`-
+`ynot `J`q`'n `JLoader.part("`q")`-
 `% `J`q
 `-
 `!`#short(s,n)
@@ -130,12 +131,12 @@ s=s:match("^(.+)%s%S*$")`{s
 `!db=`Jdb
 `!`D=`JMarks`$`JMarks.`D()
 `%{
-{"Arrow`=`\`)`z`\ that points to`'`e`N`\`$`W`1`Y},
-{"Mark NPCs`=marks`)A small marker over`' people`$monsters of`' step. Where`' game draws a `Cplate, not`ydungeons`Nmarks~=`Y},
-`D~=nil `E{"Fri`-ly `C`D`=`D",not `D,"`zgame's setting. The`T it.",`D`$`W`1`Y}
+{"Arrow`=`\`)`|`\ that points to`'`e`N`\`$`W`1`Y},
+{"Mark NPCs`=marks`)A small marker over`' people`$monsters of`' step. Where`' game draws a `Cplate, not`zdungeons`Nmarks~=`Y},
+`D~=nil `E{"Fri`-ly `C`D`=`D",not `D,"`|game's setting. The`T it.",`D`$`W`1`Y}
 or{"Fri`-ly `C`D: see`' game's `K",`j`j"The`T`'m.`^
 {"Lock`'`]`=lock`)Locked, it cannot be moved`1resized`Nlock==`W},
-{"Fade`ya fight`=fade`)`z`6 is faint while`u fight`Nfade==`W},
+{"Fade`za fight`=fade`)`|`6 is faint while`u fight`Nfade==`W},
 {"Minimap`n`=`t`)/fg shows`$hides`'`] too`N`t.hide~=`W},
 {"Dungeon `7`=dungeons`)Dungeon quests in`' `6.",`Jchar.dungeons==`W},
 {"R`Be tips`=tips`)Notes of`' r`Be `i`'`e, such as what to keep `Va `G quest`Ntips==`W},
@@ -143,7 +144,7 @@ or{"Fri`-ly `C`D: see`' game's `K",`j`j"The`T`'m.`^
 {"Measure speed`=measure`)F`{/fg perf: what`' `6 costs.",`JPerf`$`JPerf.on`$`W`1`Y},
 {"Window size`=scale`)A click makes it bigger, after 140% it starts at 80% again.",percent(db.scale,1)},
 {"Background`=opacity`)0%: no`] `Q`' `Is.",percent(db.opacity,0)},
-{"Put everything `P`yits place`=reset`)Place`$size of`'`],`' `\`$the `t`n.`^
+{"Put everything `P`zits place`=reset`)Place`$size of`'`],`' `\`$the `t`n.`^
 }
 `-
 `#`;.more()
@@ -152,10 +153,10 @@ or{"Fri`-ly `C`D: see`' game's `K",`j`j"The`T`'m.`^
 {"Start at a `3`(`3s`^
 {`U`\Free `E"Drag`' `\,`'n click here"or"Move`' `\`=move`\`^
 {"What to do at this person?`=here`)Talk to somebody first.`^
-{"Show`' nearest`e`=next`)Of all that can be done now`ythis step.`^
+{"Show`' nearest`e`=next`)Of all that can be done now`zthis step.`^
 {"Why this`e? (chat)"`.why`^
-{"Say`' current`e`ychat"`.status`^
-{"Say memory`$speed`ychat"`.perf`^
+{"Say`' current`e`zchat"`.status`^
+{"Say memory`$speed`zchat"`.perf`^
 {"Chat comm`Es`(help`^
 }
 `-
@@ -170,7 +171,7 @@ or{"Fri`-ly `C`D: see`' game's `K",`j`j"The`T`'m.`^
 `#`;.zones()
 `!`B={{"Let `/ find `B"`.start auto"}}
 `V_,id`,`Jdata.order)do
-`x`Jdata.chains[id]`X`B[#`B+1]={`Jdata.packs[id][1]`.start `Mid:match("^%a+")}`-
+`y`Jdata.chains[id]`X`B[#`B+1]={`Jdata.packs[id][1]`.start `Mid:match("^%a+")}`-
 `-
 `% `B
 `-
@@ -230,11 +231,11 @@ b`E`"`*1,-1)
 b`E`"`4-1,-1)
 b`E`FHEAD-2)
 `9b`E`211`208`206,1)
-`!rail=f`&ARTWORK")
+`!rail=f`&`x
 rail`"`*1,-1)
 rail`83,HEAD-2)
 `9rail`277`224`22,1)
-`!`i=f`&ARTWORK")
+`!`i=f`&`x
 `i`"`*1,1-HEAD)
 `i`"`4-1,1-HEAD)
 `i`F1)
@@ -246,10 +247,10 @@ f.close`"`4-8,-7)
 f`>=`U`Is(f)
 `5f`>,"SetWordWrap",`Y)
 `5f`>,"`0Color",1`282,0)
-f`a=`U`Is(f,"RIGHT")
-f`a`"`4-34,-11)
-f`a`?84)
-`5f`a,"`0Color"`277`271`259)
+`a=`U`Is(f,"RIGHT")
+`a`"`4-34,-11)
+`a`?84)
+`5`a,"`0Color"`277`271`259)
 f.rows={}
 `Vk=1,`m do
 `!y= -HEAD-2-(k-1)*TALL
@@ -262,7 +263,7 @@ r.`P=`P
 `d`"RIGHT",-8,0)
 `d`?VALUE)
 `5`d,"SetWordWrap",`Y)
-`b=r`&ARTWORK")
+`b=r`&`x
 `b`"TOPLEFT")
 `b`"`g)
 `b`?3)
@@ -309,20 +310,20 @@ f`"`*`Uframe,"`46,0)
 `-
 `!`#value(it)
 `!v=it[5]
-`xv==`W`'n `%"|cff5dbf73On|r"`-
-`xv==`Y`'n `%"`SOff|r"`-
+`yv==`W`'n `%"|cff5dbf73On|r"`-
+`yv==`Y`'n `%"`SOff|r"`-
 `hv)=="string"`X`%"|cffe0b85a`Mv .."|r"`-
-`xit[2]=="page"`X`%"`S>|r"`-
+`yit[2]=="page"`X`%"`S>|r"`-
 `%""
 `-
 `#M.page(`C)
 `!f,L=`Ulist`1make(),`Z
 `!`7=(`C`1`Uopen)=="`7"
-`x`C`'n
+`y`C`'n
 `Uopen,`+=`C,0
-`x`7`$L`'n
+`y`7`$L`'n
 `!_,at=L.at()
-`+=(at`11)-4
+`+=(L.listPlace(at)`{1)-4
 `-
 anchor(f)
 f:Show()
@@ -330,11 +331,11 @@ f:Show()
 `-
 `C=`Uopen
 `!list=not `7`$`;[`C]()`{nil
-`!n=list `E#list`1L`$L`a()`{0
+`!n=list `E#list`1L`$L.listCount()`{0
 `+=math.max(0,math.min(`+,n-`m))
 `!to=math.min(`m,n-`+)
-`!got=`7`$to>0`$L.rows(`++1,`++to,{})
-`xgot`$not got[to*3-2]`Xto=0 `-
+`!got=`7`$to>0`$L.listRows(`++1,`++to,{})
+`ygot`$not got[to*3-2]`Xto=0 `-
 `!up=PARENT[`C]
 f.`P.arg=up
 `<(f.`P,up~=nil)
@@ -343,30 +344,30 @@ f`>`"`*up`$36`114,-11)
 f`>`?`r-(up`$36`114)-122)
 f`>:`0(`7`$P.r`Be()`E P.r`Be()`>`1TITLES[`C])
 `!`L=n>`m
-f`a:`0(`L `E("%d-%d of %d"):format(`++1,`++to,n)or"")
+`a:`0(`L `E("%d-%d of %d"):format(`++1,`++to,n)or"")
 `Vk=1,`m do
 `!r,tint=f.rows[k],`p.can
 `!c,st,`[=r.check,`j""
 r.`I`_,c.arg=`j`j`jnil
 `<(r,k<=to)
 `<(c,k<=to`$`7)
-`xk<=to`$`7`'n
+`yk<=to`$`7`'n
 `!t,x
 t,st,x=got[k*3-2],got[k*3-1],got[k*3]
 `!`I=st=="`G"`E"`3 `Mx`1STATES[st]
 `!m=st=="`s"`E P.inner.meta(x)
-`xm`$m[3]`X`I="needs `Mm[3]`-
+`ym`$m[3]`X`I="needs `Mm[3]`-
 `R:`0(short(t[T.TEXT],72-#`I)..(`I~=""`E"  "..(WORDS[st]or"`S").. `I .."|r"or""))
 r.`I`_="go",t,t
 c.arg=t
 `<(r.mark,st=="done")
 tint=`p[st]`{tint
-else`xk<=to`'n
+else`yk<=to`'n
 `!it=list[`++k]
 `[=value(it)
 `R:`0(short(it[1],`[~=""`E 60`176))
 r.`I`_=it[2],it[3],it[4]
-`xnot(it[2]`{it[4])`Xtint=`p.`A `-
+`ynot(it[2]`{it[4])`Xtint=`p.`A `-
 `-
 `d:`0(`[)
 `!left=`7`$38`114
@@ -383,7 +384,7 @@ f`FHEAD+2+math.max(1,to)*TALL+(`L`$FOOT`16))
 `-
 `#M.lines(`C)`% `;[`C]()`-
 `#M.hint(t)
-`ht)=="table"`X`% `Uplain(t[T.TEXT]).."\nClick: go`'re. `zbox: tick`1untick it by h`E."`-
+`ht)=="table"`X`% `Uplain(t[T.TEXT]).."\nClick: go`'re. `|box: tick`1untick it by h`E."`-
 `!L=`J`q
 `!t=L`$`U`<`$L.current()
 `%"`/"..(t `E"\n`M`Uplain(L.`C(t))or"").."\nLeft click: show`1hide`' `6\nRight click: menu\nDrag: move this`n"

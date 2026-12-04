@@ -776,7 +776,8 @@ function splitTraining(tasks: readonly AddonTask[], segs: readonly Segment[], tr
  * A town stop the route did not write a training for, in a town that has class trainers: a training task of its own at
  * its end (before a flight or the hearthstone). The route's training steps are written for the levels its own walker has
  * there; a class with more quests, or a player who could not pay last time, has new abilities at other stops. The addon
- * shows the task only to a class with a trainer there, and only while that trainer has something new (Progress: trained).
+ * shows the task only to a class with a trainer there, and keeps it hidden until it is due (Progress: trainingDue): from
+ * level 2 before the first visit, from the level the trainer's list showed as next after one, and only with money.
  */
 function townTraining(step: Step, tasks: AddonTask[], trainers: readonly TrainerSpot[]): AddonTask[] {
   if (tasks.some((t) => t.actions.some((a) => a[0] === "L"))) return tasks;

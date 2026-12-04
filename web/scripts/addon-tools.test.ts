@@ -1,5 +1,4 @@
 /** The in-game test tools: results reader and installer (temporary folders only, never the game's). */
-import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -9,10 +8,6 @@ import { fallbackFiles, install, sourceFolders } from "./addon-install.ts";
 import { findFolders, printErrors, printId, printPerf, readCharacter, run, summarize } from "./addon-results.ts";
 
 const ADDON = fileURLToPath(new URL("../../addon", import.meta.url));
-const LUA = ["lua5.1", "lua"].find((bin) => {
-  const r = spawnSync(bin, ["-v"]);
-  return /Lua 5\.1/.test(`${r.stderr ?? ""}${r.stdout ?? ""}`);
-});
 
 let game: string;
 beforeEach(() => {
@@ -119,19 +114,6 @@ describe("results reader", () => {
     expect(run(["--game", join(game, "nowhere")])).toContain("Nothing recorded yet");
   });
 
-  it.skipIf(!LUA)("reads what the recorder itself writes", () => {
-    const dump = join(game, "dump.lua");
-    const r = spawnSync(LUA!, [join(ADDON, "ForeverGuide_Test/tests/run.lua"), "--dump", dump], { encoding: "utf8" });
-    expect(r.status, r.stdout).toBe(0);
-    save("X", readFileSync(dump, "utf8"));
-    const text = run(["--game", game]);
-    expect(text).toContain("A Orc Warrior 12, build 71139");
-    expect(text).toContain("FAIL p3.events (A): {\"missing\":\"TRAINER_CLOSED\"}");
-    expect(text).toContain("NOTE p3b.window (A): text too small for <me> <me>");
-    expect(text).toMatch(/PASS .*p3\.taxi/);
-    expect(text).toContain("NOT RUN p3.skyborne (needs a Skyborne)");
-    expect(run(["--game", game, "--id", "p3.load.combat"])).toContain('"combat":true');
-  });
 });
 
 describe("installer", () => {

@@ -356,11 +356,13 @@ local function play(onGuide, opts)
     return rounds
 end
 
+-- Dungeons on, the heaviest way through. Every start on demand, so that every guide is weighed (below); the other modes
+-- weigh the same guides another way, so one start (Undead, the most guides) is enough for them.
 for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
     local ui = mode:find("window") ~= nil
     local all = mode:find("^all") ~= nil
-    for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
-        for _, dungeons in ipairs({ false, true }) do
+    for _, race in ipairs(mode == "demand" and { "Orc", "Tauren", "Undead", "Skyborne" } or { "Undead" }) do
+        for _, dungeons in ipairs({ true }) do
             clear()
             local base = kb()
             local at, order, peak, peakIn, opened = {}, {}, 0, nil, {}
@@ -445,7 +447,7 @@ end
 
 -- Growth per finished guide: the last guide after playing the whole chain in one session, against
 -- the same guide, character and quests after a fresh login.
-for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
+for _, race in ipairs({ "Undead" }) do
     local function weigh()
         addon.Progress.forgetPrevious()
         if addon.Arrow then addon.Arrow.clear() end

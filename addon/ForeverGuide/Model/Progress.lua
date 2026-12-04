@@ -12,8 +12,6 @@
 -- Speed: every quest of the guide has a number (its state) that is kept between updates. An
 -- update reads only the quests in the log and the ones an event named, and looks again only
 -- at the tasks of a quest whose number changed. An update without a change allocates nothing.
--- tests/reference/Progress.lua is the plain version of the same rules; tests/compare.lua
--- plays both side by side.
 
 local _, NS = ...
 local safe = NS.safe
@@ -215,6 +213,24 @@ local function trained(sim)
     return v ~= nil and ((v.level or 0) >= sim or (v.stop or 0) >= sim or (v.next or 0) > sim)
 end
 
+-- Money to pay a trainer with. A client that does not say counts as having some.
+local function hasMoney()
+    local m = read(GetMoney)
+    return type(m) ~= "number" or m > 0
+end
+
+-- Is there anything for the class trainer now? Before the first visit: from level 2 (level 1 has nothing new and no money).
+-- After a visit: from the level its list showed as coming next, or else any level above that visit. Never with an empty purse.
+local function trainingDue(lvl)
+    if not hasMoney() then return false end
+    local v = NS.char.trained
+    if v == nil then return lvl >= 2 end
+    local nextLevel = tonumber(v.next)
+    if nextLevel then return lvl >= nextLevel end
+    local at = tonumber(v.level)
+    return at ~= nil and lvl > at
+end
+
 local function proven(a, sim)
     local k = a[1]
     if k == "L" then return trained(sim) end
@@ -366,7 +382,11 @@ local function outgrown(t, lvl)
     end
     local sim = t[SIM] and floor(t[SIM])
     if not sim then return NEVER end
-    if t[ACTIONS][1] and t[ACTIONS][1][1] == "L" then return NS.char.joinedLevel and sim < NS.char.joinedLevel and ALWAYS or NEVER end
+    if t[ACTIONS][1] and t[ACTIONS][1][1] == "L" then
+        -- Nothing to train yet: hidden, until a level or money makes it due (readEnv looks again).
+        if not trainingDue(lvl) then return ALWAYS end
+        return NS.char.joinedLevel and sim < NS.char.joinedLevel and ALWAYS or NEVER
+    end
     if NS.char.joinedLevel and sim < NS.char.joinedLevel then return ALWAYS end
     return lvl >= sim + 1 and LATER or NEVER
 end
@@ -449,12 +469,12 @@ end
 local function readEnv(force)
     local lvl, bind, flights = level(), read(GetBindLocation), countFlights()
     local xp = G.hasXP and read(UnitXP, "player") or nil
-    local seen = visits()
+    local seen, purse = visits(), hasMoney()
     if not force and lvl == G.level and seen == G.visits and bind == G.bind and xp == G.xp and flights == G.flights
-        and G.joined == NS.char.joinedLevel then
+        and G.joined == NS.char.joinedLevel and purse == G.purse then
         return
     end
-    G.visits = seen
+    G.visits, G.purse = seen, purse
     G.level, G.bind, G.xp, G.flights, G.joined = lvl, bind, xp, flights, NS.char.joinedLevel
     for i, t in ipairs(G.tasks) do
         if G.last[i] then
@@ -526,6 +546,7 @@ end
 -- Has something other than a quest changed since the last update?
 local function otherChanged()
     return G.level ~= G.sawLevel or G.bind ~= G.sawBind or G.flights ~= G.sawFlights or visits() ~= G.sawVisits
+        or hasMoney() ~= G.sawPurse
         or pendingNow() ~= G.pendingSum or (G.shownXP and read(UnitXP, "player") ~= G.sawXP)
 end
 
@@ -641,7 +662,7 @@ local function refresh()
     if envDirty or wantLevel then
         local lvl = level()
         if wantLevel and lvl >= wantLevel then wantLevel = nil end
-        if lvl ~= G.sawLevel or visits() ~= G.visits or read(GetBindLocation) ~= G.sawBind then changed = true end
+        if lvl ~= G.sawLevel or visits() ~= G.visits or read(GetBindLocation) ~= G.sawBind or hasMoney() ~= G.sawPurse then changed = true end
     end
     if xpDirty and G.shownXP and read(UnitXP, "player") ~= G.sawXP then changed = true end
     if flightsDirty and countFlights() ~= G.sawFlights then changed = true end
@@ -803,7 +824,7 @@ function P.recompute(force)
             if a[1] == "X" then G.shownXP = true end
         end
     end
-    G.sawVisits = G.visits
+    G.sawVisits, G.sawPurse = G.visits, G.purse
     G.sawLevel, G.sawBind, G.sawFlights = G.level, G.bind, G.flights
     G.sawXP = G.shownXP and read(UnitXP, "player") or nil
     G.pendingSum = pendingNow()
@@ -825,7 +846,7 @@ end
 P.inner = { need = need, activate = activate, saveCursor = saveCursor, scan = scan, questOf = questOf, excluded = excluded,
     satisfied = satisfied, isTaken = isTaken, level = level, isPassed = isPassed, blockedBy = blockedBy, status = status,
     meta = meta, code = code, fresh = fresh, readEnv = readEnv, cursorIndex = cursorIndex, acceptAt = acceptAt, left = left, deferred = deferred, ask = ask,
-    aside = aside, isTravel = isTravel, visits = visits }
+    aside = aside, isTravel = isTravel, visits = visits, trainingDue = trainingDue }
 function P.inner.at() return G, char, passedOver, shown, dungeons end
 
 function P.onChange(fn) listeners[#listeners + 1] = fn end

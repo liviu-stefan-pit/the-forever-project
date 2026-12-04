@@ -4,483 +4,515 @@ local
 function
 return 
  in ipairs(
-NS.char.
 end
- then
-and 
+NS.char.
+then
 if not 
+and 
 NS.msg(
  commands.
 quest
-,first,last=ready()
 or 
-catchup
 tasks
+,first,last=ready()
+catchup
 "):format(
 skip
+row
 north,west,instance
-row.
 postponed
+out
 P.recompute(true)
 act({kind="
 if 
 level
-out
-then
+.current()
 number
+=ready()
 first
 steps[t[STEP]]
 cursor
 true
 and
-.current()
 not 
 nil
 table
-name
 State.read(
 shown
 can be done now
 "later"
+)do
 ="open"
-or{})do
-row
 .pick
 change
 false
 type(
 no longer needed",blocked
+I.isPassed(i)
+hidden(G,i,c)
 steps
  the 
  ".. 
 marks
 satisfied
 yards
-ready()
-ACTIONS
-NS.isSecret(
-before
-behind
-kind=="
 ,_,_
-)do
-cu.
+kind
+ M.
 last
+NS.
+ or
 act(
 open
-NS.
 State
 `
 `!NS=ForeverGuideNS
-`8`fplannerText `(loadstring `(`C`fcompiling`' `#`&
-`!L,P,`g,Geo,T=`fPlanner,`fProgress,`f`g,`fGeo,`fR`:e.T
+`9`]plannerText `)loadstring `)`C`]compiling `' `#`%
+`!L,P,`b,Geo,T=`]Planner,`]Progress,`]`b,`]Geo,`]R`6e.T
 `!I=P.inner
-`!STEP,IDX,`Z,TEXT=T.STEP,T.IDX,T.`Z,T.TEXT
+`!STEP,IDX,ACTIONS,TEXT=T.STEP,T.IDX,T.ACTIONS,T.TEXT
 `!`,Of,`W,code=I.`,Of,I.`W,I.code
 `!M={}
-`fPlannerRare.Planner=M
-`!`" `Y
-`!G,`H,`=,`c,c`A,n,at=L.at()
-`8I.at()~=G`' G=`D `&
-`#G,G `(I.`?Index(),`H,`=,`c,c`A,n,at
-`&
-`!`" markOf(t)`#t[STEP].."#".. t[IDX]`&
-`!`" `H()`#`fUI `(`fUI.`H `&
+`]PlannerRare.Planner=M
+`!`" ready()
+`!G,`G,`>,`\,c`B,n,at=L.at()
+`9I.at()~=G `' G=`D `%
+`#G,G `)I.`@Index(),`G,`>,`\,c`B,n,at
+`%
+`!`" markOf(t)`#t[STEP].."#".. t[IDX]`%
+`!`" `G()`#`]UI `)`]UI.`G `%
 `!`" onCard(t)
-`!`:={}
-f`._,m`$`H()`(L.trip()`L
-`8m.`e`' `:[#`:+1]=m.t `&
-`&
-`#`:[1]`(`: or{t}
-`&
+`!`6={}
+f`-_,m`$`G()`)L.trip()or{}`J
+`9m.`a `' `6[#`6+1]=m.t `%
+`%
+`#`6[1]`)`6`^{t}
+`%
 `!`" indexOf(t)
 `!G=L.at()
-f`.i,`M`$G `(G.`0 `L
-`8`M==t`' `#i `&
-`&
-`&
+f`-i,`3`$G `)G.`.`^{}`J
+`9`3==t `' `#i `%
+`%
+`%
 `!`" `,Name(q,e)
-`!m=e `(e.`,s[q]`.I.meta(q)
-`#m `(m[3]or("`,`Uq)
-`&
-`!`" `d`O,fn,...)
-L.moving,L`N=`@,`D
+`!m=e `)e.`,s[q]`-I.meta(q)
+`#m `)m[3]or("`,`Uq)
+`%
+`!`" `_`M,fn,...)
+L.moving,L`L=`A,`D
 fn(...)
 L.update()
 L.moving=`D
-`8`O`'
-`O.at=`GGetTime)`.0
-L.`O=`O
-`&
-`&
+`9`M `'
+`M.at=`FGetTime)`-0
+L.`M=`M
+`%
+`%
 `!`" npc()
-`!id=`GUnitGUID,"npc")`.`GUnitGUID,"`,npc")
-`8`Qid)~="string"`; `#`D `&
-`!kind,`<=id:match("^(%a+)%-%d+%-%d+%-%d+%-%d+%-(%d+)")
-`#`< `A(`^GameObject"`A"o"or"n").. `< `.`D
-`&
-`" M.count()
+`!id=`FUnitGUID,"npc")`-`FUnitGUID,"`,npc")
+`9`Oid)~="string"`' `#`D `%
+`!`Z,`<=id:match("^(%a+)%-%d+%-%d+%-%d+%-%d+%-(%d+)")
+`#`< `B(`Z=="GameObject"`B"o"or"n").. `< `-`D
+`%
+`"`[count()
 `!G=L.at()
-`#G `A#G.`0 `.0
-`&
-`" M.`M(i)
-`!G,c,_,`=,`c,c`A,n=`Y
-`!t=G `(G.`0[i]
-`)t`' `#`D `&
-`8t==(L`B)`; `#t,"now"`&
+`#G `B#G.`. `-0
+`%
+`"`[`3(i)
+`!G,c,_,`>,`\,c`B,n`=
+`!t=G `)G.`.[i]
+`(t `' `#`D `%
+`9t==(L`;)`' `#t,"now"`%
 `!st=G.st[i]
-`8st~`K`; `#t,st `&
-`8I.isPassed(i)`; `#t,"passed"`&
-`!`9=I.deferred(i)
-`8`9`' `#t,`J,`9 `&
+`9st~`K`' `#t,st `%
+`9`Q`' `#t,"passed"`%
+`!`:=I.deferred(i)
+`9`: `' `#t,`I,`: `%
 `!q=I.blockedBy(i)
-`8q`' `#t,"blocked",q `&
-`8i<c `.I.aside(i)`; `#t,"`2ped"`&
-`8i>=`= `(i<=`c`'
-f`.k=1,n do
-`8c`A[k]==i`' `#t,"can"`&
-`&
-`&
-`#t,"`e"
-`&
-`" M.`Ms(from,to,`:)
-f`.i=from,to do
+`9q `' `#t,"blocked",q `%
+`9i<c `-I.aside(i)`' `#t,"`2ped"`%
+`9i>=`> `)i<=`\ `'
+f`-k=1,n do
+`9c`B[k]==i `' `#t,"can"`%
+`%
+`%
+`#t,"`a"
+`%
+`"`[`3s(from,to,`6)
+f`-i=from,to do
 `!k=(i-from)*3
-`:[k+1],`:[k+2],`:[k+3]=M.`M(i)
-`&
-`#`:
-`&
+`6[k+1],`6[k+2],`6[k+3]=M.`3(i)
+`%
+`#`6
+`%
+`!`" `R
+`#G.train[i]~=`D `)G.st[i]~="done"`)G.`.[i]~=(L`;)`B(i<c `-`Q)
+`%
+`"`[listCount()
+`!G,c`=
+`(G `' `#M.count()`%
+`!n=0
+f`-i=1,#G.`. do
+`(`R`' n=n+1 `%
+`%
+`#n
+`%
+`"`[listRows(from,to,`6)
+`!G,c`=
+`(G `' `#M.`3s(from,to,`6)`%
+`!k,i,n=0,0,#G.`.
+while k<to `)i<n do
+i=i+1
+`(`R`'
+k=k+1
+`9k>=from `'
+`!j=(k-from)*3
+`6[j+1],`6[j+2],`6[j+3]=M.`3(i)
+`%
+`%
+`%
+`#`6
+`%
+`"`[listPlace(i)
+`!G,c`=
+`(G `-`Ci `' `#i `%
+`!k=0
+f`-j=1,math.min(i,#G.`.`J
+`(hidden(G,j,c)`' k=k+1 `%
+`%
+`#k
+`%
 `!`" groups()
-`!`:,by={},{}
-`!G,c=`Y
-`!`3=`g.position()
-`!back=`%`/.back or{}
-`!`" add(t,`e,e)
+`!`6,by={},{}
+`!G,c`=
+`!`4=`b.position()
+`!back=`&`0.back`^{}
+`!`" add(t,`a,e)
 `!k=L.key(t)
-`!`M=by[k]
-`)`M`'
-`M={key=k,`S=0,at=#`:+1}
-by[k]=`M
-`&
-`4`S=`4`S+1
-`8`e `(`C`4task`'
-`4task=t
-`4`F=`Qk)=="`<"`(`,Name(k,e)`.L.`F(t)
-`4guide=e `(e.title `.`D
-`4ab`Aoned=`%ab`Aoned[k]==`@
-`4back=back[k]==`@
-`4`X=Geo.distance(`3,t[T.MAP],t[T.X],t[T.Y])
-`:[#`:+1]=`M
-`&
-`&
-f`._,e`$I.left`a
+`!`3=by[k]
+`(`3 `'
+`3={key=k,`S=0,at=#`6+1}
+by[k]=`3
+`%
+`3.`S=`3.`S+1
+`9`a `)`C`3.task `'
+`3.task=t
+`3.name=`Ok)=="`<"`)`,Name(k,e)`-L.name(t)
+`3.guide=e `)e.title `-`D
+`3.ab`Boned=`&ab`Boned[k]==`A
+`3.back=back[k]==`A
+`3.`X=Geo.distance(`4,t[T.MAP],t[T.X],t[T.Y])
+`6[#`6+1]=`3
+`%
+`%
+f`-_,e`$I.left`J
 `!t=e.task
-`)e.travel `(P.status(t)=`K`A(`%`5[L.key(t)]`.0)==0`' add(t,L.leftOpen(t),e)`&
-`&
-`!`2ped=`%`2ped
-f`.i,t`$G `(G.`0 `L
-if(i<c `.`2ped[markOf(t)])`(G.st[i]=`K`(`CI.isPassed(i)`(`CI.deferred(i)
-`(`CI.isTravel(G,i)`(t~=P`B`;
+`(e.travel `)P.status(t)=`K`B(`&`5[L.key(t)]`-0)==0 `' add(t,L.leftOpen(t),e)`%
+`%
+`!`2ped=`&`2ped
+f`-i,t`$G `)G.`.`^{}`J
+if(i<c `-`2ped[markOf(t)])`)G.st[i]=`K`)`C`Q`)`CI.deferred(i)
+`)`CI.isTravel(G,i)`)t~=P`;`'
 add(t,L.isBehind(G,i,c))
-`&
-`&
-f`._,`M`$`:`a
-`4minutes=`4`X `(math.ceil(`4`X/420+`4`S)`.`D
-`&
-`#`:
-`&
-`" M.`](max)
-`!all,`:=groups(),{}
-f`.k=#all,math.max(1,#all-(max `.3)+1),-1 do `:[#`:+1]=all[k]`&
-`#`:,#all
-`&
-`" M.`/()
-`!cu=`%`/
-`)`bon`' `#`D `&
-`!`:={}
-f`._,`M`$groups()`a
-`8`4key==cu`N`'
-`E.insert(`:,1,`M)
-else`8not(`b`2 `(`b`2[`4key])`;
-`:[#`:+1]=`M
-`&
-`&
-`#`:
-`&
-`" M.`5()
-`!`:={}
-f`.q,`9 in pairs(`%`5`a
-`8`9>0`'
-`!`F=`,Name(q)
-f`._,e`$I.left`a
-`8e.`,s[q]`; `F=`,Name(q,e)`&
-`&
-`:[#`:+1]={`,=q,`F=`F,`9=`9}
-`&
-`&
-`E.sort(`:,`"(a,b)`#a.`9<b.`9 or(a.`9==b.`9 `(a.`,<b.`,)`&)
-`#`:
-`&
-`" M.talk()
-`!G`_`-
+`%
+`%
+f`-_,`3`$`6`J
+`3.minutes=`3.`X `)math.ceil(`3.`X/420+`3.`S)`-`D
+`%
+`#`6
+`%
+`"`[behind(max)
+`!all,`6=groups(),{}
+f`-k=#all,math.max(1,#all-(max `-3)+1),-1 do `6[#`6+1]=all[k]`%
+`#`6,#all
+`%
+`"`[`0()
+`!cu=`&`0
+`(cu.on `' `#`D `%
+`!`6={}
+f`-_,`3`$groups()`J
+`9`3.key==cu`L `'
+`E.insert(`6,1,`3)
+else`9not(cu.`2 `)cu.`2[`3.key])`'
+`6[#`6+1]=`3
+`%
+`%
+`#`6
+`%
+`"`[`5()
+`!`6={}
+f`-q,`: in pairs(`&`5`J
+`9`:>0 `'
+`!name=`,Name(q)
+f`-_,e`$I.left`J
+`9e.`,s[q]`' name=`,Name(q,e)`%
+`%
+`6[#`6+1]={`,=q,name=name,`:=`:}
+`%
+`%
+`E.sort(`6,`"(a,b)`#a.`:<b.`:`^(a.`:==b.`: `)a.`,<b.`,)`%)
+`#`6
+`%
+`"`[talk()
+`!G`Y`/
 `!who=npc()
-`)G `.`Cwho`' `#`D `&
-`!`:={npc=who,accept={},turnin={},later={},other={}}
-`!here=(G.r`:e.npcs or""):match("`Uwho .."([at][at%d]*) ")or""
-f`.kind,id in here:gmatch("([at])(%d+)"`a
+`(G `-`Cwho `' `#`D `%
+`!`6={npc=who,accept={},turnin={},later={},other={}}
+`!here=(G.r`6e.npcs`^""):match("`Uwho .."([at][at%d]*) ")or""
+f`-`Z,id in here:gmatch("([at])(%d+)"`J
 `!q=to`<(id)
-`)`W(kind:upper(),q)`;
-`!to=`J
-f`.i=`=,`c do
-f`._,a`$G.`0[i][`Z]`a
-`8a[1]==kind:upper()`(a[2]==q `(G.st[i]=`K`; to=`^a"`A"accept"or"turnin"`&
-`&
-`&
+`(`W(`Z:upper(),q)`'
+`!to=`I
+f`-i=`>,`\ do
+f`-_,a`$G.`.[i][ACTIONS]`J
+`9a[1]==`Z:upper()`)a[2]==q `)G.st[i]=`K`' to=`Z=="a"`B"accept"or"turnin"`%
+`%
+`%
 `!k=G.slot[q]
-`8k `(G.info[k]%1048576>0`' `E.insert(`:[to],`,Name(q))`&
-`&
-`&
-`!list=C_GossipInfo `(`GC_GossipInfo.GetAvailableQuests)
-f`._,o`$`Qlist)=="`E"`(list `L
-`8`[o)`.`Qo)~="`E"`; break `&
+`9k `)G.info[k]%1048576>0 `' `E.insert(`6[to],`,Name(q))`%
+`%
+`%
+`!list=C_GossipInfo `)`FC_GossipInfo.GetAvailableQuests)
+f`-_,o`$`Olist)=="`E"`)list`^{}`J
+`9`]isSecret(o)`-`Oo)~="`E"`' break `%
 `!q,title=o.`,ID,o.title
-`)`[q)`(`C`[title)`(`Qq)=="`<"`(`CG.r`:e.`,s[q]`;
-`E.insert(`:.other,`Qtitle)=="string"`(title or("`,`Uq))
-`&
-`&
-`#`:
-`&
+`(`]isSecret(q)`)`C`]isSecret(title)`)`Oq)=="`<"`)`CG.r`6e.`,s[q]`'
+`E.insert(`6.other,`Otitle)=="string"`)title`^("`,`Uq))
+`%
+`%
+`#`6
+`%
 `!`" catchUp(k)
-`!cu=`%`/
-`7`/"},`"()
-`bon,cu`N=`@,k
-`8`b`2 `(k`' `b`2[k]=`D `&
-`&)
-`&
-`" M.go(x)
-`!G,c,`H`-
-`)G`' `#`P `&
-`8`Qx)=="`<"`;
+`!cu=`&`0
+`8`0"},`"()
+cu.on,cu`L=`A,k
+`9cu.`2 `)k `' cu.`2[k]=`D `%
+`%)
+`%
+`"`[go(x)
+`!G,c,`G`/
+`(G `' `#`N `%
+`9`Ox)=="`<"`'
 `!q=x
-if(`%`5[q]`.0)>0`' `%`5[q]=0 `&
-`6
-G,c,`H`-
-f`.i,t`$G.`0`a
-f`._,a`$t[`Z]`a
+if(`&`5[q]`-0)>0 `' `&`5[q]=0 `%
+`7
+G,c,`G`/
+f`-i,t`$G.`.`J
+f`-_,a`$t[ACTIONS]`J
 `!k,id,objective=`,Of(a)
-`8k `(id==q `(`C`W(k,id,objective)`(G.st[i]=`K`(`CI.blockedBy(i)`; `#M.go(t)`&
-`&
-`&
+`9k `)id==q `)`C`W(k,id,objective)`)G.st[i]=`K`)`CI.blockedBy(i)`' `#M.go(t)`%
+`%
+`%
 catchUp(q)
-`#`@
-`&
-`8x.key`'
+`#`A
+`%
+`9x.key `'
 catchUp(x.key)
-`#`@
-`&
-`8P.status(x)~`K`; `#`P `&
+`#`A
+`%
+`9P.status(x)~`K`' `#`N `%
 `!i=indexOf(x)
-f`._,a`$x[`Z]`a
+f`-_,a`$x[ACTIONS]`J
 `!k,q=`,Of(a)
-`8k `A(`%`5[q]`.0)>0`' `%`5[q]=0 `&
-`&
-`)i `.L.isBehind(G,i,c)`.i<c`'
+`9k `B(`&`5[q]`-0)>0 `' `&`5[q]=0 `%
+`%
+`(i `-L.isBehind(G,i,c)`-i<c `'
 catchUp(L.key(x))
-else`8`H `(i>=`= `(i<=`c`'
-`%`/.on=`D
-`d`D,`"()
-`%`2ped[markOf(x)]=`D
-`6
-L`N=i
-`&)
+else`9`G `)i>=`> `)i<=`\ `'
+`&`0.on=`D
+`_`D,`"()
+`&`2ped[markOf(x)]=`D
+`7
+L`L=i
+`%)
 else
-`!`\=`%`?
-`%`/.on=`D
-`7go",`?=`\},P.jump,i)
-`&
-`#`@
-`&
-`" M.nearest()
-`d`D,`"()L.near=`@ `&)
+`!before=`&`@
+`&`0.on=`D
+`8go",`@=before},P.jump,i)
+`%
+`#`A
+`%
+`"`[nearest()
+`_`D,`"()L.near=`A `%)
 L.near=`D
-`&
-`" M.`2()
-`!G,_,next`_`_,at=`Y
-`!t,held=L`B
-`!cu,`\=`%`/,`%`?
-`)G `.held`'
-`#`P
-else`8`bon `(t `(`Cat`'
+`%
+`"`[`2()
+`!G,_,next`Y`Y,at`=
+`!t,held=L`;
+`!cu,before=`&`0,`&`@
+`(G `-held `'
+`#`N
+else`9cu.on `)t `)`Cat `'
 `!k=L.key(t)
-`7`2`,",key=k},`"()
-`b`2=`b`2 or{}
-`b`2[k],cu`N=`@,`D
-`&)
-else`8`%reaccept`'
-`d`D,P.`2)
-else`8t `(next`'
+`8`2`,",key=k},`"()
+cu.`2=cu.`2`^{}
+cu.`2[k],cu`L=`A,`D
+`%)
+else`9`&reaccept `'
+`_`D,P.`2)
+else`9t `)next `'
 `!`V=onCard(t)
-f`.k=1,#`V do `V[k]=markOf(`V[k])`&
-`7`2",`V=`V,`?=`\,travel=I.isTravel(G,indexOf(t))},`"()
-f`._,mark`$`V`a `%`2ped[mark]=`@ `&
-`6
-`&)
-else`)P.finished()`(`CP.isWaiting()`;
-`7`2",`?=`\},P.jump,#G.`0+1)
+f`-k=1,#`V do `V[k]=markOf(`V[k])`%
+`8`2",`V=`V,`@=before,travel=I.isTravel(G,indexOf(t))},`"()
+f`-_,mark`$`V`J `&`2ped[mark]=`A `%
+`7
+`%)
+else`(P.finished()`)`CP.isWaiting()`'
+`8`2",`@=before},P.jump,#G.`.+1)
 else
-`#`P
-`&
-`#`@
-`&
-`" M.stop()
-`!cu=`%`/
-`d`D,`"()`bon,cu`N,`b`2=`D,`D,`D `&)
-`&
+`#`N
+`%
+`#`A
+`%
+`"`[stop()
+`!cu=`&`0
+`_`D,`"()cu.on,cu`L,cu.`2=`D,`D,`D `%)
+`%
 `!`" record(t)
-`!o=`%ticks[t[STEP]]
-`#`Qo)=="`E"`(o[t[IDX]]`.`D
-`&
-`" M.tick(t,done)
-`!now=L`B
-`!`0,old=t `A{t}`.now `(onCard(now),{}
-`)`0`' `#`P `&
-f`.k,x`$`0`a old[k]=record(x)`.`P `&
-`7tick",`0=`0,old=old,`?=`%`?},`"()
-f`._,x`$`0`a P.tick(x,done~=`P)`&
-`&)
-`#`@
-`&
-`" M.undo()
-`!c=L.`O
-`)c`' `#`P `&
-L.`O=`D
-`d`D,`"()
-`!cu=`%`/
-`8c.`^`/"`;
-`bon,cu`N=`D,`D
-else`8c.`^`2`,"`;
-`bon=`@
-`8`b`2`' `b`2[c.key]=`D `&
-else`8c.`0`'
-f`._,t`$c.`0`a
-P.undo(t,c.`?,c.`^auto"`(`Crecord(t))
-`&
-f`.k,t`$c.old `(c.`0 `L
-`8c.old[k]`;
-`!`S=`%ticks
-`>=`Q`>)=="`E"`(`>or{}
-`>[t[IDX]]=c.old[k]
-`6
-`&
-`&
+`!o=`&ticks[t[STEP]]
+`#`Oo)=="`E"`)o[t[IDX]]`-`D
+`%
+`"`[tick(t,done)
+`!now=L`;
+`!`.,old=t `B{t}`-now `)onCard(now),{}
+`(`. `' `#`N `%
+f`-k,x`$`.`J old[k]=record(x)`-`N `%
+`8tick",`.=`.,old=old,`@=`&`@},`"()
+f`-_,x`$`.`J P.tick(x,done~=`N)`%
+`%)
+`#`A
+`%
+`"`[undo()
+`!c=L.`M
+`(c `' `#`N `%
+L.`M=`D
+`_`D,`"()
+`!cu=`&`0
+`9c.`Z=="`0"`'
+cu.on,cu`L=`D,`D
+else`9c.`Z=="`2`,"`'
+cu.on=`A
+`9cu.`2 `' cu.`2[c.key]=`D `%
+else`9c.`. `'
+f`-_,t`$c.`.`J
+P.undo(t,c.`@,c.`Z=="auto"`)`Crecord(t))
+`%
+f`-k,t`$c.old `)c.`.`^{}`J
+`9c.old[k]`'
+`!`S=`&ticks
+`?=`O`?)=="`E"`)`?or{}
+`?[t[IDX]]=c.old[k]
+`7
+`%
+`%
 else
-f`._,mark`$c.`V `L `%`2ped[mark]=`D `&
-P.back(c.`?)
-`&
-L`N=c.`0 `(c.`0[1]`(indexOf(c.`0[1])`.`D
-`&)
-`#`@
-`&
-`!`" far(`M)
-return(`4`X `A(", %d yd`1`4`X)or"")..(`4minutes `A(", ab`: %d min`1`4minutes)or"")
-`&
+f`-_,mark`$c.`V`^{}`J `&`2ped[mark]=`D `%
+P.back(c.`@)
+`%
+L`L=c.`. `)c.`.[1]`)indexOf(c.`.[1])`-`D
+`%)
+`#`A
+`%
+`!`" far(`3)
+return(`3.`X `B(", %d yd`1`3.`X)or"")..(`3.minutes `B(", ab`6 %d min`1`3.minutes)or"")
+`%
 `!`" say(always)
-`8`H()`(always~=`@`' `#`&
-`!t,held,why=L`B
-`)t`'
-`8P.loading()`; `#`*"loading`Tnext guide.")`&
-`#`*P.finished()`A"the r`:e here is finished."or"everything left here needs a `, you `2ped. /fg `2 goes on with`Tnext guide.")
-`&
-`*(held `A"done: "`.why=="`/"`A"catching up: "or"").. t[TEXT])
-`!_`_`_,_,n=`Y
-`8why~="`/"`(n>1`' `*" `Un .." stops of this step `I; this one starts`Tshortest walk.")`&
-`&
+`9`G()`)always~=`A `' `#`%
+`!t,held,why=L`;
+`(t `'
+`9P.loading()`' `#`*"loading`Tnext guide.")`%
+`#`*P.finished()`B"the r`6e here is finished."or"everything left here needs a `, you `2ped. /fg `2 goes on with`Tnext guide.")
+`%
+`*(held `B"done: "`-why=="`0"`B"catching up: "or"").. t[TEXT])
+`!_`Y`Y,_,n`=
+`9why~="`0"`)n>1 `' `*" `Un .." stops of this step `H; this one starts`Tshortest walk.")`%
+`%
 `!`" why()
-`!G`_`-
-`!_`_`_`_,order=L.at()
-`!`3=`g.position()
-f`.i=`=,G `(`c `.0 do
-`!t,st,x=M.`M(i)
-`!`X=Geo.distance(`3,t[T.MAP],t[T.X],t[T.Y])
-`!how=order[i-`=+1]
+`!G`Y`/
+`!_`Y`Y`Y,order=L.at()
+`!`4=`b.position()
+f`-i=`>,G `)`\ `-0 do
+`!t,st,x=M.`3(i)
+`!`X=Geo.distance(`4,t[T.MAP],t[T.X],t[T.Y])
+`!how=order[i-`>+1]
 `*("  %d. %s%s, %s, %s: %s`1t[IDX],
-({now="`H now",can="`I",na="`Cneeded",passed="`R="needs a `, `=",`e="waits its turn"})[st]`.st,
-st==`J`A" (`9`Ux ..")"`.st=="blocked"`A" (".. `,Name(x)..")"or"",
-how==0 `A"in`Twalk"`.how==2 `A"after`Tone `\"or"keeps its place",
-`X `A("%d yd`1`X)or"distance unknown",L.`F(t)))
-`&
+({now="`G now",can="`H",na="`Cneeded",passed="`P="needs a `, `>",`a="waits its turn"})[st]`-st,
+st==`I`B" (`:`Ux ..")"`-st=="blocked"`B" (".. `,Name(x)..")"or"",
+how==0 `B"in`Twalk"`-how==2 `B"after`Tone before"or"keeps its place",
+`X `B("%d yd`1`X)or"distance unknown",L.name(t)))
+`%
 `!cur=select(10,L.at())
-`8cur`'
-`!`:={}
-f`.k,p`${cur,unpack(cur.seq)}`a
-`!`Fs={}
-f`._,i`$p`a `Fs[#`Fs+1]=G.`0[i][IDX]`&
-`:[k]=`E.concat(`Fs,"+")
-`&
-`*("  The shortest walk: %s, %d yd from`T`= place to where it goes on.`1`E.concat(`:," > "),cur.rest))
-`&
-`8L`N`' `*"  You picked a task `.asked f`.the nearest: until it is done`Torder is free.")`&
-`&
-`!comm`As={}
+`9cur `'
+`!`6={}
+f`-k,p`${cur,unpack(cur.seq)}`J
+`!names={}
+f`-_,i`$p`J names[#names+1]=G.`.[i][IDX]`%
+`6[k]=`E.concat(names,"+")
+`%
+`*("  The shortest walk: %s, %d yd from`T`> place to where it goes on.`1`E.concat(`6," > "),cur.rest))
+`%
+`9L`L `' `*"  You picked a task `-asked f`-the nearest: until it is done`Torder is free.")`%
+`%
+`!comm`Bs={}
 `"`+next()
 M.nearest()
-say(`@)
-`&
+say(`A)
+`%
 `"`+why()
-say(`@)
+say(`A)
 why()
-`&
-`"`+`](rest)
-`!`Ms,all=M.`](to`<(rest)`.10)
-`8all==0`' `*"nothing is `] you.")`&
-f`.k,`M`$`Ms`a
-`*("  %d. %s%s: %d %s%s%s`1k,`4`F,`4ab`Aoned `A" (ab`Aoned)"`.`4back `A" (fits you now)"or"",
-`4`S,`4`S==1 `A"step"or"`S",far(`M),`4guide `A",`U`4guide or""))
-`&
-if#`Ms>0`' `*"/fg go <`<> catches up, starting there.")`&
-f`._,p`$M.`5()`a `*("  later: %s, needs `9 %d`1p.`F,p.`9))`&
-`&
+`%
+`"`+behind(rest)
+`!`3s,all=M.behind(to`<(rest)`-10)
+`9all==0 `' `*"nothing is behind you.")`%
+f`-k,`3`$`3s`J
+`*("  %d. %s%s: %d %s%s%s`1k,`3.name,`3.ab`Boned `B" (ab`Boned)"`-`3.back `B" (fits you now)"or"",
+`3.`S,`3.`S==1 `B"step"or"`S",far(`3),`3.guide `B",`U`3.guide`^""))
+`%
+if#`3s>0 `' `*"/fg go <`<> catches up, starting there.")`%
+f`-_,p`$M.`5()`J `*("  later: %s, needs `: %d`1p.name,p.`:))`%
+`%
 `"`+go(rest)
-`!`M=M.`](10)[to`<(rest)`.1]
-`)`M`' `#`*"/fg `] shows what you `2ped, /fg go <`<> goes there.")`&
-M.go(`M)
+`!`3=M.behind(10)[to`<(rest)`-1]
+`(`3 `' `#`*"/fg behind shows what you `2ped, /fg go <`<> goes there.")`%
+M.go(`3)
 say()
-`&
+`%
 `"`+stop()
 M.stop()
 say()
-`&
+`%
 `"`+list()
-`!G`_`-
-f`.i=`=,G `(`c `.0 do
-`!t,st,x=M.`M(i)
-`*("  %s%s: %s`1({can="`I",na="`Cneeded",passed="`R="needs a `, `=",`e="to do"})[st]`.st,
-st==`J`A" (`9`Ux ..")"or"",t[TEXT]:match("^[^\n]*")))
-`&
-`&
+`!G`Y`/
+f`-i=`>,G `)`\ `-0 do
+`!t,st,x=M.`3(i)
+`*("  %s%s: %s`1({can="`H",na="`Cneeded",passed="`P="needs a `, `>",`a="to do"})[st]`-st,
+st==`I`B" (`:`Ux ..")"or"",t[TEXT]:match("^[^\n]*")))
+`%
+`%
 `"`+here()
 `!talk=M.talk()
-`)talk`' `#`*"talk to somebody `=.")`&
-`!any=`P
-f`._,k`${"turnin","accept",`J,"other"}`a
-if#talk[k]>0`'
-any=`@
-`*({turnin="turn in",accept="accept",later=`J,other="`Con`Tr`:e"})[k]..":`U`E.concat(talk[k],", "))
-`&
-`&
-`)any`' `*"nothing to do here.")`&
-`&
+`(talk `' `#`*"talk to somebody `>.")`%
+`!any=`N
+f`-_,k`${"turnin","accept",`I,"other"}`J
+if#talk[k]>0 `'
+any=`A
+`*({turnin="turn in",accept="accept",later=`I,other="`Con`Tr`6e"})[k]..":`U`E.concat(talk[k],", "))
+`%
+`%
+`(any `' `*"nothing to do here.")`%
+`%
 `"`+done()
 M.tick()
 say()
-`&
+`%
 `"`+`2()
 M.`2()
 say()
-`&
+`%
 `"`+undo()
-`)M.undo()`; `*"nothing to undo.")`&
+`(M.undo()`' `*"nothing to undo.")`%
 say()
-`&
-`" M.comm`A(`F,rest)comm`As[`F](rest)`&
+`%
+`"`[comm`B(name,rest)comm`Bs[name](rest)`%
 ]==]

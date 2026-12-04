@@ -1,5 +1,5 @@
 -- The game test script (plan §13.1): which checks, on which character, in which order and in which words. The window shows it, and
--- tests/script.lua writes docs/FOREVER_GUIDE_INGAME_TESTS.md from it, so the two always say the same.
+-- docs/FOREVER_GUIDE_INGAME_TESTS.md says the same in words: change both together.
 --
 -- A step: { checks done one after another, Do = what to do, See = what should happen (a Yes / No question when a check asks one),
 -- with = checks that are measured in the background of it }. Words in **bold** are buttons, `so` is typed.

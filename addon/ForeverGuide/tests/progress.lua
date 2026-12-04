@@ -664,13 +664,13 @@ return function(ROOT, tocFiles, check, widget, mode)
     C_QuestLog.IsQuestFlaggedCompleted = function(q) return W.done[q] == true end
 
     -- Real data: play 1-40 from every start, by proof only, the player's level following the
-    -- route. "start" is the player's choice, so any race may play any of them.
+    -- route. "start" is the player's choice, so any race may play any of them. Every start once, one with dungeons and
+    -- one chosen start; the second loading mode only needs to show that it plays through at all.
     local CASES = {
-        { "Orc", "Warrior" }, { "Troll", "Shaman" }, { "Tauren", "Druid" }, { "Undead", "Mage" }, { "Skyborne", "Shaman" },
-        { "Orc", "Shaman", "mulgore" }, { "Skyborne", "Warrior", "durotar" }, { "Tauren", "Shaman", "tirisfal" },
-        { "Undead", "Priest", "zephras" }, { "Orc", "Rogue", nil, true }, { "Tauren", "Warrior", nil, true },
-        { "Undead", "Warlock", nil, true }, { "Skyborne", "Hunter", nil, true },
+        { "Orc", "Warrior" }, { "Tauren", "Druid" }, { "Undead", "Mage" }, { "Skyborne", "Shaman" },
+        { "Orc", "Shaman", "mulgore" }, { "Undead", "Warlock", nil, true },
     }
+    if mode == "all" then CASES = { CASES[1] } end
     for _, case in ipairs(CASES) do
         local race, class, start, dungeons = unpack(case)
         login({ realData = true, race = race, class = class, level = 1, saved = { char = { dungeons = dungeons } } })

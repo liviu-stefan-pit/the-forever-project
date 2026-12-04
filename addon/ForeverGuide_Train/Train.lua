@@ -358,7 +358,8 @@ function M.card(add, t)
         if #N.spells > 3 then add("+" .. #N.spells - 3 .. " more new abilities", "small") end
     end
     local v, level = NS.char.trained, State.level()
-    if v and v.next and level and level >= v.next and v.hid ~= level and t and not (t[T.ACTIONS][1] and t[T.ACTIONS][1][1] == "L") then
+    local due = NS.Progress.inner.trainingDue -- the same as the training rows: with money only
+    if v and v.next and level and level >= v.next and due(level) and v.hid ~= level and t and not (t[T.ACTIONS][1] and t[T.ACTIONS][1][1] == "L") then
         add("Your trainer has abilities that are new since your last visit.", "small")
         add("Not now", "button", "notrain")
     end

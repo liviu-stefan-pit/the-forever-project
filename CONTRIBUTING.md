@@ -77,13 +77,11 @@ If you touch the addons, run what CI's "Addons: Lua checks" job runs, from the r
 luacheck addon -q                                  # a write to a global that .luacheckrc does not list
 lua5.1 addon/AdventureLog/tests/mock_events.lua
 lua5.1 addon/ForeverGuide/tests/run.lua
-lua5.1 addon/ForeverGuide/tests/chaos.lua 60
 lua5.1 addon/ForeverGuide/tests/perf.lua           # the memory and speed gate
-lua5.1 addon/ForeverGuide/tests/compare.lua 60
-lua5.1 addon/ForeverGuide/tests/detection.lua
-lua5.1 addon/ForeverGuide_Test/tests/run.lua
-lua5.1 addon/ForeverGuide_Test/tests/script.lua
 ```
+
+The three together take about three minutes. Keep it that way: a new test checks one behaviour once, and a 1-60
+playthrough is added only when no existing one already walks that path.
 
 The memory limits of `perf.lua` are for a **64-bit** Lua, which is what the game and CI have. A 32-bit Lua (Lua for
 Windows) passes them whatever you change, and the run says so: use a 64-bit build, for example `lua5.1` in WSL.

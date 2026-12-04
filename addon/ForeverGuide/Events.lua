@@ -95,6 +95,8 @@ local function envAgain()
     P.markEnv()
     schedule()
 end
+-- Money: a training waits for a purse with something in it.
+NS.on("PLAYER_MONEY", envAgain)
 NS.on("HEARTHSTONE_BOUND", function()
     envAgain()
     after(2, envAgain) -- the bind location may lag behind the event
@@ -105,7 +107,7 @@ for _, event in ipairs({ "TAXIMAP_OPENED", "TAXIMAP_CLOSED" }) do
         schedule()
     end)
 end
-for _, event in ipairs({ "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "HEARTHSTONE_BOUND" }) do
+for _, event in ipairs({ "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "HEARTHSTONE_BOUND", "PLAYER_MONEY" }) do
     if not NS.eventAllowed(event) then poll = true end
 end
 -- The training list, not the talk (GOSSIP_SHOW): what it proves is in ForeverGuide_Train, kept as text.

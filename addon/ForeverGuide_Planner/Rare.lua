@@ -105,6 +105,52 @@ function M.rows(from, to, out)
     return out
 end
 
+-- The list as the window shows it: a training with nothing to train yet, one a later stop has taken over, or one the route
+-- has gone past, is not there (the next stop's training is the one that counts). Counted again at each call: nothing here
+-- keeps state.
+local function hidden(G, i, c)
+    return G.train[i] ~= nil and G.st[i] ~= "done" and G.tasks[i] ~= (L.current()) and (i < c or I.isPassed(i))
+end
+
+function M.listCount()
+    local G, c = ready()
+    if not G then return M.count() end
+    local n = 0
+    for i = 1, #G.tasks do
+        if not hidden(G, i, c) then n = n + 1 end
+    end
+    return n
+end
+
+-- Rows from..to of the shown list into out, as rows().
+function M.listRows(from, to, out)
+    local G, c = ready()
+    if not G then return M.rows(from, to, out) end
+    local k, i, n = 0, 0, #G.tasks
+    while k < to and i < n do
+        i = i + 1
+        if not hidden(G, i, c) then
+            k = k + 1
+            if k >= from then
+                local j = (k - from) * 3
+                out[j + 1], out[j + 2], out[j + 3] = M.row(i)
+            end
+        end
+    end
+    return out
+end
+
+-- The place of task i in the shown list.
+function M.listPlace(i)
+    local G, c = ready()
+    if not G or not i then return i end
+    local k = 0
+    for j = 1, math.min(i, #G.tasks) do
+        if not hidden(G, j, c) then k = k + 1 end
+    end
+    return k
+end
+
 -- Skipped -----------------------------------------------------------------------------------
 
 -- What was left behind, one row a quest (a step without quests is its own): { key, name, steps, task, guide = title

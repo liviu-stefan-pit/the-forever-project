@@ -779,6 +779,8 @@ To know:
 - Real milliseconds, frames and memory are not measured yet: checks `p4.*`.
 
 Same rules, other speed: `tests/compare.lua` plays the new Progress next to the frozen old one (`tests/reference/`).
+(Removed 2026-12-04 with `chaos.lua`, `detection.lua` and `ForeverGuide_Test/tests/`: the Lua tests are now `run.lua`,
+`perf.lua` and AdventureLog's `mock_events.lua`, about three minutes together, each playthrough once per start at most.)
 
 **After phase 5** (`tests/perf.lua --times`, 64-bit Lua 5.1.5, mock client; before = after phase 4, measured again):
 

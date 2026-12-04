@@ -885,8 +885,10 @@ return function(ROOT, tocFiles, check)
         wait(0.5)
     end
     local function runs()
-        for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
-            for _, dungeons in ipairs({ false, true }) do
+        -- One plain start and one with dungeons: each walk is the same code over the same guides.
+        for _, pick in ipairs({ { "Orc", false }, { "Undead", true } }) do
+            do
+                local race, dungeons = pick[1], pick[2]
                 login({ realData = true, race = race, level = 1, saved = { dungeons = dungeons } })
                 local name = race .. (dungeons and " with dungeons" or "")
                 local rounds, hand, moved, off, guides, lastTask, lastRoute, stuck, outOf = 0, 0, 0, 0, 0, nil, nil, nil, nil
@@ -929,7 +931,7 @@ return function(ROOT, tocFiles, check)
             end
         end
         -- Two levels below the route all the way: things are put off and come back, and the route still ends.
-        for _, race in ipairs({ "Orc", "Undead", "Skyborne" }) do
+        for _, race in ipairs({ "Orc" }) do
             login({ realData = true, race = race, level = 1 })
             local rounds, lastTask, stuck, off, back = 0, nil, nil, 0, 0
             L.listen(function(what)

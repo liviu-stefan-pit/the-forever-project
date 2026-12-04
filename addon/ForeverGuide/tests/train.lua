@@ -293,6 +293,48 @@ return function(X)
     toTrainer(nil, { trained = { level = "x", n = {}, next = 0 / 0 } })
     ok(at() ~= nil, "training: nonsense in the saved data")
     X.clean("training")
+    -- Hidden until it is due.
+    local function isTraining() return at() and at()[7][1] and at()[7][1][1] == "L" end
+    school()
+    begin({ level = 1 })
+    client()
+    take(1)
+    take(2)
+    wait(1)
+    ok(at() and at()[1] == "durotar-1-12:b", "due: at level 1 the training is passed over")
+    ok(X.L().listCount() == X.L().count() - 2, "due: and the list shows neither training")
+    W().level = 2
+    fire("PLAYER_LEVEL_UP", 2)
+    wait(1)
+    take(3)
+    ok(isTraining() and at()[1] == "durotar-1-12:c", "due: level 2: the next training is there")
+    ok(X.L().listCount() == X.L().count() - 1, "due: the list shows it, the one left behind stays hidden")
+    X.clean("due: level")
+    getMoney = GetMoney
+    money = 0
+    GetMoney = function() return money end
+    school()
+    begin({ level = 4 })
+    client()
+    take(1)
+    take(2)
+    wait(1)
+    ok(at() and at()[1] == "durotar-1-12:b", "due: no money: passed over")
+    money = 5
+    fire("PLAYER_MONEY")
+    wait(1)
+    take(3)
+    ok(isTraining() and at()[1] == "durotar-1-12:c", "due: some copper: the next training is there")
+    GetMoney = getMoney
+    X.clean("due: money")
+    school()
+    begin({ level = 3 }, { trained = { level = 2, next = 4, n = 1 } })
+    client()
+    take(1)
+    take(2)
+    wait(1)
+    ok(at() and at()[1] == "durotar-1-12:b", "due: after a visit, not before the level its list showed")
+    X.clean("due: after a visit")
     -- The reminder.
     toTrainer()
     visit()

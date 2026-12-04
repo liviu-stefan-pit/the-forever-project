@@ -1,6 +1,6 @@
 # ForeverGuide: the game tests
 
-<!-- Made from addon/ForeverGuide_Test/Script.lua: lua5.1 addon/ForeverGuide_Test/tests/script.lua --write -->
+<!-- Says in words what addon/ForeverGuide_Test/Script.lua drives in the game: change both together. -->
 
 **6 sessions, about 73 minutes** (12 more if you have the optional characters). You create **2 new characters**. Nothing has to be copied or
 photographed: a small window in the game shows these same steps, one at a time, and writes your answers to a file that Claude reads.

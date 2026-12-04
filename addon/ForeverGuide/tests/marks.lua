@@ -166,7 +166,9 @@ return function(X)
     for k = 10, 59 do plate("nameplate" .. k, 20) end
     ok(NS().Marks.made == 40 and count() == 40, "markers: forty at most")
 
-    -- The trainer.
+    -- The trainer: at level 2 (at 1 there is nothing to train yet).
+    W().level = 2
+    fire("PLAYER_LEVEL_UP", 2)
     W().log[1], W().done[1] = nil, true
     fire("QUEST_TURNED_IN", 1, 1, 1)
     fire("QUEST_REMOVED", 1)

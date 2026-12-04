@@ -270,7 +270,7 @@ function M.page(name)
         UI.open, UI.offset = name, 0
         if steps and L then
             local _, at = L.at()
-            UI.offset = (at or 1) - 4
+            UI.offset = (L.listPlace(at) or 1) - 4
         end
         anchor(f)
         f:Show()
@@ -278,10 +278,10 @@ function M.page(name)
     end
     name = UI.open
     local list = not steps and pages[name]() or nil
-    local n = list and #list or L and L.count() or 0
+    local n = list and #list or L and L.listCount() or 0
     UI.offset = math.max(0, math.min(UI.offset, n - ROWS))
     local to = math.min(ROWS, n - UI.offset)
-    local got = steps and to > 0 and L.rows(UI.offset + 1, UI.offset + to, {})
+    local got = steps and to > 0 and L.listRows(UI.offset + 1, UI.offset + to, {})
     if got and not got[to * 3 - 2] then to = 0 end -- the guide is being changed: drawn again when it is there
     -- The header: back to where the page came from, the title, how far down, and out.
     local up = PARENT[name]

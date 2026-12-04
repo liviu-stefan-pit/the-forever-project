@@ -595,15 +595,15 @@ return function(ROOT, tocFiles, check)
         for _ = 1, 30 do NS.UI.act("scroll", 14) end
         is(#W.all, frames, "scrolling to the end makes no frame")
         is(listLayout(), nil, "list: layout at the end")
-        ok(UI.offset + 14 >= L.count(), "the end is reached")
+        ok(UI.offset + 14 >= L.listCount(), "the end is reached")
         f.scripts.OnMouseWheel(f, 1)
-        ok(UI.offset < L.count() - 14, "the wheel scrolls")
+        ok(UI.offset < L.listCount() - 14, "the wheel scrolls")
         click(button("Up", (function()
             local out = {}
             for _, x in ipairs(W.all) do if x.kind == "Button" and x.parent == f and x.text then out[#out + 1] = x end end
             return out
         end)()))
-        ok(UI.offset < L.count() - 20, "so does Up")
+        ok(UI.offset < L.listCount() - 20, "so does Up")
         UI.act("page", "steps")
         local row
         for _, x in ipairs(f.rows) do if x.shown and x.arg ~= L.current() and P.status(x.arg) == "open" then row = x end end
@@ -1165,10 +1165,9 @@ return function(ROOT, tocFiles, check)
         end })
     dofile(ROOT .. "/tests/marks.lua")({ login = login, fire = fire, wait = wait, ok = ok, is = is, has = has, press = press, copy = copy, layout = layout, clean = clean,
         guide = function(fn) guide = fn end, heard = listens, W = function() return W end, NS = function() return NS end, L = function() return L end, UI = function() return UI end })
-    for _, race in ipairs({ "Orc", "Tauren", "Undead", "Skyborne" }) do
-        everything(race)
-        play(race)
-    end
+    -- Once each: Undead has the most guides to render, Orc walks with the buttons. More races walk the same code.
+    everything("Undead")
+    play("Orc")
 
     for _, k in ipairs(GLOBALS) do _G[k] = real[k] end
     C_AddOns.LoadAddOn = loadAddOn

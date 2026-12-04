@@ -6,7 +6,7 @@
 -- what is too hard, and leads back to what was skipped. The player may ask for the nearest of all of them (L.nearest) or pick one (L.go): then the order is free. It looks again when Progress changed or the player moved 8 yards (the
 -- arrow's tick, so it sleeps while the arrow is hidden), never on a timer, and makes no garbage when nothing changed.
 --
--- It does nothing before start(). For the UI: current(), count(), row(i), rows(from, to, out), behind(), catchup(), postponed(), talk(), last(), go(), skip(), stop(),
+-- It does nothing before start(). For the UI: current(), count(), row(i), rows(from, to, out), listCount(), listRows(), listPlace(i), behind(), catchup(), postponed(), talk(), last(), go(), skip(), stop(),
 -- tick(), undo(), listen(fn). What is rarely used is in Rare.lua, kept as text (NS.lazy).
 
 local NS = ForeverGuideNS
@@ -26,7 +26,7 @@ NS.PlannerRare = NS.lazy("plannerText", "Planner", 0)
 NS.PlannerTrip = NS.lazy("tripText", "Planner", 0)
 local names = { trip = "PlannerTrip" }
 for name in ("name ordered prepare hard returns nextBehind key isBehind leftOpen solve"):gmatch("%a+") do names[name] = "PlannerPlan" end
-for name in ("count row rows behind catchup postponed talk go skip stop tick undo command nearest"):gmatch("%a+") do names[name] = "PlannerRare" end
+for name in ("count row rows listCount listRows listPlace behind catchup postponed talk go skip stop tick undo command nearest"):gmatch("%a+") do names[name] = "PlannerRare" end
 local L = NS.cold("Planner", names)
 NS.Planner = L
 
