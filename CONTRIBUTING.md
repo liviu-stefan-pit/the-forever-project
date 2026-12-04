@@ -52,7 +52,12 @@ npm run xp:gate    # after npm run data
 npm run audit:breadcrumbs
 npm run audit:objectives
 npm run addon:data -- --data public/data --check
+npm run audit:frozen -- --base origin/main
 ```
+
+`npm run audit:frozen` fails when the change edits a route pack whose `pack.json` was already
+`"status": "play-tested"`. Those packs change only with new play data, in a commit that carries the trailer
+`Play-Data-Update: <pack id>`.
 
 `npm run xp:gate` walks one character per start (optional steps and other classes and races left out), so it runs every start through the XP simulator and fails if any pack
 now ends below the level the next pack starts at (with 0.5 slack), the 20–40 band ends below 39.5, or the

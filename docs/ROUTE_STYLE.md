@@ -73,6 +73,9 @@ Never send the player somewhere too early. Arriving in the Barrens at 10, for ex
 
 - **Keep a quest** when its XP per extra minute beats killing the mobs around you, or it opens a chain that does, gives
   a class spell, or costs no extra time.
+- **Play-tested packs are frozen.** A pack with `"status": "play-tested"` in its `pack.json` is never edited, unless
+  the user brings new play data and explicitly asks for that route to be updated. If another change would need it to
+  move, stop and ask; fit the untested route to the tested one instead.
 - **Play-tested beats data, data beats guides.** Steps that are `verified: true` from a playtest are not rewritten for
   style alone. Change a decision only when a guide agrees with our data, or our data has a hole the guide fills and
   the ids, levels and places exist in our quest data.
