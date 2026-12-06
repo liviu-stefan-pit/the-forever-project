@@ -237,8 +237,8 @@ do
     -- Over its 150 KB on a 64-bit Lua, which is what the game and CI have (plan §9): the ceiling only
     -- guards against it getting worse.
     -- 165 with the five guides of 40-50 (index 8.5 -> 12.2 KB); 169 with training (phase 11); 171 with the guides of
-    -- 50-60 (index 13.5 KB).
-    check(coreKB < 175, "core and index under 175 KB (budget 150)")
+    -- 50-60 (index 13.5 KB); 178 with the quest-tracker look, markers and following the player to the next guide.
+    check(coreKB < 182, "core and index under 182 KB (budget 150)")
     check(#index.data.order == 22 and index.data.quests == nil, "the index has no quest meta")
 end
 check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded with the core")
@@ -275,9 +275,12 @@ end
 -- 40 have about 100. Measured on a 64-bit Lua with them: 691 without the window, 798 with it, 828 during a decision, all
 -- at the end of 54-57 with 57-60 waiting as its builder. These ceilings only guard against it getting worse, until those
 -- guides are split (web/scripts/build-addon-data.ts names every guide of more than 210 tasks).
-local LIMIT = 810
-local DECIDE = 840 -- for the two seconds of a decision
-local PLAY = 700 -- arrow and planner included, without the window
+-- Raised 2026-12-06 to what main measures: the quest-tracker look, markers and training (239c5ab) went over first,
+-- then the next-guide follow and the class gear steps (research/gear/horde-gear-plan.md). Peaks with dungeons, at the
+-- end of 54-57 with 57-60 ahead: 728 without the window, 924 with it, 953 during a decision.
+local LIMIT = 935
+local DECIDE = 965 -- for the two seconds of a decision
+local PLAY = 735 -- arrow and planner included, without the window
 local active = {}
 local function play(onGuide, opts)
     login(opts)
@@ -425,8 +428,9 @@ for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
             check(addon.Progress.finished(), label .. " plays 1-60")
             -- A client that cannot load on demand has to keep the builders of every guide ahead: over the
             -- budget until they are used up (plan §9). These ceilings only guard against it getting worse.
-            -- (Measured on a 64-bit Lua: 1629 at the start of Zephras Isle, 1710 with the window.)
-            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1725 or 1645), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
+            -- (Measured on a 64-bit Lua: 1629 at the start of Zephras Isle, 1710 with the window; 1712 and 1847 at the
+            -- start of Tirisfal with dungeons on 2026-12-06.)
+            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1860 or 1725), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
             if not all then
                 check(decided > peak - 20 and decided < DECIDE, string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
             end
