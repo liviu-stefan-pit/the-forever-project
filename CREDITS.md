@@ -56,6 +56,10 @@ Licence rules for this repo:
 | allthings.how, WoW Forever flight paths | https://allthings.how/?p=349542 | No licence stated; facts only, no text copied | Comparison of flight point counts and direct flights | content/flight-paths/ |
 | wago.tools, WoW Forever client tables (TaxiNodes, TaxiPath, UiMap, UiMapAssignment; builds 1.60.1.71037 and 1.60.1.71139) | https://wago.tools/db2/TaxiNodes?build=1.60.1.71139 | Client data, facts only | Flight point ids, factions, positions, direct flights and fares | content/flight-paths/ |
 | QuestieDB, flight masters (Forever data, commit 5b857c2) | https://github.com/Questie/QuestieDB/tree/5b857c29e32c1f0a6bc095bde64f6c5c05dd86ff | GPL-3.0 terms per upstream LICENSE.md (no Questie name/logo) | Flight master NPC ids, names and positions | content/flight-paths/ |
+| outof.games, WoW: Forever database (items, NPC sell lists, quest rewards) | https://outof.games/realms/forever/ | Site terms (no licence stated); facts only (ids, levels, DPS, sell lists, reward choices), no text copied | Weapon, wand, ammo and potion advice; quest reward picks | research/gear/, research/routes/ (gear steps) |
+| Method.gg class leveling and itemization guides for WoW: Forever | https://www.method.gg/wow-forever/wow-forever-warrior-leveling-guide-and-talents | Facts checked by hand, no text copied | Weapon-first damage for warriors, druid form damage, shaman weapon choice, racial weapon skills removed | research/gear/horde-gear-plan.md, research/routes/ (gear steps) |
+| Warcraft Tavern, WoW: Forever weapon trainers | https://www.warcrafttavern.com/forever/guides/weapon-trainers/ | Site terms (no licence stated); facts only, flagged as check in game | Which weapon master trains which skill | research/gear/horde-gear-plan.md, research/routes/ (weapon-skill steps) |
+| Gemini deep research report "WoW: Forever Horde Solo Gearing" (supplied by the maintainer) | n/a (private PDF) | Leads only; every fact rechecked against the sources above, no text copied | Starting list of vendors, rewards and claims to check | research/gear/horde-gear-plan.md |
 <!-- sources:end -->
 
 ## AI assistance
