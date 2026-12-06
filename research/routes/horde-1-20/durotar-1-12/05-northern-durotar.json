@@ -202,9 +202,13 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
-   "verified": false,
+   "verified": true,
    "tips": [
     {
      "kind": "general",
@@ -340,13 +344,223 @@
    ]
   },
   {
+   "id": "durotar-1-12:126",
+   "tags": {
+    "label": "New in Forever"
+   },
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Orgrimmar, quick stop (level ~9.5). From the Razormane Grounds take the road north past Rezlak's camp to the gate (50.5, 13.5 on the Durotar map). No fights, about 6 minutes, and your weapon upgrade:"
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Doras (Valley of Strength, 45.1, 63.9): get the flight path."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Nazgrel (Grommash Hold, 32.3, 35.8): turn in The Admiral's Orders, if you have it. Our playtest warrior found no orders in Benedict's chest; without them, skip Grommash Hold."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Urtharo, the weapon merchant just inside the gate (47.6, 68.4): see the next step for your class, on your way out."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Leave the city quests (Thatog, Kor'geld, Kor'ghan, Thrall): they pay little for the walk, and Thrall's Hidden Enemies is now a Ragefire Chasm quest."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 45.12,
+      "y": 63.89,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "fp",
+     "label": "Get the flight path from Doras"
+    },
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 32.3,
+      "y": 35.75,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    },
+    {
+     "type": "turnin",
+     "questId": 831,
+     "label": "The Admiral's Orders"
+    }
+   ],
+   "conditions": [],
+   "sources": [
+    {
+     "url": "https://github.com/Questie/QuestieDB",
+     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
+    },
+    {
+     "url": "https://www.wowhead.com/classic/quest=831",
+     "label": "Wowhead quest 831 (The Admiral's Orders)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
+    }
+   ],
+   "verified": false,
+   "pins": [
+    {
+     "kind": "npc",
+     "npcId": 3310,
+     "name": "Doras",
+     "at": {
+      "mapId": 1454,
+      "zone": "Orgrimmar",
+      "x": 45.1,
+      "y": 63.9
+     },
+     "service": "flightPath",
+     "sources": [
+      {
+       "url": "https://www.wowhead.com/classic/npc=3310",
+       "label": "Wowhead Classic NPC 3310"
+      }
+     ],
+     "verified": true
+    }
+   ]
+  },
+  {
+   "id": "durotar-1-12:weapon-org-warrior",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Warrior: Urtharo (47.6, 68.4): buy a Tabar (two-handed axe, needs 9, 21-32 damage, 3.2 speed, 8.3 DPS), about twice what Durotar gives you. Train first and buy it with what's left; it is worth every copper. If the game says you can't use axes this big, Hanashi (Valley of Honor, 81.5, 19.6) trains Two-Handed Axes."
+      }
+     ]
+    },
+    {
+     "segments": [
+      {
+       "t": "Skip the Claymore and Giant Mace at 10: barely better, and they need a weapon skill you don't have."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 47.56,
+      "y": 68.38,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Warrior"
+   ],
+   "sources": [
+    {
+     "url": "https://outof.games/realms/forever/npc/3314-urtharo/",
+     "label": "WoW Forever NPC 3314 Urtharo (sell list)"
+    },
+    {
+     "url": "https://outof.games/realms/forever/item/1196-tabar/",
+     "label": "WoW Forever item 1196 Tabar"
+    },
+    {
+     "url": "https://www.method.gg/wow-forever/wow-forever-warrior-leveling-guide-and-talents",
+     "label": "Method: WoW Forever warrior leveling (weapon is 95-100% of warrior damage)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "durotar-1-12:weapon-org-shaman",
+   "tags": {},
+   "text": [
+    {
+     "segments": [
+      {
+       "t": "Shaman: Urtharo (47.6, 68.4): buy a Mace (one-handed, needs 9) for your weapon hand, after training."
+      }
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "type": "goto",
+     "at": {
+      "mapId": 1454,
+      "x": 47.56,
+      "y": 68.38,
+      "zone": "Orgrimmar",
+      "exact": true
+     }
+    }
+   ],
+   "conditions": [],
+   "classes": [
+    "Shaman"
+   ],
+   "sources": [
+    {
+     "url": "https://outof.games/realms/forever/npc/3314-urtharo/",
+     "label": "WoW Forever NPC 3314 Urtharo (sell list)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
+    }
+   ],
+   "verified": false
+  },
+  {
    "id": "durotar-1-12:111",
    "tags": {},
    "text": [
     {
      "segments": [
       {
-       "t": "North to Rezlak's camp (46.4, 22.9): accept Winds in the Desert."
+       "t": "Back out of the gate and south to Rezlak's camp (46.4, 22.9): accept Winds in the Desert."
       }
      ]
     }
@@ -441,9 +655,13 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
-   "verified": false,
+   "verified": true,
    "pins": [
     {
      "kind": "mobArea",
@@ -523,9 +741,13 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
-   "verified": false
+   "verified": true
   },
   {
    "id": "durotar-1-12:116",
@@ -543,7 +765,7 @@
     {
      "segments": [
       {
-       "t": "Securing the Lines: kill 12 Dustwind Savages (9-10) and 8 Dustwind Storm Witches (10-11). Savages first: they put you at 10 before most of the Witches."
+       "t": "Securing the Lines: kill 12 Dustwind Savages (9-10) and 8 Dustwind Storm Witches (10-11). Savages first, and don't start on the Witches below 10: they cast, so close in fast and fight them one at a time."
       }
      ]
     },
@@ -644,9 +866,13 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
-   "verified": false,
+   "verified": true,
    "pins": [
     {
      "kind": "mobArea",
@@ -762,9 +988,13 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
-   "verified": false
+   "verified": true
   },
   {
    "id": "durotar-1-12:121",
@@ -789,7 +1019,7 @@
     {
      "segments": [
       {
-       "t": "Stormy Potential: 5 Charged Thunder Lizard Organs from the Thunder Lizards (9-10, 39-40, 26-31) and Lightning Hides (10-11, 39-44, 23-25)."
+       "t": "Stormy Potential: 5 Charged Thunder Lizard Organs from the Thunder Lizards (9-10, 39-40, 26-31) and Lightning Hides (10-11, 39-44, 23-25). They walk in pairs and herds: pull one from the edge, never into the middle of a herd."
       }
      ]
     }
@@ -843,9 +1073,13 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
-   "verified": false,
+   "verified": true,
    "pins": [
     {
      "kind": "mobArea",
@@ -920,7 +1154,7 @@
     {
      "segments": [
       {
-       "t": "Back east over the ridge, Fizzle's camp: Dark Storms: Fizzle Darkstorm (level 12, 42.1, 26.7) for Fizzle's Claw. The Burning Blade around him are 9-11: clear them first."
+       "t": "Back east over the ridge, Fizzle's camp: Dark Storms: Fizzle Darkstorm (level 12, 42.1, 26.7) for Fizzle's Claw. Go at 10.5 or more. Pull the Burning Blade around him (9-11) one at a time first, then Fizzle alone."
       }
      ]
     },
@@ -1009,9 +1243,13 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
-   "verified": false
+   "verified": true
   },
   {
    "id": "durotar-1-12:accept-96877",
@@ -1023,7 +1261,7 @@
     {
      "segments": [
       {
-       "t": "Optional elite (1,150 XP): Halikor (level 12 elite thunder lizard, 43.4, 23.8 or 40.7, 30.1) drops Halikor's Hoof: accept it from the item. It goes to Kamari in Orgrimmar. Skip him unless your class solos an elite above its level, or others are fighting him."
+       "t": "Optional, group only (1,150 XP): Halikor (level 12 elite thunder lizard, 43.4, 23.8 or 40.7, 30.1) drops Halikor's Hoof: accept it from the item. It goes to Kamari in Orgrimmar. Our playtest warrior needed two others for him: only if a group is already on him."
       }
      ]
     }
@@ -1058,6 +1296,10 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
    "verified": false
@@ -1106,9 +1348,13 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
-   "verified": false
+   "verified": true
   },
   {
    "id": "durotar-1-12:091",
@@ -1268,9 +1514,13 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
-   "verified": false
+   "verified": true
   },
   {
    "id": "durotar-1-12:class10-1505",
@@ -1314,9 +1564,13 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
-   "verified": false,
+   "verified": true,
    "classes": [
     "Warrior"
    ]
@@ -1704,7 +1958,7 @@
     {
      "segments": [
       {
-       "t": "Optional elite (1,100 XP and a hearth back here at the end): Orgnil Soulscar (52.2, 43.2): accept the last Threat from Below. Aggor the Young (level 11 elite sea giant) stands at 59.2, 17.6, right next to Margoz. Only if you out-level him or have help."
+       "t": "Optional elite (1,100 XP and a hearth back here at the end): Orgnil Soulscar (52.2, 43.2): accept the last Threat from Below. Aggor the Young (level 11 elite sea giant) stands at 59.2, 17.6, right next to Margoz. A level 12 warrior with a two-hander beat him alone in our playtest; lower, or without a weapon upgrade, skip it."
       }
      ]
     }
@@ -1739,6 +1993,10 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
    "verified": false

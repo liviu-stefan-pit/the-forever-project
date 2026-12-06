@@ -1,6 +1,6 @@
 # Durotar route: plan
 
-**Status: research pass, not play-tested yet** (first pass 2026-11-29, one-route pass 2026-11-30). Places and levels come from `content/questie-db` (tpf-db has no Durotar quests) and the XP sim. The two outside guides were used for order, level checks and skip lists only; what is adopted was checked against our quest data. The next Durotar playtest checks this, and its findings go in a new section at the end.
+**Status: play-tested 2026-12-06, Orc Warrior 1 → 12 (Jiji Crazy), then reworked for solo play (§8, §9).** The pack is frozen (`"status": "play-tested"`). 33 steps the Warrior played as written are `verified: true`; steps added, moved or reworded in the solo pass, and other classes' steps, are not. First pass 2026-11-29, one-route pass 2026-11-30. Places and levels come from `content/questie-db` (tpf-db has no Durotar quests yet) and the XP sim.
 
 ## 1. Why the order looks the way it does
 
@@ -79,6 +79,10 @@ Checked by hand with the single-class levels, because the audit skips item objec
 - Nothing else is open. Hearthstone is at Razor Hill; the Orgrimmar flight path is known, the Crossroads one isn't.
 - **Shaman, for the Barrens pack to decide:** Call of Fire 1522 (Searn Firewarder, Orgrimmar 38.0, 37.7) goes to Kranal Fiss (Barrens 56.0, 19.9), but 1525 sends you back to Telf Joolam in Durotar (38.6, 59.0). Not taken here.
 - `142` keeps its id and place (Ragefire Chasm pickup), and `126` is still Orgrimmar visit 1.
+- **Solo pass (2026-12-06):** Hidden Enemies (5726/5727) is no longer carried. With dungeons on, the Ragefire Chasm
+  pickups after `142` now hand it out to Orcs and Trolls too. `barrens-12-20` gets a class weapon check at Nargal
+  Deatheye on Crossroads stop 1 for anyone who arrives without the upgrade. The end (bridge, 12.25, Conscript and
+  Ak'Zeloth carried) did not move, so the Barrens arrival step is unchanged.
 
 ## 7. Please check in the playtest
 
@@ -92,3 +96,78 @@ Checked by hand with the single-class levels, because the audit skips item objec
 - The surf crawlers at 58.9, 28.3: tameable without fighting through the naga?
 - Five Lazy Peons close enough to the Den? Enough Makrura and Pygmy Surf Crawlers north of y 78? Matriarch at the egg nests (68.8, 71.8)?
 - Fizzle at ~10.4: fine for every class?
+
+Answered by playtest 1 (§8): 812/813, the city quests, Fizzle (done at 11-12, fine). Still open for the next run: the
+rest of this list.
+
+## 8. Playtest 1: Jiji Crazy, Orc Warrior 1 → 12 (2026-12-04 to 12-06)
+
+Source: AdventureLog SavedVariables of Jiji Crazy, 12 sessions, about 5 h 10 min active from the first quest to the
+Crossroads. The player left the route at Razor Hill stop 5: they took Conscript of the Horde to the Barrens at 11, did
+Orgrimmar from there, and came back for Skull Rock. They are now at the Crossroads at 12. Their verdict: "a nightmare".
+Quests above their level, elites or missing objectives they skipped, and no idea where to buy a weapon.
+
+| Finding | Evidence (played minutes) |
+|---|---|
+| **No weapon upgrade at any point.** One-hander and shield (Swords 57, Defense 55) until the Skull Rock reward at 12. Uhgar was never visited. At 12 the player spent 16 min around the Valley of Honor weapon vendors and trainers | 75-344, 344-360 |
+| Slow fights: 14-20 s per single mob at 7-12, 56-117 s for pulls of 3 or more | `fight_end` |
+| Yarrog's cave at 4-5: grouped up (one 56 s fight with 9 mobs) | 61-67 |
+| Echo Isles from 8.0: 35 minutes, troll packs, Zalazane +2 | 160-195 |
+| Drygulch harpies at 10: 25 minutes, grouped up | 225-250 |
+| Thunder Ridge: 6 lizards in one pull | 288 |
+| Halikor (elite 12): grouped, 1,150 XP. **Aggor (elite 11): soloed at 12 in 42 s**, 1,100 XP | 278, 324 |
+| **Hidden Enemies:** no Lieutenant's Insignia in 7 cultist kills; abandoned. The dungeons plan already treats the chain as a Ragefire Chasm quest | 307-373 |
+| **Kor'ghan:** the player stood on his spot (0.4 % away) and Finding the Antidote was never accepted | 363 |
+| **Migi:** never reached his spot behind Grommash Hold (closest 8 % away); Favorite Food abandoned | 305-373 |
+| **Yelmak's Medley:** 11 minutes waiting at one cattail spawn (71.5, 31.0) for the second cattail; 110 XP. Whuut's the Rush was never offered after | 349-361 |
+| City quests pay their flat QuestieDB value: Meal Appeal 105, Yelmak's Medley 105 (seen as 110) | `quest_turnin` |
+| Admiral's Orders (830): Benedict killed, the orders never looted or accepted | 99-114 |
+| Brakk offers Camping 101: Mining and Blacksmithing; both taken and abandoned | 84, 151, 210 |
+
+Real levels: Sen'jin 1 at 5.x, Razor Hill 1 at 6.x, Echo Isles from 8.0, Drygulch at 10, 12 at Misha (with Halikor,
+Aggor and the Barrens conscription done early). Close to the sim, but each hard spot cost 20-35 minutes alone.
+
+### What changed (solo pass)
+
+| Change | Why |
+|---|---|
+| **Weapon steps, one per class** (`weapon-*`): Warrior Large Axe (Uhgar, Razor Hill stop 1) then **Tabar** (Urtharo, Orgrimmar quick stop, sim 9.85); Rogue Stiletto then Jambiya; Shaman Mace; Hunter Hornwood Recurve Bow (Trayexir, Sen'jin) then Laminated Recurve Bow (Zendo'jian). Casters get none | §9. Warrior damage is almost all weapon; the Tabar (8.3 DPS) roughly doubles starter gear |
+| **Orgrimmar visit 1 (`126`) moved** to the start of the northern trip (after the Razormane Grounds, before Rezlak): flight path, Admiral's Orders if you have them, weapon | The upgrade is in hand before the harpies and lizards, where the run was slowest |
+| Level-10 class turn-ins (Hunter 6081, Orc Rogue 1859, Troll Priest 5654) and Kamari (96877) moved after visit 2 (`142`). Warlock 1506/1501 stay before Skull Rock, with the Orgrimmar walk in the text | They are accepted at Razor Hill stop 5, after the new visit 1 |
+| **Cut:** Meal Appeal → Favorite Food → Rocks to Rests (750 XP), Yelmak's Medley → Whuut's the Rush (905 XP), Finding the Antidote / Need for a Cure (980 XP, step `turnin-812` removed), Hidden Enemies 1-2 (1,365 XP) | Log above. The city chains also lose to grinding at 9-11 once the walk and the respawn wait are counted |
+| Gates and pull lines: Yarrog at 5 and Yarrog before his pet; **Echo Isles 8.5 gate** (xp action on `100`, sim 8.5 → isles at 8.78); trolls in threes; Witches at 10; lizards one at a time; Fizzle at 10.5 with his guards pulled first | Each was a 20-35 minute stall or a group in the log |
+| Halikor "group only", Aggor "level 12 with a two-hander, solo is fine" | Playtest |
+| "Leave it" lines: Camping 101 Mining/Blacksmithing (Brakk), Slaying the Beast (Neeru), the city quests (`126`) | Taken and abandoned in the log |
+| Skull Rock reward note (`reward-827`): the Steady Bastard Sword is a two-handed sword (7.6 DPS) that Orcs and Trolls can't use untrained | §9 |
+| Skull Rock top-off target: 1,300 XP short of 12 (was 1,500), followed by Margoz + Neeru 1,365 XP | The cut quests paid 2,345 XP after the cave |
+
+New sim levels (site sim, single pack): Razor Hill 1 7.02, Echo Isles 8.78, Sen'jin 3 9.42, Orgrimmar quick stop 9.85,
+Drygulch 10.35, Fizzle 10.79, Razor Hill 5 11.25, Skull Rock 11.27 → 11.85 after the top-off, visit 2 12.01, bridge
+12.25 (every class, `audit:classes`). `audit:spikes` 0 (the old Neeru false hit is gone with 5727).
+
+**Left over:** the Skull Rock top-off now asks for about 46 kills at most (rule 4 says ~40). Durotar has no solo quest
+left to close it. The optional Aggor (1,100 XP, soloed in the playtest) takes it to about 36. In the log the player
+was ahead of the sim by then, so the real number should be lower.
+
+## 9. Weapons for each class (WoW Forever data)
+
+Vendor stock from outof.games (Forever realm data); buy prices are not published there, so the steps say "after
+training". Starting weapon skills of the Orc Warrior (from the log): Two-Handed Axes, Axes, Swords.
+
+| Where | Vendor | Weapons that matter (needs, DPS) |
+|---|---|---|
+| Razor Hill | Uhgar, weaponsmith (52.0, 40.5) | Large Axe 2H axe (3, 4.3), Wooden Mallet 2H mace (4, 5.0), Stiletto dagger (3), Gladius sword (4), Tomahawk axe (4), Two-handed Sword (2, 3.6), Cudgel, Walking Stick |
+| Sen'jin | Trayexir (56.5, 73.1) | Uhgar's list plus Hornwood Recurve Bow (3), Laminated Recurve Bow (11) |
+| Orgrimmar | Urtharo (47.6, 68.4) | Tabar 2H axe (9, 8.3), Claymore 2H sword (10, 9.1), Giant Mace 2H mace (10, 9.0), Mace (9), Cutlass (10), Hatchet (11), Jambiya dagger (11) |
+| Orgrimmar | Zendo'jian (81.2, 18.7) | Tabar (9), Laminated Recurve Bow (11), Bearded Axe and Cleaver (15) |
+| Crossroads | Nargal Deatheye (51.2, 29.2) | Tabar (9), Claymore (10), Giant Mace (10), Feral Blade (8), Enamelled Broadsword (9), Cutlass (10), Mace (9), Jambiya (11) |
+| Quest rewards | Vile Familiars 792 (Primitive Hatchet/Club/Hand Blade/Walking Stick), Securing the Lines 835 (Harpy Wing Clipper, Hickory Shortbow, staff), Stormy Potential 97282, Skull Rock 827 (Steady Bastard Sword 2H sword 7.6 DPS, Jagged Dagger, Stinging Mace) | |
+| Crafting | Copper Battle Axe (Blacksmithing, needs 8, 9.0 DPS) | Not in the route: few Durotar players have Blacksmithing that high by 8 |
+
+Sources: [Uhgar](https://outof.games/realms/forever/npc/3163-uhgar/), [Trayexir](https://outof.games/realms/forever/npc/10369-trayexir/),
+[Urtharo](https://outof.games/realms/forever/npc/3314-urtharo/), [Zendo'jian](https://outof.games/realms/forever/npc/3409-zendojian/),
+[Nargal Deatheye](https://outof.games/realms/forever/npc/3479-nargal-deatheye/), [Tabar](https://outof.games/realms/forever/item/1196-tabar/),
+[Steady Bastard Sword](https://outof.games/realms/forever/item/4939-steady-bastard-sword/), quest rewards from
+[Wowhead Forever](https://www.wowhead.com/forever/quest=827/skull-rock), warrior damage from
+[Method](https://www.method.gg/wow-forever/wow-forever-warrior-leveling-guide-and-talents). Unchecked: weapon skills of
+Troll warriors and of the other classes at level 1, and buy prices.

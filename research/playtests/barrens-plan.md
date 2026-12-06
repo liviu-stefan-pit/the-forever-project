@@ -103,3 +103,16 @@ Rejected: The Guns of Northwatch and the escorts; Stonetalon at 18 (20-30's grou
 - Verog and Echeyakee: what makes them appear.
 - Where Chen's Empty Keg spawns, and Vrang: the data has him at 43.8, 12.2 and at 41.9, 11.3.
 - Hezrul at 17.15 and Serena at 18.25: soloable for every class?
+
+## 9. Solo pass from the Durotar playtest (2026-12-06)
+
+- **Weapon check on Crossroads stop 1**, for the Durotar and Mulgore starts, one step per class right after Sergra
+  (`weapon-xr-warrior`, `weapon-xr-rogue`, `weapon-xr-shaman`): Nargal Deatheye (51.2, 29.2) sells the Tabar, Jambiya
+  and Mace. The Durotar playtest warrior reached 12 without ever upgrading a weapon and fought slowly all the way; see
+  `durotar-plan.md` §8 and §9.
+- **Elite pass over segments 01-02:** nothing to change. `audit:spikes` reports 0. By hand: every elite there
+  (Flesheaters 18, Chol'aruk 20) already has a "leave it" line, and the named mobs (Kreenig 15, Baron Longshore 16) sit
+  behind +2 gates.
+- The arrival step `117` is unchanged: Durotar still ends at the bridge at 12.25 with Conscript of the Horde and
+  Ak'Zeloth. Hidden Enemies was never in its carry list.
+- Not checked yet: the rest of the pack for solo play. The playtest character is at the Crossroads and plays it next.

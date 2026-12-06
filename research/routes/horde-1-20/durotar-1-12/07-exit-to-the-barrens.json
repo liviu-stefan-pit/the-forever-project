@@ -4,64 +4,6 @@
  "title": "Exit to the Barrens",
  "steps": [
   {
-   "id": "durotar-1-12:turnin-812",
-   "tags": {},
-   "text": [
-    {
-     "segments": [
-      {
-       "t": "Out of Orgrimmar and south-west to Rhinag (by the river, 41.5, 18.6), level ~12. Take the west gate if it lets you out on the Durotar side of the river, otherwise the main gate:"
-      }
-     ]
-    },
-    {
-     "segments": [
-      {
-       "t": "Accept Need for a Cure and hand it in on the spot with the Venomtail Antidote in your bags (980 XP). Don't throw the antidote away before this."
-      }
-     ]
-    }
-   ],
-   "actions": [
-    {
-     "type": "goto",
-     "at": {
-      "mapId": 1411,
-      "x": 41.54,
-      "y": 18.6,
-      "zone": "Durotar",
-      "exact": true
-     }
-    },
-    {
-     "type": "accept",
-     "questId": 812,
-     "label": "Need for a Cure"
-    },
-    {
-     "type": "turnin",
-     "questId": 812,
-     "label": "Need for a Cure"
-    }
-   ],
-   "conditions": [],
-   "sources": [
-    {
-     "url": "https://github.com/Questie/QuestieDB",
-     "label": "QuestieDB (GPL-3.0) quests, NPC and object spawns"
-    },
-    {
-     "url": "https://www.wowhead.com/classic/quest=812",
-     "label": "Wowhead quest 812 (Need for a Cure)"
-    },
-    {
-     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
-     "label": "Durotar route plan (research pass, not play-tested yet)"
-    }
-   ],
-   "verified": false
-  },
-  {
    "id": "durotar-1-12:w2-99052-3",
    "tags": {
     "label": "New in Forever",
@@ -117,7 +59,7 @@
     {
      "segments": [
       {
-       "t": "To the Barrens, level 12 at least, 13 is better. From Rhinag walk south along the river (36.5, 22 to 35, 39) and cross the bridge at 34.5, 42.5 to Far Watch Post."
+       "t": "To the Barrens, level 12 at least, 13 is better. Out of Orgrimmar by the main gate, west to the river (36.5, 22), then south along it (35, 39) and over the bridge at 34.5, 42.5 to Far Watch Post."
       }
      ]
     },
@@ -222,9 +164,13 @@
     {
      "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
      "label": "Durotar route plan 2026-11-29 (research pass, not play-tested yet)"
+    },
+    {
+     "url": "https://github.com/liviu-stefan-pit/the-forever-project/blob/main/research/playtests/durotar-plan.md",
+     "label": "Playtest 2026-12-06 (Orc Warrior 1-12, AdventureLog)"
     }
    ],
-   "verified": false,
+   "verified": true,
    "classes": [
     "Warrior"
    ]
