@@ -90,3 +90,14 @@ Class-set quests (An Earnest Proposition, 60, dungeons) are cut too.
 Every Forever quest; that Timbermaw Hold lets you through to Moonglade; that Brerufa takes you while Hostile and the burrow opens after the first quest; the Velician and Crow Effigy places; everything "marked on your map" (kittens, pond, cauldrons, bonfires,
 mage tower, sentinel stones, the incense, the wisps: no coordinates in our data); that only one of Lifted by Legacy and Wake Memories is needed; Prey and Predator's kill count; Stolen Life's drop rate and whether only the elite wailers drop it; the Reanimator at 58.5;
 the Summit cultists solo; that hearthstones are free again by the Summit; the harpy feathers and amulets dropping side by side.
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `horde-40-60-09-wrapup:reward-92609-hunter` (~58.3, Hunter)
+- `horde-40-60-09-wrapup:reward-93615-fist` (~58.5, Rogue, Shaman)
+- `horde-40-60-09-wrapup:reward-95107-staff` (~58.1, Mage, Priest, Warlock, Druid, Shaman)
+- `horde-40-60-09-wrapup:reward-95107-hunter` (~58.1, Hunter)
+- `horde-40-60-09-wrapup:reward-92533-polearm` (~59.3, Warrior, Paladin, Hunter)
+- `horde-40-60-09-wrapup:reward-92533-staff` (~59.3, Mage, Priest, Warlock, Druid, Shaman)

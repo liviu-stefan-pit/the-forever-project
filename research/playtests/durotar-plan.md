@@ -171,3 +171,15 @@ Sources: [Uhgar](https://outof.games/realms/forever/npc/3163-uhgar/), [Trayexir]
 [Wowhead Forever](https://www.wowhead.com/forever/quest=827/skull-rock), warrior damage from
 [Method](https://www.method.gg/wow-forever/wow-forever-warrior-leveling-guide-and-talents). Unchecked: weapon skills of
 Troll warriors and of the other classes at level 1, and buy prices.
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `durotar-1-12:weapon-rh-paladin` (~7.0, Paladin)
+- `durotar-1-12:weapon-rh-staff` (~7.0, Druid, Shaman, Mage, Priest, Warlock)
+- `durotar-1-12:reward-835-staff` (~10.6, Druid, Shaman, Mage, Priest, Warlock)
+- `durotar-1-12:reward-835-hunter` (~10.6, Hunter)
+- `durotar-1-12:reward-835-melee` (~10.6, Warrior, Paladin, Rogue)
+- `durotar-1-12:weapon-org2-staff` (~12.0, Druid, Shaman, Mage, Priest, Warlock)
+- `durotar-1-12:weapon-org2-paladin` (~12.0, Paladin)

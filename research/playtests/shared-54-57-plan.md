@@ -85,3 +85,9 @@ Monstrous Plaguebats and Frenzied Plaguehounds 56–58 at 55.3, Cauldron Lord So
 
 Every Forever quest; whether the shrouding potion gets you through the gorge at 56; the crate's timer and whether the flight breaks it; whether Nathanos gives 6042 without 5961; the three wrecks and the
 workstations (no coordinates in our data); the shrubbery counting for both quests; the right Musty Tome in Andorhal; drop rates of Toxic Horror Droplets, the yeti horns and the chimaera fur; Radley's and Durgen's guards.
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `horde-40-60-08-hyjal-to-60:reward-5238-rogue` (~56.3, Rogue, Warrior)

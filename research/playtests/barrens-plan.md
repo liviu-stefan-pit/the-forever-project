@@ -116,3 +116,26 @@ Rejected: The Guns of Northwatch and the escorts; Stonetalon at 18 (20-30's grou
 - The arrival step `117` is unchanged: Durotar still ends at the bridge at 12.25 with Conscript of the Horde and
   Ak'Zeloth. Hidden Enemies was never in its carry list.
 - Not checked yet: the rest of the pack for solo play. The playtest character is at the Crossroads and plays it next.
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `barrens-12-20:behind-12-melee` (~12.3, Warrior, Paladin)
+- `barrens-12-20:behind-12-staff` (~12.3, Druid, Shaman)
+- `barrens-12-20:behind-12-rogue` (~12.3, Rogue)
+- `barrens-12-20:behind-12-hunter` (~12.3, Hunter)
+- `barrens-12-20:weapon-ratchet-melee` (~13.3, Warrior, Paladin)
+- `barrens-12-20:potions-ratchet` (~13.3, everyone)
+- `barrens-12-20:reward-855-melee` (~15.2, Warrior, Paladin, Shaman, Druid)
+- `barrens-12-20:reward-855-hunter` (~15.2, Hunter)
+- `barrens-12-20:weapon-xr16-hunter` (~16.2, Hunter)
+- `barrens-12-20:wand-detour-casters` (~16.2, Mage, Priest, Warlock)
+- `barrens-12-20:weapon-ratchet16-melee` (~16.3, Warrior, Paladin)
+- `barrens-12-20:weapon-ratchet16-staff` (~16.3, Druid, Shaman)
+- `barrens-12-20:weapon-ratchet16-rogue` (~16.3, Rogue)
+- `barrens-12-20:reward-902-shield` (~19.3, Shaman, Paladin)
+- `barrens-12-20:reward-876-axe` (~19.4, Warrior, Hunter, Shaman)
+- `barrens-12-20:reward-876-rogue` (~19.4, Rogue)
+- `barrens-12-20:reward-876-paladin` (~19.4, Paladin)
+- `barrens-12-20:reward-913-staff` (~19.8, Druid, Shaman, Mage, Priest, Warlock)

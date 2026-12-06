@@ -94,3 +94,19 @@ Before → after: integrity errors 336 → 252, failing XP gates 36 → 24 of 73
 How the Burning Gem works; what Jinar'Zillen wants for the fish; the mob counts of Hate the Hatefury; whether Lashtail Raptors count for
 both quests; Zimmix and the shipments (who stands around them); the Grimy Key's footlocker; Rackmore keys' drop rates; the jungle road at 33;
 Tokal's grog; all Forever quests (93225, 93680, 94873, 97265, 97328, 97329, 97453, 97539, 92519, 79229–79242).
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `horde-20-40-04-needles:reward-1153-melee` (~30.4, Warrior, Paladin)
+- `horde-20-40-05-desolace:behind-30-melee` (~30.6, Warrior, Paladin)
+- `horde-20-40-05-desolace:behind-30-staff` (~30.6, Druid, Shaman)
+- `horde-20-40-05-desolace:behind-30-rogue` (~30.6, Rogue)
+- `horde-20-40-05-desolace:behind-30-hunter` (~30.6, Hunter)
+- `horde-20-40-05-desolace:behind-30-casters` (~30.6, Mage, Priest, Warlock)
+- `horde-20-40-05-desolace:reward-97265-rogue` (~32.6, Rogue)
+- `horde-20-40-05-desolace:reward-6161-casters` (~32.9, Mage, Priest, Warlock)
+- `horde-20-40-05-desolace:weapon-gromgol-rogue` (~34.9, Rogue)
+- `horde-20-40-05-desolace:weapon-gromgol-melee` (~34.9, Warrior, Paladin, Druid, Shaman)
+- `horde-20-40-05-desolace:ammo-gromgol-hunter` (~34.9, Hunter)

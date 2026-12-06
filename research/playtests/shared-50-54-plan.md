@@ -88,3 +88,15 @@ Put them back when 08 is rebuilt if they fit. **Moved from 08 and 09 to here:** 
 
 Every Forever quest; the chain order in Ursolan; whether Furze's panacea works as written; Sanath Lim-yo's teleport; the spot of the Scarlet command tent (from memory of Classic, not in our data);
 whether the Deadwood kills are enough for Unfriendly; drop rates of Some Rune, the wand, the Firewater Recipe and Blood Amber; the way between Eldarath and Kim'jael; the tunnel fork in Timbermaw Hold.
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `horde-40-60-05-ungoro-felwood:reward-4301-melee` (~50.6, Warrior, Shaman, Hunter)
+- `horde-40-60-06-plaguelands:behind-50-melee` (~50.6, Warrior, Paladin, Druid, Shaman)
+- `horde-40-60-06-plaguelands:behind-50-rogue` (~50.6, Rogue)
+- `horde-40-60-06-plaguelands:behind-50-ranged` (~50.6, Hunter, Mage, Priest, Warlock)
+- `horde-40-60-06-plaguelands:reward-91608-hunter` (~51.1, Hunter)
+- `horde-40-60-06-plaguelands:reward-86777-melee` (~51.8, Warrior, Paladin, Shaman, Druid)
+- `horde-40-60-07-hyjal-winterspring:reward-5060-hunter` (~53.8, Hunter)

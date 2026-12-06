@@ -76,3 +76,13 @@
 - Drop rates of Darksoul Shackles and Dalaran Pendants.
 - Are the Pyrewood villagers really elite in Forever? If not, 99 and 98298 (2,500 XP plus kills) belong in the route and would bring the exit near 15.5.
 - Sons of Arugal: where they roam now.
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `silverpine-11-15:weapon-sepulcher-hunter` (~14.5, Hunter)
+- `silverpine-11-15:wand-uc-casters` (~15.1, Mage, Priest, Warlock)
+- `silverpine-11-15:weapon-uc15-warrior` (~15.1, Warrior)
+- `silverpine-11-15:weapon-uc15-staff` (~15.1, Druid, Shaman)
+- `silverpine-11-15:weapon-uc15-rogue` (~15.1, Rogue)
