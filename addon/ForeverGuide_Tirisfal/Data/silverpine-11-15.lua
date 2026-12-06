@@ -6,6 +6,11 @@ NS.packs["silverpine-11-15"] = function()
   -- + all of them, ! not. classes = only these.
   local F = {
     {{"r:Undead"}},
+    {classes = {"Hunter"}},
+    {classes = {"Mage", "Priest", "Warlock"}},
+    {classes = {"Warrior"}},
+    {classes = {"Druid", "Shaman"}},
+    {classes = {"Rogue"}},
   }
   local D = {{1}, {3}, {5}, {2}, {2, 3}}
   local A = {{}} -- action lists of more than one task
@@ -76,6 +81,7 @@ NS.packs["silverpine-11-15"] = function()
       {"silverpine-11-15:035", 2, 1, 1421, 44.2, 39.8, {{"T", 424}, {"T", 481}, {"A", 482}}, "Dalar Dawnweaver (44.2, 39.8): turn in Arugal's Folly and Dalar's Analysis, accept Dalaran's Intentions. Leave the next Arugal's Folly: its shackles come from Pyrewood elites.", D[1], nil, 14.46},
       {"silverpine-11-15:035", 3, 1, 1421, 44, 40.9, {{"T", 482}, {"A", 479}}, "Allister: turn in Dalaran's Intentions, accept Ambermill Investigations. Leave Watching the Roads: its mobs are 18-20.", D[4], nil, 14.46},
       {"silverpine-11-15:035", 4, 1, 1421, 43.4, 40.9, {{"T", 439}, {"A", 440}}, "High Executor Hadrec (43.4, 40.9): turn in Rot Hide Clues, accept The Engraved Ring (carry it to Brill). Leave Rot Hide Ichor: Fenris Isle is 16-19.", nil, nil, 14.46},
+      {"silverpine-11-15:weapon-sepulcher-hunter", 1, 3, 1421, 45.01, 39.3, A[1], "Hunter, at 14: Nadia Vernon (45.0, 39.3), the bowyer here: buy a Fine Longbow (bow, needs 14, 7.4 DPS) and arrows.", nil, F[2], 14.46},
       {"silverpine-11-15:w2-479-2", 1, 3, 1421, 55.5, 58, A[1], "Ambermill Investigations: 8 Dalaran Pendants from Dalaran Protectors (14-15) and Mages (15-16). Work from the edge inwards: 54-57, 54-61, then 57-61, 61-64.", nil, nil, 14.85},
       {"silverpine-11-15:w2-479-2", 2, 2, 1421, 58.6, 62.5, {{"C", 479, 1}, {"X", 14, 11000}}, "Ambermill Investigations: 8 Dalaran Pendants from Dalaran Protectors (14-15) and Mages (15-16). Work from the edge inwards: 54-57, 54-61, then 57-61, 61-64.", nil, nil, 14.85},
       {"silverpine-11-15:016", 1, 3, nil, nil, nil, {{"S", "Sepulcher"}}, "Hearth to the Sepulcher.", nil, nil, 14.85},
@@ -92,6 +98,10 @@ NS.packs["silverpine-11-15"] = function()
       {"silverpine-11-15:accept-1358+dungeons:forever:ruins-of-lordaeron:accept:92421+Undead", 1, 1, 1458, 58.08, 89.51, {{"A", 92421}}, "[Forever] Accept Light's Justice `92421` from Morbin Lightbane (Undercity): Collect 25 Intact Limbs within The Ruins of Lordaeron for Morbin Lightbane in the Undercity.", nil, F[1]},
       {"silverpine-11-15:w2-451-3", 1, 1, nil, nil, nil, {{"L"}}, "Still in the Undercity: train your level 14 spells (and 12, if you skipped them), repair and sell. The Barrens have no class trainers until Orgrimmar or Thunder Bluff.", nil, nil, 15.14},
       {"silverpine-11-15:w2-451-3+dungeons:ragefire-chasm:accept:5725+Undead", 1, 1, 1458, 56.2, 92.2, {{"A", 5725}}, "Accept The Power to Destroy... from Varimathras in Undercity (level 9+, quest level 16). Bring Spells of Shadow and Incantations from the Nether out of Ragefire Chasm.", nil, F[1]},
+      {"silverpine-11-15:wand-uc-casters", 1, 3, 1458, 69.56, 26.94, A[1], "Mage, Priest and Warlock, after your spells: Zane Bradford (69.6, 26.9), in the Magic Quarter, sells the Smoldering Wand (wand, needs 15, 13.4 DPS). Buy it even if it takes most of your money: you shoot it between casts and to finish mobs without drinking, about 3 times your staff.", nil, F[3], 15.14},
+      {"silverpine-11-15:weapon-uc15-warrior", 1, 3, 1458, 61.15, 40.88, A[1], "Warrior: Louis Warren (61.2, 40.9) sells a Bearded Axe (two-handed axe, needs 15, 11.8 DPS) now, and the Espadon (12.6 DPS) at 16. Buy one if your weapon does under 10 DPS.", nil, F[4], 15.14},
+      {"silverpine-11-15:weapon-uc15-staff", 1, 3, 1458, 61.15, 40.88, A[1], "Druid and Shaman: Louis Warren (61.2, 40.9) sells a Gnarled Staff (staff, needs 15, 11.9 DPS).", nil, F[5], 15.14},
+      {"silverpine-11-15:weapon-uc15-rogue", 1, 3, 1458, 61.15, 40.88, A[1], "Rogue: Louis Warren (61.2, 40.9) sells a Poniard (dagger, needs 14, 8.5 DPS), the best dagger until 19.", nil, F[6], 15.14},
       {"silverpine-11-15:w2-440-2", 1, 1, 1420, 61.3, 50.8, {{"T", 440}}, "Walk out of the Undercity and north past the zeppelin tower to Brill, about a minute. Magistrate Sevren (61.3, 50.8): turn in The Engraved Ring. Leave Raleigh and the Undercity, it sends you back inside.", nil, nil, 15.18},
       {"silverpine-11-15:036", 1, 3, 1420, 60.74, 58.87, A[1], "Back to the zeppelin tower (Zapetta, 60.7, 58.9): take the zeppelin to Orgrimmar. Get the Orgrimmar flight path from Doras (45.1, 63.9) if you don't have it, then go on to the Crossroads.\nYou leave at about level 15.4. Carry Sample for Helbrim.", nil, nil, 15.18},
     },
