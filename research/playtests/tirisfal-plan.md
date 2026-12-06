@@ -116,3 +116,21 @@ Agreed and confirmed here: wait for level 10 before The Argent Emissary and clea
 - **Dungeon plan:** `w2-99156-3` keeps its id and place (after Balnir, before stop 5), now optional. The Wrath of Rath'mael (92422) needs it done.
 - **Dropped ids:** `120`, `089`, `w2-95314-1`, `w2-95314-3`, `w2-357-2`, `w2-357-3`, `w2-366-2`, `w2-411-2` (cut, or merged into the stop where the NPC is).
 - **Sim (shared code, not touched):** it should walk one race and class. It reads this pack's exit too high because of the class and optional steps.
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `tirisfal-1-12:weapon-brill-melee` (~6.1, Warrior, Paladin)
+- `tirisfal-1-12:weapon-brill-staff` (~6.1, Druid, Shaman, Mage, Priest, Warlock)
+- `tirisfal-1-12:weapon-brill-rogue` (~6.1, Rogue)
+- `tirisfal-1-12:potions-brill` (~6.1, everyone)
+- `tirisfal-1-12:weapon-angus-paladin` (~12.2, Paladin)
+- `tirisfal-1-12:reward-408-melee` (~12.5, Warrior, Paladin, Shaman)
+- `tirisfal-1-12:reward-408-staff` (~12.5, Druid, Hunter, Mage, Priest, Warlock)
+- `tirisfal-1-12:reward-372-rogue` (~12.5, Rogue)
+- `tirisfal-1-12:reward-98545-rogue` (~12.7, Rogue)
+- `tirisfal-1-12:reward-98545-hunter` (~12.7, Hunter, Warrior)
+- `tirisfal-1-12:weapon-uc-warrior` (~12.7, Warrior)
+- `tirisfal-1-12:weapon-uc-staff` (~12.7, Druid, Shaman)
+- `tirisfal-1-12:weapon-uc-hunter` (~12.7, Hunter)

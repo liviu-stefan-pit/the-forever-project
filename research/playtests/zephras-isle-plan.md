@@ -478,3 +478,16 @@ The three on 174 were hidden before only because the step was optional. Every re
 - Skyborne can take Welcome to Azeroth (95350, 680 XP, to Thrall) from Alaana at the landing. Not taken: Orgrimmar is off the line. A Barrens trip to Orgrimmar could pick it up only if it were accepted here.
 - **Outside this folder:** `web/src/lib/routeChains.ts` still describes the old hand-in as the end of the pack (comment text only). `web/scripts/level-spikes.ts` could skip friendly NPCs, which would clear all 8 lines.
 - `content/questie-db`: 92700 and 92646 have races 32. They should be 8589934770 (Horde).
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `zephras-isle:weapon-valanaar-melee` (~9.2, Warrior, Paladin)
+- `zephras-isle:weapon-valanaar-staff` (~9.2, Druid, Shaman, Mage, Priest, Warlock)
+- `zephras-isle:weapon-valanaar-rogue` (~9.2, Rogue)
+- `zephras-isle:reward-92703-melee` (~10.4, Warrior, Paladin, Shaman, Druid)
+- `zephras-isle:weapon-valanaar-hunter` (~12.5, Hunter)
+- `zephras-isle:reward-92880-staff` (~13.1, Druid, Shaman, Mage, Priest, Warlock, Hunter)
+- `zephras-isle:reward-92880-melee` (~13.1, Warrior, Paladin)
+- `zephras-isle:reward-92646-melee` (~13.8, Warrior, Paladin)

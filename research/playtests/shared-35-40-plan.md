@@ -90,3 +90,18 @@ packs as before (40-60-01, 03, 04, 05, 06, 07), not worse; 40-60-01 ends 42.0 in
 The way from the swamp into Riverglades; Duskwood and Deadwind on foot at 38; where Wendel's crate stands and whether the cave is fair at 35; the footlocker and the Theramore guards; whether Lost One
 kills of every kind count for Blood of My Blood; how Fetch 'n' Fletch and Stick 'Em work; whether G45-B4G is one fight; Chogg'Zac's walk near the book; whether Feathers for Fletching needs nothing before
 it; every Forever quest; the walk to Kargath through Loch Modan (next guide).
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `horde-20-40-06-stv-arathi:potions-brackenwall` (~35.9, everyone)
+- `horde-20-40-06-stv-arathi:reward-662-shield` (~37.7, Shaman, Paladin)
+- `horde-20-40-06-stv-arathi:reward-666-casters` (~37.7, Mage, Priest, Warlock)
+- `horde-20-40-07-swamp-riverglades:reward-96109-hunter` (~39.3, Hunter)
+- `horde-40-60-01-riverglades-stv:behind-40-melee` (~40.1, Warrior, Paladin)
+- `horde-40-60-01-riverglades-stv:behind-40-staff` (~40.1, Druid, Shaman)
+- `horde-40-60-01-riverglades-stv:behind-40-casters` (~40.1, Mage, Priest, Warlock)
+- `horde-40-60-01-riverglades-stv:behind-40-hunter` (~40.1, Hunter)
+- `horde-40-60-01-riverglades-stv:behind-40-rogue` (~40.1, Rogue)
+- `horde-40-60-01-riverglades-stv:weapon-kargath-rogue` (~40.2, Rogue)

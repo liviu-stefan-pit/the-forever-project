@@ -150,3 +150,28 @@ the flattest top-offs and lifts Ashenvale, Stonetalon 2 and Needles by a level, 
 clearly.** Hillsbrad's quests without elites and level 29–30 targets are 27k XP, not the 54k the old packs got out of it. The gap stays a lack of
 quests at 20–30. The block is on the side branch `claude/route-20-30-hillsbrad`, one commit on top of this one, so
 taking it is one merge: integrity 339 (359 before), 766 tests, 0 spikes, 04 ends at 30.56, no new gate failure in 1–30.
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `horde-20-40-01-barrens-a:behind-20-melee` (~20.2, Warrior, Paladin)
+- `horde-20-40-01-barrens-a:behind-20-staff` (~20.2, Druid, Shaman)
+- `horde-20-40-01-barrens-a:behind-20-rogue` (~20.2, Rogue)
+- `horde-20-40-01-barrens-a:behind-20-hunter` (~20.2, Hunter)
+- `horde-20-40-01-barrens-a:behind-20-casters` (~20.2, Mage, Priest, Warlock)
+- `horde-20-40-02-barrens-b:wand-org-casters` (~22.2, Mage, Priest, Warlock)
+- `horde-20-40-02-barrens-b:wskill-uc-swords` (~22.2, Warrior, Paladin, Rogue)
+- `horde-20-40-02-barrens-b:weapon-tm-melee` (~22.8, Warrior, Paladin)
+- `horde-20-40-02-barrens-b:weapon-tm-staff` (~22.8, Druid, Shaman)
+- `horde-20-40-02-barrens-b:weapon-tm-rogue` (~22.8, Rogue)
+- `horde-20-40-02-barrens-b:reward-98095-rogue` (~24.3, Rogue)
+- `horde-20-40-02-barrens-b:reward-98095-casters` (~24.3, Mage, Priest, Warlock)
+- `horde-20-40-02-barrens-b:reward-6544-staff` (~24.7, Mage, Priest, Warlock, Druid, Shaman)
+- `horde-20-40-02-barrens-b:reward-6544-rogue` (~24.7, Rogue, Warrior, Hunter)
+- `horde-20-40-01-barrens-a:reward-891-hunter` (~20.4, Hunter)
+- `horde-20-40-03-stonetalon-ashenvale-hillsbrad:reward-893-melee` (~27.6, Warrior, Paladin, Shaman, Druid)
+- `horde-20-40-03-stonetalon-ashenvale-hillsbrad:reward-873-casters` (~27.7, Mage, Priest, Warlock)
+- `horde-20-40-03-stonetalon-ashenvale-hillsbrad:reward-873-shaman` (~27.7, Shaman)
+- `horde-20-40-04-needles:reward-1197-hunter` (~28.7, Hunter)
+- `horde-20-40-04-needles:ammo-freewind-hunter` (~28.1, Hunter)

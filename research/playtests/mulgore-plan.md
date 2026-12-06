@@ -126,3 +126,22 @@ on 5724 / 5722) in `barrens-12-20`; errors stay at 308. `084` (Morin) moved to t
 - Carried by class: Shaman Call of Fire (2984 → Kranal Fiss), Warrior Veteran Uzzek (1505 → Uzzek at Far Watch; today
   only `durotar-1-12` turns it in), Druid Body and Heart (6002, Moonkin Stone on the way into the Barrens).
 - Nothing else is open. Ceasing Operations is optional and starts and ends with Morin.
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `mulgore-1-12:reward-757-melee` (~4.2, Warrior, Paladin)
+- `mulgore-1-12:reward-757-staff` (~4.2, Druid, Shaman, Hunter, Mage, Priest, Warlock)
+- `mulgore-1-12:reward-757-rogue` (~4.2, Rogue)
+- `mulgore-1-12:weapon-bh-warrior` (~5.4, Warrior, Paladin)
+- `mulgore-1-12:weapon-bh-staff` (~5.4, Druid, Shaman, Mage, Priest, Warlock)
+- `mulgore-1-12:weapon-bh-rogue` (~5.4, Rogue)
+- `mulgore-1-12:weapon-bh-hunter` (~5.4, Hunter)
+- `mulgore-1-12:weapon-tb-melee` (~10.8, Warrior, Paladin)
+- `mulgore-1-12:wskill-tb` (~10.8, Warrior, Paladin, Shaman, Druid, Hunter)
+- `mulgore-1-12:weapon-tb-hunter` (~10.8, Hunter)
+- `mulgore-1-12:weapon-tb2-staff` (~11.7, Druid, Shaman, Mage, Priest, Warlock)
+- `mulgore-1-12:weapon-tb2-rogue` (~11.7, Rogue)
+- `mulgore-1-12:reward-765-rogue` (~12.3, Rogue)
+- `mulgore-1-12:reward-765-melee` (~12.3, Warrior, Paladin, Shaman, Druid)

@@ -109,3 +109,15 @@ Before → after: integrity errors 252 → 112, warnings 132 → 129, failing XP
 Every Forever quest; the walk to Kargath; whether Chogg'Zac and Ombassa can be soloed at 43.5; where the Twilight miner of Digging for Answers stands; how Drive Them Back works; the
 boat's pier; whether one Hippogryph Egg is enough; the number of grog bottles; the road from Freewind Post into Feralas and from Tarren Mill into the Hinterlands;
 the plume's drop rate; whether Geologists respawn fast enough; the way through the Slag Pit to the Incendosaurs.
+
+## Gear steps (2026-12-06)
+
+Class-filtered weapon, wand, weapon-skill, reward, ammo and potion steps from `research/gear/horde-gear-plan.md`. All are `verified: false`: check on the next playtest that each vendor sells the item, the price, and that the pick is offered.
+
+- `horde-40-60-01-riverglades-stv:reward-1427-warrior` (~42.5, Warrior)
+- `horde-40-60-01-riverglades-stv:reward-1427-mace` (~42.5, Paladin, Shaman, Druid)
+- `horde-40-60-01-riverglades-stv:reward-1427-rogue` (~42.5, Rogue)
+- `horde-40-60-01-riverglades-stv:reward-600-casters` (~43.1, Mage, Priest, Warlock)
+- `horde-40-60-04-hinterlands-azshara:reward-3161-staff` (~47.8, Mage, Priest, Warlock, Druid, Shaman)
+- `horde-40-60-04-hinterlands-azshara:weapon-uc48-hunter` (~48.1, Hunter)
+- `horde-40-60-04-hinterlands-azshara:reward-2976-casters` (~48.1, Mage, Priest, Warlock)
