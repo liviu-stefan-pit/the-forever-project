@@ -5,6 +5,8 @@ NS.packs["horde-20-40-06-stv-arathi"] = function()
   -- Filters shared by tasks, actions (f) and text lines: OR of AND-groups; r: race, c: class, s: start zone,
   -- + all of them, ! not. classes = only these.
   local F = {
+    {classes = {"Shaman", "Paladin"}},
+    {classes = {"Mage", "Priest", "Warlock"}},
     {{"r:Orc"}, {"r:Tauren"}, {"r:Troll"}},
   }
   local D = {{1}, {1, 2}, {2}, {3}, {2, 3}, {4}}
@@ -118,6 +120,7 @@ NS.packs["horde-20-40-06-stv-arathi"] = function()
       {"horde-20-40:fp-11899", 3, 1, 1445, 36.53, 30.79, {{"T", 1321}, {"A", 1322}}, "Do'gol (36.5, 30.8): turn in The Black Shield. Accept The Black Shield.", D[3], nil, 35.88},
       {"horde-20-40:fp-11899", 4, 1, 1445, 35.21, 30.66, {{"A", 1201}}, "Nazeer Bloodpike (35.2, 30.7): accept Theramore Spies.", nil, nil, 35.88},
       {"horde-20-40:fp-11899", 5, 1, 1445, 35.15, 38.26, {{"A", 1177}}, "Mudcrush Durtfeet (south of the village, 35.1, 38.3): accept Hungry!.", nil, nil, 35.88},
+      {"horde-20-40-06-stv-arathi:potions-brackenwall", 1, 3, 1445, 36.5, 30.4, A[1], "Everyone: Balai Lok'Wein (36.5, 30.4) sells Healing Potions and the First Aid manuals for Heavy Silk and Mageweave Bandages. Bandages are the cheapest way to stop drinking between pulls.", nil, nil, 35.88},
       {"horde-20-40:complete-1201", 1, 2, 1445, 40.3, 26.2, {{"C", 1201}}, "Theramore Spies: 9 Theramore Infiltrators (35-36, stealthed) at 38-42, 22-35.", nil, nil, 36.03},
       {"horde-20-40:complete-1201", 2, 2, 1445, 52, 28, {{"C", 1322}}, "The Black Shield: 6 sacs from Darkfang Venomspitters (37-38) at 37-62, 15-38. Leave the Creepers (38-39) farther south.", nil, nil, 36.03},
       {"horde-20-40:complete-1201", 3, 1, 1445, 55.44, 25.92, {{"A", 1238}, {"X", 36, 2148}}, "Loose Dirt (at Swamp Eye Jarl's house, 55.4, 25.9): accept The Lost Report.", nil, nil, 36.03},
@@ -167,11 +170,13 @@ NS.packs["horde-20-40-06-stv-arathi"] = function()
       {"horde-20-40:complete-664", 2, 2, 1417, 22.1, 87.1, {{"C", 664}, {"X", 37, 44899}}, "Drowned Sorrows: 10 Daggerspine Raiders (38-39) and 3 Sorceresses (39-40; take the 39s).", nil, nil, 37.67},
       {"horde-20-40:complete-664", 3, 1, 1417, 34, 80.8, {{"T", 664}}, "Captain Steelgut (34.0, 80.8): turn in Drowned Sorrows.", D[3], nil, 37.67},
       {"horde-20-40:complete-664", 4, 1, 1417, 32.8, 81.48, {{"T", 662}}, "First Mate Nilzlix (32.8, 81.5): turn in Deep Sea Salvage.", D[1], nil, 37.67},
+      {"horde-20-40-06-stv-arathi:reward-662-shield", 1, 3, nil, nil, nil, A[1], "Deep Sea Salvage reward: the Black Water Hammer (one-handed mace, +7 Str, 22.2 DPS). Use it if you fight with one hand and a shield.", nil, F[1], 37.67},
       {"horde-20-40:turnin-665", 1, 1, 1417, 33.87, 80.55, {{"A", 665}}, "Professor Phizzlethorpe (33.9, 80.5): accept Sunken Treasure.", nil, nil, 37.67},
       {"horde-20-40:turnin-665", 2, 1, 1417, 33.86, 80.45, {{"T", 665}, {"A", 666}}, "Doctor Draxlegauge (33.9, 80.5): turn in Sunken Treasure. Accept Sunken Treasure.", D[1], nil, 37.67},
       {"horde-20-40:turnin-665", 3, 2, 1417, 22.8, 88.2, {{"C", 666}}, "Sunken Treasure: 10 Elven Gems on the sea floor, 20-25, 85-91. Use the goggles to find them.", D[3], nil, 37.67},
       {"horde-20-40:turnin-665", 4, 1, 1417, 33.86, 80.45, {{"T", 666}, {"A", 668}}, "Doctor Draxlegauge (33.9, 80.5): turn in Sunken Treasure. Accept Sunken Treasure.", D[5], nil, 37.67},
       {"horde-20-40:turnin-665", 5, 1, 1417, 32.28, 81.38, {{"T", 668}}, "Shakes O'Breen (32.3, 81.4): turn in Sunken Treasure. Leave the delivery to Booty Bay.", D[6], nil, 37.67},
+      {"horde-20-40-06-stv-arathi:reward-666-casters", 1, 3, nil, nil, nil, A[1], "If you did Sunken Treasure: Mage, Priest and Warlock, take the Gnomish Zapper (wand, +4 Sta, 32.7 DPS).", nil, F[2], 37.67},
       {"horde-20-40:turnin-678", 1, 1, 1417, 74.24, 33.92, {{"T", 678}, {"Y", "Tarren Mill"}}, "Run back. Town stop 16, Hammerfall (level ~37.7):\nDrum Fel (74.2, 33.9): turn in Call to Arms. Leave the next one and The Real Threat (elites).\nFly to Tarren Mill.", nil, nil, 37.71},
       {"horde-20-40:turnin-92434", 1, 1, 1424, 61.61, 20.87, {{"A", 92434}}, "Magus Wordeen Voidglare (61.6, 20.9): accept Blood in the Streets. The Image of Archmage Modera stands at the lake, Silverpine 68.6, 45.1.", nil, nil, 37.71},
       {"horde-20-40:turnin-92434", 2, 1, 1421, 68.6, 45.1, {{"T", 92434}}, "Image of Archmage Modera (Silverpine, 68.6, 45.1): turn in Blood in the Streets.", D[1], nil, 37.71},
@@ -192,7 +197,7 @@ NS.packs["horde-20-40-06-stv-arathi"] = function()
       {"horde-20-40:turnin-97884+dungeons:scarlet-monastery:turnin:1048", 1, 1, 1458, 56.2, 92.2, {{"T", 1048}}, "Turn in Into The Scarlet Monastery to Varimathras (Undercity). Reward choices include Sword of Omen, Prophetic Cane, Dragon's Blood Necklace"},
       {"horde-20-40:turnin-1276", 1, 3, 1458, 63.8, 49.5, A[1], "Repair, empty your bags and walk out to the zeppelin tower in Tirisfal.", nil, nil, 37.81},
       {"horde-20-40:turnin-1276+dungeons:forever:the-drowned-city:accept:96774", 1, 1, 1412, 32.5, 20.66, {{"A", 96774}}, "[Forever] Accept Ancient Gurubashi Idol `96774` from Mazu'kon (Mulgore): Recover an Ancient Gurubashi Idol from the Drowned City."},
-      {"horde-20-40:turnin-1276+dungeons:scarlet-monastery:turnin:1049", 1, 1, 1456, 34.4, 46.9, {{"T", 1049}}, "Turn in Compendium of the Fallen to Sage Truthseeker (Thunder Bluff). Reward choices include Vile Protector, Omega Orb, Forcestone Buckler", nil, F[1]},
+      {"horde-20-40:turnin-1276+dungeons:scarlet-monastery:turnin:1049", 1, 1, 1456, 34.4, 46.9, {{"T", 1049}}, "Turn in Compendium of the Fallen to Sage Truthseeker (Thunder Bluff). Reward choices include Vile Protector, Omega Orb, Forcestone Buckler", nil, F[3]},
       {"horde-20-40:forever-extras-dustwallow", 1, 3, 1434, 31.58, 29.13, A[1], "Zeppelin to Grom'gol.", nil, nil, 37.81},
       {"horde-20-40:forever-extras-dustwallow+dungeons:razorfen-downs:accept:97196", 1, 1, 1412, 34.56, 23, {{"A", 97196}}, "[Forever] Accept The Coldbringer's Eye `97196` from Sutara Plainstalker (Mulgore 34.6, 23.0, north of Bloodhoof near the Thunder Bluff lifts). Recover the eye from Razorfen Downs."},
       {"horde-20-40:forever-extras-dustwallow+prep:razorfen-downs", 1, 3, nil, nil, nil, A[1], "Prep for Razorfen Downs: repair and sell; set hearth to Innkeeper Byula, Camp Taurajo 45.58, 59.04. Use Innkeeper Norman in Undercity (67.74, 37.89) if chaining 6522/3341.. 5-player. Gong event spawns waves: tank stacks them on one corner. Undead casters silence. Burn idol-ritual adds on Extinguishing the Idol; the escort must survive. Run once; do not reset for Agamaggan blood or extra scourge. At most five dungeon entries/resets per hour."},
