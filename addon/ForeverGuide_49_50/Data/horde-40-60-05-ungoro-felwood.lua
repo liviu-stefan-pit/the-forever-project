@@ -4,7 +4,9 @@ local NS = ForeverGuideNS
 NS.packs["horde-40-60-05-ungoro-felwood"] = function()
   -- Filters shared by tasks, actions (f) and text lines: OR of AND-groups; r: race, c: class, s: start zone,
   -- + all of them, ! not. classes = only these.
-  local F = {}
+  local F = {
+    {classes = {"Warrior", "Shaman", "Hunter"}},
+  }
   local D = {{1}, {4}, {1, 2}, {3}, {5}, {6}, {7}, {7, 8}, {9}, {10}, {2}, {2, 3}, {1, 4}, {2, 5}, {3, 4}}
   local A = {{}} -- action lists of more than one task
   return {
@@ -197,6 +199,7 @@ NS.packs["horde-40-60-05-ungoro-felwood"] = function()
       {"h4060:un-goro-crater:t4289", 3, 1, 1449, 71.64, 75.96, {{"T", 4289}, {"A", 4301}}, "Torwa Pathfinder (71.6, 76.0): turn in The Apes of Un'Goro. Accept The Mighty U'cha.", D[3], nil, 50.57},
       {"h4060:un-goro-crater:t4289", 4, 2, 1449, 68.1, 12.6, {{"C", 4301}}, "The Mighty U'cha: he stands at 68.1, 12.6.", D[4], nil, 50.57},
       {"h4060:un-goro-crater:t4289", 5, 1, 1449, 71.64, 75.96, {{"T", 4301}}, "Torwa Pathfinder (71.6, 76.0): turn in The Mighty U'cha.", D[15], nil, 50.57},
+      {"horde-40-60-05-ungoro-felwood:reward-4301-melee", 1, 3, nil, nil, nil, A[1], "If you killed U'cha: take Beastslayer (two-handed axe, +36 attack power, 42.6 DPS), the best two-hander for a long while.", nil, F[1], 50.57},
       {"h4060:un-goro-crater:fly-919c13", 1, 3, 1449, 45.23, 5.83, {{"Y", "Gadgetzan"}}, "Gryfe (45.2, 5.8): fly to Gadgetzan.", nil, nil, 50.57},
       {"h4060:un-goro-crater:fly-919c13+prep:sunken-temple", 1, 3, nil, nil, nil, A[1], "Prep for Sunken Temple (Temple of Atal'Hakkar): repair and sell; set hearth to Stonard; bring food, water, healing potions, fire resist if you have it for dragonkin. Five-player. Run once at 53. Do not reset for a second Morphaz. At most five dungeon entries/resets per hour. Balcony troll ring must be cleared to unlock Jammal'an. Dungeon min 50 so runAt 53, cap 60."},
       {"h4060:un-goro-crater:t4504", 1, 1, 1446, 51.57, 26.76, {{"T", 4504}}, "Tran'rek (51.6, 26.8): turn in Super Sticky.", nil, nil, 50.61},

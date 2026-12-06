@@ -4,7 +4,15 @@ local NS = ForeverGuideNS
 NS.packs["horde-40-60-01-riverglades-stv"] = function()
   -- Filters shared by tasks, actions (f) and text lines: OR of AND-groups; r: race, c: class, s: start zone,
   -- + all of them, ! not. classes = only these.
-  local F = {}
+  local F = {
+    {classes = {"Warrior", "Paladin"}},
+    {classes = {"Druid", "Shaman"}},
+    {classes = {"Mage", "Priest", "Warlock"}},
+    {classes = {"Hunter"}},
+    {classes = {"Rogue"}},
+    {classes = {"Warrior"}},
+    {classes = {"Paladin", "Shaman", "Druid"}},
+  }
   local D = {{1}, {1, 2}, {2}, {3}}
   local A = {{}, {{"Y", "Grom'gol"}}, {{"L", "Hunter:1404:Kragg:1434:31.23:28.68", 1}}, {{"L", "Rogue:1411:Ian Strom:1434:26.82:77.15", 1}}, {{"L", "Hunter:987:Ogromm:1435:47.26:53.43;Shaman:986:Haromm:1435:48.19:57.94;Warlock:988:Kartosh:1435:48.65:55.64;Warrior:985:Malosh:1435:44.89:57.62", 1}}} -- action lists of more than one task
   return {
@@ -61,6 +69,11 @@ NS.packs["horde-40-60-01-riverglades-stv"] = function()
       {"horde-40-60-01-riverglades-stv:arrive", 1, 3, 1454, 75.23, 34.24, A[1], "You come from: Rog'mar, by the hearthstone to Grom'gol and the zeppelin to Orgrimmar, level ~40.\nGet there: Belgrom Rockmaul stands in the Valley of Honor in Orgrimmar. From him go out of the main gate and take the zeppelin to Tirisfal, then walk into Undercity.\nWith you: Armory of Sunnyglade for Mirelle Tremayne in Undercity, Neeka Bloodscar for Neeka in Kargath, and Dream Dust in the Swamp if you took it. Hearthstone at Grom'gol: leave it there. No flight path at Kargath yet.\nFirst: Belgrom Rockmaul (75.2, 34.2), then the zeppelin.", nil, nil, 40.12},
       {"horde-40-60-01-riverglades-stv:orgrimmar", 1, 1, 1454, 75.23, 34.24, {{"A", 2981}}, "Belgrom Rockmaul (75.2, 34.2): accept A Threat in Feralas. You carry it to Camp Mojache, two guides on. Take the zeppelin to Tirisfal and walk into Undercity.", nil, nil, 40.12},
       {"horde-40-60-01-riverglades-stv:orgrimmar", 2, 1, 1454, 75.23, 34.24, {{"L", "Hunter:3406:Xor'juul:1454:67.24:20.2;Mage:5883:Enyo:1454:38.78:85.67;Priest:6014:X'yera:1454:36.01:87.73;Rogue:3327:Gest:1454:42.69:51.48;Shaman:3344:Kardris Dreamseeker:1454:38.8:36.37;Warlock:3326:Zevrost:1454:48.47:45.43;Warrior:3353:Grezz Ragefist:1454:79.79:31.42", 1}}, "", nil, nil, 40.12},
+      {"horde-40-60-01-riverglades-stv:behind-40-melee", 1, 3, 1454, 82.29, 18.86, A[1], "Check at 40 (Orgrimmar): Warrior and Paladin, a two-hander under 27 DPS is behind. Galthuk (82.3, 18.9) sells the War Maul (two-handed mace, needs 40, 32.4 DPS), the Great Axe (31.2) and the Zweihander (33.6, needs 41).", nil, F[1], 40.12},
+      {"horde-40-60-01-riverglades-stv:behind-40-staff", 1, 3, 1454, 44.35, 48.11, A[1], "Check at 40 (Orgrimmar): Druid and Shaman, under 27 DPS is behind: Muragus (44.4, 48.1) sells the War Staff (staff, needs 40, 32.4 DPS).", nil, F[2], 40.12},
+      {"horde-40-60-01-riverglades-stv:behind-40-casters", 1, 3, 1454, 44.18, 48.44, A[1], "Check at 40 (Orgrimmar): Mage, Priest and Warlock, a wand under 29 DPS is behind: Katis (44.2, 48.4) sells the Pitchwood Wand (wand, needs 40, 34.7 DPS) (Blackbone, 35.3, at 41).", nil, F[3], 40.12},
+      {"horde-40-60-01-riverglades-stv:behind-40-hunter", 1, 3, nil, nil, nil, A[1], "Check at 40: Hunter, a bow or gun under 13 DPS is behind. Buy Jagged Arrows or Accurate Slugs, the next ammo tier, at any general goods vendor from here on. The Massive Longbow (needs 42, 22.0 DPS) is sold by Abigail Sawyer in the Undercity (54.7, 38.8) and Kuna Thunderhorn in Thunder Bluff.", nil, F[4], 40.12},
+      {"horde-40-60-01-riverglades-stv:behind-40-rogue", 1, 3, nil, nil, nil, A[1], "Check at 40: Rogue, a dagger under 20 DPS is behind. The Rondel (dagger, needs 39, 24.1 DPS) is at Sranda in Kargath, your next stop.", nil, F[5], 40.12},
       {"horde-40-60-01-riverglades-stv:undercity", 1, 1, 1458, 61.64, 28.95, {{"T", 97884}}, "Mirelle Tremayne (61.6, 28.9): turn in Armory of Sunnyglade.", nil, nil, 40.15},
       {"horde-40-60-01-riverglades-stv:undercity", 2, 1, 1458, 63.25, 48.56, {{"L", "Mage:4566:Kaelystia Hatebringer:1458:85.02:14.02;Paladin:260093:Garen Largo:1458:47.53:14.99;Priest:4608:Father Lazarus:1458:47.57:18.9;Rogue:4582:Carolyn Ward:1458:83.86:72.07;Warlock:4563:Kaal Soulreaper:1458:86.21:15.93;Warrior:4595:Baltus Fowler:1458:47.4:17.29", 1}}, "", nil, nil, 40.15},
       {"horde-40-60-01-riverglades-stv:undercity", 3, 3, 1458, 63.25, 48.56, {{"Y", "Hammerfall"}}, "Michael Garrett (63.3, 48.6): fly to Hammerfall.", nil, nil, 40.15},
@@ -70,6 +83,7 @@ NS.packs["horde-40-60-01-riverglades-stv"] = function()
       {"horde-20-40:fp-2861", 4, 1, 1418, 2.42, 46.06, {{"A", 2258}}, "Jarkal Mossmeld (2.4, 46.1): accept Badlands Reagent Run.", nil, nil, 40.17},
       {"horde-20-40:fp-2861", 5, 1, 1418, 25.95, 44.87, {{"A", 710}}, "Lotwil Veriatus (25.9, 44.9): accept Study of the Elements: Rock. He stands at the camp east of Kargath.", nil, nil, 40.17},
       {"horde-20-40:fp-2861", 6, 1, 1418, 42.39, 52.93, {{"A", 703}}, "Rigglefuzz (42.4, 52.9): accept Barbecued Buzzard Wings.", nil, nil, 40.17},
+      {"horde-40-60-01-riverglades-stv:weapon-kargath-rogue", 1, 3, 1418, 2.9, 47.3, A[1], "Rogue: Sranda (2.9, 47.3) sells the Rondel (dagger, needs 39, 24.1 DPS).", nil, F[5], 40.17},
       {"h4060:badlands:c710", 1, 2, 1418, 18.8, 43, {{"C", 710}, {"X", 40, 23543}}, "Study of the Elements: Rock, 10 Small Stone Shards from Lesser Rock Elementals (37-39). They also drop the Rock Elemental Shards for the Reagent Run. Leave at level 40.26 (about 40 kills on Lesser Rock Elementals, 37-39). Spawn points: 18. Quest drops count toward the kills; skip it if you are already there.", nil, nil, 40.29},
       {"h4060:badlands:c710", 2, 1, 1418, 25.95, 44.87, {{"T", 710}, {"A", 711}}, "Lotwil Veriatus (25.9, 44.9): turn in Study of the Elements: Rock. Accept Study of the Elements: Rock.", D[1], nil, 40.29},
       {"h4060:badlands:c1419", 1, 2, 1418, 25, 62, {{"C", 1419}}, "Coyote Thieves: 30 jawbones, and the 10 fangs for the Reagent Run, from Elder Crag Coyotes (38-40).", nil, nil, 40.51},
@@ -146,6 +160,9 @@ NS.packs["horde-40-60-01-riverglades-stv"] = function()
       {"h4060:swamp-of-sorrows:c1426", 1, 2, 1435, 86, 85, {{"C", 1426}}, "Threat From the Sea: 10 Marsh Murlocs (41-42) at 83-87, 81-94, 10 Inkspewers (42-43) and 10 Flesheaters (43-44) up the beach.", nil, nil, 42.55},
       {"h4060:swamp-of-sorrows:c1426", 2, 1, 1435, 83.76, 80.41, {{"T", 1426}, {"A", 1427}, {"X", 42, 51850}}, "Katar (83.8, 80.4): turn in Threat From the Sea. Accept Threat From the Sea. Leave at level 42.51 (about 40 kills on Inkspewers and Flesheaters, 42-43). Spawn points: 48. Quest drops count toward the kills; skip it if you are already there.", D[1], nil, 42.55},
       {"h4060:swamp-of-sorrows:c1426", 3, 1, 1435, 81.32, 80.97, {{"T", 1427}}, "Tok'Kar (81.3, 81.0): turn in Threat From the Sea.", D[3], nil, 42.55},
+      {"horde-40-60-01-riverglades-stv:reward-1427-warrior", 1, 3, nil, nil, nil, A[1], "Threat From the Sea reward: Warrior, take Tok'kar's Murloc Chopper (two-handed axe, +15 Str +6 Sta, 32.5 DPS).", nil, F[6], 42.55},
+      {"horde-40-60-01-riverglades-stv:reward-1427-mace", 1, 3, nil, nil, nil, A[1], "Threat From the Sea reward: Paladin, Shaman and Druid, take Tok'kar's Murloc Basher (two-handed mace, +18 Sta, 32.3 DPS) if your weapon does less.", nil, F[7], 42.55},
+      {"horde-40-60-01-riverglades-stv:reward-1427-rogue", 1, 3, nil, nil, nil, A[1], "Threat From the Sea reward: Rogue, take Tok'kar's Murloc Shanker (dagger, +6 Agi +3 Sta, 25.0 DPS).", nil, F[5], 42.55},
       {"h4060:swamp-of-sorrows:c1428", 1, 1, 1435, 83.76, 80.41, {{"A", 1428}}, "Katar (83.8, 80.4): accept Continued Threat.", nil, nil, 42.55},
       {"h4060:swamp-of-sorrows:c1428", 2, 2, 1435, 80, 65, {{"C", 1428}}, "Continued Threat: 10 Inkspewers, 10 Flesheaters and 10 Oracles, 61-95, 51-87.", D[1], nil, 42.55},
       {"h4060:swamp-of-sorrows:c1428", 3, 1, 1435, 83.76, 80.41, {{"T", 1428}}, "Katar (83.8, 80.4): turn in Continued Threat.", D[2], nil, 42.55},
@@ -164,6 +181,7 @@ NS.packs["horde-40-60-01-riverglades-stv"] = function()
       {"h4060:stranglethorn-vale:t609", 5, 3, 1434, 26.9, 77.2, A[1], "Gringer's dock has vendors all around: sell, repair and empty your bags.", nil, nil, 43.11},
       {"h4060:stranglethorn-vale:t609", 6, 1, 1434, 26.87, 77.1, A[4], "", nil, nil, 43.11},
       {"h4060:stranglethorn-vale:t609", 7, 3, 1434, 26.87, 77.1, A[2], "Gringer (26.9, 77.1): fly to Grom'gol.", nil, nil, 43.11},
+      {"horde-40-60-01-riverglades-stv:reward-600-casters", 1, 3, nil, nil, nil, A[1], "Venture Company Mining reward: Mage, Priest and Warlock, take the Goblin Igniter (wand, +4 Int +3 Spi, 32.8 DPS) if your wand does less.", nil, F[3], 43.11},
       {"h4060:stranglethorn-vale:t573", 1, 1, 1434, 32.12, 29.24, {{"T", 573}}, "Far Seer Mok'thardin (32.1, 29.2): turn in Mok'thardin's Enchantment.", nil, nil, 43.15},
       {"h4060:stranglethorn-vale:t573", 2, 1, 1434, 32.22, 27.6, {{"A", 586}}, "Bubbling Cauldron (32.2, 27.6): accept Speaking with Gan'zulah.", nil, nil, 43.15},
       {"h4060:stranglethorn-vale:t573", 3, 1, 1434, 32.22, 27.6, A[3], "", nil, nil, 43.15},

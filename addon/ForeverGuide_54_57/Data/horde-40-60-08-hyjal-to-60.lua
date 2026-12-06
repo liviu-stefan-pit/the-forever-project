@@ -4,7 +4,9 @@ local NS = ForeverGuideNS
 NS.packs["horde-40-60-08-hyjal-to-60"] = function()
   -- Filters shared by tasks, actions (f) and text lines: OR of AND-groups; r: race, c: class, s: start zone,
   -- + all of them, ! not. classes = only these.
-  local F = {}
+  local F = {
+    {classes = {"Rogue", "Warrior"}},
+  }
   local D = {{1}, {1, 2}, {2}, {2, 3}, {4}, {4, 5}, {1, 2, 3}, {3}, {1, 3}, {2, 3, 4}}
   local A = {{}} -- action lists of more than one task
   return {
@@ -156,6 +158,7 @@ NS.packs["horde-40-60-08-hyjal-to-60"] = function()
       {"horde-40-60-08-hyjal-to-60:bulwark-3", 2, 1, 1420, 83.04, 71.91, {{"T", 5236}}, "Shadow Priestess Vandis (83.0, 71.9): turn in Return to the Bulwark.", nil, nil, 56.27},
       {"horde-40-60-08-hyjal-to-60:bulwark-3", 3, 1, 1420, 83.13, 68.94, {{"A", 5238}}, "High Executor Derrington (83.1, 68.9): accept Mission Accomplished!.", D[3], nil, 56.27},
       {"horde-40-60-08-hyjal-to-60:bulwark-3", 4, 1, 1420, 83.13, 68.94, {{"T", 5238}}, "High Executor Derrington (83.1, 68.9): turn in Mission Accomplished!. Hearth to Everlook.", D[8], nil, 56.27},
+      {"horde-40-60-08-hyjal-to-60:reward-5238-rogue", 1, 3, nil, nil, nil, A[1], "Mission Accomplished! reward: Rogue, take the Intrepid Shortsword (sword, +11 Sta, 34.5 DPS). Warrior: take it for an off-hand only if you dual-wield.", nil, F[1], 56.27},
       {"h4060:winterspring:a92859", 1, 1, 1452, 60.88, 37.62, {{"A", 977}}, "Umi Rumplesnicker (60.9, 37.6): accept Are We There, Yeti?.", nil, nil, 56.27},
       {"h4060:winterspring:a92859", 2, 1, 1452, 60.75, 37.78, {{"A", 92859}}, "Evie Whirlbrew (60.8, 37.8): accept Shroud of the Winter Wilds.", nil, nil, 56.27},
       {"h4060:winterspring:c977", 1, 2, 1452, 69, 41, {{"C", 977}, {"X", 56, 64690}}, "Field trip 17, the Ice Thistle Hills (66-72, 38-45), level ~56.3:\nAre We There, Yeti?: 2 Pristine Yeti Horns from Ice Thistle Matriarchs (56-57) and Patriarchs (57-58), 66-72, 38-45. Leave at level 56.34 (about 40 kills on Ice Thistle Matriarchs, 56-57). Spawn points: 13. Quest drops count toward the kills; skip it if you are already there.", nil, nil, 56.34},
