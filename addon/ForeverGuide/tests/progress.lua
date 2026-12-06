@@ -85,7 +85,7 @@ return function(ROOT, tocFiles, check, widget, mode)
             [3] = { 1, 1, "Three", { 1 } },
             [4] = { 1, 1, "Four", nil, nil, { 5 } }, [5] = { 1, 1, "Five", nil, nil, { 4 } },
             [6] = { 1, 1, "Six", nil, nil, nil, 7 }, [7] = { 1, 1, "Seven" },
-            [20] = { 1, 1, "Twenty" },
+            [20] = { 1, 1, "Twenty" }, [21] = { 1, 1, "Twenty-one" }, [22] = { 1, 1, "Twenty-two" },
         }
     end
 
@@ -119,9 +119,9 @@ return function(ROOT, tocFiles, check, widget, mode)
                     return { title = "Other", steps = {}, tasks = { first }, quests = quests() }
                 end,
                 p2 = function()
-                    local last = t("z", 1, { { "A", 20 } })
-                    last[1] = "p2:z"
-                    return { title = "Two", steps = {}, tasks = { last }, quests = quests() }
+                    local list = W.tasks2 or { t("z", 1, { { "A", 20 } }) }
+                    for _, task in ipairs(list) do task[1] = task[1]:gsub("^p1:", "p2:") end
+                    return { title = "Two", steps = {}, tasks = list, quests = quests() }
                 end,
             }
             local commands = dofile(ROOT .. "/tests/modules.lua")(ROOT, { order = {} }).part
@@ -435,6 +435,38 @@ return function(ROOT, tocFiles, check, widget, mode)
     is(at(), "f.1", "one missed quest does not send the player back")
     login({ level = 12 })
     is(at(), "z.1", "a level above the pack starts in the next pack")
+
+    -- Gone on to the next guide (playtest, Durotar to the Crossroads): tasks left open pin the cursor, the abandoned
+    -- quest is offered again, but the player is at the next guide's level with its quests in the log. Only a client that
+    -- lists its quest log can tell.
+    local nextTasks = {
+        t("z", 1, { { "A", 20 } }), t("y", 1, { { "A", 21 }, { "A", 22 } }),
+        t("x", 1, { { "C", 20 } }), t("w", 1, { { "T", 20 }, { "T", 21 }, { "T", 22 } }),
+    }
+    if mode == "demand" then
+        login({ tasks2 = nextTasks })
+        accept(1)
+        accept(2)
+        abandon(1)
+        wait(61)
+        is(at(), "a.1", "next guide case: the abandoned quest is offered again")
+        W.level = 9
+        accept(20)
+        accept(21)
+        accept(22)
+        is(ForeverGuideCharDB.cursor.pack, "p1", "quests of the next guide below its level do not leave this one")
+        W.level = 10
+        fire("PLAYER_LEVEL_UP", 10)
+        wait(1)
+        is(ForeverGuideCharDB.cursor.pack, "p2", "at the next guide's level with its quests taken, the cursor goes there")
+        is(at(), "x.1", "and shows the first open task there")
+        relog()
+        is(at(), "x.1", "which stays after a relog")
+        login({ tasks2 = nextTasks, level = 10 })
+        accept(20)
+        accept(21)
+        is(ForeverGuideCharDB.cursor.pack, "p1", "two quests of the next guide are not enough")
+    end
 
     -- Filters ---------------------------------------------------------------------------------
     local function filtered()

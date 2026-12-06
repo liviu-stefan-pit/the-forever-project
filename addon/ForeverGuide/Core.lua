@@ -181,7 +181,7 @@ local function clean(db, char)
     for _, name in ipairs({ "joinedLevel", "startLevel", "reaccept" }) do only(char, name, "number") end
     for _, name in ipairs({ "start", "detected" }) do only(char, name, "string") end
     for _, name in ipairs({ "dungeons", "sure" }) do only(char, name, "boolean") end
-    for _, name in ipairs({ "cursor", "place", "ticks", "skipped", "postponed", "catchup", "abandoned", "flights", "declined", "tracker", "trained" }) do
+    for _, name in ipairs({ "cursor", "place", "ticks", "skipped", "postponed", "catchup", "abandoned", "flights", "declined", "tracker", "trained", "strange" }) do
         only(char, name, "table")
     end
     each(char.abandoned, quest)

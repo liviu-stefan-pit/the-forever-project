@@ -755,9 +755,45 @@ local function reacceptIndex()
     return i
 end
 
+-- The player plays the next guide already: at its level, having accepted quests this guide does not have while it was
+-- the active one (NS.char.strange), and with quests the next guide accepts taken (in the log or turned in). Open tasks
+-- here, skipped quests or a quest offered again do not keep them here then. Only then is the next guide opened to look:
+-- quests carried from an earlier guide (the 20-60 guides turn some in a guide later) never count, so playing the
+-- route never opens it early. A quest log that is not loaded yet says nothing.
+local AHEAD = 3
+local function strangers()
+    local s, n = NS.char.strange, 0
+    if type(s) ~= "table" or s.id ~= G.id then return 0 end
+    for q in pairs(s) do
+        if q ~= "id" and (doneBit(q) == 1 or logged(q)) then n = n + 1 end
+    end
+    return n
+end
+
+local function outrun(nextId)
+    local m = NS.data.packs[nextId]
+    if strangers() < AHEAD or not m or level() < floor(m[8] or m[2] or 99) then return false end
+    if not G.ahead then
+        G.ahead, previous = true, nil -- as preload does: the next guide stays when it is opened
+        keepOnly(nextId)
+    end
+    local g = need(nextId, "need")
+    if not g then return false end
+    local n = 0
+    for k, q in ipairs(g.quests) do
+        if floor(g.info[k] / 1024) % 1024 > 0 and not G.slot[q] and (doneBit(q) == 1 or logged(q)) then
+            n = n + 1
+            if n >= AHEAD then return true end
+        end
+    end
+    return false
+end
+
 local function advance()
     waiting = false
-    local again = reacceptIndex()
+    local nextId = Route.next(G.id)
+    local gone = nextId and outrun(nextId)
+    local again = not gone and reacceptIndex()
     if again then
         shown = again
         return
@@ -769,8 +805,12 @@ local function advance()
     local i
     c, i = scan(c)
     -- The next pack starts only when this one is really finished: blocked tasks alone
-    -- (c still inside the pack) could be a quest log that is not loaded yet.
-    local nextId = c > #G.tasks and Route.next(G.id)
+    -- (c still inside the pack) could be a quest log that is not loaded yet. Or when the player plays it already.
+    if gone then
+        NS.char.reaccept = nil
+        NS.msg("you have quests of " .. (NS.data.packs[nextId][1] or nextId) .. " already: the guide goes on there.")
+    end
+    nextId = (gone or c > #G.tasks) and nextId
     while nextId do
         local g, why = need(nextId, "need")
         if not g then
@@ -1057,6 +1097,15 @@ function P.questAccepted(q)
     pending[q] = nil
     turnedIn[q] = nil
     P.markQuest(q)
+    -- A quest this guide does not have, taken while it is the one played: see outrun.
+    if G and type(q) == "number" and not G.slot[q] then
+        local s = NS.char.strange
+        if type(s) ~= "table" or s.id ~= G.id then
+            s = { id = G.id }
+            NS.char.strange = s
+        end
+        s[q] = true
+    end
 end
 
 function P.markFlights() flightsDirty = true end
