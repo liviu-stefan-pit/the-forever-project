@@ -4,7 +4,9 @@ local NS = ForeverGuideNS
 NS.packs["horde-20-40-07-swamp-riverglades"] = function()
   -- Filters shared by tasks, actions (f) and text lines: OR of AND-groups; r: race, c: class, s: start zone,
   -- + all of them, ! not. classes = only these.
-  local F = {}
+  local F = {
+    {classes = {"Hunter"}},
+  }
   local D = {{1}, {3}, {3, 5}, {3, 4}, {5}, {2}, {1, 3}}
   local A = {{}} -- action lists of more than one task
   return {
@@ -94,6 +96,7 @@ NS.packs["horde-20-40-07-swamp-riverglades"] = function()
       {"horde-20-40:turnin-95062", 1, 1, 2548, 59.37, 45.6, {{"T", 95062}}, "Krom'rosh (59.4, 45.6): turn in Frazzlespark's Crate.", nil, nil, 39.26},
       {"horde-20-40:turnin-95062", 2, 1, 2548, 60.46, 47.86, {{"T", 96109}, {"A", 94532}}, "Neza Bloodsnout (60.5, 47.9): turn in A Hunter's Quiver. Accept Gnoll Infestation. Leave Snargl's Snout (elite).", nil, nil, 39.26},
       {"horde-20-40:turnin-95062", 3, 1, 2548, 59.92, 45.97, {{"A", 94535}}, "Kreza Darkthorn (59.9, 46.0): accept Bristle Hills Bandits.", D[6], nil, 39.26},
+      {"horde-20-40-07-swamp-riverglades:reward-96109-hunter", 1, 3, nil, nil, nil, A[1], "A Hunter's Quiver: equip the Matriarch Quiver (quiver, 14 slots, +13% ranged attack speed). It needs 35.", nil, F[1], 39.26},
       {"horde-20-40:complete-94483", 1, 2, 2548, 51.96, 57.91, {{"C", 95955}}, "Stick 'Em: use the spears on 10 Freshwater Crocolisks (38-39) in the river, 44-60, 37-79. Watch for Ghostmaw (elite 42).", nil, nil, 39.42},
       {"horde-20-40:complete-94483", 2, 2, 2548, 47.99, 67.42, {{"C", 94483}, {"X", 39, 35994}}, "Show Them How It's Done: 8 Farholde Priests and 12 Scouts (38-39) south of the river, 43-53, 64-74.", nil, nil, 39.42},
       {"h4060:riverglades:c94532", 1, 2, 2548, 23.9, 63.6, {{"C", 94532}}, "Gnoll Infestation: 8 Redridge Mystics and 8 Trappers (36-37), 6 Brutes (37-38).", nil, nil, 39.67},

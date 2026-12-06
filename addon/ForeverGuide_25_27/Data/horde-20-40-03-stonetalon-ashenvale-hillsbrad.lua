@@ -6,7 +6,9 @@ NS.packs["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = function()
   -- + all of them, ! not. classes = only these.
   local F = {
     {classes = {"Shaman"}},
+    {classes = {"Warrior", "Paladin", "Shaman", "Druid"}},
     {{"!r:Skyborne"}},
+    {classes = {"Mage", "Priest", "Warlock"}},
   }
   local D = {{1}, {1, 2}, {1, 3}, {2}, {3}}
   local A = {{}} -- action lists of more than one task
@@ -106,10 +108,13 @@ NS.packs["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = function()
       {"horde-20-40:turnin-893", 1, 3, nil, nil, nil, {{"S", "Camp Taurajo"}}, "Hearth to Camp Taurajo. Town stop 5 (level ~27.5):", nil, nil, 27.6},
       {"horde-20-40:turnin-893", 2, 1, 1413, 45.1, 57.68, {{"T", 893}, {"A", 1153}}, "Tatternack Steelforge (45.1, 57.7): turn in Weapons of Choice. Accept A New Ore Sample.", nil, nil, 27.6},
       {"horde-20-40:turnin-893", 3, 1, 1413, 44.55, 59.26, {{"T", 879}, {"A", 906}, {"Y", "Ratchet"}}, "Mangletooth (44.6, 59.3): turn in Betrayal from Within. Accept Betrayal from Within.", nil, nil, 27.6},
-      {"horde-20-40:turnin-874", 1, 1, 1413, 65.84, 43.86, {{"T", 874}, {"A", 873}}, "Mahren Skyseer (south-east of Ratchet, 65.8, 43.9): turn in Mahren Skyseer. Accept Isha Awak.", nil, F[2], 27.69},
-      {"horde-20-40:turnin-874", 2, 3, 1413, 65.49, 47.18, A[1], "Isha Awak (27) swims off the coast: 65.5, 47.2, 64.1, 50.9 or 63.6, 53.9. Pull it to the beach and loot the heart.", nil, F[2], 27.69},
-      {"horde-20-40:turnin-874", 3, 2, 1413, 63.55, 53.94, {{"C", 873}}, "Isha Awak (27) swims off the coast: 65.5, 47.2, 64.1, 50.9 or 63.6, 53.9. Pull it to the beach and loot the heart.", D[1], F[2], 27.69},
-      {"horde-20-40:turnin-874", 4, 1, 1413, 65.84, 43.86, {{"T", 873}}, "Mahren Skyseer (same place, 65.8, 43.9): turn in Isha Awak.", D[3], F[2], 27.69},
+      {"horde-20-40-03-stonetalon-ashenvale-hillsbrad:reward-893-melee", 1, 3, nil, nil, nil, A[1], "Weapons of Choice reward: take the Demolition Hammer (two-handed mace, +9 Str, 17.6 DPS), the best two-hander before 30.", nil, F[2], 27.6},
+      {"horde-20-40:turnin-874", 1, 1, 1413, 65.84, 43.86, {{"T", 874}, {"A", 873}}, "Mahren Skyseer (south-east of Ratchet, 65.8, 43.9): turn in Mahren Skyseer. Accept Isha Awak.", nil, F[3], 27.69},
+      {"horde-20-40:turnin-874", 2, 3, 1413, 65.49, 47.18, A[1], "Isha Awak (27) swims off the coast: 65.5, 47.2, 64.1, 50.9 or 63.6, 53.9. Pull it to the beach and loot the heart.", nil, F[3], 27.69},
+      {"horde-20-40:turnin-874", 3, 2, 1413, 63.55, 53.94, {{"C", 873}}, "Isha Awak (27) swims off the coast: 65.5, 47.2, 64.1, 50.9 or 63.6, 53.9. Pull it to the beach and loot the heart.", D[1], F[3], 27.69},
+      {"horde-20-40:turnin-874", 4, 1, 1413, 65.84, 43.86, {{"T", 873}}, "Mahren Skyseer (same place, 65.8, 43.9): turn in Isha Awak.", D[3], F[3], 27.69},
+      {"horde-20-40-03-stonetalon-ashenvale-hillsbrad:reward-873-casters", 1, 3, nil, nil, nil, A[1], "Isha Awak reward: Mage, Priest and Warlock, take the Branding Rod (wand, +2 Int, 21.6 DPS).", nil, F[4], 27.69},
+      {"horde-20-40-03-stonetalon-ashenvale-hillsbrad:reward-873-shaman", 1, 3, nil, nil, nil, A[1], "Isha Awak reward: Shaman, take the Ward of the Vale (shield, +1 Int +5 Spi) if you fight with a shield.", nil, F[1], 27.69},
       {"horde-20-40:turnin-220", 1, 1, 1413, 65.83, 43.78, {{"T", 220}, {"A", 63}}, "Islen Waterseer (next to Mahren, 65.8, 43.8): turn in Call of Water. Accept Call of Water.", nil, F[1], 27.69},
       {"horde-20-40:complete-63", 1, 2, 1421, 38.78, 44.26, {{"C", 63}}, "Corrupt Minor Manifestation of Water (22, 38.8, 44.3): loot the Corrupt Manifestation's Bracers for Call of Water.", nil, F[1], 27.69},
       {"horde-20-40:complete-63", 2, 1, 1421, 38.26, 44.56, {{"T", 63}, {"A", 100}}, "Brazier of Everfount (38.3, 44.6): turn in Call of Water and accept the next one.", D[1], F[1], 27.69},

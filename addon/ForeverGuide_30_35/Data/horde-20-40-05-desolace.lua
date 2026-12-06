@@ -4,7 +4,14 @@ local NS = ForeverGuideNS
 NS.packs["horde-20-40-05-desolace"] = function()
   -- Filters shared by tasks, actions (f) and text lines: OR of AND-groups; r: race, c: class, s: start zone,
   -- + all of them, ! not. classes = only these.
-  local F = {}
+  local F = {
+    {classes = {"Warrior", "Paladin"}},
+    {classes = {"Druid", "Shaman"}},
+    {classes = {"Rogue"}},
+    {classes = {"Hunter"}},
+    {classes = {"Mage", "Priest", "Warlock"}},
+    {classes = {"Warrior", "Paladin", "Druid", "Shaman"}},
+  }
   local D = {{2}, {3}, {1}, {1, 2}}
   local A = {{}, {{"L", "Hunter:3406:Xor'juul:1454:67.24:20.2;Mage:5882:Pephredo:1454:38.35:85.56;Priest:6018:Ur'kyo:1454:35.59:87.82;Rogue:3327:Gest:1454:42.69:51.48;Shaman:3403:Sian'tsu:1454:37.84:36.45;Warlock:3324:Grol'dar:1454:47.98:45.93;Warrior:3353:Grezz Ragefist:1454:79.79:31.42", 1}}} -- action lists of more than one task
   return {
@@ -77,6 +84,11 @@ NS.packs["horde-20-40-05-desolace"] = function()
       {"horde-20-40:accept-1431", 2, 1, 1454, 51.3, 45.9, {{"A", 1431}}, "Craven Drok (51.3, 45.9): accept Alliance Relations.", nil, nil, 30.57},
       {"horde-20-40:accept-1431", 3, 1, 1454, 22.56, 52.63, A[2], "", nil, nil, 30.57},
       {"horde-20-40:accept-1431", 4, 1, 1454, 22.56, 52.63, {{"T", 1431}, {"A", 1432}, {"Y", "Tirisfal Glades"}}, "Keldran (Cleft of Shadow, 22.6, 52.6): turn in Alliance Relations. Accept Alliance Relations. You carry it to Desolace later.", D[1], nil, 30.57},
+      {"horde-20-40-05-desolace:behind-30-melee", 1, 3, 1454, 82.29, 18.86, A[1], "Check at 30 (Orgrimmar): Warrior and Paladin, a two-hander under 18 DPS is behind. Galthuk (82.3, 18.9) in the Valley of Honor sells the War Hammer (two-handed mace, needs 30, 22.3 DPS), Bullova (22.4) and the Flamberge (23.1, needs 31).", nil, F[1], 30.57},
+      {"horde-20-40-05-desolace:behind-30-staff", 1, 3, 1454, 44.35, 48.11, A[1], "Check at 30 (Orgrimmar): Druid and Shaman, under 18 DPS is behind: Muragus (44.4, 48.1) sells the Battle Staff (staff, needs 31, 22.9 DPS).", nil, F[2], 30.57},
+      {"horde-20-40-05-desolace:behind-30-rogue", 1, 3, nil, nil, nil, A[1], "Check at 30: Rogue, a dagger under 14 DPS is behind. Orgrimmar has no dagger at this level: the Main Gauche (dagger, needs 29, 16.6 DPS) and Daring Dirk are at Vharr in Grom'gol, and the Dagger of Deals comes in Desolace at about 33.", nil, F[3], 30.57},
+      {"horde-20-40-05-desolace:behind-30-hunter", 1, 3, 1454, 52.15, 62.13, A[1], "Check at 30 (Orgrimmar): Hunter, under 11 DPS is behind: Kaja (52.1, 62.1) sells the BKP 42 \"Ultra\" (gun, needs 31, 13.8 DPS) gun (at 31) and Solid Shot.", nil, F[4], 30.57},
+      {"horde-20-40-05-desolace:behind-30-casters", 1, 3, 1454, 44.18, 48.44, A[1], "Check at 30 (Orgrimmar): Mage, Priest and Warlock, a wand under 20 DPS is behind: Katis (44.2, 48.4) sells the Combustible Wand (wand, needs 29, 25.9 DPS) and Pestilent Wand (27.0). Captain Rackmore's Tiller (29.7) comes free in Desolace at about 33.", nil, F[5], 30.57},
       {"horde-20-40-05-desolace:undercity", 1, 1, 1458, 63.25, 48.56, {{"L", "Mage:4566:Kaelystia Hatebringer:1458:85.02:14.02;Paladin:260093:Garen Largo:1458:47.53:14.99;Priest:4608:Father Lazarus:1458:47.57:18.9;Rogue:4582:Carolyn Ward:1458:83.86:72.07;Warlock:4563:Kaal Soulreaper:1458:86.21:15.93;Warrior:4595:Baltus Fowler:1458:47.4:17.29", 1}}, "", nil, nil, 30.57},
       {"horde-20-40-05-desolace:undercity", 2, 3, 1458, 63.25, 48.56, {{"Y", "Tarren Mill"}}, "Fly to Tarren Mill from Michael Garrett (63.3, 48.6).", nil, nil, 30.57},
       {"horde-20-40:accept-544", 1, 1, 1424, 61.6, 20.85, {{"A", 544}, {"A", 93680}}, "Magus Wordeen Voidglare (61.6, 20.9): accept Prison Break In, Key to the City.", nil, nil, 30.57},
@@ -148,12 +160,14 @@ NS.packs["horde-20-40-05-desolace"] = function()
       {"horde-20-40:turnin-97265", 1, 1, 1443, 25.32, 67.05, {{"T", 97265}}, "Aka'rai (25.3, 67.0): turn in Hate the Hatefury.", nil, nil, 32.59},
       {"horde-20-40:turnin-97265", 2, 1, 1443, 23.32, 72.87, {{"A", 6143}}, "Drulzegar Skraghook (23.3, 72.9): accept Other Fish to Fry.", nil, nil, 32.59},
       {"horde-20-40:turnin-97265", 3, 2, 1443, 22.45, 73.12, {{"C", 5386}}, "Jinar'Zillen (22.4, 73.1): ask for the Bloodbelly Fish (Catch of the Day). If he wants something first, the fish can wait for your next stop here.", nil, nil, 32.59},
+      {"horde-20-40-05-desolace:reward-97265-rogue", 1, 3, nil, nil, nil, A[1], "Hate the Hatefury reward: Rogue, the Dagger of Deals (dagger, +4 Agi +3 Sta, 16.9 DPS) is yours.", nil, F[3], 32.59},
       {"horde-20-40:complete-6142", 1, 2, 1443, 25.4, 47.8, {{"C", 6142}}, "Field trip 9, the beach from 25, 48 north to 35, 28, level ~32.6:\nClam Bait: 10 pieces of meat from the Giant Softshell Clams in the shallows, from 24.6, 44.1 to 34, 27. Enraged Reef Crawlers (30-32) drop it too.\nClaim Rackmore's Treasure!, silver key: Drysnap Crawlers (33-34) on the beach at 31-35, 28-36.", nil, nil, 32.59},
       {"horde-20-40:complete-6143", 1, 3, 1443, 36.5, 23, A[1], "Other Fish to Fry: 7 Slitherblade Naga (32-33) at 35-39, 20-28 and 5 Sorceresses (32-33) at 31-36, 17-29. The golden key for Rackmore's chest drops from all of them.", nil, nil, 32.8},
       {"horde-20-40:complete-6143", 2, 2, 1443, 32, 18.5, {{"C", 6143}, {"C", 6161}}, "Other Fish to Fry: 7 Slitherblade Naga (32-33) at 35-39, 20-28 and 5 Sorceresses (32-33) at 31-36, 17-29. The golden key for Rackmore's chest drops from all of them.", nil, nil, 32.8},
       {"horde-20-40:complete-6143", 3, 2, 1443, 32.97, 22.12, {{"C", 1482}, {"X", 32, 43600}}, "The Corrupter: one Oracle Crystal from a Slitherblade Oracle (34-35, at 33, 22, then 31.6, 15.6).", nil, nil, 32.8},
       {"horde-20-40:turnin-6161", 1, 1, 1443, 30, 8.71, {{"T", 6161}}, "Rackmore's Chest (on the isle, 30.0, 8.7): turn in Claim Rackmore's Treasure!.", nil, nil, 32.9},
       {"horde-20-40:turnin-6161", 2, 1, 1443, 38.88, 27.16, {{"T", 5741}}, "Azore Aldamort (Ethel Rethor, on the way back, 38.9, 27.2): turn in Sceptre of Light. Skip his Book of the Ancients (the naga lord is 38).", nil, nil, 32.9},
+      {"horde-20-40-05-desolace:reward-6161-casters", 1, 3, nil, nil, nil, A[1], "Rackmore's treasure: Mage, Priest and Warlock, equip Captain Rackmore's Tiller (wand, +3 Spi, 29.7 DPS) if your wand does less.", nil, F[5], 32.9},
       {"horde-20-40:turnin-6143", 1, 1, 1443, 22.64, 71.97, {{"T", 6142}}, "Mai'Lahii (22.6, 72.0): turn in Clam Bait.", nil, nil, 33},
       {"horde-20-40:turnin-6143", 2, 1, 1443, 23.32, 72.87, {{"T", 6143}}, "Drulzegar Skraghook (23.3, 72.9): turn in Other Fish to Fry.", nil, nil, 33},
       {"horde-20-40:turnin-1482", 1, 1, 1443, 52.25, 53.44, {{"T", 1482}, {"A", 1484}}, "Maurin Bonesplitter (52.2, 53.4): turn in The Corrupter. Accept The Corrupter.", nil, nil, 33.09},
@@ -213,6 +227,9 @@ NS.packs["horde-20-40-05-desolace"] = function()
       {"horde-20-40:turnin-569", 3, 1, 1434, 32.7, 29.23, {{"T", 97453}, {"Y", "Booty Bay"}}, "Nerrist (32.7, 29.2): turn in Weed Whacked.", nil, nil, 34.87},
       {"horde-20-40:turnin-569+dungeons:forever:the-drowned-city:accept:95775", 1, 1, 1434, 32.27, 27.71, {{"A", 95775}}, "[Forever] Accept The Drowned City `95775` from Kin'weelay (Grom'gol, Stranglethorn Vale): rub the tablets inside the Drowned City. Requires Locating the Lost City (95770)."},
       {"horde-20-40:turnin-569+dungeons:forever:the-drowned-city:accept:95776", 1, 1, 1434, 32.17, 28.9, {{"A", 95776}}, "[Forever] Accept The Only Good Brinescale... `95776` from Commander Aggro'gosh (Grom'gol): slay Var'Taka in the Drowned City. Requires 95770 and Enemies in the Water (95773)."},
+      {"horde-20-40-05-desolace:weapon-gromgol-rogue", 1, 3, 1434, 32.4, 28, A[1], "Rogue: Vharr (32.4, 28.0) sells the Daring Dirk (dagger, green, +5 Agi, needs 29, 17.5 DPS) and the Main Gauche (16.6). Buy one if your dagger does less.", nil, F[3], 34.87},
+      {"horde-20-40-05-desolace:weapon-gromgol-melee", 1, 3, 1434, 32.4, 28, A[1], "Warrior, Paladin, Druid and Shaman who skipped Orgrimmar's check at 30: Vharr (32.4, 28.0) sells the War Hammer, Bullova, Flamberge and Battle Staff (all about 22-23 DPS).", nil, F[6], 34.87},
+      {"horde-20-40-05-desolace:ammo-gromgol-hunter", 1, 3, 1434, 31.6, 28, A[1], "Hunter: Uthok (31.6, 28.0) sells Razor Arrows and Solid Shot; Jagged Arrows and Accurate Slugs from 40.", nil, F[4], 34.87},
       {"horde-20-40:turnin-605", 1, 1, 1434, 27.12, 77.21, {{"T", 605}}, "Crank Fizzlebub (27.1, 77.2): turn in Singing Blue Shards.", nil, nil, 35.05},
       {"horde-20-40:turnin-605", 2, 1, 1434, 27, 77.13, {{"T", 189}, {"T", 213}}, "Kebok (27.0, 77.1): turn in Bloodscalp Ears, Hostile Takeover.", nil, nil, 35.05},
       {"horde-20-40:turnin-605", 3, 1, 1434, 26.95, 77.21, {{"T", 201}}, "Krazek (26.9, 77.2): turn in Investigate the Camp.", nil, nil, 35.05},
