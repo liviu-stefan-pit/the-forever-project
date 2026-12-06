@@ -19,15 +19,15 @@ D.packs = {
   ["horde-20-40-05-desolace"] = {"Desolace, Stranglethorn & Arathi", 30, 35, "horde-20-40-06-stv-arathi", 157, "30_35", 35.05, 30.56},
   ["horde-20-40-06-stv-arathi"] = {"Stranglethorn, Dustwallow & Arathi", 35, 38, "horde-20-40-07-swamp-riverglades", 126, "35_38", 37.81, 35.05},
   ["horde-20-40-07-swamp-riverglades"] = {"Swamp of Sorrows & Riverglades", 38, 40, "horde-40-60-01-riverglades-stv", 70, "38_40", 40.12, 37.81},
-  ["horde-40-60-01-riverglades-stv"] = {"Badlands, Stranglethorn & Swamp of Sorrows", 40, 43, "horde-40-60-02-riverglades-arathi", 118, "40_43", 43.49, 40.12},
+  ["horde-40-60-01-riverglades-stv"] = {"Badlands, Stranglethorn & Swamp of Sorrows", 40, 43, "horde-40-60-02-riverglades-arathi", 128, "40_43", 43.49, 40.12},
   ["horde-40-60-02-riverglades-arathi"] = {"Riverglades, second half", 43, 45, "horde-40-60-03-tanaris-feralas", 108, "43_45", 44.99, 43.49},
   ["horde-40-60-03-tanaris-feralas"] = {"Tanaris, Dustwallow & Feralas", 45, 47, "horde-40-60-04-hinterlands-azshara", 113, "45_47", 47.21, 44.99},
-  ["horde-40-60-04-hinterlands-azshara"] = {"Tanaris again & the Hinterlands", 47, 49, "horde-40-60-05-ungoro-felwood", 83, "47_49", 48.78, 47.21},
-  ["horde-40-60-05-ungoro-felwood"] = {"Searing Gorge & Un'Goro", 49, 50, "horde-40-60-06-plaguelands", 126, "49_50", 50.63, 48.78},
-  ["horde-40-60-06-plaguelands"] = {"Azshara", 50, 52, "horde-40-60-07-hyjal-winterspring", 138, "50_52", 52.1, 50.63},
-  ["horde-40-60-07-hyjal-winterspring"] = {"Felwood & Western Plaguelands", 52, 54, "horde-40-60-08-hyjal-to-60", 103, "52_54", 54.18, 52.1},
-  ["horde-40-60-08-hyjal-to-60"] = {"Winterspring, Eastern Plaguelands & Hyjal", 54, 57, "horde-40-60-09-wrapup", 139, "54_57", 57.25, 54.18},
-  ["horde-40-60-09-wrapup"] = {"Mount Hyjal & Silithus", 57, 60, nil, 243, "57_60", 60, 57.25},
+  ["horde-40-60-04-hinterlands-azshara"] = {"Tanaris again & the Hinterlands", 47, 49, "horde-40-60-05-ungoro-felwood", 86, "47_49", 48.78, 47.21},
+  ["horde-40-60-05-ungoro-felwood"] = {"Searing Gorge & Un'Goro", 49, 50, "horde-40-60-06-plaguelands", 127, "49_50", 50.63, 48.78},
+  ["horde-40-60-06-plaguelands"] = {"Azshara", 50, 52, "horde-40-60-07-hyjal-winterspring", 143, "50_52", 52.1, 50.63},
+  ["horde-40-60-07-hyjal-winterspring"] = {"Felwood & Western Plaguelands", 52, 54, "horde-40-60-08-hyjal-to-60", 104, "52_54", 54.18, 52.1},
+  ["horde-40-60-08-hyjal-to-60"] = {"Winterspring, Eastern Plaguelands & Hyjal", 54, 57, "horde-40-60-09-wrapup", 140, "54_57", 57.25, 54.18},
+  ["horde-40-60-09-wrapup"] = {"Mount Hyjal & Silithus", 57, 60, nil, 249, "57_60", 60, 57.25},
 }
 
 -- Starting zone (its first pack) -> packs in play order

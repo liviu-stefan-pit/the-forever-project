@@ -4,7 +4,9 @@ local NS = ForeverGuideNS
 NS.packs["horde-40-60-07-hyjal-winterspring"] = function()
   -- Filters shared by tasks, actions (f) and text lines: OR of AND-groups; r: race, c: class, s: start zone,
   -- + all of them, ! not. classes = only these.
-  local F = {}
+  local F = {
+    {classes = {"Hunter"}},
+  }
   local D = {{1}, {1, 2}, {2}, {3}, {3, 4}}
   local A = {{}, {{"L", "Mage:4566:Kaelystia Hatebringer:1458:85.02:14.02;Paladin:260093:Garen Largo:1458:47.53:14.99;Priest:4608:Father Lazarus:1458:47.57:18.9;Rogue:4582:Carolyn Ward:1458:83.86:72.07;Warlock:4563:Kaal Soulreaper:1458:86.21:15.93;Warrior:4595:Baltus Fowler:1458:47.4:17.29", 1}}} -- action lists of more than one task
   return {
@@ -147,6 +149,7 @@ NS.packs["horde-40-60-07-hyjal-winterspring"] = function()
       {"h4060:western-plaguelands:t5060", 1, 3, 1422, 48.1, 49.6, A[1], "Kill the Wandering Skeleton (55) at 47.7, 49.9, open the outhouse with its key and kill Farmer Dalson (56).", nil, nil, 53.77},
       {"h4060:western-plaguelands:t5060", 2, 1, 1422, 47.35, 49.63, {{"A", 5060}}, "Locked Cabinet (47.4, 49.6): accept Locked Away.", nil, nil, 53.77},
       {"h4060:western-plaguelands:t5060", 3, 1, 1422, 47.35, 49.63, {{"T", 5060}}, "Locked Cabinet (47.4, 49.6): turn in Locked Away.", D[3], nil, 53.77},
+      {"horde-40-60-07-hyjal-winterspring:reward-5060-hunter", 1, 3, nil, nil, nil, A[1], "If you did Locked Away: Hunter, Farmer Dalson's Shotgun (gun, +8 Sta, 25.8 DPS) beats the Massive Longbow.", nil, F[1], 53.77},
       {"h4060:western-plaguelands:t5098", 1, 1, 1420, 83.13, 68.94, {{"A", 5098}}, "High Executor Derrington (83.1, 68.9): accept All Along the Watchtowers.", nil, nil, 53.77},
       {"h4060:western-plaguelands:t5098", 2, 2, 1422, 44.3, 63.2, {{"C", 5098}}, "All Along the Watchtowers: stand in the doorway of the four towers and use the torch: 40.0, 71.6, 42.3, 66.2, 44.3, 63.2 and 46.6, 71.0.", D[1], nil, 53.77},
       {"h4060:western-plaguelands:t5098", 3, 1, 1420, 83.13, 68.94, {{"T", 5098}}, "High Executor Derrington (83.1, 68.9): turn in All Along the Watchtowers.", D[2], nil, 53.77},

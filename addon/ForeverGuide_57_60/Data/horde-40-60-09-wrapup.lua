@@ -4,7 +4,12 @@ local NS = ForeverGuideNS
 NS.packs["horde-40-60-09-wrapup"] = function()
   -- Filters shared by tasks, actions (f) and text lines: OR of AND-groups; r: race, c: class, s: start zone,
   -- + all of them, ! not. classes = only these.
-  local F = {}
+  local F = {
+    {classes = {"Mage", "Priest", "Warlock", "Druid", "Shaman"}},
+    {classes = {"Hunter"}},
+    {classes = {"Rogue", "Shaman"}},
+    {classes = {"Warrior", "Paladin", "Hunter"}},
+  }
   local D = {{1}, {3}, {3, 4}, {1, 2}, {2}, {2, 3}, {1, 2, 3}, {4}}
   local A = {{}, {{"L", "Druid:12042:Loganaar:1450:52.53:40.57", 1}}, {{"Y", "Everlook"}}, {{"Y", "Orgrimmar"}}, {{"L", "Hunter:3406:Xor'juul:1454:67.24:20.2;Mage:5883:Enyo:1454:38.78:85.67;Priest:6014:X'yera:1454:36.01:87.73;Rogue:3328:Ormok:1454:43.9:54.63;Shaman:3344:Kardris Dreamseeker:1454:38.8:36.37;Warlock:3325:Mirket:1454:48.62:46.95;Warrior:3354:Sorek:1454:80.39:32.38", 1}}, {{"L", "Mage:4566:Kaelystia Hatebringer:1458:85.02:14.02;Paladin:260093:Garen Largo:1458:47.53:14.99;Priest:4608:Father Lazarus:1458:47.57:18.9;Rogue:4582:Carolyn Ward:1458:83.86:72.07;Warlock:4563:Kaal Soulreaper:1458:86.21:15.93;Warrior:4595:Baltus Fowler:1458:47.4:17.29", 1}}} -- action lists of more than one task
   return {
@@ -182,12 +187,15 @@ NS.packs["horde-40-60-09-wrapup"] = function()
       {"h4060:mount-hyjal:t93831", 4, 1, 2482, 21.77, 79.18, {{"T", 93833}, {"T", 95107}}, "Elder Pinespeaker (21.8, 79.2): turn in Wicked Wisdom, Deeproar Down.", nil, nil, 58.14},
       {"h4060:mount-hyjal:t93831", 5, 1, 2482, 20.82, 79.81, {{"A", 93825}}, "Suma Mossmane (20.8, 79.8): accept Barkbound Blessings.", D[2], nil, 58.14},
       {"h4060:mount-hyjal:t93831", 6, 1, 2482, 18.52, 78.6, {{"A", 93827}}, "Thobon Sapclaw (18.5, 78.6): accept Windswept Wards. Its harpies come later. Carry it.", D[2], nil, 58.14},
+      {"horde-40-60-09-wrapup:reward-95107-staff", 1, 3, nil, nil, nil, A[1], "Deeproar Down reward: take the Staff of the Deeproar (staff, +12 Int +13 Sta +14 Spi, 33.5 DPS).", nil, F[1], 58.14},
+      {"horde-40-60-09-wrapup:reward-95107-hunter", 1, 3, nil, nil, nil, A[1], "Deeproar Down reward: Hunter, take the Deadwood Boomstick (gun, +6 Sta +8 attack power, 26.8 DPS).", nil, F[2], 58.14},
       {"h4060:mount-hyjal:c93826", 1, 2, 2482, 28, 70, {{"C", 93826}}, "Deal Dread to Deadwood: 8 Deadwood Totemics and 8 Deadwood Fel-Tenders (56-57), 24-37, 60-79.", nil, nil, 58.16},
       {"h4060:mount-hyjal:c93826", 2, 2, 2482, 26, 72, {{"C", 93825}}, "Barkbound Blessings: 12 clumps of Moonveil Moss, 15-36, 54-80.", nil, nil, 58.16},
       {"h4060:mount-hyjal:t93825", 1, 1, 2482, 20.82, 79.81, {{"T", 93825}}, "Suma Mossmane (20.8, 79.8): turn in Barkbound Blessings.", nil, nil, 58.22},
       {"h4060:mount-hyjal:t93825", 2, 1, 2482, 21.77, 79.18, {{"T", 93826}}, "Elder Pinespeaker (21.8, 79.2): turn in Deal Dread to Deadwood.", nil, nil, 58.22},
       {"h4060:mount-hyjal:t93825", 3, 1, 2482, 21.77, 78.98, {{"A", 94504}}, "Elder Mistpaw (21.8, 79.0): accept Barkskin Beginnings. It asks for Neutral. You hand it in when you come back with the harpy amulets. Short of it then? Brerufa takes 8 Deadwood Tribal Beads for 150 reputation each time. Ride to Elderwild.", nil, nil, 58.22},
       {"h4060:mount-hyjal:t92609", 1, 1, 2482, 13.82, 54.75, {{"T", 92609}, {"T", 95026}}, "Zet'gan (13.8, 54.8): turn in Feathers in Flight, Blight No More. Leave Head Scratcher: he is an elite (60).", nil, nil, 58.28},
+      {"horde-40-60-09-wrapup:reward-92609-hunter", 1, 3, nil, nil, nil, A[1], "Feathers in Flight reward: Hunter, the Cremation Longbow (bow, fire damage on hit, 26.6 DPS).", nil, F[2], 58.28},
       {"h4060:mount-hyjal:t92100", 1, 1, 2482, 8.75, 46.48, {{"T", 92100}, {"A", 96550}}, "Embroidered Scabbard (8.8, 46.5): turn in Anywhere But Here. Accept Battle Recall. Use the scabbard and listen to the story.", nil, nil, 58.31},
       {"h4060:mount-hyjal:t92100", 2, 1, 2482, 8.79, 46.47, {{"T", 96550}, {"A", 92101}}, "Veteran of the Third War (8.8, 46.5): turn in Battle Recall. Accept Lifted by Legacy. Take Lifted by Legacy, not Wake Memories. Ride east to Bluebell.", D[1], nil, 58.31},
       {"horde-40-60-09-wrapup:fly-everlook-58", 1, 3, 2482, 55.01, 82.75, A[4], "Town stop 26, the ancients' outpost (level ~58.3):\nBluebell (55.0, 82.8): fly to Everlook, and from there to Orgrimmar.", nil, nil, 58.31},
@@ -213,6 +221,7 @@ NS.packs["horde-40-60-09-wrapup"] = function()
       {"h4060:mount-hyjal:c93617", 5, 2, 2482, 34.5, 46, {{"X", 58, 91397}}, "The rest of the woods: Predatory Hyjal Stags and Children of Tortolla (57-58), 31-38, 42-50. Leave at level 58.45 (about 30 kills on Predatory Hyjal Stags, 57-58). Spawn points: 128. Quest drops count toward the kills; skip it if you are already there.", nil, nil, 58.45},
       {"h4060:mount-hyjal:t93617", 1, 1, 2482, 28.68, 43.04, {{"T", 93617}}, "Kala'th (28.7, 43.0): turn in Prey and Predator.", nil, nil, 58.49},
       {"h4060:mount-hyjal:t93617", 2, 1, 2482, 31.3, 50.3, {{"T", 93615}}, "Shalla'kal (31.3, 50.3): turn in Kits and Cats.", nil, nil, 58.49},
+      {"horde-40-60-09-wrapup:reward-93615-fist", 1, 3, nil, nil, nil, A[1], "Kits and Cats reward: Rogue and Shaman, the Claw of Shalla'kal (fist weapon, +10 attack power, 34.0 DPS). Use it if it beats your one-hander (needs Fist Weapons: Sayoc in Orgrimmar).", nil, F[3], 58.49},
       {"h4060:mount-hyjal:t96939", 1, 1, 2482, 27.1, 49.99, {{"T", 96939}, {"A", 92317}, {"A", 96957}}, "Town stop 34, Marrosis, east of Mourning's Rest (level ~58.5):\nMarrosis (27.1, 50.0): turn in The Balance of Life and Death. Accept Stolen Life, Bone Sweet Bone. Ride around the ruins to Elderwild.", nil, nil, 58.49},
       {"h4060:mount-hyjal:a92592", 1, 1, 2482, 12.93, 52.85, {{"T", 96616}}, "Ortak Lomgok (12.9, 52.9): turn in Herbs for the Bruised and Weary.", nil, nil, 58.51},
       {"h4060:mount-hyjal:a92592", 2, 1, 2482, 13.82, 54.75, {{"A", 92592}}, "Zet'gan (13.8, 54.8): accept Final Death. Do it at 58 or better.", nil, nil, 58.51},
@@ -271,6 +280,8 @@ NS.packs["horde-40-60-09-wrapup"] = function()
       {"h4060:mount-hyjal:t93584", 1, 1, 2482, 68.88, 48.35, {{"T", 92533}}, "Toron Rockhoof (68.9, 48.4): turn in Twisted Tools.", nil, nil, 59.33},
       {"h4060:mount-hyjal:t93584", 2, 1, 2482, 68.99, 49.99, {{"T", 93584}, {"A", 96303}}, "Thisalee Crow (69.0, 50.0): turn in Cult Closure. Accept Memory Mist.", nil, nil, 59.33},
       {"h4060:mount-hyjal:t93584", 3, 1, 2482, 68.85, 50.6, {{"T", 93407}, {"A", 93127}, {"A", 93547}}, "Tiala Whitemane (68.8, 50.6): turn in A Thorn in the Paw. Accept Summit Sentries, A Thorny Solution.", nil, nil, 59.33},
+      {"horde-40-60-09-wrapup:reward-92533-polearm", 1, 3, nil, nil, nil, A[1], "Twisted Tools reward: Warrior, Paladin and Hunter, take the Reforged Spear (polearm, +14 Str +13 Sta, 45.7 DPS), the best two-hander on the route. It needs Polearms: Archibald in the Undercity trains it for 1 gold.", nil, F[4], 59.33},
+      {"horde-40-60-09-wrapup:reward-92533-staff", 1, 3, nil, nil, nil, A[1], "Twisted Tools reward: take the Purified Gnarlybark Staff (staff, +19 Spi, 34.0 DPS) if it beats your staff.", nil, F[1], 59.33},
       {"horde-40-60-09-wrapup:c93127", 1, 2, 2482, 69.5, 50, {{"C", 93547}}, "A Thorny Solution: plant the seeds by the inn, the storage tower and the group of trees in the camp.", nil, nil, 59.33},
       {"horde-40-60-09-wrapup:c93127", 2, 2, 2482, 69, 47, {{"C", 96303}}, "Memory Mist: use the branch on 5 wisps around Nordrassil.", nil, nil, 59.33},
       {"horde-40-60-09-wrapup:c93127", 3, 2, 2482, 72, 42, {{"C", 93127}}, "Summit Sentries: the sentinel stones north, west and south of the Blackthorne camps, marked on your map. Ride along the outer edge.", nil, nil, 59.33},

@@ -4,7 +4,11 @@ local NS = ForeverGuideNS
 NS.packs["horde-40-60-04-hinterlands-azshara"] = function()
   -- Filters shared by tasks, actions (f) and text lines: OR of AND-groups; r: race, c: class, s: start zone,
   -- + all of them, ! not. classes = only these.
-  local F = {}
+  local F = {
+    {classes = {"Mage", "Priest", "Warlock", "Druid", "Shaman"}},
+    {classes = {"Mage", "Priest", "Warlock"}},
+    {classes = {"Hunter"}},
+  }
   local D = {{5}, {1}, {2}, {1, 3}, {2, 4}, {1, 2}, {4}, {4, 5}, {2, 3, 6}}
   local A = {{}} -- action lists of more than one task
   return {
@@ -71,6 +75,7 @@ NS.packs["horde-40-60-04-hinterlands-azshara"] = function()
       {"h4060:tanaris:t82", 6, 1, 1446, 51.06, 26.87, {{"T", 2606}, {"A", 2641}}, "Sprinkle (51.1, 26.9): turn in In Good Taste. Accept Sprinkle's Secret Ingredient. You find it in the Hinterlands.", D[1], nil, 47.74},
       {"h4060:tanaris:t3161", 1, 2, 1446, 53, 44, {{"C", 3161}}, "Gahz'ridian: the last ornaments lie at 52-55, 40-50, on your way.", nil, nil, 47.77},
       {"h4060:tanaris:t3161", 2, 1, 1446, 52.71, 45.92, {{"T", 3161}}, "Marvon Rivetseeker (52.7, 45.9): turn in Gahz'ridian.", D[2], nil, 47.77},
+      {"horde-40-60-04-hinterlands-azshara:reward-3161-staff", 1, 3, nil, nil, nil, A[1], "Gahz'ridian reward: the Staff of Lore (staff, +5 Int +18 Spi, 27.6 DPS), a spirit staff for casters and healers.", nil, F[1], 47.77},
       {"h4060:tanaris:c10", 1, 2, 1446, 55.96, 71.17, {{"C", 10}, {"X", 47, 111333}}, "Field trip 4, south-east: the Hazzali hive (51-58, 64-76), level ~47.8:\nThe Scrimshank Redemption: the gear lies at 56.0, 71.2 in the hive. Workers and Wasps 47-48, Tunnelers 48-49. Leave at level 47.86 (about 40 kills on Hazzali Wasps and Workers, 47-48). Spawn points: 42. Quest drops count toward the kills; skip it if you are already there.", nil, nil, 47.86},
       {"h4060:tanaris:a3520", 1, 1, 1446, 67.06, 23.89, {{"T", 97530}}, "Security Chief Bilgewhizzle (67.1, 23.9): turn in Dunemaul Dues. You ride by here on the way from the hive to Gadgetzan.", nil, nil, 47.89},
       {"h4060:tanaris:a3520+dungeons:zulfarrak:turnin:3520", 1, 1, 1446, 67, 22.4, {{"T", 3520}}, "Turn in Screecher Spirits to Yeh'kinya (Tanaris)"},
@@ -83,12 +88,14 @@ NS.packs["horde-40-60-04-hinterlands-azshara"] = function()
       {"h4060:orgrimmar:t2976", 2, 1, 1454, 75.23, 34.24, {{"T", 2976}}, "Belgrom Rockmaul (75.2, 34.2): turn in A Grim Discovery.", nil, nil, 48.06},
       {"h4060:orgrimmar:t2976", 3, 1, 1454, 39.16, 86.27, {{"T", 3002}}, "Uthel'nay (39.2, 86.3): turn in The Gordunni Orb. Train your spells. Then take the zeppelin to Tirisfal and walk into Undercity. Your hearthstone stays in Gadgetzan.", nil, nil, 48.06},
       {"h4060:orgrimmar:t2976", 4, 1, 1454, 39.16, 86.27, {{"L", "Hunter:3406:Xor'juul:1454:67.24:20.2;Mage:7311:Uthel'nay:1454:39.16:86.27;Priest:6014:X'yera:1454:36.01:87.73;Rogue:3328:Ormok:1454:43.9:54.63;Shaman:3403:Sian'tsu:1454:37.84:36.45;Warlock:3325:Mirket:1454:48.62:46.95;Warrior:3354:Sorek:1454:80.39:32.38", 1}}, "", nil, nil, 48.06},
+      {"horde-40-60-04-hinterlands-azshara:reward-2976-casters", 1, 3, nil, nil, nil, A[1], "A Grim Discovery reward: the Jademoon Orb (off-hand, +4 Int +3 Sta +8 Spi). Hold it with a one-handed weapon; keep your staff if it has more stats.", nil, F[2], 48.06},
       {"h4060:feralas:fly-2a22b8", 1, 1, 1458, 63.25, 48.56, {{"L", "Mage:4566:Kaelystia Hatebringer:1458:85.02:14.02;Paladin:260093:Garen Largo:1458:47.53:14.99;Priest:4608:Father Lazarus:1458:47.57:18.9;Rogue:4582:Carolyn Ward:1458:83.86:72.07;Warlock:4563:Kaal Soulreaper:1458:86.21:15.93;Warrior:4595:Baltus Fowler:1458:47.4:17.29", 1}}, "", nil, nil, 48.06},
       {"h4060:feralas:fly-2a22b8", 2, 3, 1458, 63.25, 48.56, {{"Y", "Tarren Mill"}}, "Michael Garrett (63.3, 48.6): fly to Tarren Mill. Ride east past Durnholde and take the pass north into the Hinterlands. Stay south of Aerie Peak (Alliance).", nil, nil, 48.06},
       {"h4060:feralas:fly-2a22b8+dungeons:maraudon:accept:7068", 1, 1, 1454, 39.2, 86.3, {{"A", 7068}}, "Accept Shadowshard Fragments from Uthel'nay in Orgrimmar (level 38+, quest level 42)"},
       {"h4060:feralas:fly-2a22b8+dungeons:razorfen-downs:turnin:6522", 1, 1, 1458, 56.2, 92.2, {{"T", 6522}}, "Turn in An Unholy Alliance to Varimathras (Undercity)"},
       {"h4060:feralas:fly-2a22b8+dungeons:razorfen-downs:accept:6521", 1, 1, 1458, 56.2, 92.2, {{"A", 6521}}, "Accept An Unholy Alliance from Varimathras in Undercity (level 28+, quest level 36)"},
       {"h4060:feralas:fly-2a22b8+dungeons:razorfen-downs:turnin:6521", 1, 1, 1458, 56.2, 92.2, {{"T", 6521}}, "Turn in An Unholy Alliance to Varimathras (Undercity). Reward choices include Skullbreaker, Nail Spitter, Zealot's Robe"},
+      {"horde-40-60-04-hinterlands-azshara:weapon-uc48-hunter", 1, 3, 1458, 54.7, 38.76, A[1], "Hunter: Abigail Sawyer (54.7, 38.8), in the War Quarter, sells the Massive Longbow (bow, needs 42, 22.0 DPS). Buy it if your bow does less.", nil, F[3], 48.06},
       {"h4060:the-hinterlands:t1429", 1, 1, 1425, 33.75, 75.21, {{"T", 1429}, {"A", 1444}}, "Atal'ai Exile (33.8, 75.2): turn in The Atal'ai Exile. Accept Return to Fel'Zerul. It goes to Stonard, in the next guide. Leave Jammal'an the Prophet. Trolls here are 44-45.", nil, nil, 48.09},
       {"h4060:the-hinterlands:t1429", 2, 2, 1425, 41, 59.5, {{"C", 2641}}, "Sprinkle's Secret Ingredient: a Violet Tragan at 40-42, 59-60, by the water.", nil, nil, 48.09},
       {"h4060:the-hinterlands:t1429", 3, 3, 1425, 64, 56, A[1], "Ride on east, then down the cliffs to the coast.", nil, nil, 48.09},
