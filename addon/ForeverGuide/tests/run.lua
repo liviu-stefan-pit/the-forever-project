@@ -240,7 +240,8 @@ if #packIds > 0 then
     io.write(string.format("INFO data files %.0f KB of Lua; two packs built %.0f KB\n", dataKB, packsKB))
     check(#built == 2 and packsKB < 400, "two built packs stay under 400 KB")
     -- 1110: the areas of the field tasks (plan §7.2) added 7 KB to a total that stood at 1098.
-    check(dataKB < 1110, "generated Lua of the 22 guides stays under 1110 KB on disk")
+    -- 1150: the class gear steps (research/gear/horde-gear-plan.md, 127 steps) added 36 KB, to 1143.
+    check(dataKB < 1150, "generated Lua of the 22 guides stays under 1150 KB on disk")
     local q = NS.data.quests[8]
     check(type(q) == "table" and type(q[1]) == "number", "quest meta for A Rogue's Deal (8)")
 end
