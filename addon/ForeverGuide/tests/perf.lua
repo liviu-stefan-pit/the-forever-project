@@ -284,7 +284,8 @@ local function play(onGuide, opts)
         addon.UI.act("known")
         addon.UI.act("page", "menu")
         addon.UI.act("page", "steps")
-        addon.UI.act("movearrow")
+        addon.UI.act("arrowlock")
+        addon.UI.act("arrowlock")
         addon.Commands.run("help")
         wait(1)
     end
@@ -337,7 +338,7 @@ local function play(onGuide, opts)
         end
         lastTask = t
         if W.ui and rounds % 40 == 0 then
-            addon.UI.act("page", ({ "menu", "behind", "later", "levels", "guides", "help", "steps" })[rounds / 40 % 7 + 1])
+            addon.UI.act("page", ({ "menu", "behind", "later", "levels", "guides", "options", "steps" })[rounds / 40 % 7 + 1])
         end
         t, route = nil, nil -- the weighing must not find the guide just left here
         wait(3)
@@ -934,7 +935,7 @@ do
     check(quiet("list open too") == 1 and timers == 0, "still one OnUpdate and no timer")
     local n = #frames
     for i = 1, 200 do U.act("scroll", i % 2 == 0 and 14 or -14) end
-    for _, page in ipairs({ "menu", "guides", "levels", "behind", "later", "help", "steps" }) do U.act("page", page) end
+    for _, page in ipairs({ "menu", "guides", "levels", "behind", "later", "options", "steps" }) do U.act("page", page) end
     wait(1)
     check(#frames == n, "scrolling and every page use the same frames")
     local base = kb()

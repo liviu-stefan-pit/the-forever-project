@@ -21,7 +21,7 @@ for name in ("render plain say"):gmatch("%a+") do names[name] = "UIView" end
 for name in ("news toast goal meter meterAll goalsOf gauge ungauge watch"):gmatch("%a+") do names[name] = "UIGoals" end
 for name in ("act options"):gmatch("%a+") do names[name] = "UIPanel" end
 for name in ("hint page lines"):gmatch("%a+") do names[name] = "UIList" end
-for name in ("start show newMeter apply button window font words save put place dragStart dragStop sizeStart sizeStop miniDrag row sized fade fold edges panel rim"):gmatch("%a+") do
+for name in ("start show newMeter apply button window font words save put place dragStart dragStop sizeStart sizeStop miniDrag arrowDragStart arrowDragStop row sized fade fold edges panel rim"):gmatch("%a+") do
     names[name] = "UIFrame"
 end
 local UI = NS.cold("UI", names)

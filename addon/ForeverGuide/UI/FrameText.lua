@@ -1,40 +1,43 @@
 -- Generated from Frame.lua by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.
 ForeverGuideNS.frameText = [==[
 :CreateTexture(nil,"
-local 
 function
+local 
 :SetPoint(
 :SetScript("
 call(
-"TOPLEFT"
-frame
 then return end
+frame
+"TOPLEFT"
 CreateFrame("
 NS.char.tracker
 UI.
-:SetAllPoints()
 if not 
+:SetAllPoints()
 end
 ,"SetAlpha",opacity
-"BOTTOMRIGHT"
  then
+"BOTTOMRIGHT"
+true
+ and 
 "BOTTOMLEFT"
 head
- and 
+"RegisterForDrag","LeftButton")
 back
-true
 colour(
 return 
  in ipairs(
 :ClearAllPoints()
 :SetHeight(
 ,0.
+NS.Arrow
+,"StopMovingOrSizing")
 track
 ",nil,
 fought
+",run("
 :SetSize(
 ARTWORK")
-NS.Arrow.
 "RegisterForClicks","LeftButtonUp",
  or 
 "TOPRIGHT"
@@ -44,445 +47,455 @@ BACKGROUND
 :Hide()
 edges
 refresh
-"RegisterForDrag","LeftButton")
 OVERLAY")
 S.RegisterCanvasLayoutCategory
 grip
 )=="string"and 
+,"EnableMouse",
 ,"SetTextColor"
-",run("
-:SetWidth(
-NS.db.minimap.
-button
-category
-("PLAYER_REGEN_DISABLED",
-if 
-"RightButton"and"menu"or
-("PLAYER_REGEN_ENABLED",
-rail
-OnClick",
-S.RegisterAddOnCategory
 NS.
+:SetWidth(
+button
+if 
 not 
 nil
 then
-or 
 opacity
 `
-`"NS=ForeverGuideNS
-`Y`_`(Text`5loadstring`5`a`_compiling `)
-`"UI,State=`_UI,`_State
-`"call,num,run,after,floor=`,call,`,num,`,run,State.after,math.floor
-`"M={}
-`_UIFrame.UI=M
-`"`# `8t,r,g,b,a)(t.SetColorTexture`Et.SetTexture)(t,r,g,b,a)`/
-`"`# font(o)
-`YGameFontHighlight`5o.SetFontObject`2
+`#NS=ForeverGuideNS
+`Y`V`(Text`4loadstring`4`Z`Vcompiling `'
+`#UI,State=`VUI,`VState
+`#call,num,run,after,floor=`,call,`,num,`,run,State.after,math.floor
+`#M={}
+`VUIFrame.UI=M
+`#`" `9t,r,g,b,a)(t.SetColorTexture`Ht.SetTexture)(t,r,g,b,a)`/
+`#`" font(o)
+`YGameFontHighlight`4o.SetFontObject`1
 o:SetFontObject(GameFontHighlight)
 else
 `&o,"SetFont",STANDARD_TEXT_FONT or"Fonts\\FRIZQT__.TTF",12,"")
 `/
 `/
 M.font=font
-`"`# words(parent,justify)
-`"fs=parent:CreateFontString(`b,"`N
+`#`" words(parent,justify)
+`#fs=parent:CreateFontString(`[,"`P
 font(fs)
 `&fs,"SetJustifyH",justify or"LEFT")
-`&fs,"SetWordWrap",`7)
-`&fs,"SetNonSpaceWrap",`7)
-`&fs`R`=95`=92`=84)
-`9fs
+`&fs,"SetWordWrap",`3)
+`&fs,"SetNonSpaceWrap",`3)
+`&fs`U`>95`>92`>84)
+`:fs
 `/
 M.words=words
-`"SIDES={{`',`F,`7},{`3,`1,`7},{`',`3},{`F,`1}}
-`"`# `K(f,r,g,b,a)
-`.f.`K`2
-f.`K={}
-f`dk,p`:SIDES)do
-`"t=f`!BORDER")
+`#SIDES={{`),`I,`3},{`5,`2,`3},{`),`5},{`I,`2}}
+`#`" `N(f,r,g,b,a)
+`-f.`N`1
+f.`N={}
+for k,p`;SIDES)do
+`#t=f`!BORDER")
 t`$p[1])
 t`$p[2])
-`Yp[3]`c t`<1)else t`T1)`/
-f.`K[k]=t
+`Yp[3]`\ t`=1)else t`W1)`/
+f.`N[k]=t
 `/
 `/
-f`d_,t`:f.`K)do
-`8t,r,g,b,a`E1)
+for _,t`;f.`N)do
+`9t,r,g,b,a`H1)
 t:Show()
 `/
 `/
-M.`K=`K
-`"`# rim(f,on)
-`.f.rim`5`aon `)
-`.f.rim`2
-f.rim=f`!`G`?-8)
-f.rim`-
-`8f.rim`=55`=43`=22`=9)
-`"`6=f.`6
-`Y`6`2
-`6`;
-`6`$`',1,-1)
-`6`$`1,-1,1)
+M.`N=`N
+`#`" rim(f,on)
+`-f.rim`4`Zon `'
+`-f.rim`1
+f.rim=f`!`J`B-8)
+f.rim`.
+`9f.rim`>55`>43`>22`>9)
+`#`8=f.`8
+`Y`8`1
+`8`<
+`8`$`),1,-1)
+`8`$`2,-1,1)
 `/
 `/
-(on`5f.rim.Show`Ef.rim.Hide)(f.rim)
+(on`4f.rim.Show`Hf.rim.Hide)(f.rim)
 `/
 M.rim=rim
-`"`# hover(b)
+`#`" hover(b)
 b`%OnEnter",`,enter)
 b`%OnLeave",`,leave)
 `/
-`"`# `V(parent,text,word,tip,arg)
-`"b=`*Button`?parent)
-`"`6=b`!`G")
-`6`-
-b.`6=`6
-`Ytext`2
+`#`" `X(parent,text,word,tip,arg)
+`#b=`*Button`Bparent)
+`#`8=b`!`J")
+`8`.
+b.`8=`8
+`Ytext`1
 b.text=words(b,"CENTER")
 b.text`$"CENTER")
 b.text:SetText(text)
-`Ytext~=""`c
-`8`6`=16`=11`=07,1)
-rim(b,`7)
+`Ytext~=""`\
+`9`8`>16`>11`>07,1)
+rim(b,`3)
 `/
 `/
 b.word,b.tip,b.arg=word,tip,arg
-b`%`]`,clicked)
+b`%OnClick",`,clicked)
 hover(b)
-`9b,`6
+`:b,`8
 `/
-M.`V=`V
-`# M.row()
-`"r,`6=`V(`,`(.child,"")
-r.`6=`6
-r.sign=r`!`B
-r.sign`A16,16)
-r.sign`$`',2,-1)
-r.sign`J
+M.`X=`X
+`" M.row()
+`#r,`8=`X(`,`(.child,"")
+r.`8=`8
+r.sign=r`!`F
+r.sign`E16,16)
+r.sign`$`),2,-1)
+r.sign`M
 `,pool[#`,pool+1]=r
-`9r
+`:r
 `/
-`# M.newMeter(k)
-`"m=`*Frame`?`,`(.child)
+`" M.newMeter(k)
+`#m=`*Frame`B`,`(.child)
 m.count=words(m,"LEFT")
-m.count`$`',8,-3)
-m.`>=m`!`B
-`8m.`>`=24`=18`=11,1)
-m.`>`<3)
-m.fill=m`!`N
-m.fill`<3)
-m.fill`$`',m.`>,`')
+m.count`$`),8,-3)
+m.`A=m`!`F
+`9m.`A`>24`>18`>11,1)
+m.`A`=3)
+m.fill=m`!`P
+m.fill`=3)
+m.fill`$`),m.`A,`))
 `,meters[k]=m
-`9m
+`:m
 `/
-`# M.panel(k)
-`"child=`,`(.child
-`"p=`*Frame`?child)
-`&p`I`&child,"GetFrameLevel")`d1)
-p.`6=p`!`G")
-p.`6`-
-rim(p,`7)
-p.`\=p`!`B
-p.`\`$`',1,-1)
-p.`\`$`3,1,1)
-p.`\`T3)
+`" M.panel(k)
+`#child=`,`(.child
+`#p=`*Frame`Bchild)
+`&p`L`&child,"GetFrameLevel")or 1)
+p.`8=p`!`J")
+p.`8`.
+rim(p,`3)
+p.rail=p`!`F
+p.rail`$`),1,-1)
+p.rail`$`5,1,1)
+p.rail`W3)
 `,panels[k]=p
-`9p
+`:p
 `/
-`# M.window(name)
-`"f=`*Frame",name,UIParent)
-f`J
-`&f,"SetClampedToScreen",`7)
-f.`6=f`!`G")
-f.`6`-
-`8f.`6`=07`=05`=04`=96)
-`K(f`=42`=33`=18,1)
-`9f
+`" M.window(name)
+`#f=`*Frame",name,UIParent)
+f`M
+`&f,"SetClampedToScreen",`3)
+f.`8=f`!`J")
+f.`8`.
+`9f.`8`>07`>05`>04`>96)
+`N(f`>42`>33`>18,1)
+`:f
 `/
-`"`# `>er()
-`"f=M.window("ForeverGuideTracker")
-`&f,"SetMovable",`7)
-`&f,"SetResizable",`7)
-`Yf.SetResizeBounds`2
+`#`" `Aer()
+`#f=M.window("ForeverGuideTracker")
+`&f,"SetMovable",`3)
+`&f,"SetResizable",`3)
+`Yf.SetResizeBounds`1
 f:SetResizeBounds(250,200,560,640)
 else
 `&f,"SetMinResize",250,200)
 `&f,"SetMaxResize",560,640)
 `/
-`&f,"SetDontSavePosition",`7)
-`"`4=`*Button`?f)
-`4`$`')
-`4`$`F)
-`4.`6=`4`!`G")
-`4.`6`-
-`8`4.`6`=09`=065`=05`=94)
-`K(`4`=42`=33`=18,1)
-`"`\=`4`!`B
-`\`$`',1,-1)
-`\`$`3,1,1)
-`\`T3)
-`8`\`=77`=24`=2,1)
-`4.`\=`\
-f.`>=`4`!`B
-f.`>`$`3,12,6)
-f.`>`$`1,-10,6)
-f.`>`<3)
-`8f.`>`=24`=18`=11,1)
-f.done=`4`!`N
-f.done`$`',f.`>,`')
-f.done`<3)
-`8f.done`=88`=72`=35,1)
-`&`4,`D"RightButtonUp")
-`4`%`]`#(_,which)`_safe(`,act,which==`Z"fold")`/)
-`4.tip="Drag: move the guide\nRight click: menu`5options"
-hover(`4)
-`&`4,`M
-`4`%OnDragStart`SdragStart"))
-`4`%OnDragStop`SdragStop"))
-f.`4=`4
-f.title=words(`4)
-f.title`$`',12,-7)
-`&f.title`R,1`=82,0)
-f.step=words(`4)
-f.step`$`',f.title,`3,0,-2)
-`&f.step`R`=77`=71`=59)
-`"fold,under=`V(`4,"-","fold","Fold the guide away,`Eopen it again.")
-fold`A16,18)
-fold`$`F,-8,-4)
-fold.`6,f.fold=under,fold
-`"bar={}
-f`dk,b`:{{"Skip","skip","Leaves this task f`dlater. It waits under Behind you.`?34,-64},
+`&f,"SetDontSavePosition",`3)
+`#`6=`*Button`Bf)
+`6`$`))
+`6`$`I)
+`6.`8=`6`!`J")
+`6.`8`.
+`9`6.`8`>09`>065`>05`>94)
+`N(`6`>42`>33`>18,1)
+`#rail=`6`!`F
+rail`$`),1,-1)
+rail`$`5,1,1)
+rail`W3)
+`9rail`>77`>24`>2,1)
+`6.rail=rail
+f.`A=`6`!`F
+f.`A`$`5,12,6)
+f.`A`$`2,-10,6)
+f.`A`=3)
+`9f.`A`>24`>18`>11,1)
+f.done=`6`!`P
+f.done`$`),f.`A,`))
+f.done`=3)
+`9f.done`>88`>72`>35,1)
+`&`6,`G"RightButtonUp")
+`6`%OnClick",`"(_,which)`Vsafe(`,act,which=="RightButton"and"menu"or"fold")`/)
+`6.tip="Drag: move the guide\nRight click: menu`4options"
+hover(`6)
+`&`6,`7
+`6`%OnDragStart`DdragStart"))
+`6`%OnDragStop`DdragStop"))
+f.`6=`6
+f.title=words(`6)
+f.title`$`),12,-7)
+`&f.title`U,1`>82,0)
+f.step=words(`6)
+f.step`$`),f.title,`5,0,-2)
+`&f.step`U`>77`>71`>59)
+`#fold,under=`X(`6,"-","fold","Fold the guide away,`Hopen it again.")
+fold`E16,18)
+fold`$`I,-8,-4)
+fold.`8,f.fold=under,fold
+`#bar={}
+for k,b`;{{"Skip","skip","Leaves this task for later. It waits under Behind you.`B34,-64},
 {"List","page","The whole guide, step by step.","steps",32,-28}})do
-`"one,`6=`V(`4,b[1],b[2],b[3],b[4])
-one`Ab[5],18)
-one`$`F,b[6],-4)
-one.`6,bar[k]=`6,one
+`#one,`8=`X(`6,b[1],b[2],b[3],b[4])
+one`Eb[5],18)
+one`$`I,b[6],-4)
+one.`8,bar[k]=`8,one
 `/
 f.bar=bar
-`"body=`*ScrollFrame`?f)
-f.body,f.child=body,`*Frame`?body)
+`#body=`*ScrollFrame`Bf)
+f.body,f.child=body,`*Frame`Bbody)
 body:SetScrollChild(f.child)
-`&body,"EnableMouseWheel",`7)
-body`%OnMouseWheel",`#(_,delta)`,scrollBy(-40*delta)`/)
-`"more=`V(f,"`?"The mouse wheel scrolls too.")
-more`$`3,10,6)
-more`$`1,-10,6)
-more`<18)
-more`%`]`#()`,scrollBy(`,scroll<`,far`5150 or-`,far)`/)
-more`J
+`&body,"EnableMouseWheel",`3)
+body`%OnMouseWheel",`"(_,delta)`,scrollBy(-40*delta)`/)
+`#more=`X(f,"`B"The mouse wheel scrolls too.")
+more`$`5,10,6)
+more`$`2,-10,6)
+more`=18)
+more`%OnClick",`"()`,scrollBy(`,scroll<`,far`4150 or-`,far)`/)
+more`M
 f.more=more
-`"`P=`*Button`?f)
-`P`A10,10)
-`P`$`1)
-`&`P`I(`&f,"GetFrameLevel")`d1)+10)
-`"corner=`P`!`N
-corner`-
-corner:SetTexture(`H\\media\\`P")
-`P.tip="Drag to make the window bigger`Esmaller."
-`P`%OnMouseDown`SsizeStart"))
-`P`%OnMouseUp`SsizeStop"))
-hover(`P)
-f.`P=`P
+`#`R=`*Button`Bf)
+`R`E10,10)
+`R`$`2)
+`&`R`L(`&f,"GetFrameLevel")or 1)+10)
+`#corner=`R`!`P
+corner`.
+corner:SetTexture(`K\\media\\`R")
+`R.tip="Drag to make the window bigger`Hsmaller."
+`R`%OnMouseDown`DsizeStart"))
+`R`%OnMouseUp`DsizeStop"))
+hover(`R)
+f.`R=`R
 `,`(=f
-`,light=f`!`N
-`8`,light`=88`=72`=35`=25)
-`,light`J
+`,light=f`!`P
+`9`,light`>88`>72`>35`>25)
+`,light`M
 `/
-`"`# mini()
-`.Minimap `)
-`"b=`*Button","ForeverGuideMinimapButton",Minimap)
-b`A31,31)
+`#`" mini()
+`-Minimap `'
+`#b=`*Button","ForeverGuideMinimapButton",Minimap)
+b`E24,24)
 `&b,"SetFrameStrata","MEDIUM")
-`&b`I8)
-`"icon=b`!`B
-icon`-
-icon:SetTexture(`H\\media\\icon")
-`&b,`D"RightButtonUp")
-`&b,`M
-b`%`]`#(_,which)`_safe(`,act,which==`Z"toggle")`/)
-b`%OnDragStart`SminiDrag"))
-b`%OnDragStop",`#(self)self`%OnUpdate",`b)`/)
+`&b`L8)
+`#icon=b`!`F
+icon`.
+icon:SetTexture(`K\\media\\icon")
+`&b,`G"RightButtonUp")
+`&b,`7
+b`%OnClick",`"(_,which)`Vsafe(`,act,which=="RightButton"and"menu"or"toggle")`/)
+b`%OnDragStart`DminiDrag"))
+b`%OnDragStop",`"(self)self`%OnUpdate",`[)`/)
 hover(b)
 b.tip="mini"
 `,mini=b
 `/
-`# M.save(f,key)
-`"point,_,to,x,y=f:GetPoint(1)
-`Ytype(point`Qnum(x,0,0)and num(y,0,0)`c
-`+[key]={point,type(to`Qto`Epoint,x,y}
+`" M.save(f,key)
+`#point,_,to,x,y=f:GetPoint(1)
+`Ytype(point`Snum(x,0,0)and num(y,0,0)`\
+`+[key]={point,type(to`Sto`Hpoint,x,y}
 `/
 `/
-`"POINTS=" TOPLEFT TOP TOPRIGHT LEFT CENTER RIGHT BOTTOMLEFT BOTTOM BOTTOMRIGHT "
-`"`# isPoint(p)`9type(p`QPOINTS:find(" ".. p .." ",1,`7)`/
-`# M.put(f,key)
-`"p=`+[key]
-`Ytype(p)~="table"`d`aisPoint(p[1])`d`aisPoint(p[2])`c `9false `/
-`"x,y=num(p[3],-9000,9000),num(p[4],-9000,9000)
-`.x`E`ay`2 `9false `/
-f`;
+`#POINTS=" TOPLEFT TOP TOPRIGHT LEFT CENTER RIGHT BOTTOMLEFT BOTTOM BOTTOMRIGHT "
+`#`" isPoint(p)`:type(p`SPOINTS:find(" ".. p .." ",1,`3)`/
+`" M.put(f,key)
+`#p=`+[key]
+`Ytype(p)~="table"or `ZisPoint(p[1])or `ZisPoint(p[2])`\ `:false `/
+`#x,y=num(p[3],-9000,9000),num(p[4],-9000,9000)
+`-x`H`Zy`1 `:false `/
+f`<
 f`$p[1],UIParent,p[2],x,y)
-`9`7
+`:`3
 `/
-`# M.dragStart()
-`Y`_db.lock~=`7`2 `&`,`(,"StartMoving")`/
+`" M.dragStart()
+`Y`Vdb.lock~=`3`1 `&`,`(,"StartMoving")`/
 `/
-`# M.dragStop()
-`&`,`(,"StopMovingOrSizing")
+`" M.dragStop()
+`&`,`(`@
 M.save(`,`(,"at")
 `/
-`# M.sizeStart()
-`"f=`,`(
+`" M.sizeStart()
+`#f=`,`(
 `,sizing=floor(f:GetHeight()+0.5)
-f`%OnSizeChanged`Ssized"))
-`&f,"StartSizing",`1)
+f`%OnSizeChanged`Dsized"))
+`&f,"StartSizing",`2)
 `/
-`# M.sized()
-`"s,f=`+,`,`(
-`"h=floor(f:GetHeight()+0.5)
+`" M.sized()
+`#s,f=`+,`,`(
+`#h=floor(f:GetHeight()+0.5)
 s.w=floor(f:GetWidth()+0.5)
-`Y`,sizing==`7 or(`,sizing`5math.abs(h-`,sizing)>2)`c s.h,`,sizing=h,`7 `/
+`Y`,sizing==`3 or(`,sizing`4math.abs(h-`,sizing)>2)`\ s.h,`,sizing=h,`3 `/
 s.w,s.h=`,size()
-`,`L()
+`,`O()
 `/
-`# M.sizeStop()
-`"f=`,`(
-`&f,"StopMovingOrSizing")
-f`%OnSizeChanged",`b)
+`" M.sizeStop()
+`#f=`,`(
+`&f`@
+f`%OnSizeChanged",`[)
 M.sized()
-`,sizing=`b
+`,sizing=`[
 M.save(f,"at")
-f`T(`,size()))
+f`W(`,size()))
 `/
-`# M.fold()
-`+.fold=`a`+.fold`E`b
-`,`L()
+`" M.arrowDragStart(f)`&f,"StartMoving")`/
+`" M.arrowDragStop(f)
+`&f`@
+M.save(f,"arrow")
 `/
-`# M.fade(now)
-`,`(:SetAlpha(`,`@`5State.combat()and 0.3`E1)
-`.now`5`,`@`2 after(0.1,`#()`,fade(`7)`/)`/
+`#`" arrow()
+`#f=`?`4`?.`(
+`-f `'
+`-f.dragged`1
+f.dragged=`3
+`&f,"SetMovable",`3)
+`&f,"SetClampedToScreen",`3)
+`&f,"SetDontSavePosition",`3)
+`&f,`7
+f`%OnDragStart`DarrowDragStart"))
+f`%OnDragStop`DarrowDragStop"))
 `/
-`"`# fading(on)
-`Yon`5`a`,`@`2
-`,`@=run("fade")
-`_on`X`,`@)
-`_on`[`,`@)
-else`.on`5`,`@`2
-`_off`X`,`@)
-`_off`[`,`@)
-`,`@=`b
+`&f`T`Vdb.arrowLock~=`3)
 `/
-M.fade(`7)
+`" M.fold()
+`+.fold=`Z`+.fold`H`[
+`,`O()
 `/
-`# M.apply()
-`"db=`_db
-db.scale=num(db.scale`=8,1.4,1)
-`"free,`(=db.lock~=`7,`,`(
-`.`( `)
+`" M.fade(now)
+`,`(:SetAlpha(`,`C`4State.combat()and 0.3`H1)
+`-now`4`,`C`1 after(0.1,`"()`,fade(`3)`/)`/
+`/
+`#`" fading(on)
+`Yon`4`Z`,`C`1
+`,`C=run("fade")
+`Von("PLAYER_REGEN_DISABLED",`,`C)
+`Von("PLAYER_REGEN_ENABLED",`,`C)
+else`-on`4`,`C`1
+`Voff("PLAYER_REGEN_DISABLED",`,`C)
+`Voff("PLAYER_REGEN_ENABLED",`,`C)
+`,`C=`[
+`/
+M.fade(`3)
+`/
+`" M.apply()
+`#db=`Vdb
+db.scale=num(db.scale`>8,1.4,1)
+`#free,`(=db.lock~=`3,`,`(
+arrow()
+`-`( `'
 `(:SetScale(db.scale)
-`(`A`,size())
-`.M.put(`(,"at")`c
-`(`;
-`(`$`',UIParent,`',20,-150)
+`(`E`,size())
+`-M.put(`(,"at")`\
+`(`<
+`(`$`),UIParent,`),20,-150)
 `/
-`"`e=num(db.`e,0,1,0)
-`&`(.`6`0)
-f`d_,e`:`(.`K)do `&e`0)`/
-`"`4=`(.`4
-`&`4.`6`0>0`51`E0)
-`&`4.`\`0>0`51`E0)
-f`d_,e`:`4.`K)do `&e`0>0`51`E0)`/
-`&`(,"EnableMouse",free`5`e>0)
-`&`(.`4,"EnableMouse",free);
-(free`5`(.`P.Show`E`(.`P.Hide)(`(.`P)
-fading(db.fade==`7`5`,shown==`7)
-`Y`,list`2 `,list:SetScale(db.scale)`/
+`#`]=num(db.`],0,1,0)
+`&`(.`8`0)
+for _,e`;`(.`N)do `&e`0)`/
+`#`6=`(.`6
+`&`6.`8`0>0`41`H0)
+`&`6.rail`0>0`41`H0)
+for _,e`;`6.`N)do `&e`0>0`41`H0)`/
+`&`(`Tfree`4`]>0)
+`&`(.`6`Tfree);
+(free`4`(.`R.Show`H`(.`R.Hide)(`(.`R)
+fading(db.fade==`3`4`,shown==`3)
+`Y`,list`1 `,list:SetScale(db.scale)`/
 `/
-`# M.place()
-`"b,map=`,mini,Minimap
-`.b `)
-`"a=num(`Uangle,-720,720,200)*math.pi/180
-`"r=num(map:GetWidth(),50,500,140)/2+10
-b`;
+`" M.place()
+`#b,map=`,mini,Minimap
+`-b `'
+`#a=num(`Vdb.minimap.angle,-720,720,200)*math.pi/180
+`#r=num(map:GetWidth(),50,500,140)/2+10
+b`<
 b`$"CENTER",map,"CENTER",r*math.cos(a),r*math.sin(a));
-(`Uhide==`7`5b.Hide`Eb.Show)(b)
+(`Vdb.minimap.hide==`3`4b.Hide`Hb.Show)(b)
 `/
-`"`# miniMoved()
-`"x,y=GetCursorPosition()
-`"s,cx,cy=Minimap:GetEffectiveScale(),Minimap:GetCenter()
-`.x`E`acx`E`as`Es<=0 `)
-`Uangle=floor(math.atan2(y/s-cy,x/s-cx)*180/math.pi+0.5)%360
+`#`" miniMoved()
+`#x,y=GetCursorPosition()
+`#s,cx,cy=Minimap:GetEffectiveScale(),Minimap:GetCenter()
+`-x`H`Zcx`H`Zs`Hs<=0 `'
+`Vdb.minimap.angle=floor(math.atan2(y/s-cy,x/s-cx)*180/math.pi+0.5)%360
 M.place()
 `/
-`# M.miniDrag(b)b`%OnUpdate",miniMoved)`/
-`# M.show(on)
-`"`(=`,`(
-`+.hide=`aon
-`.on`2
-`.`,shown `)
-`,shown,`,told,`,spots,`,card=`b,`b,`b,`b
-`Y`,goals`2 `,watch(`b)`/
-`Y`_Marks`2 `_Marks.set(`b)`/
-State.listen(`b)
-`Y`_Planner`2
-`_Planner.sleep()
-`ConMove("`>er")
-`Cshow(false)
+`" M.miniDrag(b)b`%OnUpdate",miniMoved)`/
+`" M.show(on)
+`#`(=`,`(
+`+.hide=`Zon
+`-on`1
+`-`,shown `'
+`,shown,`,told,`,spots,`,card=`[,`[,`[,`[
+`Y`,goals`1 `,watch(`[)`/
+`Y`VMarks`1 `VMarks.set(`[)`/
+State.listen(`[)
+`Y`VPlanner`1
+`VPlanner.sleep()
+`?.onMove("`Aer")
+`?.show(false)
 `/
-`Y`,list`2 `,list`J`/
-f`d_,r`:`,pool)do r.word,r.arg,r.tip=`b,`b,`b `/
+`Y`,list`1 `,list`M`/
+for _,r`;`,pool)do r.word,r.arg,r.tip=`[,`[,`[ `/
 fading(false)
-`(`J
+`(`M
 return
 `/
-`.`(`2
-`>er()
+`-`(`1
+`Aer()
 `(=`,`(
 `/
-`,shown=`7
-`"L=`_Planner
-`YL`2
-`.`,listens`2
-`,listens=`7
+`,shown=`3
+`#L=`VPlanner
+`YL`1
+`-`,listens`1
+`,listens=`3
 L.listen(`,heard)
 `/
 `,seen=L.change
-`Cshow(`7)
-`ConMove("`>er",8,`,moved)
-`Ytype(`+.arrow)=="table"`c
-`Canchor("TOP",0,-120)
-M.put(`C`(,"arrow")
+`?.show(`3)
+`?.onMove("`Aer",8,`,moved)
+`Ytype(`+.arrow)=="table"`\
+`?.anchor("TOP",0,-120)
+M.put(`?.`(,"arrow")
 `/
 L.start()
 `/
-State.listen(`,`L)
+State.listen(`,`O)
 `(:Show()
 M.apply()
-`,`L()
-`.`_Progress.current()`c
-after(3,`,`L)
-after(12,`,`L)
+`,`O()
+`-`VProgress.current()`\
+after(3,`,`O)
+after(12,`,`O)
 `/
 `/
-`"`# settings()
-`"S=Settings
-`Ytype(S)~="table"`dtype(`O)~="`#"`dtype(`^)~="`#"`)
-`"f=`*Frame")
-f`J
-f`%OnShow",`#()`_safe(`,options)`/)
-`"ok,`W=p`&`O,f,"ForeverGuide")
-`Yok`5`W`2
-p`&`^,`W)
-`,canvas,`,`W=f,`W
+`#`" settings()
+`#S=Settings
+`Ytype(S)~="table"or type(`Q)~="`""or type(S.RegisterAddOnCategory)~="`""`'
+`#f=`*Frame")
+f`M
+f`%OnShow",`"()`Vsafe(`,options)`/)
+`#ok,category=p`&`Q,f,"ForeverGuide")
+`Yok`4category`1
+p`&S.RegisterAddOnCategory,category)
+`,canvas,`,category=f,category
 `/
 `/
-`# M.start()
-`Y`,began `)
-`,began=`7
+`" M.start()
+`Y`,began `'
+`,began=`3
 settings()
-`_Progress.onChange(`,`L)
+`VProgress.onChange(`,`O)
 mini()
 M.apply()
 M.place()
-`Y`+.hide~=`7`2 M.show(`7)`/
+`Y`+.hide~=`3`1 M.show(`3)`/
 `/
 ]==]

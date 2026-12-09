@@ -11,7 +11,7 @@ local M = {}
 NS.UIList.UI = M
 local ROWS, WIDTH, TALL = 14, 340, 30
 local TITLES = { steps = "The guide", menu = "Menu", guides = "Choose a guide", zones = "Your starting zone", levels = "Start at a level",
-    behind = "Behind you", later = "Put off until later", help = "Chat commands", options = "Options", more = "More" }
+    behind = "Behind you", later = "Put off until later", options = "Options" }
 
 local function planner()
     return NS.Planner
@@ -32,25 +32,21 @@ local function percent(v, default) return math.floor(num(v, 0, 2, default) * 100
 local pages = {}
 
 -- Text, word, argument, tooltip of each line, and what stands at its right: on or off (true, false) or a value.
--- The few things that are done. What is set once is under Options, what is rarely needed under More.
+-- The menu is two lines: which guide, and everything else. The window itself has what is done all the time.
 function pages.menu()
     return {
-        { "What should I play now?", "suggest" },
         { "Choose a guide", "page", "guides" },
-        { "Behind you", "page", "behind", "What you skipped." },
-        { "Put off until later", "page", "later", "What was too hard, and when it comes back." },
-        { "Undo the last change", "undo" },
-        { "More", "page", "more", "Where to start, help with this task, chat commands." },
-        { "Options", "page", "options", "Arrow, markers and the window. They are in the game's Options too, under AddOns." },
-        { "Hide the guide", "hide", nil, "/fg or the minimap button brings it back." },
+        { "Options", "page", "options", "What you skipped or put off, where to start, the arrow, the markers and the window." },
     }
 end
 
-function pages.options()
+-- What is switched on or off, or set: the game's Options > AddOns has these too.
+function pages.settings()
     local db = NS.db
     local plates, enemies = NS.Marks and NS.Marks.plates(), NS.Marks and NS.Marks.plates("enemies")
     return {
-        { "Arrow", "arrow", nil, "The arrow that points to the task.", db.arrow and true or false },
+        { "Arrow", "arrow", nil, "The arrow that points to the task. Drag it to where you want it.", db.arrow and true or false },
+        { "Lock the arrow", "arrowlock", nil, "Locked, it cannot be dragged and clicks go through it.", db.arrowLock == true },
         { "Mark NPCs", "marks", nil, "A small marker over the people and monsters of the step. Where the game draws a nameplate, not in dungeons.", db.marks ~= false },
         plates ~= nil and { "Friendly nameplates", "plates", not plates, "The game's setting. The markers over people need it.", plates and true or false }
             or { "Friendly nameplates: see the game's options", nil, nil, "The markers over people need them." },
@@ -62,25 +58,24 @@ function pages.options()
         { "Dungeon steps", "dungeons", nil, "Dungeon quests in the guide.", NS.char.dungeons == true },
         { "Route tips", "tips", nil, "Tips of the route under the step, such as what to keep for a later quest or how to fight an elite.", db.tips ~= false },
         { "Put new ranks on my action bars", "ranks", nil, "At a trainer, a higher rank takes the place of the old one.", db.ranks ~= false },
-        { "Measure speed", "measure", nil, "For /fg perf: what the guide costs.", NS.Perf and NS.Perf.on and true or false },
         { "Window size", "scale", nil, "A click makes it bigger, after 140% it starts at 80% again.", percent(db.scale, 1) },
         { "Background", "opacity", nil, "0%: no window behind the words.", percent(db.opacity, 0) },
         { "Put everything back in its place", "reset", nil, "Place and size of the window, the arrow and the minimap button." },
     }
 end
 
-function pages.more()
-    return {
-        { "Choose a starting zone", "page", "zones" },
-        { "Start at a level", "page", "levels" },
-        { UI.arrowFree and "Drag the arrow, then click here" or "Move the arrow", "movearrow" },
-        { "What to do at this person?", "here", nil, "Talk to somebody first." },
-        { "Show the nearest task", "next", nil, "Of all that can be done now in this step." },
-        { "Why this task? (chat)", "command", "why" },
-        { "Say the current task in chat", "command", "status" },
-        { "Say memory and speed in chat", "command", "perf" },
-        { "Chat commands", "page", "help" },
+-- Everything but the choice of a guide: what was left behind first, then the settings, then where to start.
+function pages.options()
+    local out = {
+        { "Behind you", "page", "behind", "What you skipped." },
+        { "Put off until later", "page", "later", "What was too hard, and when it comes back." },
+        { "Undo the last change", "undo" },
     }
+    for _, it in ipairs(pages.settings()) do out[#out + 1] = it end
+    out[#out + 1] = { "Choose a starting zone", "page", "zones" }
+    out[#out + 1] = { "Start at a level", "page", "levels" }
+    out[#out + 1] = { "Hide the guide", "hide", nil, "/fg or the minimap button brings it back." }
+    return out
 end
 
 function pages.guides()
@@ -124,14 +119,6 @@ function pages.later()
     return out
 end
 
-function pages.help()
-    local out = {}
-    for k, c in ipairs(NS.Commands.list and NS.Commands.list() or {}) do
-        out[k] = { c[1] .. "  |cffc4b496" .. c[2] .. "|r", nil, nil, c[1] .. "\n" .. c[2] }
-    end
-    return out
-end
-
 local STATES = { now = "now", can = "can be done now", done = "done", na = "not needed", passed = "no longer needed", skipped = "skipped",
     blocked = "needs a quest first", open = "" }
 -- The colours of the website: the words of a line, and of the word after them that says how it stands.
@@ -139,7 +126,7 @@ local COLOURS = { now = { 1, 0.91, 0.64 }, can = { 0.95, 0.92, 0.84 }, open = { 
     skipped = { 0.62, 0.57, 0.48 }, blocked = { 0.62, 0.57, 0.48 }, later = { 0.62, 0.57, 0.48 }, na = { 0.5, 0.46, 0.4 }, passed = { 0.5, 0.46, 0.4 } }
 local WORDS = { now = "|cfff2604f", can = "|cffe0b85a", done = "|cff5dbf73", skipped = "|cffe0943a", blocked = "|cffe0943a", later = "|cff7eb3e0" }
 -- Where a page comes from: its header has a button back there.
-local PARENT = { options = "menu", more = "menu", guides = "menu", behind = "menu", later = "menu", zones = "more", levels = "more", help = "more" }
+local PARENT = { options = "menu", guides = "menu", behind = "options", later = "options", zones = "options", levels = "options" }
 local HEAD, FOOT, VALUE = 34, 34, 74 -- the header, the foot when the page scrolls, the column of a line's value
 local function colour(t, r, g, b, a) (t.SetColorTexture or t.SetTexture)(t, r, g, b, a) end
 local function shown(o, on) (on and o.Show or o.Hide)(o) end
@@ -334,7 +321,7 @@ function M.page(name)
     f:SetHeight(HEAD + 2 + math.max(1, to) * TALL + (scrolls and FOOT or 6))
 end
 
--- The lines of a page: { text, word, argument, tooltip, on or off or a value } each (Panel.lua writes the options and the menu with them).
+-- The lines of a page: { text, word, argument, tooltip, on or off or a value } each (Panel.lua writes the game's options with them).
 function M.lines(name) return pages[name]() end
 
 -- The tooltip of the minimap button, or of a task in the list.

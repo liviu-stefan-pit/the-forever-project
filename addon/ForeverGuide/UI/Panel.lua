@@ -49,7 +49,7 @@ function M.options()
         f.note:SetText("Skip and List are on the guide itself. A right click on its header, or on the minimap button, has the rest.")
     end
     local y = -76
-    for k, it in ipairs(UI.lines("options")) do
+    for k, it in ipairs(UI.lines("settings")) do
         local slot = f.rows[k] or {}
         f.rows[k] = slot
         local tick = type(it[5]) == "boolean"
@@ -171,7 +171,6 @@ function does.command(line)
     close()
 end
 function does.dungeons() NS.runCommand("dungeons " .. (NS.char.dungeons and "off" or "on")) end
-function does.measure() NS.runCommand("perf " .. (NS.Perf and NS.Perf.on and "off" or "on")) end
 function does.known() NS.char.tracker.known = true end
 function does.reload()
     if ReloadUI then ReloadUI() end
@@ -184,24 +183,12 @@ function does.notrain() NS.char.trained.hid = State.level() end
 function does.arrow()
     NS.db.arrow = not NS.db.arrow
     if NS.Arrow then NS.Arrow.show() end
+    UI.apply()
 end
-function does.movearrow()
-    open()
-    local A = NS.Arrow
-    if A then A.show() end
-    local f = A and NS.db.arrow and A.frame
-    if not f then return UI.toast("There is no arrow on the screen now.") end
-    UI.arrowFree = not UI.arrowFree
-    call(f, "SetMovable", true)
-    call(f, "SetClampedToScreen", true)
-    call(f, "SetDontSavePosition", true)
-    call(f, "EnableMouse", UI.arrowFree)
-    call(f, "RegisterForDrag", "LeftButton")
-    f:SetScript("OnDragStart", function(self) call(self, "StartMoving") end)
-    f:SetScript("OnDragStop", function(self)
-        call(self, "StopMovingOrSizing")
-        UI.save(self, "arrow")
-    end)
+-- Locked, the arrow stays where it is and clicks go through it.
+function does.arrowlock()
+    NS.db.arrowLock = NS.db.arrowLock ~= true
+    UI.apply()
 end
 function does.lock()
     NS.db.lock = NS.db.lock ~= true
@@ -249,14 +236,11 @@ end
 function does.reset()
     local s, db = NS.char.tracker, NS.db
     s.at, s.w, s.h, s.arrow = nil, nil, nil, nil
-    db.scale, db.opacity, db.minimap.angle, db.minimap.hide, UI.arrowFree = 1, nil, 200, false, nil
+    db.scale, db.opacity, db.minimap.angle, db.minimap.hide = 1, nil, 200, false
     open()
     UI.apply()
     UI.place()
-    if NS.Arrow and NS.Arrow.frame then
-        NS.Arrow.anchor("TOP", 0, -120)
-        call(NS.Arrow.frame, "EnableMouse", false)
-    end
+    if NS.Arrow and NS.Arrow.frame then NS.Arrow.anchor("TOP", 0, -120) end
 end
 
 function M.act(word, arg)

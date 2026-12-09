@@ -307,10 +307,11 @@ return function(ROOT, Modules, check)
         gear()
         local b = button(text, UI.list.rows)
         if b then return click(b) end
-        for _, page in ipairs({ "options", "more" }) do
-            NS.UI.act("page", page)
+        NS.UI.act("page", "options")
+        for _ = 1, 2 do
             b = button(text, UI.list.rows)
             if b then return click(b) end
+            NS.UI.act("scroll", 14)
         end
         return false
     end
@@ -464,15 +465,15 @@ return function(ROOT, Modules, check)
         local route = P.route().id
         press("No")
         ok(not button("Yes") and P.route().id == route, "No: nothing moves")
-        menu("What should I play now?")
+        NS.UI.act("suggest")
         wait(1)
-        ok(button("Yes") and not UI.list.shown, "asked again by the menu")
+        ok(button("Yes"), "asked again by /fg suggest")
         press("Yes")
         wait(4)
         ok(P.route().id ~= route and not has("Move on to"), "Yes: the guide is opened")
         if button("Yes") then press("Yes") end
         wait(2)
-        menu("What should I play now?")
+        NS.UI.act("suggest")
         ok(toast("where you should be"), "nothing to suggest is said")
         clean("suggestions")
         -- Waits in a fight.
@@ -624,7 +625,7 @@ return function(ROOT, Modules, check)
         clean("list")
 
         -- Every page, at every offset, and every line of the menu.
-        for _, page in ipairs({ "menu", "options", "more", "guides", "zones", "levels", "behind", "later", "help", "steps" }) do
+        for _, page in ipairs({ "menu", "options", "guides", "zones", "levels", "behind", "later", "steps" }) do
             UI.act("page", page)
             local bad
             for _ = 1, 12 do
@@ -635,18 +636,25 @@ return function(ROOT, Modules, check)
             is(bad, nil, page .. ": layout and words")
         end
         local n = 0
-        for _, text in ipairs({ "What should I play now?", "Choose a guide", "Choose a starting zone", "Start at a level", "Dungeon steps", "Behind you", "Put off",
-            "What to do at", "Show the nearest", "Why this task", "Arrow: ", "Move the arrow", "Lock the window", "Window size", "Background", "Fade in a fight", "Minimap button", "Put everything",
-            "Undo the last", "Say the current", "Say memory", "Measure speed", "Chat commands", "Hide the guide", "More" }) do
+        for _, text in ipairs({ "Choose a guide", "Options", "Choose a starting zone", "Start at a level", "Dungeon steps", "Behind you", "Put off",
+            "Arrow: ", "Lock the arrow", "Lock the window", "Window size", "Background", "Fade in a fight", "Minimap button", "Put everything",
+            "Undo the last", "Hide the guide" }) do
             if menu(text) then n = n + 1 else ok(false, "the menu has " .. text) end
             if not UI.shown then UI.show(true) end
             wait(0.1)
         end
-        is(n, 25, "every line of the menu and its options can be clicked")
+        is(n, 17, "every line of the menu and its options can be clicked")
+        for _, text in ipairs({ "What should I play", "More", "Move the arrow", "Why this task", "Say ", "Measure speed", "Chat commands" }) do
+            ok(not menu(text), "the menu has no " .. text)
+        end
         UI.act("page", "menu")
-        ok(UI.list.h < 10 * 30 and not UI.list.foot[1].shown and not UI.list.back.shown, "the menu: as high as its lines, no foot, no way back")
+        local lines = 0
+        for _, x in ipairs(UI.list.rows) do if x.shown then lines = lines + 1 end end
+        ok(lines == 2 and not UI.list.foot[1].shown and not UI.list.back.shown, "the menu: a guide and the options, no foot, no way back")
         UI.act("page", "options")
-        ok(button("Arrow: o", UI.list.rows) and button("Window size: ", UI.list.rows) and label(button("Window size", UI.list.rows)):find("%d+%%$") and UI.list.back.shown, "options: on, off and values at the right")
+        ok(button("Arrow: o", UI.list.rows) and UI.list.back.shown, "options: on and off at the right")
+        NS.UI.act("scroll", 14)
+        ok(label(button("Window size: ", UI.list.rows)):find("%d+%%$"), "and values")
         UI.act("page", "steps")
         ok(UI.list.foot[1].shown and UI.list.foot[3].shown and not UI.list.back.shown, "the guide: a foot to scroll and come back")
         clean("menu")
@@ -709,14 +717,14 @@ return function(ROOT, Modules, check)
         ok(NS.db.arrow == false and not NS.Arrow.frame.shown, "arrow off")
         menu("Arrow: off")
         ok(NS.db.arrow == true and NS.Arrow.frame.shown, "and on")
-        menu("Move the arrow")
         local a = NS.Arrow.frame
-        ok(a.set.EnableMouse[1] == true and a.set.SetMovable[1] == true, "the arrow can be dragged")
+        ok(a.set.EnableMouse[1] == true and a.set.SetMovable[1] == true, "the arrow can be dragged, without asking")
         a.scripts.OnDragStart(a)
         a.points = { CENTER = { UIParent, "CENTER", 12, 34 } }
         a.scripts.OnDragStop(a)
         is(NS.char.tracker.arrow[4], 34, "and is saved")
-        ok(menu("Drag the arrow") and a.set.EnableMouse[1] == false, "done: clicks go through it again")
+        ok(menu("Lock the arrow: off") and NS.db.arrowLock == true and a.set.EnableMouse[1] == false, "locked: clicks go through it")
+        ok(menu("Lock the arrow: on") and NS.db.arrowLock == false and a.set.EnableMouse[1] == true, "unlocked: dragged again")
         menu("Lock the window: off")
         ok(NS.db.lock == true and UI.frame.head.set.EnableMouse[1] == false and not UI.frame.grip.shown, "lock: clicks go through, no grip")
         UI.frame.head.scripts.OnDragStart(UI.frame.head)
@@ -783,7 +791,7 @@ return function(ROOT, Modules, check)
         -- The minimap button.
         login({}, { tracker = { known = true } })
         local m = UI.mini
-        ok(m.parent == Minimap and m.w == 31 and m.points.CENTER, "minimap button, 31 x 31")
+        ok(m.parent == Minimap and m.w == 24 and m.points.CENTER, "minimap button, 24 x 24")
         m.scripts.OnClick(m, "LeftButton")
         ok(not UI.shown, "left click hides")
         m.scripts.OnClick(m, "LeftButton")
@@ -806,7 +814,7 @@ return function(ROOT, Modules, check)
         login({ menuUtil = true })
         UI.mini.scripts.OnClick(UI.mini, "RightButton")
         ok(W.menu == nil and UI.open == "menu", "right click: our menu, also where the client has one of its own")
-        ok(line("Hide the guide") and not UI.shown, "its lines work")
+        ok(line("Options") and UI.open == "options" and line("Behind you") and UI.open == "behind", "its lines work")
         clean("menu of the client")
         -- The game's Options > AddOns.
         login({ settings = true }, { tracker = { known = true } })
@@ -878,7 +886,7 @@ return function(ROOT, Modules, check)
             if name ~= "no text height" then is(layout(), nil, name .. ": layout") end
             bar("List")
             gear()
-            for _, word in ipairs({ "scale", "opacity", "lock", "fade", "minimap", "movearrow", "reset", "arrow", "arrow", "menu" }) do UI.act(word) end
+            for _, word in ipairs({ "scale", "opacity", "lock", "fade", "minimap", "arrowlock", "arrowlock", "reset", "arrow", "arrow", "menu" }) do UI.act(word) end
             local b = UI.frame.bar[1]
             b.scripts.OnEnter(b)
             b.scripts.OnLeave(b)

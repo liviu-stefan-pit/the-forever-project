@@ -257,7 +257,7 @@ end
 local function mini()
     if not Minimap then return end
     local b = CreateFrame("Button", "ForeverGuideMinimapButton", Minimap)
-    b:SetSize(31, 31)
+    b:SetSize(24, 24) -- as much as is seen of the other addons' buttons
     call(b, "SetFrameStrata", "MEDIUM")
     call(b, "SetFrameLevel", 8)
     local icon = b:CreateTexture(nil, "ARTWORK")
@@ -327,6 +327,27 @@ function M.sizeStop()
     f:SetWidth((UI.size()))
 end
 
+-- The arrow is dragged whenever the player wants, unless it is locked (Options): then clicks go through it.
+function M.arrowDragStart(f) call(f, "StartMoving") end
+function M.arrowDragStop(f)
+    call(f, "StopMovingOrSizing")
+    M.save(f, "arrow")
+end
+local function arrow()
+    local f = NS.Arrow and NS.Arrow.frame
+    if not f then return end
+    if not f.dragged then
+        f.dragged = true
+        call(f, "SetMovable", true)
+        call(f, "SetClampedToScreen", true)
+        call(f, "SetDontSavePosition", true)
+        call(f, "RegisterForDrag", "LeftButton")
+        f:SetScript("OnDragStart", run("arrowDragStart"))
+        f:SetScript("OnDragStop", run("arrowDragStop"))
+    end
+    call(f, "EnableMouse", NS.db.arrowLock ~= true)
+end
+
 -- A click on the header or its last button: only the header stays, or everything is back.
 function M.fold()
     NS.char.tracker.fold = not NS.char.tracker.fold or nil
@@ -356,6 +377,7 @@ function M.apply()
     local db = NS.db
     db.scale = num(db.scale, 0.8, 1.4, 1)
     local free, frame = db.lock ~= true, UI.frame
+    arrow()
     if not frame then return end
     frame:SetScale(db.scale)
     frame:SetSize(UI.size())

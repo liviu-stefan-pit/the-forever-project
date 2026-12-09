@@ -9,7 +9,7 @@ that fit, shows one thing to do at a time, and points an arrow at it. Part of
 ## Use
 
 - The window is there when you log in. Type `/fg`, or click the minimap button, to show or hide it.
-- **Menu**: right-click the window's header or the minimap button. It has the guides, **Options** (size, background, lock, arrow, dungeons) and help, all in one list beside the window: **<** goes back, **x** or Esc closes it.
+- **Menu**: right-click the window's header or the minimap button. It has the guides and **Options** (what you skipped or put off, where to start, size, background, lock, arrow, dungeons), all in one list beside the window: **<** goes back, **x** or Esc closes it.
 - **Markers.** A small arrow floats over the people (gold) and monsters (red) of the step, where the game draws a nameplate. People need friendly nameplates: the window
   offers once to turn them on. Click the step's text to hide or show the markers; **Options** switches them off.
 - Steps tick by themselves when the game confirms them. Opening a window or talking to somebody never ticks anything.
