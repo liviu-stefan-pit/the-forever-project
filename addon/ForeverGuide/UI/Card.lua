@@ -134,6 +134,56 @@ local function beyond(text)
     return at .. (at ~= "" and rest ~= "" and " " or "") .. rest, who
 end
 
+-- Does the line name it, as a whole: "Cactus" is not named by "Cactus Apples".
+local function names(line, name)
+    local a, b = line:find(name, 1, true)
+    return a and not line:sub(a - 1, a - 1):find("%a") and not line:sub(b + 1, b + 1):find("%a")
+end
+
+-- Does the sentence say only which quests to take or hand in? The rows say that already.
+local function bare(s, own)
+    local low = s:lower()
+    if not (low:find("accept", 1, true) or low:find("turn in", 1, true)) then return false end
+    for _, name in ipairs(own) do s = s:gsub(name:gsub("%p", "%%%0"), "") end
+    return s:lower():gsub("turn in", ""):gsub("%f[%a]accept%f[%A]", ""):gsub("%f[%a]and%f[%A]", ""):gsub("%f[%a]then%f[%A]", "")
+        :gsub("[%p%s]", "") == ""
+end
+
+-- What a task's words say beyond its rows, a line of the website a line: where to stay, what to pick up on the way for a
+-- later quest, when to leave. "Novice Elreth (next to Sarvis, 30.9, 66.1): accept The Damned. Come back at level 2." is
+-- "Come back at level 2.". ids: the quests the lines name, the task's own first. others: those that are not the task's.
+local function more(x, quests)
+    local text = plain(x[T.TEXT])
+    local who, at, rest = text:match("^([^%(:\n]+) (%b()):%s*(.*)$")
+    if who and at:find("%d+%.?%d*, ?%d+%.?%d*%)$") then text = rest end
+    local ids, own, mine = idsOf(x), {}, {}
+    for _, id in ipairs(ids) do
+        mine[id] = true
+        if quests[id] and quests[id][3] then own[#own + 1] = quests[id][3] end
+    end
+    table.sort(own, function(a, b) return #a > #b end)
+    local out = { ids = ids, others = {} }
+    for line in (text .. "\n"):gmatch("(.-)\n") do
+        local kept, from = {}, 1
+        while from <= #line do
+            local a, b = line:find("[%.!?]%s+", from)
+            local s = line:sub(from, a or #line)
+            if not bare(s, own) then kept[#kept + 1] = s end
+            from = (b or #line) + 1
+        end
+        if kept[1] then out[#out + 1] = table.concat(kept, " "):gsub("^%l", string.upper) end
+    end
+    local all = table.concat(out, "\n")
+    for id, q in pairs(all ~= "" and quests or {}) do
+        if not mine[id] and type(q[3]) == "string" and #q[3] > 3 and names(all, q[3]) then
+            out.others[#out.others + 1] = id
+            ids[#ids + 1] = id
+        end
+    end
+    table.sort(out.others)
+    return out
+end
+
 -- What is done without a quest, in two or three words as the website's check boxes.
 local CHORES = { L = "Train spells", H = "Set your hearthstone", S = "Use your hearthstone", F = "Get the flight path" }
 
@@ -188,7 +238,7 @@ function M.body(items, add, t, held, trip, route, mark, stops)
     local learn = t[T.ACTIONS][1] and t[T.ACTIONS][1][1] == "L"
     local heading = head and head.heading
     local rows = trip or { { t = t, open = true } }
-    local goals, seen = {}, {}
+    local goals, seen, hints = {}, {}, {}
     items.places = {}
     -- Where it is, and how far: the yards are written when the player moves.
     local function where(x, lead, inset, word)
@@ -209,7 +259,8 @@ function M.body(items, add, t, held, trip, route, mark, stops)
         where(t, BLUE)
     else
         -- The website's step, much shorter: a line an action, with its sign, the quest's name and, small, who has it.
-        -- The route's whole sentence is what the row says when the mouse is over it.
+        -- Under them what the route says beyond that, so that nothing of the website's step is missing. The route's
+        -- whole sentence is what the row says when the mouse is over it.
         small(heading, true, "lead")
         local function sub(text, style, word, arg, n, tip, g) add(text, style, word, arg, n, tip, g, "in") end
         -- Every task of the step, in the route's order: what is done stays, darker.
@@ -236,7 +287,8 @@ function M.body(items, add, t, held, trip, route, mark, stops)
         for _, m in ipairs(rows) do
             if on[m.t] then all[#all + 1] = m end
         end
-        local named = {}
+        local named, said = {}, {}
+        card.more = card.more or {}
         for _, m in ipairs(all) do
             local x, open = m.t, m.open
             local text = plain(x[T.TEXT])
@@ -273,12 +325,43 @@ function M.body(items, add, t, held, trip, route, mark, stops)
                 row(UI.plain(NS.Planner.name(x)), first and first[1]:find("[IX]") and "q-todo" or "q-go")
             end
             if x == t then where(x, "", "in", mark) end
+            for _, id in ipairs(idsOf(x)) do named[id] = true end
+            -- "Train your level 2 spells." is the row itself.
+            if open and not (x[T.ACTIONS][1] and x[T.ACTIONS][1][1] == "L") then
+                local lines = card.more[x] or more(x, quests)
+                card.more[x] = lines
+                for _, line in ipairs(lines) do
+                    -- Tasks of one sentence say it once.
+                    if not said[line] then
+                        said[line] = true
+                        sub(paint(line, quests, lines.ids), "text")
+                        for _, q in ipairs(lines.others) do
+                            if names(line, quests[q][3]) then hints[#hints + 1] = q end
+                        end
+                    end
+                end
+            end
         end
+        -- The quests those lines name that wait in the log for a later step: their numbers, so that what is picked
+        -- up on the way is counted here.
+        local later = {}
+        for _, m in ipairs(trip and trip.also or {}) do
+            for _, id in ipairs(idsOf(m.t)) do named[id] = true end
+        end
+        for _, q in ipairs(hints) do
+            local c = P.inner.code(q)
+            if not named[q] and #later < 3 and c % 4 >= 2 and c % 8 < 4 and math.floor(c / 8) % 32 > 0 then
+                named[q] = true
+                later[#later + 1] = { t = { [T.ACTIONS] = { { "C", q } } }, open = true }
+            end
+        end
+        hints = later
     end
     items.group = "tip"
-    if trip and trip.also[1] then
+    if (trip and trip.also[1]) or hints[1] then
         add("Also here, for later", "head")
-        UI.goalsOf(trip.also, quests, add, goals, seen, true)
+        if trip then UI.goalsOf(trip.also, quests, add, goals, seen, true) end
+        UI.goalsOf(hints, quests, add, goals, seen, true)
     end
     items.goals = goals[1] and goals or nil
     -- The route's tips for this step and this character, unless the player does not want them (Options: Route tips).

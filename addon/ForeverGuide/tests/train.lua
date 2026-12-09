@@ -58,7 +58,7 @@ return function(X)
     is(meters(), "", "counters: none before the quest is taken")
     take(1, { "Scorpid Worker slain: 0/10", 0, 10 }, { "0/4 Tails", 0, 4 })
     is(meters(), "Scorpid Worker slain=0/10; Tails=0/4", "counters: one row an objective, the count on its own")
-    ok(not has("Scorpids are south.") and X.hint("Scorpids are south."), "counters: the route's sentence is the row's tooltip, not a paragraph")
+    ok(has("Scorpids are south.") and X.hint("Scorpids are south."), "counters: the route's sentence is under the row, and its tooltip")
     is(X.layout(), nil, "counters: layout")
     local tables = X.UI().pool
     killed(1, 1, 4)
@@ -132,6 +132,7 @@ return function(X)
         .. " | Tip: Keep every skull. | Tip: For everybody. | Elite, Big One (group of 3): bring help.", "town stop: a line an action, who has it, then the tips of this character")
     ok(not has("turn in Scorpid Trouble") and X.hint("Sarvis (30.8, 66.2): turn in Scorpid Trouble, accept Cactus.") and X.hint("Come back at level 2."),
         "town stop: the website's sentences are the rows' tooltips")
+    ok(has("Come back at level 2.") and not has("accept Three"), "town stop: what a sentence says beyond the quests to take is on the card")
     is(X.UI().frame.step.text_, "Step 3 / 4", "town stop: the step's number is the website's")
     is(#X.UI().spots, 1, "town stop: one place, the arrow's")
     is(X.layout(), nil, "town stop: layout")
@@ -162,7 +163,7 @@ return function(X)
     end
     loop()
     is(meters(), "Paw=1/6; Skeleton slain=0/12; Wing=5/6", "card: all counters, in the step's order")
-    ok(has("Graveyard and the edges of Deathknell") and X.hint("Kill 1.") and X.hint("Kill 2.") and X.hint("Kill 3.") and not has("Kill 1."), "card: heading, and every text a tooltip")
+    ok(has("Graveyard and the edges of Deathknell") and X.hint("Kill 1.") and X.hint("Kill 2.") and X.hint("Kill 3.") and has("Kill 1.") and has("Kill 3."), "card: heading, every text under its rows and a tooltip")
     ok(has("Scorpid Trouble") and has("Cactus") and not has("places can be done now"), "card: the quests' names")
     is(#X.UI().spots, 1, "card: the arrow's place and yards")
     is(X.layout(), nil, "card: layout")
@@ -185,6 +186,19 @@ return function(X)
     wait(1)
     ok(X.UI().meters[1].count.set.SetTextColor[1] == 0.36 and meters():find("Paw=1/6", 1, true), "card: ticked by hand: green, and the game's number")
     X.clean("card")
+
+    -- What the route says of a later step's quest: on the card, with that quest's numbers.
+    X.guide(function()
+        return { id = "durotar-1-12", title = "Durotar", levels = { 1, 12 }, steps = {},
+            tasks = { { "durotar-1-12:north", 1, 2, 1411, 45, 50, { { "C", 1 } }, "Stay north.\nScorpid Trouble: kill them.\nCactus: pick up every one you pass.", nil, nil, 1 },
+                { "durotar-1-12:south", 1, 2, 1411, 45, 90, { { "C", 2 } }, "Cactus: the rest.", nil, nil, 1 }, t("end", 1, { { "T", 1 }, { "T", 2 } }) },
+            quests = { [1] = { 1, 1, "Scorpid Trouble" }, [2] = { 1, 1, "Cactus" } } }
+    end)
+    loop()
+    ok(has("Stay north.") and has("pick up every one you pass.") and not has("the rest"), "later: every line of the step is on the card (" .. screen() .. ")")
+    ok(has("Also here, for later") and meters() == "Paw=1/6; Wing=5/6; Skeleton slain=0/12", "later: the quest a line names is counted (" .. meters() .. ")")
+    is(X.layout(), nil, "later: layout")
+    X.clean("later")
 
     -- Training --------------------------------------------------------------------------------------
     local list, kind, spells, slots, cursor, filter, npcId

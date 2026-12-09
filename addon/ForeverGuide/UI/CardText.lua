@@ -1,335 +1,418 @@
 -- Generated from Card.lua by web/scripts/build-addon-data.ts (npm run addon:data). Do not edit.
 ForeverGuideNS.cardText = [==[
 local 
+ in ipairs(
 function
 return 
- in ipairs(
  and 
 then 
 end
 [T.ACTIONS]
+for _,
+quests
 name
+:gsub("
+:find("
 :match("^
+if not 
 items
 route
-or 
-if 
+true
+and
+line
 heading
 or"")..
-quests
+ or 
+if 
 edit:SetScript("
-:gsub("
-level
-and
-[T.STEP]
-:find("
-arrival
-true
 card
+level
+text
+then
+[T.STEP]
+arrival
 first
  .."
-NS.Route.
 [1]=="
-not 
-text
+%d+%.?%d
+or{})do
+NS.Route.
+plain(
+goals,seen,
 notes
-then
 ".. 
 nil,
-plain
-place
++1]=
+rest
+trip
 row.
+sub(
+","")
 tip
 class
-goals
-or{})do
-%d+%.?%d
+from
+open
+or 
+x[T.
+[1]
+UI.goalsOf(
+false
+hints
 list
-rest
+math.floor(
+table
 ,word
+)do
  your hearthstone",
 "or"
-x[T.
 .group
+[id]
 add(
 head
-open
-trip
-false
-[1]
- .. 
-="number"
-","
-,e.kind=="elite
+idsOf(
+others
+q[3]
+%l",string.upper)
+(.*)$")
+not 
 NS.
 ..(
-,style
-:sub(
-HUES.
-MUTED
-chore
+","
 edit
-)do
+ or
+return
+=="
 row
+ ..
 nil
 `
 `!NS=ForeverGuideNS
-`.`^`:Text`%loadstring`%`?`^compiling `&`#`'
-`!UI,P,T,State=`^UI,`^Progress,`=T,`^State
-`!`E,call=UI.`E,UI.call
+`8`m`:Text`%loadstring`%`l`mcompiling `&`$`'
+`!UI,P,T,State=`mUI,`mProgress,`ET,`mState
+`!plain,call=UI.plain,UI.call
 `!M={}
-`^UICard.UI=M
-`!GOLD,GREEN,BLUE,BRONZE,RED,`d="|cffffd24a`\|cff5dff6a`\|cff7eb3e0`\|cffe0b85a`\|cfff2604f`\|cffc4b496"
+`mUICard.UI=M
+`!GOLD,GREEN,BLUE,BRONZE,RED,MUTED="|cffffd24a`o|cff5dff6a`o|cff7eb3e0`o|cffe0b85a`o|cfff2604f`o|cffc4b496"
 `!HUES={grey="|cffa89d90",green="|cff74d86e",yellow="|cfff7d84e",orange="|cfff7a05c",red="|cfff2604f"}
-`!`" greyAt(`4)
-`.`4<=5 `&`#0 `'
-`.`4<=39 `&`#`4-math.floor(`4/10)-5 `'
-`#`4-math.floor(`4/5)-1
+`!`# greyAt(`;)
+`8`;<=5 `&`$0 `'
+`8`;<=39 `&`$`;-`\`;/10)-5 `'
+`$`;-`\`;/5)-1
 `'
-`!`" hue(q)
-`!`4,me=type(q)=="table"`5 q`Y,State.`4()
-`.type(`4)~`[`-type(me)~`[`&`#GOLD `'
-`!d=`4-me
-`#d>=5`%`cred `-d>=3`%`corange `-d>= -2`%`cyellow `-`4>greyAt(me)`5 `cgreen `-`cgrey
+`!`# hue(q)
+`!`;,me=type(q)`s`]"`3 q`W,State.`;()
+`8type(`;)~="number"`Utype(me)~="number"`&`$GOLD `'
+`!d=`;-me
+`$d>=5`%HUES.red`7d>=3`%HUES.orange`7d>= -2`%HUES.yellow`7`;>greyAt(me)`3 HUES.green`7HUES.grey
 `'
-`!VERBS={Kill=`9,Slay=`9,Loot=`9,Fight=`9,Avoid=`9,Find=`9,Collect=`9,Gather=`9,Hunt=`9}
-`!`" paint(s,`1,ids)
-s=s`3([%a'%- ]+) (%(%d+%-?%d*%))",`"(words,`4s)
-`!pre,`)=""`Os
-`!cut=words`*.*%f[%a]%l[%a'%-]*%s+()")
-`.cut `&pre,`)=words`b1,cut-1)`Os`bcut)`'
-`!space,`N=`)`*(%s*)(.*)$")
-pre,`)=pre`Zspace,`N
-`!`;=`)`*(%a+) ")
-`.`;`%VERBS[`;]`&pre,`)=pre`Z`;`< ",`)`b#`;+2)`'
-`.`?`)`7^%u")`&`#`i `'
-`#pre`ZRED`Z`)`< `C`4s`<|r"
+`!VERBS={Kill=`2,Slay=`2,Loot=`2,Fight=`2,Avoid=`2,Find=`2,Collect=`2,Gather=`2,Hunt=`2}
+`!`# paint(s,`*,ids)
+s=s`,([%a'%- ]+) (%(%d+%-?%d*%))",`#(words,`;s)
+`!pre,`+=""`^s
+`!cut=words`..*%f[%a]%l[%a'%-]*%s+()")
+`8cut `&pre,`+=words:`O1,cut-1)`^s:`Ocut)`'
+`!space,`L=`+`.(%s*)`k
+pre,`+=pre`u space,`L
+`!`@=`+`.(%a+) ")
+`8`@`%VERBS[`@]`&pre,`+=pre`u `@`A ",`+:`O#`@+2)`'
+`/`+`-^%u")`&`$`v `'
+`$pre`u RED`u `+`A `I`;s`A|r"
 `')
-`!`)s={}
-f`-_,id`$ids `K
-`!q=`1[id]
-`.q`%q[3]`&`)s[#`)s+1]=q `'
+`!`+s={}
+`)id`"ids `D
+`!q=`*`d
+`8q`%`i`&`+s[#`+s`Kq `'
 `'
-table.sort(`)s,`"(a,b)return#a[3]>#b[3]`')
+`].sort(`+s,`#(a,b)`r#a[3]>#b[3]`')
 `!used="|"
-f`-_,q`$`)s`g
-`.`?used`7|`Cq[3].."|",1,`9)`B
-used=used`Zq[3].."|"
-`!`U,`N=s`*(|c.-|r)(.*)$")
-s=(`U `0(`N `-s):gsub(q[3]`3%p`\%%%0"),hue(q).."%0|r",1)
+`)q`"`+s`_
+`/used`-|`I`i.."|",1,`2)`=
+used=used`u `i.."|"
+`!`f,`L=s`.(|c.-|r)`k
+s=(`f `6(`L`7s):g`O`i`,%p`o%%%0"),hue(q).."%0|r",1)
 `'
 `'
-return(s`3%(%d[%d%.%-]*, ?%d[%d%.%-]*%)",BLUE`<%0|r"))
+`r(s`,%(%d[%d%.%-]*, ?%d[%d%.%-]*%)",BLUE`A%0|r"))
 `'
-`!`" idsOf(t)
+`!`# `gt)
 `!out={}
-f`-_,a`$t`(`g
-`!id=a`>I"`5 a[4]`-a`Y`7[ATC]")`5 a[2]
-`.id `&out[#out+1]=id `'
+`)a`"t`(`_
+`!id=a`BI"`3 a[4]`Ua`W`-[ATC]")`3 a[2]
+`8id `&out[#out`Kid `'
 `'
-`#out
+`$out
 `'
-`!`" coloured(t,`1,`8)
-`!s=`E(t[T.TEXT])
-`!`;=t`(`Y
-`.`8 `B
-s=("\n`Cs)`3\n(%u[%a ]+:)`\\n`CBRONZE`<%1|r")`b2)
-else`.`; `5(`;`>A"`-`;`>T")`B
-s=s`3^([^%(:\n]+)",GREEN`<%1|r",1)
+`!`# coloured(t,`*,`?)
+`!s=`Ft[T.TEXT])
+`!`@=t`(`W
+`8`? `=
+s=("\n`Is)`,\n(%u[%a ]+:)`o\n`IBRONZE`A%1|r"):`O2)
+else`8`@ `3(`@`BA"`U`@`BT")`=
+s=s`,^([^%(:\n]+)",GREEN`A%1|r",1)
 `'
-`#paint(s,`1,idsOf(t))
+`$paint(s,`*,`gt))
 `'
-`!`" `F(`/)
-`.`?`/`7^Town stop")`&`#`/ `'
-`#`/`*(.-%))[%.:]")`-`/`*(.-)[%.:]%s")`-`/
+`!`# place(`5)
+`/`5`-^Town stop")`&`$`5 `'
+`$`5`.(.-%))[%.:]")`U`5`.(.-)[%.:]%s")`U`5
 `'
-`" M.link()
-`!`f=CreateFrame("EditBox",`DUI.frame)
-UI.`f=`f
-call(`f,"SetAutoFocus",`X)
-UI.font(`f)
-`!back=`f:CreateTexture(`D"BACKGROUND")
+`# M.link()
+`!`p=CreateFrame("EditBox",`JUI.frame)
+UI.`p=`p
+call(`p,"SetAutoFocus",`Y)
+UI.font(`p)
+`!back=`p:CreateTexture(`J"BACKGROUND")
 back:SetAllPoints();
-(back.SetColorTexture `-back.SetTexture)(back,0.15,0.2,0.26,1)
-`!all=`"(e)call(e,"HighlightText")`'
-`2OnTextChanged",`"(e)
-`.e:GetText()~=e.url `&e:SetText(e.url)`'
+(back.SetColorTexture`7back.SetTexture)(back,0.15,0.2,0.26,1)
+`!all=`#(e)call(e,"HighlightText")`'
+`9OnTextChanged",`#(e)
+`8e:GetText()~=e.url `&e:SetText(e.url)`'
 `')
-`2OnEscapePressed",`"(e)e:ClearFocus()`')
-`2OnEditFocusGained",all)
-`2OnMouseUp",all)
+`9OnEscapePressed",`#(e)e:ClearFocus()`')
+`9OnEditFocusGained",all)
+`9OnMouseUp",all)
 `'
-`" M.left(`h)
-`#`E(`G`))`_`Gab`5oned `5" (ab`5oned)"`-`Gback `5" (fits you now)"`0 `d`<  `C`Gsteps
-`_`Gsteps==1 `5" step`Q steps")`_`Gyards `5("  %d yd"):format(`Gyards)or"")
-`_`Gminutes `5("  about %d min"):format(`Gminutes)`0(`Gguide `5"  in `C`Gguide `0"|r"
+`# M.left(`t)
+`$`F`N`+)`n`Nab`3oned `3" (ab`3oned)"`U`Nback `3" (fits you now)"`6 MUTED`A  `I`Nsteps
+`n`Nsteps==1 `3" step`b steps")`n`Nyards `3("  %d yd"):format(`Nyards)or"")
+`n`Nminutes `3("  about %d min"):format(`Nminutes)`6(`Nguide `3"  in `I`Nguide `6"|r"
 `'
-`!`" label(q)
-`#hue(q)`_type(q`Y)=`[`5"[`Cq`Y.."] "`0 q[3].."|r"
+`!`# label(q)
+`$hue(q)`ntype(q`W)`snumber"`3"[`Iq`W.."] "`6 `i.."|r"
 `'
-`!`" beyond(`@)
-`!who,at,`N=`@`*([^%(:\n]+) (%b()):%s*(.*)$")
-`.`?who `-`?at`7`L*, ?`L*%)$")`&`#`@ `'
-at=at`b2,-2)`3,?%s*`L*, ?`L*$`\")
-`N=`N`*[^\n]-%.%s+(.+)$")`-`N`*[^\n]*\n(.+)$")or""
-`.at~=""`&at=at`3^%l",string.upper)`_at`7[%.!?]$")`5"`Q.")`'
-`#at `_at~=""`5 `N~=""`5" "`0 `N,who
+`!`# beyond(`<)
+`!who,at,`L=`<`.([^%(:\n]+) (%b()):%s*`k
+`/who`7`lat`-`C*, ?`C*%)$")`&`$`< `'
+at=at:`O2,-2)`,,?%s*`C*, ?`C*$`P
+`L=`L`.[^\n]-%.%s+(.+)$")`U`L`.[^\n]*\n(.+)$")or""
+`8at~=""`&at=at`,^`j`nat`-[%.!?]$")`3"`b.")`'
+`$at `nat~=""`3 `L~=""`3" "`6 `L,who
 `'
-`!CHORES={L="Train spells",H="Set`PS="Use`PF="Get the flight path"}
-`!`" told(`,)
-`.`,.told==`i `B
-`!build,out=`^`A[`,.id],`X
-`.build `B
+`!`# `+s(`4,`+)
+`!a,b=`4:find(`+,1,`2)
+`$a`%`l`4:`Oa-1,a-1)`-%a")`3 `l`4:`Ob+1,b+1)`-%a")
+`'
+`!`# bare(s,own)
+`!low=s:lower()
+`8not(low`-accept",1,`2)`Ulow`-turn in",1,`2))`&`$`Y `'
+`)`+`"own`_ s=s:g`O`+`,%p`o%%%0"),"")`'
+`$s:lower()`,turn in`P`,%f[%a]accept%f[%A]`P`,%f[%a]`3%f[%A]`P`,%f[%a]`=%f[%A]`P
+`,[%p%s]`P`s"
+`'
+`!`# more(x,`*)
+`!`<=`F`VTEXT])
+`!who,at,`L=`<`.([^%(:\n]+) (%b()):%s*`k
+`8who`%at`-`C*, ?`C*%)$")`&`<=`L `'
+`!ids,own,mine=`gx),{},{}
+`)id`"ids`_
+mine`d=`2
+`8`*`d`3 `*`d[3]`&own[#own`K`*`d[3]`'
+`'
+`].sort(own,`#(a,b)`r#a>#b `')
+`!out={ids=ids,`h={}}
+f`U`4 in(`<`A\n"):gmatch("(.-)\n"`_
+`!kept,`S={},1
+while `S<=#`4 do
+`!a,b=`4`-[%.!?]%s+",`S)
+`!s=`4:`O`S,a`q#`4)
+`/bare(s,own)`&kept[#kept`Ks `'
+`S=(b`q#`4)+1
+`'
+`8kept`W`&out[#out`K`].concat(kept," ")`,^`j`'
+`'
+`!all=`].concat(out,"\n")
+f`Uid,q in pairs(all~=""`3 `* `D
+`/mine`d`3 type(`i)`sstring"`3#`i>3`%`+s(all,`i)`=
+out.`h[#out.`h`Kid
+ids[#ids`Kid
+`'
+`'
+`].sort(out.`h)
+`$out
+`'
+`!CHORES={L="Train spells",H="Set`aS="Use`aF="Get the flight path"}
+`!`# told(`1)
+`8`1.told==`v `=
+`!build,out=`m`H[`1.id],`Y
+`8build `=
 out={}
-f`-id,n in pairs(build()`g
-`.n.`Hs `-n.elite `&out[id]={n.`Hs or{},n.elite or{}}`'
+f`Uid,n in pairs(build()`_
+`8n.`Qs`7n.elite `&out`d={n.`Qs`q{},n.elite`q{}}`'
 `'
 `'
-`,.told=out
+`1.told=out
 `'
-`#`,.told `-`i
+`$`1.told`7`v
 `'
-`!`" mine(`H,`I)
-`.`H.roles `-`H.dungeons `-`H.kind=="profession"`&`#`X `'
-`.`?`H.`Ies `&`#`9 `'
-f`-_,c`$`H.`Ies`g
-`.c==`I `&`#`9 `'
+`!`# mine(`Q,`R)
+`8`Q.roles`7`Q.dungeons`7`Q.kind`sprofession"`&`$`Y `'
+`/`Q.`Res `&`$`2 `'
+`)c`"`Q.`Res`_
+`8c==`R `&`$`2 `'
 `'
-`#`X
+`$`Y
 `'
-`" M.body(`+,add,t,held,`W,`,,mark,stops)
-`!`U=`,`%`,.steps[t`6]
-`!`1=`,`%`,.`1 or{}
-`!`8=`=flag(`U,"A")
-`!many=`W `5#`W>1
-`+.from=`W`%`W.id `-t`6.."#`Ct[T.IDX]
+`# M.body(`0,add,t,held,`M,`1,mark,stops)
+`!`f=`1`%`1.steps[t`>]
+`!`*=`1`%`1.`*`q{}
+`!`?=`Eflag(`f,"A")
+`!many=`M `3#`M>1
+`0.`S=`M`%`M.id`7t`>.."#`It[T.IDX]
 `!`:=UI.`:
-`.`?`: `-`:.id~=`+.from `-`:.`,~=`, or(`?many`%`:.task~=t)`B
-`:={id=`+.from,`,=`,,task=t,`)=UI.`E(`^Planner.`)(t))}
+`/`:`7`:.id~=`0.`S`7`:.`1~=`1`q(`lmany`%`:.task~=t)`=
+`:={id=`0.`S,`1=`1,task=t,`+=UI.`F`mPlanner.`+(t))}
 UI.`:=`:
 `'
-`!`" say(v)
-`.type(v)=="table"`&v=`=`@(v,`=character())`'
-`#v`%`E(v)
+`!`# say(v)
+`8type(v)`s`]"`&v=`E`<(v,`Echaracter())`'
+`$v`%`Fv)
 `'
-`!`" small(v,cut`a)
-v=`?`8`%say(v)
-`.v`%cut `&v=`F(v)`'
-`.v `&`Tv`a or"small")`'
+`!`# small(v,cut,style)
+v=`l`?`%say(v)
+`8v`%cut `&v=place(v)`'
+`8v `&`ev,style`q"small")`'
 `'
-`!learn=t`(`Y`5 t`(`Y`>L"
-`!`/=`U`%`U.`/
-`!`hs=`W or{{t=t,`V=`9}}
-`!`J,seen={},{}
-`+.`Fs={}
-`!`" where(x,lead,inset`O)
-`.not(`RMAP]`5 `RX])`&`#`'
-`:[x]=`:[x]`-`^Ar`G`F({`RMAP],`RX],`RY]})
-`!`F=lead`Z`:[x]`_lead==BLUE `5"|r`Q")
-`T`F`<  00000 yd`\where"`O,`D`Dword`%`^Marks.`H,`Dinset)
-`+.`Fs[#`+.`Fs+1]={#`+,`F,`RMAP],`RX],`RY]}
+`!learn=t`(`W`3 t`(`W`BL"
+`!`5=`f`%`f.`5
+`!`ts=`M`q{{t=t,`T=`2}}
+`!`G`Z={},{},{}
+`0.places={}
+`!`# where(x,lead,inset`^)
+`8not(`VMAP]`3 `VX])`&`$`'
+`:[x]=`:[x]`U`mAr`Nplace({`VMAP],`VX],`VY]})
+`!place=lead`u `:[x]`nlead==BLUE `3"|r`b")
+`eplace`A  00000 yd`owhere"`^,`J`Jword`%`mMarks.`Q,`Jinset)
+`0.places[#`0.places`K{#`0,place,`VMAP],`VX],`VY]}
 `'
-`+`S="now"
-`.held `-`8 `B
-`T(held `5"Done: "`0(learn`%CHORES.L `-`8 `5"Go to `C`,.title `-`:.`)),"title")
-`.held `&`T"Close the window `-walk on,`%the next task comes.`\here")`'
-small(`/,`9)
-`Tcoloured(t,`1,`8),`Dmark,`D`Dmark`%`^Marks.`H)
+`0`c="now"
+`8held`7`? `=
+`e(held `3"Done: "`6(learn`%CHORES.L`7`? `3"Go to `I`1.title`7`:.`+),"title")
+`8held `&`e"Close the window`7walk on,`%the next task comes.`ohere")`'
+small(`5,`2)
+`ecoloured(t,`*,`?),`Jmark,`J`Jmark`%`mMarks.`Q)
 where(t,BLUE)
 else
-small(`/,`9,"lead")
-`!`" sub(`@`a`O,arg,n,`H,g)`T`@`a`O,arg,n,`H,g,"in")`'
-`!`M,on,all=`:.`M,{},{}
-`.`?`M `-`:.step~=t`6`B
-`M={}
-f`-_,x`$`,`%`,.tasks `K
-`.x`6==t`6`&`M[#`M+1]=x `'
+small(`5,`2,"lead")
+`!`# `O`<,style`^,arg,n,`Q,g)`e`<,style`^,arg,n,`Q,g,"in")`'
+`!`[,on,all=`:.`[,{},{}
+`/`[`7`:.step~=t`>`=
+`[={}
+`)x`"`1`%`1.tasks `D
+`8x`>==t`>`&`[[#`[`Kx `'
 `'
-`:.`M,`:.step=`M,t`6
+`:.`[,`:.step=`[,t`>
 `'
-f`-_,m`$`hs`g on[m.t]=m `'
-f`-_,x`$`M`g
+`)m`"`ts`_ on[m.t]=m `'
+`)x`"`[`_
 `!m=on[x]
-`.m `B
-on[x]=`i
+`8m `=
+on[x]=`v
 else
 `!st=P.status(x)
-m=st~="na"`5{t=x,`V=st=="`V"}
+m=st~="na"`3{t=x,`T=st`s`T"}
 `'
-`.m `&all[#all+1]=m `'
+`8m `&all[#all`Km `'
 `'
-f`-_,m`$`hs`g
-`.on[m.t]`&all[#all+1]=m `'
+`)m`"`ts`_
+`8on[m.t]`&all[#all`Km `'
 `'
-`!`)d={}
-f`-_,m`$all`g
-`!x,`V=m.t,m.`V
-`!`@=`E(`RTEXT])
-`!_,who=beyond(`@)
-`!`H=`V `5(`@~=""`5 `@`<\n`Q")
-`_x`(`Y`5 x`(`Y`>L"`5"Open the training `M: this ticks when you close it.\n"`0"Shift-click: tick it by h`5."`-`i
-`!from=#`+
-`!`" `h(`),sign)
-`.`?`V `&`)=`d`Z`)`3|c%x%x%x%x%x%x%x%x`\")`3|r`\").."|r  `CGREEN`<Done|r"`'
-`T`),"quest",`V `5"entry"`-`D`V`%x `-`D`D`H,`Dsign)
+`!`+d,said={},{}
+`:.more=`:.more`q{}
+`)m`"all`_
+`!x,`T=m.t,m.`T
+`!`<=`F`VTEXT])
+`!_,who=beyond(`<)
+`!`Q=`T `3(`<~=""`3 `<`A\n`b")
+`nx`(`W`3 x`(`W`BL"`3"Open the training `[: this ticks when you close it.\n"`6"Shift-click: tick it by h`3."`U`v
+`!`S=#`0
+`!`# `t(`+,sign)
+`/`T `&`+=MUTED`u `+`,|c%x%x%x%x%x%x%x%x`P`,|r`P.."|r  `IGREEN`ADone|r"`'
+`e`+,"quest",`T `3"entry"`U`J`T`%x`7`J`J`Q,`Jsign)
 `'
-`!`e
-f`-_,a`$x`(`g
-`!q=(a`>T"`-a`>A")`5 `1[a[2]]
-`.q`%q[3]`B
-`h(label(q)`_who`%`d`<  `Cwho`<|r`Q"),a`>T"`5"q-turnin`Qq-accept")
+`!chore
+`)a`"x`(`_
+`!q=(a`BT"`Ua`BA")`3 `*[a[2]]
+`8q`%`i`=
+`t(label(q)`nwho`%MUTED`A  `Iwho`A|r`b"),a`BT"`3"q-turnin`bq-accept")
 `'
-`e=`e `-CHORES[a`Y]
+chore=chore`7CHORES[a`W]
 `'
-`.`e `&`h(`e `_who`%from==#`+`%`d`<  `Cwho`<|r`Q"),"box")`'
+`8chore `&`t(chore `nwho`%`S==#`0`%MUTED`A  `Iwho`A|r`b"),"box")`'
 `!at
-UI.`JOf({m},`1,sub,`J,seen,`"(q)
-at=#`++1
-`h(label(`1[q]or{`D`Dtostring(q)}),"q-todo")
-`.`)d[q]`&at= -at `'
-`)d[q]=`9
+`X{m},`*,sub,`G`#(q)
+at=#`0+1
+`t(label(`*[q]or{`J`Jtostring(q)}),"q-todo")
+`8`+d[q]`&at= -at `'
+`+d[q]=`2
 `')
-`.at`%at<0 `5#`+== -at `&`+[#`+]=`i `'
-if#`+==from `B
-`!`;=x`(`Y
-`h(UI.`E(`^Planner.`)(x)),`;`%`;`Y`7[IX]")`5"q-todo`Qq-go")
+`8at`%at<0 `3#`0== -at `&`0[#`0]=`v `'
+if#`0==`S `=
+`!`@=x`(`W
+`t(UI.`F`mPlanner.`+(x)),`@`%`@`W`-[IX]")`3"q-todo`bq-go")
 `'
-`.x==t `&where(x,"`\in",mark)`'
+`8x==t `&where(x,"`oin",mark)`'
+`)id`"`gx)`_ `+d`d=`2 `'
+`8`T`%not(x`(`W`3 x`(`W`BL")`=
+`!`4s=`:.more[x]`Umore(x,`*)
+`:.more[x]=`4s
+`)`4`"`4s`_
+`/said[`4]`=
+said[`4]=`2
+`Opaint(`4,`*,`4s.ids),"`<")
+`)q`"`4s.`h`_
+`8`+s(`4,`*[q][3])`&`Z[#`Z`Kq `'
 `'
 `'
-`+`S="`H"
-`.`W`%`W.also`Y`B
-`T"Also here, f`-later`\`U")
-UI.`JOf(`W.also,`1,add,`J,seen,`9)
 `'
-`+.`J=`J`Y`5 `J `-`i
-`.`^db.`Hs~=`X`%`?`8`%`, `B
+`'
+`'
+`!later={}
+`)m`"`M`%`M.also `D
+`)id`"`gm.t)`_ `+d`d=`2 `'
+`'
+`)q`"`Z`_
+`!c=P.inner.code(q)
+`/`+d[q]`3#later<3`%c%4>=2`%c%8<4`%`\c/8)%32>0 `=
+`+d[q]=`2
+later[#later`K{t={`(={{"C",q}}},`T=`2}
+`'
+`'
+`Z=later
+`'
+`0`c="`Q"
+if(`M`%`M.also`W)`U`Z`W`=
+`e"Also here, f`Ulater`o`f")
+`8`M `&`X`M.also,`*,add,`G`2)`'
+`X`Z,`*,add,`G`2)
+`'
+`0.goals=goals`W`3 goals`7`v
+`8`mdb.`Qs~=`Y`%`l`?`%`1 `=
 `!n=0
-`!`" `H(`@,c`O)
+`!`# `Q(`<,c`^)
 n=n+1
-`.n<=4 `&`Tc`Zword`<|r`Cpaint(`E(`@),`1),"`@")`'
+`8n<=4 `&`ec`u word`A|r`Ipaint(`F`<),`*),"`<")`'
 `'
-f`-line in((say(`U`%`U.`A)`0"\n"):gmatch("(.-)\n"`g
-`.line~=""`5 `?line`7^Train your [%w ]+ spells%.?$")`&`H(line,BLUE,"Tip: ")`'
+f`U`4 in((say(`f`%`f.`H)`6"\n"):gmatch("(.-)\n"`_
+`8`4~=""`3 `l`4`-^Train your [%w ]+ spells%.?$")`&`Q(`4,BLUE,"Tip: ")`'
 `'
-`!`A=told(`,)
-`A=`A`%`A[t`6]
-`!`I=`=character().`I
-f`-_,e`$`A`%`A`Y`K
-`.mine(e,`I)`&`H(e.`@`]"`5 RED `-BLUE`]"`5"Elite: `QTip: ")`'
+`!`H=told(`1)
+`H=`H`%`H[t`>]
+`!`R=`Echaracter().`R
+`)e`"`H`%`H`W`D
+`8mine(e,`R)`&`Q(e.`<,e.kind`selite"`3 RED`7BLUE,e.kind`selite"`3"Elite: `bTip: ")`'
 `'
-f`-_,e`$`A`%`A[2]`K
-`!`)="Elite, "`_e.`) or"a strong one")`_e`S `5" (group of `Ce`S`<)"`0": "
-`!any=`X
-f`-_,x`$e.`Hs `K
-`.mine(x,`I)`B
-any=`9
-`H(x.`@,RED,`))
-`'
-`'
-`.`?any `&`H("bring help.",RED,`))`'
+`)e`"`H`%`H[2]`D
+`!`+="Elite, "`ne.`+`q"a strong one")`ne`c `3" (group of `Ie`c`A)"`6": "
+`!any=`Y
+`)x`"e.`Qs `D
+`8mine(x,`R)`=
+any=`2
+`Q(x.`<,RED,`+)
 `'
 `'
-`+`S=`i
+`/any `&`Q("bring help.",RED,`+)`'
+`'
+`'
+`0`c=`v
 `'
 ]==]
