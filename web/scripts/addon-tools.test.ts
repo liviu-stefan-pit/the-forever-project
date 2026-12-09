@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { fallbackFiles, install, sourceFolders } from "./addon-install.ts";
+import { install, isOldPart, sourceFolders } from "./addon-install.ts";
 import { findFolders, printErrors, printId, printPerf, readCharacter, run, summarize } from "./addon-results.ts";
 
 const ADDON = fileURLToPath(new URL("../../addon", import.meta.url));
@@ -151,21 +151,22 @@ describe("installer", () => {
     expect(log).toContain("delete by hand if unused: ForeverGuide_Old");
   });
 
-  it("makes the copy of every module, off by default", () => {
-    write(join(source, "ForeverGuide_X/ForeverGuide_X.toc"), "## Interface: 1\n## Version: 2\n## LoadOnDemand: 1\n## X-ForeverGuide-Data: X\n\nData\\x.lua\n");
-    write(join(source, "ForeverGuide_X/Data/x.lua"), "x");
-    expect(install(source, game, true).join("\n")).toContain("would add ForeverGuide_All");
-    expect(tree(addons)).not.toContain("ForeverGuide_All");
-    install(source, game, false);
-    expect(tree(join(addons, "ForeverGuide_All"))).toEqual(["Data", "Data/x.lua", "ForeverGuide_All.toc"]);
-    const toc = readFileSync(join(addons, "ForeverGuide_All/ForeverGuide_All.toc"), "utf8").split("\n");
-    expect(toc).toEqual(expect.arrayContaining(["## Interface: 1", "## Version: 2", "## DefaultState: disabled", "Data\\x.lua"]));
-    expect(toc.join("\n")).not.toContain("LoadOnDemand");
-    expect(install(source, game, false).join("\n")).toContain("replace ForeverGuide_All");
-  });
-
-  it("can pack the addon of this repo: no two parts have a file of the same name", () => {
-    expect([...fallbackFiles(ADDON).keys()]).toEqual(expect.arrayContaining(["ForeverGuide_All.toc", "Marks.lua", "MarksRare.lua"]));
+  it("removes the folders of 0.3 and older, and no other", () => {
+    write(join(addons, "ForeverGuide_UI/ForeverGuide_UI.toc"), "## LoadOnDemand: 1\n## X-ForeverGuide-Part: UI\n");
+    write(join(addons, "ForeverGuide_20_22/ForeverGuide_20_22.toc"), "## X-ForeverGuide-Data: 20_22\n");
+    write(join(addons, "ForeverGuide_20_22/Data/x.lua"), "x");
+    write(join(addons, "ForeverGuide_All/ForeverGuide_All.toc"), "## DefaultState: disabled\n");
+    write(join(addons, "ForeverGuide_TestLoadA/ForeverGuide_TestLoadA.toc"), "toc");
+    write(join(addons, "ForeverGuide_Mine/ForeverGuide_Mine.toc"), "## Title: somebody's own\n");
+    expect(isOldPart(addons, "ForeverGuide_UI")).toBe(true);
+    expect(isOldPart(addons, "ForeverGuide_Mine")).toBe(false);
+    const before = tree(addons);
+    expect(install(source, game, true).join("\n")).toContain("would remove ForeverGuide_20_22");
+    expect(tree(addons)).toEqual(before);
+    const log = install(source, game, false).join("\n");
+    expect(readdirSync(addons).sort()).toEqual(["AdventureLog", "ForeverGuide", "ForeverGuideOther", "ForeverGuide_Mine", "ForeverGuide_Old", "ForeverGuide_Test"]);
+    expect(log).toContain("removed ForeverGuide_All");
+    expect(log).toContain("delete by hand if unused: ForeverGuide_Mine, ForeverGuide_Old");
   });
 
   it("refuses a missing game folder, and a file in the way before changing anything", () => {
@@ -175,8 +176,8 @@ describe("installer", () => {
     expect(readFileSync(join(addons, "ForeverGuide/old.lua"), "utf8")).toBe("old");
   });
 
-  it("copies every ForeverGuide addon of the repo, and the release never builds the test ones", () => {
-    expect(sourceFolders(ADDON)).toEqual(expect.arrayContaining(["ForeverGuide", "ForeverGuide_Test", "ForeverGuide_TestLoadA", "ForeverGuide_TestLoadB"]));
+  it("the repo has the guide as one addon and the test recorder, and the release never builds the recorder", () => {
+    expect(sourceFolders(ADDON)).toEqual(["ForeverGuide", "ForeverGuide_Test"]);
     const release = readFileSync(new URL("../../.github/workflows/release-addons.yml", import.meta.url), "utf8");
     expect(release).toContain('if [[ "$name" == ForeverGuide_Test* ]]; then');
   });

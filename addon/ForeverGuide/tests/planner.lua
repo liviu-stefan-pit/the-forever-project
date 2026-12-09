@@ -1,7 +1,7 @@
 -- ForeverGuide planner tests (plan §7.1 to §7.3, §7.5, §12). Run by tests/run.lua. Every case is a fresh login on a mocked
 -- client; every map is 1000 x 1000 yards, so one percent is ten yards.
 
-return function(ROOT, tocFiles, check)
+return function(ROOT, Modules, check)
     local W, NS, P, L
     local real, GLOBALS = {}, { "CreateFrame", "UnitPosition", "GetPlayerFacing", "UnitOnTaxi", "IsInInstance", "UnitIsDeadOrGhost",
         "C_Map", "CreateVector2D", "C_Timer", "UnitRace", "UnitClass", "UnitLevel", "UnitXP", "C_QuestLog", "InCombatLockdown", "UnitExists",
@@ -136,13 +136,10 @@ return function(ROOT, tocFiles, check)
     local function boot(saved)
         NS = {}
         ForeverGuideDB, ForeverGuideCharDB = {}, saved
-        for _, file in ipairs(tocFiles()) do
-            if file ~= "Data/Index.lua" or W.realData then assert(loadfile(ROOT .. "/" .. file))("ForeverGuide", NS) end
-        end
-        local parts = dofile(ROOT .. "/tests/modules.lua")(ROOT, W.realData and NS.data or { order = {} })
-        if not W.realData then
+        -- The window has its own tests.
+        Modules.run(NS, { without = { UI = true }, index = not W.realData and function()
             NS.data = { starts = { Orc = "p1" }, chains = { p1 = { "p1", "p2" } }, handoff = "handoff",
-                packs = { p1 = { "One", 1, 10, "p2", 100, "p1" }, p2 = { "Two", 10, 20, "handoff", 100, "p2" } } }
+                packs = { p1 = { "One", 1, 10, "p2", 100 }, p2 = { "Two", 10, 20, "handoff", 100 } } }
             local builders = {
                 p1 = function() return { title = "One", steps = W.steps, tasks = W.tasks, quests = W.quests, npcs = W.npcs, areas = W.areas } end,
                 p2 = function()
@@ -154,23 +151,13 @@ return function(ROOT, tocFiles, check)
                     return { title = "Two", steps = {}, tasks = rows, quests = {} }
                 end,
             }
-            C_AddOns.LoadAddOn = function(name)
-                local id = name:match("^ForeverGuide_(.+)$")
-                if builders[id] then
-                    NS.packs[id] = builders[id]
-                    return true
-                end
-                return id ~= "UI" and parts.part(id) or nil -- the window has its own tests
-            end
-        else
-            C_AddOns.LoadAddOn = parts.load
-        end
+            for id, builder in pairs(builders) do NS.packs[id] = builder end
+        end or nil })
         fire("ADDON_LOADED", "ForeverGuide")
         fire("PLAYER_ENTERING_WORLD")
         fire("QUEST_LOG_UPDATE")
         wait(6)
         P = NS.Progress
-        NS.Loader.part("Planner")
         L = NS.Planner
         L.listen(function(what, arg) W.heard[#W.heard + 1] = what .. (arg and ":" .. arg or "") end)
         L.start()

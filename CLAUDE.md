@@ -27,7 +27,7 @@ Read, in this order:
 3. [docs/ROUTE_FILES.md](docs/ROUTE_FILES.md): file layout. Never rename a step id that still has a job.
 
 Edit only `research/routes/`. Never edit the generated Lua
-(`addon/ForeverGuide*/Data/*.lua`, and the `.toc` files of the guide modules): `npm run data`, `npm run dev` and `npm run build` in
+(`addon/ForeverGuide/Data/*.lua`, and the list of those files at the end of `ForeverGuide.toc`): `npm run data`, `npm run dev` and `npm run build` in
 `web/` rewrite it from the routes. Commit the regenerated files with the route edit; CI fails when they differ.
 
 Changing where a guide ends means fixing the next guide's arrival step in the same change.

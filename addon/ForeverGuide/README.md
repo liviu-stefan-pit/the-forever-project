@@ -20,8 +20,8 @@ that fit, shows one thing to do at a time, and points an arrow at it. Part of
 
 ## Install
 
-Copy every `ForeverGuide*` folder of the zip into `World of Warcraft\_forever_\Interface\AddOns\`. All of them belong together: most load only
-when they are needed, so memory stays small.
+Copy the `ForeverGuide` folder of the zip into `World of Warcraft\_forever_\Interface\AddOns\`. It is one folder and one line in
+the game's AddOns list. Coming from 0.3 or older: delete every `ForeverGuide_` folder there first, they are not used any more.
 
 ## What it does not do
 

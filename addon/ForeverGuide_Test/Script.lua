@@ -24,7 +24,7 @@ T.sessions = {
         need = "Use an existing one, best one that knows two flight paths. Do not create one for this. Stand outdoors, near a town, with easy monsters and quest givers around.",
         steps = {
             { { "p3b.window" }, Do = "Read this window. You can drag it. The X closes it, and `/fgtest` opens it again.", See = "Can you read everything in this window?" },
-            { { "p3.load.calm", "p4.load.login", "p4.memory", "p4.update", "p4.load.calm", "p5.cost", "p6.cost", "p7.cost", "p8.cost" },
+            { { "p4.load.login", "p4.memory", "p4.update", "p5.cost", "p6.cost", "p7.cost", "p8.cost" },
                 Do = "Stand still and wait. Do not fight. The game may stop for an instant.", See = "It goes on by itself after about half a minute." },
             { { "p8.window" }, Do = "Look at the window of the guide on the left. Scroll it with the mouse wheel if there is more. If it is not there, type `/fg`.",
                 See = "Can you read it, and is it clear what to do next?" },
@@ -50,7 +50,6 @@ T.sessions = {
             { { "p5.wait" }, Do = "Talk to any innkeeper, vendor or quest giver. Keep the window open for three seconds, then close it.", See = "It goes on by itself." },
             { { "p8.fight" }, Do = "Attack an easy monster. During the fight click **List** in the guide's window, then right-click its header for the menu.",
                 See = "Did the window work, without a message that something was blocked?" },
-            { { "p4.load.combat" }, with = { "p3.load.combat" }, Do = "Attack another easy monster and fight for a few seconds.", See = "Was the fight smooth, without a stutter?" },
             { { "p4.login.combat" }, Do = "Attack an easy monster. During the fight type `/reload`. Then finish the fight and wait ten seconds.",
                 See = "Is the guide back, and was there no error message?" },
             { { "p4.frame" }, Do = "Play for about five minutes: take a quest, kill what it asks for, hand one in if you can.", See = "Was the game smooth all the time?" },

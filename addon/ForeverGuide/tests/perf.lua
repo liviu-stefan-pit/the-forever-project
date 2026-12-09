@@ -145,8 +145,7 @@ C_QuestLog = {
     GetNumQuestLogEntries = function() about() return #entries, #entries end,
     GetQuestIDForLogIndex = function(i) about(entries[i]) return entries[i] end,
 }
-C_AddOns = { LoadAddOn = function(name) return W.load(name) end, GetAddOnMetadata = function() return "1" end }
-local loadAddOn = C_AddOns.LoadAddOn
+C_AddOns = { GetAddOnMetadata = function() return "1" end }
 
 local addon
 local function fire(event, ...)
@@ -177,28 +176,18 @@ local function wait(s)
     W.now = stop
 end
 
-local FILES = {}
-for line in io.lines(ROOT .. "/ForeverGuide.toc") do
-    local file = line:gsub("\r$", ""):match("^(%w[^#]*%.lua)$")
-    if file then FILES[#FILES + 1] = (file:gsub("\\", "/")) end
-end
+local Modules = dofile(here .. "/modules.lua")(ROOT)
 
--- A fresh client with only the core loaded.
+-- A fresh client with the addon's files run, as at login. ui: with the window. without: folders left out, to weigh them.
 local function core(opts)
-    W = { now = 0, done = {}, log = {}, race = "Orc", class = "Warrior", level = 1, loaded = {}, objectiveReads = 0 }
+    W = { now = 0, done = {}, log = {}, race = "Orc", class = "Warrior", level = 1, objectiveReads = 0 }
     for k, v in pairs(opts or {}) do W[k] = v end
     frames, addon, timers, side = {}, {}, 0, {}
     relist()
     ForeverGuideDB, ForeverGuideCharDB, ForeverGuideNS = {}, W.saved, nil
-    C_AddOns.LoadAddOn = W.mode ~= "all" and loadAddOn or nil
-    for _, file in ipairs(FILES) do assert(loadfile(ROOT .. "/" .. file))("ForeverGuide", addon) end
-    W.modules = dofile(here .. "/modules.lua")(ROOT, addon.data)
-    W.modules.ui = W.ui
-    W.load = function(name)
-        if name ~= "ForeverGuide_UI" and name ~= "ForeverGuide_Marks" and not name:find("^ForeverGuide_[CNPS]%l") then W.loaded[#W.loaded + 1] = name:sub(14) end
-        return W.modules.load(name)
-    end
-    if W.mode == "all" then W.modules.loadAll() end
+    local without = W.without or {}
+    if not W.ui then without.UI = true end
+    Modules.run(addon, { without = without })
     fire("ADDON_LOADED", "ForeverGuide")
 end
 local function enter()
@@ -222,38 +211,46 @@ local function clear()
     ForeverGuideNS, ForeverGuideDB, ForeverGuideCharDB, SlashCmdList = nil, nil, nil, {}
     ForeverGuide_OnAddonCompartmentClick = nil
 end
+-- Everything is in memory at login, every guide as its builder: what the game's AddOns list shows as one addon. Most of
+-- it goes once the character's chain is known (below).
+local LOGIN = 2120 -- KB; measured 2061 on a 64-bit Lua (2026-12-09)
 clear()
 local empty = kb()
 core()
-W.modules, W.load = nil, nil
-local coreKB = kb() - empty
+local loginKB = kb() - empty
 do
     local before = kb()
     local index = {}
     assert(loadfile(ROOT .. "/Data/Index.lua"))("ForeverGuide", index)
     local indexKB = kb() - before
-    info("index %.1f KB, core with index %.0f KB, no module loaded", indexKB, coreKB)
+    info("index %.1f KB, the addon at login %.0f KB: its code and every guide as its builder, no window", indexKB, loginKB)
     check(indexKB < 20, "index under 20 KB")
-    -- Over its 150 KB on a 64-bit Lua, which is what the game and CI have (plan §9): the ceiling only
-    -- guards against it getting worse.
-    -- 165 with the five guides of 40-50 (index 8.5 -> 12.2 KB); 169 with training (phase 11); 171 with the guides of
-    -- 50-60 (index 13.5 KB); 178 with the quest-tracker look, markers and following the player to the next guide.
-    check(coreKB < 182, "core and index under 182 KB (budget 150)")
+    check(loginKB < LOGIN, "the addon at login stays under " .. LOGIN .. " KB")
     check(#index.data.order == 22 and index.data.quests == nil, "the index has no quest meta")
 end
-check(#W.loaded == 0 and next(addon.packs) == nil, "nothing of a guide is loaded with the core")
-
--- Modules per character ------------------------------------------------------------------
-
-for _, case in ipairs({ { "Orc", 1, "Durotar" }, { "Tauren", 1, "Mulgore" }, { "Undead", 1, "Tirisfal" }, { "Skyborne", 1, "Zephras" },
-    { "Orc", 13, "Barrens" }, { "Orc", 21, "20_22" }, { "Orc", 26, "25_27" }, { "Orc", 31, "30_35" }, { "Orc", 39, "38_40" }, { "Orc", 41, "40_43" },
-    { "Orc", 46, "45_47" }, { "Orc", 49, "49_50" }, { "Orc", 51, "50_52" }, { "Orc", 53, "52_54" }, { "Orc", 55, "54_57" }, { "Orc", 58, "57_60" } }) do
-    login({ race = case[1], level = case[2] })
-    check(table.concat(W.loaded, " ") == case[3] and addon.Progress.route() ~= nil,
-        case[1] .. " " .. case[2] .. " loads " .. case[3] .. " and no other module (" .. table.concat(W.loaded, " ") .. ")")
+do
+    local builders = 0
+    for _ in pairs(addon.packs) do builders = builders + 1 end
+    check(builders == 22, "every guide is there as its builder at login")
 end
 
--- One stage a frame: module, tables, opening, first update.
+-- What stays per character: its guide, built, and the builders of the guides after it ------
+
+for _, case in ipairs({ { "Orc", 1 }, { "Tauren", 1 }, { "Undead", 1 }, { "Skyborne", 1 }, { "Orc", 13 }, { "Orc", 21 }, { "Orc", 31 }, { "Orc", 46 }, { "Orc", 58 } }) do
+    login({ race = case[1], level = case[2] })
+    local route = addon.Progress.route()
+    local built, ahead = addon.Loader.list()
+    local want, id = {}, route and addon.Route.next(route.id)
+    while id do
+        want[#want + 1] = id
+        id = addon.Route.next(id)
+    end
+    table.sort(want)
+    check(route ~= nil and #built == 1 and built[1] == route.id and table.concat(ahead, " ") == table.concat(want, " "),
+        case[1] .. " " .. case[2] .. ": " .. tostring(route and route.id) .. " is built, the " .. #want .. " guides after it wait, the rest is dropped (" .. #ahead .. " wait)")
+end
+
+-- One stage a frame: tables, opening, first update.
 core({ race = "Orc" })
 fire("PLAYER_ENTERING_WORLD")
 fire("QUEST_LOG_UPDATE")
@@ -266,21 +263,18 @@ do
         step()
     end
     wait(0.3)
-    check(table.concat(stages, " ") == "1 2 3 4", "a guide arrives over four frames (" .. table.concat(stages, " ") .. ")")
+    check(table.concat(stages, " ") == "2 3 4", "a guide arrives over three frames (" .. table.concat(stages, " ") .. ")")
 end
 
 -- Memory of every guide, alone and with the next one ----------------------------------------
 
--- The budget is 700 KB with the window (plan §9). The guides of 54-60 are over it: 138 and 234 tasks, where those up to
--- 40 have about 100. Measured on a 64-bit Lua with them: 691 without the window, 798 with it, 828 during a decision, all
--- at the end of 54-57 with 57-60 waiting as its builder. These ceilings only guard against it getting worse, until those
--- guides are split (web/scripts/build-addon-data.ts names every guide of more than 210 tasks).
--- Raised 2026-12-06 to what main measures: the quest-tracker look, markers and training (239c5ab) went over first,
--- then the next-guide follow and the class gear steps (research/gear/horde-gear-plan.md). Peaks with dungeons, at the
--- end of 54-57 with 57-60 ahead: 728 without the window, 924 with it, 953 during a decision.
-local LIMIT = 935
-local DECIDE = 965 -- for the two seconds of a decision
-local PLAY = 735 -- arrow and planner included, without the window
+-- In play: the code, the guide in play (and the one just left, for a moment) and the builders of every guide still ahead
+-- on the chain. It is most right after login and goes down with every guide played. Until 0.3 a guide was an addon of its
+-- own that was loaded when the route got there, which held 700 to 950 KB; one folder costs what the builders weigh.
+-- These ceilings only guard against it getting worse.
+local LIMIT = 1830 -- KB with the window; measured 1797 at the start of Tirisfal on a 64-bit Lua (2026-12-09), 887 at the start of 57-60
+local DECIDE = 1860 -- for the two seconds of a decision; measured 1826
+local PLAY = 1730 -- arrow and planner included, without the window; measured 1696 at the start of Zephras Isle, 738 at the start of 57-60
 local active = {}
 local function play(onGuide, opts)
     login(opts)
@@ -294,7 +288,6 @@ local function play(onGuide, opts)
         wait(1)
     end
     -- The planner plans and the arrow is on screen and points at its task, as with the UI.
-    addon.Loader.part("Planner")
     local L = addon.Planner
     L.start()
     L.listen(function() end)
@@ -351,7 +344,7 @@ local function play(onGuide, opts)
         local now = addon.Progress.route()
         -- Two in memory: the one left last, or the next one, which waits as its builder.
         local coming = addon.Route.next(now.id)
-        local two = #built > 1 and "left" or coming and addon.packs[coming] and W.mode ~= "all" and "ahead" or rounds % 60 == 0 and rounds
+        local two = #built > 1 and "left" or coming and addon.packs[coming] and "ahead" or rounds % 60 == 0 and rounds
         if two then onGuide(now, two) end
         now = nil
         W.most = math.max(W.most or 0, #built)
@@ -359,18 +352,16 @@ local function play(onGuide, opts)
     return rounds
 end
 
--- Dungeons on, the heaviest way through. Every start on demand, so that every guide is weighed (below); the other modes
--- weigh the same guides another way, so one start (Undead, the most guides) is enough for them.
-for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
-    local ui = mode:find("window") ~= nil
-    local all = mode:find("^all") ~= nil
-    for _, race in ipairs(mode == "demand" and { "Orc", "Tauren", "Undead", "Skyborne" } or { "Undead" }) do
+-- Dungeons on, the heaviest way through. Every start without the window, so that every guide is weighed (below); with
+-- the window one start (Undead, the most guides) is enough.
+for _, mode in ipairs({ "play", "window" }) do
+    local ui = mode == "window"
+    for _, race in ipairs(mode == "play" and { "Orc", "Tauren", "Undead", "Skyborne" } or { "Undead" }) do
         for _, dungeons in ipairs({ true }) do
             clear()
             local base = kb()
             local at, order, peak, peakIn, opened = {}, {}, 0, nil, {}
             local world -- the mock's own bookkeeping grows with the quests done: not the addon's
-            local harness
             local decided = 0
             local rounds = play(function(route, two)
                 local key = route.id .. (two and "+" .. two or "")
@@ -389,13 +380,7 @@ for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
                 world = before - kb()
                 W.log, W.done = copyLog, copyDone
                 relist()
-                if not harness then -- the list of modules the mock client keeps
-                    local before2 = kb()
-                    local list = dofile(here .. "/modules.lua")(ROOT, addon.data)
-                    harness = kb() - before2
-                    list = nil
-                end
-                mine = mine - base - world - harness
+                mine = mine - base - world
                 if ui then
                     local before3, copy = kb(), {}
                     for f, s in pairs(side) do
@@ -419,24 +404,18 @@ for _, mode in ipairs({ "demand", "all", "window", "all with the window" }) do
                     order[#order + 1] = route.id
                     at[route.id] = mine
                 end
-            end, { race = race, mode = all and "all" or nil, ui = ui, saved = { dungeons = dungeons } })
+            end, { race = race, ui = ui, saved = { dungeons = dungeons } })
             if ui then
                 check(addon.UI.shown and addon.UI.list ~= nil and #addon.UI.pool > 5, race .. ": the window was open all the way")
             end
             local built, ahead = addon.Loader.list()
             local label = race .. (dungeons and " with dungeons" or "") .. ", " .. mode
             check(addon.Progress.finished(), label .. " plays 1-60")
-            -- A client that cannot load on demand has to keep the builders of every guide ahead: over the
-            -- budget until they are used up (plan §9). These ceilings only guard against it getting worse.
-            -- (Measured on a 64-bit Lua: 1629 at the start of Zephras Isle, 1710 with the window; 1712 and 1847 at the
-            -- start of Tirisfal with dungeons on 2026-12-06.)
-            check(peak < (mode == "demand" and PLAY or mode == "window" and LIMIT or ui and 1860 or 1725), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
-            if not all then
-                check(decided > peak - 20 and decided < DECIDE, string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
-            end
+            check(peak < (ui and LIMIT or PLAY), string.format("%s: at most %.0f KB in play (%s)", label, peak, tostring(peakIn)))
+            check(decided > peak - 20 and decided < (ui and DECIDE or PLAY + 30), string.format("%s: at most %.0f KB when a decision falls on the next guide waiting", label, decided))
             check(W.most <= 2, label .. ": never more than two guides built (" .. tostring(W.most) .. ")")
             check(#ahead == 0 and #built <= 2, label .. ": no guide left behind at the end")
-            if mode == "demand" then
+            if mode == "play" then
                 for _, id in ipairs(order) do active[id] = math.max(active[id] or 0, at[id]) end
             end
             local rest = {}
@@ -455,7 +434,6 @@ for _, race in ipairs({ "Undead" }) do
     local function weigh()
         addon.Progress.forgetPrevious()
         if addon.Arrow then addon.Arrow.clear() end
-        W.modules, W.load = nil, nil
         return kb()
     end
     local function copy(v)
@@ -472,7 +450,6 @@ for _, race in ipairs({ "Undead" }) do
     local builtPlayed = #addon.Loader.list()
     clear()
     login({ race = race, level = saved.level, done = saved.done, log = saved.log, saved = saved.char })
-    addon.Loader.part("Planner")
     addon.Planner.start()
     wait(3)
     local now = weigh()
@@ -685,14 +662,14 @@ end
 
 do
     clear()
-    login({ race = "Orc", level = 12, saved = { sure = true, cursor = { pack = "barrens-12-20", step = "barrens-12-20:117", idx = 1 } } })
+    login({ race = "Orc", level = 12, without = { Nav = true, Planner = true }, saved = { sure = true, cursor = { pack = "barrens-12-20", step = "barrens-12-20:117", idx = 1 } } })
     wait(60)
     local function onUpdate()
         for _, f in ipairs(frames) do if f.scripts.OnUpdate then return f.scripts.OnUpdate, f end end
     end
-    check(addon.Arrow == nil and onUpdate() == nil, "a guide alone brings no arrow")
+    check(addon.Arrow == nil and onUpdate() == nil, "without its files there is no arrow")
     local before = kb()
-    addon.Loader.part("Nav")
+    Modules.part(addon, "Nav")
     local A, Geo = addon.Arrow, addon.Geo
     local arrowKB = kb() - before
     info("the arrow: %.1f KB", arrowKB)
@@ -789,14 +766,13 @@ end
 
 do
     clear()
-    login({ race = "Orc", level = 12, saved = { sure = true, joinedLevel = 1, cursor = { pack = "barrens-12-20", step = "barrens-12-20:005", idx = 1 } } })
+    login({ race = "Orc", level = 12, without = { Planner = true }, saved = { sure = true, joinedLevel = 1, cursor = { pack = "barrens-12-20", step = "barrens-12-20:005", idx = 1 } } })
     wait(60)
-    addon.Loader.part("Nav")
     addon.Arrow.point(1, 1, 1, "x")
     addon.Arrow.clear()
     wait(1)
     local before = kb()
-    addon.Loader.part("Planner")
+    Modules.part(addon, "Planner")
     local L, P = addon.Planner, addon.Progress
     local plannerKB = kb() - before
     info("the planner: %.1f KB (code in use and text)", plannerKB)
@@ -994,7 +970,7 @@ do
     loadstring = compile
 end
 
--- A guide that was loaded ahead is built at the change, in a fight too: one stage a frame, none of them long.
+-- The next guide is built at the change, in a fight too: one stage a frame, none of them long.
 do
     for _, case in ipairs({ { "durotar-1-12", "barrens-12-20" }, { "barrens-12-20", "horde-20-40-01-barrens-a" } }) do
         login({ race = "Orc", level = addon.data.packs[case[1]][2] })
@@ -1025,7 +1001,7 @@ do
         end
         if TIMES then
             local pack
-            for _, path in ipairs(W.modules.files(addon.data.packs[case[2]][6])) do assert(loadfile(path))("x", {}) end
+            assert(loadfile(ROOT .. "/Data/" .. case[2] .. ".lua"))("x", {})
             local builder = addon.packs[case[2]]
             info("TIME %s: tables %.2f ms", case[2], time(function() pack = builder() end))
             local _, char = addon.Progress.inner.at()
@@ -1038,71 +1014,39 @@ do
     end
 end
 
--- Nothing loads in a fight, on a taxi or right after a loading screen unless it was asked for ---------
+-- A fight holds back the first look at the character, and nothing after that ----------------------
 
 do
     core({ race = "Orc", combat = true })
     enter()
-    check(#W.loaded == 0 and addon.Progress.route() == nil, "login in a fight loads nothing")
+    check(addon.Progress.route() == nil, "login in a fight: the route waits")
     W.combat = false
     fire("PLAYER_REGEN_ENABLED")
     wait(1)
-    check(addon.Progress.route() ~= nil, "and loads when the fight is over")
+    check(addon.Progress.route() ~= nil, "and begins when the fight is over")
 
-    -- The last steps of Durotar: the Barrens are ahead.
-    local function late(combat, taxi)
-        login({ race = "Orc" })
-        local tasks = addon.Progress.route().tasks
-        local t = tasks[#tasks - 1]
-        addon.char.cursor = { pack = "durotar-1-12", step = t[1], idx = t[2] }
-        local char = addon.char
-        core({ race = "Orc", saved = char })
-        fire("PLAYER_ENTERING_WORLD")
-        fire("QUEST_LOG_UPDATE")
-        wait(0.5)
-        W.combat, W.taxi = combat, taxi
-    end
-    late(false, false)
-    check(#W.loaded == 1, "nothing loads ahead right after a loading screen")
-    wait(3)
-    check(#W.loaded == 2 and W.loaded[2] == "Barrens", "then the next module does")
-    late(true, false)
-    wait(5)
-    check(#W.loaded == 1, "nothing loads ahead in a fight")
-    W.combat = false
-    fire("PLAYER_REGEN_ENABLED")
-    wait(1)
-    check(#W.loaded == 2, "after it, it does")
-    late(false, true)
-    wait(5)
-    check(#W.loaded == 1, "nothing loads ahead on a taxi")
-    W.taxi = false
-    fire("PLAYER_CONTROL_GAINED")
-    wait(1)
-    check(#W.loaded == 1, "nor at the landing")
-    wait(2)
-    check(#W.loaded == 2, "but soon after it")
-
-    -- The route goes on in a guide that is not here: it waits for the end of the fight.
-    late(true, false)
+    -- The last steps of Durotar, in a fight: the route goes on in the Barrens.
+    login({ race = "Orc" })
+    local tasks = addon.Progress.route().tasks
+    local t = tasks[#tasks - 1]
+    addon.char.cursor = { pack = "durotar-1-12", step = t[1], idx = t[2] }
+    local late = addon.char
+    core({ race = "Orc", saved = late })
+    fire("PLAYER_ENTERING_WORLD")
+    fire("QUEST_LOG_UPDATE")
+    wait(0.5)
+    W.combat = true
     addon.char.cursor.finished = true
     addon.Progress.recompute(true)
     wait(3)
-    check(#W.loaded == 1 and addon.Progress.current() == nil and not addon.Progress.finished(), "the next guide is not loaded in a fight")
-    local id, why = addon.Progress.loading()
-    check(id == "barrens-12-20" and why == "combat", "and says what it waits for")
-    W.combat = false
-    fire("PLAYER_REGEN_ENABLED")
-    wait(1)
-    check(addon.Progress.route().id == "barrens-12-20" and addon.Progress.current() ~= nil, "then the route goes on")
+    check(addon.Progress.route().id == "barrens-12-20" and addon.Progress.current() ~= nil, "the next guide opens in a fight too")
 
     -- Asked for by the player: also in a fight.
     login({ race = "Orc" })
     W.combat = true
     addon.runCommand("level 31")
     wait(1)
-    check(addon.Progress.route().id == "horde-20-40-05-desolace" and table.concat(W.loaded, " ") == "Durotar 30_35",
-        "/fg level loads the one module it needs, also in a fight (" .. table.concat(W.loaded, " ") .. ")")
+    check(addon.Progress.route().id == "horde-20-40-05-desolace", "/fg level opens its guide, also in a fight")
     -- Back: the guide left last is still there. One left before that needs a /reload, which remembers.
     W.combat = false
     addon.runCommand("level 38")
@@ -1116,66 +1060,41 @@ do
         "a dropped guide asks for a /reload and the current one stays")
     local char = addon.char
     login({ race = "Orc", saved = char })
-    check(addon.Progress.route().id == "durotar-1-12" and table.concat(W.loaded, " ") == "Durotar" and addon.char.startLevel == nil,
+    check(addon.Progress.route().id == "durotar-1-12" and addon.char.startLevel == nil,
         "after the /reload it is built first")
 end
 
--- Loading on demand does not work ------------------------------------------------------------
+-- What a broken or an old installation looks like ------------------------------------------------
 
 do
-    -- The client refuses: the copy of everything is switched on, one /reload later it works.
-    local enabled
-    C_AddOns.EnableAddOn = function(name) enabled = name end
-    C_AddOns.GetAddOnInfo = function(name) return name, name, "", false, "DISABLED" end
+    -- The folders of 0.3 are still in the AddOns folder: said once a login, and the copy of everything is switched off.
+    local disabled
+    C_AddOns.DisableAddOn = function(name) disabled = name end
+    C_AddOns.GetAddOnInfo = function(name) return name, name, "", false, "DEMAND_LOADED" end
+    local all, say = "", nil
     core({ race = "Orc" })
-    W.load = function() return nil, "ERROR" end
+    say, addon.msg = addon.msg, function(text) all = all .. text end
     enter()
-    check(enabled == "ForeverGuide_All" and said:find("/reload", 1, true) ~= nil, "no loading on demand: the copy of everything is switched on")
-    check(addon.Progress.route() == nil and addon.Progress.current() == nil, "nothing is shown until then")
-    local db = ForeverGuideDB
-    core({ race = "Orc" })
-    ForeverGuideDB.loader = db.loader
-    W.load = function() error("not asked") end
-    W.modules.loadAll()
-    enter()
-    check(addon.Progress.route().id == "durotar-1-12" and addon.Loader.mode() == "all", "after the /reload it plays from the copy")
-    check(addon.packs["mulgore-1-12"] == nil and addon.packs["barrens-12-20"] ~= nil, "guides off this character's chain are dropped")
-
-    -- A module switched off in the AddOns list is switched on.
-    enabled = nil
-    core({ race = "Orc" })
-    local load = W.load
-    W.load = function(name)
-        if enabled ~= name then return nil, "DISABLED" end
-        return load(name)
-    end
-    enter()
-    check(enabled == "ForeverGuide_Durotar" and addon.Progress.route() ~= nil, "a switched off module is switched on")
-
-    -- The copy is loaded although loading on demand works: it is not used and does not stay.
-    C_AddOns.IsAddOnLoaded = function(name) return name == "ForeverGuide_All" end
-    core({ race = "Orc" })
-    W.modules.loadAll()
-    enter()
-    check(addon.Loader.mode() == "demand" and next(addon.packs) == nil, "with both, guides still load one by one")
-    -- ... and when it then fails, the copy is used at once.
-    core({ race = "Orc" })
-    W.modules.loadAll()
-    W.load = function() return nil, "ERROR" end
-    enter()
-    check(addon.Loader.mode() == "all" and addon.Progress.route().id == "durotar-1-12", "and the copy steps in when that fails")
-    C_AddOns.IsAddOnLoaded = nil
-
-    -- Nothing installed.
+    addon.msg = say
+    check(disabled == "ForeverGuide_All" and all:find("delete every ForeverGuide_ folder", 1, true) ~= nil and addon.Progress.route() ~= nil,
+        "folders of an older version: the player is told to delete them, and the guide goes on")
     C_AddOns.GetAddOnInfo = function(name) return name, nil, nil, false, "MISSING" end
+    disabled, all = nil, ""
     core({ race = "Orc" })
-    W.load = function() return nil, "MISSING" end
+    say, addon.msg = addon.msg, function(text) all = all .. text end
     enter()
-    check(said:find("ForeverGuide_Durotar installed", 1, true) ~= nil and addon.Progress.route() == nil, "missing data is named")
+    addon.msg = say
+    check(disabled == nil and all == "" and addon.Progress.route() ~= nil, "none of them there: nothing is said")
+
+    -- A guide's file is not there.
+    core({ race = "Orc" })
+    addon.packs["durotar-1-12"] = nil
+    enter()
+    check(said:find("Durotar is missing", 1, true) ~= nil and addon.Progress.route() == nil, "missing data is named")
     fire("QUEST_LOG_UPDATE")
     wait(1)
     addon.runCommand("status")
-    C_AddOns.EnableAddOn, C_AddOns.GetAddOnInfo = nil, nil
+    C_AddOns.DisableAddOn, C_AddOns.GetAddOnInfo = nil, nil
 end
 
 -- /fg perf -----------------------------------------------------------------------------------
@@ -1200,9 +1119,9 @@ do
     addon.runCommand("level 31")
     wait(1)
     local r = addon.Perf.report()
-    check(r.sections.update.n >= 1 and r.sections["load module"].max == 0.5 and r.sections["build guide"] and r.worst >= 0.5,
+    check(r.sections.update.n >= 1 and r.sections["build guide"] and r.worst >= 0.5,
         "sections and worst frame")
-    check(r.mode == "demand" and r.modules[2] == "30_35" and #r.built >= 1, "modules and guides")
+    check(#r.built >= 1 and #r.ahead >= 1, "guides built and guides ahead")
     addon.runCommand("perf")
     addon.runCommand("perf off")
     check(P.recompute == recompute and L.step == loaderStep, "off: the functions themselves are back, so it costs nothing")

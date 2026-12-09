@@ -63,4 +63,3 @@ Rules:
 - An error in any of these functions is recorded as `error` and the next check runs.
 - Lua errors of every ForeverGuide addon go to the error log by themselves, also those a guide event handler swallows.
 - Add the step to `docs/FOREVER_GUIDE_INGAME_TESTS.md` and a mock test to `tests/run.lua`.
-- `ForeverGuide_TestLoadA` / `B` are empty load-on-demand addons: A is loaded out of combat, B in combat.

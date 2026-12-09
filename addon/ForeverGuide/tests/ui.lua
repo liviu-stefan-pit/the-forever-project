@@ -1,7 +1,7 @@
 -- ForeverGuide window tests (plan §8, §12). Run by tests/run.lua. Every case is a fresh login on a mocked client that keeps
 -- what the window says, where its frames are and how big they are. A letter is 6.5 wide, a line 14 high.
 
-return function(ROOT, tocFiles, check)
+return function(ROOT, Modules, check)
     local W, NS, P, L, UI
     local real, GLOBALS = {}, { "CreateFrame", "UnitPosition", "GetPlayerFacing", "UnitOnTaxi", "IsInInstance", "UnitIsDeadOrGhost", "C_Map",
         "CreateVector2D", "C_Timer", "UnitRace", "UnitClass", "UnitLevel", "UnitXP", "C_QuestLog", "InCombatLockdown", "UnitExists", "UnitGUID",
@@ -201,8 +201,7 @@ return function(ROOT, tocFiles, check)
         NS = {}
         ForeverGuideDB, ForeverGuideCharDB = db, char
         local safe
-        for i, file in ipairs(tocFiles()) do
-            assert(loadfile(ROOT .. "/" .. file))("ForeverGuide", NS)
+        Modules.run(NS, { without = W.without and { [W.without] = true }, each = function(i)
             if i == 1 then
                 safe = NS.safe
                 NS.safe = function(fn, ...)
@@ -215,26 +214,9 @@ return function(ROOT, tocFiles, check)
                     end)
                 end
             end
-        end
-        local parts = dofile(ROOT .. "/tests/modules.lua")(ROOT, NS.data)
-        parts.ui = true
-        C_AddOns.LoadAddOn = function(name)
-            W.loaded[name:sub(14)] = true
-            if W.without == name:sub(14) then return nil, "MISSING" end
-            return parts.load(name)
-        end
-        if guide then
-            local load = C_AddOns.LoadAddOn
-            C_AddOns.LoadAddOn = function(name)
-                local a, b = load(name)
-                if name == "ForeverGuide_Durotar" then NS.packs["durotar-1-12"] = guide end
-                return a, b
-            end
-        end
-        if W.all_ then
-            C_AddOns.LoadAddOn = nil
-            parts.loadAll()
-        end
+        end })
+        if guide then NS.packs["durotar-1-12"] = guide end
+        if W.noGuide then NS.packs[W.noGuide] = nil end
         fire("ADDON_LOADED", "ForeverGuide")
         fire("PLAYER_ENTERING_WORLD")
         fire("QUEST_LOG_UPDATE")
@@ -383,7 +365,7 @@ return function(ROOT, tocFiles, check)
     local function firstRun()
         login({ level = 1 })
         clean("first login")
-        ok(UI and UI.shown and UI.frame.shown and W.loaded.Planner, "a new character: the window is there by itself")
+        ok(UI and UI.shown and UI.frame.shown, "a new character: the window is there by itself")
         ok(NS.Arrow.frame and NS.Arrow.frame.shown and NS.db.arrow, "with the arrow")
         ok(has("Follow the arrow") and button("Got it") ~= nil, "it says in one line what to do")
         local t = L.current()
@@ -431,7 +413,7 @@ return function(ROOT, tocFiles, check)
         wait(3)
         ok(P.route() and P.route().id == "mulgore-1-12" and L.current() and has("Follow the arrow"), "and the guide begins")
         is(UI.frame.title.text_, "Mulgore  1-12", "with its name")
-        login({ without = "Durotar" })
+        login({ noGuide = "durotar-1-12" })
         wait(15)
         ok(has("A guide is missing") and press("Reload") and W.reloads == 1, "a missing guide: says so, reloads")
         login({ without = "Planner" })
@@ -439,16 +421,16 @@ return function(ROOT, tocFiles, check)
         for _, b in ipairs(UI.frame.bar) do click(b) end
         clean("missing part")
         login({ combat = true })
-        ok(UI == nil, "login in a fight: not yet")
+        ok(not UI.began, "login in a fight: not yet")
         W.combat = false
         fire("PLAYER_REGEN_ENABLED")
         wait(6)
         UI, L, P = NS.UI, NS.Planner, NS.Progress
         ok(UI and UI.shown and L.current(), "after the fight it is there")
         clean("login in a fight")
-        W.loaded = {}
+        local made = #W.all
         for _ = 1, 5 do fire("PLAYER_REGEN_ENABLED") end
-        is(next(W.loaded), nil, "and is not loaded again")
+        is(#W.all, made, "and is not made again")
     end
 
     local function suggestion()
@@ -696,12 +678,12 @@ return function(ROOT, tocFiles, check)
         ok(P.current() ~= nil, "and the guide goes on")
         -- Hidden both: nothing is loaded until it is asked for.
         login({}, { tracker = { hide = true } }, { minimap = { hide = true } })
-        ok(UI == nil and not W.loaded.UI and not W.loaded.Planner, "both hidden: the window is not loaded")
+        ok(not UI.began, "both hidden: the window is not made")
         cmd("")
         UI = NS.UI
         ok(UI and UI.shown, "/fg brings it")
         login({}, { tracker = { hide = true } })
-        ok(UI and not UI.shown and UI.mini.shown and not W.loaded.Planner, "window hidden: only the minimap button")
+        ok(UI and not UI.shown and UI.mini.shown, "window hidden: only the minimap button")
         cmd("")
         ok(UI.shown and NS.Planner, "/fg brings it")
     end
@@ -776,7 +758,7 @@ return function(ROOT, tocFiles, check)
         ok(NS.Arrow.frame.points.CENTER and NS.Arrow.frame.points.CENTER[3] == 12, "and the arrow's")
         UI.show(false)
         reload()
-        ok(UI == nil and not W.loaded.UI, "hidden stays hidden")
+        ok(not UI.began, "hidden stays hidden")
         SlashCmdList.FOREVERGUIDE("reset")
         wait(0.2)
         UI = NS.UI
@@ -1016,8 +998,8 @@ return function(ROOT, tocFiles, check)
         wait(5)
         W.combat = true
         P.jump(#P.route().tasks + 1)
-        wait(1)
-        ok(has("The Barrens opens when the fight is over"), "the next guide in a fight")
+        wait(4)
+        ok(P.route().id == "barrens-12-20" and L.current(), "the next guide opens in a fight too")
         W.combat = false
         fire("PLAYER_REGEN_ENABLED")
         wait(4)

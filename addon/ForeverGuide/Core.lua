@@ -62,8 +62,8 @@ function NS.addonVersion()
 end
 
 -- Code that is rarely needed is kept as text (NS[key], packed: packText in web/scripts/build-addon-data.ts): using any function of the table compiles it, and after a
--- moment it goes again. A client that cannot compile text gets the addon part that has the code itself, and keeps it.
--- other: names that are in another such table, which is NS[elsewhere].
+-- moment it goes again. A client that cannot compile text has run the file with the code itself at login, and keeps it.
+-- part: what the code is called in an error. other: names that are in another such table, which is NS[elsewhere].
 local function unpacked(text)
     local list, body = text:match("^(.-)`\n(.*)$")
     local words, n = {}, 33
@@ -74,13 +74,9 @@ local function unpacked(text)
     return (body:gsub("`(.)", words))
 end
 function NS.lazy(key, part, stay, other, elsewhere)
-    local asked, here
+    local here
     return setmetatable({}, { __index = function(t, k)
         if other and other[k] then return NS[elsewhere][k] end
-        if not asked then
-            asked = true
-            if not (NS[key] and loadstring) then NS.Loader.part(part) end
-        end
         local chunk = not here and NS[key] and loadstring and loadstring(unpacked(NS[key]), "=" .. part)
         if chunk then
             here = true
@@ -98,7 +94,7 @@ function NS.lazy(key, part, stay, other, elsewhere)
     end })
 end
 
--- A module's table whose functions called so in names are in the rare code: name -> 1 (ForeverGuide_Cold) or the
+-- A module's table whose functions called so in names are in the rare code: name -> 1 (Cold/Cold.lua) or the
 -- name of another NS.lazy table in NS.
 NS.Cold = NS.lazy("coldText", "Cold", 0)
 function NS.cold(module, names)
@@ -199,7 +195,7 @@ local function clean(db, char)
     for _, name in ipairs({ "scale", "opacity" }) do only(db, name, "number") end
     only(db, "plateWas", "string")
     only(db, "enemyPlateWas", "string")
-    only(db, "loader", "string")
+    db.loader = nil -- until 0.3: how the guides were loaded
 end
 
 local function initDB()
@@ -213,11 +209,11 @@ end
 
 -- Slash commands ------------------------------------------------------------
 
--- The commands are text in ForeverGuide_Commands, loaded by the first /fg.
+-- The commands are text (Commands/Commands.lua), compiled by the first /fg.
 NS.Commands = NS.lazy("commandsText", "Commands", 2)
 function NS.runCommand(input)
     if not NS.Commands.run then
-        return NS.msg("version " .. NS.addonVersion() .. ". ForeverGuide_Commands is not installed or switched off in the AddOns list.")
+        return NS.msg("version " .. NS.addonVersion() .. ". Its commands are missing: install ForeverGuide again.")
     end
     NS.Commands.run(input)
 end

@@ -30,8 +30,8 @@ import {
   HANDOFF,
   packLua,
   placeOf,
-  modules,
-  moduleToc,
+  TOC_GUIDES,
+  tocWithGuides,
   outputFiles,
   renderFiles,
   staleFiles,
@@ -569,24 +569,23 @@ describe("Lua output", () => {
     }
   });
 
-  describe("load-on-demand modules", () => {
-    const toc = "## Interface: 16001\n## Author: A\n## X-License: GPL-3.0-or-later\n## Version: 1.2.3\n";
+  describe("one folder", () => {
+    const toc = `## Interface: 16001\n## Version: 1.2.3\n\nCore.lua\nData\\Index.lua\n\n${TOC_GUIDES}\nData\\old-guide.lua\n`;
     const db = { quests: {}, npcs: {}, objects: {}, items: {}, zones: {} } as unknown as QuestDb;
     const LEVELS = [1, 1, 1, 11, 1, 12, 20, 22, 25, 27, 30, 35, 38, 40, 43, 45, 47, 49, 50, 52, 54, 57, 60];
     const data = buildAddonData(ADDON_PACKS.map((slug, i) => ({ ...guide([]), slug, minLevel: LEVELS[i]!, maxLevel: LEVELS[i + 1]! })), db, { Undead: "tirisfal-1-12" });
 
-    it("puts every guide in one module, a start with its own guides, the shared ones alone", () => {
-      expect([...modules(data)].map(([name, packs]) => [name, packs.length])).toEqual([
-        ["Durotar", 1], ["Mulgore", 1], ["Tirisfal", 2], ["Zephras", 1], ["Barrens", 1], ["20_22", 1], ["22_25", 1], ["25_27", 1], ["27_30", 1], ["30_35", 1], ["35_38", 1], ["38_40", 1],
-        ["40_43", 1], ["43_45", 1], ["45_47", 1], ["47_49", 1], ["49_50", 1], ["50_52", 1], ["52_54", 1], ["54_57", 1], ["57_60", 1],
-      ]);
+    it("lists every guide at the end of the TOC, in load order, and leaves what is above alone", () => {
+      const lines = tocWithGuides(toc, data.packs).split("\n");
+      expect(lines.slice(0, 6)).toEqual(["## Interface: 16001", "## Version: 1.2.3", "", "Core.lua", "Data\\Index.lua", ""]);
+      expect(lines.slice(7)).toEqual([...ADDON_PACKS.map((id) => `Data\\${id}.lua`), ""]);
+      expect(tocWithGuides(toc.replace(/\n/g, "\r\n"), data.packs)).toBe(tocWithGuides(toc, data.packs));
+      expect(() => tocWithGuides("## Interface: 16001\n", data.packs)).toThrow("has no line");
     });
-    it("writes a load-on-demand TOC that depends on the addon and has its version", () => {
-      const text = moduleToc("Tirisfal", modules(data).get("Tirisfal")!, toc);
-      for (const l of ["## LoadOnDemand: 1", "## Dependencies: ForeverGuide", "## Version: 1.2.3", "Data\\tirisfal-1-12.lua", "Data\\silverpine-11-15.lua"]) {
-        expect(text.split("\n")).toContain(l);
-      }
-      expect(() => moduleToc("Tirisfal", [], "")).toThrow("no ## Interface");
+    it("writes every guide into the addon's own Data folder", () => {
+      const files = [...outputFiles(data, toc).keys()];
+      for (const id of ADDON_PACKS) expect(files).toContain(`ForeverGuide/Data/${id}.lua`);
+      expect(files.filter((f) => !f.startsWith("ForeverGuide/"))).toEqual([]);
     });
     it("sees a missing, changed and left over file", () => {
       const root = mkdtempSync(join(tmpdir(), "fg-modules-"));
@@ -597,16 +596,13 @@ describe("Lua output", () => {
           writeFileSync(join(root, name), text);
         }
         expect(staleFiles(root, files)).toEqual([]);
-        rmSync(join(root, "ForeverGuide_Barrens/Data/barrens-12-20.lua"));
-        writeFileSync(join(root, "ForeverGuide_20_22/ForeverGuide_20_22.toc"), "## X-ForeverGuide-Data: 20_22\n");
+        rmSync(join(root, "ForeverGuide/Data/barrens-12-20.lua"));
+        writeFileSync(join(root, "ForeverGuide/ForeverGuide.toc"), toc);
         writeFileSync(join(root, "ForeverGuide/Data/old-guide.lua"), "");
-        mkdirSync(join(root, "ForeverGuide_Gone"));
-        writeFileSync(join(root, "ForeverGuide_Gone/ForeverGuide_Gone.toc"), "## X-ForeverGuide-Data: Gone\n");
         expect(staleFiles(root, files).sort()).toEqual([
+          "ForeverGuide/Data/barrens-12-20.lua missing",
           "ForeverGuide/Data/old-guide.lua is not generated any more",
-          "ForeverGuide_20_22/ForeverGuide_20_22.toc is out of date",
-          "ForeverGuide_Barrens/Data/barrens-12-20.lua missing",
-          "ForeverGuide_Gone/ForeverGuide_Gone.toc is not generated any more",
+          "ForeverGuide/ForeverGuide.toc is out of date",
         ]);
       } finally {
         rmSync(root, { recursive: true, force: true });

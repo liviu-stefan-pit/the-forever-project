@@ -1,7 +1,7 @@
 -- ForeverGuide navigation tests (plan §6, §12): map maths, arrow states, arrival. Run by tests/run.lua.
 -- Every case is a fresh login on a mocked client whose world is W.
 
-return function(ROOT, tocFiles, check)
+return function(ROOT, Modules, check)
     local W, NS
     local TURN = 2 * math.pi
     local function near(a, b, by) return type(a) == "number" and math.abs(a - b) <= (by or 0.01) end
@@ -157,12 +157,8 @@ return function(ROOT, tocFiles, check)
         if W.client then W.client() end
         NS = {}
         ForeverGuideDB, ForeverGuideCharDB, ForeverGuideNS = {}, W.saved, nil
-        for _, file in ipairs(tocFiles()) do assert(loadfile(ROOT .. "/" .. file))("ForeverGuide", NS) end
-        W.load = dofile(ROOT .. "/tests/modules.lua")(ROOT, NS.data).load
-        C_AddOns.LoadAddOn = function(n) return W.load(n) end
+        Modules.run(NS, { without = { UI = true, Planner = true, Marks = true } }) -- the arrow alone: nothing steers it
         fire("ADDON_LOADED", "ForeverGuide")
-        if NS.Geo or NS.Arrow then check(false, "nothing of the navigation is loaded with the core") end
-        NS.Loader.part("Nav")
         return NS.Geo, NS.Arrow
     end
     local function stand(id, x, y) -- puts the player on a map position

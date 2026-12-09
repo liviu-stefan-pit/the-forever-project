@@ -11,14 +11,13 @@ end
 local function nav()
     local NS = T.guide()
     if not NS or not NS.Loader or not NS.State.position then return nil end
-    if not NS.Arrow then NS.Loader.part("Nav") end
     return NS.Arrow and NS or nil
 end
 
 local function auto(id, title, measure)
     T.add({ id = id, phase = "6", title = title, auto = true, measure = function()
         local NS = nav()
-        if not NS then return "fail", { why = "ForeverGuide_Nav is not loaded" } end
+        if not NS then return "fail", { why = "the arrow is missing" } end
         return measure(NS)
     end })
 end

@@ -1,6 +1,6 @@
 -- ForeverGuide events: game changes -> one recompute after the burst settles
 -- (plan §7.5, §9). The slash commands are in
--- ForeverGuide_Commands.
+-- Commands/Commands.lua.
 
 local _, NS = ...
 local P = NS.Progress
@@ -32,9 +32,9 @@ end
 local inWorld = false
 local function begin()
     if P.ready or not inWorld or not NS.char or not State.decide() then return end
-    if not NS.Route.build then -- neither its text can be compiled nor the part that has the code loaded
+    if not NS.Route.build then -- its code is not there
         inWorld = false
-        return NS.msg("ForeverGuide_Cold is not installed or switched off in the AddOns list.")
+        return NS.msg("a part of the addon is missing: install ForeverGuide again.")
     end
     P.configure()
     P.ready = true
@@ -43,15 +43,14 @@ end
 NS.beginRoute = begin
 P.onChange(State.changed)
 
--- The window and the minimap button (ForeverGuide_UI), unless the player hides both. asked: the player wants it now.
+-- The window and the minimap button (UI/Window.lua), unless the player hides both. asked: the player wants it now.
 local tried
 function NS.openUI(asked)
     local c, UI = NS.char, NS.UI
     if not c or (UI and UI.began)
         or (asked ~= true and (tried or State.combat() or (c.tracker.hide == true and NS.db.minimap.hide == true))) then return end
     tried = true
-    if not UI then Loader.part("UI") end
-    if NS.UI then NS.UI.start() end
+    if UI then UI.start() end
 end
 NS.on("PLAYER_REGEN_ENABLED", NS.openUI)
 
@@ -110,7 +109,7 @@ end
 for _, event in ipairs({ "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "HEARTHSTONE_BOUND", "PLAYER_MONEY" }) do
     if not NS.eventAllowed(event) then poll = true end
 end
--- The training list, not the talk (GOSSIP_SHOW): what it proves is in ForeverGuide_Train, kept as text.
+-- The training list, not the talk (GOSSIP_SHOW): what it proves is in Train/Train.lua, kept as text.
 NS.Trainer = NS.lazy("trainText", "Train", 2)
 NS.on("TRAINER_SHOW", function()
     local show = NS.Trainer.show

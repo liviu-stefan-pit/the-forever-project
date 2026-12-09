@@ -12,7 +12,6 @@ end
 local function planner()
     local NS = T.guide()
     if not NS or not NS.Progress or not NS.Loader then return nil, "ForeverGuide is not loaded. Click Does not work." end
-    if not NS.Planner and not T.inCombat() then NS.Loader.part("Planner") end
     if not NS.Planner then return nil, "The guide's planner is not loaded. Click Does not work." end
     if not NS.Progress.route() then return nil, "Waiting for the guide." end
     return NS

@@ -118,24 +118,8 @@ C_AddOns = {
 }
 -- Load the addon the way the client does ------------------------------------------
 
-local function tocFiles()
-    local files = {}
-    for line in io.lines(ROOT .. "/ForeverGuide.toc") do
-        line = line:gsub("\r$", ""):match("^%s*(.-)%s*$")
-        if line ~= "" and not line:match("^#") then files[#files + 1] = (line:gsub("\\", "/")) end
-    end
-    return files
-end
-
-local NS = {}
-for _, file in ipairs(tocFiles()) do
-    local chunk = assert(loadfile(ROOT .. "/" .. file))
-    chunk("ForeverGuide", NS)
-end
-
-local Modules = dofile(here .. "/modules.lua")(ROOT, NS.data)
-C_AddOns.LoadAddOn = Modules.load
-Modules.loadAll()
+local Modules = dofile(here .. "/modules.lua")(ROOT)
+local NS = Modules.run({})
 NS.data.quests = Modules.quests(NS.packs)
 
 -- Saved variables: a partial table from an earlier session keeps its values.
@@ -152,10 +136,8 @@ check(ForeverGuideCharDB.version == NS.DB_VERSION, "character DB version")
 
 -- Slash commands.
 check(type(SlashCmdList.FOREVERGUIDE) == "function" and SLASH_FOREVERGUIDE1 == "/fg", "/fg registered")
+check(NS.UI ~= nil and NS.Planner ~= nil and NS.Arrow ~= nil and not NS.UI.began, "the window, the planner and the arrow come with the addon, and nothing is made before the world is there")
 local before = #chat
-SlashCmdList.FOREVERGUIDE("")
-check(#chat == before + 1 and chat[#chat]:find("window is missing", 1, true) ~= nil, "/fg without its window says so")
-before = #chat
 SlashCmdList.FOREVERGUIDE("help")
 check(#chat > before and chat[before + 1]:find("0.0.1", 1, true) ~= nil, "/fg prints help with the version")
 before = #chat
@@ -230,12 +212,10 @@ if #packIds > 0 then
     collectgarbage("collect")
     local packsKB = collectgarbage("count") - before
     local dataKB = 0
-    for _, name in ipairs(Modules.names) do
-        for _, path in ipairs(Modules.files(name)) do
-            local f = assert(io.open(path, "rb"))
-            dataKB = dataKB + #f:read("*a") / 1024
-            f:close()
-        end
+    for _, path in ipairs(Modules.guides()) do
+        local f = assert(io.open(path, "rb"))
+        dataKB = dataKB + #f:read("*a") / 1024
+        f:close()
     end
     io.write(string.format("INFO data files %.0f KB of Lua; two packs built %.0f KB\n", dataKB, packsKB))
     check(#built == 2 and packsKB < 400, "two built packs stay under 400 KB")
@@ -246,16 +226,15 @@ if #packIds > 0 then
     check(type(q) == "table" and type(q[1]) == "number", "quest meta for A Rogue's Deal (8)")
 end
 
--- The same tests twice: modules on demand and a client that lists its quest log, then every
--- builder there at login and a client that cannot list it.
-for _, mode in ipairs({ "demand", "all" }) do
-    io.write("INFO loading: ", mode, "\n")
-    dofile(here .. "/progress.lua")(ROOT, tocFiles, check, widget, mode)
+-- The same tests twice: a client that lists its quest log, then one that cannot.
+for _, mode in ipairs({ "listed", "unlisted" }) do
+    io.write("INFO quest log: ", mode, "\n")
+    dofile(here .. "/progress.lua")(ROOT, Modules, check, widget, mode)
 end
 
-dofile(here .. "/nav.lua")(ROOT, tocFiles, check)
-dofile(here .. "/planner.lua")(ROOT, tocFiles, check)
-dofile(here .. "/ui.lua")(ROOT, tocFiles, check)
+dofile(here .. "/nav.lua")(ROOT, Modules, check)
+dofile(here .. "/planner.lua")(ROOT, Modules, check)
+dofile(here .. "/ui.lua")(ROOT, Modules, check)
 
 io.write(failures == 0 and "OK\n" or ("FAILED " .. failures .. "\n"))
 os.exit(failures == 0 and 0 or 1)

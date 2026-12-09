@@ -1,4 +1,4 @@
--- What guideForLevel of ForeverGuide_Suggest answers, for web/scripts/addon-conformance.test.ts:
+-- What guideForLevel of Suggest/Suggest.lua answers, for web/scripts/addon-conformance.test.ts:
 --
 --   lua5.1 levels.lua <addon folder> <data folder>
 --
@@ -16,11 +16,11 @@ for _, file in ipairs({ "Game/State", "Loader", "Model/Route", "Model/Places", "
     assert(loadfile(ADDON .. "/" .. file .. ".lua"))("ForeverGuide", NS)
 end
 NS.compiling = true
-assert(loadfile(ADDON .. "/../ForeverGuide_Suggest/Suggest.lua"))("ForeverGuide_Suggest", {})
+assert(loadfile(ADDON .. "/Suggest/Suggest.lua"))("ForeverGuide", {})
 for _, withSim in ipairs({ true, false }) do
     for start, chain in pairs(NS.data.chains) do
         for level = 1, 60 do print((withSim and "sim|" or "plain|") .. start .. "|" .. level .. "|" .. NS.Suggest.guideForLevel(chain, level)) end
     end
-    NS.data.packs["durotar-1-12"][8], NS.data.packs["barrens-12-20"][8] = nil, nil
+    NS.data.packs["durotar-1-12"][7], NS.data.packs["barrens-12-20"][7] = nil, nil
     NS.data.top = nil
 end

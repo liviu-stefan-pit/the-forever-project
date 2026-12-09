@@ -65,7 +65,7 @@ route ends below 59.5. Ending higher than needed always passes. If it fails, the
 add quests or a grind step back before the hand-off it names.
 
 `npm run data`, `npm run dev` and `npm run build` update the site data **and** ForeverGuide's generated Lua
-(`addon/ForeverGuide*/Data/`, and the guide modules' `.toc` files). Edit `research/routes/`, never those files, and commit what
+(`addon/ForeverGuide/Data/`, and the list of those files at the end of `ForeverGuide.toc`). Edit `research/routes/`, never those files, and commit what
 changed there. CI does not regenerate them: it checks that what you committed matches the routes.
 
 `npm run audit:objectives` fails on an objective number that contradicts the order recorded in the game, and when

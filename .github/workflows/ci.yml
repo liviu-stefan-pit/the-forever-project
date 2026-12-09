@@ -59,7 +59,7 @@ jobs:
       - name: Test
         run: npm test
 
-      # ForeverGuide's generated Lua (addon/ForeverGuide*/Data) must match the route packs.
+      # ForeverGuide's generated Lua (addon/ForeverGuide/Data) must match the route packs.
       - name: ForeverGuide data is up to date
         run: npm run addon:data -- --data public/data --check
 
@@ -135,18 +135,8 @@ jobs:
         run: |
           set -euo pipefail
           status=0
-          core_version=$(grep -E '^## Version:' addon/ForeverGuide/ForeverGuide.toc | tr -d '\r')
           for toc in addon/*/*.toc; do
             dir=$(dirname "$toc")
-            # The load-on-demand parts of ForeverGuide: never loaded at login, always the addon's version.
-            if grep -qE '^## X-ForeverGuide-(Data|Part):' "$toc"; then
-              for want in "## LoadOnDemand: 1" "## Dependencies: ForeverGuide" "$core_version"; do
-                if ! tr -d '\r' < "$toc" | grep -qxF "$want"; then
-                  echo "::error file=$toc::missing '$want'"
-                  status=1
-                fi
-              done
-            fi
             echo "Checking $toc"
             for key in Interface Version; do
               if ! grep -Eq "^## ${key}: *[^[:space:]]" "$toc"; then
@@ -182,15 +172,6 @@ jobs:
 
       - name: AdventureLog event tests
         run: lua5.1 addon/AdventureLog/tests/mock_events.lua
-
-      # What the release workflow adds to the zip (ForeverGuide_All), built and syntax-checked without publishing.
-      - name: ForeverGuide packaging dry run
-        run: |
-          set -euo pipefail
-          stage="$RUNNER_TEMP/addon-pack"
-          node --experimental-strip-types web/scripts/addon-pack.ts "$stage"
-          test -f "$stage/ForeverGuide_All/ForeverGuide_All.toc"
-          while IFS= read -r -d '' file; do luac5.1 -p -- "$file"; done < <(find "$stage" -name '*.lua' -print0)
 
       # Loads every file of ForeverGuide.toc against a mocked client: saved variables, /fg and
       # every generated data pack (docs/FOREVER_GUIDE_ADDON_PLAN.md).

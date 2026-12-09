@@ -40,7 +40,7 @@ T.add({
         local NS, S = suggest()
         if not NS then return nil, nil, "ForeverGuide is not loaded." end
         if not NS.Progress.ready and not NS.State.off then return nil, nil, "Waiting for the guide." end
-        if not S.evidence then return "info", { why = "ForeverGuide_Suggest is not installed" } end
+        if not S.evidence then return "info", { why = "the decision code is missing" } end
         local ev, n = S.evidence()
         local start, how = S.start(ev)
         local level = NS.State.level()

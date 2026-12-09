@@ -138,7 +138,7 @@ end)
 apis("p3.api.addons", "Addon loading calls", {
     "C_AddOns.LoadAddOn", "C_AddOns.IsAddOnLoaded", "C_AddOns.IsAddOnLoadOnDemand", "C_AddOns.GetAddOnMetadata",
 }, function()
-    return { old = type(LoadAddOn) == "function", onDemand = call("C_AddOns.IsAddOnLoadOnDemand", "ForeverGuide_TestLoadA") }
+    return { old = type(LoadAddOn) == "function" }
 end)
 apis("p3.api.map", "Map and travel calls", {
     "C_Map.GetMapWorldSize", "C_Map.GetWorldPosFromMapPos", "C_Map.GetPlayerMapPosition", "C_Map.GetBestMapForUnit",
@@ -209,30 +209,6 @@ T.add({
     ask = "Can you read all of this, with nothing cut off?",
 })
 
-local function loadTest(letter, inCombat, hint)
-    local name = "ForeverGuide_TestLoad" .. letter
-    return function(env)
-        if T.inCombat() ~= inCombat then return nil, nil, hint end
-        if T.loaded(name) then
-            return nil, nil, "Already loaded since the last screen reload. Click Save: it runs again after that."
-        end
-        local out = T.loadAddon(name)
-        out.ran = type(ForeverGuideTestLoad) == "table" and ForeverGuideTestLoad[letter] == true
-        return (out.ok and out.loaded and out.ran and out.events > 0) and true or false, out
-    end
-end
-
-T.add({
-    id = "p3.load.calm", phase = "3", title = "Loading a piece of the guide",
-    text = "Stand anywhere safe, out of combat. Nothing else to do.",
-    measure = loadTest("A", false, "You are in combat. It runs when the fight is over."),
-})
-
-T.add({
-    id = "p3.load.combat", phase = "3", title = "Loading during a fight",
-    text = "Attack any easy monster and keep fighting for a second or two.",
-    measure = loadTest("B", true, "Waiting for a fight."),
-})
 
 T.add({
     id = "p3.taxi", phase = "3", title = "Flying",

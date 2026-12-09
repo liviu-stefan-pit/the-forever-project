@@ -1,13 +1,13 @@
 /**
- * Copies addon/ForeverGuide* (the guide, its modules and the test recorder) into the game's AddOns folder, and makes
- * ForeverGuide_All there from the modules.
+ * Copies addon/ForeverGuide (the guide) and addon/ForeverGuide_Test (the test recorder) into the game's AddOns folder, and
+ * removes what versions up to 0.3 left there: then the guide was a folder for each part and each guide.
  *
  *   npm run addon:install -- --dry-run    say what would happen, change nothing
  *   npm run addon:install                 copy (replaces ForeverGuide* folders, touches nothing else)
  *   npm run addon:install -- --game <folder>   the _forever_ folder (or the one above it)
  */
-import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { cpSync, existsSync, lstatSync, readFileSync, readdirSync, realpathSync, rmSync, statSync } from "node:fs";
+import { basename, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { DEFAULT_GAME, gameFolder } from "./addon-results.ts";
@@ -15,31 +15,16 @@ import { DEFAULT_GAME, gameFolder } from "./addon-results.ts";
 const SOURCE = fileURLToPath(new URL("../../addon", import.meta.url));
 const OURS = /^ForeverGuide(_[A-Za-z0-9]+)*$/;
 
-/** The fallback of the Loader (plan §5.4): every module's data in one ordinary addon, off until the Loader needs it. */
-export const ALL = "ForeverGuide_All";
-
-/** Its files by name, from the modules in `source`; empty when there are none. Nothing of it is kept in the repo. */
-export function fallbackFiles(source: string): Map<string, string> {
-  const out = new Map<string, string>();
-  const list: string[] = [];
-  let version = "";
-  for (const name of sourceFolders(source)) {
-    const toc = readFileSync(join(source, name, `${name}.toc`), "utf8");
-    if (!/^## X-ForeverGuide-(Data|Part):/m.test(toc)) continue;
-    version ||= /^## Interface:.*$/m.exec(toc)![0] + "\n" + /^## Version:.*$/m.exec(toc)![0];
-    for (const line of toc.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))) {
-      if (out.has(line.replaceAll("\\", "/"))) throw new Error(`two parts of the addon have a file called ${line}`);
-      out.set(line.replaceAll("\\", "/"), readFileSync(join(source, name, line.replaceAll("\\", "/")), "utf8"));
-      list.push(line);
-    }
-  }
-  if (!list.length) return out;
-  out.set(
-    `${ALL}.toc`,
-    [version, "## Title: ForeverGuide data: all guides", "## Notes: Only for a game that cannot load guides one by one. Leave it off.",
-      "## DefaultState: disabled", "## Dependencies: ForeverGuide", "", ...list, ""].join("\n"),
-  );
-  return out;
+/**
+ * Is this folder of the AddOns folder a part or a guide of ForeverGuide 0.3 or older? Its .toc says so; the copy of
+ * everything and the two load tests of the recorder are known by name. A link is never one: it is somebody's own.
+ */
+export function isOldPart(addons: string, name: string): boolean {
+  const dir = join(addons, name);
+  if (!lstatSync(dir, { throwIfNoEntry: false })?.isDirectory()) return false;
+  if (/^ForeverGuide_(All|TestLoad[AB])$/.test(name)) return true;
+  const toc = join(dir, `${name}.toc`);
+  return existsSync(toc) && /^## X-ForeverGuide-(Data|Part):/m.test(readFileSync(toc, "utf8"));
 }
 
 /** Folders to copy: named like ours and with their own .toc. */
@@ -56,8 +41,7 @@ export function install(source: string, game: string, dryRun: boolean): string[]
     throw new Error(`No AddOns folder at ${addons}. Pass the game's _forever_ folder with --game.`);
   }
   const names = sourceFolders(source);
-  const all = fallbackFiles(source);
-  const targets = all.size ? [...names, ALL] : names;
+  const targets = names;
   if (!names.includes("ForeverGuide")) throw new Error(`No ForeverGuide addon in ${source}.`);
   const present = (path: string) => lstatSync(path, { throwIfNoEntry: false });
   // Links made by `npm run addon:link` already show what is in the repo; nothing is written through them.
@@ -82,15 +66,14 @@ export function install(source: string, game: string, dryRun: boolean): string[]
       });
     }
   }
-  if (!dryRun && all.size) {
-    rmSync(join(addons, ALL), { recursive: true, force: true });
-    for (const [name, text] of all) {
-      mkdirSync(dirname(join(addons, ALL, name)), { recursive: true });
-      writeFileSync(join(addons, ALL, name), text);
-    }
-  }
   const stale = readdirSync(addons).filter((n) => OURS.test(n) && !targets.includes(n));
-  if (stale.length) log.push(`not ours to remove, delete by hand if unused: ${stale.join(", ")}`);
+  const old = stale.filter((n) => isOldPart(addons, n));
+  for (const name of old) {
+    log.push(`${dryRun ? "would remove" : "removed"} ${name}, a folder of ForeverGuide 0.3 or older`);
+    if (!dryRun) rmSync(join(addons, name), { recursive: true, force: true });
+  }
+  const others = stale.filter((n) => !old.includes(n));
+  if (others.length) log.push(`not ours to remove, delete by hand if unused: ${others.join(", ")}`);
   log.push(dryRun ? `Nothing changed (dry run): ${addons}` : `Done: ${addons}. Restart the game if it is running.`);
   return log;
 }

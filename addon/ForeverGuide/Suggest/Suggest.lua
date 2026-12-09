@@ -1,0 +1,353 @@
+-- ForeverGuide suggestions (plan §7.0): who is playing, what should they play next, and why.
+--
+-- The game runs this from Text.lua (generated from this file: npm run addon:data), which State compiles when a
+-- decision is due and lets go again. So nothing here may keep state, and nothing outside may keep a function of it:
+-- what stays is data in NS.State and NS.char. On a client that cannot compile text this file runs itself, once.
+--
+-- For the UI: NS.State.listen(fn), NS.State.suggestion(), and here accept(), decline(), options(), choose(guide),
+-- check(true). A suggestion is { kind, key, rank, text, lines, act = what Yes does or nil, choose = offer the list,
+-- guide, start }.
+
+local NS = ForeverGuideNS
+if NS.suggestText and loadstring and not NS.compiling then return end
+
+local State, P, Route = NS.State, NS.Progress, NS.Route
+local T = Route.T
+local M = NS.Suggest
+local floor = math.floor
+
+local FEW = 2       -- done markers of a later guide that say the player is already there
+local LOST = 5      -- names listed
+local STRANGE = 2   -- quests of another starting zone accepted in it
+
+-- Reads --------------------------------------------------------------------------
+
+-- The quest was done or is in the log: "done", "log" or nil.
+local function quest(q)
+    local Q = C_QuestLog
+    if type(Q) ~= "table" then return nil end
+    if State.read(Q.IsQuestFlaggedCompleted, q) == true then return "done" end
+    local i = State.read(Q.GetLogIndexForQuestID, q)
+    return type(i) == "number" and i > 0 and "log" or nil
+end
+
+-- On the table -------------------------------------------------------------------
+
+local WAIT = { "GOSSIP_CLOSED", "QUEST_FINISHED", "MERCHANT_CLOSED", "TRAINER_CLOSED", "TAXIMAP_CLOSED",
+    "PLAYER_ALIVE", "PLAYER_UNGHOST" }
+
+-- Not in a fight, while dead or while talking to somebody.
+local function busy()
+    return State.combat() or State.read(UnitIsDeadOrGhost, "player") == true
+        or State.read(UnitExists, "npc") == true or State.read(UnitExists, "questnpc") == true
+end
+
+-- The events that end such a moment are registered only while a suggestion waits (State.watching).
+local function watch(on)
+    if State.watching == on then return end
+    State.watching = on
+    for _, event in ipairs(WAIT) do (on and NS.on or NS.off)(event, State.look) end
+end
+
+local function present()
+    local s, wait = State.pending, false
+    if s and not State.seen then
+        wait = busy()
+        if wait and State.combat() then State.want = true end
+        if not wait and not P.loading() then
+            State.seen = true
+            if s.who then M.fill(s) end
+            if State.listener then NS.safe(State.listener, s) else M.say(s) end
+        end
+    end
+    watch(wait)
+end
+
+local function withdraw()
+    local seen = State.seen
+    if not State.pending then return end
+    State.pending, State.seen = nil, nil
+    watch(false)
+    if seen and State.listener then NS.safe(State.listener, nil) end
+end
+
+-- One the player declined stays away until its key changes; a more important one (lower rank) is not replaced.
+local function offer(s)
+    local now = State.pending
+    if NS.char.declined[s.key] or (now and (now.rank < s.rank or now.key == s.key)) then return end
+    withdraw()
+    State.pending = s
+    present()
+end
+
+-- Evidence ---------------------------------------------------------------------
+
+M.offer, M.withdraw = offer, withdraw
+
+local function chains() return NS.data.chains end
+local function pack(id) return NS.data.packs[id] end
+local function label(id) return string.format("%s %d-%d", pack(id)[1], pack(id)[2], pack(id)[3]) end
+
+local function indexOf(chain, id)
+    for i, x in ipairs(chain or {}) do
+        if x == id then return i end
+    end
+end
+
+-- Guide id -> { done, log, total } of its marker quests, and how many there are in all.
+function M.evidence()
+    local out, n = {}, 0
+    for id in pairs(NS.data.packs) do
+        local e = { done = 0, log = 0, total = 0 }
+        for q in (NS.data.markers and NS.data.markers[id] or ""):gmatch("%d+") do
+            local is = quest(tonumber(q))
+            e.total = e.total + 1
+            if is then e[is], n = e[is] + 1, n + 1 end
+        end
+        out[id] = e
+    end
+    return out, n
+end
+
+-- The guides only this start plays: its own, Silverpine included.
+local function ownGuides(start)
+    local out = {}
+    for _, id in ipairs(chains()[start]) do
+        local shared = false
+        for other, chain in pairs(chains()) do
+            if other ~= start and indexOf(chain, id) then shared = true end
+        end
+        if not shared then out[#out + 1] = id end
+    end
+    return out
+end
+
+local function played(start, ev)
+    local done, total, any = 0, 0, 0
+    for _, id in ipairs(ownGuides(start)) do
+        done, total, any = done + ev[id].done, total + ev[id].total, any + ev[id].done + ev[id].log
+    end
+    return done, total, any
+end
+
+-- Port of guideForLevel (web/src/lib/startHere.ts), checked by web/scripts/addon-conformance.test.ts. Above the
+-- addon's levels: the first guide it does not have.
+function M.guideForLevel(chain, level)
+    if NS.data.top and level >= NS.data.top and NS.data.handoff then return NS.data.handoff end
+    local whole = true
+    for _, id in ipairs(chain) do
+        if not pack(id)[7] then whole = false end
+    end
+    if not whole then
+        for _, id in ipairs(chain) do
+            if level < pack(id)[3] then return id end
+        end
+        return chain[#chain]
+    end
+    local pick = chain[1]
+    for i, id in ipairs(chain) do
+        if floor(pack(id)[7]) > level then break end
+        -- Where starts join, the start level is the earliest one's: your own guide first.
+        local joins, own = false, i > 1 and chain[i - 1] or nil
+        for _, other in pairs(chains()) do
+            local at = indexOf(other, id)
+            if at and other[at - 1] ~= own then joins = true end
+        end
+        if not (joins and own and level < pack(own)[3]) then pick = id end
+    end
+    return pick
+end
+
+-- The guide for this level on the start's line, corrected by what was done: and which rule.
+function M.guide(start, level, ev)
+    local chain = chains()[start]
+    local id = M.guideForLevel(chain, level)
+    local at = indexOf(chain, id)
+    if not at then return id, "level" end
+    for i = #chain, at + 1, -1 do
+        if ev[chain[i]].done >= FEW then return chain[i], "quests" end
+    end
+    local e, before = ev[id], chain[at - 1]
+    if e.total > 0 and e.done == e.total and chain[at + 1] then return chain[at + 1], "quests" end
+    local any = 0
+    for _, x in ipairs(chain) do any = any + ev[x].done + ev[x].log end
+    local b = before and ev[before]
+    if b and any > 0 and e.done < FEW and b.done * 2 < b.total and level <= pack(before)[3] then
+        return before, "open"
+    end
+    return id, "level"
+end
+
+M.played, M.label, M.indexOf, M.ownGuides = played, label, indexOf, ownGuides
+
+-- Rows of the change table ---------------------------------------------------------
+
+local function names(list)
+    local out = {}
+    for i = 1, math.min(#list, LOST) do out[i] = list[i] end
+    return table.concat(out, ", ") .. (#list > LOST and " and " .. #list - LOST .. " more" or "")
+end
+
+-- Vanilla's rule, where the client has no range to ask for.
+local function greyAt(level)
+    local range = State.read(UnitQuestTrivialLevelRange, "player")
+    if type(range) == "number" then return level - range - 1 end
+    if level <= 5 then return 0 end
+    return level - 5 - floor(level / 10)
+end
+
+-- Quests left in this guide from the cursor on: their names, and how many are grey.
+local function rest(route, level)
+    local list, seen, grey, limit = {}, {}, 0, greyAt(level)
+    local c = NS.char.cursor
+    local from = c and not c.finished and Route.locate(route, c.step, c.idx) or #route.tasks + 1
+    for i = from, #route.tasks do
+        local t = route.tasks[i]
+        for _, a in ipairs(t[T.ACTIONS]) do
+            local q, meta = a[1] == "T" and a[2], a[1] == "T" and route.quests[a[2]]
+            if q and not seen[q] and meta and P.status(t) == "open" and quest(q) ~= "done" then
+                seen[q] = true
+                list[#list + 1] = meta[3] or ("quest " .. q)
+                if meta[1] and meta[1] <= limit then grey = grey + 1 end
+            end
+        end
+    end
+    return list, grey
+end
+
+local function ahead(route, level, start, ev)
+    local list, grey = rest(route, level)
+    local far = level >= pack(route.id)[3] + 2
+    if not far and not (#list >= 3 and grey * 2 > #list) then return nil end
+    local chain = chains()[start]
+    local id = M.guideForLevel(chain, level)
+    local lines = #list > 0 and { "You would leave behind: " .. names(list) .. "." } or nil
+    local why = far and string.format("you are %d, %s ends at %d", level, route.title, pack(route.id)[3])
+        or string.format("%d of the %d quests left in %s are grey", grey, #list, route.title)
+    if id == NS.data.handoff or level >= NS.data.top then
+        return { kind = "end", key = "end", rank = 0, url = P.handoffURL(), lines = lines,
+            text = why .. ". The route ends at " .. NS.data.top .. ". The website: " .. P.handoffURL() }
+    end
+    local at, now = indexOf(chain, id), indexOf(chain, route.id)
+    if not at or not now or at < now then return nil end
+    if at == now then
+        return { kind = "ahead", key = "ahead:" .. id .. ":" .. level, rank = 3, guide = id, start = start, lines = lines, choose = true,
+            text = why .. ". Go on at the steps for level " .. level .. "?", act = { guide = id } }
+    end
+    return { kind = "ahead", key = "ahead:" .. route.id .. ">" .. id, rank = 3, guide = id, start = start, lines = lines, choose = true,
+        text = why .. ". Move on to " .. label(id) .. "?", act = { guide = id } }
+end
+
+local function below(route, level, start)
+    local need = pack(route.id)[2]
+    local chain = chains()[start]
+    local before = chain[(indexOf(chain, route.id) or 1) - 1]
+    if level >= need or not before then return nil end
+    local list, grind, seen = {}, nil, {}
+    for _, l in ipairs(P.left()) do
+        if l.pack == before then
+            for q, m in pairs(l.quests) do
+                if not seen[q] and quest(q) ~= "done" then
+                    seen[q] = true
+                    list[#list + 1] = m[3] or ("quest " .. q)
+                end
+            end
+            for _, a in ipairs(l.task[T.ACTIONS]) do
+                if a[1] == "X" then grind = grind or l.task[T.TEXT] end
+            end
+        end
+    end
+    table.sort(list)
+    local lines = {}
+    if #list > 0 then lines[1] = "Open in " .. pack(before)[1] .. ": " .. names(list) .. "." end
+    lines[#lines + 1] = grind or ("Or grind to level " .. need .. " where you are.")
+    return { kind = "below", key = "below:" .. route.id, rank = 3, guide = before, start = start, lines = lines, choose = true,
+        text = string.format("%s is for level %d, you are %d. Finish %s first?", route.title, need, level, pack(before)[1]),
+        act = { guide = before, how = "open" } }
+end
+
+-- Quests of another starting zone: accepted in it this session, or its markers in the log.
+local function zone(route, level, start, ev)
+    if #ownGuides(start) == 0 or pack(route.id)[2] >= 12 then return nil end
+    if not indexOf(ownGuides(start), route.id) then return nil end
+    for other in pairs(chains()) do
+        if other ~= start and not NS.char.declined["zone:" .. other] then
+            local logged = 0
+            for _, id in ipairs(ownGuides(other)) do logged = logged + ev[id].log end
+            local strange = State.others and State.others[other] or 0
+            if strange >= STRANGE or logged >= STRANGE then
+                local id = M.guide(other, level, ev)
+                if id == NS.data.handoff then return nil end
+                return { kind = "zone", key = "zone:" .. other, rank = 2, guide = id, start = other, choose = true,
+                    text = string.format("you take quests in %s. Follow %s instead of %s?", pack(other)[1], label(id), route.title),
+                    act = { guide = id } }
+            end
+        end
+    end
+end
+
+-- A dungeon of this guide whose steps are off: one in level range, else any when the player has a party for it.
+local function dungeonSteps(route, level)
+    local id, fits
+    if not NS.char.dungeons then
+        for _, head in pairs(route.steps) do
+            local x = head.dungeon
+            local d = x and NS.data.dungeons[x]
+            if d and d[2] and Route.flag(head, "D") then
+                local here = level >= d[2] and level <= d[3]
+                if not id or (here and not fits) or (here == fits and x < id) then id, fits = x, here end
+            end
+        end
+    end
+    -- Who joins matters only while there is something to offer.
+    local want = id ~= nil
+    if want ~= (State.roster == true) then
+        State.roster = want;
+        (want and NS.on or NS.off)("GROUP_ROSTER_UPDATE", State.group)
+    end
+    if not id then return nil end
+    local n = State.read(GetNumGroupMembers)
+    local party = type(n) == "number" and n >= 3
+    if not party and not fits then return nil end
+    local d = NS.data.dungeons[id]
+    return { kind = "dungeon", key = (party and "party:" or "dungeon:") .. id, rank = 4, dungeon = id, act = { dungeons = true },
+        text = (party and "you are in a party. " or "") .. string.format("%s (%d-%d) is in this guide. Show the dungeon steps?", d[1], d[2], d[3]) }
+end
+
+-- A guide was finished: what the arrival step says. The route is already there.
+local function arrived(route)
+    local t = P.current()
+    if not State.before or Route.next(State.before) ~= route.id or not t or not Route.flag(route.steps[t[T.STEP]], "A") then return nil end
+    return { kind = "next", key = "next:" .. route.id, rank = 5, guide = route.id, task = t,
+        text = "next: " .. label(route.id) .. ".", lines = { t[T.TEXT] } }
+end
+
+local OWN = { zone = true, ahead = true, below = true, dungeon = true }
+
+-- Looks whether something changed. asked: the player wants to know (declined suggestions count again).
+function M.check(asked)
+    if asked then NS.char.declined = {} end
+    local route, level = P.route(), State.level()
+    local now, seen = State.suggestion()
+    if not route or not level or P.isWaiting() or P.loading() then return now end
+    -- Nobody answered, and the player went on.
+    if now and seen and (now.kind == "first" or now.kind == "guess") and now.guide ~= route.id and not now.act.guide then
+        withdraw()
+        now = nil
+    end
+    local start, ev = Route.start(Route.character()), (M.evidence())
+    local found
+    for _, row in ipairs({ zone, below, ahead, dungeonSteps, arrived }) do
+        local s = start and row(route, level, start, ev)
+        if s and not found and not NS.char.declined[s.key] then found = s end
+    end
+    State.before = nil
+    if now and OWN[now.kind] and (not found or found.key ~= now.key) then withdraw() end
+    if found then offer(found) end
+    return (State.suggestion())
+end
+
+function M.look()
+    M.check()
+    present()
+end

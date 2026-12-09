@@ -772,7 +772,7 @@ end
 
 local function outrun(nextId)
     local m = NS.data.packs[nextId]
-    if strangers() < AHEAD or not m or level() < floor(m[8] or m[2] or 99) then return false end
+    if strangers() < AHEAD or not m or level() < floor(m[7] or m[2] or 99) then return false end
     if not G.ahead then
         G.ahead, previous = true, nil -- as preload does: the next guide stays when it is opened
         keepOnly(nextId)
@@ -958,8 +958,7 @@ function P.finished()
     return G ~= nil and not waiting and NS.char.cursor.finished == true
 end
 
--- Id of the guide the player is waiting for, or nil; the second value says it waits for the
--- end of a fight.
+-- Id of the guide the player is waiting for, or nil.
 function P.loading()
     if not P.ready or (G and not waiting and not seeking()) then return nil end
     return Loader.pending()

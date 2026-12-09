@@ -3,31 +3,31 @@ local _, NS = ...
 NS.data = NS.data or {}
 local D = NS.data
 
--- Packs in load order: id -> {title, minLevel, maxLevel, next, tasks, module, highest level of a task, start level}
+-- Packs in load order: id -> {title, minLevel, maxLevel, next, tasks, highest level of a task, start level}
 D.order = {"durotar-1-12", "mulgore-1-12", "tirisfal-1-12", "silverpine-11-15", "zephras-isle", "barrens-12-20", "horde-20-40-01-barrens-a", "horde-20-40-02-barrens-b", "horde-20-40-03-stonetalon-ashenvale-hillsbrad", "horde-20-40-04-needles", "horde-20-40-05-desolace", "horde-20-40-06-stv-arathi", "horde-20-40-07-swamp-riverglades", "horde-40-60-01-riverglades-stv", "horde-40-60-02-riverglades-arathi", "horde-40-60-03-tanaris-feralas", "horde-40-60-04-hinterlands-azshara", "horde-40-60-05-ungoro-felwood", "horde-40-60-06-plaguelands", "horde-40-60-07-hyjal-winterspring", "horde-40-60-08-hyjal-to-60", "horde-40-60-09-wrapup"}
 D.packs = {
-  ["durotar-1-12"] = {"Durotar", 1, 12, "barrens-12-20", 209, "Durotar", 12.26, 1.1},
-  ["mulgore-1-12"] = {"Mulgore", 1, 12, "barrens-12-20", 172, "Mulgore", 12.28, 1},
-  ["tirisfal-1-12"] = {"Tirisfal Glades", 1, 12, "silverpine-11-15", 219, "Tirisfal", 12.69, 1.1},
-  ["silverpine-11-15"] = {"Silverpine Forest", 11, 15, "barrens-12-20", 62, "Tirisfal", 15.18, 12.69},
-  ["zephras-isle"] = {"Zephras Isle", 1, 14, "barrens-12-20", 224, "Zephras", 13.78, 1.1},
-  ["barrens-12-20"] = {"The Barrens", 12, 20, "horde-20-40-01-barrens-a", 256, "Barrens", 20, 12.26},
-  ["horde-20-40-01-barrens-a"] = {"Stonetalon Mountains (first visit)", 20, 22, "horde-20-40-02-barrens-b", 88, "20_22", 22.07, 20},
-  ["horde-20-40-02-barrens-b"] = {"Hillsbrad & Ashenvale", 22, 25, "horde-20-40-03-stonetalon-ashenvale-hillsbrad", 126, "22_25", 25.86, 22.07},
-  ["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = {"Stonetalon (second visit) & Southern Barrens", 25, 27, "horde-20-40-04-needles", 76, "25_27", 27.86, 25.86},
-  ["horde-20-40-04-needles"] = {"Thousand Needles & Shimmering Flats", 27, 30, "horde-20-40-05-desolace", 107, "27_30", 30.56, 27.77},
-  ["horde-20-40-05-desolace"] = {"Desolace, Stranglethorn & Arathi", 30, 35, "horde-20-40-06-stv-arathi", 157, "30_35", 35.05, 30.56},
-  ["horde-20-40-06-stv-arathi"] = {"Stranglethorn, Dustwallow & Arathi", 35, 38, "horde-20-40-07-swamp-riverglades", 126, "35_38", 37.81, 35.05},
-  ["horde-20-40-07-swamp-riverglades"] = {"Swamp of Sorrows & Riverglades", 38, 40, "horde-40-60-01-riverglades-stv", 70, "38_40", 40.12, 37.81},
-  ["horde-40-60-01-riverglades-stv"] = {"Badlands, Stranglethorn & Swamp of Sorrows", 40, 43, "horde-40-60-02-riverglades-arathi", 128, "40_43", 43.49, 40.12},
-  ["horde-40-60-02-riverglades-arathi"] = {"Riverglades, second half", 43, 45, "horde-40-60-03-tanaris-feralas", 108, "43_45", 44.99, 43.49},
-  ["horde-40-60-03-tanaris-feralas"] = {"Tanaris, Dustwallow & Feralas", 45, 47, "horde-40-60-04-hinterlands-azshara", 113, "45_47", 47.21, 44.99},
-  ["horde-40-60-04-hinterlands-azshara"] = {"Tanaris again & the Hinterlands", 47, 49, "horde-40-60-05-ungoro-felwood", 86, "47_49", 48.78, 47.21},
-  ["horde-40-60-05-ungoro-felwood"] = {"Searing Gorge & Un'Goro", 49, 50, "horde-40-60-06-plaguelands", 127, "49_50", 50.63, 48.78},
-  ["horde-40-60-06-plaguelands"] = {"Azshara", 50, 52, "horde-40-60-07-hyjal-winterspring", 143, "50_52", 52.1, 50.63},
-  ["horde-40-60-07-hyjal-winterspring"] = {"Felwood & Western Plaguelands", 52, 54, "horde-40-60-08-hyjal-to-60", 104, "52_54", 54.18, 52.1},
-  ["horde-40-60-08-hyjal-to-60"] = {"Winterspring, Eastern Plaguelands & Hyjal", 54, 57, "horde-40-60-09-wrapup", 140, "54_57", 57.25, 54.18},
-  ["horde-40-60-09-wrapup"] = {"Mount Hyjal & Silithus", 57, 60, nil, 249, "57_60", 60, 57.25},
+  ["durotar-1-12"] = {"Durotar", 1, 12, "barrens-12-20", 209, 12.26, 1.1},
+  ["mulgore-1-12"] = {"Mulgore", 1, 12, "barrens-12-20", 172, 12.28, 1},
+  ["tirisfal-1-12"] = {"Tirisfal Glades", 1, 12, "silverpine-11-15", 219, 12.69, 1.1},
+  ["silverpine-11-15"] = {"Silverpine Forest", 11, 15, "barrens-12-20", 62, 15.18, 12.69},
+  ["zephras-isle"] = {"Zephras Isle", 1, 14, "barrens-12-20", 224, 13.78, 1.1},
+  ["barrens-12-20"] = {"The Barrens", 12, 20, "horde-20-40-01-barrens-a", 256, 20, 12.26},
+  ["horde-20-40-01-barrens-a"] = {"Stonetalon Mountains (first visit)", 20, 22, "horde-20-40-02-barrens-b", 88, 22.07, 20},
+  ["horde-20-40-02-barrens-b"] = {"Hillsbrad & Ashenvale", 22, 25, "horde-20-40-03-stonetalon-ashenvale-hillsbrad", 126, 25.86, 22.07},
+  ["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = {"Stonetalon (second visit) & Southern Barrens", 25, 27, "horde-20-40-04-needles", 76, 27.86, 25.86},
+  ["horde-20-40-04-needles"] = {"Thousand Needles & Shimmering Flats", 27, 30, "horde-20-40-05-desolace", 107, 30.56, 27.77},
+  ["horde-20-40-05-desolace"] = {"Desolace, Stranglethorn & Arathi", 30, 35, "horde-20-40-06-stv-arathi", 157, 35.05, 30.56},
+  ["horde-20-40-06-stv-arathi"] = {"Stranglethorn, Dustwallow & Arathi", 35, 38, "horde-20-40-07-swamp-riverglades", 126, 37.81, 35.05},
+  ["horde-20-40-07-swamp-riverglades"] = {"Swamp of Sorrows & Riverglades", 38, 40, "horde-40-60-01-riverglades-stv", 70, 40.12, 37.81},
+  ["horde-40-60-01-riverglades-stv"] = {"Badlands, Stranglethorn & Swamp of Sorrows", 40, 43, "horde-40-60-02-riverglades-arathi", 128, 43.49, 40.12},
+  ["horde-40-60-02-riverglades-arathi"] = {"Riverglades, second half", 43, 45, "horde-40-60-03-tanaris-feralas", 108, 44.99, 43.49},
+  ["horde-40-60-03-tanaris-feralas"] = {"Tanaris, Dustwallow & Feralas", 45, 47, "horde-40-60-04-hinterlands-azshara", 113, 47.21, 44.99},
+  ["horde-40-60-04-hinterlands-azshara"] = {"Tanaris again & the Hinterlands", 47, 49, "horde-40-60-05-ungoro-felwood", 86, 48.78, 47.21},
+  ["horde-40-60-05-ungoro-felwood"] = {"Searing Gorge & Un'Goro", 49, 50, "horde-40-60-06-plaguelands", 127, 50.63, 48.78},
+  ["horde-40-60-06-plaguelands"] = {"Azshara", 50, 52, "horde-40-60-07-hyjal-winterspring", 143, 52.1, 50.63},
+  ["horde-40-60-07-hyjal-winterspring"] = {"Felwood & Western Plaguelands", 52, 54, "horde-40-60-08-hyjal-to-60", 104, 54.18, 52.1},
+  ["horde-40-60-08-hyjal-to-60"] = {"Winterspring, Eastern Plaguelands & Hyjal", 54, 57, "horde-40-60-09-wrapup", 140, 57.25, 54.18},
+  ["horde-40-60-09-wrapup"] = {"Mount Hyjal & Silithus", 57, 60, nil, 249, 60, 57.25},
 }
 
 -- Starting zone (its first pack) -> packs in play order

@@ -46,12 +46,11 @@ photographed: a small window in the game shows these same steps, one at a time, 
 | 16 | Talk to somebody who has a quest for you or takes one. Look at the guide's window. Then close theirs. | Did the guide's window say what to take or hand in there? **Yes** / **No** |
 | 17 | Talk to any innkeeper, vendor or quest giver. Keep the window open for three seconds, then close it. | It goes on by itself. |
 | 18 | Attack an easy monster. During the fight click **List** in the guide's window, then right-click its header for the menu. | Did the window work, without a message that something was blocked? **Yes** / **No** |
-| 19 | Attack another easy monster and fight for a few seconds. | Was the fight smooth, without a stutter? **Yes** / **No** |
-| 20 | Attack an easy monster. During the fight type `/reload`. Then finish the fight and wait ten seconds. | Is the guide back, and was there no error message? **Yes** / **No** |
-| 21 | Play for about five minutes: take a quest, kill what it asks for, hand one in if you can. | Was the game smooth all the time? **Yes** / **No** |
-| 22 | Go to a flight master and fly anywhere. The arrow points at a made-up spot, do not follow it. Leave this window open until you have landed. | Was the arrow gone in the air, and is it back now? **Yes** / **No** |
-| 23 | Only if your class trainer has a higher rank of something on your bar: learn it and close the list. Otherwise click **Skip for now**. | Did the new rank take the old one's place on the bar? **Yes** / **No** |
-| 24 | Only if a dungeon is near: walk just past its portal, wait two seconds, walk out again. Otherwise click **Skip for now**. | It goes on by itself. |
+| 19 | Attack an easy monster. During the fight type `/reload`. Then finish the fight and wait ten seconds. | Is the guide back, and was there no error message? **Yes** / **No** |
+| 20 | Play for about five minutes: take a quest, kill what it asks for, hand one in if you can. | Was the game smooth all the time? **Yes** / **No** |
+| 21 | Go to a flight master and fly anywhere. The arrow points at a made-up spot, do not follow it. Leave this window open until you have landed. | Was the arrow gone in the air, and is it back now? **Yes** / **No** |
+| 22 | Only if your class trainer has a higher rank of something on your bar: learn it and close the list. Otherwise click **Skip for now**. | Did the new rank take the old one's place on the bar? **Yes** / **No** |
+| 23 | Only if a dungeon is near: walk just past its portal, wait two seconds, walk out again. Otherwise click **Skip for now**. | It goes on by itself. |
 | End | Click **Save**, then log out. | The window said *Finished* and which session comes next. |
 
 ## Session 2: Create a new Orc Warrior
@@ -137,7 +136,7 @@ After "tests done": `npm run addon:results` in `web/` (`-- --id <check>`, `-- --
 do not print or commit them, and commit nothing from the game folder. Write the answers into the plan (§2, §9, §13). Checks without a step run by themselves.
 New checks: `addon/ForeverGuide_Test/README.md`, then a step in `Script.lua`, then `--write`.
 
-- Session 1: 1: p3b.window; 2: p3.load.calm p4.load.login p4.memory p4.update p4.load.calm p5.cost p6.cost p7.cost p8.cost; 3: p8.window; 4: p5.detect; 5: p8.move; 6: p8.size; 7: p8.scale; 8: p8.done; 9: p8.list; 10: p8.minimap; 11: p6.arrow.east; 12: p6.arrow.turn; 13: p6.arrow.arrive; 14: p6.far; 15: p7.nearest; 16: p8.talk; 17: p5.wait; 18: p8.fight; 19: p4.load.combat p3.load.combat; 20: p4.login.combat; 21: p4.frame; 22: p6.taxi p3.taxi; 23: p11.rank; 24: p6.dungeon
+- Session 1: 1: p3b.window; 2: p4.load.login p4.memory p4.update p5.cost p6.cost p7.cost p8.cost; 3: p8.window; 4: p5.detect; 5: p8.move; 6: p8.size; 7: p8.scale; 8: p8.done; 9: p8.list; 10: p8.minimap; 11: p6.arrow.east; 12: p6.arrow.turn; 13: p6.arrow.arrive; 14: p6.far; 15: p7.nearest; 16: p8.talk; 17: p5.wait; 18: p8.fight; 19: p4.login.combat; 20: p4.frame; 21: p6.taxi p3.taxi; 22: p11.rank; 23: p6.dungeon
 - Session 2: 1: p3b.window; 2: p9.first; 3: p5.detect; 4: p5.place; 5: p4.memory p4.update p6.cost p7.cost p8.cost; 6: p8.window; 7: p7.window; 8: p12.on; 9: p12.npc; 10: p9.accept; 11: p9.abandon; 12: p9.again; 13: p7.calm; 14: p11.count; 15: p12.mob; 16: p13.card; 17: p11.train; 18: p11.bars; 19: p12.off; 20: p9.level
 - Session 3: 1: p3b.window; 2: p9.race; 3: p5.detect; 4: p4.memory p4.update p6.cost p7.cost p8.cost; 5: p8.window
 - Session 4: 1: p6.arrow.2521 p3.position.2521

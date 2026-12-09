@@ -35,9 +35,7 @@ end })
 T.add({ id = "p4.memory.core", phase = "4", title = "Memory of the guide's addons", auto = true, measure = function()
     safe(collectgarbage, "collect")
     local total, each = T.memory()
-    local NS = T.guide()
-    local loaded = NS and NS.Loader and table.concat(NS.Loader.loads, " ") or nil
-    return "info", { kb = total, addons = each, modules = loaded }
+    return "info", { kb = total, addons = each }
 end })
 
 -- Times every stage of the Loader from login on.
@@ -78,9 +76,8 @@ T.add({
         local NS, why = playing()
         if not NS then return nil, nil, why end
         local list, worst, total = stageData()
-        if #list == 0 then return "info", { why = "no stage was timed", mode = NS.Loader.mode() } end
-        return worst < 4 and total < 15, { stages = list, worst = worst, total = total, mode = NS.Loader.mode(),
-            modules = table.concat(NS.Loader.loads, " ") }
+        if #list == 0 then return "info", { why = "no stage was timed" } end
+        return worst < 4 and total < 15, { stages = list, worst = worst, total = total }
     end,
 })
 
@@ -91,12 +88,11 @@ T.add({
     measure = function()
         local NS, why = playing()
         if not NS then return nil, nil, why end
-        NS.Loader.part("Planner") -- arrow and planner are part of it
         safe(collectgarbage, "collect")
         local total, each = T.memory()
         local built, ahead = NS.Loader.list()
-        return total < 700, { kb = total, addons = each, built = table.concat(built, " "), ahead = table.concat(ahead, " "),
-            mode = NS.Loader.mode() }
+        -- 2200: every guide still ahead waits in memory as its builder (tests/perf.lua: 1830 with the window at level 1).
+        return total < 2200, { kb = total, addons = each, built = table.concat(built, " "), ahead = table.concat(ahead, " ") }
     end,
 })
 
@@ -138,7 +134,6 @@ T.add({
     start = function(env)
         local NS = T.guide()
         if not NS or not NS.Loader then return end
-        if not NS.Perf and NS.Loader.part then NS.Loader.part("Perf") end
         if not NS.Perf then return end
         env.mem.mine = not NS.Perf.on
         env.mem.ok = NS.Perf.start()
@@ -163,63 +158,6 @@ T.add({
         end
         return r.worst < 4, { worst = r.worst, worstIn = r.worstIn, sections = rows, kb = r.memory }
     end,
-})
-
--- A module nothing on this character's way uses: loads for real, changes nothing.
-local function spare(NS)
-    local active = NS.Progress.route().id
-    local D = NS.data
-    for start, chain in pairs(D.chains) do
-        local id = chain[1]
-        local mine = false
-        for _, x in ipairs(D.chains[NS.Route.character().start or ""] or {}) do if x == id then mine = true end end
-        if start and not mine and id ~= active and not T.loaded("ForeverGuide_" .. D.packs[id][6]) then return id end
-    end
-end
-
-local function loadModule(inCombat, hint)
-    return function()
-        local NS, why = playing()
-        if not NS then return nil, nil, why end
-        if NS.Loader.mode() ~= "demand" then return "info", { mode = NS.Loader.mode() } end
-        if T.inCombat() ~= inCombat then return nil, nil, hint end
-        local id = spare(NS)
-        if not id then return nil, nil, "Everything is loaded already. Click Save: it runs again after that." end
-        local out = T.loadAddon("ForeverGuide_" .. NS.data.packs[id][6])
-        out.registered = NS.packs[id] ~= nil
-        out.guide = id
-        local builder = NS.packs[id]
-        if builder then
-            local start = safe(debugprofilestop)
-            local ok, pack = pcall(builder)
-            local stop = safe(debugprofilestop)
-            out.built = ok and type(pack) == "table"
-            out.buildMs = num(start) and num(stop) and stop - start or nil
-        end
-        -- The Loader drops what is not ahead on the chain, and knows that it did.
-        local keep = {}
-        for _, b in ipairs((NS.Loader.list())) do keep[b] = true end
-        NS.Loader.settle(NS.data.chains[NS.Route.character().start or ""], NS.Progress.route().id, keep)
-        -- In a fight this client takes 10 ms even for an empty addon (p3.load.combat), so the Loader does that only when
-        -- the player asks for a guide: within one frame of 60 a second is enough. What is ours is buildMs.
-        out.limit = inCombat and 16.7 or 4
-        return out.registered and out.built and (out.ms or 0) < out.limit and (out.buildMs or 0) < 4, out
-    end
-end
-
-T.add({
-    id = "p4.load.calm", phase = "4", title = "Loading a real guide",
-    text = "Stand anywhere safe, out of combat. Nothing else to do. (It loads a guide you do not need and lets it go again.)",
-    fit = horde, who = "a Horde character",
-    measure = loadModule(false, "You are in combat. It runs when the fight is over."),
-})
-
-T.add({
-    id = "p4.load.combat", phase = "4", title = "Loading a real guide during a fight",
-    text = "Attack any easy monster and keep fighting for a second or two.",
-    ask = "Was the fight smooth, without a stutter?",
-    fit = horde, who = "a Horde character",
-    measure = loadModule(true, "Waiting for a fight."),
 })
 
 T.add({

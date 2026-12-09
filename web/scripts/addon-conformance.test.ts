@@ -4,7 +4,7 @@
  * (addon/ForeverGuide/Model/Route.lua) and in the site's own visibility code. Needs `npm run data` and Lua 5.1.
  */
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -15,7 +15,7 @@ import { ROUTE_CHAINS, startOf } from "../src/lib/routeChains.ts";
 import { guideForLevel } from "../src/lib/startHere.ts";
 import { isStepDone, NO_QUEST_STEPS, skipFlagsForGuide } from "../src/state/questProgress.ts";
 import { createProfileEvaluator, type VisibilityEvaluator } from "../src/state/visibility.ts";
-import { ADDON_DIR, ADDON_PACKS, ADDON_ROOT, buildAddonData, encodeAction, HANDOFF, isClassTraining, loadBuilt, modules, renderFiles, type AddonData } from "./build-addon-data.ts";
+import { ADDON_DIR, ADDON_PACKS, ADDON_ROOT, buildAddonData, encodeAction, HANDOFF, isClassTraining, loadBuilt, renderFiles, type AddonData } from "./build-addon-data.ts";
 import { loadBuildQuestDb } from "./build-data.ts";
 
 const LUA = ["lua5.1", "lua"].find((bin) => /Lua 5\.1/.test(`${spawnSync(bin, ["-v"]).stderr ?? ""}${spawnSync(bin, ["-v"]).stdout ?? ""}`));
@@ -91,10 +91,12 @@ run("addon conformance", () => {
     expect(data.warnings.filter((w) => /^(text|place|goto|quest):/.test(w))).toEqual([]);
   });
 
-  it("the committed TOC lists the generated files", () => {
-    const tocs = ["", ...[...modules(data).keys()].map((m) => `_${m}`)].map((m) => `ForeverGuide${m}`);
-    const toc = tocs.map((n) => readFileSync(join(ADDON_ROOT, n, `${n}.toc`), "utf8")).join("\n");
-    for (const id of ADDON_PACKS) expect(toc).toContain(`Data\\${id}.lua`);
+  it("the committed TOC lists every Lua file of the addon: the generated guides and the code", () => {
+    const listed = readFileSync(join(ADDON_DIR, "ForeverGuide.toc"), "utf8").split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).map((l) => l.replaceAll("\\", "/"));
+    for (const id of ADDON_PACKS) expect(listed).toContain(`Data/${id}.lua`);
+    const onDisk = (readdirSync(ADDON_DIR, { recursive: true }) as string[]).map((p) => p.replaceAll("\\", "/")).filter((p) => p.endsWith(".lua") && !p.startsWith("tests/"));
+    expect([...listed].sort()).toEqual(onDisk.sort());
+    expect(readdirSync(ADDON_ROOT).filter((n) => n.startsWith("ForeverGuide"))).toEqual(["ForeverGuide", "ForeverGuide_Test"]);
   });
 
   it(`shows the same steps and actions for ${ALL.length} characters (start × race × class × dungeons)`, () => {

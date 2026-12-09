@@ -1,58 +1,57 @@
--- The load-on-demand modules of ForeverGuide (addon/ForeverGuide_*/), as the tests load them.
+-- The files of ForeverGuide as its .toc lists them, and how the tests run them: as the client does at login, all of them
+-- in order, before ADDON_LOADED.
 --
---   local Modules = dofile("modules.lua")(root of ForeverGuide, NS.data)
+--   local Modules = dofile("modules.lua")(root of ForeverGuide)
 
-return function(ROOT, data)
-    local M = { names = {}, of = {} } -- ui = true: the window can be loaded
-    local seen = {}
-    for _, id in ipairs(data.order) do
-        local name = data.packs[id][6]
-        M.of[id] = name
-        if not seen[name] then
-            seen[name] = true
-            M.names[#M.names + 1] = name
+return function(ROOT)
+    local M = {}
+
+    -- Every file of the .toc, in order, with forward slashes.
+    function M.files()
+        local files = {}
+        for line in io.lines(ROOT .. "/ForeverGuide.toc") do
+            line = line:gsub("\r$", ""):match("^%s*(.-)%s*$")
+            if line ~= "" and not line:match("^#") then files[#files + 1] = (line:gsub("\\", "/")) end
         end
+        return files
     end
 
-    -- Paths of the data files a module's .toc lists.
-    function M.files(name)
-        local dir, out = ROOT .. "/../ForeverGuide_" .. name, {}
-        for line in io.lines(dir .. "/ForeverGuide_" .. name .. ".toc") do
-            local file = line:gsub("\r$", ""):match("^(%w[^#]*%.lua)$")
-            if file then out[#out + 1] = dir .. "/" .. file:gsub("\\", "/") end
+    -- Is it the file of a guide? (Data/Index.lua is not: it says which guides there are.)
+    function M.guide(file)
+        return file:match("^Data/") ~= nil and file ~= "Data/Index.lua"
+    end
+
+    -- Paths of the guides' files.
+    function M.guides()
+        local out = {}
+        for _, file in ipairs(M.files()) do
+            if M.guide(file) then out[#out + 1] = ROOT .. "/" .. file end
         end
         return out
     end
 
-    -- What C_AddOns.LoadAddOn does with one of them.
-    function M.load(addon)
-        local name = addon:match("^ForeverGuide_(.+)$")
-        if name == "Commands" or name == "Suggest" or name == "Perf" or name == "Nav" or name == "Cold" or name == "Planner" or name == "Train" or name == "Marks" or (name == "UI" and M.ui) then return M.part(name) end
-        if not name or not seen[name] then return nil, "MISSING" end
-        for _, path in ipairs(M.files(name)) do assert(loadfile(path))(addon, {}) end
-        return true
+    -- Runs the addon's files into NS. opts (all optional):
+    --   index(NS)  called in place of Data/Index.lua (a test with guides of its own); then no real guide is run either
+    --   without    folders of the addon whose files are left out: { UI = true }
+    --   each(i)    called after file i
+    function M.run(NS, opts)
+        opts = opts or {}
+        for i, file in ipairs(M.files()) do
+            if file == "Data/Index.lua" and opts.index then
+                opts.index(NS)
+            elseif not (opts.index and M.guide(file)) and not (opts.without and opts.without[file:match("^(%a+)/") or ""]) then
+                assert(loadfile(ROOT .. "/" .. file))("ForeverGuide", NS)
+            end
+            if opts.each then opts.each(i) end
+        end
+        return NS
     end
 
-    function M.part(name)
-        for _, path in ipairs(M.files(name)) do assert(loadfile(path))("ForeverGuide_" .. name, {}) end
-        return true
-    end
-    function M.commands()
-        M.part("Cold")
-        M.part("Suggest")
-        M.part("Perf")
-        M.part("Nav")
-        M.part("Planner")
-        M.part("Train")
-        M.part("Marks")
-        if M.ui then M.part("UI") end
-        return M.part("Commands")
-    end
-
-    -- What ForeverGuide_All does at login.
-    function M.loadAll()
-        M.commands()
-        for _, name in ipairs(M.names) do M.load("ForeverGuide_" .. name) end
+    -- Runs the files of one folder of the addon that M.run left out.
+    function M.part(NS, folder)
+        for _, file in ipairs(M.files()) do
+            if file:match("^" .. folder .. "/") then assert(loadfile(ROOT .. "/" .. file))("ForeverGuide", NS) end
+        end
     end
 
     -- The quest meta of every guide in one table, for the reference Progress and data checks.
