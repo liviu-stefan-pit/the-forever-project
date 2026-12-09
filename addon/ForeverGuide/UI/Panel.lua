@@ -226,7 +226,7 @@ function does.fade()
     UI.apply()
 end
 function does.marks() NS.db.marks = NS.db.marks == false end
-function does.tips() NS.db.tips = NS.db.tips ~= true end
+function does.tips() NS.db.tips = NS.db.tips == false end
 function does.mark()
     if NS.Marks then NS.Marks.mute() end
 end

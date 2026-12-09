@@ -22,9 +22,9 @@ arrow
 NS.Planner
 NS.Marks
 tickable
-true
 if 
 .label
+true
 slot[other]
 NS.char.tracker
  the
@@ -46,6 +46,7 @@ f.note
 tick
 ready
 f.title
+false
 opacity
 show(
 "or"
@@ -55,26 +56,26 @@ NS.
 does
 `
 `"NS=ForeverGuideNS
-`8`SpanelText`&loadstring`&`J`Scompiling `#`*`$
-`"UI,P,State,T=`SUI,`SProgress,`SState,`SRoute.T
+`7`TpanelText`&loadstring`&`J`Tcompiling `#`*`$
+`"UI,P,State,T=`TUI,`TProgress,`TState,`TRoute.T
 `"call,num=`-call,`-num
-`"`) onOff(v)`*v`@on`Qoff"`$
+`"`) onOff(v)`*v`@on`Roff"`$
 `"`) planner()
 `*`4
 `$
 `"M={}
-`SUIPanel.UI=M
+`TUIPanel.UI=M
 `"`) control(f,`6)
-`"ok,c=p`1CreateFrame,`6`@CheckButton`QButton",nil,f,`6`@UICheckButtonTemplate`QUIPanelButtonTemplate")
+`"ok,c=p`1CreateFrame,`6`@CheckButton`RButton",nil,f,`6`@UICheckButtonTemplate`RUIPanelButtonTemplate")
 `0 ok or `Jc`<n
 c=`-button(f,"")
-`==`7
+`==`9
 `$
 c:SetSize(`6`&`J`=`&26 or 300,`6`&`J`=`&26 or 24)
-`8`6`&`J`=`<n
-c`9=`-words(f)
-c`9:SetPoint("LEFT",c,"RIGHT",4,0)
-c`9:SetWidth(420)
+`7`6`&`J`=`<n
+c`8=`-words(f)
+c`8:SetPoint("LEFT",c,"RIGHT",4,0)
+c`8:SetWidth(420)
 `$
 c`/OnClick",`-clicked)
 c`/OnEnter",`-enter)
@@ -87,7 +88,7 @@ c`/OnLeave",`-leave)
 `0 f.rows`<n
 f.rows={}
 `N=`-words(f)
-`8`I `#`1`N,"SetFontObject",`I)`$
+`7`I `#`1`N,"SetFontObject",`I)`$
 `N`.,-16)
 `N:`?("ForeverGuide")
 `K=`-words(f)
@@ -101,22 +102,22 @@ for k,it in ipairs(`-lines("`H"))do
 `"slot=f.rows[k]or{}
 f.rows[k]=slot
 `"`L=type(it[5])=="boolean"
-`"kind,other=`L`@check`Qpush",`L`@push`Qcheck"
+`"kind,other=`L`@check`Rpush",`L`@push`Rcheck"
 `"c=slot[kind]or control(f,kind=="check")
 slot[kind]=c
-`8`:then
+`7`:then
 `::Hide()
-`8`:`9 `#`:`9:Hide()`$
+`7`:`8 `#`:`8:Hide()`$
 `$
 c.word,c.arg,c.tip=it[2],it[3],it[4]
 c:ClearAllPoints()
 c`.,y)
 `"text=it[1]..(type(it[5])=="string"and": ".. it[5]or `=`&`L`@: ".. onOff(it[5])or"")
-`8c`9`<n
+`7c`8`<n
 `1c,"SetChecked",it[5])
-c`9:`?(text)
-c`9:Show()
-else`8`=`<n
+c`8:`?(text)
+c`8:Show()
+else`7`=`<n
 c.text:`?(text)
 else
 `1c,"`?",text)
@@ -126,27 +127,27 @@ y=y-30
 `$
 `$
 `) M.menu()`*`-act("page","menu")`$
-`"`U={}
+`"`V={}
 `"`) `M(L)`*L`&P.`M`&P.route()`$
 `"`) `D
-`0 `-shown `#`-`P`7)`$
+`0 `-shown `#`-`Q`9)`$
 `$
 `"`) `G
-`8`-list `#`-list:Hide()`$
+`7`-list `#`-list:Hide()`$
 `$
-`!toggle()`-`P`J`-shown)`$
-`!hide()`-`Pfalse)`$
+`!toggle()`-`Q`J`-shown)`$
+`!hide()`-`Q`O)`$
 `!fold()`-fold()`$
-`!`H()`U.page("`H")`$
+`!`H()`V.page("`H")`$
 `!entry`B
 `"`'
-`8arg`&IsShiftKeyDown`&IsShiftKeyDown()and `M(L)`#L.`L(arg,`7)`$
+`7arg`&IsShiftKeyDown`&IsShiftKeyDown()and `M(L)`#L.`L(arg,`9)`$
 `$
 `!page`B
 `D
 `-page`B
 `$
-`U.close=close
+`V.close=close
 `!scroll(by)`-offset=`-offset+by `$
 `!menu()M.menu()`$
 `!done()
@@ -155,7 +156,7 @@ y=y-30
 `$
 `!skip()
 `"`'
-`8`,skip()`#`*`$
+`7`,skip()`#`*`$
 `"held=L`&select(2,L.current())
 `(held`@This one is done. Close`< window or walk on."or`Anothing to skip.")
 `$
@@ -166,7 +167,7 @@ y=y-30
 `$
 `!stop()
 `"`'
-`8L `#L.stop()`$
+`7L `#L.stop()`$
 `$
 `!go`B
 `"`'
@@ -174,63 +175,63 @@ y=y-30
 `$
 `!`L`B
 `"`'
-`8arg`&`M(L)`#L.`L(arg,P.status`B~="done")`$
+`7arg`&`M(L)`#L.`L(arg,P.status`B~="done")`$
 `$
 `!next()
 `D
-`%`3=`7
-`8`4 `#`4.start()`$
-`8`M(`4)`#`4.nearest()`$
-`8`+ `#`+.`P)`$
+`%`3=`9
+`7`4 `#`4.start()`$
+`7`M(`4)`#`4.nearest()`$
+`7`+ `#`+.`Q)`$
 `G
 `$
 `!here()
 `"`'
 `D
-`(`,talk()and"It is written in`< window.`QTalk to somebody first.")
+`(`,talk()and"It is written in`< window.`RTalk to somebody first.")
 `$
 `!yes()`2ask("accept")`$
 `!no()`2ask("decline")`$
 `!suggest()
 `D
-`8`2off `#`*`$
-`"s=`2ask("check",`7)
+`7`2off `#`*`$
+`"s=`2ask("check",`9)
 `0 s `#`*`("You are where you should be.")`$
-`2seen=`7
+`2seen=`9
 `2ask("fill",s)
 `G
 `$
 `!guide(id)
-`8`2ask("choose",id)`#`Gelse `("This character can`Jfollow that guide.")`$
+`7`2ask("choose",id)`#`Gelse `("This character can`Jfollow that guide.")`$
 `$
 `!command(line)
 `Cline)
 `G
 `$
-`!dungeons()`C"dungeons "..(`Schar.dungeons`@off`Qon"))`$
-`!measure()`C"perf "..(`SPerf`&`SPerf.on`@off`Qon"))`$
-`!known()`;.known=`7 `$
+`!dungeons()`C"dungeons "..(`Tchar.dungeons`@off`Ron"))`$
+`!measure()`C"perf "..(`TPerf`&`TPerf.on`@off`Ron"))`$
+`!known()`;.known=`9 `$
 `!reload()
-`8ReloadUI `#ReloadUI()`$
+`7ReloadUI `#ReloadUI()`$
 `$
-`!noreload()`SLoader.reloadFor=nil `$
-`!ranks()`%ranks=`%ranks==false `$
-`!notrain()`Schar.trained.hid=`2level()`$
+`!noreload()`TLoader.reloadFor=nil `$
+`!ranks()`%ranks=`%ranks==`O `$
+`!notrain()`Tchar.trained.hid=`2level()`$
 `!`3()
 `%`3=`J`%`3
-`8`+ `#`+.`P)`$
+`7`+ `#`+.`Q)`$
 `$
 `!move`3()
 `D
 `"A=`+
-`8A `#A.`P)`$
+`7A `#A.`Q)`$
 `"f=A`&`%`3`&A.frame
 `0 f `#`*`(`Ano `3 on`< screen now.")`$
 `-`3Free=`J`-`3Free
-`1f,"SetMovable",`7)
-`1f,"SetClampedToScreen",`7)
-`1f,"SetDontSavePosition",`7)
-`1f`T`-`3Free)
+`1f,"SetMovable",`9)
+`1f,"SetClampedToScreen",`9)
+`1f,"SetDontSavePosition",`9)
+`1f`U`-`3Free)
 `1f,"RegisterForDrag","LeftButton")
 f`/OnDragStart",`)(self)`1self,"StartMoving")`$)
 f`/OnDragStop",`)(self)
@@ -239,69 +240,69 @@ f`/OnDragStop",`)(self)
 `$)
 `$
 `!lock()
-`%lock=`%lock~=`7
+`%lock=`%lock~=`9
 `-`F
 `$
 `!scale()
 `"was,at=num(`%scale,0.8,1.4,1),`;.at
 `"to=math.floor(was*10+1.5)/10
-`8to>1.4 `#to=0.8 `$
+`7to>1.4 `#to=0.8 `$
 `%scale=to
-`8type(at)=="table"and num(at[3],0,0)and num(at[4],0,0)`#at[3],at[4]=at[3]*was/to,at[4]*was/to `$
+`7type(at)=="table"and num(at[3],0,0)and num(at[4],0,0)`#at[3],at[4]=at[3]*was/to,at[4]*was/to `$
 `-`F
 `$
-`!`O()
-`"to=math.floor(num(`%`O,0,1,0)*10+0.5)+2
-`%`O=to>10`&0 or to/10
+`!`P()
+`"to=math.floor(num(`%`P,0,1,0)*10+0.5)+2
+`%`P=to>10`&0 or to/10
 `-`F
 `$
 `!fade()
-`%fade=`%fade~=`7
+`%fade=`%fade~=`9
 `-`F
 `$
-`!marks()`%marks=`%marks==false `$
-`!tips()`%tips=`%tips~=`7 `$
+`!marks()`%marks=`%marks==`O `$
+`!tips()`%tips=`%tips==`O `$
 `!mark()
-`8`5 `#`5.mute()`$
+`7`5 `#`5.mute()`$
 `$
 `!plates(on)
-`%platesAsked=`7
+`%platesAsked=`9
 `0 `5 `#`*`$
 `5.turn(on)
-`8on`&`2combat()`#`(`E`<`R)`$
+`7on`&`2combat()`#`(`E`<`S)`$
 `$
 `!enemyplates(on)
-`%enemyPlatesAsked=`7
+`%enemyPlatesAsked=`9
 `0 `5 `#`*`$
 `5.turn(on,"enemies")
-`8on`&`2combat()`#`(`E`<`R)`$
+`7on`&`2combat()`#`(`E`<`S)`$
 `$
 `!`>()
-`%`>.hide=`%`>.hide~=`7
+`%`>.hide=`%`>.hide~=`9
 `-place()
 `$
 `!reset()
-`"s,db=`;,`Sdb
+`"s,db=`;,`Tdb
 s.at,s.w,s.h,s.`3=nil,nil,nil,nil
-db.scale,db.`O,db.`>.angle,db.`>.hide,`-`3Free=1,nil,200,false,nil
+db.scale,db.`P,db.`>.angle,db.`>.hide,`-`3Free=1,nil,200,`O,nil
 `D
 `-`F
 `-place()
-`8`+`&`+.frame`<n
+`7`+`&`+.frame`<n
 `+.anchor("TOP",0,-120)
-`1`+.frame`Tfalse)
+`1`+.frame`U`O)
 `$
 `$
 `) M.act(word,arg)
-`8word=="bars"then
-`STrainer.`U`B
-else`8`U[word]then
-`U[word]`B
+`7word=="bars"then
+`TTrainer.`V`B
+else`7`V[word]then
+`V[word]`B
 else
 return
 `$
 `-refresh()
-`8`-open`&word~="page"`#`-page()`$
-`8`-canvas`&`1`-canvas,"IsVisible")`#M.`H()`$
+`7`-open`&word~="page"`#`-page()`$
+`7`-canvas`&`1`-canvas,"IsVisible")`#M.`H()`$
 `$
 ]==]

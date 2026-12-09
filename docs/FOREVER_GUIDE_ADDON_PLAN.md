@@ -243,8 +243,9 @@ The lazy function alone is **not enough**: see §5.4.
 > listed in `ForeverGuide.toc` (the guides at its end, written by the generator), so all of it runs at login. What is
 > kept of the design below: a guide is a builder until it is played (point 3), code is text until it is used, and once
 > the character's chain is known the builders of every guide that is not ahead on it are dropped (`Loader.settle`). What
-> is gone: load-on-demand addons, loading ahead, `ForeverGuide_All` and the 700 KB budget. Memory is about 2.1 MB at
-> login and 1.7 to 1.8 MB in play at level 1, going down to 0.75 to 0.9 MB at 57 (`tests/perf.lua`, 64-bit Lua).
+> is gone: load-on-demand addons, loading ahead, `ForeverGuide_All` and the 700 KB budget. Memory is about 1.9 MB at
+> login and 1.8 to 1.9 MB in play at level 1, going down to 0.75 to 0.9 MB at 57 (`tests/perf.lua`, 64-bit Lua). The
+> profession hooks are not in the addon's data any more (nothing showed them); tips and elites are, under each step.
 > A guide that was dropped still needs a `/reload`. Folders of 0.3 left in the AddOns folder are never loaded; the addon
 > says once a login that they can be deleted, and `npm run addon:install` removes them. The rest of this section is how
 > it was until 0.3.

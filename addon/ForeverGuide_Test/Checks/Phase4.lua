@@ -91,7 +91,7 @@ T.add({
         safe(collectgarbage, "collect")
         local total, each = T.memory()
         local built, ahead = NS.Loader.list()
-        -- 2200: every guide still ahead waits in memory as its builder (tests/perf.lua: 1830 with the window at level 1).
+        -- 2200: every guide still ahead waits in memory as its builder (tests/perf.lua: 1910 with the window at level 1).
         return total < 2200, { kb = total, addons = each, built = table.concat(built, " "), ahead = table.concat(ahead, " ") }
     end,
 })

@@ -450,6 +450,16 @@ describe("Lua output", () => {
     expect(lua.match(/^ {6}\{"tirisfal-1-12:/gm)).toHaveLength(14);
   });
 
+  it("lists the site's steps in their order, so that the window shows the site's step number", () => {
+    const pack = packFromGuide(guide(fixture.steps), lookup, []);
+    expect(pack.order).toEqual(fixture.steps.map((s) => s.id.replace("tirisfal-1-12:", "")));
+    expect(packLua(pack)).toContain(`    order = "${pack.order.join(",")}",\n`);
+    // A step brought in from another guide keeps its whole id; a comma would cut the list in the wrong place.
+    const other = { ...fixture.steps[0]!, id: "horde-20-40:complete-852" };
+    expect(packFromGuide(guide([other]), lookup, []).order).toEqual(["horde-20-40:complete-852"]);
+    expect(() => packFromGuide(guide([{ ...fixture.steps[0]!, id: "tirisfal-1-12:a,b" }]), lookup, [])).toThrow("comma");
+  });
+
   it("escapes strings for Lua 5.1 (no \\u escapes)", () => {
     expect(luaString('Say "hi"\\ now\nnext')).toBe('"Say \\"hi\\"\\\\ now\\nnext"');
     expect(luaString("Zul'Farrak – Ahn'Qiraj")).toBe('"Zul\'Farrak – Ahn\'Qiraj"');

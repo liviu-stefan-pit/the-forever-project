@@ -135,6 +135,11 @@ export interface AddonPack {
   start?: number;
   next?: string;
   steps: Record<string, StepHead>;
+  /**
+   * Every step of the site's guide in its order, other classes' and routes' steps included, without the `<pack>:` they all
+   * begin with: a step's place in it is the number the site shows (`#7`), so the addon can show the same one.
+   */
+  order: string[];
   notes: Record<string, StepNotes>;
   tasks: AddonTask[];
   /** Where the field tasks' monsters are: see `areasOf`. */
@@ -811,9 +816,15 @@ export function packFromGuide(guide: Guide, quests: QuestLookup, warnings: strin
     if (n) notes[step.id] = n;
     tasks.push(...r.tasks);
   }
+  const prefix = `${guide.slug}:`;
+  const order = guide.steps.map((s) => {
+    // A step brought in from elsewhere (horde-20-40:complete-852) keeps its whole id.
+    if (s.id.includes(",")) throw new Error(`${s.id}: a step id has no comma (the addon's list of steps is cut at them)`);
+    return s.id.startsWith(prefix) ? s.id.slice(prefix.length) : s.id;
+  });
   const next = guide.nextByRoute?.balanced ?? guide.next;
   const start = guide.steps.find((s) => s.sim?.balanced?.level !== undefined)?.sim?.balanced?.level;
-  return { id: guide.slug, title: guide.displayName, levels: [guide.minLevel, guide.maxLevel], ...(start !== undefined ? { start: Math.round(start * 100) / 100 } : {}), ...(next ? { next } : {}), steps, notes, tasks };
+  return { id: guide.slug, title: guide.displayName, levels: [guide.minLevel, guide.maxLevel], ...(start !== undefined ? { start: Math.round(start * 100) / 100 } : {}), ...(next ? { next } : {}), steps, order, notes, tasks };
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -1153,20 +1164,11 @@ function luaNotes(n: StepNotes): string {
       ["tips", luaList(e.tips?.map(luaTip))],
     ]),
   );
-  const professions = n.professions?.map((h) =>
-    luaFields([
-      ["profession", opt(h.profession)],
-      ["note", opt(h.note)],
-      ["item", opt(h.itemId)],
-      ["itemName", opt(h.itemName)],
-      ["qty", opt(h.qty)],
-      ["skill", opt(h.skill)],
-    ]),
-  );
+  // Not the profession hooks: the window shows tips and elites only, and the hooks were 130 KB of text that stayed in
+  // memory for nothing. They are on the site.
   return luaFields([
     ["tips", luaList(n.tips?.map(luaTip))],
     ["elite", luaList(elite)],
-    ["professions", luaList(professions)],
   ]);
 }
 
@@ -1256,6 +1258,8 @@ export function packLua(pack: AddonPack, quests: readonly QuestMeta[] = []): str
   if (shared.length) L.push(`  local A = {${shared.join(", ")}} -- action lists of more than one task`);
   L.push("  return {");
   L.push(`    id = ${luaString(pack.id)}, title = ${luaString(pack.title)}, levels = ${luaArray(pack.levels)},`);
+  L.push("    -- The site's steps in its order, every class's: a step's place here is its number on the site.");
+  L.push(`    order = ${luaString(pack.order.join(","))},`);
   const npcs = npcsOf(pack, quests);
   if (npcs) {
     L.push("    -- Who gives (a) and takes (t) which quest; n NPC, o object.");
@@ -1287,9 +1291,9 @@ export function packLua(pack: AddonPack, quests: readonly QuestMeta[] = []): str
   L.push("    },");
   L.push("  }");
   L.push("end");
-  const notes = Object.entries(pack.notes);
+  const notes = Object.entries(pack.notes).filter(([, n]) => n.tips?.length || n.elite?.length);
   if (notes.length) {
-    L.push("-- Step id -> tips, elites and profession hooks. Built only to show a card.");
+    L.push("-- Step id -> tips and elites. Built only to show a card.");
     L.push(`NS.notes[${luaString(pack.id)}] = function()`);
     L.push("  return {");
     for (const [id, n] of notes) L.push(`    [${luaString(id)}] = ${luaNotes(n)},`);

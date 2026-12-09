@@ -211,7 +211,7 @@ function R.build(packId, char, dungeons, pack)
     end
     slim(pack, char)
     local route = {
-        id = packId, title = pack.title, steps = pack.steps, quests = pack.quests or {}, npcs = pack.npcs, mobs = pack.mobs, areas = pack.areas,
+        id = packId, title = pack.title, steps = pack.steps, order = pack.order, quests = pack.quests or {}, npcs = pack.npcs, mobs = pack.mobs, areas = pack.areas,
         tasks = {}, first = {}, dropped = {},
     }
     local tasks, first = route.tasks, route.first
@@ -240,15 +240,9 @@ NS.Cold.Loader = C
 local W = Loader.inner -- nothing of it is kept here
 local api, meta, built, used, failed = W.api, W.meta, W.built, W.used, W.failed
 
--- Nothing shows tips, elites and professions yet: 10 to 20 KB a guide that nobody needs.
-function C.untold()
-    if not NS.wantNotes then NS.notes = {} end
-end
-
 -- Until 0.3 the addon was a folder a guide and a folder a part. What is left of them in the AddOns folder is never loaded,
 -- but it fills the game's AddOns list, and the copy of everything (ForeverGuide_All) would load old guides over these.
 function C.begin()
-    C.untold()
     local _, title, _, _, reason = safe(api("GetAddOnInfo"), "ForeverGuide_UI")
     if (title == nil and reason == nil) or reason == "MISSING" then return end
     safe(api("DisableAddOn"), "ForeverGuide_All")

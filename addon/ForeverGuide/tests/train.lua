@@ -58,7 +58,7 @@ return function(X)
     is(meters(), "", "counters: none before the quest is taken")
     take(1, { "Scorpid Worker slain: 0/10", 0, 10 }, { "0/4 Tails", 0, 4 })
     is(meters(), "Scorpid Worker slain=0/10; Tails=0/4", "counters: one row an objective, the count on its own")
-    ok(has("Scorpids are south."), "counters: the paragraph stays")
+    ok(not has("Scorpids are south.") and X.hint("Scorpids are south."), "counters: the route's sentence is the row's tooltip, not a paragraph")
     is(X.layout(), nil, "counters: layout")
     local tables = X.UI().pool
     killed(1, 1, 4)
@@ -109,6 +109,44 @@ return function(X)
     issecretvalue = nil
     X.clean("counters of secrets")
 
+    -- A town stop, as short as the website's step is long: a line an action, then the tips.
+    local function town(idx, x, actions, text) return { "durotar-1-12:town", idx, 1, 1411, x, 50, actions, text, nil, nil, 1 } end
+    X.guide(function()
+        return { id = "durotar-1-12", title = "Durotar", levels = { 1, 12 }, order = "arrive,field,town,end",
+            steps = { ["durotar-1-12:town"] = { heading = "Town stop 2 (level 2). Hand in, then take both quests for the next field:",
+                notes = "Train your level 2 spells.\nKeep every skull." } },
+            tasks = { town(1, 50, { { "T", 1 }, { "A", 2 } }, "Sarvis (30.8, 66.2): turn in Scorpid Trouble, accept Cactus."),
+                town(2, 51, { { "A", 3 } }, "Novice Elreth (next to Sarvis, 30.9, 66.1): accept Three. Come back at level 2."),
+                town(3, 52, { { "L", PLACES, 1 } }, ""), t("end", 1, { { "T", 2 } }) },
+            quests = { [1] = { 1, 1, "Scorpid Trouble" }, [2] = { 1, 1, "Cactus" }, [3] = { 1, 1, "Three" } } }
+    end, function()
+        return { ["durotar-1-12:town"] = { tips = { { kind = "general", text = "For everybody." }, { kind = "speed", text = "For mages.", classes = { "Mage" } },
+            { kind = "general", text = "For tanks.", roles = { "tank" } } }, elite = { { name = "Big One", group = 3 } } } }
+    end)
+    begin({ level = 1, log = { [1] = { objectives = {} } } })
+    local lines = {}
+    for line in (screen() .. "\n"):gmatch("(.-)\n") do
+        if line:find("^%[1%]") or line:find("^Train") or line:find("^Tip") or line:find("^Elite") or line:find("^Town") then lines[#lines + 1] = line end
+    end
+    is(table.concat(lines, " | "), "Town stop 2 (level 2) | [1] Scorpid Trouble  Sarvis | [1] Cactus  Sarvis | [1] Three  Novice Elreth | Train spells  Frang"
+        .. " | Tip: Keep every skull. | Tip: For everybody. | Elite, Big One (group of 3): bring help.", "town stop: a line an action, who has it, then the tips of this character")
+    ok(not has("turn in Scorpid Trouble") and X.hint("Sarvis (30.8, 66.2): turn in Scorpid Trouble, accept Cactus.") and X.hint("Come back at level 2."),
+        "town stop: the website's sentences are the rows' tooltips")
+    is(X.UI().frame.step.text_, "Step 3 / 4", "town stop: the step's number is the website's")
+    is(#X.UI().spots, 1, "town stop: one place, the arrow's")
+    is(X.layout(), nil, "town stop: layout")
+    W().done = { [1] = true }
+    W().log[1] = nil
+    take(2)
+    ok(has("Scorpid Trouble  Sarvis  Done") and has("Cactus  Sarvis  Done") and has("[1] Three  Novice Elreth"), "town stop: what is done stays, darker (" .. screen() .. ")")
+    NS().db.tips = false
+    X.UI().refresh()
+    wait(0.2)
+    ok(not has("Tip: ") and not has("Elite, "), "town stop: no tips for who does not want them")
+    NS().db.tips = nil
+    X.clean("town stop")
+    X.guide(nil)
+
     -- A card of what is done in one go.
     local function f(idx, x, actions) return { "durotar-1-12:loop", idx, 2, 1411, x, 50, actions, "Kill " .. idx .. ".", nil, nil, 1 } end
     local steps = { ["durotar-1-12:loop"] = { heading = "Graveyard and the edges of Deathknell, all in one loop:" } }
@@ -123,23 +161,23 @@ return function(X)
         take(2, { "Skeleton slain: 0/12", 0, 12 })
     end
     loop()
-    is(meters(), "Paw=1/6; Wing=5/6; Skeleton slain=0/12", "card: all counters, a quest's together")
-    ok(has("Graveyard and the edges of Deathknell") and has("Kill 1.") and has("Kill 2.") and has("Kill 3."), "card: heading and every text")
+    is(meters(), "Paw=1/6; Skeleton slain=0/12; Wing=5/6", "card: all counters, in the step's order")
+    ok(has("Graveyard and the edges of Deathknell") and X.hint("Kill 1.") and X.hint("Kill 2.") and X.hint("Kill 3.") and not has("Kill 1."), "card: heading, and every text a tooltip")
     ok(has("Scorpid Trouble") and has("Cactus") and not has("places can be done now"), "card: the quests' names")
-    is(#X.UI().spots, 3, "card: each has its place and yards")
+    is(#X.UI().spots, 1, "card: the arrow's place and yards")
     is(X.layout(), nil, "card: layout")
     killed(2, 1, 12)
-    is(meters(), "Paw=1/6; Wing=5/6; Skeleton slain=12/12", "card: what is done stays, in its place")
-    ok(not has("Kill 2.") and has("Kill 3.") and #X.UI().spots == 2, "card: but its text goes")
+    is(meters(), "Paw=1/6; Skeleton slain=12/12; Wing=5/6", "card: what is done stays, in its place")
+    ok(not X.hint("Kill 2.") and X.hint("Kill 3.") and has("Cactus  Done"), "card: but it cannot be ticked any more")
     killed(1, 2, 6)
-    is(meters(), "Paw=1/6; Wing=6/6; Skeleton slain=12/12", "card: the next one")
+    is(meters(), "Paw=1/6; Skeleton slain=12/12; Wing=6/6", "card: the next one")
     ok(X.L().current()[2] == 1, "card: the arrow is at what is left")
     X.UI().act("done")
     wait(1)
     ok(at()[1] == "durotar-1-12:end", "card: Done")
     X.UI().act("undo")
     wait(1)
-    is(meters(), "Paw=1/6; Wing=6/6; Skeleton slain=12/12", "card: Back")
+    is(meters(), "Paw=1/6; Skeleton slain=12/12; Wing=6/6", "card: Back")
     X.L().tick(X.P().route().tasks[1], true)
     wait(1)
     loop()
@@ -205,7 +243,7 @@ return function(X)
     ok(at() ~= first and NS().char.trained, "training: a game without the closing event: left")
     C_EventUtils = nil
     toTrainer()
-    ok(has("Train your abilities") and has("Frang (42.9") == false and has("Frang"), "training: the quests of the stop are done, the training stays")
+    ok(has("Train spells") and has("Frang (42.9") == false and has("Frang"), "training: the quests of the stop are done, the training stays")
     local row = at()
     ok(row[5] == 42.89 and row[6] == 69.44 and row[7][1][2] == 88, "training: the trainer of the player's class")
     is(X.layout(), nil, "training: layout")
@@ -217,7 +255,7 @@ return function(X)
     wait(3)
     ok(at() == row, "training: talking to the trainer is no visit")
     take(3)
-    ok(at() == row and has("Train your abilities"), "training: what is done after it does not carry it away")
+    ok(at() == row and has("Train spells"), "training: what is done after it does not carry it away")
     show()
     ok(at() == row, "training: not while the list is open")
     close()

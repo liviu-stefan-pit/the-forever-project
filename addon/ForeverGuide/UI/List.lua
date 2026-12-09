@@ -60,7 +60,7 @@ function pages.options()
         { "Fade in a fight", "fade", nil, "The guide is faint while you fight.", db.fade == true },
         { "Minimap button", "minimap", nil, "/fg shows and hides the window too.", db.minimap.hide ~= true },
         { "Dungeon steps", "dungeons", nil, "Dungeon quests in the guide.", NS.char.dungeons == true },
-        { "Route tips", "tips", nil, "Notes of the route under the task, such as what to keep for a later quest.", db.tips == true },
+        { "Route tips", "tips", nil, "Tips of the route under the step, such as what to keep for a later quest or how to fight an elite.", db.tips ~= false },
         { "Put new ranks on my action bars", "ranks", nil, "At a trainer, a higher rank takes the place of the old one.", db.ranks ~= false },
         { "Measure speed", "measure", nil, "For /fg perf: what the guide costs.", NS.Perf and NS.Perf.on and true or false },
         { "Window size", "scale", nil, "A click makes it bigger, after 140% it starts at 80% again.", percent(db.scale, 1) },

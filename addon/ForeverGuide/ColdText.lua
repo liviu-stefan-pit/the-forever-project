@@ -66,8 +66,8 @@ never[f]
 track(g,
 I.at()
 nil
-={}
 start
+={}
  and
 not
 `
@@ -76,12 +76,12 @@ not
 `!safe,State,Route,`W,P=`<safe,`<State,`<Route,`<`W,`<Progress
 `!`^=math.`^
 `!T=Route.T
-`!R`d
+`!R`e
 `<Cold.Route=R
 `!RACES={Scourge="Undead"}
 `$R`3(`))
 `!D=`<data or{}
-`+key`#{"`e","detected"}`=
+`+key`#{"`d","detected"}`=
 `!id=`<`) `(`<`)[key]
 `/id `(D.chains `(D.chains`8`"id `%
 `%
@@ -90,9 +90,9 @@ not
 `$R.`)acter()
 `!`T,`EFile=safe(UnitRace,"player")
 `!_,`5File=safe(UnitClass,"player")
-`!`es=`<data `(`<data`3s or{}
+`!`ds=`<data `(`<data`3s or{}
 `!`E=RACES[`EFile or""]`9`EFile
-`/`E `(`A`es[`E]`(`T `(`es[`T]`' `E=`T `%
+`/`E `(`A`ds[`E]`(`T `(`ds[`T]`' `E=`T `%
 `!`5=type(`5File)`Ostring"and(`5File:sub(1,1):upper().. `5File:sub(2):lower())`9`c
 `!`)={`E=`E,`5=`5}
 `)`3=R`3(`))
@@ -142,7 +142,7 @@ if#`C==0 `9`g(`).`E `9`).`5 `9`)`3)`"`4 `%
 `%
 `$R.text(text,`))
 `/type(text)~="`M"`"text `%
-`!lines`d
+`!lines`e
 `+l`#text`=
 lines[#lines`N`;(l[2],`))`(l[1]`9l[3]
 `%
@@ -163,7 +163,7 @@ f`9k,v`0t`= row[k]=v `%
 else
 `!list=`@[`6`D]
 `&list `'
-list`d
+list`e
 `@[`6`D]=list
 `%
 list[#list`Na
@@ -217,7 +217,7 @@ else`/a[3]`(`6TEXT]`O"`'
 `+t`#`..`-`=
 `&`6FILTER]`9mine(`6FILTER])`' `Y[#`Y`Nt `%
 `%
-`!seen`d
+`!seen`e
 `+t`#`Y`= seen[`6`D]=`4 `%
 f`9id,head`0`..`L`=
 `&seen`8`(`Ahead.merged `' `..`L`8`B `%
@@ -245,7 +245,7 @@ need(M[q][7])
 `%
 slim(`.,`))
 `!`?={
-id=`.Id,title=`..title,`L=`..`L,`,=`..`, or{},npcs=`..npcs,mobs=`..mobs,areas=`..areas,
+id=`.Id,title=`..title,`L=`..`L,order=`..order,`,=`..`, or{},npcs=`..npcs,mobs=`..mobs,areas=`..areas,
 `-`:`]`:`@`:
 }
 `!`-,`]=`?.`-,`?.`]
@@ -265,15 +265,11 @@ row=row `(training(row,`))
 `*`?
 `%
 `&P `"`%
-`!C`d
+`!C`e
 `<Cold.`W=C
 `!W=`W.inner
 `!api,meta,built,used,failed=W.api,W.meta,W.built,W.used,W.failed
-`$C.untold()
-`&`<wantNotes `' `<`ges`d`%
-`%
 `$C.begin()
-C.untold()
 `!_,title,_,_,reason=safe(api("GetAddOnInfo"),"ForeverGuide_UI")
 if(title=`B `(reason=`B)`9reason`OMISSING"`"`%
 safe(api("DisableAddOn"),"ForeverGuide_All")
@@ -313,7 +309,7 @@ f`9id`0`<`.s`= `Z[#`Z`Nid `%
 `M.sort(`Z)
 `*inUse,`Z
 `%
-`!M`d
+`!M`e
 `<Cold.Progress=M
 `!I=P.inner
 `!STEP,`1=T.STEP,T.`1
@@ -353,7 +349,7 @@ st`:old`:
 lastDone=0,
 stamp=0,hidden=0,p`%ingSum=0,preloadAt=1,hasXP=`2,
 }
-`!`U`d
+`!`U`e
 f`9stepId,`H`0`?.`@`=
 `+a`#`H`=
 `!k,q`7
@@ -407,7 +403,7 @@ f`9i=#`-,1,-1 do
 `$M.keepLeft(G,`G)
 f`9i,t`#G.`-`=
 `/G.st[i]`Oopen"`(`A`J(i)`'
-`!metas`d
+`!metas`e
 `+a`#t[`1]`=
 `!k,q`7
 `/k `' metas[q]=metaOf(q)or{}`%
@@ -441,7 +437,7 @@ else`/s~="na"`'
 `*others>0 `(others==`K
 `%
 `$M.behind()
-`!out`d
+`!out`e
 `!G,_,_,shown=`b
 `&G `"out `%
 I.readEnv()
@@ -498,7 +494,7 @@ bits=`^(bits/2)
 `*s
 `%
 `$M.signature(t)
-`!parts`d
+`!parts`e
 `+a`#t[`1]`=
 `!k,q`7
 `/k `' parts[#parts`NcodeText(q)`%

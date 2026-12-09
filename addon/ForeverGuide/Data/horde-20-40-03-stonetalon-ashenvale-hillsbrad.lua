@@ -14,6 +14,8 @@ NS.packs["horde-20-40-03-stonetalon-ashenvale-hillsbrad"] = function()
   local A = {{}} -- action lists of more than one task
   return {
     id = "horde-20-40-03-stonetalon-ashenvale-hillsbrad", title = "Stonetalon (second visit) & Southern Barrens", levels = {25, 27},
+    -- The site's steps in its order, every class's: a step's place here is its number on the site.
+    order = "arrive,horde-20-40:accept-6282,horde-20-40:turnin-6284,horde-20-40:complete-6282-1,horde-20-40:complete-6282-3,horde-20-40:turnin-6282,horde-20-40:accept-6283,horde-20-40:complete-1087-1,horde-20-40:turnin-1087,horde-20-40:turnin-1095,horde-20-40:complete-1096,horde-20-40:turnin-1096,horde-20-40:turnin-1058,horde-20-40:turnin-1068,horde-20-40:accept-893,horde-20-40:complete-868,horde-20-40:accept-843,horde-20-40:complete-893,horde-20-40:complete-885,horde-20-40:complete-843,horde-20-40:turnin-843,horde-20-40:complete-846,horde-20-40:turnin-846,horde-20-40:turnin-1534,horde-20-40:turnin-885,horde-20-40:turnin-893,reward-893-melee,horde-20-40:turnin-874,reward-873-casters,reward-873-shaman,horde-20-40:turnin-220,horde-20-40:complete-63,horde-20-40:turnin-906",
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n11860a6282a86576t6284t6282a6283t6283a5881 n11862a6393t6393 n11864a6381t6381 n4198a1087t1087 n11861t86576 n4201t1095a1096t1096 n3995t1058 n4049t1068 n3433a893t893a1153 n3341a843t843a846t846a849t849 n14242a98093t98093 n5899t1534a220 n3387t885 n3430t879a906 n3388t874a873t873 n5901t220a63t96 o113791t63a100 n5895t100a96 n3443t862 n3428t868 n3429t906 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.

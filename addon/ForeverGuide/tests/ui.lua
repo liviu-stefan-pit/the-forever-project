@@ -196,7 +196,7 @@ return function(ROOT, Modules, check)
         ForeverGuideTracker, ForeverGuideList, ForeverGuideMinimapButton = nil, nil, nil
     end
 
-    local guide -- the Durotar guide of a case of its own (train.lua)
+    local guide, notes -- the Durotar guide of a case of its own (train.lua), and its tips
     local function boot(char, db)
         NS = {}
         ForeverGuideDB, ForeverGuideCharDB = db, char
@@ -216,6 +216,7 @@ return function(ROOT, Modules, check)
             end
         end })
         if guide then NS.packs["durotar-1-12"] = guide end
+        if guide and notes then NS.notes["durotar-1-12"] = notes end
         if W.noGuide then NS.packs[W.noGuide] = nil end
         fire("ADDON_LOADED", "ForeverGuide")
         fire("PLAYER_ENTERING_WORLD")
@@ -270,6 +271,20 @@ return function(ROOT, Modules, check)
         return true
     end
     local function press(text) return click(button(text)) end
+    -- What a row says when the mouse is over it.
+    local function hint(text)
+        for _, r in ipairs(rows()) do
+            if type(r.tip) == "string" and r.tip:find(text, 1, true) then return true end
+        end
+        return false
+    end
+    -- A click on the row that does this.
+    local function word(w)
+        for _, r in ipairs(rows()) do
+            if r.word == w then return click(r) end
+        end
+        return false
+    end
     local function bar(text) return click(button(text, UI.frame.bar)) end
     local function line(text) return click(button(text, UI.list and UI.list.rows)) end
     -- What /fg done does.
@@ -369,7 +384,7 @@ return function(ROOT, Modules, check)
         ok(NS.Arrow.frame and NS.Arrow.frame.shown and NS.db.arrow, "with the arrow")
         ok(has("Follow the arrow") and button("Got it") ~= nil, "it says in one line what to do")
         local t = L.current()
-        ok(t and has("Accept from " .. L.name(t)), "and what the first task is")
+        ok(t and has(L.name(t)) and not has("Accept from") and hint("Shift-click"), "and what the first task is: a line, its sentence in the tooltip")
         is(UI.frame.title.text_, "Durotar  1-12", "guide and levels in the header")
         ok(UI.frame.step.text_:match("^Step 1 / %d+$"), "and the step (" .. UI.frame.step.text_ .. ")")
         ok(has("Thousand Needles") and screen():find("%d+ yd"), "zone, coordinates and distance")
@@ -1141,12 +1156,12 @@ return function(ROOT, Modules, check)
     talking()
     waiting()
     dofile(ROOT .. "/tests/train.lua")({ login = login, fire = fire, wait = wait, ok = ok, is = is, has = has, press = press, screen = screen, copy = copy, reload = reload,
-        toast = toast, layout = layout, clean = clean, guide = function(fn) guide = fn end, W = function() return W end, NS = function() return NS end,
-        L = function() return L end, P = function() return P end, UI = function() return UI end, listens = function()
+        toast = toast, layout = layout, clean = clean, guide = function(fn, tips) guide, notes = fn, tips end, W = function() return W end, NS = function() return NS end,
+        hint = hint, L = function() return L end, P = function() return P end, UI = function() return UI end, listens = function()
             return UI.hears and (UI.hears[1] or UI.hears[2] or UI.hears[3] or UI.hears[4])
         end })
-    dofile(ROOT .. "/tests/marks.lua")({ login = login, fire = fire, wait = wait, ok = ok, is = is, has = has, press = press, copy = copy, layout = layout, clean = clean,
-        guide = function(fn) guide = fn end, heard = listens, W = function() return W end, NS = function() return NS end, L = function() return L end, UI = function() return UI end })
+    dofile(ROOT .. "/tests/marks.lua")({ login = login, fire = fire, wait = wait, ok = ok, is = is, has = has, press = press, copy = copy, layout = layout, clean = clean, word = word,
+        guide = function(fn) guide, notes = fn, nil end, heard = listens, W = function() return W end, NS = function() return NS end, L = function() return L end, UI = function() return UI end })
     -- Once each: Undead has the most guides to render, Orc walks with the buttons. More races walk the same code.
     everything("Undead")
     play("Orc")

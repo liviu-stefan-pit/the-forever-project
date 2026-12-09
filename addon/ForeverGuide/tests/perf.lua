@@ -213,7 +213,7 @@ local function clear()
 end
 -- Everything is in memory at login, every guide as its builder: what the game's AddOns list shows as one addon. Most of
 -- it goes once the character's chain is known (below).
-local LOGIN = 2120 -- KB; measured 2061 on a 64-bit Lua (2026-12-09)
+local LOGIN = 1950 -- KB; measured 1887 on a 64-bit Lua (2026-12-09), without the profession hooks nothing showed
 clear()
 local empty = kb()
 core()
@@ -272,9 +272,10 @@ end
 -- on the chain. It is most right after login and goes down with every guide played. Until 0.3 a guide was an addon of its
 -- own that was loaded when the route got there, which held 700 to 950 KB; one folder costs what the builders weigh.
 -- These ceilings only guard against it getting worse.
-local LIMIT = 1830 -- KB with the window; measured 1797 at the start of Tirisfal on a 64-bit Lua (2026-12-09), 887 at the start of 57-60
-local DECIDE = 1860 -- for the two seconds of a decision; measured 1826
-local PLAY = 1730 -- arrow and planner included, without the window; measured 1696 at the start of Zephras Isle, 738 at the start of 57-60
+-- The tips of the guides ahead stay now (the window shows them), and each guide's list of the site's steps: about 70 KB.
+local LIMIT = 1910 -- KB with the window; measured 1876 at the start of Tirisfal on a 64-bit Lua (2026-12-09), 890 at the start of 57-60
+local DECIDE = 1940 -- for the two seconds of a decision; measured 1905
+local PLAY = 1815 -- arrow and planner included, without the window; measured 1781 at the start of Zephras Isle, 744 at the start of 57-60
 local active = {}
 local function play(onGuide, opts)
     login(opts)

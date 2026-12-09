@@ -17,7 +17,7 @@ NS.name = ADDON_NAME
 ForeverGuideNS = NS
 -- Generated data files (Data/*.lua) register one builder function per pack here.
 NS.packs = NS.packs or {}
--- ... and, where the guide has any, one for its tips, elites and profession hooks.
+-- ... and, where the guide has any, one for its tips and elites.
 NS.notes = NS.notes or {}
 
 local COLOR = "|cffe0b85a" -- bronze, docs/DESIGN.md

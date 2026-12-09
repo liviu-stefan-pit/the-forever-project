@@ -198,7 +198,7 @@ if #packIds > 0 then
             if not steps[stepId] then orphan = stepId end
         end
     end
-    check(noted > 100 and not orphan, "tips, elites and profession hooks belong to steps")
+    check(noted > 100 and not orphan, "tips and elites belong to steps")
     for id, builder in pairs(NS.packs) do
         for _, h in pairs(builder().steps) do
             if h.dungeon and not NS.data.dungeons[h.dungeon] then orphan = id .. " " .. h.dungeon end
@@ -220,7 +220,9 @@ if #packIds > 0 then
     io.write(string.format("INFO data files %.0f KB of Lua; two packs built %.0f KB\n", dataKB, packsKB))
     check(#built == 2 and packsKB < 400, "two built packs stay under 400 KB")
     -- 1110: the areas of the field tasks (plan §7.2) added 7 KB to a total that stood at 1098.
-    -- 1150: the class gear steps (research/gear/horde-gear-plan.md, 127 steps) added 36 KB, to 1143.
+    -- 1150: the class gear steps (research/gear/horde-gear-plan.md, 127 steps) added 36 KB, to 1143. The site's order of
+    -- steps (order = "...", for the step's number in the window) added 42 KB; the profession hooks, which nothing
+    -- showed, went and took 130 KB with them.
     check(dataKB < 1150, "generated Lua of the 22 guides stays under 1150 KB on disk")
     local q = NS.data.quests[8]
     check(type(q) == "table" and type(q[1]) == "number", "quest meta for A Rogue's Deal (8)")

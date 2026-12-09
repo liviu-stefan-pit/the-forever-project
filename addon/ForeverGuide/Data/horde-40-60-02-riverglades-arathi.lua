@@ -9,6 +9,8 @@ NS.packs["horde-40-60-02-riverglades-arathi"] = function()
   local A = {{}} -- action lists of more than one task
   return {
     id = "horde-40-60-02-riverglades-arathi", title = "Riverglades, second half", levels = {43, 45},
+    -- The site's steps in its order, every class's: a step's place here is its number on the site.
+    order = "arrive,h4060:riverglades:a94727,h4060:riverglades:c96105,h4060:riverglades:t94727,h4060:riverglades:t95418,h4060:riverglades:t95992,h4060:riverglades:t95420,h4060:riverglades:c95424,h4060:riverglades:t95424,h4060:riverglades:t94556,h4060:riverglades:t94670,h4060:riverglades:t95428,h4060:riverglades:c94745,h4060:riverglades:t94768,h4060:riverglades:c95792,h4060:riverglades:a95162,h4060:riverglades:a95162+dungeons:forever:kroldok-stronghold:accept:94975,h4060:riverglades:a95162+dungeons:forever:kroldok-stronghold:accept:94968,h4060:riverglades:a95162+dungeons:forever:kroldok-stronghold:accept:94972,h4060:riverglades:a95162+dungeons:forever:kroldok-stronghold:run,h4060:riverglades:a95162+dungeons:forever:kroldok-stronghold:turnin:94975,h4060:riverglades:a95162+dungeons:forever:kroldok-stronghold:turnin:94968,h4060:riverglades:a95162+dungeons:forever:kroldok-stronghold:turnin:94972,h4060:riverglades:a95162+dungeons:forever:kroldok-stronghold:turnin:94973,h4060:riverglades:a95162+dungeons:forever:kroldok-stronghold:accept:94974,h4060:riverglades:a95162+dungeons:forever:kroldok-stronghold:turnin:94974,h4060:riverglades:fly-f98adf,h4060:riverglades:fly-f98adf+prep:uldaman,h4060:riverglades:fly-f98adf+dungeons:uldaman:run,h4060:riverglades:fly-f98adf+dungeons:uldaman:turnin:2418,h4060:riverglades:fly-f98adf+dungeons:uldaman:turnin:709,h4060:riverglades:fly-f98adf+dungeons:uldaman:turnin:2278,h4060:riverglades:fly-f98adf+dungeons:uldaman:accept:2280,h4060:riverglades:a95288,h4060:riverglades:c95118,h4060:riverglades:t95118,h4060:riverglades:c95119,h4060:riverglades:t95119,h4060:riverglades:c95122,h4060:riverglades:t95122,h4060:riverglades:c95124,h4060:riverglades:t95165",
     -- Who gives (a) and takes (t) which quest; n NPC, o object.
     npcs = " n263190a95033t95992 n256710a94727t95418a95420a94972t94972 n258031a96105t96105t95882 n260931t94727a95417a95602t95601t95602a95427t95427a95418 n261208t95417a95601 o645164a95992 o707249a95882 n255829t95420a95424a95425t95424t95425a95428t94556a94668t95063t95433 n259988a95183 n263440a95183t95183 n256728a95163t95163 n258048a94556 n257062t94668a94669t94669a94670t94670a94739t94739a94962t94962a94964t94964a94733t94737a94965t94965a95063 n257058t94733a94734t94734a94737 n256418t95428a94744t95278a94968t94968 n258570t94744a94745a94748a95431t94745t94748a94768t94768a95278a94975t94975 n260993t95431a95432t95432a95433 n262399a95792a95934t95792t95934 n256657t94973a94974t94974 o131474a2278t2278a2280 n2817t2418 n2785t709 n255897a95288t95288a95293t95294a95296 o628948a95254 n259961a95118a95119t95118t95119a95122a95123t95122t95123a95124a95165t95165t95124 o629761a95260 n259962t95254 n260231t95260a95261t95261a95267t95267 n260390t95293 n260391a95294 ",
     -- Quest: the NPC ids of its monsters, base 36, each as the difference to the one before.
@@ -236,7 +238,7 @@ NS.packs["horde-40-60-02-riverglades-arathi"] = function()
     },
   }
 end
--- Step id -> tips, elites and profession hooks. Built only to show a card.
+-- Step id -> tips and elites. Built only to show a card.
 NS.notes["horde-40-60-02-riverglades-arathi"] = function()
   return {
     ["h4060:riverglades:a94727"] = {elite = {{name = "King of the Wild Plains", group = 3}}},

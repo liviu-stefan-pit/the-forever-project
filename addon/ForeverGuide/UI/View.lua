@@ -18,7 +18,7 @@ local STYLES = {
     goal = { 0.95, 0.92, 0.84 }, button = { 0.95, 0.92, 0.84, 0.16, 0.11, 0.07 }, row = { 0.95, 0.92, 0.84 }, where = { 0.49, 0.7, 0.88 },
 }
 
--- The cards rows are grouped in: back, edge and rail. now: the task. step: the rest of the step, in order. tip: a note
+-- The cards rows are grouped in: back, edge and rail. now: the step, a row a task. step: unused now. tip: a note
 -- of the route. alert: what the guide says or asks. here: what this person wants. side: behind you, later.
 local CARDS = {
     now = { { 0.09, 0.065, 0.05, 0.94 }, { 0.42, 0.33, 0.18 }, { 0.77, 0.24, 0.2 } },
@@ -79,6 +79,24 @@ local function plain(s)
         :gsub(" and catalog verified:false", ""):gsub("Catalog has no role tips%. ", ""))
 end
 M.plain = plain
+
+-- The step's number as the website has it, and how many steps the guide has there. nil: the route does not say.
+local function numbered(route, id)
+    if type(route.order) ~= "string" then return end
+    local c = UI.numbered
+    if not c or c.route ~= route or c.id ~= id then
+        -- Without the guide's name before it, as the list has it; a step of another guide's name is there whole.
+        local key, total, at = id, 0, nil
+        if id:sub(1, #route.id + 1) == route.id .. ":" then key = id:sub(#route.id + 2) end
+        for word in route.order:gmatch("[^,]+") do
+            total = total + 1
+            if word == key or word == id then at = total end
+        end
+        c = { route = route, id = id, n = at, total = total }
+        UI.numbered = c
+    end
+    return c.n, c.total
+end
 
 local HERE = { "turnin", "Hand in here: ", "here", "accept", "Take here: ", "here", "later", "Later in the guide (now is fine too): ", "small",
     "other", "Not on the route: ", "small" }
@@ -181,6 +199,10 @@ local function view()
             if row[T.STEP] ~= last then steps, last = steps + 1, row[T.STEP] end
             if t and last == t[T.STEP] then here = steps end
         end
+        -- The same number as on the website, so that the player finds the step there.
+        local n, total = nil, nil
+        if t then n, total = numbered(route, t[T.STEP]) end
+        if n then here, steps = n, total end
         items.step = here and ("Step %d / %d"):format(here, steps) or steps .. " steps"
         items.done = here and steps > 0 and (here - 1) / steps or nil
     end

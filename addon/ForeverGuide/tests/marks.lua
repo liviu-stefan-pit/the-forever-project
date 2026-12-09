@@ -122,11 +122,11 @@ return function(X)
     is(listed, before, "markers: the same task is not looked up again")
 
     -- The click.
-    ok(press("Kill boars."), "markers: the step can be clicked")
+    ok(X.word("mark"), "markers: the step's place can be clicked")
     is(count(), 0, "markers: hidden by a click")
     plate("nameplate5", 60)
     is(count(), 0, "markers: and no new ones")
-    press("Kill boars.")
+    X.word("mark")
     is(count(), 3, "markers: back with the next click")
     press("Kill boars.")
     W().log[1].ready, W().log[1].objectives[1].finished, W().log[1].objectives[1].numFulfilled = true, true, 5
@@ -265,7 +265,7 @@ return function(X)
     wait(1)
     ok(X.L().current()[2] == 1 and listed == 0, "markers: the player moves: the place and its markers stay, nothing is drawn again")
     is(X.UI().from, from, "markers: and the card does not jump")
-    press("Kill 1.")
+    X.word("mark")
     ok(not marked("nameplate1"), "markers: hidden for the card")
     W().log[12].objectives[1].finished, W().log[12].objectives[1].numFulfilled = true, 5
     fire("QUEST_LOG_UPDATE")
